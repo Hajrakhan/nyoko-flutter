@@ -1,0 +1,120 @@
+import 'dart:convert';
+
+import 'package:nyoko/models/login.dart';
+import 'package:nyoko/models/signup.dart';
+import 'package:nyoko/utils/api.dart';
+import 'package:localstorage/localstorage.dart';
+
+class Auth {
+  static final LocalStorage storage = LocalStorage('nyoko');
+  static Future<int> login(String email, String password) async {
+    final response = await ApiWrapper.post(
+      '/auth/jwt/create',
+      body: {
+        'email': email,
+        'password': password,
+      },
+    );
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      final login = LoginModel.fromJson(data);
+      storage.setItem('token', login.token);
+      storage.setItem('refresh', login.refreshToken);
+      return response.statusCode;
+    } else {
+      return response.statusCode;
+    }
+  }
+
+  //sign up
+  static Future<int> signUp(SignupModel signup) async {
+    final name = signup.fullName.split(' ');
+    String first_name = name[0];
+    String last_name = name[1];
+    if (name.length > 2) {
+      for (int i = 2; i < name.length; i++) {
+        last_name += ' ${name[i]}';
+      }
+    }
+    final response = await ApiWrapper.post(
+      '/auth/users/',
+      body: {
+        'first_name': first_name,
+        'last_name': last_name,
+        'username': signup.username,
+        'email': signup.email,
+        'password': signup.password,
+        're_password': signup.password,
+      },
+    );
+    return response.statusCode;
+  }
+
+  //refresh token
+  static Future<int> refreshToken() async {
+    final response = await ApiWrapper.post(
+      '/auth/jwt/refresh',
+      body: {
+        'refresh': storage.getItem('refresh'),
+      },
+    );
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      final login = LoginModel.fromJson(data);
+      storage.setItem('access', login.token);
+      return response.statusCode;
+    } else {
+      return response.statusCode;
+    }
+  }
+
+  //verify token
+  static Future<int> verifyToken() async {
+    final response = await ApiWrapper.post(
+      '/auth/jwt/verify',
+      body: {
+        'token': storage.getItem('token'),
+      },
+    );
+    return response.statusCode;
+  }
+
+  //username check
+  static Future<int> usernameCheck(String username) async {
+    final response = await ApiWrapper.get('/user/check/username/$username');
+    return response.statusCode;
+  }
+
+  //email check
+  static Future<int> emailCheck(String email) async {
+    final response = await ApiWrapper.get('/user/check/email/$email');
+    return response.statusCode;
+  }
+
+  //forgot password
+  static Future<int> forgotPassword(String email) async {
+    final response = await ApiWrapper.post(
+      '/auth/users/reset_password/',
+      body: {
+        'email': email,
+      },
+    );
+    return response.statusCode;
+  }
+
+  //me endpoint
+  static Future<int> me() async {
+    final response = await ApiWrapper.get('/user/me/', isauthenticated: true);
+    //set object in storage
+    if (response.statusCode == 200) {
+      storage.setItem('id', json.decode(response.body)['id']);
+      storage.setItem('username', json.decode(response.body)['username']);
+      storage.setItem('email', json.decode(response.body)['email']);
+      storage.setItem(
+          'data_verified', json.decode(response.body)['data_verified']);
+      storage.setItem('published', json.decode(response.body)['published']);
+      storage.setItem('role', json.decode(response.body)['role']);
+    }
+    return response.statusCode;
+  }
+}

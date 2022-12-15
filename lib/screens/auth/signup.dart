@@ -1,0 +1,440 @@
+import 'package:flutter/material.dart';
+import 'package:nyoko/consts.dart';
+import 'package:nyoko/models/login.dart';
+import 'package:nyoko/models/signup.dart';
+import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/screens/auth/message.dart';
+import 'package:nyoko/screens/auth/widgets/button.dart';
+import 'package:nyoko/screens/auth/widgets/checkbox.dart';
+import 'package:nyoko/screens/auth/widgets/error.dart';
+import 'package:nyoko/screens/auth/widgets/heading.dart';
+import 'package:nyoko/screens/auth/widgets/input_feild.dart';
+import 'package:nyoko/screens/auth/widgets/link.dart';
+import 'package:nyoko/screens/auth/widgets/text.dart';
+import 'package:nyoko/widgets/bootom_bar.dart';
+import 'package:nyoko/widgets/topbar.dart';
+import 'package:provider/provider.dart';
+
+class SignUpScreen extends StatefulWidget {
+  static const routeName = '/signup';
+  const SignUpScreen({super.key});
+
+  @override
+  State<SignUpScreen> createState() => _SignUpScreenState();
+}
+
+class _SignUpScreenState extends State<SignUpScreen> {
+  TextEditingController nameController = TextEditingController();
+  TextEditingController usernameController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  RegExp email = RegExp(kEmailRegEx);
+  RegExp password = RegExp(kPasswordRegEx);
+  bool privacy = false;
+  bool loading = false;
+  bool iserror = false;
+  bool isnameerror = false;
+  bool isusernameerror = false;
+  bool isemailerror = false;
+  bool ispassworderror = false;
+  bool isprivacyerror = false;
+  bool usernameavailable = true;
+  bool emailavailable = true;
+  String error = '';
+  //validate the form
+  bool validate() {
+    if (nameController.text.isEmpty) {
+      setState(() {
+        isnameerror = true;
+      });
+      return false;
+    }
+    if (usernameController.text.isEmpty) {
+      setState(() {
+        isusernameerror = true;
+      });
+      return false;
+    }
+    if (usernameController.text.length < 4) {
+      setState(() {
+        isusernameerror = true;
+      });
+      return false;
+    }
+    if (!email.hasMatch(emailController.text)) {
+      setState(() {
+        isemailerror = true;
+      });
+      return false;
+    }
+    if (emailController.text.isEmpty) {
+      setState(() {
+        isemailerror = true;
+      });
+      return false;
+    }
+    if (passwordController.text.isEmpty) {
+      setState(() {
+        ispassworderror = true;
+      });
+      return false;
+    }
+    if (!privacy) {
+      setState(() {
+        error = 'Please accept the privacy policy';
+        isprivacyerror = true;
+        iserror = true;
+      });
+      return false;
+    }
+
+    return true;
+  }
+
+  //username availability
+  Future<void> usernameAvailability() async {
+    setState(() {
+      loading = true;
+    });
+    final username = usernameController.text;
+    final response = await Provider.of<Authentication>(context, listen: false)
+        .checkUsername(username)
+        .then((value) => {
+              if (value == 200)
+                {
+                  setState(() {
+                    usernameavailable = true;
+                  })
+                }
+              else
+                {
+                  setState(() {
+                    usernameavailable = false;
+                  })
+                }
+            });
+  }
+
+  //email availability
+  Future<void> emailAvailability() async {
+    setState(() {
+      loading = true;
+    });
+    final email = emailController.text;
+    final response = await Provider.of<Authentication>(context, listen: false)
+        .checkEmail(email)
+        .then((value) => {
+              if (value == 200)
+                {
+                  setState(() {
+                    emailavailable = true;
+                  })
+                }
+              else
+                {
+                  setState(() {
+                    emailavailable = false;
+                  })
+                }
+            });
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    usernameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        height: MediaQuery.of(context).size.height,
+        width: MediaQuery.of(context).size.width,
+        //background image
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: NetworkImage(
+                'https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80'),
+            fit: BoxFit.cover,
+            repeat: ImageRepeat.noRepeat,
+            //darken the image
+            opacity: 0.7,
+            colorFilter: ColorFilter.mode(
+              Colors.black54,
+              BlendMode.darken,
+            ),
+          ),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(
+                height: 20,
+              ),
+              TopBar(
+                title: 'NYOKO',
+                logedIn: false,
+              ),
+              const SizedBox(
+                height: 50,
+              ),
+              headingCustom(
+                title: 'Sign up to Nyoko',
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Row(
+                children: [
+                  textCustom(title: 'Already a member?'),
+                  linkCustom(
+                      title: 'Log In',
+                      onTap: () {
+                        Navigator.of(context).pushReplacementNamed('/login');
+                      }),
+                ],
+              ),
+              iserror ? SizedBox(height: 10) : SizedBox(),
+              iserror
+                  ? errorCustom(title: error, context: context)
+                  : SizedBox(),
+              const SizedBox(
+                height: 20,
+              ),
+              isnameerror
+                  ? inputCustom(
+                      hint: 'Full Name',
+                      controller: nameController,
+                      obscureText: false,
+                      errorText: 'Please enter your name',
+                      keyboardType: TextInputType.name,
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter your name';
+                        }
+                        return null;
+                      },
+                    )
+                  : inputCustom(
+                      hint: 'Full Name',
+                      controller: nameController,
+                      obscureText: false,
+                      keyboardType: TextInputType.name,
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter your name';
+                        }
+                        return null;
+                      },
+                    ),
+              const SizedBox(
+                height: 20,
+              ),
+              isusernameerror
+                  ? inputCustom(
+                      hint: 'Username',
+                      controller: usernameController,
+                      obscureText: false,
+                      errorText: 'Please enter valid username',
+                      keyboardType: TextInputType.name,
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter your username';
+                        }
+                        return null;
+                      },
+                    )
+                  : inputCustom(
+                      hint: 'Username',
+                      controller: usernameController,
+                      obscureText: false,
+                      keyboardType: TextInputType.name,
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter your username';
+                        }
+                        return null;
+                      },
+                    ),
+              const SizedBox(
+                height: 20,
+              ),
+              isemailerror
+                  ? inputCustom(
+                      hint: 'Email',
+                      controller: emailController,
+                      obscureText: false,
+                      errorText: 'Please enter a valid email',
+                      keyboardType: TextInputType.emailAddress,
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter your email';
+                        }
+                        return null;
+                      },
+                    )
+                  : inputCustom(
+                      hint: 'Email',
+                      controller: emailController,
+                      obscureText: false,
+                      keyboardType: TextInputType.emailAddress,
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter your email';
+                        }
+                        return null;
+                      },
+                    ),
+              const SizedBox(
+                height: 20,
+              ),
+              ispassworderror
+                  ? inputCustom(
+                      hint: 'Password',
+                      controller: passwordController,
+                      obscureText: true,
+                      errorText:
+                          'use uppercase,lowercase,numbers and special character',
+                      keyboardType: TextInputType.visiblePassword,
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter your password';
+                        }
+                        return null;
+                      },
+                    )
+                  : inputCustom(
+                      hint: 'Password',
+                      controller: passwordController,
+                      obscureText: true,
+                      keyboardType: TextInputType.visiblePassword,
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter your password';
+                        }
+                        return null;
+                      },
+                    ),
+              const SizedBox(
+                height: 10,
+              ),
+              Row(
+                children: [
+                  checkboxCustom(
+                    text: 'Accept ',
+                    value: privacy,
+                    onChanged: (value) {
+                      setState(() {
+                        privacy = value!;
+                      });
+                    },
+                  ),
+                  linkCustom(
+                    title: 'Privacy Policy',
+                    onTap: () {},
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              loading
+                  ? Center(
+                      child: buttonCustom(
+                        title: 'Please wait...',
+                        onPressed: () {},
+                      ),
+                    )
+                  : buttonCustom(
+                      title: 'Sign Up',
+                      onPressed: () async {
+                        loading = true;
+                        setState(() {
+                          isnameerror = false;
+                          isusernameerror = false;
+                          isemailerror = false;
+                          ispassworderror = false;
+                          iserror = false;
+                        });
+                        var isValid = validate();
+                        if (isValid) {
+                          usernameAvailability().then((value) {
+                            emailAvailability().then((value) {
+                              if (!usernameavailable) {
+                                setState(() {
+                                  loading = false;
+                                  isusernameerror = true;
+                                  error = 'Username already exists';
+                                  iserror = true;
+                                });
+                              } else if (!emailavailable) {
+                                setState(() {
+                                  loading = false;
+                                  isemailerror = true;
+                                  error = 'Email already exists';
+                                  iserror = true;
+                                });
+                              } else {
+                                SignupModel signupModel = SignupModel(
+                                  fullName: nameController.text,
+                                  username: usernameController.text,
+                                  email: emailController.text,
+                                  password: passwordController.text,
+                                );
+                                loading = false;
+                                emailController.clear();
+                                passwordController.clear();
+                                Provider.of<Authentication>(context,
+                                        listen: false)
+                                    .signUp(signupModel)
+                                    .then((value) => {
+                                          if (value == 201)
+                                            {
+                                              Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          MessageScreen(
+                                                            args:
+                                                                ScreenArguments(
+                                                              title:
+                                                                  'Account Created Successfully',
+                                                              message:
+                                                                  'Please check your email to verify your account and login',
+                                                              button: 'Login',
+                                                              route: '/login',
+                                                            ),
+                                                          ))),
+                                            },
+                                          if (value != 201)
+                                            {
+                                              setState(() {
+                                                iserror = true;
+                                                error = 'Something went wrong';
+                                              }),
+                                            },
+                                        });
+                                loading = false;
+                              }
+                            });
+                          });
+                        } else {
+                          loading = false;
+                        }
+                      },
+                    ),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: const BottomBar(currentIndex: 3),
+    );
+  }
+}

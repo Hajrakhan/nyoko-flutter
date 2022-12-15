@@ -1,0 +1,52 @@
+import 'package:flutter/foundation.dart';
+import 'package:nyoko/backend/auth.dart';
+import 'package:nyoko/models/forgotpass.dart';
+import 'package:nyoko/models/login.dart';
+import 'package:nyoko/models/signup.dart';
+
+class Authentication with ChangeNotifier {
+  Future<int> login(LoginModel login) async {
+    int status = await Auth.login(login.email, login.password);
+    await Auth.me();
+    return status;
+  }
+
+  Future<int> signUp(SignupModel signup) async {
+    int status = await Auth.signUp(signup);
+    return status;
+  }
+
+  Future<void> logout() async {
+    await Auth.storage.clear();
+    notifyListeners();
+  }
+
+  bool get isAuth {
+    return Auth.storage.getItem('token') != null;
+  }
+
+  //refresh token
+  Future<int> refreshToken() async {
+    return await Auth.refreshToken();
+  }
+
+  //verify token
+  Future<int> verifyToken() async {
+    return await Auth.verifyToken();
+  }
+
+  //check if username is taken
+  Future<int> checkUsername(String username) async {
+    return await Auth.usernameCheck(username);
+  }
+
+  //check if email is taken
+  Future<int> checkEmail(String email) async {
+    return await Auth.emailCheck(email);
+  }
+
+  //forgot password
+  Future<int> forgotPassword(ForgotPassModel fpassm) async {
+    return await Auth.forgotPassword(fpassm.email);
+  }
+}

@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart';
+import 'package:nyoko/backend/auth.dart';
+import 'package:nyoko/consts.dart';
+import 'package:nyoko/widgets/bootom_bar.dart';
+import 'package:nyoko/widgets/search_bar.dart';
+import 'package:nyoko/widgets/topbar.dart';
+
+class HomeScreen extends StatefulWidget {
+  static const routeName = '/home';
+  const HomeScreen({Key? key}) : super(key: key);
+  @override
+  // ignore: library_private_types_in_public_api
+  _HomeScreenState createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int currentIndex = 0;
+  TextEditingController controller = TextEditingController();
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        backgroundColor: kBackgroundColor,
+        appBar: AppBar(
+          backgroundColor: kBackgroundColor,
+          elevation: 0,
+          title: TopBar(
+            title: 'NYOKO',
+            logedIn: false,
+          ),
+        ),
+        body: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: SingleChildScrollView(
+            child: Column(children: [
+              const SizedBox(
+                height: 30,
+              ),
+              searchBar(
+                context,
+                controller: controller,
+              ),
+            ]),
+          ),
+        ),
+        bottomNavigationBar: BottomBar(currentIndex: currentIndex));
+  }
+}
