@@ -38,10 +38,7 @@ class LoginModel {
   }
 
   factory LoginModel.fromJson(Map<String, dynamic> json) {
-    return LoginModel(
-      token: json['access'],
-      refreshToken: json['refresh'],
-    );
+    return LoginModel(token: json['access'], refreshToken: json['refresh']);
   }
 
   @override

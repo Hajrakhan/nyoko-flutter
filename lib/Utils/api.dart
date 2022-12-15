@@ -6,7 +6,7 @@ import 'package:localstorage/localstorage.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class ApiWrapper {
-  static final String? _baseUrl = 'http://192.168.1.12:8000/api/';
+  static final String? _baseUrl = 'http://192.168.1.8:8000/api/';
   static final String? _version = dotenv.env['API_VERSION'];
 
   static Future<http.Response> get(String path,

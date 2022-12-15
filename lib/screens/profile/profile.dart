@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/profile/widgets/portfolio.dart';
 import 'package:nyoko/screens/profile/widgets/profile.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
@@ -62,10 +63,7 @@ class ProfileScreen extends StatelessWidget {
             Center(
               child: Text('Settings'),
             ),
-            if (isVefiedPhotographer)
-              Center(
-                child: Text('Portfolio'),
-              ),
+            if (isVefiedPhotographer) PotfolioWidget(),
           ],
         ),
       ),

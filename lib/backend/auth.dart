@@ -60,6 +60,7 @@ class Auth {
     );
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
+      data['refresh'] = storage.getItem('refresh');
       final login = LoginModel.fromJson(data);
       storage.setItem('access', login.token);
       return response.statusCode;

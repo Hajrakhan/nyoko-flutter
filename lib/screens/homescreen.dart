@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
+import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
   static const routeName = '/home';
@@ -19,6 +21,23 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    Provider.of<Authentication>(context, listen: false)
+        .verifyToken()
+        .then((value) => {
+              if (value != 200)
+                {
+                  Provider.of<Authentication>(context, listen: false)
+                      .refreshToken()
+                      .then((value) => {
+                            if (value != 200)
+                              {
+                                Provider.of<Authentication>(context,
+                                        listen: false)
+                                    .logout()
+                              }
+                          })
+                }
+            });
   }
 
   @override

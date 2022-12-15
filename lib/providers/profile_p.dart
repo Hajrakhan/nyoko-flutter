@@ -12,7 +12,7 @@ class ProfileP with ChangeNotifier {
   //is verified photographer
   bool isVerifiedPhotographer() {
     LocalStorage storage = LocalStorage('nyoko');
-    if (storage.getItem('profile') != null) {
+    if (storage.getItem('data_verified') != null) {
       print(storage.getItem('data_verified'));
       return true;
     }
