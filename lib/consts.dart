@@ -8,6 +8,8 @@ const Color kBackgroundColor = Color(0xFF000000);
 const Color kBottonBarBackgroundColor = Color(0xFF282828);
 const Color kInputFieldColor = Color(0x2EFFFFFF);
 const Color kAuthButtonColor = Color(0x83FFFFFF);
+const Color kPortfolioButtonColor = Color.fromARGB(125, 87, 87, 87);
+const Color kPortfolioButtonIconColor = Color(0xFF696969);
 // fonts
 const String kFontFamily = 'Lato';
 //regEx

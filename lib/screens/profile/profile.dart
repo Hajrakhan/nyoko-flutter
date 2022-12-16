@@ -2,7 +2,9 @@ import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/profile.dart';
+import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/profile/widgets/edit.dart';
 import 'package:nyoko/screens/profile/widgets/portfolio.dart';
 import 'package:nyoko/screens/profile/widgets/profile.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
@@ -19,7 +21,8 @@ class ProfileScreen extends StatelessWidget {
         Provider.of<ProfileP>(context, listen: false).getProfile();
     bool isVefiedPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
-    print(isVefiedPhotographer);
+
+    Provider.of<Portfolio_P>(context, listen: false).getPortfolioBe();
     return Scaffold(
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
@@ -33,10 +36,10 @@ class ProfileScreen extends StatelessWidget {
         color: kBackgroundColor,
         child: ContainedTabBarView(
           tabs: [
-            Tab(
+            const Tab(
               text: 'Profile',
             ),
-            Tab(
+            const Tab(
               text: 'Edit Profile',
             ),
             if (isVefiedPhotographer)
@@ -60,9 +63,7 @@ class ProfileScreen extends StatelessWidget {
               indicatorSize: TabBarIndicatorSize.label),
           views: [
             ProfileShow(profile: profile),
-            Center(
-              child: Text('Settings'),
-            ),
+            EditProfile(profile: profile),
             if (isVefiedPhotographer) PotfolioWidget(),
           ],
         ),

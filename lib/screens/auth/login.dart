@@ -218,8 +218,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           email: emailController.text,
                           password: passwordController.text,
                         );
-                        emailController.clear();
-                        passwordController.clear();
+
                         Provider.of<Authentication>(context, listen: false)
                             .login(loginModel)
                             .then((value) => {
@@ -230,6 +229,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                     },
                                   if (value == 401)
                                     {
+                                      emailController.clear(),
+                                      passwordController.clear(),
                                       setState(() {
                                         loading = false;
                                         iserr = true;
@@ -238,6 +239,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                     },
                                   if (value == 500)
                                     {
+                                      emailController.clear(),
+                                      passwordController.clear(),
                                       setState(() {
                                         loading = false;
                                         iserr = true;

@@ -26,8 +26,8 @@ class ProfileShow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     bgAndPP(
-                      bgImage: snapshot.data!.coverImage,
-                      ppImage: snapshot.data!.profileImage,
+                      bgImage: snapshot.data!.coverImage ?? '',
+                      ppImage: snapshot.data!.profileImage ?? '',
                     ),
                     const SizedBox(
                       height: 80,
@@ -59,7 +59,7 @@ class ProfileShow extends StatelessWidget {
                     const SizedBox(
                       height: 10,
                     ),
-                    discriptionP(title: snapshot.data!.email),
+                    discriptionP(title: snapshot.data!.email ?? ''),
                     const SizedBox(
                       height: 20,
                     ),

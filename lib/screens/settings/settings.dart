@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/settings/widgets/settingTile.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
@@ -42,7 +44,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     color: Colors.white,
                   ),
                   onTap: () {
-                    Navigator.pushNamed(context, '/account');
+                    Provider.of<ProfileP>(context, listen: false)
+                        .switchProfile()
+                        .then((value) => {
+                              RestartWidget.restartApp(context),
+                            });
                   },
                 ),
               if (isLogedIn)
@@ -104,7 +110,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 title: 'Contact',
                 icon: const Icon(Icons.phone_outlined, color: Colors.white),
                 onTap: () {
-                  Navigator.pushNamed(context, '/contact');
+                  Navigator.pushNamed(context, '/contactUs');
                 },
               ),
               settingTile(

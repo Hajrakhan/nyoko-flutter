@@ -1,22 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/signup.dart';
+import 'package:nyoko/screens/common/contact_us.dart';
+import 'package:nyoko/screens/common/feedback.dart';
+import 'package:nyoko/screens/common/invite.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/consts.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings.dart';
+import 'package:nyoko/screens/settings/account.dart';
 import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/screens/splash.dart';
 import 'package:provider/provider.dart';
 
 Future<void> main() async {
   await dotenv.load(fileName: '.env');
-  runApp(const MyApp());
+  runApp(RestartWidget(child: const MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -27,6 +33,7 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => Authentication()),
         ChangeNotifierProvider(create: (_) => ProfileP()),
+        ChangeNotifierProvider(create: (_) => Portfolio_P()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -69,6 +76,10 @@ class MyApp extends StatelessWidget {
           ForgotPassScreen.routeName: (context) => const ForgotPassScreen(),
           SettingsScreen.routeName: (context) => const SettingsScreen(),
           ProfileScreen.routeName: (context) => ProfileScreen(),
+          AccountScreen.routeName: (context) => const AccountScreen(),
+          ContactUs.routeName: (context) => const ContactUs(),
+          FeedBackScreen.routeName: (context) => const FeedBackScreen(),
+          InviteScreen.routeName: (context) => const InviteScreen(),
         },
       ),
     );

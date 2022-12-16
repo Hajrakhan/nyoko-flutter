@@ -16,7 +16,19 @@ class Profile {
   }
 
   //switch the profile
-  static Future<void> switchProfile(String id) async {
+  static Future<void> switchProfile() async {
     await ApiWrapper.post('/user/switch/role/', isauthenticated: true);
+    if (storage.getItem('role') == 'photographer') {
+      storage.setItem('role', 'user');
+    } else {
+      storage.setItem('role', 'photographer');
+    }
+  }
+
+  //update the profile
+  static Future<int> updateProfile(ProfileModel profile) async {
+    final response = await ApiWrapper.put('/user/profile/',
+        isauthenticated: true, body: profile.toJson());
+    return response.statusCode;
   }
 }

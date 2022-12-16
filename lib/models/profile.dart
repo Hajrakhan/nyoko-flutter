@@ -3,37 +3,37 @@ import 'dart:convert';
 var now = DateTime.now();
 
 class ProfileModel {
-  String username;
+  String? username;
   String firstName;
   String lastName;
   String gender;
-  String profileImage;
-  String coverImage;
+  String? profileImage;
+  String? coverImage;
   String languages;
   DateTime dateBirth;
   String homeLocation;
   String phone;
   String camera;
-  String email;
-  String role;
-  bool dataVerified;
+  String? email;
+  String? role;
+  bool? dataVerified;
   String about;
 
   ProfileModel({
-    required this.username,
+    this.username,
     required this.firstName,
     required this.lastName,
     required this.gender,
-    required this.profileImage,
-    required this.coverImage,
+    this.profileImage,
+    this.coverImage,
     required this.languages,
     required this.dateBirth,
     required this.homeLocation,
     required this.phone,
     required this.camera,
-    required this.email,
-    required this.role,
-    required this.dataVerified,
+    this.email,
+    this.role,
+    this.dataVerified,
     required this.about,
   });
 

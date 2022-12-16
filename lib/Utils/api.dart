@@ -47,6 +47,31 @@ class ApiWrapper {
         headers: headers, body: jsonEncode(body));
   }
 
+  static Future<http.StreamedResponse> multipart(String path,
+      {Map<String, String>? headers,
+      body,
+      bool isauthenticated = false}) async {
+    if (isauthenticated) {
+      final LocalStorage storage = LocalStorage('nyoko');
+      final token = storage.getItem('token');
+      headers = {
+        'Content-Type': 'multipart/form-data',
+        'Authorization': 'Bearer $token',
+        'Connection': 'keep-alive'
+      };
+    } else {
+      headers = {
+        'Content-Type': 'multipart/form-data',
+      };
+    }
+    var request =
+        http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
+    final file = await http.MultipartFile.fromPath('file', body['file']);
+    request.files.add(file);
+    request.headers.addAll(headers);
+    return await request.send();
+  }
+
   static Future<http.Response> put(String path,
       {Map<String, String>? headers,
       body,
@@ -83,5 +108,25 @@ class ApiWrapper {
     }
     return await http.delete(Uri.parse(_baseUrl! + _version! + path),
         headers: headers);
+  }
+
+  static Future<http.Response> patch(String path,
+      {Map<String, String>? headers,
+      body,
+      bool isauthenticated = false}) async {
+    if (isauthenticated) {
+      final LocalStorage storage = LocalStorage('nyoko');
+      final token = storage.getItem('token');
+      headers = {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token'
+      };
+    } else {
+      headers = {
+        'Content-Type': 'application/json',
+      };
+    }
+    return await http.patch(Uri.parse(_baseUrl! + _version! + path),
+        headers: headers, body: body);
   }
 }

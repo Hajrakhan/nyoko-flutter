@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+import 'package:nyoko/consts.dart';
+
+Widget inputFeild({
+  required String hintText,
+  String? initialValue,
+  String? errorText,
+  int? maxLines,
+  bool? enabled,
+  required TextEditingController controller,
+  required TextInputType inputType,
+  required bool obscureText,
+  required Function(String) validator,
+}) {
+  return TextFormField(
+    initialValue: initialValue,
+    controller: controller,
+    maxLines: maxLines,
+    obscureText: obscureText,
+    enabled: enabled,
+    keyboardType: inputType,
+    validator: (value) => validator(value!),
+    autofocus: false,
+    enableSuggestions: true,
+    cursorColor: kSecondaryColor,
+    textInputAction: TextInputAction.next,
+    style: const TextStyle(
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+      fontFamily: kFontFamily,
+      letterSpacing: 1,
+      color: kSecondaryColor,
+      height: 1.2,
+    ),
+    decoration: InputDecoration(
+      //background color of the text field
+      fillColor: kInputFieldColor,
+      filled: true,
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(
+          color: kInputFieldColor,
+        ),
+      ),
+      hintText: hintText,
+      errorText: errorText,
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(
+          color: Colors.red,
+        ),
+      ),
+      hintStyle: const TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        fontFamily: kFontFamily,
+        letterSpacing: 1,
+        color: kSecondaryColor,
+        height: 1.2,
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(
+          color: kInputFieldColor,
+        ),
+      ),
+    ),
+  );
+}

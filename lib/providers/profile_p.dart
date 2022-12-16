@@ -18,4 +18,16 @@ class ProfileP with ChangeNotifier {
     }
     return false;
   }
+
+  //switch the profile
+  Future<void> switchProfile() async {
+    await Profile.switchProfile();
+  }
+
+  //update the profile
+  Future<int> updateProfile(ProfileModel profile) async {
+    int status = await Profile.updateProfile(profile);
+    notifyListeners();
+    return status;
+  }
 }

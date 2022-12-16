@@ -1,0 +1,41 @@
+import 'dart:convert';
+import 'package:flutter/cupertino.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/utils/api.dart';
+
+class Portfolio {
+  //get the portfolio
+  static Future<List<PortfolioModel>> getPortfolio() async {
+    final response =
+        await ApiWrapper.get('/user/portfolio/', isauthenticated: true);
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      final List<PortfolioModel> portfolio = [];
+      for (var i = 0; i < data.length; i++) {
+        portfolio.add(PortfolioModel.fromMap(data[i]));
+      }
+      return portfolio;
+    }
+    return [];
+  }
+
+  //delete the portfolio
+  static Future<int> deletePortfolio(int id) async {
+    var response = await ApiWrapper.delete('/user/portfolio/?id=$id',
+        isauthenticated: true);
+    return response.statusCode;
+  }
+
+  static Future<int> addPortfolio(XFile pf) async {
+    final response = await ApiWrapper.multipart(
+      '/user/portfolio/',
+      isauthenticated: true,
+      body: {
+        'file': pf.path,
+      },
+    );
+    debugPrint(response.statusCode.toString());
+    return response.statusCode;
+  }
+}
