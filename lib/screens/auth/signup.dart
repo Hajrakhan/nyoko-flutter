@@ -439,8 +439,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
           ),
         ),
         bottomNavigationBar: isPhotographer
-            ? AuthBottomBar(currentIndex: 4)
-            : BottomBar(
+            ? const AuthBottomBar(currentIndex: 4)
+            : const BottomBar(
                 currentIndex: 3,
               ));
   }
