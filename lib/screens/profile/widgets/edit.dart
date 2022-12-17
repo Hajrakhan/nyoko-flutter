@@ -11,24 +11,53 @@ import 'package:nyoko/screens/profile/widgets/profilepic.dart';
 import 'package:nyoko/screens/profile/widgets/submit.dart';
 import 'package:provider/provider.dart';
 
-class EditProfile extends StatelessWidget {
+class EditProfile extends StatefulWidget {
   final Future<ProfileModel> profile;
   EditProfile({super.key, required this.profile});
+
+  @override
+  State<EditProfile> createState() => _EditProfileState();
+}
+
+class _EditProfileState extends State<EditProfile> {
   TextEditingController firstName = TextEditingController();
+
   TextEditingController lastName = TextEditingController();
+
   TextEditingController gender = TextEditingController();
+
   TextEditingController homeAdress = TextEditingController();
+
   TextEditingController dobController = TextEditingController();
+
   TextEditingController phoneController = TextEditingController();
+
   TextEditingController languageController = TextEditingController();
+
   TextEditingController bioController = TextEditingController();
+
   TextEditingController cameraController = TextEditingController();
+
   DateTime? selectedDate;
+  @override
+  void dispose() {
+    firstName.dispose();
+    lastName.dispose();
+    gender.dispose();
+    homeAdress.dispose();
+    dobController.dispose();
+    phoneController.dispose();
+    languageController.dispose();
+    bioController.dispose();
+    cameraController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: FutureBuilder<ProfileModel>(
-        future: profile,
+        future: widget.profile,
         builder: (context, snapshot) {
           if (snapshot.hasData) {
             firstName.text = snapshot.data!.firstName;

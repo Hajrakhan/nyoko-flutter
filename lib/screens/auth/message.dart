@@ -41,7 +41,7 @@ class MessageScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               const SizedBox(
-                height: 20,
+                height: 60,
               ),
               TopBar(
                 title: 'NYOKO',

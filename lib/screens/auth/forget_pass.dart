@@ -78,7 +78,7 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               const SizedBox(
-                height: 20,
+                height: 50,
               ),
               TopBar(
                 title: 'NYOKO',

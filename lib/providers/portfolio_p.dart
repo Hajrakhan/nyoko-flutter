@@ -10,7 +10,7 @@ class Portfolio_P with ChangeNotifier {
   bool _isSelected = false;
   late XFile _pf;
   List<PortfolioModel> get getPortfolio {
-    return [..._portfolio];
+    return [..._portfolio.reversed.toList()];
   }
 
   bool get getIsSelected {
@@ -61,9 +61,8 @@ class Portfolio_P with ChangeNotifier {
   }
 
   //add the portfolio
-  Future<void> addPortfolioBe(XFile pf) async {
-    await Portfolio.addPortfolio(pf);
-    addPortfolio(
-        PortfolioModel(id: -1, user: storage.getItem('id'), file: pf.path));
+  Future<int> addPortfolioBe(XFile pf) async {
+    var response = await Portfolio.addPortfolio(pf);
+    return response.statusCode;
   }
 }

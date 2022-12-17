@@ -139,7 +139,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           color: Colors.white),
                       onTap: () {
                         Provider.of<Authentication>(context, listen: false)
-                            .logout();
+                            .logout()
+                            .then((value) => {
+                                  RestartWidget.restartApp(context),
+                                });
                       },
                     )
                   : const SizedBox(),

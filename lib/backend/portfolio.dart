@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
+import 'package:http/src/streamed_response.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/models/portfolio.dart';
 import 'package:nyoko/utils/api.dart';
@@ -27,7 +28,7 @@ class Portfolio {
     return response.statusCode;
   }
 
-  static Future<int> addPortfolio(XFile pf) async {
+  static Future<StreamedResponse> addPortfolio(XFile pf) async {
     final response = await ApiWrapper.multipart(
       '/user/portfolio/',
       isauthenticated: true,
@@ -36,6 +37,6 @@ class Portfolio {
       },
     );
     debugPrint(response.statusCode.toString());
-    return response.statusCode;
+    return response;
   }
 }

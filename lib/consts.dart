@@ -10,6 +10,7 @@ const Color kInputFieldColor = Color(0x2EFFFFFF);
 const Color kAuthButtonColor = Color(0x83FFFFFF);
 const Color kPortfolioButtonColor = Color.fromARGB(125, 87, 87, 87);
 const Color kPortfolioButtonIconColor = Color(0xFF696969);
+const Color kCommonContainerColor = Color(0xFF1A1A1A);
 // fonts
 const String kFontFamily = 'Lato';
 //regEx
@@ -35,6 +36,13 @@ const TextStyle kSubtitleTextStyle = TextStyle(
 );
 
 const TextStyle kBodyTextStyle = TextStyle(
+  fontFamily: kFontFamily,
+  fontSize: 16,
+  fontWeight: FontWeight.w400,
+  color: kSecondaryColor,
+);
+//input field placeholder text style
+const TextStyle kInputFieldTextStyle = TextStyle(
   fontFamily: kFontFamily,
   fontSize: 16,
   fontWeight: FontWeight.w400,

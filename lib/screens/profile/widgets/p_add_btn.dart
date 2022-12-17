@@ -6,16 +6,9 @@ import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
-Widget PortfolioButton(BuildContext context) {
+Widget PortfolioButton(BuildContext context, Function() onPressedbtn) {
   return TextButton(
-    onPressed: () => {
-      //open the image picker
-      ImagePicker().pickImage(source: ImageSource.gallery).then((value) {
-        if (value != null) {
-          Portfolio.addPortfolio(value);
-        }
-      }),
-    },
+    onPressed: onPressedbtn,
     child: Container(
       height: 200,
       width: double.infinity,

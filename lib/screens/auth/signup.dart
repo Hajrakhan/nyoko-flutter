@@ -176,7 +176,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               const SizedBox(
-                height: 20,
+                height: 50,
               ),
               TopBar(
                 title: 'NYOKO',

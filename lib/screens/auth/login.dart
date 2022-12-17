@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/models/login.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
@@ -87,7 +88,7 @@ class _LoginScreenState extends State<LoginScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               const SizedBox(
-                height: 20,
+                height: 50,
               ),
               TopBar(
                 title: 'NYOKO',
@@ -224,8 +225,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             .then((value) => {
                                   if (value == 200)
                                     {
-                                      Navigator.of(context)
-                                          .pushReplacementNamed('/home'),
+                                      RestartWidget.restartApp(context),
                                     },
                                   if (value == 401)
                                     {

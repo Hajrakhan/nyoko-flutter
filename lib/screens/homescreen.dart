@@ -1,4 +1,8 @@
+import 'dart:io';
+
+import 'package:devicelocale/devicelocale.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -55,15 +59,30 @@ class _HomeScreenState extends State<HomeScreen> {
         body: Container(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SingleChildScrollView(
-            child: Column(children: [
-              const SizedBox(
-                height: 30,
-              ),
-              searchBar(
-                context,
-                controller: controller,
-              ),
-            ]),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const SizedBox(
+                    height: 30,
+                  ),
+                  searchBar(
+                    context,
+                    controller: controller,
+                  ),
+                  const SizedBox(
+                    height: 30,
+                  ),
+                  const Text(
+                    'Find a professional  photographer in Qatar',
+                    style: TextStyle(
+                      color: kTextColor,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: kFontFamily,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
+                ]),
           ),
         ),
         bottomNavigationBar: BottomBar(currentIndex: currentIndex));

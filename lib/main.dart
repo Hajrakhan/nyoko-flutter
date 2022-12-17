@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/providers/common_p.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
@@ -34,6 +35,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => Authentication()),
         ChangeNotifierProvider(create: (_) => ProfileP()),
         ChangeNotifierProvider(create: (_) => Portfolio_P()),
+        ChangeNotifierProvider(create: (_) => Common_P()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

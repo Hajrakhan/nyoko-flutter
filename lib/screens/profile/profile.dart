@@ -21,7 +21,6 @@ class ProfileScreen extends StatelessWidget {
         Provider.of<ProfileP>(context, listen: false).getProfile();
     bool isVefiedPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
-
     Provider.of<Portfolio_P>(context, listen: false).getPortfolioBe();
     return Scaffold(
       appBar: AppBar(

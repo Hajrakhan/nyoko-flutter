@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
@@ -35,18 +36,39 @@ class _PortfolioElementState extends State<PortfolioElement> {
       },
       child: Stack(
         children: [
-          Container(
-            height: 300,
-            width: 350,
-            decoration: BoxDecoration(
-              color: kPortfolioButtonColor,
-              borderRadius: BorderRadius.circular(20),
-              image: DecorationImage(
-                image: NetworkImage(
-                  widget.url,
+          CachedNetworkImage(
+            imageUrl: widget.url,
+            imageBuilder: (context, imageProvider) => Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                image: DecorationImage(
+                  image: imageProvider,
+                  fit: BoxFit.cover,
+                  opacity: is_selected ? 0.5 : 1,
                 ),
-                opacity: is_selected ? 0.5 : 1,
-                fit: BoxFit.cover,
+              ),
+            ),
+            placeholder: (context, url) => Shimmer.fromColors(
+              baseColor: Colors.black,
+              highlightColor: Colors.grey,
+              child: Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  color: Colors.white,
+                ),
+              ),
+            ),
+            errorWidget: (context, url, error) => Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: Colors.grey[300],
+              ),
+              child: const Center(
+                child: Icon(
+                  Icons.error,
+                  color: kPrimaryColor,
+                ),
               ),
             ),
           ),
@@ -81,9 +103,15 @@ class _PortfolioElementState extends State<PortfolioElement> {
                               }),
                               Provider.of<Portfolio_P>(context, listen: false)
                                   .deletePortfolio(
-                                //convert to int
-                                int.parse(widget.id),
-                              )
+                                    //convert to int
+                                    int.parse(widget.id),
+                                  )
+                                  .then((value) => {
+                                        setState(() {
+                                          is_loading = false;
+                                          is_selected = false;
+                                        }),
+                                      })
                             },
                           ),
                   ),
