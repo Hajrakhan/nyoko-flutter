@@ -31,119 +31,123 @@ class _InviteScreenState extends State<InviteScreen> {
 
   @override
   Widget build(BuildContext context) {
+    var isPhotographerbar =
+        Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              headingCommon('Spread the word'),
-              const SizedBox(height: 20),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-                decoration: BoxDecoration(
-                  color: kCommonContainerColor,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Column(
-                  children: [
-                    inputFeildCommon(
-                      hintText: 'Email',
-                      controller: _emailController,
-                      inputType: TextInputType.emailAddress,
-                      obscureText: false,
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 10),
-                    const SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        cancelBtnCommon(text: 'Cnacel', onPressed: (() => {})),
-                        isLoading
-                            ? submitBtnCommon(
-                                text: 'Submitting..', onPressed: (() => {}))
-                            : submitBtnCommon(
-                                text: 'Submit',
-                                onPressed: () {
-                                  isLoading = true;
-                                  if (_emailController.text.isNotEmpty) {
-                                    Provider.of<Common_P>(context,
-                                            listen: false)
-                                        .sendInvite(InviteModel(
-                                            email: _emailController.text))
-                                        .then((value) => {
-                                              if (value == 201)
-                                                {
-                                                  Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              MessageScreen(
-                                                                args:
-                                                                    ScreenArguments(
-                                                                  title:
-                                                                      'Invitation sent',
-                                                                  message:
-                                                                      'Invitation sent successfully',
-                                                                  button:
-                                                                      'Home',
-                                                                  route:
-                                                                      '/home',
-                                                                ),
-                                                              )))
-                                                }
-                                              else
-                                                {
-                                                  Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              MessageScreen(
-                                                                args:
-                                                                    ScreenArguments(
-                                                                  title:
-                                                                      'Invitation failed',
-                                                                  message:
-                                                                      'Invitation failed, please try again',
-                                                                  button:
-                                                                      'Try again',
-                                                                  route:
-                                                                      '/invite',
-                                                                ),
-                                                              )))
-                                                }
-                                            });
-                                  }
-                                }),
-                      ],
-                    )
-                  ],
-                ),
-              ),
-            ],
+        appBar: AppBar(
+          backgroundColor: kBackgroundColor,
+          elevation: 0,
+          title: TopBar(
+            title: 'NYOKO',
+            logedIn: false,
           ),
         ),
-      ),
-      bottomNavigationBar: const BottomBar(
-        currentIndex: 3,
-      ),
-    );
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                headingCommon('Spread the word'),
+                const SizedBox(height: 20),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                  decoration: BoxDecoration(
+                    color: kCommonContainerColor,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Column(
+                    children: [
+                      inputFeildCommon(
+                        hintText: 'Email',
+                        controller: _emailController,
+                        inputType: TextInputType.emailAddress,
+                        obscureText: false,
+                        validator: (value) {
+                          if (value.isEmpty) {
+                            return 'Please enter your email';
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 10),
+                      const SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          cancelBtnCommon(
+                              text: 'Cnacel', onPressed: (() => {})),
+                          isLoading
+                              ? submitBtnCommon(
+                                  text: 'Submitting..', onPressed: (() => {}))
+                              : submitBtnCommon(
+                                  text: 'Submit',
+                                  onPressed: () {
+                                    isLoading = true;
+                                    if (_emailController.text.isNotEmpty) {
+                                      Provider.of<Common_P>(context,
+                                              listen: false)
+                                          .sendInvite(InviteModel(
+                                              email: _emailController.text))
+                                          .then((value) => {
+                                                if (value == 201)
+                                                  {
+                                                    Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                            builder: (context) =>
+                                                                MessageScreen(
+                                                                  args:
+                                                                      ScreenArguments(
+                                                                    title:
+                                                                        'Invitation sent',
+                                                                    message:
+                                                                        'Invitation sent successfully',
+                                                                    button:
+                                                                        'Home',
+                                                                    route:
+                                                                        '/home',
+                                                                  ),
+                                                                )))
+                                                  }
+                                                else
+                                                  {
+                                                    Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                            builder: (context) =>
+                                                                MessageScreen(
+                                                                  args:
+                                                                      ScreenArguments(
+                                                                    title:
+                                                                        'Invitation failed',
+                                                                    message:
+                                                                        'Invitation failed, please try again',
+                                                                    button:
+                                                                        'Try again',
+                                                                    route:
+                                                                        '/invite',
+                                                                  ),
+                                                                )))
+                                                  }
+                                              });
+                                    }
+                                  }),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        bottomNavigationBar: isPhotographer
+            ? AuthBottomBar(currentIndex: 4)
+            : BottomBar(
+                currentIndex: 3,
+              ));
   }
 }

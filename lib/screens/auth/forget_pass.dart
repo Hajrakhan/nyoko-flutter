@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/models/forgotpass.dart';
 import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/auth/widgets/error.dart';
@@ -52,151 +53,156 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
 
   @override
   Widget build(BuildContext context) {
+    bool isPhotographer =
+        Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      body: Container(
-        height: MediaQuery.of(context).size.height,
-        width: MediaQuery.of(context).size.width,
-        //background image
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: NetworkImage(
-                'https://images.unsplash.com/photo-1588001832198-c15cff59b078?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80'),
-            fit: BoxFit.cover,
-            repeat: ImageRepeat.noRepeat,
-            //darken the image
-            opacity: 0.7,
-            colorFilter: ColorFilter.mode(
-              Colors.black54,
-              BlendMode.darken,
+        body: Container(
+          height: MediaQuery.of(context).size.height,
+          width: MediaQuery.of(context).size.width,
+          //background image
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: NetworkImage(
+                  'https://images.unsplash.com/photo-1588001832198-c15cff59b078?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80'),
+              fit: BoxFit.cover,
+              repeat: ImageRepeat.noRepeat,
+              //darken the image
+              opacity: 0.7,
+              colorFilter: ColorFilter.mode(
+                Colors.black54,
+                BlendMode.darken,
+              ),
+            ),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                const SizedBox(
+                  height: 50,
+                ),
+                TopBar(
+                  title: 'NYOKO',
+                  logedIn: false,
+                ),
+                const SizedBox(
+                  height: 50,
+                ),
+                headingCustom(
+                  title: 'Forgot Password',
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                textCustom(
+                  maxLines: 2,
+                  title:
+                      'Enter your email address and we will send you a link to reset your password',
+                ),
+                iserr ? const SizedBox(height: 10) : const SizedBox(),
+                iserr
+                    ? errorCustom(title: error, context: context)
+                    : const SizedBox(),
+                const SizedBox(
+                  height: 20,
+                ),
+                isemailerr
+                    ? inputCustom(
+                        hint: 'Email address',
+                        controller: emailController,
+                        obscureText: false,
+                        keyboardType: TextInputType.emailAddress,
+                        errorText: 'Please enter valid email',
+                        validator: (value) {
+                          if (value!.isEmpty) {
+                            emailController.text = 'Please enter your email';
+                          }
+                          return null;
+                        },
+                      )
+                    : inputCustom(
+                        hint: 'Email address',
+                        controller: emailController,
+                        obscureText: false,
+                        keyboardType: TextInputType.emailAddress,
+                        validator: (value) {
+                          if (value!.isEmpty) {
+                            emailController.text = 'Please enter your email';
+                          }
+                          return null;
+                        },
+                      ),
+                const SizedBox(
+                  height: 20,
+                ),
+                loading
+                    ? Center(
+                        child: Center(
+                          child: buttonCustom(
+                            title: 'Please wait...',
+                            onPressed: () {},
+                          ),
+                        ),
+                      )
+                    : buttonCustom(
+                        title: 'Send',
+                        onPressed: () {
+                          setState(() {
+                            loading = true;
+                          });
+                          //validate the form
+                          bool valid = validate();
+                          if (!valid) {
+                            return;
+                          }
+                          //close the keyboard
+                          FocusScope.of(context).unfocus();
+                          ForgotPassModel forgotPassModel = ForgotPassModel(
+                            email: emailController.text,
+                          );
+                          Provider.of<Authentication>(context, listen: false)
+                              .forgotPassword(forgotPassModel)
+                              .then((value) => {
+                                    if (value == 204)
+                                      {
+                                        setState(() {
+                                          loading = false;
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      MessageScreen(
+                                                        args: ScreenArguments(
+                                                            title:
+                                                                'Password reset link sent',
+                                                            message:
+                                                                'Please check your email for a link to reset your password. If it doesn’t appear within a few minutes, check your spam folder.',
+                                                            button: 'Home',
+                                                            route: '/home'),
+                                                      )));
+                                        }),
+                                      }
+                                    else
+                                      {
+                                        setState(() {
+                                          loading = false;
+                                          iserr = true;
+                                          error = 'Email not found';
+                                        }),
+                                      }
+                                  });
+                        },
+                      ),
+              ],
             ),
           ),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              const SizedBox(
-                height: 50,
-              ),
-              TopBar(
-                title: 'NYOKO',
-                logedIn: false,
-              ),
-              const SizedBox(
-                height: 50,
-              ),
-              headingCustom(
-                title: 'Forgot Password',
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              textCustom(
-                maxLines: 2,
-                title:
-                    'Enter your email address and we will send you a link to reset your password',
-              ),
-              iserr ? const SizedBox(height: 10) : const SizedBox(),
-              iserr
-                  ? errorCustom(title: error, context: context)
-                  : const SizedBox(),
-              const SizedBox(
-                height: 20,
-              ),
-              isemailerr
-                  ? inputCustom(
-                      hint: 'Email address',
-                      controller: emailController,
-                      obscureText: false,
-                      keyboardType: TextInputType.emailAddress,
-                      errorText: 'Please enter valid email',
-                      validator: (value) {
-                        if (value!.isEmpty) {
-                          emailController.text = 'Please enter your email';
-                        }
-                        return null;
-                      },
-                    )
-                  : inputCustom(
-                      hint: 'Email address',
-                      controller: emailController,
-                      obscureText: false,
-                      keyboardType: TextInputType.emailAddress,
-                      validator: (value) {
-                        if (value!.isEmpty) {
-                          emailController.text = 'Please enter your email';
-                        }
-                        return null;
-                      },
-                    ),
-              const SizedBox(
-                height: 20,
-              ),
-              loading
-                  ? Center(
-                      child: Center(
-                        child: buttonCustom(
-                          title: 'Please wait...',
-                          onPressed: () {},
-                        ),
-                      ),
-                    )
-                  : buttonCustom(
-                      title: 'Send',
-                      onPressed: () {
-                        setState(() {
-                          loading = true;
-                        });
-                        //validate the form
-                        bool valid = validate();
-                        if (!valid) {
-                          return;
-                        }
-                        //close the keyboard
-                        FocusScope.of(context).unfocus();
-                        ForgotPassModel forgotPassModel = ForgotPassModel(
-                          email: emailController.text,
-                        );
-                        Provider.of<Authentication>(context, listen: false)
-                            .forgotPassword(forgotPassModel)
-                            .then((value) => {
-                                  if (value == 204)
-                                    {
-                                      setState(() {
-                                        loading = false;
-                                        Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    MessageScreen(
-                                                      args: ScreenArguments(
-                                                          title:
-                                                              'Password reset link sent',
-                                                          message:
-                                                              'Please check your email for a link to reset your password. If it doesn’t appear within a few minutes, check your spam folder.',
-                                                          button: 'Home',
-                                                          route: '/home'),
-                                                    )));
-                                      }),
-                                    }
-                                  else
-                                    {
-                                      setState(() {
-                                        loading = false;
-                                        iserr = true;
-                                        error = 'Email not found';
-                                      }),
-                                    }
-                                });
-                      },
-                    ),
-            ],
-          ),
-        ),
-      ),
-      bottomNavigationBar: const BottomBar(currentIndex: 1),
-    );
+        bottomNavigationBar: isPhotographer
+            ? AuthBottomBar(currentIndex: 4)
+            : BottomBar(
+                currentIndex: 3,
+              ));
   }
 }

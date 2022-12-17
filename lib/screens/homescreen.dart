@@ -1,11 +1,9 @@
 import 'dart:io';
-
-import 'package:devicelocale/devicelocale.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
@@ -46,6 +44,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    bool isPhotographer =
+        Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
         backgroundColor: kBackgroundColor,
         appBar: AppBar(
@@ -85,6 +85,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 ]),
           ),
         ),
-        bottomNavigationBar: BottomBar(currentIndex: currentIndex));
+        bottomNavigationBar: isPhotographer
+            ? AuthBottomBar(currentIndex: currentIndex)
+            : BottomBar(
+                currentIndex: currentIndex,
+              ));
   }
 }

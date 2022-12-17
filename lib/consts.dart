@@ -55,6 +55,8 @@ const String inboxIcon = 'assets/icons/inbox.svg';
 const String helpIcon = 'assets/icons/help.svg';
 const String profileIcon = 'assets/icons/profile.svg';
 const String settingsIcon = 'assets/icons/settings.svg';
+const String dashboardIcon = 'assets/icons/dashboard.svg';
+const String packagesIcon = 'assets/icons/packages.svg';
 
 // Topbar Icons
 const String notificationsIcon = 'assets/icons/notifications.svg';

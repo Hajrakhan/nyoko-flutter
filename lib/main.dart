@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/common_p.dart';
@@ -11,23 +12,24 @@ import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
+import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/consts.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/profile/profile.dart';
-import 'package:nyoko/screens/settings.dart';
 import 'package:nyoko/screens/settings/account.dart';
 import 'package:nyoko/screens/settings/settings.dart';
-import 'package:nyoko/screens/splash.dart';
 import 'package:provider/provider.dart';
 
 Future<void> main() async {
   await dotenv.load(fileName: '.env');
-  runApp(RestartWidget(child: const MyApp()));
+  runApp(RestartWidget(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  MyApp({super.key});
+  LocalStorage storage = LocalStorage('nyoko');
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -69,11 +71,14 @@ class MyApp extends StatelessWidget {
                 .headline6,
           ),
         ),
-        home: const HomeScreen(),
+        home: storage.getItem('data_verified') != null &&
+                storage.getItem('role') != 'photographer'
+            ? const HomeScreen()
+            : const DashboardScreen(),
         routes: {
           HomeScreen.routeName: (context) => const HomeScreen(),
           LoginScreen.routeName: (context) => const LoginScreen(),
-          SetingsScreen.routeName: (context) => const SetingsScreen(),
+          SettingsScreen.routeName: (context) => const SettingsScreen(),
           SignUpScreen.routeName: (context) => const SignUpScreen(),
           ForgotPassScreen.routeName: (context) => const ForgotPassScreen(),
           SettingsScreen.routeName: (context) => const SettingsScreen(),
@@ -82,6 +87,8 @@ class MyApp extends StatelessWidget {
           ContactUs.routeName: (context) => const ContactUs(),
           FeedBackScreen.routeName: (context) => const FeedBackScreen(),
           InviteScreen.routeName: (context) => const InviteScreen(),
+          DashboardScreen.routeName: (context) => const DashboardScreen(),
+          PackagesScreen.routeName: (context) => const PackagesScreen(),
         },
       ),
     );
