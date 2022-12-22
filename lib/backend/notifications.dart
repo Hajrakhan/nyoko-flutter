@@ -1,0 +1,31 @@
+import 'dart:convert';
+
+import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/models/notification.dart';
+import 'package:web_socket_channel/io.dart';
+
+class Notifications {
+  //get all notifications
+  Future<List<NotificationModel>> getNotifications() async {
+    final response =
+        await ApiWrapper.get('/notification/', isauthenticated: true);
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      final List<NotificationModel> notifications = [];
+      for (var i = 0; i < data.length; i++) {
+        notifications.add(NotificationModel.fromMap(data[i]));
+      }
+
+      return notifications;
+    } else {
+      return [];
+    }
+  }
+
+  //get new notifications websocket
+  Future<IOWebSocketChannel> getNewNotifications() async {
+    Future<IOWebSocketChannel> channel =
+        WebSocketWrapper.connect('/ws/notifications/');
+    return channel;
+  }
+}

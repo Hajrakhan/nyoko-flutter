@@ -1,0 +1,24 @@
+import 'package:flutter/foundation.dart';
+import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/models/user.dart';
+
+class UserP extends ChangeNotifier {
+  UserModel _user = UserModel();
+  UserModel get user => _user;
+  void setUser(UserModel user) {
+    _user = user;
+    notifyListeners();
+  }
+
+  void clearUser() {
+    _user = UserModel();
+    notifyListeners();
+  }
+
+  //get user data by id
+  Future<UserModel> getUserData(int id) async {
+    var response = await UserData().getUserData(id);
+    //return data
+    return UserModel.fromJson(response);
+  }
+}

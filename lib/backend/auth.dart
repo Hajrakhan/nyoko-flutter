@@ -29,18 +29,18 @@ class Auth {
   //sign up
   static Future<int> signUp(SignupModel signup) async {
     final name = signup.fullName.split(' ');
-    String first_name = name[0];
-    String last_name = name[1];
+    String firstName = name[0];
+    String lastName = name[1];
     if (name.length > 2) {
       for (int i = 2; i < name.length; i++) {
-        last_name += ' ${name[i]}';
+        lastName += ' ${name[i]}';
       }
     }
     final response = await ApiWrapper.post(
       '/auth/users/',
       body: {
-        'first_name': first_name,
-        'last_name': last_name,
+        'first_name': firstName,
+        'last_name': lastName,
         'username': signup.username,
         'email': signup.email,
         'password': signup.password,

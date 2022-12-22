@@ -5,6 +5,8 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
+import 'package:nyoko/widgets/createpackagebtn.dart';
+import 'package:nyoko/widgets/photoshoots/package.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -24,24 +26,39 @@ class _PackagesScreenState extends State<PackagesScreen> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
         appBar: AppBar(
-          title: AppBar(
-            backgroundColor: kBackgroundColor,
-            elevation: 0,
-            title: TopBar(
-              title: 'NYOKO',
-              logedIn: false,
-            ),
+          backgroundColor: kBackgroundColor,
+          elevation: 0,
+          title: TopBar(
+            title: 'NYOKO',
+            logedIn: false,
           ),
         ),
-        body: Container(
-          child: Center(
-            child: Text('Dashboard'),
+        body: SingleChildScrollView(
+            child: Container(
+          margin: EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              createpkgButton(context, () {}),
+              const SizedBox(
+                height: 20,
+              ),
+              packageCard(
+                title: 'Wedding Package',
+                price: '1000',
+                category: 'Wedding',
+                image: 'https://picsum.photos/250?image=9',
+                location: 'Doha, Qatar',
+                onPressed: () {},
+              ),
+            ],
           ),
-        ),
+        )),
         bottomNavigationBar: isPhotographer
-            ? AuthBottomBar(currentIndex: currentIndex)
+            ? AuthBottomBar(currentIndex: 1)
             : BottomBar(
-                currentIndex: currentIndex,
+                currentIndex: 1,
               ));
   }
 }

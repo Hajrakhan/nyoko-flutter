@@ -1,0 +1,128 @@
+import 'package:flutter/material.dart';
+import 'package:nyoko/consts.dart';
+import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/common/widgets/buttons.dart';
+import 'package:nyoko/screens/common/widgets/heading.dart';
+import 'package:nyoko/screens/chat/widgets/dropDown.dart';
+import 'package:nyoko/widgets/bootom_bar.dart';
+import 'package:nyoko/widgets/topbar.dart';
+import 'package:provider/provider.dart';
+
+class ChangeCurrency extends StatefulWidget {
+  static const routeName = '/change_currency';
+  const ChangeCurrency({super.key});
+
+  @override
+  State<ChangeCurrency> createState() => _ChangeCurrencyState();
+}
+
+class _ChangeCurrencyState extends State<ChangeCurrency> {
+  String? selectedValue = "USD";
+  final _dropdownFormKey = GlobalKey<FormState>();
+  List<DropdownMenuItem<String>>? dropdownItems = [
+    const DropdownMenuItem(
+      value: "USD",
+      child: Text("USD"),
+    ),
+    const DropdownMenuItem(
+      value: "EUR",
+      child: Text("EUR"),
+    ),
+    const DropdownMenuItem(
+      value: "QAR",
+      child: Text("QAR"),
+    ),
+  ];
+  int currentIndex = 0;
+  @override
+  Widget build(BuildContext context) {
+    bool isPhotographer =
+        Provider.of<ProfileP>(context).isVerifiedPhotographer();
+    return Scaffold(
+        appBar: AppBar(
+          backgroundColor: kBackgroundColor,
+          elevation: 0,
+          title: TopBar(
+            title: 'NYOKO',
+            logedIn: false,
+          ),
+        ),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                headingCommon('Change Currency'),
+                const SizedBox(height: 20),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                  decoration: BoxDecoration(
+                    color: kCommonContainerColor,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Column(
+                    children: [
+                      DropdownButtonFormField(
+                          icon: const Icon(
+                            Icons.arrow_drop_down,
+                            color: Colors.white,
+                          ),
+                          decoration: InputDecoration(
+                            enabledBorder: OutlineInputBorder(
+                              borderSide: const BorderSide(
+                                  color: Colors.black, width: 2),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            border: OutlineInputBorder(
+                              borderSide: const BorderSide(
+                                  color: Colors.black, width: 2),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            filled: true,
+                            fillColor: Colors.black38,
+                          ),
+                          validator: (value) =>
+                              value == null ? "Select a Currency" : null,
+                          dropdownColor: Colors.black,
+                          value: selectedValue,
+                          onChanged: (String? newValue) {
+                            setState(() {
+                              selectedValue = newValue!;
+                            });
+                          },
+                          items: dropdownItems),
+                      const SizedBox(height: 20),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          cancelBtnCommon(
+                              text: 'Cancel',
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              }),
+                          submitBtnCommon(
+                              text: 'Update',
+                              onPressed: () {
+                                if (_dropdownFormKey.currentState!.validate()) {
+                                  print(selectedValue);
+                                }
+                              }),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        bottomNavigationBar: isPhotographer
+            ? const AuthBottomBar(currentIndex: 4)
+            : const BottomBar(
+                currentIndex: 4,
+              ));
+  }
+}

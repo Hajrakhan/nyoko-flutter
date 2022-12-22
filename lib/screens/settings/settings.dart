@@ -154,9 +154,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ),
         bottomNavigationBar: isPhotographer
-            ? AuthBottomBar(currentIndex: currentIndex)
+            ? AuthBottomBar(currentIndex: isLogedIn ? 4 : 3)
             : BottomBar(
-                currentIndex: currentIndex,
+                currentIndex: 4,
               ));
   }
 }

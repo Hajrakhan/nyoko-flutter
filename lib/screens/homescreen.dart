@@ -1,9 +1,10 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_google_places/flutter_google_places.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
@@ -19,6 +20,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int currentIndex = 0;
+
   TextEditingController controller = TextEditingController();
   @override
   void initState() {
@@ -37,15 +39,39 @@ class _HomeScreenState extends State<HomeScreen> {
                                         listen: false)
                                     .logout()
                               }
+                            else
+                              {
+                                Provider.of<Authentication>(context,
+                                        listen: false)
+                                    .logout()
+                              }
                           })
                 }
             });
+    Provider.of<NotificationProvider>(context, listen: false)
+        .getNewNotifications();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    //if role is photographer then navigate to photographer home screen
+    bool ispr =
+        Provider.of<ProfileP>(context, listen: false).isVerifiedPhotographer();
+    if (ispr) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Navigator.pushReplacement(context,
+            MaterialPageRoute(builder: (context) => const DashboardScreen()));
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
+    bool isloggedIn = Provider.of<Authentication>(context).isAuth;
+
     return Scaffold(
         backgroundColor: kBackgroundColor,
         appBar: AppBar(
@@ -81,14 +107,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       fontFamily: kFontFamily,
                       letterSpacing: 1.2,
                     ),
+                    textAlign: TextAlign.center,
                   ),
                 ]),
           ),
         ),
-        bottomNavigationBar: isPhotographer
-            ? AuthBottomBar(currentIndex: currentIndex)
+        bottomNavigationBar: isPhotographer && isloggedIn
+            ? AuthBottomBar(currentIndex: 0)
             : BottomBar(
-                currentIndex: currentIndex,
+                currentIndex: 0,
               ));
   }
 }

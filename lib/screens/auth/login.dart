@@ -269,7 +269,7 @@ class _LoginScreenState extends State<LoginScreen> {
         bottomNavigationBar: isPhotographer
             ? const AuthBottomBar(currentIndex: 4)
             : const BottomBar(
-                currentIndex: 3,
+                currentIndex: 4,
               ));
   }
 }

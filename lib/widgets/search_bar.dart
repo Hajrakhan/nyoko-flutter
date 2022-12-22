@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
+import 'package:flutter_google_places/flutter_google_places.dart';
 
 Widget searchBar(
   BuildContext context, {
@@ -44,18 +45,6 @@ Widget searchBar(
         child: Icon(
           Icons.search,
           color: kSecondaryColor,
-        ),
-      ),
-      suffixIcon: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        child: IconButton(
-          icon: const Icon(
-            Icons.calendar_month_rounded,
-            color: kSecondaryColor,
-          ),
-          onPressed: () {
-            controller.clear();
-          },
         ),
       ),
       border: OutlineInputBorder(

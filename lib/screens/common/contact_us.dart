@@ -217,7 +217,7 @@ class _ContactUsState extends State<ContactUs> {
         bottomNavigationBar: isPhotographer
             ? const AuthBottomBar(currentIndex: 4)
             : const BottomBar(
-                currentIndex: 3,
+                currentIndex: 4,
               ));
   }
 }

@@ -1,6 +1,10 @@
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
+import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/utils/api.dart';
 import 'package:localstorage/localstorage.dart';
+// ignore: depend_on_referenced_packages
+import 'package:timezone/timezone.dart';
 
 //refresh the token
 Future<void> refreshToken() async {
@@ -77,8 +81,8 @@ String monthName(int month) {
 }
 
 //time ago
-String timeAgo(DateTime date) {
-  final difference = DateTime.now().difference(date);
+String timeAgo(DateTime? date) {
+  final difference = DateTime.now().difference(date!);
   if (difference.inDays > 365) {
     final years = (difference.inDays / 365).floor();
     return '$years year${years > 1 ? 's' : ''} ago';
@@ -102,4 +106,30 @@ String timeAgo(DateTime date) {
 String priceFormatter(int price) {
   final formatter = NumberFormat('#,###');
   return formatter.format(price);
+}
+
+void sendPushNotification(NotificationModel notification) async {
+  final notificationPush = FlutterLocalNotificationsPlugin();
+  final Location location = getLocation('Asia/Karachi');
+  final TZDateTime dateTime = TZDateTime.now(location);
+  notificationPush.show(
+    notification.id,
+    notification.title,
+    notification.description,
+    const NotificationDetails(
+      android: AndroidNotificationDetails(
+        'channel id',
+        'channel name',
+        largeIcon: DrawableResourceAndroidBitmap('app_icon'),
+        importance: Importance.max,
+        priority: Priority.high,
+        ongoing: false,
+        autoCancel: false,
+        playSound: true,
+        enableVibration: true,
+        icon: 'app_icon',
+        styleInformation: BigTextStyleInformation(''),
+      ),
+    ),
+  );
 }

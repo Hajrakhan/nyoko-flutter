@@ -1,10 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/backend/portfolio.dart';
 import 'package:nyoko/consts.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:nyoko/providers/portfolio_p.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'package:provider/provider.dart';
 
 Widget PortfolioButton(BuildContext context, Function() onPressedbtn) {
   return TextButton(

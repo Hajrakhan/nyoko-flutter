@@ -147,7 +147,7 @@ class _InviteScreenState extends State<InviteScreen> {
         bottomNavigationBar: isPhotographer
             ? const AuthBottomBar(currentIndex: 4)
             : const BottomBar(
-                currentIndex: 3,
+                currentIndex: 4,
               ));
   }
 }

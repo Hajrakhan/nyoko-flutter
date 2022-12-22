@@ -219,7 +219,7 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
         bottomNavigationBar: isPhotographerbar
             ? AuthBottomBar(currentIndex: 4)
             : BottomBar(
-                currentIndex: 3,
+                currentIndex: 4,
               ));
   }
 }

@@ -52,6 +52,8 @@ class BottomBar extends StatelessWidget {
                                 )))
                   }
                 else if (value == 3 && currentIndex != 3)
+                  {Navigator.popAndPushNamed(context, '/notifications')}
+                else if (value == 4 && currentIndex != 4)
                   {Navigator.popAndPushNamed(context, '/settings')}
               }
           }),
@@ -78,16 +80,27 @@ class BottomBar extends StatelessWidget {
         BottomNavigationBarItem(
           backgroundColor: currentIndex == 2 ? kPrimaryColor : kSecondaryColor,
           icon: SvgPicture.asset(
-            inboxIcon,
+            exploreIcon,
+            width: 30,
+            height: 30,
             color: currentIndex == 2 ? kHighlightColor : kSecondaryColor,
           ),
           label: '',
+          tooltip: 'Explore',
         ),
         BottomNavigationBarItem(
           backgroundColor: currentIndex == 3 ? kPrimaryColor : kSecondaryColor,
           icon: SvgPicture.asset(
-            settingsIcon,
+            inboxIcon,
             color: currentIndex == 3 ? kHighlightColor : kSecondaryColor,
+          ),
+          label: '',
+        ),
+        BottomNavigationBarItem(
+          backgroundColor: currentIndex == 4 ? kPrimaryColor : kSecondaryColor,
+          icon: SvgPicture.asset(
+            settingsIcon,
+            color: currentIndex == 4 ? kHighlightColor : kSecondaryColor,
           ),
           label: '',
         ),
@@ -124,13 +137,13 @@ class AuthBottomBar extends StatelessWidget {
             if (value != currentIndex)
               {
                 if (value == 0 && currentIndex != 0)
-                  {Navigator.popAndPushNamed(context, '/home')}
+                  {Navigator.popAndPushNamed(context, '/dashboard')}
                 else if (value == 1 && currentIndex != 1)
                   {Navigator.popAndPushNamed(context, '/packages')}
                 else if (value == 2 && currentIndex != 2)
                   {Navigator.popAndPushNamed(context, '/photoshoots')}
                 else if (value == 3 && currentIndex != 3)
-                  {Navigator.popAndPushNamed(context, '/inbox')}
+                  {Navigator.popAndPushNamed(context, '/notifications')}
                 else if (value == 4 && currentIndex != 4)
                   {Navigator.popAndPushNamed(context, '/settings')}
               }
