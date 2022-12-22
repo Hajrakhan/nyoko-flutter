@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
+import 'package:readmore/readmore.dart';
 
 class MessageTile extends StatelessWidget {
   final String message;
@@ -60,11 +61,17 @@ class MessageTile extends StatelessWidget {
               crossAxisAlignment:
                   isMe ? CrossAxisAlignment.start : CrossAxisAlignment.end,
               children: [
-                Text(
-                  message,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
+                Container(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.of(context).size.width * 0.6,
+                  ),
+                  child: Text(
+                    message,
+                    softWrap: true,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 5),
