@@ -10,6 +10,7 @@ import 'package:nyoko/providers/common_p.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
 import 'package:nyoko/screens/account/change_email.dart';
 import 'package:nyoko/screens/account/change_password.dart';
@@ -21,6 +22,8 @@ import 'package:nyoko/screens/account/storage.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/signup.dart';
+import 'package:nyoko/screens/bookings/photographer.dart';
+import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
@@ -97,6 +100,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => BookingP()),
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
         ChangeNotifierProvider(create: (_) => ChatProvider()),
+        ChangeNotifierProvider(create: (_) => SearchP()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -146,6 +150,28 @@ class MyApp extends StatelessWidget {
             }
           },
         ),
+        onGenerateRoute: (settings) {
+          if (settings.name == SearcedScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (context, animation, secondaryAnimation) =>
+                  SearcedScreen(
+                settings.arguments as String,
+              ),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return //slide side
+                    SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(1, 0),
+                    end: Offset.zero,
+                  ).animate(animation),
+                  child: child,
+                );
+              },
+              transitionDuration: Duration(milliseconds: 500),
+            );
+          }
+        },
         routes: {
           HomeScreen.routeName: (context) => const HomeScreen(),
           LoginScreen.routeName: (context) => const LoginScreen(),
@@ -171,6 +197,10 @@ class MyApp extends StatelessWidget {
           RevenueScreen.routeName: (context) => const RevenueScreen(),
           StorageScreen.routeName: (context) => const StorageScreen(),
           DeleteAccount.routeName: (context) => const DeleteAccount(),
+          PhotographerProfile.routeName: (context) =>
+              const PhotographerProfile(),
+          SearcedScreen.routeName: (context) => SearcedScreen(
+              ModalRoute.of(context)!.settings.arguments as String),
         },
       ),
     );

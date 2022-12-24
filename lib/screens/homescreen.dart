@@ -48,8 +48,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           })
                 }
             });
-    Provider.of<NotificationProvider>(context, listen: false)
-        .getNewNotifications();
   }
 
   @override

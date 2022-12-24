@@ -72,7 +72,7 @@ class Auth {
   //verify token
   static Future<int> verifyToken() async {
     final response = await ApiWrapper.post(
-      '/auth/jwt/verify',
+      '/auth/jwt/verify/',
       body: {
         'token': storage.getItem('token'),
       },

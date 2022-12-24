@@ -18,16 +18,32 @@ class _NotificationTileState extends State<NotificationTile> {
     return Dismissible(
       key: const Key('key'),
       onDismissed: (direction) => {},
+      //dont slide all the way to delete
+      confirmDismiss: (direction) async {
+        if (direction == DismissDirection.endToStart) {
+          return false;
+        }
+        return true;
+      },
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: widget.notification.read == true
+              ? Colors.black
+              : kPrimaryColor.withOpacity(0.5),
+          borderRadius: BorderRadius.circular(10),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             //time on left side
             Row(
               children: [
-                const Icon(
-                  Icons.access_time,
+                Icon(
+                  widget.notification.read == true
+                      ? Icons.notifications
+                      : Icons.notifications_active,
                   color: Colors.white,
                   size: 12,
                 ),
@@ -36,7 +52,7 @@ class _NotificationTileState extends State<NotificationTile> {
                 ),
                 Text(
                   timeAgo(widget.notification.created),
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.white,
                     fontFamily: kFontFamily,
                     fontSize: 12,
@@ -69,6 +85,8 @@ class _NotificationTileState extends State<NotificationTile> {
                           },
                           child: Text(
                             '${widget.notification.description}',
+                            maxLines: readMore ? null : 2,
+                            overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                               color: kSecondaryColor,
                               fontFamily: kFontFamily,

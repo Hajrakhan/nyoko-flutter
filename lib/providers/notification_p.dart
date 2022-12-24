@@ -13,7 +13,7 @@ class NotificationProvider with ChangeNotifier {
   List<NotificationModel> get notifications => _notifications;
   //add notification
   void addNotification(NotificationModel notification) {
-    _notifications.add(notification);
+    _notifications.insert(0, notification);
     notifyListeners();
   }
 
@@ -28,6 +28,20 @@ class NotificationProvider with ChangeNotifier {
     setNotification(notifications);
   }
 
+  //mark all notifications as read
+  Future<void> markAllAsRead() async {
+    final response = await Notifications().markAllAsRead();
+    if (response) {
+      for (var i = 0; i < _notifications.length; i++) {
+        _notifications[i].read = true;
+      }
+      notifyListeners();
+    }
+  }
+
+  NotificationProvider() {
+    getNewNotifications();
+  }
   Future<void> getNewNotifications() async {
     final channel = await Notifications().getNewNotifications();
     //listen to new notifications event

@@ -22,6 +22,17 @@ class Notifications {
     }
   }
 
+  //mark all notifications as read
+  Future<bool> markAllAsRead() async {
+    final response = await ApiWrapper.post('/notification/mark_all_as_read/',
+        isauthenticated: true);
+    if (response.statusCode == 200) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   //get new notifications websocket
   Future<IOWebSocketChannel> getNewNotifications() async {
     Future<IOWebSocketChannel> channel =

@@ -93,12 +93,13 @@ class NotificationsScreen extends StatelessWidget {
                             : '${chat.chats[index].chat.photographerId.firstName} ${chat.chats[index].chat.photographerId.lastName}',
                         time: timeAgo(chat.chats[index].lastMessage.created),
                         subtitle: chat.chats[index].lastMessage.message,
-                        isSeen: chat.chats[index].lastMessage.userId.username ==
-                                    chat.chats[index].chat.photographerId
-                                        .username &&
-                                isPhotographer
-                            ? chat.chats[index].lastMessage.seen
-                            : true,
+                        isSeen:
+                            chat.chats[index].lastMessage.userId?.username ==
+                                        chat.chats[index].chat.photographerId
+                                            .username &&
+                                    isPhotographer
+                                ? chat.chats[index].lastMessage.seen
+                                : true,
                         onTap: () {
                           Navigator.push(
                             context,
@@ -119,13 +120,61 @@ class NotificationsScreen extends StatelessWidget {
             Expanded(
               child: Consumer<NotificationProvider>(
                 builder: (context, NotificationProvider notification, child) {
-                  return ListView.builder(
-                    itemCount: notification.notifications.length,
-                    itemBuilder: (context, index) {
-                      return NotificationTile(
-                        notification: notification.notifications[index],
-                      );
-                    },
+                  return Column(
+                    children: [
+                      //mark all as read icon
+                      Container(
+                        padding: const EdgeInsets.only(right: 20),
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
+                        alignment: Alignment.centerRight,
+                        child: GestureDetector(
+                          onTap: () {
+                            Provider.of<NotificationProvider>(context,
+                                    listen: false)
+                                .markAllAsRead();
+                          },
+                          child: Row(
+                            children: const [
+                              Text(
+                                'Mark all as read',
+                                style: TextStyle(
+                                  color: kTextColor,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              SizedBox(
+                                width: 10,
+                              ),
+                              Icon(
+                                Icons.check_circle,
+                                color: kSecondaryColor,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      //notification list
+                      Consumer<NotificationProvider>(
+                        builder: (context, NotificationProvider notification,
+                            child) {
+                          return Expanded(
+                            flex: 1,
+                            child: ListView.builder(
+                              itemCount: notification.notifications.length,
+                              itemBuilder: (context, index) {
+                                return NotificationTile(
+                                    notification:
+                                        notification.notifications[index]);
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   );
                 },
               ),

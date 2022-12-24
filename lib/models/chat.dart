@@ -72,18 +72,18 @@ class Chat {
 
 class Message {
   Message({
-    required this.id,
+    this.id,
     required this.chatId,
-    required this.userId,
+    this.userId,
     required this.seen,
     required this.message,
     this.created,
     this.updated,
   });
 
-  int id;
+  int? id;
   int chatId;
-  UserModel userId;
+  UserModel? userId;
   bool seen;
   String message;
   DateTime? created;

@@ -35,6 +35,17 @@ class ChatController {
     }
   }
 
+  //send message
+  Future<void> sendMessage(Message message) async {
+    final response = await ApiWrapper.post('/chat/message/',
+        body: message.toMap(), isauthenticated: true);
+    if (response.statusCode == 200) {
+      return;
+    } else {
+      throw Exception('Failed to send message');
+    }
+  }
+
   //conect to chat websocket
   Future<IOWebSocketChannel> connectToChat(int id) async {
     final response = await WebSocketWrapper.connect('/ws/chat/$id/');

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/chat.dart';
+import 'package:nyoko/models/user.dart';
 
 class ChatProvider with ChangeNotifier {
   ChatController chatController = ChatController();
@@ -16,6 +17,12 @@ class ChatProvider with ChangeNotifier {
 
   List<Message> get messages {
     return [..._messages];
+  }
+
+  void addMessage(Message message) {
+    //add at the beginning of the list
+    _messages.insert(0, message);
+    notifyListeners();
   }
 
   void addChat(ChatModel chat) {
@@ -70,19 +77,16 @@ class ChatProvider with ChangeNotifier {
             data['messages_past'][i]['user_id'] = json.decode(user);
             final message = Message.fromMap(data['messages_past'][i]);
             _messages.add(message);
+
             notifyListeners();
           }
         } catch (e) {}
-
-        try {
-          final user =
-              await UserData().getUserData(decoded['message']['user_id']);
-          decoded['message']['user_id'] = json.decode(user);
-          final message = Message.fromMap(decoded['message']);
-          _messages.add(message);
-          notifyListeners();
-          // ignore: empty_catches
-        } catch (e) {}
+        var newMessage = json.decode(event);
+        final user =
+            await UserData().getUserData(newMessage['message']['user_id']);
+        newMessage['message']['user_id'] = json.decode(user);
+        final message_new = Message.fromMap(newMessage['message']);
+        addMessage(message_new);
       });
       // ignore: empty_catches
     } catch (e) {}
@@ -91,6 +95,14 @@ class ChatProvider with ChangeNotifier {
   Future<void> disconnectFromChat() async {
     try {
       await chatController.disconnectFromChat();
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<void> sendMessage(Message message) async {
+    try {
+      await chatController.sendMessage(message);
     } catch (e) {
       throw e;
     }

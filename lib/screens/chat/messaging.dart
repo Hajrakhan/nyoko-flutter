@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/models/chat.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/screens/chat/widgets/message.dart';
 import 'package:provider/provider.dart';
@@ -16,6 +17,8 @@ class MessagingScreen extends StatefulWidget {
 
 class _MessagingScreenState extends State<MessagingScreen> {
   final ScrollController _scrollController = ScrollController();
+  TextEditingController _messageController = TextEditingController();
+  bool isLoading = false;
   @override
   void initState() {
     super.initState();
@@ -130,9 +133,9 @@ class _MessagingScreenState extends State<MessagingScreen> {
                           isRead: chat.messages[index].seen,
                           time: timeAgo(chat.messages[index].created),
                           profileImageUrl:
-                              '${chat.messages[index].userId.profilePhoto}',
+                              '${chat.messages[index].userId!.profilePhoto}',
                           message: chat.messages[index].message,
-                          isMe: chat.messages[index].userId.username ==
+                          isMe: chat.messages[index].userId!.username ==
                                   'testusername2'
                               ? true
                               : false,
@@ -143,21 +146,58 @@ class _MessagingScreenState extends State<MessagingScreen> {
                 ),
               ),
               Container(
-                color: Colors.white,
+                color: Colors.black,
                 child: Row(
                   children: [
-                    const Expanded(
+                    IconButton(
+                      icon: const Icon(
+                        Icons.attach_file,
+                        color: Colors.white,
+                      ),
+                      onPressed: () {},
+                    ),
+                    Expanded(
                       flex: 1,
-                      child: TextField(
-                        decoration: InputDecoration(
+                      child: TextFormField(
+                        controller: _messageController,
+                        readOnly: isLoading,
+                        autofocus: false,
+                        //send on enter
+                        onFieldSubmitted: (value) {
+                          //dont close keyboard
+
+                          Message message = Message(
+                            message: _messageController.text,
+                            seen: false,
+                            chatId: widget.chatId,
+                          );
+
+                          _messageController.clear();
+                          Provider.of<ChatProvider>(context, listen: false)
+                              .sendMessage(message);
+                        },
+                        style: const TextStyle(color: Colors.white),
+                        decoration: const InputDecoration(
                           hintText: 'Type a message',
+                          hintStyle: TextStyle(color: Colors.white),
+                          //border radius
                           border: InputBorder.none,
                         ),
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.send),
-                      onPressed: () {},
+                      icon: const Icon(Icons.send, color: Colors.white),
+                      onPressed: () {
+                        Message message = Message(
+                          message: _messageController.text,
+                          seen: false,
+                          chatId: widget.chatId,
+                        );
+
+                        _messageController.clear();
+                        Provider.of<ChatProvider>(context, listen: false)
+                            .sendMessage(message);
+                      },
                     ),
                   ],
                 ),
