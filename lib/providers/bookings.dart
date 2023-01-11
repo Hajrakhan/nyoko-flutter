@@ -183,4 +183,8 @@ class BookingP with ChangeNotifier {
           bookings = value,
         });
   }
+
+  Future<int> makeBookingRequest(BookingModel booking) async {
+    return await Bookings().bookPackage(booking);
+  }
 }

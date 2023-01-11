@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
@@ -56,8 +57,9 @@ class _ChangePasswordState extends State<ChangePassword> {
                       inputFeildSettings(
                         hintText: 'Old Password',
                         controller: _oldPasswordController,
-                        inputType: TextInputType.emailAddress,
-                        obscureText: false,
+                        inputType: TextInputType.visiblePassword,
+                        obscureText: true,
+                        maxLines: 1,
                         validator: (value) {
                           if (value.isEmpty) {
                             return 'Please enter your email';
@@ -69,8 +71,9 @@ class _ChangePasswordState extends State<ChangePassword> {
                       inputFeildSettings(
                         hintText: 'New Password',
                         controller: _newPasswordController,
-                        inputType: TextInputType.emailAddress,
-                        obscureText: false,
+                        inputType: TextInputType.visiblePassword,
+                        obscureText: true,
+                        maxLines: 1,
                         validator: (value) {
                           if (value.isEmpty) {
                             return 'Please enter your email';
@@ -82,8 +85,9 @@ class _ChangePasswordState extends State<ChangePassword> {
                       inputFeildSettings(
                         hintText: 'Repeat Password',
                         controller: _confirmPasswordController,
-                        inputType: TextInputType.emailAddress,
-                        obscureText: false,
+                        inputType: TextInputType.visiblePassword,
+                        obscureText: true,
+                        maxLines: 1,
                         validator: (value) {
                           if (value.isEmpty) {
                             return 'Please enter your email';
@@ -97,7 +101,8 @@ class _ChangePasswordState extends State<ChangePassword> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           cancelBtnCommon(
-                              text: 'Cnacel', onPressed: (() => {})),
+                              text: 'Cnacel',
+                              onPressed: (() => {Navigator.of(context).pop()})),
                           isLoading
                               ? submitBtnCommon(
                                   text: 'Submitting..', onPressed: (() => {}))
@@ -105,6 +110,56 @@ class _ChangePasswordState extends State<ChangePassword> {
                                   text: 'Submit',
                                   onPressed: () {
                                     isLoading = true;
+                                    if (_newPasswordController.text !=
+                                        _confirmPasswordController.text) {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(const SnackBar(
+                                        content: Text(
+                                            'New password and confirm password does not match'),
+                                      ));
+                                      return;
+                                    }
+                                    if (_newPasswordController.text.length <
+                                        6) {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(const SnackBar(
+                                        content: Text(
+                                            'Password must be at least 6 characters'),
+                                      ));
+                                      return;
+                                    }
+
+                                    UpdatePasswordModel updatePasswordModel =
+                                        UpdatePasswordModel(
+                                            currentPassword:
+                                                _oldPasswordController.text,
+                                            newPassword:
+                                                _newPasswordController.text,
+                                            reNewPassword:
+                                                _confirmPasswordController
+                                                    .text);
+                                    Provider.of<ProfileP>(context,
+                                            listen: false)
+                                        .setPassword(updatePasswordModel)
+                                        .then((value) {
+                                      if (value == 204) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(const SnackBar(
+                                          backgroundColor: Colors.green,
+                                          content: Text(
+                                              'Password changed successfully',
+                                              style: TextStyle(
+                                                  color: Colors.white)),
+                                        ));
+                                        Navigator.of(context).pop();
+                                      } else {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(const SnackBar(
+                                          content: Text(
+                                              'Something went wrong, please try again'),
+                                        ));
+                                      }
+                                    });
                                   }),
                         ],
                       )

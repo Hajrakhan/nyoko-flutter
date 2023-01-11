@@ -1,6 +1,8 @@
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/profile.dart';
+import 'package:nyoko/models/updateemail.dart';
+import 'package:nyoko/models/updatepassword.dart';
 
 class Profile {
   static final LocalStorage storage = LocalStorage('nyoko');
@@ -29,6 +31,35 @@ class Profile {
   static Future<int> updateProfile(ProfileModel profile) async {
     final response = await ApiWrapper.put('/user/profile/',
         isauthenticated: true, body: profile.toJson());
+    return response.statusCode;
+  }
+
+  //update the profile image
+  static Future<int> updateProfileImage(String image) async {
+    final response = await ApiWrapper.multipart('/user/profilepic/',
+        isauthenticated: true, body: {'profile_photo': image});
+    return response.statusCode;
+  }
+
+  //update the cover_photo
+  static Future<int> updateCoverPhoto(String image) async {
+    final response = await ApiWrapper.multipart('/user/cover/',
+        isauthenticated: true, body: {'cover_photo': image});
+    return response.statusCode;
+  }
+
+  //set email
+  static Future<int> setEmail(UpdateEmailModel email) async {
+    final response = await ApiWrapper.post('/auth/users/set_email/',
+        isauthenticated: true, body: email.toMap());
+    print(response.statusCode);
+    return response.statusCode;
+  }
+
+  //set password
+  static Future<int> setPassword(UpdatePasswordModel password) async {
+    final response = await ApiWrapper.post('/auth/users/set_password/',
+        isauthenticated: true, body: password.toMap());
     return response.statusCode;
   }
 }

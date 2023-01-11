@@ -38,18 +38,7 @@ class BottomBar extends StatelessWidget {
                   {Navigator.popAndPushNamed(context, '/photoshoots')}
                 else if (value == 2 && currentIndex != 2)
                   {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => MessageScreen(
-                                  args: ScreenArguments(
-                                    title: 'You are not logged in',
-                                    message:
-                                        'Please login to access this feature This feature is only available to logged in users',
-                                    button: 'Login',
-                                    route: '/login',
-                                  ),
-                                )))
+                    Navigator.popAndPushNamed(context, '/explore'),
                   }
                 else if (value == 3 && currentIndex != 3)
                   {Navigator.popAndPushNamed(context, '/notifications')}

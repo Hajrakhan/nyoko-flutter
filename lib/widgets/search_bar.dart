@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
-import 'package:flutter_google_places/flutter_google_places.dart';
-import 'package:nyoko/providers/search.dart';
-import 'package:provider/provider.dart';
 
 Widget searchBar(
   BuildContext context, {
   required TextEditingController controller,
+  required Function(String value) onChanged,
+  required Function(String value) inSubmit,
 }) {
   return TextFormField(
     controller: controller,
@@ -16,13 +15,8 @@ Widget searchBar(
     cursorColor: kSecondaryColor,
     textInputAction: TextInputAction.search,
     keyboardType: TextInputType.text,
-    onFieldSubmitted: (value) => {
-      //navigate to search screen with slide animation
-      Navigator.of(context).pushNamed(
-        '/searched',
-        arguments: value,
-      ),
-    },
+    onFieldSubmitted: inSubmit,
+    onChanged: onChanged,
     style: const TextStyle(
       fontSize: 18,
       fontWeight: FontWeight.w600,

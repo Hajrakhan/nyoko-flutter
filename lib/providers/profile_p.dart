@@ -3,6 +3,8 @@ import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/models/profile.dart';
+import 'package:nyoko/models/updateemail.dart';
+import 'package:nyoko/models/updatepassword.dart';
 
 class ProfileP with ChangeNotifier {
   Future<ProfileModel> getProfile() async {
@@ -23,6 +25,58 @@ class ProfileP with ChangeNotifier {
     return false;
   }
 
+  //current profile type
+  bool isPhotographer() {
+    LocalStorage storage = LocalStorage('nyoko');
+    if (storage.getItem('role') == 'photographer') {
+      return true;
+    }
+    return false;
+  }
+
+  //is me
+  bool isMe(int? id, {String? username}) {
+    LocalStorage storage = LocalStorage('nyoko');
+    if (id != null) {
+      if (storage.getItem('id') == id) {
+        return true;
+      }
+    }
+    if (username != null) {
+      if (storage.getItem('username') == username) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+//check for data verified
+  bool get ableToRequest {
+    LocalStorage storage = LocalStorage('nyoko');
+    if (storage.getItem('data_verified') != null) {
+      if (storage.getItem('data_verified')) {
+        return false;
+      }
+      return true;
+    }
+    return true;
+  }
+
+  //upload profile image
+  Future<int> uploadProfileImage(String image) async {
+    print(image);
+    int status = await Profile.updateProfileImage(image);
+    notifyListeners();
+    return status;
+  }
+
+  //upload cover photo
+  Future<int> uploadCoverPhoto(String image) async {
+    int status = await Profile.updateCoverPhoto(image);
+    notifyListeners();
+    return status;
+  }
+
   //switch the profile
   Future<void> switchProfile() async {
     await Profile.switchProfile();
@@ -32,6 +86,20 @@ class ProfileP with ChangeNotifier {
   //update the profile
   Future<int> updateProfile(ProfileModel profile) async {
     int status = await Profile.updateProfile(profile);
+    notifyListeners();
+    return status;
+  }
+
+  //set email
+  Future<int> setEmail(UpdateEmailModel email) async {
+    int status = await Profile.setEmail(email);
+    notifyListeners();
+    return status;
+  }
+
+  //set password
+  Future<int> setPassword(UpdatePasswordModel password) async {
+    int status = await Profile.setPassword(password);
     notifyListeners();
     return status;
   }

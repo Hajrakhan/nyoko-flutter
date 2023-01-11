@@ -3,13 +3,17 @@ import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/chat.dart';
 import 'package:nyoko/providers/chatp.dart';
+import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/chat/widgets/message.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class MessagingScreen extends StatefulWidget {
   final int chatId;
-  const MessagingScreen({super.key, required this.chatId});
+  final String? name;
+  final String? avatar;
+  const MessagingScreen(
+      {super.key, required this.chatId, this.name, this.avatar});
 
   @override
   State<MessagingScreen> createState() => _MessagingScreenState();
@@ -50,7 +54,28 @@ class _MessagingScreenState extends State<MessagingScreen> {
             },
           ),
           excludeHeaderSemantics: true,
-          title: const Text('Messaging'),
+          title:
+              Consumer<ChatProvider>(builder: (context, ChatProvider chat, _) {
+            return Row(
+              children: [
+                CircleAvatar(
+                  radius: 20,
+                  backgroundImage: NetworkImage(
+                      widget.avatar ?? 'https://via.placeholder.com/150'),
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                Text(
+                  widget.name ?? 'Chat',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            );
+          }),
           elevation: 10,
         ),
         body: Container(
@@ -130,16 +155,15 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       reverse: true,
                       itemBuilder: (context, index) {
                         return MessageTile(
-                          isRead: chat.messages[index].seen,
-                          time: timeAgo(chat.messages[index].created),
-                          profileImageUrl:
-                              '${chat.messages[index].userId!.profilePhoto}',
-                          message: chat.messages[index].message,
-                          isMe: chat.messages[index].userId!.username ==
-                                  'testusername2'
-                              ? true
-                              : false,
-                        );
+                            isRead: chat.messages[index].seen,
+                            time: timeAgo(chat.messages[index].created),
+                            profileImageUrl:
+                                '${chat.messages[index].userId!.profilePhoto}',
+                            message: chat.messages[index].message,
+                            isMe: Provider.of<ProfileP>(context, listen: false)
+                                .isMe(null,
+                                    username:
+                                        chat.messages[index].userId?.username));
                       },
                     );
                   },

@@ -4,11 +4,12 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:localstorage/localstorage.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:nyoko/models/packages.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/status.dart' as status;
 
 class ApiWrapper {
-  static final String? _baseUrl = 'http://192.168.1.4:8000/api/';
+  static final String? _baseUrl = 'http://192.168.1.5:8000/api/';
   static final String? _version = dotenv.env['API_VERSION'];
 
   static Future<http.Response> get(String path,
@@ -16,6 +17,7 @@ class ApiWrapper {
     if (isauthenticated) {
       final LocalStorage storage = LocalStorage('nyoko');
       final token = storage.getItem('token');
+      print(token);
       headers = {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token'
@@ -68,8 +70,22 @@ class ApiWrapper {
     }
     var request =
         http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
-    final file = await http.MultipartFile.fromPath('file', body['file']);
-    request.files.add(file);
+    //file check
+    if (body['file'] != null) {
+      request.files
+          .add(await http.MultipartFile.fromPath('file', body['file']));
+    }
+    //chck if profile picture is being uploaded
+    if (body['profile_photo'] != null) {
+      request.files.add(await http.MultipartFile.fromPath(
+          'profile_photo', body['profile_photo']));
+    }
+    //check if cover photo is being uploaded
+    if (body['cover_photo'] != null) {
+      request.files.add(await http.MultipartFile.fromPath(
+          'cover_photo', body['cover_photo']));
+    }
+
     request.headers.addAll(headers);
     return await request.send();
   }
@@ -99,6 +115,7 @@ class ApiWrapper {
     if (isauthenticated) {
       final LocalStorage storage = LocalStorage('nyoko');
       final token = storage.getItem('token');
+
       headers = {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token'
@@ -131,10 +148,48 @@ class ApiWrapper {
     return await http.patch(Uri.parse(_baseUrl! + _version! + path),
         headers: headers, body: body);
   }
+
+  //package create with multipart
+  static Future<http.StreamedResponse> createPackageWithMultipart(String path,
+      {Map<String, String>? headers,
+      body,
+      bool isauthenticated = false}) async {
+    if (isauthenticated) {
+      final LocalStorage storage = LocalStorage('nyoko');
+      final token = storage.getItem('token');
+      headers = {
+        'Content-Type': 'multipart/form-data',
+        'Authorization': 'Bearer $token',
+        'Connection': 'keep-alive'
+      };
+    } else {
+      headers = {
+        'Content-Type': 'multipart/form-data',
+      };
+    }
+    var request =
+        http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
+    //cover photo
+    if (body['cover_image'] != null) {
+      request.files.add(await http.MultipartFile.fromPath(
+          'cover_image', body['cover_image']));
+    }
+    //_InternalLinkedHashMap<String, dynamic> convert body to it
+    //remove cover photo from body
+    body.remove('cover_image');
+    //remove bracket from location_ids
+    body['location_ids'] =
+        body['location_ids'].toString().replaceAll('[', '').replaceAll(']', '');
+
+    var bodyMap = Map<String, String>.from(body);
+    request.fields.addAll(bodyMap);
+    request.headers.addAll(headers);
+    return await request.send();
+  }
 }
 
 class WebSocketWrapper {
-  static final String? _baseUrl = 'ws://192.168.1.4:8000';
+  static final String? _baseUrl = 'ws://192.168.1.5:8000';
 
   static Future<IOWebSocketChannel> connect(String path) async {
     final LocalStorage storage = LocalStorage('nyoko');

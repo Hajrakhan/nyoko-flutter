@@ -193,11 +193,11 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                     ScaffoldMessenger.of(
                                                             context)
                                                         .showSnackBar(
-                                                      const SnackBar(
+                                                      SnackBar(
                                                         backgroundColor:
                                                             kSecondaryColor,
                                                         content: Text(
-                                                            'Something went wrong please try again',
+                                                            'Something went wrong please try again $value',
                                                             style: TextStyle(
                                                                 color: Colors
                                                                     .black)),

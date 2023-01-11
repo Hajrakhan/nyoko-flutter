@@ -3,26 +3,28 @@
 //     final packageModel = packageModelFromMap(jsonString);
 
 import 'dart:convert';
+import 'package:nyoko/models/bookings.dart';
 
 class PackageModel {
   PackageModel({
     this.bookingItem,
     this.location,
+    this.catagory,
   });
 
   BookingItem? bookingItem;
   List<Location>? location;
-
+  BookingCatagory? catagory;
   factory PackageModel.fromJson(String str) =>
       PackageModel.fromMap(json.decode(str));
 
   String toJson() => json.encode(toMap());
 
   factory PackageModel.fromMap(Map<String, dynamic> json) => PackageModel(
-        bookingItem: BookingItem.fromMap(json["booking_item"]),
-        location: List<Location>.from(
-            json["location"].map((x) => Location.fromMap(x))),
-      );
+      bookingItem: BookingItem.fromMap(json["booking_item"]),
+      location:
+          List<Location>.from(json["location"].map((x) => Location.fromMap(x))),
+      catagory: json["catagory"]);
 
   Map<String, dynamic> toMap() => {
         "booking_item": bookingItem?.toMap(),
@@ -121,4 +123,50 @@ class Location {
         "lat": lat,
         "lng": lng,
       };
+}
+
+class CreateBookingItem {
+  CreateBookingItem({
+    required this.name,
+    required this.catagoryId,
+    required this.price,
+    required this.time,
+    required this.photos,
+    required this.description,
+    required this.coverImage,
+    required this.locations,
+  });
+
+  String name;
+  int catagoryId;
+  String price;
+  int time;
+  String photos;
+  String description;
+  String coverImage;
+  List<int> locations;
+  Map<String, dynamic> toMap() => {
+        "name": name,
+        "catagory_id": catagoryId.toString(),
+        "price": price.toString(),
+        "time": time.toString(),
+        "photos": photos,
+        "description": description,
+        "cover_image": coverImage,
+        "location_ids": locations,
+      };
+
+  factory CreateBookingItem.fromMap(Map<String, dynamic> json) =>
+      CreateBookingItem(
+        name: json["name"],
+        catagoryId: json["catagory_id"],
+        price: json["price"],
+        time: json["time"],
+        photos: json["photos"],
+        description: json["description"],
+        coverImage: json["cover_image"],
+        locations: List<int>.from(json["location_ids"].map((x) => x)),
+      );
+
+  String toJson() => json.encode(toMap());
 }

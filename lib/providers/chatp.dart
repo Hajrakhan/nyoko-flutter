@@ -10,8 +10,11 @@ class ChatProvider with ChangeNotifier {
   ChatController chatController = ChatController();
   List<ChatModel> _chats = [];
   List<Message> _messages = [];
-
+  bool chatIsLoading = false;
   List<ChatModel> get chats {
+    //sort chats by last message
+    _chats.sort(
+        (a, b) => b.lastMessage.created!.compareTo(a.lastMessage.created!));
     return [..._chats];
   }
 
@@ -49,11 +52,13 @@ class ChatProvider with ChangeNotifier {
   //get chat backend
   Future<void> getChats() async {
     try {
+      chatIsLoading = true;
       final chats = await ChatController.getChats();
       _chats = [];
       for (var i = 0; i < chats.length; i++) {
         _chats.add(chats[i]);
       }
+      chatIsLoading = false;
       notifyListeners();
     } catch (e) {
       rethrow;
@@ -102,7 +107,14 @@ class ChatProvider with ChangeNotifier {
 
   Future<void> sendMessage(Message message) async {
     try {
-      await chatController.sendMessage(message);
+      await chatController.sendMessage(message).then((value) => {
+            //update last message
+            message = value,
+            _chats[_chats
+                    .indexWhere((element) => element.chat.id == message.chatId)]
+                .lastMessage = message,
+            notifyListeners()
+          });
     } catch (e) {
       throw e;
     }

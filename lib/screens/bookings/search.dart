@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/searched.dart';
+import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedpkg.dart';
@@ -21,12 +24,72 @@ class SearcedScreen extends StatefulWidget {
 
 class _SearcedScreenState extends State<SearcedScreen> {
   TextEditingController controller = TextEditingController();
+  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  Future<FindAutocompletePredictionsResponse> predictions =
+      Future.value(FindAutocompletePredictionsResponse([]));
+  final FocusNode _focusNode = FocusNode();
+  final LayerLink _layerLink = LayerLink();
+  OverlayEntry? _overlayEntry;
+  GlobalKey globalKey = GlobalKey();
+  @override
+  void initState() {
+    super.initState();
+    Provider.of<SearchP>(context, listen: false)
+        .getSearchedPhotographers(widget.search!);
+
+    OverlayState? overlayState = Overlay.of(context);
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
+      globalKey;
+    });
+    _focusNode.addListener(() {
+      if (_focusNode.hasFocus) {
+        _overlayEntry = _createOverlay();
+
+        overlayState!.insert(_overlayEntry!);
+      } else {
+        _overlayEntry!.remove();
+      }
+    });
+  }
+
+  OverlayEntry _createOverlay() {
+    RenderBox renderBox = context.findRenderObject() as RenderBox;
+
+    var size = renderBox.size;
+    return OverlayEntry(
+        builder: (context) => Positioned(
+              width: size.width,
+              child: CompositedTransformFollower(
+                link: _layerLink,
+                showWhenUnlinked: false,
+                offset: Offset(0.0, size.height + 5.0),
+                child: Material(
+                  elevation: 5.0,
+                  child: Column(
+                    children: const [
+                      ListTile(
+                        title: Text('India'),
+                      ),
+                      ListTile(
+                        title: Text('Australia'),
+                      ),
+                      ListTile(
+                        title: Text('USA'),
+                      ),
+                      ListTile(
+                        title: Text('Canada'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ));
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     controller.text = widget.search!;
-    Provider.of<SearchP>(context, listen: false)
-        .getSearchedPhotographers(widget.search!);
   }
 
   @override
@@ -52,7 +115,18 @@ class _SearcedScreenState extends State<SearcedScreen> {
                   height: 20,
                 ),
                 //STicky search bar
-                searchBar(context, controller: controller),
+                searchBar(
+                  context,
+                  controller: controller,
+                  onChanged: (value) => {},
+                  inSubmit: (value) {
+                    Provider.of<SearchP>(context, listen: false)
+                        .getSearchedPhotographers(value);
+                    widget.search = value;
+                  },
+                ),
+                //overlay for the search bar
+
                 const SizedBox(
                   height: 10,
                 ),
@@ -69,6 +143,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                         onPressed: () {
                           //open the bottom sheet
                           showModalBottomSheet(
+                              isScrollControlled: true,
                               backgroundColor: Colors.transparent,
                               context: context,
                               elevation: 10,
@@ -137,46 +212,45 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                         height: 10,
                                       ),
                                       //categories chips list in a row auto break to next line
-                                      Wrap(
-                                        spacing: 5,
-                                        runSpacing: 5,
-                                        children: [
-                                          FilterChip(
-                                            label: const Text('Wedding'),
-                                            selected: true,
-                                            onSelected: (value) {},
-                                          ),
-                                          FilterChip(
-                                            label: const Text('Birthday'),
-                                            selected: true,
-                                            onSelected: (value) {},
-                                          ),
-                                          FilterChip(
-                                            label: const Text('Graduation'),
-                                            selected: true,
-                                            onSelected: (value) {},
-                                          ),
-                                          FilterChip(
-                                            label: const Text('Baby Shower'),
-                                            selected: true,
-                                            onSelected: (value) {},
-                                          ),
-                                          FilterChip(
-                                            label: const Text('Engagement'),
-                                            selected: true,
-                                            onSelected: (value) {},
-                                          ),
-                                          FilterChip(
-                                            label: const Text('Anniversary'),
-                                            selected: true,
-                                            onSelected: (value) {},
-                                          ),
-                                          FilterChip(
-                                            label: const Text('Other'),
-                                            selected: true,
-                                            onSelected: (value) {},
-                                          ),
-                                        ],
+                                      FutureBuilder(
+                                        future: Provider.of<PackageProvider>(
+                                                context,
+                                                listen: false)
+                                            .getAllCatagories(),
+                                        builder: (context, snapshot) {
+                                          if (snapshot.hasData) {
+                                            return Wrap(
+                                              spacing: 10,
+                                              runSpacing: 10,
+                                              children: List.generate(
+                                                  snapshot.data?.length ?? 0,
+                                                  (index) {
+                                                return FilterChip(
+                                                  label: Text(
+                                                    snapshot.data![index].name,
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .bodyText1!
+                                                        .copyWith(
+                                                            color: kAccentColor,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .bold),
+                                                  ),
+                                                  selected: false,
+                                                  onSelected: (value) {},
+                                                  backgroundColor:
+                                                      kSecondaryColor,
+                                                );
+                                              }),
+                                            );
+                                          } else {
+                                            return const Center(
+                                              child:
+                                                  CircularProgressIndicator(),
+                                            );
+                                          }
+                                        },
                                       ),
                                       const SizedBox(
                                         height: 20,

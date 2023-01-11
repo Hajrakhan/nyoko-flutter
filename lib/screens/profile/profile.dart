@@ -14,7 +14,7 @@ import 'package:provider/provider.dart';
 class ProfileScreen extends StatelessWidget {
   static const routeName = '/profile';
   ProfileScreen({super.key});
-  int currentIndex = 3;
+  int currentIndex = 4;
   @override
   Widget build(BuildContext context) {
     Future<ProfileModel> profile =

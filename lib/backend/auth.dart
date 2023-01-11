@@ -77,6 +77,9 @@ class Auth {
         'token': storage.getItem('token'),
       },
     );
+    if (response.statusCode == 200) {
+      await Auth.me();
+    }
     return response.statusCode;
   }
 

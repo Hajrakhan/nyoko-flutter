@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
@@ -54,13 +55,14 @@ class _ChangeEmailState extends State<ChangeEmail> {
                   child: Column(
                     children: [
                       inputFeildSettings(
-                        hintText: 'Current Email',
+                        hintText: 'Current Password',
                         controller: _emailController,
-                        inputType: TextInputType.emailAddress,
-                        obscureText: false,
+                        inputType: TextInputType.visiblePassword,
+                        obscureText: true,
+                        maxLines: 1,
                         validator: (value) {
                           if (value.isEmpty) {
-                            return 'Please enter your email';
+                            return 'Please enter your password';
                           }
                           return null;
                         },
@@ -105,7 +107,118 @@ class _ChangeEmailState extends State<ChangeEmail> {
                                   text: 'Submit',
                                   onPressed: () {
                                     isLoading = true;
-                                    if (_emailController.text.isNotEmpty) {}
+                                    if (_emailController.text.isNotEmpty &&
+                                        _newEmailController.text.isNotEmpty &&
+                                        _repatEmailController.text.isNotEmpty) {
+                                      if (_newEmailController.text ==
+                                          _repatEmailController.text) {
+                                        UpdateEmailModel updateEmailModel =
+                                            UpdateEmailModel(
+                                                newEmail:
+                                                    _newEmailController.text,
+                                                currentPassword:
+                                                    _emailController.text);
+                                        Provider.of<ProfileP>(context,
+                                                listen: false)
+                                            .setEmail(updateEmailModel)
+                                            .then((value) {
+                                          if (value == 204) {
+                                            isLoading = false;
+                                            showGeneralDialog(
+                                                context: context,
+                                                pageBuilder: (context,
+                                                    animation,
+                                                    secondaryAnimation) {
+                                                  return AlertDialog(
+                                                    backgroundColor:
+                                                        kAccentColor,
+                                                    elevation: 20,
+                                                    title:
+                                                        const Text('Success'),
+                                                    content: const Text(
+                                                        'Email updated successfully'),
+                                                    actions: [
+                                                      TextButton(
+                                                          onPressed: () {
+                                                            Navigator.of(
+                                                                    context)
+                                                                .pop();
+                                                          },
+                                                          child: Text('Ok'))
+                                                    ],
+                                                  );
+                                                });
+                                          } else {
+                                            isLoading = false;
+                                            showGeneralDialog(
+                                                context: context,
+                                                pageBuilder: (context,
+                                                    animation,
+                                                    secondaryAnimation) {
+                                                  return AlertDialog(
+                                                    backgroundColor:
+                                                        kAccentColor,
+                                                    elevation: 20,
+                                                    title: const Text('Error'),
+                                                    content: const Text(
+                                                        'Please enter correct password'),
+                                                    actions: [
+                                                      TextButton(
+                                                          onPressed: () {
+                                                            Navigator.of(
+                                                                    context)
+                                                                .pop();
+                                                          },
+                                                          child: Text('Ok'))
+                                                    ],
+                                                  );
+                                                });
+                                          }
+                                        });
+                                      } else {
+                                        isLoading = false;
+                                        showGeneralDialog(
+                                            context: context,
+                                            pageBuilder: (context, animation,
+                                                secondaryAnimation) {
+                                              return AlertDialog(
+                                                backgroundColor: kAccentColor,
+                                                elevation: 20,
+                                                title: Text('Error'),
+                                                content: Text(
+                                                    'Please enter same email in both fields'),
+                                                actions: [
+                                                  TextButton(
+                                                      onPressed: () {
+                                                        Navigator.of(context)
+                                                            .pop();
+                                                      },
+                                                      child: Text('Ok'))
+                                                ],
+                                              );
+                                            });
+                                      }
+                                    } else {
+                                      isLoading = false;
+                                      showGeneralDialog(
+                                          context: context,
+                                          pageBuilder: (context, animation,
+                                              secondaryAnimation) {
+                                            return AlertDialog(
+                                              title: Text('Error'),
+                                              content: Text(
+                                                  'Please fill all the fields'),
+                                              actions: [
+                                                TextButton(
+                                                    onPressed: () {
+                                                      Navigator.of(context)
+                                                          .pop();
+                                                    },
+                                                    child: Text('Ok'))
+                                              ],
+                                            );
+                                          });
+                                    }
                                   }),
                         ],
                       )

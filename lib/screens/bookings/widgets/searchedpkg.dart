@@ -1,6 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/models/searched.dart';
+import 'package:nyoko/providers/bookings.dart';
+import 'package:nyoko/providers/packagesp.dart';
+import 'package:nyoko/providers/reviewsp.dart';
+import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class SearchedPackage extends StatelessWidget {
@@ -9,10 +13,13 @@ class SearchedPackage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var reviews = Provider.of<ReviewsProvider>(context, listen: false)
+        .fetchReviewsCountandAvrage(searched.bookingitem.photographerId);
     //a container with rounded corners a background picture and a text with slightlu darken from bottom
     return GestureDetector(
       onTap: () {
-        Navigator.pushNamed(context, '/photographer');
+        Navigator.pushNamed(context, '/photographer',
+            arguments: searched.bookingitem.photographerId);
       },
       child: Container(
         height: 230,
@@ -80,15 +87,35 @@ class SearchedPackage extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 10,
                     ),
-                    Text(
-                      '${searched.bookingitem.catagoryId} - ${searched.bookingitem.price}',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 15,
-                      ),
+                    FutureBuilder(
+                      future: Provider.of<PackageProvider>(context,
+                              listen: false)
+                          .getCatagoryById(searched.bookingitem.catagoryId!),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState ==
+                            ConnectionState.waiting) {
+                          return Shimmer.fromColors(
+                            baseColor: Colors.white,
+                            highlightColor: Colors.grey[100]!,
+                            child: Container(
+                              height: 20,
+                              width: 50,
+                              color: Colors.transparent,
+                            ),
+                          );
+                        } else {
+                          return Text(
+                            '${snapshot.data?.name} - ${searched.bookingitem.price}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 15,
+                            ),
+                          );
+                        }
+                      },
                     ),
                   ],
                 ),
@@ -100,20 +127,49 @@ class SearchedPackage extends StatelessWidget {
                 right: 20,
                 child: Row(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.star,
                       color: Colors.yellow,
                       size: 20,
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 10,
                     ),
-                    Text(
-                      searched.rating.toString(),
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                      ),
+                    FutureBuilder(
+                      future: reviews,
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState ==
+                            ConnectionState.waiting) {
+                          return Shimmer.fromColors(
+                            baseColor: Colors.white,
+                            highlightColor: Colors.grey[100]!,
+                            child: Container(
+                              height: 20,
+                              width: 50,
+                              color: Colors.transparent,
+                            ),
+                          );
+                        } else {
+                          if (snapshot.data == null) {
+                            return const Text(
+                              '0.0',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 15,
+                              ),
+                            );
+                          } else {
+                            return Text(
+                              //total rating and avrage rating
+                              '${snapshot.data?[0]} (${snapshot.data?[1]})',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 15,
+                              ),
+                            );
+                          }
+                        }
+                      },
                     ),
                   ],
                 ),

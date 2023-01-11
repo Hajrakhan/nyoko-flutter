@@ -26,7 +26,7 @@ class Notifications {
   Future<bool> markAllAsRead() async {
     final response = await ApiWrapper.post('/notification/mark_all_as_read/',
         isauthenticated: true);
-    if (response.statusCode == 200) {
+    if (response.statusCode == 204) {
       return true;
     } else {
       return false;

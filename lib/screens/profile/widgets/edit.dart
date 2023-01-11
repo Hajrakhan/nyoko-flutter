@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/profile.dart';
@@ -83,7 +84,16 @@ class _EditProfileState extends State<EditProfile> {
                   children: [
                     headingProfile(title: 'Profile Photo*', fontSize: 20),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: (() => {
+                            ImagePicker()
+                                .pickImage(source: ImageSource.gallery)
+                                .then((value) {
+                              if (value != null) {
+                                Provider.of<ProfileP>(context, listen: false)
+                                    .uploadProfileImage(value.path);
+                              }
+                            })
+                          }),
                       child: const Text(
                         'Edit Photo',
                         style: TextStyle(
@@ -108,7 +118,16 @@ class _EditProfileState extends State<EditProfile> {
                   children: [
                     headingProfile(title: 'Cover Photo*', fontSize: 20),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: (() => {
+                            ImagePicker()
+                                .pickImage(source: ImageSource.gallery)
+                                .then((value) {
+                              if (value != null) {
+                                Provider.of<ProfileP>(context, listen: false)
+                                    .uploadCoverPhoto(value.path);
+                              }
+                            })
+                          }),
                       child: const Text(
                         'Edit Photo',
                         style: TextStyle(

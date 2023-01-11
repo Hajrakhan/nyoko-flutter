@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/chat.dart';
+import 'package:nyoko/models/user.dart';
 import 'package:nyoko/utils/api.dart';
 import 'package:web_socket_channel/io.dart';
 
@@ -36,11 +37,15 @@ class ChatController {
   }
 
   //send message
-  Future<void> sendMessage(Message message) async {
+  Future<Message> sendMessage(Message message) async {
     final response = await ApiWrapper.post('/chat/message/',
         body: message.toMap(), isauthenticated: true);
     if (response.statusCode == 200) {
-      return;
+      final data = json.decode(response.body);
+      var user = await UserData().getUserData(data['user_id']);
+      data['user_id'] = UserModel.fromMap(json.decode(user));
+      final message = Message.fromMap(data);
+      return message;
     } else {
       throw Exception('Failed to send message');
     }

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_google_places/flutter_google_places.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
-import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
@@ -20,8 +20,10 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int currentIndex = 0;
-
   TextEditingController controller = TextEditingController();
+  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  Future<FindAutocompletePredictionsResponse> predictions =
+      Future.value(FindAutocompletePredictionsResponse([]));
   @override
   void initState() {
     super.initState();
@@ -54,8 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     //if role is photographer then navigate to photographer home screen
-    bool ispr =
-        Provider.of<ProfileP>(context, listen: false).isVerifiedPhotographer();
+    bool ispr = Provider.of<ProfileP>(context, listen: false).isPhotographer();
     if (ispr) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Navigator.pushReplacement(context,
@@ -89,10 +90,63 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(
                     height: 30,
                   ),
-                  searchBar(
-                    context,
-                    controller: controller,
-                  ),
+                  searchBar(context,
+                      controller: controller,
+                      inSubmit: (value) => {
+                            Navigator.of(context).pushNamed(
+                              '/searched',
+                              arguments: value,
+                            ),
+                          },
+                      onChanged: (value) => {
+                            if (value.isNotEmpty)
+                              {
+                                setState(() {
+                                  predictions =
+                                      places.findAutocompletePredictions(value);
+                                })
+                              },
+                            if (value.isEmpty)
+                              {
+                                setState(() {
+                                  predictions = Future.value(
+                                      const FindAutocompletePredictionsResponse(
+                                          []));
+                                })
+                              }
+                          }),
+                  FutureBuilder(
+                      builder: (context, snapshot) {
+                        if (snapshot.hasData) {
+                          return ListView.builder(
+                              shrinkWrap: true,
+                              itemCount: snapshot.data!.predictions.length,
+                              itemBuilder: (context, index) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    controller.text = snapshot
+                                        .data!.predictions[index].fullText;
+                                    setState(() {
+                                      predictions = Future.value(
+                                          const FindAutocompletePredictionsResponse(
+                                              []));
+                                    });
+                                    Navigator.of(context).pushNamed(
+                                      '/searched',
+                                      arguments: controller.text,
+                                    );
+                                  },
+                                  child: ListTile(
+                                    title: Text(snapshot
+                                        .data!.predictions[index].fullText),
+                                  ),
+                                );
+                              });
+                        } else {
+                          return const SizedBox();
+                        }
+                      },
+                      future: predictions),
                   const SizedBox(
                     height: 30,
                   ),

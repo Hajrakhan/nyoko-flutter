@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/utils/api.dart';
 
@@ -29,5 +30,101 @@ class Bookings {
     } else {
       return [];
     }
+  }
+
+  //book a package
+  Future<int> bookPackage(BookingModel booking) async {
+    final response = await ApiWrapper.post('/booking/',
+        body: booking.toMap(), isauthenticated: true);
+    print(response.body);
+    return response.statusCode;
+  }
+
+  //get catagory by id ?id=1
+  Future<BookingCatagory> getByCatagoryId(int id) async {
+    final response = await ApiWrapper.get('/booking/catagory/?id=$id',
+        isauthenticated: false);
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      return BookingCatagory.fromMap(data[0]);
+    } else {
+      return BookingCatagory.fromMap({});
+    }
+  }
+
+  //get all catagories
+  Future<List<BookingCatagory>> getCatagories() async {
+    final response =
+        await ApiWrapper.get('/booking/catagory/', isauthenticated: false);
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      final List<BookingCatagory> catagories = [];
+      for (var i = 0; i < data.length; i++) {
+        catagories.add(BookingCatagory.fromMap(data[i]));
+      }
+      return catagories;
+    } else {
+      return [];
+    }
+  }
+
+  //get a package by login user
+  Future<List<PackageModel>> getMyPackages() async {
+    final response =
+        await ApiWrapper.get('/booking/bookingItem/', isauthenticated: true);
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      final List<PackageModel> packages = [];
+      for (var i = 0; i < data.length; i++) {
+        //add catagory to the package
+        data[i]['catagory'] =
+            await getByCatagoryId(data[i]['booking_item']['catagory_id']);
+        packages.add(PackageModel.fromMap(data[i]));
+      }
+      return packages;
+    } else {
+      return [];
+    }
+  }
+
+  Future<BookingItem?> getPackage(int id) async {
+    final response = await ApiWrapper.get('/booking/bookingItem/$id/',
+        isauthenticated: false);
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      return BookingItem.fromMap(data['booking']);
+    } else {
+      return null;
+    }
+  }
+
+  //get packages by photographer id
+  Future<List<BookingItem>> getBookingItems(int id) async {
+    final response = await ApiWrapper.get(
+        '/booking/bookingItem/photographer/$id/',
+        isauthenticated: false);
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      final List<BookingItem> packages = [];
+      for (var i = 0; i < data.length; i++) {
+        packages.add(BookingItem.fromMap(data[i]));
+      }
+      return packages;
+    } else {
+      return [];
+    }
+  }
+
+  //create a booking item
+  Future<int> createnewBookingItem(CreateBookingItem bookingItem) async {
+    final response = await ApiWrapper.createPackageWithMultipart(
+        '/booking/bookingItem/',
+        body: bookingItem.toMap(),
+        isauthenticated: true);
+    print(bookingItem.toMap());
+    response.stream.transform(utf8.decoder).listen((value) {
+      print(value);
+    });
+    return response.statusCode;
   }
 }

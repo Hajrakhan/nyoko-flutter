@@ -6,4 +6,10 @@ class UserData {
     var response = await ApiWrapper.get('/user/$id/');
     return response.body;
   }
+
+  //get user portfolio by id
+  Future<dynamic> getUserPortfolio(int id) async {
+    var response = await ApiWrapper.get('/user/portfolio/$id/');
+    return response.body;
+  }
 }

@@ -7,9 +7,14 @@ import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/common_p.dart';
+import 'package:nyoko/providers/explorep.dart';
+import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/notification_p.dart';
+import 'package:nyoko/providers/packagesp.dart';
+import 'package:nyoko/providers/photographer.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
 import 'package:nyoko/screens/account/change_email.dart';
@@ -28,11 +33,13 @@ import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
 import 'package:nyoko/screens/dashboard.dart';
+import 'package:nyoko/screens/explore.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/consts.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/packages.dart';
+import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
@@ -49,7 +56,7 @@ void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
     print(
         "Native called background task: $task"); //simpleTask will be emitted here.
-    final channel = WebSocketWrapper.connect('/ws/notifications/');
+    final channel = await WebSocketWrapper.connect('/ws/notifications/');
 
     return Future.value(true);
   });
@@ -69,12 +76,11 @@ Future<void> main() async {
   );
   Workmanager().initialize(
     callbackDispatcher,
-    isInDebugMode: true,
   );
   Workmanager().registerPeriodicTask(
     "1",
     "simpleTask",
-    frequency: Duration(minutes: 15),
+    frequency: Duration(seconds: 15),
     initialDelay: Duration(seconds: 10),
     constraints: Constraints(
       networkType: NetworkType.connected,
@@ -101,12 +107,28 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
         ChangeNotifierProvider(create: (_) => ChatProvider()),
         ChangeNotifierProvider(create: (_) => SearchP()),
+        ChangeNotifierProvider(create: (_) => PhotographerProfilrProvider()),
+        ChangeNotifierProvider(create: (_) => ReviewsProvider()),
+        ChangeNotifierProvider(create: (_) => PackageProvider()),
+        ChangeNotifierProvider(create: (_) => ExploreProvider()),
+        ChangeNotifierProvider(create: (_) => LocationP()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'NYOKO',
         theme: ThemeData(
           primaryColor: kPrimaryColor,
+          dialogTheme: DialogTheme(
+            backgroundColor: kBackgroundColor,
+            titleTextStyle: Theme.of(context)
+                .textTheme
+                .apply(bodyColor: kTextColor)
+                .headline6,
+            contentTextStyle: Theme.of(context)
+                .textTheme
+                .apply(bodyColor: kTextColor)
+                .bodyText2,
+          ),
           scaffoldBackgroundColor: kBackgroundColor,
           textTheme: Theme.of(context).textTheme.apply(bodyColor: kTextColor),
           appBarTheme: AppBarTheme(
@@ -151,26 +173,58 @@ class MyApp extends StatelessWidget {
           },
         ),
         onGenerateRoute: (settings) {
-          if (settings.name == SearcedScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (context, animation, secondaryAnimation) =>
-                  SearcedScreen(
-                settings.arguments as String,
-              ),
-              transitionsBuilder:
-                  (context, animation, secondaryAnimation, child) {
-                return //slide side
-                    SlideTransition(
-                  position: Tween<Offset>(
-                    begin: const Offset(1, 0),
-                    end: Offset.zero,
-                  ).animate(animation),
-                  child: child,
-                );
-              },
-              transitionDuration: Duration(milliseconds: 500),
-            );
-          }
+          //remove animation from route change all together
+          return PageRouteBuilder(
+            pageBuilder: (context, animation, secondaryAnimation) {
+              switch (settings.name) {
+                case HomeScreen.routeName:
+                  return const HomeScreen();
+                case LoginScreen.routeName:
+                  return const LoginScreen();
+                case SettingsScreen.routeName:
+                  return const SettingsScreen();
+                case SignUpScreen.routeName:
+                  return const SignUpScreen();
+                case ForgotPassScreen.routeName:
+                  return const ForgotPassScreen();
+                case SettingsScreen.routeName:
+                  return const SettingsScreen();
+                case ProfileScreen.routeName:
+                  return ProfileScreen();
+                case AccountScreen.routeName:
+                  return const AccountScreen();
+                case ContactUs.routeName:
+                  return const ContactUs();
+                case FeedBackScreen.routeName:
+                  return const FeedBackScreen();
+                case InviteScreen.routeName:
+                  return const InviteScreen();
+                case DashboardScreen.routeName:
+                  return const DashboardScreen();
+                case PackagesScreen.routeName:
+                  return const PackagesScreen();
+                case NotificationsScreen.routeName:
+                  return const NotificationsScreen();
+
+                case SearcedScreen.routeName:
+                  return SearcedScreen(
+                    settings.arguments as String,
+                  );
+
+                case ExploreScreen.routeName:
+                  return const ExploreScreen();
+
+                case PhotoshootScreen.routeName:
+                  return const PhotoshootScreen();
+                default:
+                  return const HomeScreen();
+              }
+            },
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+              return child;
+            },
+          );
         },
         routes: {
           HomeScreen.routeName: (context) => const HomeScreen(),
@@ -197,32 +251,15 @@ class MyApp extends StatelessWidget {
           RevenueScreen.routeName: (context) => const RevenueScreen(),
           StorageScreen.routeName: (context) => const StorageScreen(),
           DeleteAccount.routeName: (context) => const DeleteAccount(),
-          PhotographerProfile.routeName: (context) =>
-              const PhotographerProfile(),
+          PhotographerProfile.routeName: (context) => PhotographerProfile(
+              id: ModalRoute.of(context)!.settings.arguments as int),
           SearcedScreen.routeName: (context) => SearcedScreen(
               ModalRoute.of(context)!.settings.arguments as String),
+          ExploreScreen.routeName: (context) => const ExploreScreen(),
+          CreatePkgWidget.routeName: (context) => const CreatePkgWidget(),
         },
       ),
     );
-  }
-}
-
-class NoAnimationMaterialPageRoute<T> extends MaterialPageRoute<T> {
-  NoAnimationMaterialPageRoute({
-    required WidgetBuilder builder,
-    RouteSettings? settings,
-    bool maintainState = true,
-    bool fullscreenDialog = false,
-  }) : super(
-            builder: builder,
-            maintainState: maintainState,
-            settings: settings,
-            fullscreenDialog: fullscreenDialog);
-
-  @override
-  Widget buildTransitions(BuildContext context, Animation<double> animation,
-      Animation<double> secondaryAnimation, Widget child) {
-    return child;
   }
 }
 

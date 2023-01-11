@@ -1,14 +1,18 @@
+import 'package:badges/badges.dart';
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/notification.dart';
+import 'package:nyoko/providers/announcementp.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/chat/messaging.dart';
+import 'package:nyoko/screens/chat/widgets/annoumcement_card.dart';
 import 'package:nyoko/screens/chat/widgets/chattile.dart';
 import 'package:nyoko/screens/chat/widgets/dropDown.dart';
 import 'package:nyoko/screens/chat/widgets/notification.dart';
@@ -38,12 +42,32 @@ class NotificationsScreen extends StatelessWidget {
           ),
         ),
         body: ContainedTabBarView(
-          tabs: const [
+          tabs: [
             Tab(
               text: 'Messages',
             ),
-            Tab(
-              text: 'Notifications',
+            Consumer<NotificationProvider>(
+              builder: (context, NotificationProvider notif, child) {
+                return Tab(
+                  child: Badge(
+                    alignment: Alignment.topRight,
+                    showBadge: notif.notifications.isNotEmpty
+                        ? notif.notifications
+                                .map((e) => e.read == false ? 1 : 0)
+                                .reduce((value, element) => value + element) >
+                            0
+                        : false,
+                    badgeContent: Text(
+                      '${notif.notifications.isNotEmpty ? notif.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 10),
+                      child: Text('Notifications'),
+                    ),
+                  ),
+                );
+              },
             ),
             Tab(
               text: 'New',
@@ -81,6 +105,64 @@ class NotificationsScreen extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Consumer<ChatProvider>(
                 builder: (context, ChatProvider chat, child) {
+                  if (chat.chats.isEmpty) {
+                    if (chat.chatIsLoading) {
+                      return const Center(
+                          child: SpinKitSpinningLines(
+                        color: kSecondaryColor,
+                        size: 50.0,
+                      ));
+                    } else {
+                      return Center(
+                        child: Container(
+                          width: 300,
+                          height: 200,
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: kInputFieldColor,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: const [
+                              Icon(
+                                Icons.message,
+                                size: 50,
+                                color: kSecondaryColor,
+                              ),
+                              SizedBox(
+                                height: 10,
+                              ),
+                              Text(
+                                'No messages yet',
+                                style: TextStyle(
+                                  color: kTextColor,
+                                  fontSize: 20,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              SizedBox(
+                                height: 10,
+                              ),
+                              Text(
+                                'You can start a conversation with a photographer by clicking the button below',
+                                style: TextStyle(
+                                  color: kTextColor,
+                                  fontFamily: kFontFamily,
+                                  fontSize: 16,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                              SizedBox(
+                                height: 10,
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+                  }
                   return ListView.builder(
                     itemCount: chat.chats.length,
                     itemBuilder: (context, index) {
@@ -106,6 +188,12 @@ class NotificationsScreen extends StatelessWidget {
                             MaterialPageRoute(
                               builder: (context) => MessagingScreen(
                                 chatId: chat.chats[index].chat.id,
+                                name: isPhotographer
+                                    ? '${chat.chats[index].chat.userId.firstName} ${chat.chats[index].chat.userId.lastName}'
+                                    : '${chat.chats[index].chat.photographerId.firstName} ${chat.chats[index].chat.photographerId.lastName}',
+                                avatar: isPhotographer
+                                    ? '${chat.chats[index].chat.userId.profilePhoto}'
+                                    : '${chat.chats[index].chat.photographerId.profilePhoto}',
                               ),
                             ),
                           );
@@ -117,7 +205,8 @@ class NotificationsScreen extends StatelessWidget {
               ),
             ),
 
-            Expanded(
+            Container(
+              alignment: Alignment.centerLeft,
               child: Consumer<NotificationProvider>(
                 builder: (context, NotificationProvider notification, child) {
                   return Column(
@@ -180,14 +269,34 @@ class NotificationsScreen extends StatelessWidget {
               ),
             ),
             //announcements
-            Container(
-              padding: const EdgeInsets.only(left: 20, top: 20),
-              alignment: Alignment.centerLeft,
-              child: const Text(
-                'Announcements',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+            ChangeNotifierProvider(
+              create: (context) => AnoouncementP(),
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                alignment: Alignment.centerLeft,
+                child: Consumer<AnoouncementP>(
+                  builder: (context, AnoouncementP announcement, child) {
+                    return ListView.builder(
+                      itemCount: announcement.announcements.length,
+                      itemBuilder: (context, index) {
+                        return announcementCard(
+                            time: timeAgo(
+                                announcement.announcements[index].created),
+                            date:
+                                '${announcement.announcements[index].created!.day}/${announcement.announcements[index].created!.month}/${announcement.announcements[index].created!.year}',
+                            title: '${announcement.announcements[index].title}',
+                            description:
+                                '${announcement.announcements[index].description}',
+                            id: '${announcement.announcements[index].id}',
+                            image:
+                                '${announcement.announcements[index].featuredImage}',
+                            url: announcement.announcements[index].url,
+                            location: 'Dhaka, Bangladesh',
+                            category: 'Announcement',
+                            context: context);
+                      },
+                    );
+                  },
                 ),
               ),
             ),

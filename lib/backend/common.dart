@@ -19,6 +19,7 @@ class CommonFunctinalities {
       isauthenticated: false,
       body: feedbackModel.toMap(),
     );
+    print(feedbackModel.toMap());
     return response.statusCode;
   }
 

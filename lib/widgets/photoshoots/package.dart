@@ -14,7 +14,7 @@ Widget packageCard({
   return GestureDetector(
     onTap: onPressed,
     child: Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10),
+      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
         color: kCommonContainerColor,
         borderRadius: BorderRadius.circular(20),
@@ -41,9 +41,12 @@ Widget packageCard({
               child: Shimmer.fromColors(
                 baseColor: Colors.black,
                 highlightColor: Colors.grey,
-                child: const Icon(
-                  Icons.image,
-                  size: 50,
+                child: Container(
+                  height: 150,
+                  child: const Icon(
+                    Icons.image,
+                    size: 50,
+                  ),
                 ),
               ),
             ),
@@ -107,14 +110,17 @@ Widget packageCard({
                   color: kSecondaryColor,
                 ),
                 const SizedBox(width: 10),
-                Text(
-                  location,
-                  style: const TextStyle(
-                      color: kSecondaryColor,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: kFontFamily,
-                      letterSpacing: 1.2),
+                Flexible(
+                  fit: FlexFit.loose,
+                  child: Text(
+                    location,
+                    style: const TextStyle(
+                        color: kSecondaryColor,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: kFontFamily,
+                        letterSpacing: 1.2),
+                  ),
                 ),
               ],
             ),

@@ -6,6 +6,7 @@ Widget createpkgButton(BuildContext context, Function() onPressedbtn) {
     onPressed: onPressedbtn,
     child: Container(
       height: 200,
+      margin: const EdgeInsets.symmetric(vertical: 10),
       width: double.infinity,
       decoration: BoxDecoration(
         color: kPortfolioButtonColor,

@@ -25,11 +25,13 @@ class SearchP with ChangeNotifier {
 
   //get searched photographers
   Future<void> getSearchedPhotographers(String search, {String? date}) async {
+    print('searching');
+    _loading = true;
     final searched = await SearchData()
         .searchPhotographers(search, date: DateTime.now().toString())
         .then((value) => {
               _loading = false,
-              _searched = value,
+              setSearched(value),
             });
   }
 }

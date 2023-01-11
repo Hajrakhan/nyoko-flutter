@@ -78,3 +78,29 @@ class BookingStatus {
         "description": description,
       };
 }
+
+class BookingCatagory {
+  int id;
+  String name;
+  String description;
+
+  BookingCatagory(
+      {required this.name, required this.description, required this.id});
+
+  factory BookingCatagory.fromJson(String str) =>
+      BookingCatagory.fromMap(json.decode(str));
+
+  String toJson() => json.encode(toMap());
+
+  factory BookingCatagory.fromMap(Map<String, dynamic> json) => BookingCatagory(
+        id: json["id"],
+        name: json["name"],
+        description: json["description"] ?? "",
+      );
+
+  Map<String, dynamic> toMap() => {
+        "id": id,
+        "name": name,
+        "description": description,
+      };
+}

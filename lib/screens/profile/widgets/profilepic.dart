@@ -21,18 +21,16 @@ Widget profilePic({required String url}) {
           borderRadius: const BorderRadius.all(Radius.circular(50)),
         ),
       ),
-      placeholder: (context, url) => Center(
-        child: Shimmer.fromColors(
-          baseColor: Colors.black,
-          highlightColor: Colors.grey,
-          child: Container(
-            height: 100,
-            width: 100,
-            margin: const EdgeInsets.symmetric(horizontal: 20),
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.all(Radius.circular(50)),
-            ),
+      placeholder: (context, url) => Shimmer.fromColors(
+        baseColor: Colors.black,
+        highlightColor: Colors.grey,
+        child: Container(
+          height: 100,
+          width: 100,
+          margin: const EdgeInsets.symmetric(horizontal: 20),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.all(Radius.circular(50)),
           ),
         ),
       ),
