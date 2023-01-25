@@ -129,6 +129,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               Navigator.pushNamed(context, '/signup');
                             },
                           ),
+                    isLogedIn
+                        ? settingTile(
+                            title: 'Saved Photographers',
+                            icon: const Icon(
+                              Icons.bookmark_added_outlined,
+                              color: Colors.white,
+                            ),
+                            onTap: () {
+                              Navigator.pushNamed(context, '/bookmarkeduser');
+                            },
+                          )
+                        : const SizedBox(),
                     const Divider(
                       color: Colors.white,
                       thickness: 1,

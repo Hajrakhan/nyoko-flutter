@@ -16,6 +16,7 @@ import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/search.dart';
+import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
 import 'package:nyoko/screens/account/change_email.dart';
 import 'package:nyoko/screens/account/change_password.dart';
@@ -43,6 +44,7 @@ import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
+import 'package:nyoko/screens/settings/bookmarkeduser.dart';
 import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/screens/splash.dart';
 import 'package:provider/provider.dart';
@@ -112,6 +114,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => PackageProvider()),
         ChangeNotifierProvider(create: (_) => ExploreProvider()),
         ChangeNotifierProvider(create: (_) => LocationP()),
+        ChangeNotifierProvider(create: (_) => UserP()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -257,6 +260,8 @@ class MyApp extends StatelessWidget {
               ModalRoute.of(context)!.settings.arguments as String),
           ExploreScreen.routeName: (context) => const ExploreScreen(),
           CreatePkgWidget.routeName: (context) => const CreatePkgWidget(),
+          BookMarkedUserScreen.routeName: (context) =>
+              const BookMarkedUserScreen(),
         },
       ),
     );

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/account/widgets/income/topgrid.dart';
+import 'package:nyoko/screens/account/widgets/income/withdrawcard.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
@@ -29,8 +31,14 @@ class _RevenueScreenState extends State<RevenueScreen> {
           ),
         ),
         body: Container(
-          child: Center(
-            child: Text('Revenue'),
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              topGridIcome(),
+              const SizedBox(height: 20),
+              withdrawCard(context),
+              const SizedBox(height: 20),
+            ],
           ),
         ),
         bottomNavigationBar: isPhotographer

@@ -6,6 +6,7 @@ import 'dart:convert';
 
 class UserModel {
   UserModel({
+    this.id,
     this.username,
     this.firstName,
     this.lastName,
@@ -24,7 +25,7 @@ class UserModel {
     this.about,
     this.dataVerified,
   });
-
+  int? id;
   String? username;
   String? firstName;
   String? lastName;
@@ -48,6 +49,7 @@ class UserModel {
   String toJson() => json.encode(toMap());
 
   factory UserModel.fromMap(Map<String, dynamic> json) => UserModel(
+        id: json["id"] ?? 0,
         username: json["username"] ?? '',
         firstName: json["first_name"] ?? '',
         lastName: json["last_name"] ?? '',
@@ -68,6 +70,7 @@ class UserModel {
       );
 
   Map<String, dynamic> toMap() => {
+        "id": id,
         "username": username,
         "first_name": firstName,
         "last_name": lastName,
