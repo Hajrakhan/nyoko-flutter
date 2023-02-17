@@ -93,9 +93,9 @@ Future<void> main() async {
       networkType: NetworkType.connected,
     ),
   );
-  await FlutterDownloader.initialize(
-      debug: false // optional: set false to disable printing logs to console
-      );
+  // await FlutterDownloader.initialize(
+  //     debug: false // optional: set false to disable printing logs to console
+  //     );
   tz.initializeTimeZones();
   await dotenv.load(fileName: '.env');
   runApp(RestartWidget(child: MyApp()));
