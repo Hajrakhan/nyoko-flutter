@@ -1,4 +1,7 @@
 // ignore: file_names
+import 'dart:isolate';
+import 'dart:ui';
+
 import "package:flutter/material.dart";
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:nyoko/consts.dart';
@@ -11,6 +14,8 @@ import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
+//ReceivePort _port = ReceivePort();
+
 class PhotoshootDetailsScreen extends StatefulWidget {
   static const routeName = '/photoshoot-details';
   final int bookingId;
@@ -22,6 +27,28 @@ class PhotoshootDetailsScreen extends StatefulWidget {
 }
 
 class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
+  @override
+  // void initState() {
+  //   super.initState();
+  //   IsolateNameServer.registerPortWithName(
+  //       _port.sendPort, 'downloader_send_port');
+  //   _port.listen((dynamic data) {
+  //     String id = data[0];
+  //     DownloadTaskStatus status = data[1];
+  //     int progress = data[2];
+  //     print('id: $id, status: $status, progress: $progress');
+  //   });
+  //   FlutterDownloader.registerCallback(downloadCallback);
+  // }
+
+  // @pragma('vm:entry-point')
+  // static void downloadCallback(
+  //     String id, DownloadTaskStatus status, int progress) {
+  //   final SendPort send =
+  //       IsolateNameServer.lookupPortByName('downloader_send_port')!;
+  //   send.send([id, status, progress]);
+  // }
+
   @override
   Widget build(BuildContext context) {
     Provider.of<PhotoVaultP>(context, listen: false).getDeliverables();
@@ -95,21 +122,22 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             icon: const Icon(Icons.download,
                                 color: kSecondaryColor, size: 30),
                             onPressed: () async {
-                              print(photovault.deliverables
-                                  .where((element) =>
-                                      element.booking.id == widget.bookingId)
-                                  .first
-                                  .downloadLink!);
-                              await FlutterDownloader.enqueue(
-                                url: photovault.deliverables
-                                    .where((element) =>
-                                        element.booking.id == widget.bookingId)
-                                    .first
-                                    .downloadLink!,
-                                savedDir: '/storage/emulated/0/Download',
-                                showNotification: true,
-                                openFileFromNotification: true,
-                              );
+                              // print(photovault.deliverables
+                              //     .where((element) =>
+                              //         element.booking.id == widget.bookingId)
+                              //     .first
+                              //     .downloadLink!);
+
+                              // await FlutterDownloader.enqueue(
+                              //   url: photovault.deliverables
+                              //       .where((element) =>
+                              //           element.booking.id == widget.bookingId)
+                              //       .first
+                              //       .downloadLink!,
+                              //   savedDir: '/storage/emulated/0/Download',
+                              //   showNotification: true,
+                              //   openFileFromNotification: true,
+                              // );
                             },
                           ),
                       ],
