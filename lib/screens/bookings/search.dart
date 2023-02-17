@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/consts.dart';
-import 'package:nyoko/models/searched.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
@@ -13,6 +12,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
+// ignore: must_be_immutable
 class SearcedScreen extends StatefulWidget {
   static const routeName = '/searched';
   String? search;
@@ -26,7 +26,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
   TextEditingController controller = TextEditingController();
   final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
   Future<FindAutocompletePredictionsResponse> predictions =
-      Future.value(FindAutocompletePredictionsResponse([]));
+      Future.value(const FindAutocompletePredictionsResponse([]));
   final FocusNode _focusNode = FocusNode();
   final LayerLink _layerLink = LayerLink();
   OverlayEntry? _overlayEntry;
@@ -38,7 +38,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
         .getSearchedPhotographers(widget.search!);
 
     OverlayState? overlayState = Overlay.of(context);
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       globalKey;
     });
     _focusNode.addListener(() {
@@ -361,7 +361,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
+                    SizedBox(
                       width: MediaQuery.of(context).size.width * 0.6,
                       child: Text(
                         '${Provider.of<SearchP>(context).searched.length} Photographers found in ${widget.search}',

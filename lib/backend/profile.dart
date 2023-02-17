@@ -52,7 +52,6 @@ class Profile {
   static Future<int> setEmail(UpdateEmailModel email) async {
     final response = await ApiWrapper.post('/auth/users/set_email/',
         isauthenticated: true, body: email.toMap());
-    print(response.statusCode);
     return response.statusCode;
   }
 

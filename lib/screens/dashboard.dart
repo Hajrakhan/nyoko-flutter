@@ -112,6 +112,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     }
 
                     return RequestCard(
+                      key: ValueKey(pendingRequests[index - 1].id),
                       name:
                           '${pendingRequests[index - 1].user!.firstName}  ${pendingRequests[index - 1].user!.lastName}',
                       location: 'Kathmandu',

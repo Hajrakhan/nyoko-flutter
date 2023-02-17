@@ -1,8 +1,3 @@
-// To parse this JSON data, do
-//
-//     final contactUsModel = contactUsModelFromMap(jsonString);
-
-import 'package:meta/meta.dart';
 import 'dart:convert';
 
 class ContactUsModel {
@@ -24,16 +19,24 @@ class ContactUsModel {
   String toJson() => json.encode(toMap());
 
   factory ContactUsModel.fromMap(Map<String, dynamic> json) => ContactUsModel(
+        // ignore: prefer_if_null_operators
         name: json["name"] == null ? null : json["name"],
+        // ignore: prefer_if_null_operators
         email: json["email"] == null ? null : json["email"],
+        // ignore: prefer_if_null_operators
         subject: json["subject"] == null ? null : json["subject"],
+        // ignore: prefer_if_null_operators
         message: json["message"] == null ? null : json["message"],
       );
 
   Map<String, dynamic> toMap() => {
+        // ignore: prefer_if_null_operators, unnecessary_null_comparison
         "name": name == null ? null : name,
+        // ignore: prefer_if_null_operators, unnecessary_null_comparison
         "email": email == null ? null : email,
+        // ignore: prefer_if_null_operators, unnecessary_null_comparison
         "subject": subject == null ? null : subject,
+        // ignore: prefer_if_null_operators, unnecessary_null_comparison
         "message": message == null ? null : message,
       };
 }

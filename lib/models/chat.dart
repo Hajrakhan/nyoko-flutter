@@ -1,8 +1,3 @@
-// To parse this JSON data, do
-//
-//     final chatModel = chatModelFromMap(jsonString);
-
-import 'package:meta/meta.dart';
 import 'dart:convert';
 
 import 'package:nyoko/models/user.dart';

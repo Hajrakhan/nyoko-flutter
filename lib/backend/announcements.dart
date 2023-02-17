@@ -11,9 +11,9 @@ class AnnouncementsData {
     if (response.statusCode == 200) {
       final List<AnnouncementModel> announcements = [];
       final List<dynamic> data = jsonDecode(response.body);
-      data.forEach((element) {
+      for (var element in data) {
         announcements.add(AnnouncementModel.fromMap(element));
-      });
+      }
       return announcements;
     } else {
       throw Exception('Failed to load announcements');

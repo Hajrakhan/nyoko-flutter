@@ -3,8 +3,6 @@ import 'package:intl/intl.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/utils/api.dart';
 import 'package:localstorage/localstorage.dart';
-// ignore: depend_on_referenced_packages
-import 'package:timezone/timezone.dart';
 
 //refresh the token
 Future<void> refreshToken() async {
@@ -110,8 +108,6 @@ String priceFormatter(int price) {
 
 void sendPushNotification(NotificationModel notification) async {
   final notificationPush = FlutterLocalNotificationsPlugin();
-  final Location location = getLocation('Asia/Karachi');
-  final TZDateTime dateTime = TZDateTime.now(location);
   notificationPush.show(
     notification.id,
     notification.title,

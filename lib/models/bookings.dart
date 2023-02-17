@@ -58,7 +58,7 @@ class BookingStatus {
   });
 
   final int id;
-  final String name;
+  String name;
   String? description;
 
   factory BookingStatus.fromJson(String str) =>

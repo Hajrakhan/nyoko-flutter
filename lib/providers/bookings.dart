@@ -56,7 +56,7 @@ class BookingP with ChangeNotifier {
 
   void getUpcomingBookingsAndSet() async {
     for (var element in _bookings) {
-      if (element.bookingStatus!.name == "Active") {
+      if (element.bookingStatus!.name == "Confirmed") {
         _upcomingBookings = [];
         _upcomingBookings.add(element);
       }
@@ -74,7 +74,7 @@ class BookingP with ChangeNotifier {
 
   void getCompletedBookingsAndSet() async {
     for (var element in _bookings) {
-      if (element.bookingStatus!.name == "Completed") {
+      if (element.bookingStatus!.name == "Accepted") {
         _completedBookings = [];
         _completedBookings.add(element);
       }
@@ -83,7 +83,10 @@ class BookingP with ChangeNotifier {
 
   void getCancelledBookingsAndSet() async {
     for (var element in _bookings) {
-      if (element.bookingStatus!.name == "Cancelled") {
+      if (element.bookingStatus!.name == "Cancelled" ||
+          element.bookingStatus!.name == "Rejected" ||
+          element.bookingStatus!.name == "Withdrawn") {
+        _cancelledBookings = [];
         _cancelledBookings.add(element);
       }
     }
@@ -182,9 +185,23 @@ class BookingP with ChangeNotifier {
     await Bookings().getBookings().then((value) => {
           bookings = value,
         });
+
+    notifyListeners();
   }
 
   Future<int> makeBookingRequest(BookingModel booking) async {
     return await Bookings().bookPackage(booking);
+  }
+
+  Future<int> updateStatus(int bookingId, String status) async {
+    var response = await Bookings().updateStatus(bookingId, status);
+    for (var element in _bookings) {
+      if (element.id == bookingId) {
+        element.bookingStatus!.name = status;
+      }
+    }
+
+    notifyListeners();
+    return response;
   }
 }

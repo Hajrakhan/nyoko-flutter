@@ -1,9 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/providers/bookings.dart';
+import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
-class RequestCard extends StatelessWidget {
+class RequestCard extends StatefulWidget {
   final String name;
   final String location;
   final String time;
@@ -26,6 +28,13 @@ class RequestCard extends StatelessWidget {
       this.status = 'Pending'});
 
   @override
+  State<RequestCard> createState() => _RequestCardState();
+}
+
+class _RequestCardState extends State<RequestCard> {
+  bool _isUpdating = false;
+
+  @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
@@ -43,7 +52,7 @@ class RequestCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               //avatar circle
-              avatar == ''
+              widget.avatar == ''
                   ? const CircleAvatar(
                       radius: 30,
                       backgroundColor: kAccentColor,
@@ -58,7 +67,7 @@ class RequestCard extends StatelessWidget {
                       backgroundColor: kAccentColor,
                       child: ClipOval(
                         child: CachedNetworkImage(
-                          imageUrl: avatar,
+                          imageUrl: widget.avatar,
                           fit: BoxFit.cover,
                           width: 60,
                           height: 60,
@@ -89,7 +98,7 @@ class RequestCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    name,
+                    widget.name,
                     style: const TextStyle(
                         color: kSecondaryColor,
                         fontFamily: kFontFamily,
@@ -107,7 +116,7 @@ class RequestCard extends StatelessWidget {
                         size: 16,
                       ),
                       Text(
-                        location,
+                        widget.location,
                         style: const TextStyle(
                             color: kSecondaryColor,
                             fontFamily: kFontFamily,
@@ -124,7 +133,7 @@ class RequestCard extends StatelessWidget {
             height: 20,
           ),
           Text(
-            message,
+            widget.message,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
@@ -150,7 +159,7 @@ class RequestCard extends StatelessWidget {
                 width: 5,
               ),
               Text(
-                date,
+                widget.date,
                 style: const TextStyle(
                     color: kAccentColor,
                     fontFamily: kFontFamily,
@@ -170,7 +179,7 @@ class RequestCard extends StatelessWidget {
                 width: 5,
               ),
               Text(
-                time,
+                widget.time,
                 style: const TextStyle(
                     color: kAccentColor,
                     fontFamily: kFontFamily,
@@ -197,7 +206,7 @@ class RequestCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               //approve button
-              if (status == 'Pending')
+              if (widget.status == 'Pending')
                 TextButton(
                   style: TextButton.styleFrom(
                     backgroundColor: kSecondaryColor,
@@ -205,22 +214,95 @@ class RequestCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(26),
                     ),
                   ),
-                  onPressed: () {},
+                  onPressed: () {
+                    setState(() {
+                      _isUpdating = true;
+                    });
+                    if (widget.isPhotographer) {
+                      Provider.of<BookingP>(context, listen: false)
+                          .updateStatus(
+                              (widget.key as ValueKey).value, 'Confirmed')
+                          .then((value) => setState(() {
+                                _isUpdating = false;
+                              }));
+                    } else {
+                      Provider.of<BookingP>(context, listen: false)
+                          .updateStatus(
+                              (widget.key as ValueKey).value, 'Withdrawn')
+                          .then((value) => setState(() {
+                                _isUpdating = false;
+                              }));
+                    }
+                  },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 20, vertical: 10),
-                    child: Text(
-                      isPhotographer ? 'Approve' : 'Withdraw',
-                      style: const TextStyle(
-                          color: kAccentColor,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                          letterSpacing: 1.2),
-                    ),
+                    child: _isUpdating
+                        ? const Text(
+                            'Updating...',
+                            style: TextStyle(
+                                color: kAccentColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                                letterSpacing: 1.2),
+                          )
+                        : Text(
+                            widget.isPhotographer ? 'Approve' : 'Withdraw',
+                            style: const TextStyle(
+                                color: kAccentColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                                letterSpacing: 1.2),
+                          ),
                   ),
                 ),
-              if (status != 'Pending')
+              if (widget.status == 'Confirmed' || widget.status == 'Dilivered')
+                TextButton(
+                  style: TextButton.styleFrom(
+                    backgroundColor: kSecondaryColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(26),
+                    ),
+                  ),
+                  onPressed: () {
+                    if (widget.isPhotographer) {
+                      //move to photovault
+                      Navigator.pushNamed(
+                        context,
+                        '/photoshoot-details',
+                        arguments: (widget.key as ValueKey).value,
+                      );
+                    }
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 10),
+                    child: _isUpdating
+                        ? const Text(
+                            'Updating...',
+                            style: TextStyle(
+                                color: kAccentColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                                letterSpacing: 1.2),
+                          )
+                        : const Text(
+                            "View Details",
+                            style: TextStyle(
+                                color: kAccentColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                                letterSpacing: 1.2),
+                          ),
+                  ),
+                ),
+              if (widget.status != 'Pending' &&
+                  widget.status != 'Confirmed' &&
+                  widget.status != 'Dilivered')
                 TextButton(
                   style: TextButton.styleFrom(
                     backgroundColor: kAccentColor,
@@ -233,7 +315,7 @@ class RequestCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 20, vertical: 10),
                     child: Text(
-                      status!,
+                      widget.status!,
                       style: const TextStyle(
                           color: kSecondaryColor,
                           fontFamily: kFontFamily,
@@ -245,7 +327,7 @@ class RequestCard extends StatelessWidget {
                 ),
               //price
               Text(
-                price,
+                widget.price,
                 style: const TextStyle(
                     color: kSecondaryColor,
                     fontFamily: kFontFamily,

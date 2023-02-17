@@ -36,7 +36,6 @@ class Bookings {
   Future<int> bookPackage(BookingModel booking) async {
     final response = await ApiWrapper.post('/booking/',
         body: booking.toMap(), isauthenticated: true);
-    print(response.body);
     return response.statusCode;
   }
 
@@ -121,10 +120,14 @@ class Bookings {
         '/booking/bookingItem/',
         body: bookingItem.toMap(),
         isauthenticated: true);
-    print(bookingItem.toMap());
-    response.stream.transform(utf8.decoder).listen((value) {
-      print(value);
-    });
+    response.stream.transform(utf8.decoder).listen((value) {});
+    return response.statusCode;
+  }
+
+  //update status /booking/update/status/
+  Future<int> updateStatus(int id, String status) async {
+    final response = await ApiWrapper.put('/booking/update/status/',
+        body: {'id': id, 'status': status}, isauthenticated: true);
     return response.statusCode;
   }
 }

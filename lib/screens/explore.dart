@@ -185,7 +185,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               physics: const NeverScrollableScrollPhysics(),
               itemCount: 3,
               itemBuilder: (context, index) {
-                return featuredImage('https://picsum.photos/200/300');
+                return featuredImage('https://picsum.photos/200/300', 4.5);
               },
             ),
           ],

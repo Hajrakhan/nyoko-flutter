@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -12,6 +12,7 @@ import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/photographer.dart';
+import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
@@ -41,7 +42,11 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/create.dart';
+import 'package:nyoko/screens/photoshootDetails.dart';
 import 'package:nyoko/screens/photoshoots.dart';
+import 'package:nyoko/screens/photovault/files.dart';
+import 'package:nyoko/screens/photovault/folders.dart';
+import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
 import 'package:nyoko/screens/settings/bookmarkeduser.dart';
@@ -49,16 +54,16 @@ import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/screens/splash.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
+
+// ignore: depend_on_referenced_packages
 import 'package:timezone/data/latest.dart' as tz;
-import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:workmanager/workmanager.dart';
 
 // Mandatory if the App is obfuscated or using Flutter 3.1+
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
-    print(
-        "Native called background task: $task"); //simpleTask will be emitted here.
-    final channel = await WebSocketWrapper.connect('/ws/notifications/');
+    //simpleTask will be emitted here.
 
     return Future.value(true);
   });
@@ -82,18 +87,21 @@ Future<void> main() async {
   Workmanager().registerPeriodicTask(
     "1",
     "simpleTask",
-    frequency: Duration(seconds: 15),
-    initialDelay: Duration(seconds: 10),
+    frequency: const Duration(seconds: 15),
+    initialDelay: const Duration(seconds: 10),
     constraints: Constraints(
       networkType: NetworkType.connected,
     ),
   );
-
+  await FlutterDownloader.initialize(
+      debug: false // optional: set false to disable printing logs to console
+      );
   tz.initializeTimeZones();
   await dotenv.load(fileName: '.env');
   runApp(RestartWidget(child: MyApp()));
 }
 
+// ignore: must_be_immutable
 class MyApp extends StatelessWidget {
   MyApp({super.key});
   LocalStorage storage = LocalStorage('nyoko');
@@ -115,6 +123,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ExploreProvider()),
         ChangeNotifierProvider(create: (_) => LocationP()),
         ChangeNotifierProvider(create: (_) => UserP()),
+        ChangeNotifierProvider(create: (_) => PhotoVaultP()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -219,6 +228,20 @@ class MyApp extends StatelessWidget {
 
                 case PhotoshootScreen.routeName:
                   return const PhotoshootScreen();
+                case FoldersScreen.routeName:
+                  return const FoldersScreen();
+                case FilesScreen.routeName:
+                  return FilesScreen(
+                    folderName: settings.arguments as String,
+                  );
+                case ViewPictureScreen.routeName:
+                  return ViewPictureScreen(
+                    url: settings.arguments as String,
+                  );
+                case PhotoshootDetailsScreen.routeName:
+                  return PhotoshootDetailsScreen(
+                    bookingId: settings.arguments as int,
+                  );
                 default:
                   return const HomeScreen();
               }
@@ -235,6 +258,7 @@ class MyApp extends StatelessWidget {
           SettingsScreen.routeName: (context) => const SettingsScreen(),
           SignUpScreen.routeName: (context) => const SignUpScreen(),
           ForgotPassScreen.routeName: (context) => const ForgotPassScreen(),
+          // ignore: equal_keys_in_map
           SettingsScreen.routeName: (context) => const SettingsScreen(),
           ProfileScreen.routeName: (context) => ProfileScreen(),
           AccountScreen.routeName: (context) => const AccountScreen(),
@@ -262,6 +286,18 @@ class MyApp extends StatelessWidget {
           CreatePkgWidget.routeName: (context) => const CreatePkgWidget(),
           BookMarkedUserScreen.routeName: (context) =>
               const BookMarkedUserScreen(),
+          FoldersScreen.routeName: (context) => const FoldersScreen(),
+          FilesScreen.routeName: (context) => FilesScreen(
+                folderName:
+                    ModalRoute.of(context)!.settings.arguments as String,
+              ),
+          ViewPictureScreen.routeName: (context) => ViewPictureScreen(
+                url: ModalRoute.of(context)!.settings.arguments as String,
+              ),
+          PhotoshootDetailsScreen.routeName: (context) =>
+              PhotoshootDetailsScreen(
+                bookingId: ModalRoute.of(context)!.settings.arguments as int,
+              ),
         },
       ),
     );

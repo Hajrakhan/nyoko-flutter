@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
 
 Widget submitBtnCommon({
   required String text,
@@ -42,7 +41,7 @@ Widget cancelBtnCommon({
       backgroundColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(25),
-        side: BorderSide(color: Colors.white),
+        side: const BorderSide(color: Colors.white),
       ),
     ),
     child: Text(
