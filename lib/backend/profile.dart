@@ -61,4 +61,30 @@ class Profile {
         isauthenticated: true, body: password.toMap());
     return response.statusCode;
   }
+
+  //become a photographer
+  static Future<int> becomePhotographer(
+      String nationalId, String policeClearance, String portfolio) async {
+    final response = await ApiWrapper.becomeaPhotographer(
+        '/user/request/approval/',
+        isauthenticated: true,
+        body: {
+          'nationalIdCard': nationalId,
+          'policeClearance': policeClearance,
+          'portfolio': portfolio
+        });
+    return response.statusCode;
+  }
+
+  //completion status of the photographer
+  ///user/profile/completed
+  /// return int
+  static Future<String> completionStatus() async {
+    final response =
+        await ApiWrapper.get('/user/profile/completed/', isauthenticated: true);
+    if (response.statusCode == 200) {
+      return response.body;
+    }
+    return '0';
+  }
 }

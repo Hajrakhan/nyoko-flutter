@@ -64,6 +64,10 @@ dependencies:
   flutter_google_places_sdk: ^0.3.2+2
   badges: ^2.0.3
   flutter_downloader: ^1.10.2
+  dio: ^5.0.0
+  path_provider: ^2.0.12
+  table_calendar: ^3.0.9
+  
 dev_dependencies:
   flutter_test:
     sdk: flutter

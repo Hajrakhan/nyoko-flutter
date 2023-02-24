@@ -9,7 +9,7 @@ import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/status.dart' as status;
 
 class ApiWrapper {
-  static final String? _baseUrl = 'http://192.168.1.7:8000/api/';
+  static final String? _baseUrl = 'http://192.168.1.8:8000/api/';
   static final String? _version = dotenv.env['API_VERSION'];
 
   static Future<http.Response> get(String path,
@@ -186,10 +186,48 @@ class ApiWrapper {
     request.headers.addAll(headers);
     return await request.send();
   }
+
+  static Future<http.StreamedResponse> becomeaPhotographer(
+    String path, {
+    Map<String, String>? headers,
+    body,
+    bool isauthenticated = false,
+  }) async {
+    if (isauthenticated) {
+      final LocalStorage storage = LocalStorage('nyoko');
+      final token = storage.getItem('token');
+      headers = {
+        'Content-Type': 'multipart/form-data',
+        'Authorization': 'Bearer $token',
+        'Connection': 'keep-alive'
+      };
+    } else {
+      throw Exception('Not authenticated');
+    }
+    var request =
+        http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
+    //nationalIdCard policeClearance portfolio
+    if (body['nationalIdCard'] != null) {
+      request.files.add(await http.MultipartFile.fromPath(
+          'nationalIdCard', body['nationalIdCard']));
+    }
+    if (body['policeClearance'] != null) {
+      request.files.add(await http.MultipartFile.fromPath(
+          'policeClearance', body['policeClearance']));
+    }
+    if (body['portfolio'] != null) {
+      request.files.add(
+          await http.MultipartFile.fromPath('portfolio', body['portfolio']));
+    }
+    //_InternalLinkedHashMap<String, dynamic> convert body to it
+
+    request.headers.addAll(headers);
+    return await request.send();
+  }
 }
 
 class WebSocketWrapper {
-  static final String? _baseUrl = 'ws://192.168.1.7:8000';
+  static final String? _baseUrl = 'ws://192.168.1.8:8000';
 
   static Future<IOWebSocketChannel> connect(String path) async {
     final LocalStorage storage = LocalStorage('nyoko');

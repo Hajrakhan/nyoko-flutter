@@ -141,6 +141,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             },
                           )
                         : const SizedBox(),
+                    //is loged in and is photographer show settings tile for Calendar
+                    isLogedIn && isPhotographer
+                        ? settingTile(
+                            title: 'Calendar',
+                            icon: const Icon(
+                              Icons.calendar_today_outlined,
+                              color: Colors.white,
+                            ),
+                            onTap: () {
+                              Navigator.pushNamed(context, '/calender');
+                            },
+                          )
+                        : const SizedBox(),
+
                     const Divider(
                       color: Colors.white,
                       thickness: 1,

@@ -12,8 +12,13 @@ Widget checkboxCustom({
       Checkbox(
         value: value,
         onChanged: onChanged,
-        activeColor: Color.fromARGB(255, 255, 255, 255),
-        checkColor: Color.fromARGB(255, 0, 0, 0),
+        activeColor: const Color.fromARGB(255, 255, 255, 255),
+        checkColor: const Color.fromARGB(255, 0, 0, 0),
+        side: const BorderSide(
+          color: Color.fromARGB(255, 255, 255, 255),
+          width: 1,
+          style: BorderStyle.solid,
+        ),
         mouseCursor: MouseCursor.defer,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(

@@ -1,9 +1,7 @@
-// ignore: file_names
-import 'dart:isolate';
-import 'dart:ui';
-
+import 'package:dio/dio.dart';
 import "package:flutter/material.dart";
 import 'package:flutter_downloader/flutter_downloader.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photovault.dart';
@@ -12,6 +10,8 @@ import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 //ReceivePort _port = ReceivePort();
@@ -122,22 +122,80 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             icon: const Icon(Icons.download,
                                 color: kSecondaryColor, size: 30),
                             onPressed: () async {
-                              // print(photovault.deliverables
-                              //     .where((element) =>
-                              //         element.booking.id == widget.bookingId)
-                              //     .first
-                              //     .downloadLink!);
+                              var dio = Dio();
+                              var downloadLink = photovault.deliverables
+                                  .where((element) =>
+                                      element.booking.id == widget.bookingId)
+                                  .first
+                                  .downloadLink;
+                              //filename as booking id and current date wit extension of .zip
+                              var fileName =
+                                  '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
+                              //get external storage directory
+                              var dir = await getTemporaryDirectory();
+                              //create path to save file
+                              var filePath = '${dir!.path}/$fileName';
+                              final notificationPush =
+                                  FlutterLocalNotificationsPlugin();
+                              //ask for storage permission if not granted already
+                              if (await Permission.storage
+                                  .request()
+                                  .isGranted) {
+                                //download file
+                                await dio.download(downloadLink!, filePath,
+                                    onReceiveProgress: (rec, total) {
+                                  //show local notification
+                                  final int progress =
+                                      ((rec / total) * 100).toInt();
 
-                              // await FlutterDownloader.enqueue(
-                              //   url: photovault.deliverables
-                              //       .where((element) =>
-                              //           element.booking.id == widget.bookingId)
-                              //       .first
-                              //       .downloadLink!,
-                              //   savedDir: '/storage/emulated/0/Download',
-                              //   showNotification: true,
-                              //   openFileFromNotification: true,
-                              // );
+                                  notificationPush.show(
+                                    0,
+                                    'Downloading file',
+                                    'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
+                                    NotificationDetails(
+                                      android: AndroidNotificationDetails(
+                                        'channel id',
+                                        'channel NAME',
+                                        priority: Priority.high,
+                                        importance: Importance.max,
+                                        ongoing: true,
+                                        //show progress bar
+                                        showProgress: true,
+                                        progress: progress,
+                                        maxProgress: 100,
+                                      ),
+                                    ),
+                                  );
+                                  if (progress == 100) {
+                                    //dismiss notification when download is complete
+                                    notificationPush.cancel(0);
+                                    //send notification to user for download complete
+                                    notificationPush.show(
+                                      0,
+                                      'Download complete',
+                                      'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
+                                      NotificationDetails(
+                                        android: AndroidNotificationDetails(
+                                          'channel id',
+                                          'channel NAME',
+                                          priority: Priority.high,
+                                          importance: Importance.max,
+                                          ongoing: false,
+                                          //show progress bar
+                                          showProgress: false,
+                                          progress: progress,
+                                          maxProgress: 100,
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                });
+                                //move file to downloads folder
+
+                              } else {
+                                //if permission is not granted
+                                print('Permission not granted');
+                              }
                             },
                           ),
                       ],
@@ -181,7 +239,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                         .getDownloadLink(widget.bookingId)
                                   }
                               });
-                    })
+                    }),
+                const SizedBox(height: 10),
               ],
             ),
           ),

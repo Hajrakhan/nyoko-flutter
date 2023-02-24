@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/providers/profile_p.dart';
+import 'package:provider/provider.dart';
 
 Widget topGridDesktop() {
   return Row(
@@ -19,40 +21,57 @@ Widget topGridDesktop() {
               width: 2,
             ),
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(
-                height: 20,
-              ),
-              const Text('Profile Creation',
-                  style: TextStyle(
-                      color: kSecondaryColor,
-                      fontFamily: kFontFamily,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12)),
-              const SizedBox(
-                height: 20,
-              ),
-              SvgPicture.asset(
-                roundedTickIcon,
-                height: 32,
-                color: kSecondaryColor,
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              const Text('Completed',
-                  style: TextStyle(
-                      color: kSecondaryColor,
-                      fontFamily: kFontFamily,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12)),
-              const SizedBox(
-                height: 20,
-              ),
-            ],
+          child: Consumer<ProfileP>(
+            builder: (context, ProfileP profile, child) {
+              return FutureBuilder(
+                  future: profile.completionStatus(),
+                  builder: (context, AsyncSnapshot snapshot) {
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        const Text('Profile Creation',
+                            style: TextStyle(
+                                color: kSecondaryColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12)),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        snapshot.data == 100
+                            ? SvgPicture.asset(
+                                roundedTickIcon,
+                                height: 32,
+                                color: kSecondaryColor,
+                              )
+                            : const Icon(
+                                Icons.incomplete_circle,
+                                color: kSecondaryColor,
+                                size: 32,
+                              ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Text(
+                            snapshot.data != null
+                                ? '${snapshot.data}% Complete'
+                                : '0% Complete',
+                            style: const TextStyle(
+                                color: kSecondaryColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12)),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                      ],
+                    );
+                  });
+            },
           ),
         ),
       ),

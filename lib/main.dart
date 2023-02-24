@@ -1,3 +1,6 @@
+import 'dart:isolate';
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:localstorage/localstorage.dart';
@@ -29,8 +32,10 @@ import 'package:nyoko/screens/account/storage.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/signup.dart';
+import 'package:nyoko/screens/becomePhotographer.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/bookings/search.dart';
+import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
@@ -93,12 +98,20 @@ Future<void> main() async {
       networkType: NetworkType.connected,
     ),
   );
-  // await FlutterDownloader.initialize(
-  //     debug: false // optional: set false to disable printing logs to console
-  //     );
+  await FlutterDownloader.initialize(
+      debug: false // optional: set false to disable printing logs to console
+      );
+  await FlutterDownloader.registerCallback(downloadCallback);
   tz.initializeTimeZones();
   await dotenv.load(fileName: '.env');
   runApp(RestartWidget(child: MyApp()));
+}
+
+@pragma('vm:entry-point')
+void downloadCallback(String id, DownloadTaskStatus status, int progress) {
+  final SendPort? send =
+      IsolateNameServer.lookupPortByName('downloader_send_port');
+  send!.send([id, status, progress]);
 }
 
 // ignore: must_be_immutable
@@ -298,6 +311,9 @@ class MyApp extends StatelessWidget {
               PhotoshootDetailsScreen(
                 bookingId: ModalRoute.of(context)!.settings.arguments as int,
               ),
+          BecomePhotographerScreen.routeName: (context) =>
+              const BecomePhotographerScreen(),
+          CalanderScreen.routeName: (context) => const CalanderScreen(),
         },
       ),
     );

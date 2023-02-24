@@ -158,20 +158,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
           //background image
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: NetworkImage(
-                  'https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80'),
-              fit: BoxFit.cover,
-              repeat: ImageRepeat.noRepeat,
-              //darken the image
-              opacity: 0.7,
-              colorFilter: ColorFilter.mode(
-                Colors.black54,
-                BlendMode.darken,
-              ),
-            ),
-          ),
+
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SingleChildScrollView(
             child: Column(
