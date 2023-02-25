@@ -7,6 +7,8 @@ class NotificationModel {
     this.title,
     this.description,
     this.read,
+    this.url,
+    this.type,
     this.created,
     this.updated,
   });
@@ -16,6 +18,8 @@ class NotificationModel {
   String? title;
   String? description;
   bool? read;
+  String? url;
+  String? type;
   DateTime? created;
   DateTime? updated;
 
@@ -31,6 +35,8 @@ class NotificationModel {
         title: json["title"] ?? "",
         description: json["description"] ?? "",
         read: json["read"] ?? false,
+        url: json["url"] ?? "",
+        type: json["type"] ?? "",
         created: DateTime.parse(json["created"] ?? "2021-01-01"),
         updated: DateTime.parse(json["updated"] ?? "2021-01-01"),
       );
@@ -41,6 +47,8 @@ class NotificationModel {
         "title": title,
         "description": description,
         "read": read,
+        "url": url,
+        "type": type,
         "created": created!.toIso8601String(),
         "updated": updated!.toIso8601String(),
       };

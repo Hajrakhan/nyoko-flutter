@@ -55,11 +55,11 @@ class PhotoshootScreen extends StatelessWidget {
               labelPadding: const EdgeInsets.symmetric(horizontal: 20),
               height: 50,
               margin: const EdgeInsets.only(
-                  bottom: 30, top: 20, left: 20, right: 20),
+                  bottom: 20, top: 20, left: 20, right: 20),
               background: Container(
                 decoration: const BoxDecoration(
                   color: kInputFieldColor,
-                  borderRadius: BorderRadius.all(Radius.circular(20)),
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
               ),
               indicatorColor: kSecondaryColor,

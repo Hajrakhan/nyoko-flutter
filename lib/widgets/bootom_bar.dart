@@ -18,16 +18,20 @@ class BottomBar extends StatelessWidget {
       currentIndex: currentIndex,
       backgroundColor: kBottonBarBackgroundColor,
       elevation: 5,
-      iconSize: 30,
-      showSelectedLabels: false,
+      iconSize: 20,
+      selectedFontSize: 15,
+      unselectedFontSize: 15,
+      showSelectedLabels: true,
       type: BottomNavigationBarType.fixed,
-      showUnselectedLabels: false,
+      showUnselectedLabels: true,
       selectedItemColor: kPrimaryColor,
+      selectedLabelStyle: const TextStyle(color: kSecondaryColor),
+      unselectedLabelStyle: const TextStyle(color: kSecondaryColor),
       unselectedIconTheme: const IconThemeData(
         color: Colors.white,
       ),
       selectedIconTheme: const IconThemeData(
-        color: kPrimaryColor,
+        color: kSecondaryColor,
       ),
       onTap: ((value) => {
             if (value != currentIndex)
@@ -54,7 +58,7 @@ class BottomBar extends StatelessWidget {
             homeIcon,
             color: currentIndex == 0 ? kHighlightColor : kSecondaryColor,
           ),
-          label: '',
+          label: 'Home',
           tooltip: 'Home',
         ),
         BottomNavigationBarItem(
@@ -63,7 +67,7 @@ class BottomBar extends StatelessWidget {
             photoshootIcon,
             color: currentIndex == 1 ? kHighlightColor : kSecondaryColor,
           ),
-          label: '',
+          label: 'Photoshoots',
           tooltip: 'Photoshoots',
         ),
         BottomNavigationBarItem(
@@ -74,7 +78,7 @@ class BottomBar extends StatelessWidget {
             height: 30,
             color: currentIndex == 2 ? kHighlightColor : kSecondaryColor,
           ),
-          label: '',
+          label: 'Explore',
           tooltip: 'Explore',
         ),
         BottomNavigationBarItem(
@@ -83,7 +87,7 @@ class BottomBar extends StatelessWidget {
             inboxIcon,
             color: currentIndex == 3 ? kHighlightColor : kSecondaryColor,
           ),
-          label: '',
+          label: 'Chat',
         ),
         BottomNavigationBarItem(
           backgroundColor: currentIndex == 4 ? kPrimaryColor : kSecondaryColor,
@@ -91,7 +95,7 @@ class BottomBar extends StatelessWidget {
             settingsIcon,
             color: currentIndex == 4 ? kHighlightColor : kSecondaryColor,
           ),
-          label: '',
+          label: 'Settings',
         ),
       ],
     );
@@ -111,16 +115,20 @@ class AuthBottomBar extends StatelessWidget {
       currentIndex: currentIndex,
       backgroundColor: kBottonBarBackgroundColor,
       elevation: 5,
-      iconSize: 30,
-      showSelectedLabels: false,
+      iconSize: 20,
+      selectedFontSize: 15,
+      unselectedFontSize: 15,
+      showSelectedLabels: true,
       type: BottomNavigationBarType.fixed,
-      showUnselectedLabels: false,
+      showUnselectedLabels: true,
       selectedItemColor: kPrimaryColor,
+      selectedLabelStyle: const TextStyle(color: Colors.white),
+      unselectedLabelStyle: const TextStyle(color: Colors.white),
       unselectedIconTheme: const IconThemeData(
         color: Colors.white,
       ),
       selectedIconTheme: const IconThemeData(
-        color: kPrimaryColor,
+        color: kSecondaryColor,
       ),
       onTap: ((value) => {
             if (value != currentIndex)
@@ -145,7 +153,7 @@ class AuthBottomBar extends StatelessWidget {
             dashboardIcon,
             color: currentIndex == 0 ? kHighlightColor : kSecondaryColor,
           ),
-          label: '',
+          label: 'Dashboard',
           tooltip: 'Dashboard',
         ),
         BottomNavigationBarItem(
@@ -154,7 +162,7 @@ class AuthBottomBar extends StatelessWidget {
             packagesIcon,
             color: currentIndex == 1 ? kHighlightColor : kSecondaryColor,
           ),
-          label: '',
+          label: 'Dashboard',
           tooltip: 'Packages',
         ),
         BottomNavigationBarItem(
@@ -163,7 +171,7 @@ class AuthBottomBar extends StatelessWidget {
             photoshootIcon,
             color: currentIndex == 2 ? kHighlightColor : kSecondaryColor,
           ),
-          label: '',
+          label: 'Photoshoots',
           tooltip: 'Photoshoots',
         ),
         BottomNavigationBarItem(
@@ -172,7 +180,7 @@ class AuthBottomBar extends StatelessWidget {
             inboxIcon,
             color: currentIndex == 3 ? kHighlightColor : kSecondaryColor,
           ),
-          label: '',
+          label: 'Inbox',
           tooltip: 'Inbox',
         ),
         BottomNavigationBarItem(
@@ -181,7 +189,7 @@ class AuthBottomBar extends StatelessWidget {
             settingsIcon,
             color: currentIndex == 4 ? kHighlightColor : kSecondaryColor,
           ),
-          label: '',
+          label: 'Settings',
           tooltip: 'Settings',
         ),
       ],

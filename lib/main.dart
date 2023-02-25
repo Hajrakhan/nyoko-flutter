@@ -199,71 +199,128 @@ class MyApp extends StatelessWidget {
         ),
         onGenerateRoute: (settings) {
           //remove animation from route change all together
-          return PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) {
-              switch (settings.name) {
-                case HomeScreen.routeName:
-                  return const HomeScreen();
-                case LoginScreen.routeName:
-                  return const LoginScreen();
-                case SettingsScreen.routeName:
-                  return const SettingsScreen();
-                case SignUpScreen.routeName:
-                  return const SignUpScreen();
-                case ForgotPassScreen.routeName:
-                  return const ForgotPassScreen();
-                case SettingsScreen.routeName:
-                  return const SettingsScreen();
-                case ProfileScreen.routeName:
-                  return ProfileScreen();
-                case AccountScreen.routeName:
-                  return const AccountScreen();
-                case ContactUs.routeName:
-                  return const ContactUs();
-                case FeedBackScreen.routeName:
-                  return const FeedBackScreen();
-                case InviteScreen.routeName:
-                  return const InviteScreen();
-                case DashboardScreen.routeName:
-                  return const DashboardScreen();
-                case PackagesScreen.routeName:
-                  return const PackagesScreen();
-                case NotificationsScreen.routeName:
-                  return const NotificationsScreen();
-
-                case SearcedScreen.routeName:
-                  return SearcedScreen(
-                    settings.arguments as String,
-                  );
-
-                case ExploreScreen.routeName:
-                  return const ExploreScreen();
-
-                case PhotoshootScreen.routeName:
-                  return const PhotoshootScreen();
-                case FoldersScreen.routeName:
-                  return const FoldersScreen();
-                case FilesScreen.routeName:
-                  return FilesScreen(
-                    folderName: settings.arguments as String,
-                  );
-                case ViewPictureScreen.routeName:
-                  return ViewPictureScreen(
-                    url: settings.arguments as String,
-                  );
-                case PhotoshootDetailsScreen.routeName:
-                  return PhotoshootDetailsScreen(
-                    bookingId: settings.arguments as int,
-                  );
-                default:
-                  return const HomeScreen();
-              }
-            },
-            transitionsBuilder:
-                (context, animation, secondaryAnimation, child) {
-              return child;
-            },
-          );
+          if (settings.name == HomeScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const HomeScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == LoginScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const LoginScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == SignUpScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const SignUpScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == ForgotPassScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const ForgotPassScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == SettingsScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const SettingsScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == ProfileScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => ProfileScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == AccountScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const AccountScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == ContactUs.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const ContactUs(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == FeedBackScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const FeedBackScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == InviteScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const InviteScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == DashboardScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const DashboardScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == PackagesScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const PackagesScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == NotificationsScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const NotificationsScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == PhotoshootScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => const PhotoshootScreen(),
+              transitionsBuilder: (_, animation, __, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          }
+          if (settings.name == PhotoshootDetailsScreen.routeName) {
+            return PageRouteBuilder(
+              pageBuilder: (_, __, ___) => PhotoshootDetailsScreen(
+                bookingId: settings.arguments as int,
+              ),
+              transitionsBuilder: (_, __, ___, child) {
+                return FadeTransition(opacity: __, child: child);
+              },
+            );
+          }
         },
         routes: {
           HomeScreen.routeName: (context) => const HomeScreen(),

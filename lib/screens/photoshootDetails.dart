@@ -80,6 +80,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 const SizedBox(height: 10),
                 Consumer<PhotoVaultP>(
                   builder: (context, PhotoVaultP photovault, child) {
+                    if (photovault.deliverables.isEmpty) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
                     return Row(
                       children: [
                         submitBtnCommon(
@@ -90,7 +93,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               if (element.booking.id == widget.bookingId) {
                                 //if it have folder
                                 //check type of folder
-                                print(element.folder.toString());
                                 if (element.folder.toString() != '') {
                                   Navigator.pushNamed(
                                       context, '/photovault/files',

@@ -213,7 +213,7 @@ class NotificationsScreen extends StatelessWidget {
                     children: [
                       //mark all as read icon
                       Container(
-                        padding: const EdgeInsets.only(right: 20),
+                        padding: const EdgeInsets.only(right: 10),
                         margin: const EdgeInsets.symmetric(horizontal: 20),
                         alignment: Alignment.centerRight,
                         child: GestureDetector(
@@ -244,7 +244,7 @@ class NotificationsScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(
-                        height: 20,
+                        height: 10,
                       ),
                       //notification list
                       Consumer<NotificationProvider>(

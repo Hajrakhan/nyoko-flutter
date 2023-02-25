@@ -29,4 +29,11 @@ class UserData {
     }
     return data;
   }
+
+  //GET : /user/profile/checklist/
+  Future<dynamic> getProfileChecklist() async {
+    var response =
+        await ApiWrapper.get('/user/profile/checklist/', isauthenticated: true);
+    return response.body;
+  }
 }
