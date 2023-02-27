@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookmark.dart';
+import 'package:nyoko/models/checklist.dart';
 import 'package:nyoko/models/user.dart';
 
 class UserP extends ChangeNotifier {
@@ -28,5 +29,11 @@ class UserP extends ChangeNotifier {
     var response = await UserData().getBookmarkUser();
     //return data
     return response;
+  }
+
+  Future<ChecklistModel> getChecklist() async {
+    var response = await UserData().getProfileChecklist();
+    ChecklistModel checklist = ChecklistModel.fromMap(response);
+    return checklist;
   }
 }

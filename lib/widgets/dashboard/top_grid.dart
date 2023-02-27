@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/providers/userP.dart';
 import 'package:provider/provider.dart';
 
 Widget topGridDesktop() {
@@ -125,55 +126,107 @@ Widget topGridDesktop() {
       Expanded(
         flex: 1,
         child: Container(
-          decoration: BoxDecoration(
-            color: Colors.transparent,
-            borderRadius: const BorderRadius.only(
-              topRight: Radius.circular(10),
-              bottomRight: Radius.circular(10),
+            decoration: BoxDecoration(
+              color: Colors.transparent,
+              borderRadius: const BorderRadius.only(
+                topRight: Radius.circular(10),
+                bottomRight: Radius.circular(10),
+              ),
+              border: Border.all(
+                color: kAccentColor,
+                width: 2,
+              ),
             ),
-            border: Border.all(
-              color: kAccentColor,
-              width: 2,
-            ),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(
-                height: 20,
-              ),
-              const Text('Checklist',
-                  style: TextStyle(
-                      color: kSecondaryColor,
-                      fontFamily: kFontFamily,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12)),
-              const SizedBox(
-                height: 20,
-              ),
-              SvgPicture.asset(
-                checklistsIcon,
-                height: 32,
-                color: kSecondaryColor,
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              const Text(
-                'Clear',
-                style: TextStyle(
-                    color: kSecondaryColor,
-                    fontFamily: kFontFamily,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 12),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-            ],
-          ),
-        ),
+            child: Consumer<UserP>(builder: (context, UserP user, child) {
+              return FutureBuilder(
+                  future: user.getChecklist(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.done) {
+                      return GestureDetector(
+                        onTap: () {
+                          Navigator.pushNamed(context, '/checklist');
+                        },
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            const Text('Checklist',
+                                style: TextStyle(
+                                    color: kSecondaryColor,
+                                    fontFamily: kFontFamily,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 12)),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            SvgPicture.asset(
+                              checklistsIcon,
+                              height: 32,
+                              color: kSecondaryColor,
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Text(
+                              snapshot.data?.profileCompletionPercentage == 100
+                                  ? 'Completed'
+                                  : 'Incomplete',
+                              style: TextStyle(
+                                  color: kSecondaryColor,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 12),
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                          ],
+                        ),
+                      );
+                    } else {
+                      return Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          const Text('Checklist',
+                              style: TextStyle(
+                                  color: kSecondaryColor,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 12)),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          SvgPicture.asset(
+                            checklistsIcon,
+                            height: 32,
+                            color: kSecondaryColor,
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          const Text(
+                            'Clear',
+                            style: TextStyle(
+                                color: kSecondaryColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12),
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                        ],
+                      );
+                    }
+                  });
+            })),
       ),
     ],
   );

@@ -36,6 +36,7 @@ import 'package:nyoko/screens/becomePhotographer.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/calander/calander.dart';
+import 'package:nyoko/screens/checklist.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
@@ -371,6 +372,7 @@ class MyApp extends StatelessWidget {
           BecomePhotographerScreen.routeName: (context) =>
               const BecomePhotographerScreen(),
           CalanderScreen.routeName: (context) => const CalanderScreen(),
+          ChecklistScreen.routeName: (context) => const ChecklistScreen(),
         },
       ),
     );

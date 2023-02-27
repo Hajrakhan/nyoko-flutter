@@ -34,6 +34,6 @@ class UserData {
   Future<dynamic> getProfileChecklist() async {
     var response =
         await ApiWrapper.get('/user/profile/checklist/', isauthenticated: true);
-    return response.body;
+    return json.decode(response.body);
   }
 }

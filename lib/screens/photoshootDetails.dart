@@ -247,7 +247,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
             ),
           ),
         ),
-        bottomNavigationBar: const BottomBar(
+        bottomNavigationBar: const AuthBottomBar(
           currentIndex: 2,
         ));
   }
