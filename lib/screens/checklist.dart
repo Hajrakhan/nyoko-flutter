@@ -285,8 +285,8 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                 );
               });
         }),
-        bottomNavigationBar: const BottomBar(
-          currentIndex: 2,
+        bottomNavigationBar: const AuthBottomBar(
+          currentIndex: 0,
         ));
   }
 }
