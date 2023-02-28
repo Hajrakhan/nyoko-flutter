@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
@@ -19,25 +20,12 @@ class ChangeCurrency extends StatefulWidget {
 class _ChangeCurrencyState extends State<ChangeCurrency> {
   String? selectedValue = "USD";
   final _dropdownFormKey = GlobalKey<FormState>();
-  List<DropdownMenuItem<String>>? dropdownItems = [
-    const DropdownMenuItem(
-      value: "USD",
-      child: Text("USD"),
-    ),
-    const DropdownMenuItem(
-      value: "EUR",
-      child: Text("EUR"),
-    ),
-    const DropdownMenuItem(
-      value: "QAR",
-      child: Text("QAR"),
-    ),
-  ];
-  int currentIndex = 0;
+  bool _isLoading = false;
   @override
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
+
     return Scaffold(
         appBar: AppBar(
           backgroundColor: kBackgroundColor,
@@ -65,35 +53,64 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                   ),
                   child: Column(
                     children: [
-                      DropdownButtonFormField(
-                          icon: const Icon(
-                            Icons.arrow_drop_down,
-                            color: Colors.white,
-                          ),
-                          decoration: InputDecoration(
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                  color: Colors.black, width: 2),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            border: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                  color: Colors.black, width: 2),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            filled: true,
-                            fillColor: Colors.black38,
-                          ),
-                          validator: (value) =>
-                              value == null ? "Select a Currency" : null,
-                          dropdownColor: Colors.black,
-                          value: selectedValue,
-                          onChanged: (String? newValue) {
-                            setState(() {
-                              selectedValue = newValue!;
-                            });
-                          },
-                          items: dropdownItems),
+                      Consumer<ProfileP>(
+                        builder: (context, ProfileP profileP, child) {
+                          return FutureBuilder(
+                            future: profileP.getCurrency(),
+                            builder: (context, snapshot) {
+                              List<DropdownMenuItem<String>>? dropdownItems =
+                                  [];
+                              if (snapshot.hasData) {
+                                List<CurrencyModel> currencies =
+                                    snapshot.data as List<CurrencyModel>;
+                                currencies.forEach((element) {
+                                  dropdownItems.add(
+                                    DropdownMenuItem(
+                                      value: element.code,
+                                      child: Text(element.code),
+                                    ),
+                                  );
+                                });
+                              }
+                              if (snapshot.hasData) {
+                                return DropdownButtonFormField(
+                                    icon: const Icon(
+                                      Icons.arrow_drop_down,
+                                      color: Colors.white,
+                                    ),
+                                    decoration: InputDecoration(
+                                      enabledBorder: OutlineInputBorder(
+                                        borderSide: const BorderSide(
+                                            color: Colors.black, width: 2),
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      border: OutlineInputBorder(
+                                        borderSide: const BorderSide(
+                                            color: Colors.black, width: 2),
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      filled: true,
+                                      fillColor: Colors.black38,
+                                    ),
+                                    validator: (value) => value == null
+                                        ? "Select a Currency"
+                                        : null,
+                                    dropdownColor: Colors.black,
+                                    value: selectedValue,
+                                    onChanged: (String? newValue) {
+                                      setState(() {
+                                        selectedValue = newValue!;
+                                      });
+                                    },
+                                    items: dropdownItems);
+                              }
+                              return const Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            },
+                          );
+                        },
+                      ),
                       const SizedBox(height: 20),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -106,8 +123,17 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                           submitBtnCommon(
                               text: 'Update',
                               onPressed: () {
-                                if (_dropdownFormKey.currentState!.validate()) {
-                                  print(selectedValue);
+                                if (selectedValue != null) {
+                                  setState(() {
+                                    _isLoading = true;
+                                  });
+                                  Provider.of<ProfileP>(context, listen: false)
+                                      .updateCurrency(selectedValue!)
+                                      .then((value) {
+                                    setState(() {
+                                      _isLoading = false;
+                                    });
+                                  });
                                 }
                               }),
                         ],

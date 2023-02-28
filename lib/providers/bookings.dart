@@ -33,6 +33,7 @@ class BookingP with ChangeNotifier {
     _bookings = value;
     getCompletedBookingsAndSet();
     getExpiredBookingsAndSet();
+    getUpcomingBookingsAndSet();
     getCancelledBookingsAndSet();
     getPendingBookingsAndSet();
   }
@@ -56,7 +57,8 @@ class BookingP with ChangeNotifier {
 
   void getUpcomingBookingsAndSet() async {
     for (var element in _bookings) {
-      if (element.bookingStatus!.name == "Confirmed") {
+      if (element.bookingStatus!.name == "Confirmed" ||
+          element.bookingStatus!.name == "Delivered") {
         _upcomingBookings = [];
         _upcomingBookings.add(element);
       }

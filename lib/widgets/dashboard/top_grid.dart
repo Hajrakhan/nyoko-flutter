@@ -9,17 +9,16 @@ Widget topGridDesktop() {
   return Row(
     children: [
       Expanded(
-        flex: 1,
+        flex: 20,
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.transparent,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10),
-              bottomLeft: Radius.circular(10),
+            color: kAccentColor,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(10),
             ),
             border: Border.all(
               color: kAccentColor,
-              width: 2,
+              width: 0,
             ),
           ),
           child: Consumer<ProfileP>(
@@ -47,7 +46,7 @@ Widget topGridDesktop() {
                             ? SvgPicture.asset(
                                 roundedTickIcon,
                                 height: 32,
-                                color: kSecondaryColor,
+                                color: Colors.green,
                               )
                             : const Icon(
                                 Icons.incomplete_circle,
@@ -76,14 +75,21 @@ Widget topGridDesktop() {
           ),
         ),
       ),
-      Expanded(
+      const Expanded(
         flex: 1,
+        child: SizedBox(),
+      ),
+      Expanded(
+        flex: 20,
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.transparent,
+            color: kAccentColor,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(10),
+            ),
             border: Border.all(
               color: kAccentColor,
-              width: 2,
+              width: 0,
             ),
           ),
           child: Column(
@@ -123,18 +129,21 @@ Widget topGridDesktop() {
           ),
         ),
       ),
-      Expanded(
+      const Expanded(
         flex: 1,
+        child: SizedBox(),
+      ),
+      Expanded(
+        flex: 20,
         child: Container(
             decoration: BoxDecoration(
-              color: Colors.transparent,
-              borderRadius: const BorderRadius.only(
-                topRight: Radius.circular(10),
-                bottomRight: Radius.circular(10),
+              color: kAccentColor,
+              borderRadius: const BorderRadius.all(
+                Radius.circular(10),
               ),
               border: Border.all(
                 color: kAccentColor,
-                width: 2,
+                width: 0,
               ),
             ),
             child: Consumer<UserP>(builder: (context, UserP user, child) {

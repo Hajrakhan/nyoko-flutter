@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/profile.dart';
+import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
@@ -117,5 +118,17 @@ class ProfileP with ChangeNotifier {
   Future<int> completionStatus() async {
     String status = await Profile.completionStatus();
     return int.parse(status);
+  }
+
+  //get currency
+  Future<List<CurrencyModel>> getCurrency() async {
+    List<CurrencyModel> currency = await Profile.getCurrency();
+    return currency;
+  }
+
+  //update currency
+  Future<int> updateCurrency(String code) async {
+    int status = await Profile.updateCurrency(code);
+    return status;
   }
 }

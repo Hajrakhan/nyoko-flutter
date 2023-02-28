@@ -18,20 +18,23 @@ class BottomBar extends StatelessWidget {
       currentIndex: currentIndex,
       backgroundColor: kBottonBarBackgroundColor,
       elevation: 5,
-      iconSize: 20,
-      selectedFontSize: 15,
-      unselectedFontSize: 15,
+      iconSize: 15,
+      selectedFontSize: 10,
+      unselectedFontSize: 10,
       showSelectedLabels: true,
       type: BottomNavigationBarType.fixed,
       showUnselectedLabels: true,
-      selectedItemColor: kPrimaryColor,
-      selectedLabelStyle: const TextStyle(color: kSecondaryColor),
-      unselectedLabelStyle: const TextStyle(color: kSecondaryColor),
+      selectedItemColor: kSecondaryColor,
+      unselectedItemColor: kSecondaryColor,
+      selectedLabelStyle: const TextStyle(color: Colors.white),
+      unselectedLabelStyle: const TextStyle(color: Colors.white),
       unselectedIconTheme: const IconThemeData(
         color: Colors.white,
+        size: 15,
       ),
       selectedIconTheme: const IconThemeData(
         color: kSecondaryColor,
+        size: 15,
       ),
       onTap: ((value) => {
             if (value != currentIndex)
@@ -56,6 +59,8 @@ class BottomBar extends StatelessWidget {
               currentIndex == 0 ? kSecondaryColor : kSecondaryColor,
           icon: SvgPicture.asset(
             homeIcon,
+            height: 20,
+            width: 20,
             color: currentIndex == 0 ? kHighlightColor : kSecondaryColor,
           ),
           label: 'Home',
@@ -65,17 +70,19 @@ class BottomBar extends StatelessWidget {
           backgroundColor: currentIndex == 1 ? kPrimaryColor : kSecondaryColor,
           icon: SvgPicture.asset(
             photoshootIcon,
+            height: 20,
+            width: 20,
             color: currentIndex == 1 ? kHighlightColor : kSecondaryColor,
           ),
-          label: 'Photoshoots',
+          label: 'Bookings',
           tooltip: 'Photoshoots',
         ),
         BottomNavigationBarItem(
           backgroundColor: currentIndex == 2 ? kPrimaryColor : kSecondaryColor,
           icon: SvgPicture.asset(
             exploreIcon,
-            width: 30,
-            height: 30,
+            height: 20,
+            width: 20,
             color: currentIndex == 2 ? kHighlightColor : kSecondaryColor,
           ),
           label: 'Explore',
@@ -93,6 +100,8 @@ class BottomBar extends StatelessWidget {
           backgroundColor: currentIndex == 4 ? kPrimaryColor : kSecondaryColor,
           icon: SvgPicture.asset(
             settingsIcon,
+            height: 20,
+            width: 20,
             color: currentIndex == 4 ? kHighlightColor : kSecondaryColor,
           ),
           label: 'Settings',
@@ -115,20 +124,24 @@ class AuthBottomBar extends StatelessWidget {
       currentIndex: currentIndex,
       backgroundColor: kBottonBarBackgroundColor,
       elevation: 5,
-      iconSize: 20,
-      selectedFontSize: 15,
-      unselectedFontSize: 15,
+      iconSize: 15,
+      selectedFontSize: 10,
+      unselectedFontSize: 10,
+      enableFeedback: true,
       showSelectedLabels: true,
       type: BottomNavigationBarType.fixed,
       showUnselectedLabels: true,
-      selectedItemColor: kPrimaryColor,
+      selectedItemColor: kSecondaryColor,
+      unselectedItemColor: kSecondaryColor,
       selectedLabelStyle: const TextStyle(color: Colors.white),
       unselectedLabelStyle: const TextStyle(color: Colors.white),
       unselectedIconTheme: const IconThemeData(
         color: Colors.white,
+        size: 15,
       ),
       selectedIconTheme: const IconThemeData(
         color: kSecondaryColor,
+        size: 15,
       ),
       onTap: ((value) => {
             if (value != currentIndex)
@@ -147,10 +160,11 @@ class AuthBottomBar extends StatelessWidget {
           }),
       items: [
         BottomNavigationBarItem(
-          backgroundColor:
-              currentIndex == 0 ? kSecondaryColor : kSecondaryColor,
+          backgroundColor: kAccentColor,
           icon: SvgPicture.asset(
             dashboardIcon,
+            height: 20,
+            width: 20,
             color: currentIndex == 0 ? kHighlightColor : kSecondaryColor,
           ),
           label: 'Dashboard',
@@ -160,24 +174,30 @@ class AuthBottomBar extends StatelessWidget {
           backgroundColor: currentIndex == 1 ? kPrimaryColor : kSecondaryColor,
           icon: SvgPicture.asset(
             packagesIcon,
+            height: 20,
+            width: 20,
             color: currentIndex == 1 ? kHighlightColor : kSecondaryColor,
           ),
-          label: 'Dashboard',
+          label: 'Packages',
           tooltip: 'Packages',
         ),
         BottomNavigationBarItem(
           backgroundColor: currentIndex == 2 ? kPrimaryColor : kSecondaryColor,
           icon: SvgPicture.asset(
             photoshootIcon,
+            height: 20,
+            width: 20,
             color: currentIndex == 2 ? kHighlightColor : kSecondaryColor,
           ),
-          label: 'Photoshoots',
-          tooltip: 'Photoshoots',
+          label: 'Bookings',
+          tooltip: 'Bookings',
         ),
         BottomNavigationBarItem(
           backgroundColor: currentIndex == 3 ? kPrimaryColor : kSecondaryColor,
           icon: SvgPicture.asset(
             inboxIcon,
+            height: 20,
+            width: 20,
             color: currentIndex == 3 ? kHighlightColor : kSecondaryColor,
           ),
           label: 'Inbox',
@@ -187,6 +207,8 @@ class AuthBottomBar extends StatelessWidget {
           backgroundColor: currentIndex == 4 ? kPrimaryColor : kSecondaryColor,
           icon: SvgPicture.asset(
             settingsIcon,
+            height: 20,
+            width: 20,
             color: currentIndex == 4 ? kHighlightColor : kSecondaryColor,
           ),
           label: 'Settings',

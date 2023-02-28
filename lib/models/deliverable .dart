@@ -2,6 +2,8 @@
 
 import 'dart:convert';
 
+import 'package:nyoko/models/bookings.dart';
+
 class DeliverableModel {
   DeliverableModel({
     required this.id,
@@ -80,32 +82,9 @@ class Booking {
   bool paymentStatus;
   DateTime startDate;
   DateTime endDate;
-  int bookingItemId;
+  BookingItemBookingModel bookingItemId;
   String about;
   int bookingStatus;
-
-  Booking copyWith({
-    required int id,
-    required int photographer,
-    required int user,
-    bool? paymentStatus,
-    DateTime? startDate,
-    DateTime? endDate,
-    int? bookingItemId,
-    String? about,
-    int? bookingStatus,
-  }) =>
-      Booking(
-        id: id,
-        photographer: photographer,
-        user: user,
-        paymentStatus: paymentStatus ?? this.paymentStatus,
-        startDate: startDate ?? this.startDate,
-        endDate: endDate ?? this.endDate,
-        bookingItemId: bookingItemId ?? this.bookingItemId,
-        about: about ?? this.about,
-        bookingStatus: bookingStatus ?? this.bookingStatus,
-      );
 
   factory Booking.fromJson(String str) => Booking.fromMap(json.decode(str));
 
@@ -118,7 +97,7 @@ class Booking {
         paymentStatus: json["payment_status"],
         startDate: DateTime.parse(json["start_date"]),
         endDate: DateTime.parse(json["end_date"]),
-        bookingItemId: json["bookingItem_id"],
+        bookingItemId: BookingItemBookingModel.fromMap(json["bookingItem_id"]),
         about: json["about"],
         bookingStatus: json["bookingStatus"],
       );

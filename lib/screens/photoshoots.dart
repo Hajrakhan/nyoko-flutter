@@ -101,11 +101,13 @@ class PhotoshootScreen extends StatelessWidget {
                     }
                     //String date = DateTime.parse(booking.bookings[index - 1].startDate!.year!).toString();
                     return RequestCard(
+                      booking: booking.bookings[index - 1],
                       key: ValueKey(booking.bookings[index - 1].id),
                       name: isPhotographer
                           ? '${booking.bookings[index - 1].user?.firstName} ${booking.bookings[index - 1].user?.lastName}'
                           : '${booking.bookings[index - 1].photographer?.firstName} ${booking.bookings[index - 1].photographer?.lastName}',
-                      location: 'Kathmandu',
+                      location:
+                          '${booking.bookings[index - 1].location?[0].address}',
                       avatar: isPhotographer
                           ? '${booking.bookings[index - 1].user?.profilePhoto}'
                           : '${booking.bookings[index - 1].photographer?.profilePhoto}',
@@ -114,9 +116,11 @@ class PhotoshootScreen extends StatelessWidget {
                       date:
                           '${booking.bookings[index - 1].startDate.year} - ${booking.bookings[index - 1].startDate.month} - ${booking.bookings[index - 1].startDate.day}',
                       message: booking.bookings[index - 1].about,
-                      price: 'QAR 1000',
+                      price:
+                          '${booking.bookings[index - 1].bookingItemId.price}',
                       isPhotographer: isPhotographer,
                       status: booking.bookings[index - 1].bookingStatus?.name,
+                      bookingItem: booking.bookings[index - 1].bookingItemId,
                     );
                   },
                 ),
@@ -145,11 +149,13 @@ class PhotoshootScreen extends StatelessWidget {
                     }
                     if (booking.pendingBookings.isNotEmpty) {
                       return RequestCard(
+                        booking: booking.pendingBookings[index - 1],
                         key: ValueKey(booking.pendingBookings[index - 1].id),
                         name: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.firstName} ${booking.pendingBookings[index - 1].user?.lastName}'
                             : '${booking.pendingBookings[index - 1].photographer?.firstName} ${booking.pendingBookings[index - 1].photographer?.lastName}',
-                        location: 'Kathmandu',
+                        location:
+                            '${booking.pendingBookings[index - 1].location?[0].address}',
                         avatar: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.profilePhoto}'
                             : '${booking.pendingBookings[index - 1].photographer?.profilePhoto}',
@@ -159,9 +165,12 @@ class PhotoshootScreen extends StatelessWidget {
                             '${booking.pendingBookings[index - 1].startDate.year} - ${booking.pendingBookings[index - 1].startDate.month} - ${booking.pendingBookings[index - 1].startDate.day}',
                         message: booking.pendingBookings[index - 1].about,
                         isPhotographer: isPhotographer,
-                        price: 'QAR 1000',
+                        price:
+                            '${booking.pendingBookings[index - 1].bookingItemId.price}',
                         status: booking
                             .pendingBookings[index - 1].bookingStatus?.name,
+                        bookingItem:
+                            booking.pendingBookings[index - 1].bookingItemId,
                       );
                     }
                     return Container();
@@ -192,11 +201,13 @@ class PhotoshootScreen extends StatelessWidget {
                     }
                     if (booking.upcomingBookings.isNotEmpty) {
                       return RequestCard(
+                        booking: booking.upcomingBookings[index - 1],
                         key: ValueKey(booking.upcomingBookings[index - 1].id),
                         name: isPhotographer
                             ? '${booking.upcomingBookings[index - 1].user?.firstName} ${booking.upcomingBookings[index - 1].user?.lastName}'
                             : '${booking.upcomingBookings[index - 1].photographer?.firstName} ${booking.upcomingBookings[index - 1].photographer?.lastName}',
-                        location: 'Kathmandu',
+                        location:
+                            '${booking.upcomingBookings[index - 1].location?[0].address}',
                         avatar: isPhotographer
                             ? '${booking.upcomingBookings[index - 1].user?.profilePhoto}'
                             : '${booking.upcomingBookings[index - 1].photographer?.profilePhoto}',
@@ -205,10 +216,13 @@ class PhotoshootScreen extends StatelessWidget {
                         date:
                             '${booking.upcomingBookings[index - 1].startDate.year} - ${booking.upcomingBookings[index - 1].startDate.month} - ${booking.upcomingBookings[index - 1].startDate.day}',
                         message: booking.upcomingBookings[index - 1].about,
-                        price: 'QAR 1000',
+                        price:
+                            '${booking.upcomingBookings[index - 1].bookingItemId.price}',
                         isPhotographer: isPhotographer,
                         status: booking
                             .upcomingBookings[index - 1].bookingStatus?.name,
+                        bookingItem:
+                            booking.upcomingBookings[index - 1].bookingItemId,
                       );
                     } else {
                       return noRequestFound();
@@ -239,11 +253,13 @@ class PhotoshootScreen extends StatelessWidget {
                       );
                     }
                     return RequestCard(
+                      booking: booking.completedBookings[index - 1],
                       key: ValueKey(booking.completedBookings[index - 1].id),
                       name: isPhotographer
                           ? '${booking.completedBookings[index - 1].user?.firstName} ${booking.completedBookings[index - 1].user?.lastName}'
                           : '${booking.completedBookings[index - 1].photographer?.firstName} ${booking.completedBookings[index - 1].photographer?.lastName}',
-                      location: 'Kathmandu',
+                      location:
+                          '${booking.completedBookings[index - 1]..location?[0].address}',
                       avatar: isPhotographer
                           ? '${booking.completedBookings[index - 1].user?.profilePhoto}'
                           : '${booking.completedBookings[index - 1].photographer?.profilePhoto}',
@@ -252,10 +268,13 @@ class PhotoshootScreen extends StatelessWidget {
                       date:
                           '${booking.completedBookings[index - 1].startDate.year} - ${booking.completedBookings[index - 1].startDate.month} - ${booking.completedBookings[index - 1].startDate.day}',
                       message: booking.completedBookings[index - 1].about,
-                      price: 'QAR 1000',
+                      price:
+                          '${booking.completedBookings[index - 1].bookingItemId.price}',
                       isPhotographer: isPhotographer,
                       status: booking
                           .completedBookings[index - 1].bookingStatus?.name,
+                      bookingItem:
+                          booking.completedBookings[index - 1].bookingItemId,
                     );
                   },
                 ),
@@ -283,11 +302,13 @@ class PhotoshootScreen extends StatelessWidget {
                       );
                     }
                     return RequestCard(
+                      booking: booking.cancelledBookings[index - 1],
                       key: ValueKey(booking.cancelledBookings[index - 1].id),
                       name: isPhotographer
                           ? '${booking.cancelledBookings[index - 1].user?.firstName} ${booking.cancelledBookings[index - 1].user?.lastName}'
                           : '${booking.cancelledBookings[index - 1].photographer?.firstName} ${booking.cancelledBookings[index - 1].photographer?.lastName}',
-                      location: 'Kathmandu',
+                      location:
+                          '${booking.cancelledBookings[index - 1]..location?[0].address}',
                       avatar: isPhotographer
                           ? '${booking.cancelledBookings[index - 1].user?.profilePhoto}'
                           : '${booking.cancelledBookings[index - 1].photographer?.profilePhoto}',
@@ -296,10 +317,13 @@ class PhotoshootScreen extends StatelessWidget {
                       date:
                           '${booking.cancelledBookings[index - 1].startDate.year} - ${booking.cancelledBookings[index - 1].startDate.month} - ${booking.cancelledBookings[index - 1].startDate.day}',
                       message: booking.cancelledBookings[index - 1].about,
-                      price: 'QAR 1000',
+                      price:
+                          '${booking.cancelledBookings[index - 1].bookingItemId.price}',
                       isPhotographer: isPhotographer,
                       status: booking
                           .cancelledBookings[index - 1].bookingStatus?.name,
+                      bookingItem:
+                          booking.cancelledBookings[index - 1].bookingItemId,
                     );
                   },
                 ),

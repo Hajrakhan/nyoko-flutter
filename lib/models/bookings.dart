@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/user.dart';
 
 class BookingModel {
@@ -12,6 +13,7 @@ class BookingModel {
     required this.endDate,
     required this.bookingItemId,
     required this.about,
+    this.location,
     this.bookingStatus,
   });
 
@@ -21,8 +23,9 @@ class BookingModel {
   bool? paymentStatus;
   final DateTime startDate;
   final DateTime endDate;
-  final int bookingItemId;
+  final BookingItemBookingModel bookingItemId;
   final String about;
+  List<Location>? location;
   BookingStatus? bookingStatus;
 
   factory BookingModel.fromJson(String str) =>
@@ -37,8 +40,12 @@ class BookingModel {
         paymentStatus: json["payment_status"],
         startDate: DateTime.parse(json["start_date"]),
         endDate: DateTime.parse(json["end_date"]),
-        bookingItemId: json["bookingItem_id"],
+        bookingItemId: BookingItemBookingModel.fromMap(json["bookingItem_id"]),
         about: json["about"],
+        location: json["location"] == null
+            ? null
+            : List<Location>.from(
+                json["location"].map((x) => Location.fromMap(x))),
         bookingStatus: json["bookingStatus"],
       );
 
@@ -102,5 +109,82 @@ class BookingCatagory {
         "id": id,
         "name": name,
         "description": description,
+      };
+}
+
+class BookingItemBookingModel {
+  BookingItemBookingModel({
+    this.id,
+    this.name,
+    this.catagoryId,
+    this.photographerId,
+    this.price,
+    this.time,
+    this.photos,
+    this.description,
+    this.coverImage,
+  });
+
+  int? id;
+  String? name;
+  int? catagoryId;
+  int? photographerId;
+  String? price;
+  int? time;
+  String? photos;
+  String? description;
+  String? coverImage;
+
+  BookingItemBookingModel copyWith({
+    int? id,
+    String? name,
+    int? catagoryId,
+    int? photographerId,
+    String? price,
+    int? time,
+    String? photos,
+    String? description,
+    String? coverImage,
+  }) =>
+      BookingItemBookingModel(
+        id: id ?? this.id,
+        name: name ?? this.name,
+        catagoryId: catagoryId ?? this.catagoryId,
+        photographerId: photographerId ?? this.photographerId,
+        price: price ?? this.price,
+        time: time ?? this.time,
+        photos: photos ?? this.photos,
+        description: description ?? this.description,
+        coverImage: coverImage ?? this.coverImage,
+      );
+
+  factory BookingItemBookingModel.fromJson(String str) =>
+      BookingItemBookingModel.fromMap(json.decode(str));
+
+  String toJson() => json.encode(toMap());
+
+  factory BookingItemBookingModel.fromMap(Map<String, dynamic> json) =>
+      BookingItemBookingModel(
+        id: json["id"],
+        name: json["name"],
+        catagoryId: json["catagory_id"],
+        photographerId: json["photographer_id"],
+        price: json["price"],
+        time: json["time"],
+        photos: json["photos"],
+        description: json["description"],
+        coverImage: json["cover_image"],
+      );
+
+  Map<String, dynamic> toMap() => {
+        "id": id,
+        "name": name,
+        "catagory_id": catagoryId,
+        "photographer_id": photographerId,
+        "price": price,
+        "time": time,
+        "photos": photos,
+        "description": description,
+        "cover_image": coverImage,
       };
 }

@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
@@ -86,5 +89,32 @@ class Profile {
       return response.body;
     }
     return '0';
+  }
+
+  ///user/update/currency/
+  ///Get the currency
+  ///
+  static Future<List<CurrencyModel>> getCurrency() async {
+    final response =
+        await ApiWrapper.get('/user/update/currency/', isauthenticated: true);
+    if (response.statusCode == 200) {
+      var dataDecoded = json.decode(response.body);
+      final List<CurrencyModel> data = [];
+      for (var item in dataDecoded) {
+        data.add(CurrencyModel.fromMap(item));
+      }
+      return data;
+    }
+    return [];
+  }
+
+  ///user/update/currency/
+  ///Update Currency take Code
+
+  static Future<int> updateCurrency(String code) async {
+    final response = await ApiWrapper.post('/user/update/currency/',
+        isauthenticated: true, body: {'currency': code});
+    print(response.body);
+    return response.statusCode;
   }
 }

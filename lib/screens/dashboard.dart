@@ -81,15 +81,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: Column(
               children: [
                 topGridDesktop(),
-                const SizedBox(
-                  height: 20,
-                ),
-                //devider
-                Container(
-                  height: 1,
-                  width: double.infinity,
-                  color: kAccentColor,
-                ),
                 listDashboardDesktop(context),
                 Container(
                   height: 1,
@@ -112,10 +103,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     }
 
                     return RequestCard(
+                      booking: pendingRequests[index - 1],
                       key: ValueKey(pendingRequests[index - 1].id),
                       name:
                           '${pendingRequests[index - 1].user!.firstName}  ${pendingRequests[index - 1].user!.lastName}',
-                      location: 'Kathmandu',
+                      location:
+                          '${pendingRequests[index - 1].location?[0].address}',
                       avatar: pendingRequests[index - 1].user!.profilePhoto ??
                           'https://via.placeholder.com/150',
                       time:
@@ -123,9 +116,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       date:
                           '${pendingRequests[index - 1].startDate.year} - ${pendingRequests[index - 1].startDate.month} - ${pendingRequests[index - 1].startDate.day}',
                       message: pendingRequests[index - 1].about,
-                      price: 'QAR 1000',
+                      price:
+                          pendingRequests[index - 1].bookingItemId.price ?? "",
                       isPhotographer: isPhotographer,
                       status: pendingRequests[index - 1].bookingStatus?.name,
+                      bookingItem: pendingRequests[index - 1].bookingItemId,
                     );
                   },
                 ),
