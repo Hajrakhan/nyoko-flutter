@@ -284,7 +284,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         widget.booking!.bookingStatus?.name == 'Rejected' ||
                     isPhotographer &&
                         widget.booking!.bookingStatus?.name == 'Dilivered')
-                  SizedBox(
+                  const SizedBox(
                     height: 15,
                   ),
                 if (isPhotographer &&
@@ -296,6 +296,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     onPressed: () {
                       Provider.of<BookingP>(context, listen: false)
                           .updateStatus(widget.bookingId, 'Dilivered');
+                      setState(() {
+                        widget.booking!.bookingStatus?.name = 'Dilivered';
+                      });
                     },
                   ),
                 if (isPhotographer &&

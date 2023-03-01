@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -53,7 +54,24 @@ class _FilesScreenState extends State<FilesScreen> {
                     isPhotographer
                         ? IconButton(
                             focusColor: kSecondaryColor,
-                            onPressed: () {},
+                            onPressed: () => {
+                              ImagePicker()
+                                  .pickImage(
+                                      source: ImageSource.gallery,
+                                      imageQuality: 50)
+                                  .then((value) => {
+                                        if (value != null)
+                                          {
+                                            Provider.of<PhotoVaultP>(context,
+                                                    listen: false)
+                                                .uploadFile(8, value.path)
+                                                .then((value) => {
+                                                      if (value == 200)
+                                                        {setState(() {})}
+                                                    })
+                                          }
+                                      })
+                            },
                             icon: const Icon(Icons.add_a_photo_rounded,
                                 color: kSecondaryColor),
                           )
@@ -106,7 +124,7 @@ class _FilesScreenState extends State<FilesScreen> {
                             )
                           : Expanded(
                               child: GridView.builder(
-                                itemCount: snapshot.data.length,
+                                itemCount: snapshot.data?.length,
                                 gridDelegate:
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 2,
@@ -115,7 +133,7 @@ class _FilesScreenState extends State<FilesScreen> {
                                 ),
                                 itemBuilder: (context, index) {
                                   return FileShowWidget(
-                                      snapshot.data[index], context);
+                                      snapshot.data![index].file!, context);
                                 },
                               ),
                             ),

@@ -224,6 +224,36 @@ class ApiWrapper {
     request.headers.addAll(headers);
     return await request.send();
   }
+
+  //upload files to dropbox
+  static Future<http.StreamedResponse> uploadDropbox(
+    String path, {
+    Map<String, String>? headers,
+    body,
+    bool isauthenticated = false,
+  }) async {
+    if (isauthenticated) {
+      final LocalStorage storage = LocalStorage('nyoko');
+      final token = storage.getItem('token');
+      headers = {
+        'Content-Type': 'multipart/form-data',
+        'Authorization': 'Bearer $token',
+        'Connection': 'keep-alive'
+      };
+    } else {
+      throw Exception('Not authenticated');
+    }
+    var request =
+        http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
+    if (body['files'] != null) {
+      request.files
+          .add(await http.MultipartFile.fromPath('files', body['files']));
+    }
+    var bodyMap = Map<String, String>.from(body);
+    request.fields.addAll(bodyMap);
+    request.headers.addAll(headers);
+    return await request.send();
+  }
 }
 
 class WebSocketWrapper {

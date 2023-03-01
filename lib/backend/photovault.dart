@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:nyoko/models/deliverable%20.dart';
+import 'package:nyoko/models/dropboxFile.dart';
 import 'package:nyoko/utils/api.dart';
 
 class PhotovaultBackend {
@@ -22,18 +23,20 @@ class PhotovaultBackend {
   //get all pictures for a booking
   //get request
   //takes in the booking id
-  Future<List<String>> getPictures(int bookingId) async {
+  Future<List<DropboxFileModel>> getPictures(int bookingId) async {
     final response = await ApiWrapper.get(
         '/files/get-files-from-dropbox/?booking_id=$bookingId',
         isauthenticated: true);
-    List<String> files = [];
     if (response.statusCode == 200) {
       //from the files node in the json returnlist of Strings
       final data = json.decode(response.body);
-      for (var i = 0; i < data['files'].length; i++) {
-        files.add(data['files'][i]);
+
+      List<DropboxFileModel> dropboxFiles = [];
+      for (var i = 0; i < data.length; i++) {
+        DropboxFileModel file = DropboxFileModel.fromMap(data[i]);
+        dropboxFiles.add(file);
       }
-      return files;
+      return dropboxFiles;
     } else {
       return [];
     }
@@ -63,8 +66,10 @@ class PhotovaultBackend {
   //upload file to dropbox
   //takes in the booking id and the file
   Future<int> uploadFileToDropbox(int bookingId, String file) async {
-    final response = await ApiWrapper.post('/files/upload-file-to-dropbox/',
-        body: {'booking_id': bookingId, 'file': file}, isauthenticated: true);
+    final response = await ApiWrapper.uploadDropbox(
+        '/files/upload-file-to-dropbox/',
+        body: {'booking_id': bookingId.toString(), 'files': file},
+        isauthenticated: true);
     return response.statusCode;
   }
 
