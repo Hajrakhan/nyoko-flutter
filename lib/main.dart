@@ -143,6 +143,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'NYOKO',
         theme: ThemeData(
+          useMaterial3: false,
           primaryColor: kPrimaryColor,
           dialogTheme: DialogTheme(
             backgroundColor: kBackgroundColor,
@@ -304,11 +305,17 @@ class MyApp extends StatelessWidget {
               },
             );
           }
-          if (settings.name == PhotoshootScreen.routeName) {
+          if (settings.name == '/photoshoots') {
             return PageRouteBuilder(
               pageBuilder: (_, __, ___) => const PhotoshootScreen(),
               transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
+                return SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(100, 0),
+                    end: Offset.zero,
+                  ).animate(animation),
+                  child: child,
+                );
               },
             );
           }

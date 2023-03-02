@@ -92,6 +92,8 @@ class BottomBar extends StatelessWidget {
           backgroundColor: currentIndex == 3 ? kPrimaryColor : kSecondaryColor,
           icon: SvgPicture.asset(
             inboxIcon,
+            height: 20,
+            width: 20,
             color: currentIndex == 3 ? kHighlightColor : kSecondaryColor,
           ),
           label: 'Chat',

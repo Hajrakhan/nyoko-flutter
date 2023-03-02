@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import "package:flutter/material.dart";
 import 'package:flutter_downloader/flutter_downloader.dart';
@@ -14,6 +15,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 //ReceivePort _port = ReceivePort();
 
@@ -192,8 +194,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                   .where((element) =>
                                       element.booking.id == widget.bookingId)
                                   .first
-                                  .downloadLink !=
-                              null)
+                                  .downloadable ==
+                              true)
                             IconButton(
                               icon: const Icon(Icons.download,
                                   color: kSecondaryColor, size: 30),
@@ -294,11 +296,17 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   buttonCustom(
                     title: 'Deliver Photoshoot',
                     onPressed: () {
-                      Provider.of<BookingP>(context, listen: false)
-                          .updateStatus(widget.bookingId, 'Dilivered');
-                      setState(() {
-                        widget.booking!.bookingStatus?.name = 'Dilivered';
-                      });
+                      Provider.of<PhotoVaultP>(context, listen: false)
+                          .getDownloadLink(widget.bookingId)
+                          .then((value) => {
+                                Provider.of<BookingP>(context, listen: false)
+                                    .updateStatus(
+                                        widget.bookingId, 'Dilivered'),
+                                setState(() {
+                                  widget.booking!.bookingStatus?.name =
+                                      'Dilivered';
+                                }),
+                              });
                     },
                   ),
                 if (isPhotographer &&
@@ -307,15 +315,20 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     title: 'Dilivered',
                     onPressed: () {},
                   ),
-                const Text(
-                    '''Please confirm to mark your photoshoot done. After this, you can download the photos shared by your photographer.''',
-                    style: TextStyle(
-                      fontFamily: kFontFamily,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                    )),
+                if (!isPhotographer &&
+                    widget.booking!.bookingStatus?.name == 'Dilivered')
+                  buttonCustom(
+                    title: 'Complete Photoshoot',
+                    onPressed: () {
+                      Provider.of<BookingP>(context, listen: false)
+                          .updateStatus(widget.bookingId, 'Completed');
+                      setState(() {
+                        widget.booking!.bookingStatus?.name = 'Completed';
+                      });
+                    },
+                  ),
                 const SizedBox(height: 10),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 const Text('Mark Photoshoot as done',
                     style: TextStyle(
                       fontFamily: kFontFamily,
@@ -354,6 +367,229 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               });
                     }),
                 const SizedBox(height: 10),
+                //booking details card
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: kPrimaryColor,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      //row from photographer screen with round avatar and name of photographer on other side
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const SizedBox(width: 20),
+                          CircleAvatar(
+                            radius: 50,
+                            backgroundImage: CachedNetworkImageProvider(
+                              '${widget.booking?.user?.profilePhoto}',
+                            ),
+                          ),
+                          const SizedBox(width: 20),
+                          Flexible(
+                            fit: FlexFit.loose,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${widget.booking?.user?.firstName} ${widget.booking?.user?.lastName}',
+                                  style: const TextStyle(
+                                    fontSize: 20,
+                                    fontFamily: kFontFamily,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.location_on_outlined,
+                                      color: kSecondaryColor,
+                                    ),
+                                    Flexible(
+                                      fit: FlexFit.loose,
+                                      child: Text(
+                                        '${widget.booking?.location?[0].address}',
+                                        style: const TextStyle(
+                                          fontSize: 15,
+                                          fontFamily: kFontFamily,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 10),
+                                Row(
+                                  children: const [
+                                    Icon(
+                                      Icons.star,
+                                      color: kSecondaryColor,
+                                    ),
+                                    SizedBox(width: 5),
+                                    Text(
+                                      '4.5 (100 reviews)',
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 10),
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: kAccentColor,
+                            width: 2,
+                          ),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  const Text(
+                                    'Start Date: ',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontFamily: kFontFamily,
+                                      color: kSecondaryColor,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 20),
+                                  Text(
+                                    '${widget.booking?.startDate.day}/${widget.booking?.startDate.month}/${widget.booking?.startDate.year} ${widget.booking?.startDate.hour}:${widget.booking?.startDate.minute}',
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontFamily: kFontFamily,
+                                      color: kSecondaryColor,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              //devide line
+                              Container(
+                                height: 1,
+                                color: kAccentColor,
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  const Text(
+                                    'End Date: ',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 20),
+                                  Text(
+                                    '${widget.booking?.endDate.day}/${widget.booking?.endDate.month}/${widget.booking?.endDate.year} ${widget.booking?.endDate.hour}:${widget.booking?.endDate.minute}',
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontFamily: kFontFamily,
+                                      color: kSecondaryColor,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              //devide line
+                              Container(
+                                height: 1,
+                                color: kAccentColor,
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  const Text(
+                                    'package: ',
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 20),
+                                  Flexible(
+                                    fit: FlexFit.loose,
+                                    child: Text(
+                                      '${widget.booking?.bookingItemId.name}',
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        fontFamily: kFontFamily,
+                                        color: kSecondaryColor,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              //devide line
+                              Container(
+                                height: 1,
+                                color: kAccentColor,
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  const Text(
+                                    'Total Price: ',
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 20),
+                                  Text(
+                                    '${widget.booking?.bookingItemId.price}',
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                      fontFamily: kFontFamily,
+                                      color: kSecondaryColor,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
