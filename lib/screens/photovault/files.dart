@@ -64,7 +64,10 @@ class _FilesScreenState extends State<FilesScreen> {
                                           {
                                             Provider.of<PhotoVaultP>(context,
                                                     listen: false)
-                                                .uploadFile(8, value.path)
+                                                .uploadFile(
+                                                    int.parse(widget.folderName
+                                                        .split('/')[1]),
+                                                    value.path)
                                                 .then((value) => {
                                                       if (value == 200)
                                                         {setState(() {})}

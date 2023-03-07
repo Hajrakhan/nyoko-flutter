@@ -9,7 +9,7 @@ import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/status.dart' as status;
 
 class ApiWrapper {
-  static final String? _baseUrl = 'http://192.168.1.4:8000/api/';
+  static final String? _baseUrl = 'http://stage.nyoko.com:8000/api/';
   static final String? _version = dotenv.env['API_VERSION'];
 
   static Future<http.Response> get(String path,
@@ -257,7 +257,7 @@ class ApiWrapper {
 }
 
 class WebSocketWrapper {
-  static final String? _baseUrl = 'ws://192.168.1.4:8000';
+  static final String? _baseUrl = 'ws://stage.nyoko.com:8000';
 
   static Future<IOWebSocketChannel> connect(String path) async {
     final LocalStorage storage = LocalStorage('nyoko');

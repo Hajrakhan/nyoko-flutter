@@ -23,33 +23,36 @@ class _HomeScreenState extends State<HomeScreen> {
   TextEditingController controller = TextEditingController();
   final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
   Future<FindAutocompletePredictionsResponse> predictions =
+      // ignore: prefer_const_constructors
       Future.value(FindAutocompletePredictionsResponse([]));
   @override
   void initState() {
     super.initState();
-    Provider.of<Authentication>(context, listen: false)
-        .verifyToken()
-        .then((value) => {
-              if (value != 200)
-                {
-                  Provider.of<Authentication>(context, listen: false)
-                      .refreshToken()
-                      .then((value) => {
-                            if (value != 200)
-                              {
-                                Provider.of<Authentication>(context,
-                                        listen: false)
-                                    .logout()
-                              }
-                            else
-                              {
-                                Provider.of<Authentication>(context,
-                                        listen: false)
-                                    .logout()
-                              }
-                          })
-                }
-            });
+    if (mounted) {
+      Provider.of<Authentication>(context, listen: false)
+          .verifyToken()
+          .then((value) => {
+                if (value != 200)
+                  {
+                    Provider.of<Authentication>(context, listen: false)
+                        .refreshToken()
+                        .then((value) => {
+                              if (value != 200)
+                                {
+                                  Provider.of<Authentication>(context,
+                                          listen: false)
+                                      .logout()
+                                }
+                              else
+                                {
+                                  Provider.of<Authentication>(context,
+                                          listen: false)
+                                      .logout()
+                                }
+                            })
+                  }
+              });
+    }
   }
 
   @override
@@ -63,6 +66,12 @@ class _HomeScreenState extends State<HomeScreen> {
             MaterialPageRoute(builder: (context) => const DashboardScreen()));
       });
     }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    controller.dispose();
   }
 
   @override

@@ -106,8 +106,9 @@ class PhotoshootScreen extends StatelessWidget {
                       name: isPhotographer
                           ? '${booking.bookings[index - 1].user?.firstName} ${booking.bookings[index - 1].user?.lastName}'
                           : '${booking.bookings[index - 1].photographer?.firstName} ${booking.bookings[index - 1].photographer?.lastName}',
-                      location:
-                          '${booking.bookings[index - 1].location?[0].address}',
+                      location: booking.bookings[index - 1].location!.isEmpty
+                          ? 'No location'
+                          : '${booking.bookings[index - 1].location![0].address}',
                       avatar: isPhotographer
                           ? '${booking.bookings[index - 1].user?.profilePhoto}'
                           : '${booking.bookings[index - 1].photographer?.profilePhoto}',
@@ -154,8 +155,10 @@ class PhotoshootScreen extends StatelessWidget {
                         name: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.firstName} ${booking.pendingBookings[index - 1].user?.lastName}'
                             : '${booking.pendingBookings[index - 1].photographer?.firstName} ${booking.pendingBookings[index - 1].photographer?.lastName}',
-                        location:
-                            '${booking.pendingBookings[index - 1].location?[0].address}',
+                        location: booking
+                                .pendingBookings[index - 1].location!.isEmpty
+                            ? 'No location'
+                            : '${booking.pendingBookings[index - 1].location![0].address}',
                         avatar: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.profilePhoto}'
                             : '${booking.pendingBookings[index - 1].photographer?.profilePhoto}',
@@ -206,8 +209,10 @@ class PhotoshootScreen extends StatelessWidget {
                         name: isPhotographer
                             ? '${booking.upcomingBookings[index - 1].user?.firstName} ${booking.upcomingBookings[index - 1].user?.lastName}'
                             : '${booking.upcomingBookings[index - 1].photographer?.firstName} ${booking.upcomingBookings[index - 1].photographer?.lastName}',
-                        location:
-                            '${booking.upcomingBookings[index - 1].location?[0].address}',
+                        location: booking
+                                .upcomingBookings[index - 1].location!.isEmpty
+                            ? 'No location'
+                            : '${booking.upcomingBookings[index - 1].location![0].address}',
                         avatar: isPhotographer
                             ? '${booking.upcomingBookings[index - 1].user?.profilePhoto}'
                             : '${booking.upcomingBookings[index - 1].photographer?.profilePhoto}',
@@ -258,8 +263,10 @@ class PhotoshootScreen extends StatelessWidget {
                       name: isPhotographer
                           ? '${booking.completedBookings[index - 1].user?.firstName} ${booking.completedBookings[index - 1].user?.lastName}'
                           : '${booking.completedBookings[index - 1].photographer?.firstName} ${booking.completedBookings[index - 1].photographer?.lastName}',
-                      location:
-                          '${booking.completedBookings[index - 1]..location?[0].address}',
+                      location: booking
+                              .completedBookings[index - 1].location!.isEmpty
+                          ? 'No location'
+                          : '${booking.completedBookings[index - 1].location![0].address}',
                       avatar: isPhotographer
                           ? '${booking.completedBookings[index - 1].user?.profilePhoto}'
                           : '${booking.completedBookings[index - 1].photographer?.profilePhoto}',
@@ -307,8 +314,10 @@ class PhotoshootScreen extends StatelessWidget {
                       name: isPhotographer
                           ? '${booking.cancelledBookings[index - 1].user?.firstName} ${booking.cancelledBookings[index - 1].user?.lastName}'
                           : '${booking.cancelledBookings[index - 1].photographer?.firstName} ${booking.cancelledBookings[index - 1].photographer?.lastName}',
-                      location:
-                          '${booking.cancelledBookings[index - 1]..location?[0].address}',
+                      location: booking
+                              .cancelledBookings[index - 1].location!.isEmpty
+                          ? 'No location'
+                          : '${booking.cancelledBookings[index - 1].location![0].address}',
                       avatar: isPhotographer
                           ? '${booking.cancelledBookings[index - 1].user?.profilePhoto}'
                           : '${booking.cancelledBookings[index - 1].photographer?.profilePhoto}',

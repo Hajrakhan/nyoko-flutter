@@ -107,8 +107,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       key: ValueKey(pendingRequests[index - 1].id),
                       name:
                           '${pendingRequests[index - 1].user!.firstName}  ${pendingRequests[index - 1].user!.lastName}',
-                      location:
-                          '${pendingRequests[index - 1].location?[0].address}',
+                      location: pendingRequests[index - 1].location!.isEmpty
+                          ? 'No location'
+                          : '${pendingRequests[index - 1].location![0].address}',
                       avatar: pendingRequests[index - 1].user!.profilePhoto ??
                           'https://via.placeholder.com/150',
                       time:

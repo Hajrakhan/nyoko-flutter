@@ -20,6 +20,7 @@ class Auth {
       final login = LoginModel.fromJson(data);
       storage.setItem('token', login.token);
       storage.setItem('refresh', login.refreshToken);
+
       return response.statusCode;
     } else {
       return response.statusCode;
