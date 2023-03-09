@@ -46,7 +46,7 @@ class _RequestCardState extends State<RequestCard> {
   Widget build(BuildContext context) {
     return Badge(
       shape: BadgeShape.square,
-      position: BadgePosition.topEnd(top: 0, end: 20),
+      position: BadgePosition.topEnd(top: 20, end: 20),
       borderRadius: BorderRadius.circular(10),
       badgeColor: widget.status == 'Pending'
           ? Colors.orange
