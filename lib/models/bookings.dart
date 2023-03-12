@@ -52,7 +52,7 @@ class BookingModel {
   Map<String, dynamic> toMap() => {
         "start_date": startDate.toIso8601String(),
         "end_date": endDate.toIso8601String(),
-        "bookingItem_id": bookingItemId,
+        "bookingItem_id": bookingItemId.id as int,
         "about": about,
       };
 }

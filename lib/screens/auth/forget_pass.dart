@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/models/forgotpass.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -136,14 +137,11 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                     : buttonCustom(
                         title: 'Send',
                         onPressed: () {
-                          setState(() {
-                            loading = true;
-                          });
-                          //validate the form
                           bool valid = validate();
                           if (!valid) {
                             return;
                           }
+                          EasyLoading.show(status: 'In progress...');
                           //close the keyboard
                           FocusScope.of(context).unfocus();
                           ForgotPassModel forgotPassModel = ForgotPassModel(
@@ -154,6 +152,7 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                               .then((value) => {
                                     if (value == 204)
                                       {
+                                        EasyLoading.dismiss(),
                                         setState(() {
                                           loading = false;
                                           Navigator.push(
@@ -173,6 +172,8 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                                       }
                                     else
                                       {
+                                        EasyLoading.showError(
+                                            'Email not found'),
                                         setState(() {
                                           loading = false;
                                           iserr = true;

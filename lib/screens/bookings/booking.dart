@@ -172,10 +172,10 @@ class _BookingScreenState extends State<BookingScreen> {
                             setState(() {
                               isLoading = true;
                             });
-                            print('${widget.packageId.id}');
                             Provider.of<BookingP>(context, listen: false)
                                 .makeBookingRequest(BookingModel(
-                                  bookingItemId: widget.packageId.id,
+                                  bookingItemId: BookingItemBookingModel(
+                                      id: widget.packageId!.id),
                                   startDate: widget.startDate,
                                   endDate: widget.endDate,
                                   about: _discController.text,
@@ -204,6 +204,9 @@ class _BookingScreenState extends State<BookingScreen> {
                                         }
                                       else
                                         {
+                                          setState(() {
+                                            isLoading = false;
+                                          }),
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(const SnackBar(
                                                   content: Text(

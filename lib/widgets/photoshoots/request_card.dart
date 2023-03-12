@@ -243,18 +243,16 @@ class _RequestCardState extends State<RequestCard> {
                     ),
                   ),
                   onPressed: () {
-                    if (widget.isPhotographer) {
-                      //move to photovault
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => PhotoshootDetailsScreen(
-                            bookingId: (widget.key as ValueKey).value,
-                            booking: widget.booking,
-                          ),
+                    //move to photovault
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => PhotoshootDetailsScreen(
+                          bookingId: (widget.key as ValueKey).value,
+                          booking: widget.booking,
                         ),
-                      );
-                    }
+                      ),
+                    );
                   },
                   child: Padding(
                     padding:

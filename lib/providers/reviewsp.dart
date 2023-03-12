@@ -33,6 +33,8 @@ class ReviewsProvider with ChangeNotifier {
               avrage = avrage / count,
             }
         });
+    //round the avrage to 2 decimal places
+    avrage = double.parse(avrage.toStringAsFixed(2));
     return [avrage, count];
   }
 }

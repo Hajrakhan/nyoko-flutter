@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/models/login.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -197,7 +198,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         title: 'Sign In',
                         onPressed: () {
                           //validate the form
-                          loading = true;
                           bool valid = validate();
                           if (!valid) {
                             loading = false;
@@ -205,6 +205,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           }
                           //close the keyboard
                           FocusScope.of(context).unfocus();
+                          EasyLoading.show(status: 'Signing in...');
                           LoginModel loginModel = LoginModel(
                             email: emailController.text,
                             password: passwordController.text,
@@ -215,10 +216,13 @@ class _LoginScreenState extends State<LoginScreen> {
                               .then((value) => {
                                     if (value == 200)
                                       {
+                                        EasyLoading.dismiss(),
                                         RestartWidget.restartApp(context),
                                       },
                                     if (value == 401)
                                       {
+                                        EasyLoading.showError(
+                                            'Invalid email or password'),
                                         emailController.clear(),
                                         passwordController.clear(),
                                         setState(() {
@@ -229,6 +233,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       },
                                     if (value == 500)
                                       {
+                                        EasyLoading.showError('Server error'),
                                         emailController.clear(),
                                         passwordController.clear(),
                                         setState(() {

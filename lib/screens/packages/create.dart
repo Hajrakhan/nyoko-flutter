@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
+import 'package:delayed_widget/delayed_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:geolocator/geolocator.dart';
@@ -52,6 +55,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   bool _locationLoading = false;
   var _selectedImagePath;
   bool _isLoading = false;
+  int longerThenExpected = 5;
   @override
   void initState() {
     super.initState();
@@ -66,7 +70,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
             body: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
-              children: const [
+              children: [
                 SpinKitDoubleBounce(
                   color: kSecondaryColor,
                   size: 50.0,
@@ -77,6 +81,23 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                   style: TextStyle(
                     color: kSecondaryColor,
                     fontSize: 20,
+                  ),
+                ),
+                //if time pass more than 5 sec show message
+                DelayedWidget(
+                  delayDuration: Duration(seconds: 5),
+                  animationDuration: Duration(seconds: 1),
+                  child: Column(
+                    children: [
+                      SizedBox(height: 20),
+                      Text(
+                        'This might take a while',
+                        style: TextStyle(
+                          color: kSecondaryColor,
+                          fontSize: 20,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -537,6 +558,15 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                           content: Text('Unauthorized'),
                                         ),
                                       );
+                                    }
+
+                                    //too many requests
+                                    if (value == 429) {
+                                      setState(() {
+                                        _isLoading = false;
+                                      });
+                                      EasyLoading.showError(
+                                          'You Exceeded the limit of 4 packages on your account');
                                     }
                                   });
                                 }

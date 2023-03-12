@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
@@ -51,6 +53,7 @@ class Portfolio_P with ChangeNotifier {
     for (var i = 0; i < response.length; i++) {
       _portfolio.add(response[i]);
     }
+    notifyListeners();
   }
 
   //delete the portfolio
@@ -63,6 +66,10 @@ class Portfolio_P with ChangeNotifier {
   //add the portfolio
   Future<int> addPortfolioBe(XFile pf) async {
     var response = await Portfolio.addPortfolio(pf);
+    //if the portfolio is added successfully
+    if (response.statusCode == 201) {
+      getPortfolioBe();
+    }
     return response.statusCode;
   }
 }

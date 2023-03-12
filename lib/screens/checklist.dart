@@ -3,6 +3,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
+import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
@@ -245,39 +246,48 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       const SizedBox(
                         height: 10,
                       ),
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                            color: kPrimaryColor,
-                            borderRadius: BorderRadius.circular(10)),
-                        child: Row(
-                          children: [
-                            const SizedBox(
-                              width: 20,
-                            ),
-                            snapshot.data!.bookingItem == true
-                                ? const Icon(
-                                    Icons.check_circle_outline,
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      const CreatePkgWidget()));
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                              color: kPrimaryColor,
+                              borderRadius: BorderRadius.circular(10)),
+                          child: Row(
+                            children: [
+                              const SizedBox(
+                                width: 20,
+                              ),
+                              snapshot.data!.bookingItem == true
+                                  ? const Icon(
+                                      Icons.check_circle_outline,
+                                      color: kSecondaryColor,
+                                      size: 30,
+                                    )
+                                  : const Icon(
+                                      Icons.circle_outlined,
+                                      color: kSecondaryColor,
+                                      size: 30,
+                                    ),
+                              const SizedBox(
+                                width: 5,
+                              ),
+                              const Text(
+                                'Add at least 1 package',
+                                style: TextStyle(
                                     color: kSecondaryColor,
-                                    size: 30,
-                                  )
-                                : const Icon(
-                                    Icons.circle_outlined,
-                                    color: kSecondaryColor,
-                                    size: 30,
-                                  ),
-                            const SizedBox(
-                              width: 5,
-                            ),
-                            const Text(
-                              'Add at least 1 package',
-                              style: TextStyle(
-                                  color: kSecondaryColor,
-                                  fontFamily: kFontFamily,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 20),
-                            ),
-                          ],
+                                    fontFamily: kFontFamily,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 20),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ],

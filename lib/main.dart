@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/models/bookings.dart';
@@ -99,10 +100,10 @@ Future<void> main() async {
       networkType: NetworkType.connected,
     ),
   );
-  await FlutterDownloader.initialize(
-      debug: false // optional: set false to disable printing logs to console
-      );
-  await FlutterDownloader.registerCallback(downloadCallback);
+  // await FlutterDownloader.initialize(
+  //     debug: false // optional: set false to disable printing logs to console
+  //     );
+  // await FlutterDownloader.registerCallback(downloadCallback);
   tz.initializeTimeZones();
   await dotenv.load(fileName: '.env');
   runApp(RestartWidget(child: MyApp()));
@@ -162,7 +163,7 @@ class MyApp extends StatelessWidget {
             color: kBackgroundColor,
             elevation: 0,
             iconTheme: const IconThemeData(color: kTextColor),
-            systemOverlayStyle: SystemUiOverlayStyle.dark,
+            systemOverlayStyle: SystemUiOverlayStyle.light,
             toolbarTextStyle: Theme.of(context)
                 .textTheme
                 .apply(bodyColor: kTextColor)
@@ -381,6 +382,7 @@ class MyApp extends StatelessWidget {
           CalanderScreen.routeName: (context) => const CalanderScreen(),
           ChecklistScreen.routeName: (context) => const ChecklistScreen(),
         },
+        builder: EasyLoading.init(),
       ),
     );
   }

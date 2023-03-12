@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/rendering.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
@@ -91,6 +92,7 @@ class Bookings {
         isauthenticated: false);
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
+      debugPrint(data.toString());
       return BookingItem.fromMap(data['booking']);
     } else {
       return null;

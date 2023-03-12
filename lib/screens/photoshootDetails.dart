@@ -537,6 +537,20 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     onPressed: () {},
                   ),
                 if (!isPhotographer &&
+                    widget.booking!.bookingStatus?.name == 'Confirmed')
+                  const SizedBox(
+                    height: 15,
+                  ),
+                if (!isPhotographer &&
+                    widget.booking!.bookingStatus?.name == 'Confirmed')
+                  const Text(
+                      'Waiting for photographer to deliver photoshoot you can see the status in the booking details',
+                      style: TextStyle(
+                        fontFamily: kFontFamily,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      )),
+                if (!isPhotographer &&
                     widget.booking!.bookingStatus?.name == 'Dilivered')
                   buttonCustom(
                     title: 'Complete Photoshoot',
@@ -549,13 +563,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     },
                   ),
                 const SizedBox(height: 10),
-                const SizedBox(height: 10),
-                const Text('Mark Photoshoot as done',
-                    style: TextStyle(
-                      fontFamily: kFontFamily,
-                      fontSize: 24,
-                      fontWeight: FontWeight.w600,
-                    )),
+
                 const SizedBox(height: 10),
 
                 //booking details card

@@ -33,7 +33,8 @@ class Profile {
   //update the profile
   static Future<int> updateProfile(ProfileModel profile) async {
     final response = await ApiWrapper.put('/user/profile/',
-        isauthenticated: true, body: profile.toJson());
+        isauthenticated: true, body: profile.toMap());
+    print(response.body);
     return response.statusCode;
   }
 
