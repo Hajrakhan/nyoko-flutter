@@ -6,6 +6,7 @@ class PortfolioModel {
     required this.user,
     this.type,
     required this.file,
+    this.thumbnail,
     this.details,
     this.featured,
     this.tags,
@@ -15,6 +16,7 @@ class PortfolioModel {
   int user;
   String? type;
   String file;
+  String? thumbnail;
   String? details;
   bool? featured;
   String? tags;
@@ -29,6 +31,7 @@ class PortfolioModel {
         user: json["user"],
         type: json["type"] ?? '',
         file: json["file"],
+        thumbnail: json["thumbnail"] ?? '',
         details: json["details"] ?? '',
         featured: json["featured"] ?? false,
         tags: json["tags"] ?? '',

@@ -71,6 +71,7 @@ dependencies:
   accordion: ^2.5.1
   flutter_easyloading: ^3.0.5
   delayed_widget: ^1.1.2
+  progressive_image: ^2.0.1
   
 dev_dependencies:
   flutter_test:

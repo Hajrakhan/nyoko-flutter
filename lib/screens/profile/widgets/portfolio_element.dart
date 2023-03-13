@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
+import 'package:progressive_image/progressive_image.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -9,7 +10,12 @@ class PortfolioElement extends StatefulWidget {
   //id and image url
   final String id;
   final String url;
-  const PortfolioElement({super.key, required this.id, required this.url});
+  final String thumbnail;
+  const PortfolioElement(
+      {super.key,
+      required this.id,
+      required this.url,
+      required this.thumbnail});
 
   @override
   State<PortfolioElement> createState() => _PortfolioElementState();
@@ -36,8 +42,31 @@ class _PortfolioElementState extends State<PortfolioElement> {
       },
       child: Stack(
         children: [
+          // ProgressiveImage.assetNetwork(
+          //   placeholder: widget.thumbnail != ''
+          //       ? widget.thumbnail
+          //       : 'https://via.placeholder.com/150',
+          //   thumbnail: widget.thumbnail != '' ? widget.thumbnail : widget.url,
+          //   image: widget.url,
+          //   height: 400,
+          //   width: 400,
+          //   fit: BoxFit.cover,
+          //   alignment: Alignment.center,
+          //   blur: 10,
+          // ),
           CachedNetworkImage(
             imageUrl: widget.url,
+            placeholder: (context, url) => Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                image: DecorationImage(
+                  image: widget.thumbnail != ''
+                      ? NetworkImage(widget.thumbnail)
+                      : const NetworkImage('https://via.placeholder.com/150'),
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
             imageBuilder: (context, imageProvider) => Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
@@ -45,17 +74,6 @@ class _PortfolioElementState extends State<PortfolioElement> {
                   image: imageProvider,
                   fit: BoxFit.cover,
                   opacity: is_selected ? 0.5 : 1,
-                ),
-              ),
-            ),
-            placeholder: (context, url) => Shimmer.fromColors(
-              baseColor: Colors.black,
-              highlightColor: Colors.grey,
-              child: Container(
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: Colors.white,
                 ),
               ),
             ),
@@ -72,6 +90,7 @@ class _PortfolioElementState extends State<PortfolioElement> {
               ),
             ),
           ),
+
           is_selected
               ? Positioned(
                   top: 10,

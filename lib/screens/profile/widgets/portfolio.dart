@@ -58,6 +58,7 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                   }
                   return PortfolioElement(
                     url: value.getPortfolio[index - 1].file,
+                    thumbnail: value.getPortfolio[index - 1].thumbnail ?? '',
                     id: value.getPortfolio[index - 1].id.toString(),
                   );
                 },
