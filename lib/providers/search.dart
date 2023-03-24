@@ -10,6 +10,13 @@ class SearchP with ChangeNotifier {
   List<SearchedUserModel> get searched => _searched;
   bool get loading => _loading;
 
+  //filter searched photographers
+  //filter by category
+  void filterByCatagory(int id) {
+    _searched = _searched.where((element) => element.catagoryId == id).toList();
+    notifyListeners();
+  }
+
   void setSearched(List<SearchedUserModel> searched) {
     _searched = searched;
     notifyListeners();

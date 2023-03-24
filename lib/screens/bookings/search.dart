@@ -239,7 +239,18 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                                                     .bold),
                                                   ),
                                                   selected: false,
-                                                  onSelected: (value) {},
+                                                  onSelected: (value) {
+                                                    print(snapshot
+                                                        .data![index].name);
+                                                    Provider.of<SearchP>(
+                                                            context,
+                                                            listen: false)
+                                                        .filterByCatagory(
+                                                            snapshot
+                                                                .data![index]
+                                                                .id);
+                                                    Navigator.of(context).pop();
+                                                  },
                                                   backgroundColor:
                                                       kSecondaryColor,
                                                 );
@@ -317,18 +328,17 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                       //makt two checkboxes in a row
                                       Row(
                                         children: [
-                                          Checkbox(
-                                              value: false,
-                                              onChanged: (value) {}),
-
-                                          //spacing
+                                          Chip(
+                                            label: Text('Male'),
+                                            backgroundColor: kSecondaryColor,
+                                          ),
                                           const SizedBox(
                                             width: 10,
                                           ),
-
-                                          //text
-                                          Checkbox(
-                                              value: false, onChanged: (v) {}),
+                                          Chip(
+                                            label: Text('Female'),
+                                            backgroundColor: kSecondaryColor,
+                                          )
                                         ],
                                       ),
                                       const SizedBox(
