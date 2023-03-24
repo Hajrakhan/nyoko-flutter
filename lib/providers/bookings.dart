@@ -206,4 +206,9 @@ class BookingP with ChangeNotifier {
     notifyListeners();
     return response;
   }
+
+  //get available dates
+  Future<List<DateTime>> getAvailableDates(int phId, String date) async {
+    return await Bookings().getAvailability(phId, date);
+  }
 }

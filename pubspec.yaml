@@ -62,7 +62,7 @@ dependencies:
   geolocator: ^9.0.2
   location: ^4.4.0
   flutter_google_places_sdk: ^0.3.2+2
-  badges: ^2.0.3
+  badges: ^3.0.2
   flutter_downloader: ^1.10.2
   dio: ^5.0.0
   path_provider: ^2.0.12
@@ -72,6 +72,13 @@ dependencies:
   flutter_easyloading: ^3.0.5
   delayed_widget: ^1.1.2
   progressive_image: ^2.0.1
+  flutter_typeahead: ^4.3.7
+  time_range: ^1.1.0
+  time_range_picker: ^2.2.0
+  flutter_date_pickers: ^0.0.4
+  flutter_map: ^3.1.0
+  flutter_polyline_points: ^1.0.0
+  geocoding: ^2.1.0
   
 dev_dependencies:
   flutter_test:

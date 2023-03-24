@@ -132,4 +132,25 @@ class Bookings {
         body: {'id': id, 'status': status}, isauthenticated: true);
     return response.statusCode;
   }
+
+  ///booking/availability/2/2023-03-14
+  ///get availability of a photographer
+  ///booking/availability/{photographer_id}/{date}
+  ///date format yyyy-mm-dd
+  ///return a list of time
+
+  Future<List<DateTime>> getAvailability(int id, String date) async {
+    final response = await ApiWrapper.get('/booking/availability/$id/$date/',
+        isauthenticated: false);
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      final List<DateTime> times = [];
+      for (var i = 0; i < data.length; i++) {
+        times.add(DateTime.parse(data[i]));
+      }
+      return times;
+    } else {
+      return [];
+    }
+  }
 }

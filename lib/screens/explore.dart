@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/explorep.dart';
+import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedpkg.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/featured_image.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:flutter_typeahead/flutter_typeahead.dart';
 
 class ExploreScreen extends StatefulWidget {
   static const routeName = '/explore';
@@ -32,6 +34,103 @@ class _ExploreScreenState extends State<ExploreScreen> {
           children: [
             SizedBox(
               height: 20,
+            ),
+            //Search Photographer bu username Heading
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Text(
+                'Search Photographer by username',
+                style: Theme.of(context).textTheme.headline5,
+              ),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              child: TypeAheadField(
+                suggestionsBoxDecoration: SuggestionsBoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  color: kPrimaryColor,
+                ),
+                minCharsForSuggestions: 3,
+                hideOnEmpty: true,
+                scrollController: ScrollController(),
+                textFieldConfiguration: TextFieldConfiguration(
+                  decoration: InputDecoration(
+                    hintText: 'Search Photographer',
+                    fillColor: kInputFieldColor,
+                    filled: true,
+                    hintStyle: Theme.of(context).textTheme.bodyText1,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+                suggestionsCallback: (pattern) async {
+                  return await Provider.of<SearchP>(context, listen: false)
+                      .getPhotographerByUsername(pattern);
+                },
+                itemBuilder: (context, suggestion) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: kAccentColor,
+                      border: Border.all(color: kPrimaryColor),
+                    ),
+                    padding: const EdgeInsets.all(10),
+                    margin: const EdgeInsets.symmetric(vertical: 3),
+                    child: ListTile(
+                      leading: CircleAvatar(
+                        backgroundImage: suggestion.profilePhoto != null
+                            ? NetworkImage(suggestion.profilePhoto!)
+                            : Image.asset('assets/spinner.gif')
+                                as ImageProvider,
+                        radius: 30,
+                      ),
+                      trailing: IconButton(
+                        onPressed: () {
+                          Navigator.of(context).pushNamed(
+                            '/photographer',
+                            arguments: suggestion.id,
+                          );
+                        },
+                        icon: const Icon(
+                          Icons.arrow_forward_ios,
+                          color: kSecondaryColor,
+                        ),
+                      ),
+                      title: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${suggestion.firstName} ${suggestion.lastName}',
+                            style: const TextStyle(
+                              color: kSecondaryColor,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                          Text(
+                            suggestion.username ?? '',
+                            style: const TextStyle(
+                              color: kSecondaryColor,
+                              fontWeight: FontWeight.w300,
+                              fontSize: 14,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+                onSuggestionSelected: (suggestion) {
+                  Navigator.of(context)
+                      .pushNamed('/photographer', arguments: suggestion.id);
+                },
+              ),
             ),
             //Heading for recommended photographers
             Padding(
@@ -76,118 +175,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
               height: 10,
             ),
             //Categories heading
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Categories',
-                    style: Theme.of(context).textTheme.headline6,
-                  ),
-                  TextButton(
-                    onPressed: () {},
-                    child: Text(
-                      'See all',
-                      style: Theme.of(context).textTheme.bodyText1,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            //Categories in Grid view
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: SizedBox(
-                height: 250,
-                child: Consumer<ExploreProvider>(
-                  builder: (context, ExploreProvider explore, child) {
-                    return FutureBuilder(
-                      future: explore.getCategories(),
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState ==
-                            ConnectionState.waiting) {
-                          return Center(
-                            child: Shimmer.fromColors(
-                              baseColor: Colors.grey,
-                              highlightColor: Colors.white,
-                              child: const SpinKitRing(
-                                color: kAccentColor,
-                                size: 50,
-                              ),
-                            ),
-                          );
-                        } else {
-                          if (snapshot.error != null) {
-                            return const Center(
-                              child: Text('An error occured'),
-                            );
-                          } else {
-                            return GridView(
-                                shrinkWrap: true,
-                                scrollDirection: Axis.horizontal,
-                                gridDelegate:
-                                    const SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  mainAxisExtent: 160,
-                                  childAspectRatio: 1 / 1,
-                                  crossAxisSpacing: 10,
-                                  mainAxisSpacing: 10,
-                                ),
-                                children: [
-                                  //show first 4 categories
-                                  for (var i = 0; i < 4; i++)
-                                    Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        color: kAccentColor,
-                                      ),
-                                      child: Center(
-                                        child: Text(
-                                          snapshot.data?[i].name ?? '',
-                                          textAlign: TextAlign.center,
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 18,
-                                            fontFamily: kFontFamily,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                ]);
-                          }
-                        }
-                      },
-                    );
-                  },
-                ),
-              ),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            //Featured photographers heading
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Text(
-                'Featured',
-                style: Theme.of(context).textTheme.headline6,
-              ),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: 3,
-              itemBuilder: (context, index) {
-                return featuredImage('https://picsum.photos/200/300', 4.5);
-              },
-            ),
           ],
         ),
       ),

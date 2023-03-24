@@ -17,8 +17,6 @@ class PhotoshootScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('photoshoots');
-
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isLoggedin = Provider.of<Authentication>(context).isAuth;

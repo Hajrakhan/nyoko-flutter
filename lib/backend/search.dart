@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/file.dart';
 import 'package:nyoko/models/searched.dart';
+import 'package:nyoko/models/searchedUser.dart';
+import 'package:nyoko/models/user.dart';
 
 class SearchData {
   //search for photographers
@@ -46,6 +48,42 @@ class SearchData {
         featured.add(FileModel.fromMap(data[i]));
       }
       return featured;
+    } else {
+      return [];
+    }
+  }
+
+  ///search/user/{searchterm}/{datetime}
+
+  Future<List<SearchedUserModel>> searchUser(String search,
+      {String? date}) async {
+    final response =
+        await ApiWrapper.get('/search/user/$search/$date?searchterm=$search');
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      List<SearchedUserModel> searched = [];
+      for (var i = 0; i < data.length; i++) {
+        searched.add(SearchedUserModel.fromMap(data[i]));
+      }
+      return searched;
+    } else {
+      return [];
+    }
+  }
+
+  ///search/photographer/searched/alif
+  /// search/photographer/searched/{searchterm}
+
+  Future<List<UserModel>> searchPhotographerUsername(String search) async {
+    final response =
+        await ApiWrapper.get('/search/photographer/searched/$search');
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      List<UserModel> searched = [];
+      for (var i = 0; i < data.length; i++) {
+        searched.add(UserModel.fromMap(data[i]));
+      }
+      return searched;
     } else {
       return [];
     }

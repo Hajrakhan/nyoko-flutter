@@ -3,12 +3,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
-import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/screens/photoshootDetails.dart';
-import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:badges/badges.dart' as badges;
 
+// ignore: must_be_immutable
 class RequestCard extends StatefulWidget {
   final String name;
   final String location;
@@ -44,17 +43,14 @@ class _RequestCardState extends State<RequestCard> {
 
   @override
   Widget build(BuildContext context) {
-    return Badge(
-      shape: BadgeShape.square,
+    return badges.Badge(
+      badgeStyle: const BadgeStyle(
+        padding: EdgeInsets.all(5),
+        shape: BadgeShape.square,
+        badgeColor: kAccentColor,
+        borderRadius: BorderRadius.all(Radius.circular(10)),
+      ),
       position: BadgePosition.topEnd(top: 20, end: 20),
-      borderRadius: BorderRadius.circular(10),
-      badgeColor: widget.status == 'Pending'
-          ? Colors.orange
-          : widget.status == 'Accepted' || widget.status == 'Completed'
-              ? Colors.green
-              : widget.status == 'Confirmed' || widget.status == 'Dilivered'
-                  ? Colors.blue
-                  : Colors.red,
       badgeContent: Text(
         widget.status!,
         style: const TextStyle(

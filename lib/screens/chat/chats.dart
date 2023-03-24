@@ -19,6 +19,7 @@ import 'package:nyoko/screens/chat/widgets/notification.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
+import 'package:badges/badges.dart' as badges;
 
 class NotificationsScreen extends StatelessWidget {
   static const routeName = '/notifications';
@@ -49,8 +50,8 @@ class NotificationsScreen extends StatelessWidget {
             Consumer<NotificationProvider>(
               builder: (context, NotificationProvider notif, child) {
                 return Tab(
-                  child: Badge(
-                    alignment: Alignment.topRight,
+                  child: badges.Badge(
+                    position: badges.BadgePosition.topEnd(top: 0, end: 3),
                     showBadge: notif.notifications.isNotEmpty
                         ? notif.notifications
                                 .map((e) => e.read == false ? 1 : 0)

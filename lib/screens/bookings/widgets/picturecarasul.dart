@@ -17,6 +17,8 @@ Widget imageSliderPP(int id, BuildContext context) {
       if (snapshot.hasData) {
         return CarouselSlider(
           options: CarouselOptions(
+            aspectRatio: 2.0,
+            animateToClosest: false,
             height: 200.0,
             autoPlay: true,
             autoPlayInterval: const Duration(seconds: 6),

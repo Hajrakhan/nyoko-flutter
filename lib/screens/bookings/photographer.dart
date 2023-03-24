@@ -1,4 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:nyoko/consts.dart';
@@ -9,14 +11,17 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/screens/bookings/booking.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
+import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:time_range_picker/time_range_picker.dart';
 
 class PhotographerProfile extends StatefulWidget {
   static const routeName = '/photographer';
   final int id;
-  const PhotographerProfile({super.key, required this.id});
+  String? location;
+  PhotographerProfile({super.key, required this.id, this.location});
 
   @override
   State<PhotographerProfile> createState() => _PhotographerProfileState();
@@ -33,7 +38,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
   var time = '12:00';
   //only date
   var date = DateTime.now().toString().substring(0, 10);
-  int _startingAt = 0;
+  String _startingAt = '0';
   @override
   void initState() {
     super.initState();
@@ -43,7 +48,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
     dropDownPkgs.then((value) {
       //set min price as starting price
       setState(() {
-        _startingAt = double.parse(value[value.length - 1].price!).round();
+        _startingAt = value[value.length - 1].price!;
       });
     });
     userData = Provider.of<PhotographerProfilrProvider>(context, listen: false)
@@ -232,7 +237,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           child: Text(
                             'Edit Profile',
                             style: TextStyle(
-                              fontSize: 20,
+                              fontSize: 16,
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
                             ),
@@ -262,6 +267,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
               const SizedBox(height: 20),
               //card with date and time feilds amd package feild
               Card(
+                clipBehavior: Clip.antiAlias,
+                elevation: 5,
                 color: kPrimaryColor,
                 margin: const EdgeInsets.symmetric(horizontal: 20),
                 child: Padding(
@@ -274,9 +281,9 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       Text(
                         'Starting From $_startingAt',
                         style: const TextStyle(
-                          fontSize: 20,
+                          fontSize: 16,
                           fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -286,8 +293,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           if (snapshot.hasData) {
                             return Text(
                               '${snapshot.data?[0]} (${snapshot.data?[1]} reviews)',
-                              style: TextStyle(
-                                fontSize: 15,
+                              style: const TextStyle(
+                                fontSize: 14,
                                 fontFamily: kFontFamily,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -296,7 +303,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                             return const Text(
                               '0.0 (0 reviews)',
                               style: TextStyle(
-                                fontSize: 15,
+                                fontSize: 14,
                                 fontFamily: kFontFamily,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -309,7 +316,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       const Text(
                         'From',
                         style: TextStyle(
-                          fontSize: 20,
+                          fontSize: 16,
                           fontFamily: kFontFamily,
                           fontWeight: FontWeight.w600,
                         ),
@@ -318,102 +325,209 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       GestureDetector(
                         onTap: () {
                           DatePicker.showDateTimePicker(context,
-                              showTitleActions: true,
-                              minTime: DateTime.now(),
-                              theme: const DatePickerTheme(
-                                containerHeight: 210.0,
-                                headerColor: kAccentColor,
-                                backgroundColor: kPrimaryColor,
-                                itemStyle: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 18),
-                              ),
-                              onChanged: (date) {}, onConfirm: (date) {
+                                  showTitleActions: true,
+                                  minTime: DateTime.now(),
+                                  theme: const DatePickerTheme(
+                                    containerHeight: 210.0,
+                                    headerColor: kAccentColor,
+                                    backgroundColor: kPrimaryColor,
+                                    itemStyle: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 18),
+                                  ),
+                                  onChanged: (date) {}, onConfirm: (date) {
                             setState(() {
                               startDateTime = date;
                             });
-                          },
-                              currentTime: DateTime.now(),
-                              locale: LocaleType.en);
+                          }, currentTime: DateTime.now(), locale: LocaleType.en)
+                              .then((value) {
+                            showDialog(
+                              context: context,
+                              builder: (context) {
+                                return AlertDialog(
+                                  backgroundColor: kPrimaryColor,
+                                  title: const Text('Select Date'),
+                                  content: Container(
+                                    height: 200,
+                                    child: TimeRangePickCustom(
+                                      selectedDate: startDateTime,
+                                      busyHours: [
+                                        DateTime(
+                                            startDateTime.year,
+                                            startDateTime.month,
+                                            startDateTime.day,
+                                            10,
+                                            0),
+                                      ],
+                                      onDateRangeSelected: (start, end) {
+                                        setState(() {
+                                          startDateTime = start;
+                                          endDateTime = end;
+                                        });
+                                      },
+                                    ),
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.pop(context);
+                                      },
+                                      child: const Text(
+                                        'Confirm',
+                                        style: TextStyle(
+                                          color: kAccentColor,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            );
+                          });
                         },
                         child: Container(
                           width: double.infinity,
-                          height: 50,
+                          height: 40,
                           decoration: const BoxDecoration(
                               color: kAccentColor,
                               borderRadius:
                                   BorderRadius.all(Radius.circular(10))),
                           child: Center(
                             child: Text(
-                              '${startDateTime.day}/${startDateTime.month}/${startDateTime.year} ${startDateTime.hour}:${startDateTime.minute}',
+                              '${startDateTime.day}/${startDateTime.month}/${startDateTime.year} ${startDateTime.hour}:${startDateTime.minute} ${startDateTime.hour > 12 ? 'PM' : 'AM'} - ${endDateTime.hour}:${endDateTime.minute} ${endDateTime.hour > 12 ? 'PM' : 'AM'}',
                               style: const TextStyle(
-                                fontSize: 20,
+                                fontSize: 16,
                                 color: Colors.white,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
                           ),
                         ),
                       ),
                       const SizedBox(height: 10),
-                      const Text(
-                        'To',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
+                      if (widget.location != null)
+                        const Text(
+                          'Location',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontFamily: kFontFamily,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                      ),
                       const SizedBox(height: 10),
-                      GestureDetector(
-                        onTap: () {
-                          DatePicker.showDateTimePicker(context,
-                              showTitleActions: true,
-                              theme: const DatePickerTheme(
-                                containerHeight: 210.0,
-                                headerColor: kAccentColor,
-                                backgroundColor: kPrimaryColor,
-                                itemStyle: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 18),
-                              ),
-                              minTime: DateTime.now(), onChanged: (date) {
-                            print('change $date');
-                          }, onConfirm: (date) {
-                            setState(() {
-                              endDateTime = date;
-                            });
-                          },
-                              currentTime: DateTime.now(),
-                              locale: LocaleType.en);
-                        },
-                        child: Container(
+                      if (widget.location != null)
+                        Container(
                           width: double.infinity,
-                          height: 50,
+                          height: 40,
                           decoration: const BoxDecoration(
                               color: kAccentColor,
                               borderRadius:
                                   BorderRadius.all(Radius.circular(10))),
                           child: Center(
                             child: Text(
-                              '${endDateTime.day}/${endDateTime.month}/${endDateTime.year} ${endDateTime.hour}:${endDateTime.minute}',
+                              '${widget.location}',
                               style: const TextStyle(
-                                fontSize: 20,
+                                fontSize: 16,
                                 color: Colors.white,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
                           ),
                         ),
-                      ),
-                      //dropdown button for package
+                      // GestureDetector(
+                      //   onTap: () {
+                      //     //show a popup to select time range
+                      //     showTimeRangePicker(
+                      //       context: context,
+                      //       start: const TimeOfDay(hour: 22, minute: 9),
+                      //       onStartChange: (start) {
+                      //         if (kDebugMode) {
+                      //           print("start time $start");
+                      //         }
+                      //       },
+                      //       onEndChange: (end) {
+                      //         if (kDebugMode) {
+                      //           print("end time $end");
+                      //         }
+                      //       },
+                      //       interval: const Duration(hours: 1),
+                      //       minDuration: const Duration(hours: 1),
+                      //       use24HourFormat: false,
+                      //       padding: 30,
+                      //       strokeWidth: 20,
+                      //       handlerRadius: 14,
+                      //       strokeColor: kPrimaryColor,
+                      //       handlerColor: kAccentColor,
+                      //       selectedColor: kSecondaryColor,
+                      //       backgroundColor: Colors.black.withOpacity(0.3),
+                      //       ticks: 12,
+                      //       disabledColor: Colors.red.withOpacity(0.3),
+                      //       disabledTime: TimeRange(
+                      //         startTime: const TimeOfDay(hour: 9, minute: 0),
+                      //         endTime: const TimeOfDay(hour: 15, minute: 0),
+                      //       ),
+                      //       ticksColor: Colors.white,
+                      //       snap: true,
+                      //       labels: [
+                      //         "12 am",
+                      //         "3 am",
+                      //         "6 am",
+                      //         "9 am",
+                      //         "12 pm",
+                      //         "3 pm",
+                      //         "6 pm",
+                      //         "9 pm"
+                      //       ].asMap().entries.map((e) {
+                      //         return ClockLabel.fromIndex(
+                      //             idx: e.key, length: 8, text: e.value);
+                      //       }).toList(),
+                      //       labelOffset: -30,
+                      //       labelStyle: const TextStyle(
+                      //           fontSize: 16,
+                      //           color: Colors.grey,
+                      //           fontWeight: FontWeight.bold),
+                      //       timeTextStyle: const TextStyle(
+                      //           color: Colors.white,
+                      //           fontSize: 24,
+                      //           fontStyle: FontStyle.italic,
+                      //           fontWeight: FontWeight.bold),
+                      //       activeTimeTextStyle: const TextStyle(
+                      //           color: Colors.white,
+                      //           fontSize: 26,
+                      //           fontStyle: FontStyle.italic,
+                      //           fontWeight: FontWeight.bold),
+                      //     ).then((value) {
+                      //       setState(() {
+                      //         print(value);
+                      //       });
+                      //     });
+                      //   },
+                      //   child: Container(
+                      //     width: double.infinity,
+                      //     height: 50,
+                      //     decoration: const BoxDecoration(
+                      //         color: kAccentColor,
+                      //         borderRadius:
+                      //             BorderRadius.all(Radius.circular(10))),
+                      //     child: Center(
+                      //       child: Text(
+                      //         '${endDateTime.day}/${endDateTime.month}/${endDateTime.year} ${endDateTime.hour}:${endDateTime.minute}',
+                      //         style: const TextStyle(
+                      //           fontSize: 20,
+                      //           color: Colors.white,
+                      //           fontWeight: FontWeight.bold,
+                      //         ),
+                      //       ),
+                      //     ),
+                      //   ),
+                      // ),
+                      // //dropdown button for package
                       const SizedBox(height: 10),
                       const Text(
                         'Select Package',
                         style: TextStyle(
-                          fontSize: 20,
+                          fontSize: 16,
                           fontFamily: kFontFamily,
                           fontWeight: FontWeight.w600,
                         ),
@@ -431,7 +545,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           future: dropDownPkgs,
                           builder: (context, snapshot) {
                             if (snapshot.hasData) {
-                              return Container(
+                              return SizedBox(
                                 width: double.infinity,
                                 child: DropdownButtonFormField(
                                   isExpanded: true,
@@ -440,29 +554,38 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                   decoration: const InputDecoration(
                                     border: InputBorder.none,
                                   ),
-                                  hint: const Text(
-                                    'Select Package',
-                                    style: TextStyle(
-                                      fontSize: 20,
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
+                                  hint: const Padding(
+                                    padding:
+                                        EdgeInsets.symmetric(horizontal: 10),
+                                    child: Text(
+                                      'Select Package',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                   ),
                                   items: snapshot.data
-                                      ?.map(
-                                          (e) => DropdownMenuItem<BookingItem>(
-                                                value: e,
-                                                child:
-                                                    //wont overflow
-                                                    Text(
-                                                  '${e.name} - ${e.price}',
-                                                  style: const TextStyle(
-                                                    fontSize: 20,
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                      ?.map((e) =>
+                                          DropdownMenuItem<BookingItem>(
+                                            value: e,
+                                            child:
+                                                //wont overflow
+                                                Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 10),
+                                              child: Text(
+                                                '${e.name} - ${e.price}',
+                                                style: const TextStyle(
+                                                  fontSize: 16,
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
                                                 ),
-                                              ))
+                                              ),
+                                            ),
+                                          ))
                                       .toList(),
                                   onChanged: (value) {
                                     setState(() {

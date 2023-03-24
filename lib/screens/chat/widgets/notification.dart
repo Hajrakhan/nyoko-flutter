@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/common.dart';
+import 'package:badges/badges.dart' as badges;
 
 class NotificationTile extends StatefulWidget {
   final NotificationModel notification;
@@ -54,7 +55,7 @@ class _NotificationTileState extends State<NotificationTile> {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Badge(
+                badges.Badge(
                   showBadge: widget.notification.read == false,
                   child: Text(
                     '${widget.notification.title}',

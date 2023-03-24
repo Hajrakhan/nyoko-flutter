@@ -145,17 +145,19 @@ class MyApp extends StatelessWidget {
         title: 'NYOKO',
         theme: ThemeData(
           useMaterial3: false,
+          visualDensity: VisualDensity.adaptivePlatformDensity,
           primaryColor: kPrimaryColor,
           dialogTheme: DialogTheme(
-            backgroundColor: kBackgroundColor,
+            backgroundColor: kSecondaryColor,
+            elevation: 10,
             titleTextStyle: Theme.of(context)
                 .textTheme
                 .apply(bodyColor: kTextColor)
-                .headline6,
+                .titleLarge,
             contentTextStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
-                .bodyText2,
+                .apply(bodyColor: Colors.white)
+                .bodyMedium,
           ),
           scaffoldBackgroundColor: kBackgroundColor,
           textTheme: Theme.of(context).textTheme.apply(bodyColor: kTextColor),
@@ -183,6 +185,9 @@ class MyApp extends StatelessWidget {
                         .copyWith(color: kTextColor))
                 .headline6,
           ),
+          colorScheme: ColorScheme.fromSwatch()
+              .copyWith(secondary: kPrimaryColor)
+              .copyWith(secondary: Colors.white),
         ),
         home: FutureBuilder(
           future: storage.ready,

@@ -6,6 +6,7 @@ import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedpkg.dart';
+import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
@@ -35,7 +36,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
   void initState() {
     super.initState();
     Provider.of<SearchP>(context, listen: false)
-        .getSearchedPhotographers(widget.search!);
+        .getPhotographersonSearch(widget.search!);
 
     OverlayState? overlayState = Overlay.of(context);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -121,7 +122,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                   onChanged: (value) => {},
                   inSubmit: (value) {
                     Provider.of<SearchP>(context, listen: false)
-                        .getSearchedPhotographers(value);
+                        .getPhotographersonSearch(value);
                     widget.search = value;
                   },
                 ),
@@ -435,8 +436,9 @@ class _SearcedScreenState extends State<SearcedScreen> {
                           physics: const NeverScrollableScrollPhysics(),
                           itemCount: searchP.searched.length,
                           itemBuilder: (context, index) {
-                            return SearchedPackage(
+                            return SearchedUser(
                               searched: searchP.searched[index],
+                              location: widget.search,
                             );
                           });
                     }

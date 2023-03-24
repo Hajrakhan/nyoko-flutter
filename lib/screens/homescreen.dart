@@ -4,6 +4,7 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/bookings/map.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/search_bar.dart';
@@ -125,37 +126,62 @@ class _HomeScreenState extends State<HomeScreen> {
                               }
                           }),
                   FutureBuilder(
-                      builder: (context, snapshot) {
-                        if (snapshot.hasData) {
-                          return ListView.builder(
-                              shrinkWrap: true,
-                              itemCount: snapshot.data!.predictions.length,
-                              itemBuilder: (context, index) {
-                                return GestureDetector(
-                                  onTap: () {
-                                    controller.text = snapshot
-                                        .data!.predictions[index].fullText;
-                                    setState(() {
-                                      predictions = Future.value(
-                                          const FindAutocompletePredictionsResponse(
-                                              []));
-                                    });
-                                    Navigator.of(context).pushNamed(
-                                      '/searched',
-                                      arguments: controller.text,
+                    builder: (context, snapshot) {
+                      if (snapshot.hasData) {
+                        final predictionsUpdated =
+                            snapshot.data!.predictions.take(3).toList();
+                        return ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: predictionsUpdated.length + 1,
+                          itemBuilder: (context, index) {
+                            if (index < predictionsUpdated.length) {
+                              return GestureDetector(
+                                onTap: () {
+                                  controller.text =
+                                      predictionsUpdated[index].fullText;
+                                  setState(() {
+                                    predictions = Future.value(
+                                      const FindAutocompletePredictionsResponse(
+                                          []),
                                     );
-                                  },
-                                  child: ListTile(
-                                    title: Text(snapshot
-                                        .data!.predictions[index].fullText),
-                                  ),
-                                );
-                              });
-                        } else {
-                          return const SizedBox();
-                        }
-                      },
-                      future: predictions),
+                                  });
+                                  Navigator.of(context).pushNamed(
+                                    '/searched',
+                                    arguments: controller.text,
+                                  );
+                                },
+                                child: ListTile(
+                                  title:
+                                      Text(predictionsUpdated[index].fullText),
+                                ),
+                              );
+                            } else {
+                              if (predictionsUpdated.isEmpty) {
+                                return const SizedBox();
+                              }
+
+                              return GestureDetector(
+                                onTap: () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (context) => MapScreen(),
+                                    ),
+                                  );
+                                },
+                                child: const ListTile(
+                                  trailing: Icon(Icons.map, color: kTextColor),
+                                  title: Text('Select on map'),
+                                ),
+                              );
+                            }
+                          },
+                        );
+                      } else {
+                        return const SizedBox();
+                      }
+                    },
+                    future: predictions,
+                  ),
                   const SizedBox(
                     height: 30,
                   ),
