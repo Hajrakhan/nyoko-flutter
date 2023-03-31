@@ -46,6 +46,12 @@ Future<void> verifyToken() async {
   }
 }
 
+//coverter for date to 1 Jan 2021
+String dateConverter(DateTime date) {
+  final formatter = DateFormat('d MMM yyyy');
+  return formatter.format(date);
+}
+
 //convrt month number to month name
 String monthName(int month) {
   switch (month) {

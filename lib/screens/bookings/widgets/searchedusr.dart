@@ -16,7 +16,7 @@ class SearchedUser extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var reviews = Provider.of<ReviewsProvider>(context, listen: false)
-        .fetchReviewsCountandAvrage(searched.profile!.id);
+        .fetchReviewsCountandAvrage(searched.photographer!.id);
     //a container with rounded corners a background picture and a text with slightlu darken from bottom
     return GestureDetector(
       onTap: () {
@@ -24,8 +24,12 @@ class SearchedUser extends StatelessWidget {
             context,
             MaterialPageRoute(
                 builder: (context) => PhotographerProfile(
-                      id: searched.profile!.id ?? 0,
+                      id: searched.photographer!.id ?? 0,
                       location: location,
+                      // id of the photographer bookingitems
+                      packagesonSearch: [
+                        for (var i in searched.bookingItems!) i.id ?? 0
+                      ],
                     )));
       },
       child: Container(
@@ -35,9 +39,9 @@ class SearchedUser extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
           image: DecorationImage(
-            image: searched.profile!.coverPhoto != null
+            image: searched.photographer!.coverPhoto != null
                 ? CachedNetworkImageProvider(
-                    searched.profile!.coverPhoto ?? '',
+                    searched.photographer!.coverPhoto ?? '',
                   )
                 : const CachedNetworkImageProvider(
                     'https://picsum.photos/250?image=9',
@@ -88,9 +92,9 @@ class SearchedUser extends StatelessWidget {
                           width: 2,
                         ),
                         image: DecorationImage(
-                          image: searched.profile!.profilePhoto != null
+                          image: searched.photographer!.profilePhoto != null
                               ? CachedNetworkImageProvider(
-                                  searched.profile!.profilePhoto ?? '',
+                                  searched.photographer!.profilePhoto ?? '',
                                 )
                               : const CachedNetworkImageProvider(
                                   'https://picsum.photos/250?image=9',
@@ -106,7 +110,7 @@ class SearchedUser extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${searched.profile!.firstName} ${searched.profile!.lastName}',
+                          '${searched.photographer!.firstName} ${searched.photographer!.lastName}',
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 20,
@@ -145,7 +149,7 @@ class SearchedUser extends StatelessWidget {
                     ),
                     Text(
                       //total rating and avrage rating
-                      '${searched.averageRating} (${searched.reviewsCount})',
+                      '${searched.rating}',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 15,

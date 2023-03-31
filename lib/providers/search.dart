@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/search.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/searched.dart';
 import 'package:nyoko/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
@@ -13,7 +14,14 @@ class SearchP with ChangeNotifier {
   //filter searched photographers
   //filter by category
   void filterByCatagory(int id) {
-    _searched = _searched.where((element) => element.catagoryId == id).toList();
+    _searched = _searched
+        .where((element) =>
+            element.bookingItems!
+                .where((element) => element.catagoryId == id)
+                .toList()
+                .length >
+            0)
+        .toList();
     notifyListeners();
   }
 
@@ -46,6 +54,14 @@ class SearchP with ChangeNotifier {
     _loading = true;
     List<UserModel> searched =
         await SearchData().searchPhotographerUsername(search);
+    return searched;
+  }
+
+  //retern photographer profile by id
+  Future<PhotographerFullProfile> getPhotographerProfile(int id) async {
+    _loading = true;
+    PhotographerFullProfile searched =
+        await SearchData().getPhotographerProfileById(id);
     return searched;
   }
 }

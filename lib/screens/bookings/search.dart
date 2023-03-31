@@ -46,7 +46,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
       if (_focusNode.hasFocus) {
         _overlayEntry = _createOverlay();
 
-        overlayState!.insert(_overlayEntry!);
+        overlayState.insert(_overlayEntry!);
       } else {
         _overlayEntry!.remove();
       }

@@ -1,38 +1,40 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:nyoko/consts.dart';
-import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/models/user.dart';
-import 'package:nyoko/providers/photographer.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
+import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/booking.dart';
+import 'package:nyoko/screens/bookings/widgets/packagedetail.dart';
+import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
+import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
+import 'package:nyoko/widgets/photoshoots/package.dart';
 import 'package:provider/provider.dart';
+import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:time_range_picker/time_range_picker.dart';
 
 class PhotographerProfile extends StatefulWidget {
   static const routeName = '/photographer';
   final int id;
   String? location;
-  PhotographerProfile({super.key, required this.id, this.location});
+  List<int>? packagesonSearch;
+  PhotographerProfile(
+      {super.key, required this.id, this.location, this.packagesonSearch});
 
   @override
   State<PhotographerProfile> createState() => _PhotographerProfileState();
 }
 
 class _PhotographerProfileState extends State<PhotographerProfile> {
-  Future<List<BookingItem>> dropDownPkgs = Future.value([]);
-  Future<UserModel> userData = Future.value(UserModel());
   DateTime startDateTime = DateTime.now();
   DateTime endDateTime = DateTime.now();
-  Future<List> reviewCount = Future.value([]);
+  Future<PhotographerFullProfile> photographerFUllProfile =
+      Future.value(PhotographerFullProfile());
 
   var _selectedPkg;
   var time = '12:00';
@@ -42,19 +44,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
   @override
   void initState() {
     super.initState();
-    dropDownPkgs =
-        Provider.of<PhotographerProfilrProvider>(context, listen: false)
-            .getPhotographerPackages(widget.id);
-    dropDownPkgs.then((value) {
-      //set min price as starting price
-      setState(() {
-        _startingAt = value[value.length - 1].price!;
-      });
-    });
-    userData = Provider.of<PhotographerProfilrProvider>(context, listen: false)
+    photographerFUllProfile = Provider.of<SearchP>(context, listen: false)
         .getPhotographerProfile(widget.id);
-    reviewCount = Provider.of<ReviewsProvider>(context, listen: false)
-        .fetchReviewsCountandAvrage(widget.id);
   }
 
   @override
@@ -63,6 +54,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
         appBar: AppBar(
           //show over the body
           backgroundColor: Colors.transparent,
+          excludeHeaderSemantics: true,
         ),
         body: SingleChildScrollView(
           child: Column(
@@ -73,7 +65,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
               const SizedBox(height: 20),
               //row  with profile picture and name
               FutureBuilder(
-                  future: userData,
+                  future: photographerFUllProfile,
                   builder: (context, snapshot) {
                     if (snapshot.hasData) {
                       return Row(
@@ -119,18 +111,18 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               const SizedBox(height: 10),
                               Row(
                                 children: [
-                                  Icon(
+                                  const Icon(
                                     Icons.star,
                                     color: kSecondaryColor,
                                   ),
-                                  SizedBox(width: 5),
+                                  const SizedBox(width: 5),
                                   FutureBuilder(
-                                    future: reviewCount,
+                                    future: photographerFUllProfile,
                                     builder: (context, snapshot) {
                                       if (snapshot.hasData) {
                                         return Text(
-                                          '${snapshot.data?[0]} (${snapshot.data?[1]} reviews)',
-                                          style: TextStyle(
+                                          '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
+                                          style: const TextStyle(
                                             fontSize: 15,
                                             fontFamily: kFontFamily,
                                             fontWeight: FontWeight.w600,
@@ -195,15 +187,31 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: FutureBuilder(
-                    future: userData,
+                    future: photographerFUllProfile,
                     builder: (context, snapshot) {
                       if (snapshot.hasData) {
-                        return Text(
+                        return ReadMoreText(
                           '${snapshot.data?.about}',
-                          style: const TextStyle(
+                          trimLines: 3,
+                          colorClickableText: kSecondaryColor,
+                          lessStyle: const TextStyle(
                             fontSize: 15,
                             fontFamily: kFontFamily,
                             fontWeight: FontWeight.w600,
+                          ),
+                          moreStyle: const TextStyle(
+                            fontSize: 15,
+                            fontFamily: kFontFamily,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          locale: const Locale('en', 'US'),
+                          trimMode: TrimMode.Line,
+                          trimCollapsedText: 'Show more',
+                          trimExpandedText: 'Show less',
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontFamily: kFontFamily,
+                            fontWeight: FontWeight.w400,
                           ),
                         );
                       } else {
@@ -288,11 +296,11 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       ),
                       const SizedBox(height: 10),
                       FutureBuilder(
-                        future: reviewCount,
+                        future: photographerFUllProfile,
                         builder: (context, snapshot) {
                           if (snapshot.hasData) {
                             return Text(
-                              '${snapshot.data?[0]} (${snapshot.data?[1]} reviews)',
+                              '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontFamily: kFontFamily,
@@ -435,94 +443,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                             ),
                           ),
                         ),
-                      // GestureDetector(
-                      //   onTap: () {
-                      //     //show a popup to select time range
-                      //     showTimeRangePicker(
-                      //       context: context,
-                      //       start: const TimeOfDay(hour: 22, minute: 9),
-                      //       onStartChange: (start) {
-                      //         if (kDebugMode) {
-                      //           print("start time $start");
-                      //         }
-                      //       },
-                      //       onEndChange: (end) {
-                      //         if (kDebugMode) {
-                      //           print("end time $end");
-                      //         }
-                      //       },
-                      //       interval: const Duration(hours: 1),
-                      //       minDuration: const Duration(hours: 1),
-                      //       use24HourFormat: false,
-                      //       padding: 30,
-                      //       strokeWidth: 20,
-                      //       handlerRadius: 14,
-                      //       strokeColor: kPrimaryColor,
-                      //       handlerColor: kAccentColor,
-                      //       selectedColor: kSecondaryColor,
-                      //       backgroundColor: Colors.black.withOpacity(0.3),
-                      //       ticks: 12,
-                      //       disabledColor: Colors.red.withOpacity(0.3),
-                      //       disabledTime: TimeRange(
-                      //         startTime: const TimeOfDay(hour: 9, minute: 0),
-                      //         endTime: const TimeOfDay(hour: 15, minute: 0),
-                      //       ),
-                      //       ticksColor: Colors.white,
-                      //       snap: true,
-                      //       labels: [
-                      //         "12 am",
-                      //         "3 am",
-                      //         "6 am",
-                      //         "9 am",
-                      //         "12 pm",
-                      //         "3 pm",
-                      //         "6 pm",
-                      //         "9 pm"
-                      //       ].asMap().entries.map((e) {
-                      //         return ClockLabel.fromIndex(
-                      //             idx: e.key, length: 8, text: e.value);
-                      //       }).toList(),
-                      //       labelOffset: -30,
-                      //       labelStyle: const TextStyle(
-                      //           fontSize: 16,
-                      //           color: Colors.grey,
-                      //           fontWeight: FontWeight.bold),
-                      //       timeTextStyle: const TextStyle(
-                      //           color: Colors.white,
-                      //           fontSize: 24,
-                      //           fontStyle: FontStyle.italic,
-                      //           fontWeight: FontWeight.bold),
-                      //       activeTimeTextStyle: const TextStyle(
-                      //           color: Colors.white,
-                      //           fontSize: 26,
-                      //           fontStyle: FontStyle.italic,
-                      //           fontWeight: FontWeight.bold),
-                      //     ).then((value) {
-                      //       setState(() {
-                      //         print(value);
-                      //       });
-                      //     });
-                      //   },
-                      //   child: Container(
-                      //     width: double.infinity,
-                      //     height: 50,
-                      //     decoration: const BoxDecoration(
-                      //         color: kAccentColor,
-                      //         borderRadius:
-                      //             BorderRadius.all(Radius.circular(10))),
-                      //     child: Center(
-                      //       child: Text(
-                      //         '${endDateTime.day}/${endDateTime.month}/${endDateTime.year} ${endDateTime.hour}:${endDateTime.minute}',
-                      //         style: const TextStyle(
-                      //           fontSize: 20,
-                      //           color: Colors.white,
-                      //           fontWeight: FontWeight.bold,
-                      //         ),
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
-                      // //dropdown button for package
+
                       const SizedBox(height: 10),
                       const Text(
                         'Select Package',
@@ -542,7 +463,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         ),
                         child: Center(
                             child: FutureBuilder(
-                          future: dropDownPkgs,
+                          future: photographerFUllProfile,
                           builder: (context, snapshot) {
                             if (snapshot.hasData) {
                               return SizedBox(
@@ -554,6 +475,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                   decoration: const InputDecoration(
                                     border: InputBorder.none,
                                   ),
+                                  borderRadius: BorderRadius.circular(10),
                                   hint: const Padding(
                                     padding:
                                         EdgeInsets.symmetric(horizontal: 10),
@@ -566,27 +488,53 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                       ),
                                     ),
                                   ),
-                                  items: snapshot.data
-                                      ?.map((e) =>
-                                          DropdownMenuItem<BookingItem>(
-                                            value: e,
-                                            child:
-                                                //wont overflow
-                                                Padding(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 10),
-                                              child: Text(
-                                                '${e.name} - ${e.price}',
-                                                style: const TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            ),
-                                          ))
-                                      .toList(),
+                                  items: [
+                                    const DropdownMenuItem(
+                                      value: null,
+                                      enabled: false,
+                                      child: Text('On Selected Location',
+                                          style: TextStyle(
+                                              fontFamily: kFontFamily,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white)),
+                                    ),
+                                    // show packages that are in widget.packagesonSearch
+                                    ...snapshot.data!.bookingItems
+                                            ?.where((element) =>
+                                                false !=
+                                                widget.packagesonSearch
+                                                    ?.contains(element.id))
+                                            .map((e) => DropdownMenuItem(
+                                                  value: e,
+                                                  child: Text(
+                                                      '${e.name} - ${e.price}'),
+                                                ))
+                                            .toList() ??
+                                        [],
+                                    const DropdownMenuItem(
+                                      value: null,
+                                      enabled: false,
+                                      child: Text('Not in Location',
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.bold)),
+                                    ),
+                                    // show packages that are not in widget.packagesonSearch
+                                    ...snapshot.data!.bookingItems
+                                            ?.where((element) =>
+                                                false ==
+                                                widget.packagesonSearch
+                                                    ?.contains(element.id))
+                                            .map((e) => DropdownMenuItem(
+                                                  value: e,
+                                                  enabled: false,
+                                                  child: Text(
+                                                      '${e.name} - ${e.price}',
+                                                      style: const TextStyle(
+                                                          color: Colors.grey)),
+                                                ))
+                                            .toList() ??
+                                        [],
+                                  ],
                                   onChanged: (value) {
                                     setState(() {
                                       _selectedPkg = value!;
@@ -710,46 +658,86 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
               const SizedBox(height: 20),
               //packages
               FutureBuilder(
-                future: dropDownPkgs,
+                future: photographerFUllProfile,
+                builder: (context, snapshot) {
+                  if (snapshot.hasData) {
+                    return packagesSlider(
+                        context, snapshot.data!.bookingItems!);
+                  } else {
+                    return Shimmer.fromColors(
+                      baseColor: Colors.grey,
+                      highlightColor: Colors.white,
+                      child: Container(
+                        width: double.infinity,
+                        height: 20,
+                        color: kPrimaryColor,
+                      ),
+                    );
+                  }
+                },
+              ),
+              const SizedBox(height: 10),
+              //Devider
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 20),
+                width: double.infinity,
+                height: 1,
+                color: Colors.grey,
+              ),
+              const SizedBox(height: 20),
+              //heading for reviews
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: Text(
+                  'Reviews',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontFamily: kFontFamily,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: FutureBuilder(
+                  future: photographerFUllProfile,
+                  builder: (context, snapshot) {
+                    if (snapshot.hasData) {
+                      return Text(
+                        '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews}) Reviews',
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      );
+                    } else {
+                      return const Text(
+                        '0.0 (0 reviews)',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      );
+                    }
+                  },
+                ),
+              ),
+              const SizedBox(height: 10),
+              //reviews list view
+              FutureBuilder(
+                future: photographerFUllProfile,
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
                     return ListView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      itemCount: snapshot.data!.length,
+                      itemCount: snapshot.data!.reviews!.length,
                       itemBuilder: (context, index) {
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: Card(
-                            color: kPrimaryColor,
-                            child: Padding(
-                              padding: const EdgeInsets.all(10),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    '${snapshot.data![index].name} - ${snapshot.data![index].price} QR',
-                                    style: const TextStyle(
-                                      fontSize: 20,
-                                      fontFamily: kFontFamily,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Text(
-                                    '${snapshot.data![index].description}',
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      fontFamily: kFontFamily,
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                        return reviewCard(
+                          snapshot.data!.reviews![index],
                         );
                       },
                     );
@@ -763,6 +751,46 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         color: kPrimaryColor,
                       ),
                     );
+                  }
+                },
+              ),
+              const SizedBox(height: 20),
+              //if reviews are more than 3 show all reviews button
+              FutureBuilder(
+                future: photographerFUllProfile,
+                builder: (context, snapshot) {
+                  if (snapshot.hasData) {
+                    if (snapshot.data!.reviews!.isNotEmpty) {
+                      return GestureDetector(
+                        onTap: () {},
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 20),
+                          child: Container(
+                            width: double.infinity,
+                            height: 50,
+                            decoration: BoxDecoration(
+                              color: kSecondaryColor,
+                              borderRadius: BorderRadius.circular(25),
+                            ),
+                            child: const Center(
+                              child: Text(
+                                'Show all reviews',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  color: kAccentColor,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    } else {
+                      return const SizedBox();
+                    }
+                  } else {
+                    return const SizedBox();
                   }
                 },
               ),

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/file.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/searched.dart';
 import 'package:nyoko/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
@@ -58,15 +59,17 @@ class SearchData {
   Future<List<SearchedUserModel>> searchUser(String search,
       {String? date}) async {
     final response =
-        await ApiWrapper.get('/search/user/$search/$date?searchterm=$search');
+        await ApiWrapper.get('/search/user?format=json&searchterm=$search');
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
+
       List<SearchedUserModel> searched = [];
       for (var i = 0; i < data.length; i++) {
         searched.add(SearchedUserModel.fromMap(data[i]));
       }
       return searched;
     } else {
+      print(response.body);
       return [];
     }
   }
@@ -86,6 +89,22 @@ class SearchData {
       return searched;
     } else {
       return [];
+    }
+  }
+
+  ///user/photographer/2/?format=json
+  ///user/photographer/{id}/?format=json
+  ///get photographer by id
+  ///return PhotographerFullProfile
+  Future<PhotographerFullProfile> getPhotographerProfileById(int id) async {
+    final response =
+        await ApiWrapper.get('/user/photographer/$id/?format=json');
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      PhotographerFullProfile profile = PhotographerFullProfile.fromMap(data);
+      return profile;
+    } else {
+      return PhotographerFullProfile();
     }
   }
 }

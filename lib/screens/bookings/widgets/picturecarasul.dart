@@ -21,7 +21,7 @@ Widget imageSliderPP(int id, BuildContext context) {
             animateToClosest: false,
             height: 200.0,
             autoPlay: true,
-            autoPlayInterval: const Duration(seconds: 6),
+            autoPlayInterval: const Duration(seconds: 15),
             autoPlayAnimationDuration: const Duration(milliseconds: 800),
             autoPlayCurve: Curves.fastOutSlowIn,
             enlargeCenterPage: true,

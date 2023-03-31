@@ -13,7 +13,7 @@ const Color kPortfolioButtonColor = Color.fromARGB(85, 87, 87, 87);
 const Color kPortfolioButtonIconColor = Color.fromARGB(255, 167, 167, 167);
 const Color kCommonContainerColor = Color(0xFF1A1A1A);
 // fonts
-const String kFontFamily = 'Lato';
+const String kFontFamily = 'notoSans';
 //regEx
 const String kEmailRegEx = r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$';
 const String kPasswordRegEx = r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$';
