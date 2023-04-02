@@ -37,6 +37,7 @@ class Bookings {
   Future<int> bookPackage(BookingModel booking) async {
     final response = await ApiWrapper.post('/booking/',
         body: booking.toMap(), isauthenticated: true);
+    debugPrint(response.body);
     return response.statusCode;
   }
 

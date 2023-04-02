@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/models/availibility.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/bookings.dart';
+import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
@@ -134,6 +136,36 @@ class _CalanderScreenState extends State<CalanderScreen> {
                                     _rangeEnd.day, date.hour, date.minute)
                                 : date;
                           });
+                          showDialog(
+                              context: context,
+                              builder: (context) {
+                                return AlertDialog(
+                                  backgroundColor: kPrimaryColor,
+                                  title: const Text('Set Availability'),
+                                  content: Text(
+                                      'By confirming you are not going to be available from ${DateFormat('dd-MM-yyyy hh:mm a').format(_rangeStart)} to ${DateFormat('dd-MM-yyyy hh:mm a').format(_rangeEnd)}'),
+                                  actions: [
+                                    TextButton(
+                                        onPressed: () {
+                                          Navigator.of(context).pop();
+                                        },
+                                        child: const Text('Cancel')),
+                                    TextButton(
+                                        onPressed: () {
+                                          Provider.of<UserP>(context,
+                                                  listen: false)
+                                              .setAvailability(
+                                            SetAvailibityModel(
+                                              startDate: _rangeStart,
+                                              endDate: _rangeEnd,
+                                            ),
+                                          );
+                                          Navigator.of(context).pop();
+                                        },
+                                        child: const Text('Confirm'))
+                                  ],
+                                );
+                              });
                         },
                         currentTime: DateTime.now(),
                         locale: LocaleType.en,

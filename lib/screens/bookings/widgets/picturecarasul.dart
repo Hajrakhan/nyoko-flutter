@@ -1,17 +1,15 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/portfolio.dart';
 import 'package:nyoko/providers/photographer.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
-Widget imageSliderPP(int id, BuildContext context) {
-  Future<List<PortfolioModel>> portfolio =
-      Provider.of<PhotographerProfilrProvider>(context, listen: false)
-          .getPhotographerPortfolio(id);
-
-  return FutureBuilder<List<PortfolioModel>>(
+Widget imageSliderPP(
+    int id, BuildContext context, Future<PhotographerFullProfile> portfolio) {
+  return FutureBuilder<PhotographerFullProfile>(
     future: portfolio,
     builder: (context, snapshot) {
       if (snapshot.hasData) {
@@ -19,6 +17,7 @@ Widget imageSliderPP(int id, BuildContext context) {
           options: CarouselOptions(
             aspectRatio: 2.0,
             animateToClosest: false,
+            viewportFraction: 1.0,
             height: 200.0,
             autoPlay: true,
             autoPlayInterval: const Duration(seconds: 15),
@@ -27,7 +26,7 @@ Widget imageSliderPP(int id, BuildContext context) {
             enlargeCenterPage: true,
             scrollDirection: Axis.horizontal,
           ),
-          items: snapshot.data!.map((i) {
+          items: snapshot.data!.portfolioImages!.map((i) {
             return Builder(
               builder: (BuildContext context) {
                 return Container(
@@ -37,7 +36,8 @@ Widget imageSliderPP(int id, BuildContext context) {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: CachedNetworkImage(
-                    imageUrl: i.file,
+                    imageUrl: i.file ?? '',
+                    useOldImageOnUrlChange: true,
                     fit: BoxFit.cover,
                     placeholder: (context, url) => Center(
                       child: Shimmer.fromColors(

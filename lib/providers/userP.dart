@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/models/availibility.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/checklist.dart';
 import 'package:nyoko/models/user.dart';
@@ -35,5 +36,10 @@ class UserP extends ChangeNotifier {
     var response = await UserData().getProfileChecklist();
     ChecklistModel checklist = ChecklistModel.fromMap(response);
     return checklist;
+  }
+
+  Future<int> setAvailability(SetAvailibityModel model) async {
+    var response = await UserData().setAvailability(model);
+    return response;
   }
 }

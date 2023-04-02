@@ -34,7 +34,6 @@ class Profile {
   static Future<int> updateProfile(ProfileModel profile) async {
     final response = await ApiWrapper.put('/user/profile/',
         isauthenticated: true, body: profile.toMap());
-    print(response.body);
     return response.statusCode;
   }
 
@@ -115,7 +114,6 @@ class Profile {
   static Future<int> updateCurrency(String code) async {
     final response = await ApiWrapper.post('/user/update/currency/',
         isauthenticated: true, body: {'currency': code});
-    print(response.body);
     return response.statusCode;
   }
 }

@@ -41,6 +41,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
   //only date
   var date = DateTime.now().toString().substring(0, 10);
   String _startingAt = '0';
+
   @override
   void initState() {
     super.initState();
@@ -52,16 +53,23 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          //show over the body
+          automaticallyImplyLeading: false,
           backgroundColor: Colors.transparent,
-          excludeHeaderSemantics: true,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back),
+            onPressed: () {
+              // add your back button logic here
+              Navigator.pop(context);
+            },
+          ),
         ),
         body: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              imageSliderPP(widget.id, context),
+              imageSliderPP(widget.id, context, photographerFUllProfile),
               const SizedBox(height: 20),
               //row  with profile picture and name
               FutureBuilder(
@@ -579,24 +587,36 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                             )
                           : GestureDetector(
                               onTap: () {
-                                if (_selectedPkg != null) {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => BookingScreen(
-                                        startDate: startDateTime,
-                                        endDate: endDateTime,
-                                        packageId: _selectedPkg!,
-                                        userDate: widget.id,
-                                      ),
+                                if (startDateTime.isAfter(endDateTime) ||
+                                    startDateTime
+                                        .isAtSameMomentAs(endDateTime)) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                          'Start date must be before end date'),
                                     ),
                                   );
                                 } else {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text('Please select a package'),
-                                    ),
-                                  );
+                                  if (_selectedPkg != null) {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => BookingScreen(
+                                          startDate: startDateTime,
+                                          endDate: endDateTime,
+                                          packageId: _selectedPkg!,
+                                          userDate: widget.id,
+                                        ),
+                                      ),
+                                    );
+                                  } else {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content:
+                                            Text('Please select a package'),
+                                      ),
+                                    );
+                                  }
                                 }
                               },
                               child: Container(
@@ -628,7 +648,28 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         ),
                       ),
                       const SizedBox(height: 10),
-                      //order details
+                      //Total price calulated from start date time to enddate time in hours
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            'Total Price',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(
+                            '${_selectedPkg != null ? _selectedPkg!.price.replaceAll(RegExp('[^0-9.]'), '') * (endDateTime.difference(startDateTime).inHours) : 0}',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                 ),

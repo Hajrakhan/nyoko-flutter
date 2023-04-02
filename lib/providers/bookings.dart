@@ -23,6 +23,19 @@ class BookingP with ChangeNotifier {
     return [..._pendingBookings];
   }
 
+  List<String> pastBookingStatus = [
+    "Accepted",
+    "Completed",
+    "Dilivered",
+    "Confirmed"
+  ];
+  List<String> cancelledBookingStatus = [
+    "Cancelled",
+    "Expired",
+    "Rejected",
+    "Withdrawn",
+    "Refunded "
+  ];
   // ignore: unnecessary_getters_setters
   List<BookingModel> get completedBookings => _completedBookings;
   List<BookingModel> get upcomingBookings => _upcomingBookings;
@@ -31,9 +44,8 @@ class BookingP with ChangeNotifier {
 
   set bookings(List<BookingModel> value) {
     _bookings = value;
+    print(_bookings.map((e) => e.bookingStatus!.name).toList());
     getCompletedBookingsAndSet();
-    getExpiredBookingsAndSet();
-    getUpcomingBookingsAndSet();
     getCancelledBookingsAndSet();
     getPendingBookingsAndSet();
   }
@@ -46,49 +58,30 @@ class BookingP with ChangeNotifier {
     _completedBookings = value;
   }
 
-  void getExpiredBookingsAndSet() async {
-    for (var element in _bookings) {
-      if (element.bookingStatus!.name == "Expired") {
-        _cancelledBookings = [];
-        _cancelledBookings.add(element);
-      }
-    }
-  }
-
-  void getUpcomingBookingsAndSet() async {
-    for (var element in _bookings) {
-      if (element.bookingStatus!.name == "Confirmed" ||
-          element.bookingStatus!.name == "Delivered") {
-        _upcomingBookings = [];
-        _upcomingBookings.add(element);
-      }
-    }
-  }
-
   void getPendingBookingsAndSet() async {
+    _pendingBookings = [];
     for (var element in _bookings) {
       if (element.bookingStatus!.name == "Pending") {
-        _pendingBookings = [];
         _pendingBookings.add(element);
       }
     }
   }
 
   void getCompletedBookingsAndSet() async {
+    _completedBookings = [];
     for (var element in _bookings) {
-      if (element.bookingStatus!.name == "Accepted") {
-        _completedBookings = [];
+      //if element.bookingStatus.name matches any of the pastBookingStatus names
+      if (pastBookingStatus.contains(element.bookingStatus!.name)) {
         _completedBookings.add(element);
       }
     }
   }
 
   void getCancelledBookingsAndSet() async {
+    _cancelledBookings = [];
     for (var element in _bookings) {
-      if (element.bookingStatus!.name == "Cancelled" ||
-          element.bookingStatus!.name == "Rejected" ||
-          element.bookingStatus!.name == "Withdrawn") {
-        _cancelledBookings = [];
+      //if element.bookingStatus.name matches any of the pastBookingStatus names
+      if (cancelledBookingStatus.contains(element.bookingStatus!.name)) {
         _cancelledBookings.add(element);
       }
     }

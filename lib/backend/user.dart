@@ -1,13 +1,13 @@
 import 'dart:convert';
 
 import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/models/availibility.dart';
 import 'package:nyoko/models/bookmark.dart';
 
 class UserData {
   //get user data by id
   Future<dynamic> getUserData(int id) async {
     var response = await ApiWrapper.get('/user/$id/');
-    print(response.body);
     return response.body;
   }
 
@@ -24,7 +24,6 @@ class UserData {
     var ddata = json.decode(response.body);
     if (response.statusCode == 200) {
       for (var i in ddata) {
-        print(i['bookmarked_user']);
         data.add(BookmarkedUserModel.fromMap(i['bookmarked_user']));
       }
     }
@@ -36,5 +35,15 @@ class UserData {
     var response =
         await ApiWrapper.get('/user/profile/checklist/', isauthenticated: true);
     return json.decode(response.body);
+  }
+
+  ///user/availability/
+  ///POST : /user/availability/
+  ///
+  Future<int> setAvailability(SetAvailibityModel model) async {
+    print(model.toMap());
+    var response = await ApiWrapper.post('/user/availability/',
+        isauthenticated: true, body: model.toMap());
+    return response.statusCode;
   }
 }

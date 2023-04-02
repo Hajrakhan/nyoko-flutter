@@ -33,13 +33,7 @@ class PhotoshootScreen extends StatelessWidget {
         body: ContainedTabBarView(
           tabs: const [
             Tab(
-              text: 'All',
-            ),
-            Tab(
               text: 'Pending',
-            ),
-            Tab(
-              text: 'Upcoming',
             ),
             Tab(
               text: 'Past',
@@ -49,7 +43,7 @@ class PhotoshootScreen extends StatelessWidget {
             ),
           ],
           tabBarProperties: TabBarProperties(
-              isScrollable: true,
+              isScrollable: false,
               labelPadding: const EdgeInsets.symmetric(horizontal: 20),
               height: 50,
               margin: const EdgeInsets.only(
@@ -57,7 +51,7 @@ class PhotoshootScreen extends StatelessWidget {
               background: Container(
                 decoration: const BoxDecoration(
                   color: kInputFieldColor,
-                  borderRadius: BorderRadius.all(Radius.circular(10)),
+                  borderRadius: BorderRadius.all(Radius.circular(5)),
                 ),
               ),
               indicatorColor: kSecondaryColor,
@@ -65,66 +59,6 @@ class PhotoshootScreen extends StatelessWidget {
               unselectedLabelColor: Colors.white,
               indicatorSize: TabBarIndicatorSize.label),
           views: [
-            Consumer<BookingP>(builder: (context, BookingP booking, child) {
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: ListView.builder(
-                  itemCount: booking.bookings.length + 1,
-                  itemBuilder: (context, index) {
-                    const List<String> list = <String>[
-                      'Sort by date',
-                      'Sort by -date',
-                      'Sort by price',
-                    ];
-                    String dropdownValue = list.first;
-                    if (index == 0) {
-                      if (booking.bookings.isEmpty) {
-                        return noRequestFound();
-                      }
-                      return Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 20),
-                        child: Row(
-                          children: [
-                            Text('${booking.bookings.length} Booking  Requests',
-                                style: const TextStyle(
-                                    color: kSecondaryColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14)),
-                            const Spacer(),
-                            //sort button
-                          ],
-                        ),
-                      );
-                    }
-                    //String date = DateTime.parse(booking.bookings[index - 1].startDate!.year!).toString();
-                    return RequestCard(
-                      booking: booking.bookings[index - 1],
-                      key: ValueKey(booking.bookings[index - 1].id),
-                      name: isPhotographer
-                          ? '${booking.bookings[index - 1].user?.firstName} ${booking.bookings[index - 1].user?.lastName}'
-                          : '${booking.bookings[index - 1].photographer?.firstName} ${booking.bookings[index - 1].photographer?.lastName}',
-                      location: booking.bookings[index - 1].location!.isEmpty
-                          ? 'No location'
-                          : '${booking.bookings[index - 1].location![0].address}',
-                      avatar: isPhotographer
-                          ? '${booking.bookings[index - 1].user?.profilePhoto}'
-                          : '${booking.bookings[index - 1].photographer?.profilePhoto}',
-                      time:
-                          '${booking.bookings[index - 1].startDate.hour} : ${booking.bookings[index - 1].startDate.minute}',
-                      date:
-                          '${booking.bookings[index - 1].startDate.year} - ${booking.bookings[index - 1].startDate.month} - ${booking.bookings[index - 1].startDate.day}',
-                      message: booking.bookings[index - 1].about,
-                      price:
-                          '${booking.bookings[index - 1].bookingItemId.price}',
-                      isPhotographer: isPhotographer,
-                      status: booking.bookings[index - 1].bookingStatus?.name,
-                      bookingItem: booking.bookings[index - 1].bookingItemId,
-                    );
-                  },
-                ),
-              );
-            }),
             Consumer<BookingP>(builder: (context, BookingP booking, child) {
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -175,61 +109,6 @@ class PhotoshootScreen extends StatelessWidget {
                       );
                     }
                     return Container();
-                  },
-                ),
-              );
-            }),
-            Consumer<BookingP>(builder: (context, BookingP booking, child) {
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: ListView.builder(
-                  itemCount: booking.upcomingBookings.length + 1,
-                  itemBuilder: (context, index) {
-                    if (index == 0) {
-                      if (booking.upcomingBookings.isEmpty) {
-                        return noRequestFound();
-                      }
-                      return Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 20),
-                        child: Text(
-                            '${booking.upcomingBookings.length} Upcomming Requests',
-                            style: TextStyle(
-                                color: kSecondaryColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w400,
-                                fontSize: 14)),
-                      );
-                    }
-                    if (booking.upcomingBookings.isNotEmpty) {
-                      return RequestCard(
-                        booking: booking.upcomingBookings[index - 1],
-                        key: ValueKey(booking.upcomingBookings[index - 1].id),
-                        name: isPhotographer
-                            ? '${booking.upcomingBookings[index - 1].user?.firstName} ${booking.upcomingBookings[index - 1].user?.lastName}'
-                            : '${booking.upcomingBookings[index - 1].photographer?.firstName} ${booking.upcomingBookings[index - 1].photographer?.lastName}',
-                        location: booking
-                                .upcomingBookings[index - 1].location!.isEmpty
-                            ? 'No location'
-                            : '${booking.upcomingBookings[index - 1].location![0].address}',
-                        avatar: isPhotographer
-                            ? '${booking.upcomingBookings[index - 1].user?.profilePhoto}'
-                            : '${booking.upcomingBookings[index - 1].photographer?.profilePhoto}',
-                        time:
-                            '${booking.upcomingBookings[index - 1].startDate.hour} : ${booking.upcomingBookings[index - 1].startDate.minute}',
-                        date:
-                            '${booking.upcomingBookings[index - 1].startDate.year} - ${booking.upcomingBookings[index - 1].startDate.month} - ${booking.upcomingBookings[index - 1].startDate.day}',
-                        message: booking.upcomingBookings[index - 1].about,
-                        price:
-                            '${booking.upcomingBookings[index - 1].bookingItemId.price}',
-                        isPhotographer: isPhotographer,
-                        status: booking
-                            .upcomingBookings[index - 1].bookingStatus?.name,
-                        bookingItem:
-                            booking.upcomingBookings[index - 1].bookingItemId,
-                      );
-                    } else {
-                      return noRequestFound();
-                    }
                   },
                 ),
               );

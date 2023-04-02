@@ -69,7 +69,6 @@ class SearchData {
       }
       return searched;
     } else {
-      print(response.body);
       return [];
     }
   }
