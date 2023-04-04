@@ -11,9 +11,11 @@ import 'package:nyoko/screens/bookings/widgets/packagedetail.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
+import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/photoshoots/package.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
@@ -52,216 +54,202 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back),
-            onPressed: () {
-              // add your back button logic here
-              Navigator.pop(context);
-            },
-          ),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back),
+          onPressed: () {
+            // add your back button logic here
+            Navigator.pop(context);
+          },
         ),
-        body: SingleChildScrollView(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              imageSliderPP(widget.id, context, photographerFUllProfile),
-              const SizedBox(height: 20),
-              //row  with profile picture and name
-              FutureBuilder(
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            imageSliderPP(widget.id, context, photographerFUllProfile),
+            const SizedBox(height: 20),
+            //row  with profile picture and name
+            FutureBuilder(
+                future: photographerFUllProfile,
+                builder: (context, snapshot) {
+                  if (snapshot.hasData) {
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        const SizedBox(width: 20),
+                        CircleAvatar(
+                          radius: 50,
+                          backgroundImage: CachedNetworkImageProvider(
+                            '${snapshot.data?.profilePhoto}',
+                          ),
+                        ),
+                        const SizedBox(width: 20),
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${snapshot.data?.firstName} ${snapshot.data?.lastName}',
+                              style: const TextStyle(
+                                fontSize: 20,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.location_on_outlined,
+                                  color: kSecondaryColor,
+                                ),
+                                Text(
+                                  '${snapshot.data?.homeLocation}',
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontFamily: kFontFamily,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.star,
+                                  color: kSecondaryColor,
+                                ),
+                                const SizedBox(width: 5),
+                                FutureBuilder(
+                                  future: photographerFUllProfile,
+                                  builder: (context, snapshot) {
+                                    if (snapshot.hasData) {
+                                      return Text(
+                                        '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
+                                        style: const TextStyle(
+                                          fontSize: 15,
+                                          fontFamily: kFontFamily,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      );
+                                    } else {
+                                      return const Text(
+                                        '0.0 (0 reviews)',
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontFamily: kFontFamily,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      );
+                                    }
+                                  },
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    );
+                  } else {
+                    return Center(
+                      child: Shimmer.fromColors(
+                        baseColor: Colors.grey,
+                        highlightColor: Colors.white,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            const SizedBox(width: 20),
+                            const CircleAvatar(
+                              radius: 50,
+                            ),
+                            const SizedBox(width: 20),
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  width: 200,
+                                  height: 20,
+                                  color: kPrimaryColor,
+                                ),
+                                const SizedBox(height: 10),
+                                Container(
+                                  width: 200,
+                                  height: 20,
+                                  color: kPrimaryColor,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }
+                }),
+
+            const SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: FutureBuilder(
                   future: photographerFUllProfile,
                   builder: (context, snapshot) {
                     if (snapshot.hasData) {
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          const SizedBox(width: 20),
-                          CircleAvatar(
-                            radius: 50,
-                            backgroundImage: CachedNetworkImageProvider(
-                              '${snapshot.data?.profilePhoto}',
-                            ),
-                          ),
-                          const SizedBox(width: 20),
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '${snapshot.data?.firstName} ${snapshot.data?.lastName}',
-                                style: const TextStyle(
-                                  fontSize: 20,
-                                  fontFamily: kFontFamily,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              const SizedBox(height: 10),
-                              Row(
-                                children: [
-                                  const Icon(
-                                    Icons.location_on_outlined,
-                                    color: kSecondaryColor,
-                                  ),
-                                  Text(
-                                    '${snapshot.data?.homeLocation}',
-                                    style: const TextStyle(
-                                      fontSize: 15,
-                                      fontFamily: kFontFamily,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              Row(
-                                children: [
-                                  const Icon(
-                                    Icons.star,
-                                    color: kSecondaryColor,
-                                  ),
-                                  const SizedBox(width: 5),
-                                  FutureBuilder(
-                                    future: photographerFUllProfile,
-                                    builder: (context, snapshot) {
-                                      if (snapshot.hasData) {
-                                        return Text(
-                                          '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
-                                          style: const TextStyle(
-                                            fontSize: 15,
-                                            fontFamily: kFontFamily,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        );
-                                      } else {
-                                        return const Text(
-                                          '0.0 (0 reviews)',
-                                          style: TextStyle(
-                                            fontSize: 15,
-                                            fontFamily: kFontFamily,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        );
-                                      }
-                                    },
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
+                      return ReadMoreText(
+                        '${snapshot.data?.about}',
+                        trimLines: 3,
+                        colorClickableText: kSecondaryColor,
+                        lessStyle: const TextStyle(
+                          fontSize: 15,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        moreStyle: const TextStyle(
+                          fontSize: 15,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        locale: const Locale('en', 'US'),
+                        trimMode: TrimMode.Line,
+                        trimCollapsedText: 'Show more',
+                        trimExpandedText: 'Show less',
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w400,
+                        ),
                       );
                     } else {
-                      return Center(
-                        child: Shimmer.fromColors(
-                          baseColor: Colors.grey,
-                          highlightColor: Colors.white,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              const SizedBox(width: 20),
-                              const CircleAvatar(
-                                radius: 50,
-                              ),
-                              const SizedBox(width: 20),
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    width: 200,
-                                    height: 20,
-                                    color: kPrimaryColor,
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Container(
-                                    width: 200,
-                                    height: 20,
-                                    color: kPrimaryColor,
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
+                      return Shimmer.fromColors(
+                        baseColor: Colors.grey,
+                        highlightColor: Colors.white,
+                        child: Container(
+                          width: double.infinity,
+                          height: 20,
+                          color: kPrimaryColor,
                         ),
                       );
                     }
                   }),
-
-              const SizedBox(height: 20),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: FutureBuilder(
-                    future: photographerFUllProfile,
-                    builder: (context, snapshot) {
-                      if (snapshot.hasData) {
-                        return ReadMoreText(
-                          '${snapshot.data?.about}',
-                          trimLines: 3,
-                          colorClickableText: kSecondaryColor,
-                          lessStyle: const TextStyle(
-                            fontSize: 15,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          moreStyle: const TextStyle(
-                            fontSize: 15,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          locale: const Locale('en', 'US'),
-                          trimMode: TrimMode.Line,
-                          trimCollapsedText: 'Show more',
-                          trimExpandedText: 'Show less',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        );
-                      } else {
-                        return Shimmer.fromColors(
-                          baseColor: Colors.grey,
-                          highlightColor: Colors.white,
-                          child: Container(
-                            width: double.infinity,
-                            height: 20,
-                            color: kPrimaryColor,
-                          ),
-                        );
-                      }
-                    }),
-              ),
-              const SizedBox(height: 20),
-              Provider.of<ProfileP>(context, listen: false).isMe(widget.id)
-                  ? GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(context, '/profile');
-                      },
-                      child: Container(
-                        width: double.infinity,
-                        height: 50,
-                        margin: const EdgeInsets.symmetric(horizontal: 20),
-                        decoration: BoxDecoration(
-                          color: kAccentColor,
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                        child: const Center(
-                          child: Text(
-                            'Edit Profile',
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                    )
-                  : Container(
+            ),
+            const SizedBox(height: 20),
+            Provider.of<ProfileP>(context, listen: false).isMe(widget.id)
+                ? GestureDetector(
+                    onTap: () {
+                      PersistentNavBarNavigator.pushNewScreen(
+                        context,
+                        screen: ProfileScreen(),
+                        withNavBar: true,
+                        pageTransitionAnimation:
+                            PageTransitionAnimation.cupertino,
+                      );
+                    },
+                    child: Container(
                       width: double.infinity,
                       height: 50,
                       margin: const EdgeInsets.symmetric(horizontal: 20),
@@ -271,573 +259,589 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       ),
                       child: const Center(
                         child: Text(
-                          'Send Message',
+                          'Edit Profile',
                           style: TextStyle(
-                            fontSize: 20,
+                            fontSize: 16,
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
                     ),
-              const SizedBox(height: 20),
-              //card with date and time feilds amd package feild
-              Card(
-                clipBehavior: Clip.antiAlias,
-                elevation: 5,
-                color: kPrimaryColor,
-                margin: const EdgeInsets.symmetric(horizontal: 20),
-                child: Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Starting From $_startingAt',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w800,
+                  )
+                : Container(
+                    width: double.infinity,
+                    height: 50,
+                    margin: const EdgeInsets.symmetric(horizontal: 20),
+                    decoration: BoxDecoration(
+                      color: kAccentColor,
+                      borderRadius: BorderRadius.circular(25),
+                    ),
+                    child: const Center(
+                      child: Text(
+                        'Send Message',
+                        style: TextStyle(
+                          fontSize: 20,
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      FutureBuilder(
-                        future: photographerFUllProfile,
-                        builder: (context, snapshot) {
-                          if (snapshot.hasData) {
-                            return Text(
-                              '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            );
-                          } else {
-                            return const Text(
-                              '0.0 (0 reviews)',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            );
-                          }
-                        },
+                    ),
+                  ),
+            const SizedBox(height: 20),
+            //card with date and time feilds amd package feild
+            Card(
+              clipBehavior: Clip.antiAlias,
+              elevation: 5,
+              color: kPrimaryColor,
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Starting From $_startingAt',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w800,
                       ),
-                      const SizedBox(height: 10),
-                      //date and time picker feilds in a row
+                    ),
+                    const SizedBox(height: 10),
+                    FutureBuilder(
+                      future: photographerFUllProfile,
+                      builder: (context, snapshot) {
+                        if (snapshot.hasData) {
+                          return Text(
+                            '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          );
+                        } else {
+                          return const Text(
+                            '0.0 (0 reviews)',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          );
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                    //date and time picker feilds in a row
+                    const Text(
+                      'From',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    GestureDetector(
+                      onTap: () {
+                        DatePicker.showDateTimePicker(context,
+                                showTitleActions: true,
+                                minTime: DateTime.now(),
+                                theme: const DatePickerTheme(
+                                  containerHeight: 210.0,
+                                  headerColor: kAccentColor,
+                                  backgroundColor: kPrimaryColor,
+                                  itemStyle: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 18),
+                                ),
+                                onChanged: (date) {}, onConfirm: (date) {
+                          setState(() {
+                            startDateTime = date;
+                          });
+                        }, currentTime: DateTime.now(), locale: LocaleType.en)
+                            .then((value) {
+                          showDialog(
+                            context: context,
+                            builder: (context) {
+                              return AlertDialog(
+                                backgroundColor: kPrimaryColor,
+                                title: const Text('Select Date'),
+                                content: Container(
+                                  height: 200,
+                                  child: TimeRangePickCustom(
+                                    selectedDate: startDateTime,
+                                    busyHours: [
+                                      DateTime(
+                                          startDateTime.year,
+                                          startDateTime.month,
+                                          startDateTime.day,
+                                          10,
+                                          0),
+                                    ],
+                                    onDateRangeSelected: (start, end) {
+                                      setState(() {
+                                        startDateTime = start;
+                                        endDateTime = end;
+                                      });
+                                    },
+                                  ),
+                                ),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                    },
+                                    child: const Text(
+                                      'Confirm',
+                                      style: TextStyle(
+                                        color: kAccentColor,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
+                          );
+                        });
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        height: 40,
+                        decoration: const BoxDecoration(
+                            color: kAccentColor,
+                            borderRadius:
+                                BorderRadius.all(Radius.circular(10))),
+                        child: Center(
+                          child: Text(
+                            '${startDateTime.day}/${startDateTime.month}/${startDateTime.year} ${startDateTime.hour}:${startDateTime.minute} ${startDateTime.hour > 12 ? 'PM' : 'AM'} - ${endDateTime.hour}:${endDateTime.minute} ${endDateTime.hour > 12 ? 'PM' : 'AM'}',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    if (widget.location != null)
                       const Text(
-                        'From',
+                        'Location',
                         style: TextStyle(
                           fontSize: 16,
                           fontFamily: kFontFamily,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      GestureDetector(
-                        onTap: () {
-                          DatePicker.showDateTimePicker(context,
-                                  showTitleActions: true,
-                                  minTime: DateTime.now(),
-                                  theme: const DatePickerTheme(
-                                    containerHeight: 210.0,
-                                    headerColor: kAccentColor,
-                                    backgroundColor: kPrimaryColor,
-                                    itemStyle: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 18),
-                                  ),
-                                  onChanged: (date) {}, onConfirm: (date) {
-                            setState(() {
-                              startDateTime = date;
-                            });
-                          }, currentTime: DateTime.now(), locale: LocaleType.en)
-                              .then((value) {
-                            showDialog(
-                              context: context,
-                              builder: (context) {
-                                return AlertDialog(
-                                  backgroundColor: kPrimaryColor,
-                                  title: const Text('Select Date'),
-                                  content: Container(
-                                    height: 200,
-                                    child: TimeRangePickCustom(
-                                      selectedDate: startDateTime,
-                                      busyHours: [
-                                        DateTime(
-                                            startDateTime.year,
-                                            startDateTime.month,
-                                            startDateTime.day,
-                                            10,
-                                            0),
-                                      ],
-                                      onDateRangeSelected: (start, end) {
-                                        setState(() {
-                                          startDateTime = start;
-                                          endDateTime = end;
-                                        });
-                                      },
-                                    ),
-                                  ),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () {
-                                        Navigator.pop(context);
-                                      },
-                                      child: const Text(
-                                        'Confirm',
-                                        style: TextStyle(
-                                          color: kAccentColor,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              },
-                            );
-                          });
-                        },
-                        child: Container(
-                          width: double.infinity,
-                          height: 40,
-                          decoration: const BoxDecoration(
-                              color: kAccentColor,
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(10))),
-                          child: Center(
-                            child: Text(
-                              '${startDateTime.day}/${startDateTime.month}/${startDateTime.year} ${startDateTime.hour}:${startDateTime.minute} ${startDateTime.hour > 12 ? 'PM' : 'AM'} - ${endDateTime.hour}:${endDateTime.minute} ${endDateTime.hour > 12 ? 'PM' : 'AM'}',
-                              style: const TextStyle(
-                                fontSize: 16,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w400,
-                              ),
+                    const SizedBox(height: 10),
+                    if (widget.location != null)
+                      Container(
+                        width: double.infinity,
+                        height: 40,
+                        decoration: const BoxDecoration(
+                            color: kAccentColor,
+                            borderRadius:
+                                BorderRadius.all(Radius.circular(10))),
+                        child: Center(
+                          child: Text(
+                            '${widget.location}',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      if (widget.location != null)
+
+                    const SizedBox(height: 10),
+                    const Text(
+                      'Select Package',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Container(
+                      width: double.infinity,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: kAccentColor,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Center(
+                          child: FutureBuilder(
+                        future: photographerFUllProfile,
+                        builder: (context, snapshot) {
+                          if (snapshot.hasData) {
+                            return SizedBox(
+                              width: double.infinity,
+                              child: DropdownButtonFormField(
+                                isExpanded: true,
+                                dropdownColor: kAccentColor,
+                                value: _selectedPkg,
+                                decoration: const InputDecoration(
+                                  border: InputBorder.none,
+                                ),
+                                borderRadius: BorderRadius.circular(10),
+                                hint: const Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 10),
+                                  child: Text(
+                                    'Select Package',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                                items: [
+                                  const DropdownMenuItem(
+                                    value: null,
+                                    enabled: false,
+                                    child: Text('On Selected Location',
+                                        style: TextStyle(
+                                            fontFamily: kFontFamily,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white)),
+                                  ),
+                                  // show packages that are in widget.packagesonSearch
+                                  ...snapshot.data!.bookingItems
+                                          ?.where((element) =>
+                                              false !=
+                                              widget.packagesonSearch
+                                                  ?.contains(element.id))
+                                          .map((e) => DropdownMenuItem(
+                                                value: e,
+                                                child: Text(
+                                                    '${e.name} - ${e.price}'),
+                                              ))
+                                          .toList() ??
+                                      [],
+                                  const DropdownMenuItem(
+                                    value: null,
+                                    enabled: false,
+                                    child: Text('Not in Location',
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold)),
+                                  ),
+                                  // show packages that are not in widget.packagesonSearch
+                                  ...snapshot.data!.bookingItems
+                                          ?.where((element) =>
+                                              false ==
+                                              widget.packagesonSearch
+                                                  ?.contains(element.id))
+                                          .map((e) => DropdownMenuItem(
+                                                value: e,
+                                                enabled: false,
+                                                child: Text(
+                                                    '${e.name} - ${e.price}',
+                                                    style: const TextStyle(
+                                                        color: Colors.grey)),
+                                              ))
+                                          .toList() ??
+                                      [],
+                                ],
+                                onChanged: (value) {
+                                  setState(() {
+                                    _selectedPkg = value!;
+                                  });
+                                },
+                              ),
+                            );
+                          } else {
+                            return Shimmer.fromColors(
+                              baseColor: Colors.grey,
+                              highlightColor: Colors.white,
+                              child: Container(
+                                width: double.infinity,
+                                height: 20,
+                                color: kPrimaryColor,
+                              ),
+                            );
+                          }
+                        },
+                      )),
+                    ),
+                    const SizedBox(height: 10),
+                    Provider.of<ProfileP>(context, listen: false)
+                            .isMe(widget.id)
+                        ? Container(
+                            width: double.infinity,
+                            height: 50,
+                            decoration: BoxDecoration(
+                              color: kAccentColor,
+                              borderRadius: BorderRadius.circular(25),
+                            ),
+                            child: const Center(
+                              child: Text(
+                                'Disabled',
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          )
+                        : GestureDetector(
+                            onTap: () {
+                              if (startDateTime.isAfter(endDateTime) ||
+                                  startDateTime.isAtSameMomentAs(endDateTime)) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                        'Start date must be before end date'),
+                                  ),
+                                );
+                              } else {
+                                if (_selectedPkg != null) {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => BookingScreen(
+                                        startDate: startDateTime,
+                                        endDate: endDateTime,
+                                        packageId: _selectedPkg!,
+                                        userDate: widget.id,
+                                      ),
+                                    ),
+                                  );
+                                } else {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Please select a package'),
+                                    ),
+                                  );
+                                }
+                              }
+                            },
+                            child: Container(
+                              width: double.infinity,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                color: kSecondaryColor,
+                                borderRadius: BorderRadius.circular(25),
+                              ),
+                              child: const Center(
+                                child: Text(
+                                  'Book Now',
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    color: kAccentColor,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                    const SizedBox(height: 10),
+                    const Text(
+                      'You won\'t be charged yet',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    //Total price calulated from start date time to enddate time in hours
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
                         const Text(
-                          'Location',
+                          'Total Price',
                           style: TextStyle(
                             fontSize: 16,
                             fontFamily: kFontFamily,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                      const SizedBox(height: 10),
-                      if (widget.location != null)
-                        Container(
+                        Text(
+                          '${_selectedPkg != null ? _selectedPkg!.price.replaceAll(RegExp('[^0-9.]'), '') * (endDateTime.difference(startDateTime).inHours) : 0}',
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontFamily: kFontFamily,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            //devider
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              width: double.infinity,
+              height: 1,
+              color: Colors.grey,
+            ),
+            const SizedBox(height: 20),
+            //heading for Packages
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              child: Text(
+                'Packages',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontFamily: kFontFamily,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+            //packages
+            FutureBuilder(
+              future: photographerFUllProfile,
+              builder: (context, snapshot) {
+                if (snapshot.hasData) {
+                  return packagesSlider(context, snapshot.data!.bookingItems!);
+                } else {
+                  return Shimmer.fromColors(
+                    baseColor: Colors.grey,
+                    highlightColor: Colors.white,
+                    child: Container(
+                      width: double.infinity,
+                      height: 20,
+                      color: kPrimaryColor,
+                    ),
+                  );
+                }
+              },
+            ),
+            const SizedBox(height: 10),
+            //Devider
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              width: double.infinity,
+              height: 1,
+              color: Colors.grey,
+            ),
+            const SizedBox(height: 20),
+            //heading for reviews
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              child: Text(
+                'Reviews',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontFamily: kFontFamily,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: FutureBuilder(
+                future: photographerFUllProfile,
+                builder: (context, snapshot) {
+                  if (snapshot.hasData) {
+                    return Text(
+                      '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews}) Reviews',
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    );
+                  } else {
+                    return const Text(
+                      '0.0 (0 reviews)',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    );
+                  }
+                },
+              ),
+            ),
+            const SizedBox(height: 10),
+            //reviews list view
+            FutureBuilder(
+              future: photographerFUllProfile,
+              builder: (context, snapshot) {
+                if (snapshot.hasData) {
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: snapshot.data!.reviews!.length,
+                    itemBuilder: (context, index) {
+                      return reviewCard(
+                        snapshot.data!.reviews![index],
+                      );
+                    },
+                  );
+                } else {
+                  return Shimmer.fromColors(
+                    baseColor: Colors.grey,
+                    highlightColor: Colors.white,
+                    child: Container(
+                      width: double.infinity,
+                      height: 20,
+                      color: kPrimaryColor,
+                    ),
+                  );
+                }
+              },
+            ),
+            const SizedBox(height: 20),
+            //if reviews are more than 3 show all reviews button
+            FutureBuilder(
+              future: photographerFUllProfile,
+              builder: (context, snapshot) {
+                if (snapshot.hasData) {
+                  if (snapshot.data!.reviews!.isNotEmpty) {
+                    return GestureDetector(
+                      onTap: () {},
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 20),
+                        child: Container(
                           width: double.infinity,
-                          height: 40,
-                          decoration: const BoxDecoration(
-                              color: kAccentColor,
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(10))),
-                          child: Center(
+                          height: 50,
+                          decoration: BoxDecoration(
+                            color: kSecondaryColor,
+                            borderRadius: BorderRadius.circular(25),
+                          ),
+                          child: const Center(
                             child: Text(
-                              '${widget.location}',
-                              style: const TextStyle(
-                                fontSize: 16,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ),
-                        ),
-
-                      const SizedBox(height: 10),
-                      const Text(
-                        'Select Package',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Container(
-                        width: double.infinity,
-                        height: 50,
-                        decoration: BoxDecoration(
-                          color: kAccentColor,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Center(
-                            child: FutureBuilder(
-                          future: photographerFUllProfile,
-                          builder: (context, snapshot) {
-                            if (snapshot.hasData) {
-                              return SizedBox(
-                                width: double.infinity,
-                                child: DropdownButtonFormField(
-                                  isExpanded: true,
-                                  dropdownColor: kAccentColor,
-                                  value: _selectedPkg,
-                                  decoration: const InputDecoration(
-                                    border: InputBorder.none,
-                                  ),
-                                  borderRadius: BorderRadius.circular(10),
-                                  hint: const Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 10),
-                                    child: Text(
-                                      'Select Package',
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ),
-                                  items: [
-                                    const DropdownMenuItem(
-                                      value: null,
-                                      enabled: false,
-                                      child: Text('On Selected Location',
-                                          style: TextStyle(
-                                              fontFamily: kFontFamily,
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.white)),
-                                    ),
-                                    // show packages that are in widget.packagesonSearch
-                                    ...snapshot.data!.bookingItems
-                                            ?.where((element) =>
-                                                false !=
-                                                widget.packagesonSearch
-                                                    ?.contains(element.id))
-                                            .map((e) => DropdownMenuItem(
-                                                  value: e,
-                                                  child: Text(
-                                                      '${e.name} - ${e.price}'),
-                                                ))
-                                            .toList() ??
-                                        [],
-                                    const DropdownMenuItem(
-                                      value: null,
-                                      enabled: false,
-                                      child: Text('Not in Location',
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.bold)),
-                                    ),
-                                    // show packages that are not in widget.packagesonSearch
-                                    ...snapshot.data!.bookingItems
-                                            ?.where((element) =>
-                                                false ==
-                                                widget.packagesonSearch
-                                                    ?.contains(element.id))
-                                            .map((e) => DropdownMenuItem(
-                                                  value: e,
-                                                  enabled: false,
-                                                  child: Text(
-                                                      '${e.name} - ${e.price}',
-                                                      style: const TextStyle(
-                                                          color: Colors.grey)),
-                                                ))
-                                            .toList() ??
-                                        [],
-                                  ],
-                                  onChanged: (value) {
-                                    setState(() {
-                                      _selectedPkg = value!;
-                                    });
-                                  },
-                                ),
-                              );
-                            } else {
-                              return Shimmer.fromColors(
-                                baseColor: Colors.grey,
-                                highlightColor: Colors.white,
-                                child: Container(
-                                  width: double.infinity,
-                                  height: 20,
-                                  color: kPrimaryColor,
-                                ),
-                              );
-                            }
-                          },
-                        )),
-                      ),
-                      const SizedBox(height: 10),
-                      Provider.of<ProfileP>(context, listen: false)
-                              .isMe(widget.id)
-                          ? Container(
-                              width: double.infinity,
-                              height: 50,
-                              decoration: BoxDecoration(
+                              'Show all reviews',
+                              style: TextStyle(
+                                fontSize: 15,
                                 color: kAccentColor,
-                                borderRadius: BorderRadius.circular(25),
-                              ),
-                              child: const Center(
-                                child: Text(
-                                  'Disabled',
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            )
-                          : GestureDetector(
-                              onTap: () {
-                                if (startDateTime.isAfter(endDateTime) ||
-                                    startDateTime
-                                        .isAtSameMomentAs(endDateTime)) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text(
-                                          'Start date must be before end date'),
-                                    ),
-                                  );
-                                } else {
-                                  if (_selectedPkg != null) {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => BookingScreen(
-                                          startDate: startDateTime,
-                                          endDate: endDateTime,
-                                          packageId: _selectedPkg!,
-                                          userDate: widget.id,
-                                        ),
-                                      ),
-                                    );
-                                  } else {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
-                                        content:
-                                            Text('Please select a package'),
-                                      ),
-                                    );
-                                  }
-                                }
-                              },
-                              child: Container(
-                                width: double.infinity,
-                                height: 50,
-                                decoration: BoxDecoration(
-                                  color: kSecondaryColor,
-                                  borderRadius: BorderRadius.circular(25),
-                                ),
-                                child: const Center(
-                                  child: Text(
-                                    'Book Now',
-                                    style: TextStyle(
-                                      fontSize: 20,
-                                      color: kAccentColor,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                      const SizedBox(height: 10),
-                      const Text(
-                        'You won\'t be charged yet',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      //Total price calulated from start date time to enddate time in hours
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Text(
-                            'Total Price',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontFamily: kFontFamily,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          Text(
-                            '${_selectedPkg != null ? _selectedPkg!.price.replaceAll(RegExp('[^0-9.]'), '') * (endDateTime.difference(startDateTime).inHours) : 0}',
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontFamily: kFontFamily,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              //devider
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 20),
-                width: double.infinity,
-                height: 1,
-                color: Colors.grey,
-              ),
-              const SizedBox(height: 20),
-              //heading for Packages
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  'Packages',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontFamily: kFontFamily,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 20),
-              //packages
-              FutureBuilder(
-                future: photographerFUllProfile,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData) {
-                    return packagesSlider(
-                        context, snapshot.data!.bookingItems!);
-                  } else {
-                    return Shimmer.fromColors(
-                      baseColor: Colors.grey,
-                      highlightColor: Colors.white,
-                      child: Container(
-                        width: double.infinity,
-                        height: 20,
-                        color: kPrimaryColor,
-                      ),
-                    );
-                  }
-                },
-              ),
-              const SizedBox(height: 10),
-              //Devider
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 20),
-                width: double.infinity,
-                height: 1,
-                color: Colors.grey,
-              ),
-              const SizedBox(height: 20),
-              //heading for reviews
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  'Reviews',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontFamily: kFontFamily,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: FutureBuilder(
-                  future: photographerFUllProfile,
-                  builder: (context, snapshot) {
-                    if (snapshot.hasData) {
-                      return Text(
-                        '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews}) Reviews',
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      );
-                    } else {
-                      return const Text(
-                        '0.0 (0 reviews)',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      );
-                    }
-                  },
-                ),
-              ),
-              const SizedBox(height: 10),
-              //reviews list view
-              FutureBuilder(
-                future: photographerFUllProfile,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData) {
-                    return ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: snapshot.data!.reviews!.length,
-                      itemBuilder: (context, index) {
-                        return reviewCard(
-                          snapshot.data!.reviews![index],
-                        );
-                      },
-                    );
-                  } else {
-                    return Shimmer.fromColors(
-                      baseColor: Colors.grey,
-                      highlightColor: Colors.white,
-                      child: Container(
-                        width: double.infinity,
-                        height: 20,
-                        color: kPrimaryColor,
-                      ),
-                    );
-                  }
-                },
-              ),
-              const SizedBox(height: 20),
-              //if reviews are more than 3 show all reviews button
-              FutureBuilder(
-                future: photographerFUllProfile,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData) {
-                    if (snapshot.data!.reviews!.isNotEmpty) {
-                      return GestureDetector(
-                        onTap: () {},
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 20),
-                          child: Container(
-                            width: double.infinity,
-                            height: 50,
-                            decoration: BoxDecoration(
-                              color: kSecondaryColor,
-                              borderRadius: BorderRadius.circular(25),
-                            ),
-                            child: const Center(
-                              child: Text(
-                                'Show all reviews',
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  color: kAccentColor,
-                                  fontFamily: kFontFamily,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
                         ),
-                      );
-                    } else {
-                      return const SizedBox();
-                    }
+                      ),
+                    );
                   } else {
                     return const SizedBox();
                   }
-                },
-              ),
-            ],
-          ),
+                } else {
+                  return const SizedBox();
+                }
+              },
+            ),
+          ],
         ),
-        bottomNavigationBar: const BottomBar(currentIndex: 0));
+      ),
+    );
   }
 }

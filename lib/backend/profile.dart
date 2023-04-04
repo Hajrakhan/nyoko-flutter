@@ -86,7 +86,8 @@ class Profile {
     final response =
         await ApiWrapper.get('/user/profile/completed/', isauthenticated: true);
     if (response.statusCode == 200) {
-      return response.body;
+      var body = json.decode(response.body);
+      return body['profile_completion_percentage'];
     }
     return '0';
   }

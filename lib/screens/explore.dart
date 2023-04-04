@@ -3,10 +3,13 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/explorep.dart';
 import 'package:nyoko/providers/search.dart';
+import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedpkg.dart';
+import 'package:nyoko/screens/leaderboard/widgets/topthree.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/featured_image.dart';
 import 'package:nyoko/widgets/topbar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
@@ -90,9 +93,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       ),
                       trailing: IconButton(
                         onPressed: () {
-                          Navigator.of(context).pushNamed(
-                            '/photographer',
-                            arguments: suggestion.id,
+                          PersistentNavBarNavigator.pushNewScreen(
+                            context,
+                            screen: PhotographerProfile(
+                              id: suggestion.id ?? 0,
+                            ),
                           );
                         },
                         icon: const Icon(
@@ -127,10 +132,22 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   );
                 },
                 onSuggestionSelected: (suggestion) {
-                  Navigator.of(context)
-                      .pushNamed('/photographer', arguments: suggestion.id);
+                  PersistentNavBarNavigator.pushNewScreen(
+                    context,
+                    screen: PhotographerProfile(
+                      id: suggestion.id ?? 0,
+                    ),
+                  );
                 },
               ),
+            ),
+
+            SizedBox(
+              height: 20,
+            ),
+            TopThreeLeaderBoard(),
+            SizedBox(
+              height: 20,
             ),
             //Heading for recommended photographers
             Padding(
@@ -155,7 +172,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
             SizedBox(
               height: 20,
             ),
-
             //Recommended photographers in horizontal list view
             Container(
               height: 200,
@@ -177,9 +193,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
             //Categories heading
           ],
         ),
-      ),
-      bottomNavigationBar: const BottomBar(
-        currentIndex: 2,
       ),
     );
   }

@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
+import 'package:nyoko/screens/checklist.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 Widget topGridDesktop() {
@@ -153,7 +155,9 @@ Widget topGridDesktop() {
                     if (snapshot.connectionState == ConnectionState.done) {
                       return GestureDetector(
                         onTap: () {
-                          Navigator.pushNamed(context, '/checklist');
+                          PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: const ChecklistScreen(),
+                              withNavBar: true);
                         },
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,

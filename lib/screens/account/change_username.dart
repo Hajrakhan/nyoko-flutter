@@ -26,82 +26,76 @@ class _ChangeUsernameState extends State<ChangeUsername> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isLoading = false;
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: kBackgroundColor,
-          elevation: 0,
-          title: TopBar(
-            title: 'NYOKO',
-            logedIn: false,
-          ),
+      appBar: AppBar(
+        backgroundColor: kBackgroundColor,
+        elevation: 0,
+        title: TopBar(
+          title: 'NYOKO',
+          logedIn: false,
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                headingCommon('Update Username'),
-                const SizedBox(height: 20),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-                  decoration: BoxDecoration(
-                    color: kCommonContainerColor,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Column(
-                    children: [
-                      inputFeildSettings(
-                        hintText: 'Current Password',
-                        controller: _emailController,
-                        inputType: TextInputType.visiblePassword,
-                        obscureText: true,
-                        maxLines: 1,
-                        validator: (value) {
-                          if (value.isEmpty) {
-                            return 'Please enter your password';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 10),
-                      inputFeildSettings(
-                        hintText: 'New Username',
-                        controller: _newEmailController,
-                        inputType: TextInputType.emailAddress,
-                        obscureText: false,
-                        validator: (value) {
-                          if (value.isEmpty) {
-                            return 'Please enter your email';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          cancelBtnCommon(
-                              text: 'Cnacel', onPressed: (() => {})),
-                          isLoading
-                              ? submitBtnCommon(
-                                  text: 'Submitting..', onPressed: (() => {}))
-                              : submitBtnCommon(
-                                  text: 'Submit', onPressed: () {}),
-                        ],
-                      )
-                    ],
-                  ),
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              headingCommon('Update Username'),
+              const SizedBox(height: 20),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                decoration: BoxDecoration(
+                  color: kCommonContainerColor,
+                  borderRadius: BorderRadius.circular(10),
                 ),
-              ],
-            ),
+                child: Column(
+                  children: [
+                    inputFeildSettings(
+                      hintText: 'Current Password',
+                      controller: _emailController,
+                      inputType: TextInputType.visiblePassword,
+                      obscureText: true,
+                      maxLines: 1,
+                      validator: (value) {
+                        if (value.isEmpty) {
+                          return 'Please enter your password';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                    inputFeildSettings(
+                      hintText: 'New Username',
+                      controller: _newEmailController,
+                      inputType: TextInputType.emailAddress,
+                      obscureText: false,
+                      validator: (value) {
+                        if (value.isEmpty) {
+                          return 'Please enter your email';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        cancelBtnCommon(text: 'Cnacel', onPressed: (() => {})),
+                        isLoading
+                            ? submitBtnCommon(
+                                text: 'Submitting..', onPressed: (() => {}))
+                            : submitBtnCommon(text: 'Submit', onPressed: () {}),
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
-        bottomNavigationBar: isPhotographer
-            ? AuthBottomBar(currentIndex: 4)
-            : BottomBar(
-                currentIndex: 4,
-              ));
+      ),
+    );
   }
 }

@@ -6,6 +6,7 @@ import 'package:nyoko/models/user.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photographer.dart';
 import 'package:nyoko/screens/auth/message.dart';
+import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
@@ -199,7 +200,7 @@ class _BookingScreenState extends State<BookingScreen> {
                                                             button:
                                                                 'Go To Photoshoots',
                                                             route:
-                                                                '/photoshoots'),
+                                                                PhotoshootScreen()),
                                                       )))
                                         }
                                       else
@@ -509,9 +510,6 @@ class _BookingScreenState extends State<BookingScreen> {
                 ),
               ),
             ),
-      bottomNavigationBar: const BottomBar(
-        currentIndex: 0,
-      ),
     );
   }
 }

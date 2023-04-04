@@ -6,6 +6,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
+import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
@@ -215,7 +216,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                           message:
                                               'Your application has been submitted. We will get back to you within 24 hours',
                                           button: "Back to Home",
-                                          route: "/home",
+                                          route: HomeScreen(),
                                         ))));
                           } else {
                             Navigator.push(
@@ -227,7 +228,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                           message:
                                               'Your application has failed. Please try again',
                                           button: "Back to Home",
-                                          route: "/home",
+                                          route: HomeScreen(),
                                         ))));
                           }
                         });
@@ -236,9 +237,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   ),
                 ],
               ),
-            ),
-            bottomNavigationBar: const BottomBar(
-              currentIndex: 4,
             ),
           );
   }

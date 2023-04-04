@@ -59,10 +59,12 @@ import 'package:nyoko/screens/settings/account.dart';
 import 'package:nyoko/screens/settings/bookmarkeduser.dart';
 import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/screens/splash.dart';
+import 'package:nyoko/widgets/bottombarnew.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
-
+import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:workmanager/workmanager.dart';
@@ -99,6 +101,15 @@ Future<void> main() async {
     constraints: Constraints(
       networkType: NetworkType.connected,
     ),
+  );
+  await SentryFlutter.init(
+    (options) {
+      options.dsn =
+          'https://db7fbcc27d344fc2b342d5431d2f9b84@o4504820317224960.ingest.sentry.io/4504951097196544';
+      // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
+      // We recommend adjusting this value in production.
+      options.tracesSampleRate = 1.0;
+    },
   );
   // await FlutterDownloader.initialize(
   //     debug: false // optional: set false to disable printing logs to console
@@ -197,146 +208,13 @@ class MyApp extends StatelessWidget {
                 body: Center(child: SplashScreen()),
               );
             } else {
-              if (storage.getItem('token') == null) {
-                return const LoginScreen();
-              } else {
-                return const HomeScreen();
-              }
+              return const BottomBarNew();
             }
           },
         ),
-        onGenerateRoute: (settings) {
-          //remove animation from route change all together
-          if (settings.name == HomeScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const HomeScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == LoginScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const LoginScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == SignUpScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const SignUpScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == ForgotPassScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const ForgotPassScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == SettingsScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const SettingsScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == ProfileScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => ProfileScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == AccountScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const AccountScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == ContactUs.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const ContactUs(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == FeedBackScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const FeedBackScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == InviteScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const InviteScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == DashboardScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const DashboardScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == PackagesScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const PackagesScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == NotificationsScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const NotificationsScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          }
-          if (settings.name == '/photoshoots') {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const PhotoshootScreen(),
-              transitionsBuilder: (_, animation, __, child) {
-                return SlideTransition(
-                  position: Tween<Offset>(
-                    begin: const Offset(100, 0),
-                    end: Offset.zero,
-                  ).animate(animation),
-                  child: child,
-                );
-              },
-            );
-          }
-          if (settings.name == PhotoshootDetailsScreen.routeName) {
-            return PageRouteBuilder(
-              pageBuilder: (_, __, ___) => PhotoshootDetailsScreen(
-                bookingId: settings.arguments as int,
-              ),
-              transitionsBuilder: (_, __, ___, child) {
-                return FadeTransition(opacity: __, child: child);
-              },
-            );
-          }
-        },
         routes: {
+          BottomBarNew.routeName: (context) => const BottomBarNew(),
+          SplashScreen.routeName: (context) => const SplashScreen(),
           HomeScreen.routeName: (context) => const HomeScreen(),
           LoginScreen.routeName: (context) => const LoginScreen(),
           SettingsScreen.routeName: (context) => const SettingsScreen(),

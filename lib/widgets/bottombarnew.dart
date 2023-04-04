@@ -1,0 +1,191 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:nyoko/consts.dart';
+import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/chat/chats.dart';
+import 'package:nyoko/screens/dashboard.dart';
+import 'package:nyoko/screens/explore.dart';
+import 'package:nyoko/screens/homescreen.dart';
+import 'package:nyoko/screens/packages.dart';
+import 'package:nyoko/screens/photoshoots.dart';
+import 'package:nyoko/screens/settings/settings.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:provider/provider.dart';
+
+class BottomBarNew extends StatefulWidget {
+  static const routeName = '/bottombarnew';
+  const BottomBarNew({super.key});
+
+  @override
+  // ignore: library_private_types_in_public_api
+  _BottomBarNewState createState() => _BottomBarNewState();
+}
+
+class _BottomBarNewState extends State<BottomBarNew> {
+  final PersistentTabController _controller =
+      PersistentTabController(initialIndex: 0);
+
+  List<Widget> _buildScreens() {
+    return const [
+      HomeScreen(),
+      PhotoshootScreen(),
+      ExploreScreen(),
+      NotificationsScreen(),
+      SettingsScreen(),
+    ];
+  }
+
+  List<Widget> _buildScreensPhotographer() {
+    return const [
+      DashboardScreen(),
+      PackagesScreen(),
+      PhotoshootScreen(),
+      NotificationsScreen(),
+      SettingsScreen(),
+    ];
+  }
+
+  List<PersistentBottomNavBarItem> _navBarsItems() {
+    return [
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: const Icon(CupertinoIcons.home),
+        activeColorPrimary: kHighlightColor,
+        inactiveColorPrimary: kSecondaryColor,
+        title: ("Home"),
+        activeColorSecondary: kHighlightColor,
+        inactiveColorSecondary: kSecondaryColor,
+      ),
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: const Icon(CupertinoIcons.camera),
+        activeColorPrimary: kHighlightColor,
+        inactiveColorPrimary: kSecondaryColor,
+        title: ("Bookings"),
+        activeColorSecondary: kHighlightColor,
+        inactiveColorSecondary: kSecondaryColor,
+      ),
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: const Icon(CupertinoIcons.search),
+        activeColorPrimary: kHighlightColor,
+        inactiveColorPrimary: kSecondaryColor,
+        title: ("Explore"),
+        activeColorSecondary: kHighlightColor,
+        inactiveColorSecondary: kSecondaryColor,
+      ),
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: const Icon(CupertinoIcons.chat_bubble),
+        activeColorPrimary: kHighlightColor,
+        inactiveColorPrimary: kSecondaryColor,
+        title: ("Chat"),
+        activeColorSecondary: kHighlightColor,
+        inactiveColorSecondary: kSecondaryColor,
+      ),
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: const Icon(CupertinoIcons.settings),
+        activeColorPrimary: kHighlightColor,
+        inactiveColorPrimary: kSecondaryColor,
+        title: ("Settings"),
+        activeColorSecondary: kHighlightColor,
+        inactiveColorSecondary: kSecondaryColor,
+      ),
+    ];
+  }
+
+  List<PersistentBottomNavBarItem> _navBarsItemsPhotographer() {
+    return [
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: const Icon(CupertinoIcons.chart_bar_square),
+        activeColorPrimary: kHighlightColor,
+        inactiveColorPrimary: kSecondaryColor,
+        title: ("Dashboard"),
+        activeColorSecondary: kHighlightColor,
+        inactiveColorSecondary: kSecondaryColor,
+      ),
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: const Icon(CupertinoIcons.square_stack_3d_up),
+        activeColorPrimary: kHighlightColor,
+        inactiveColorPrimary: kSecondaryColor,
+        title: ("Packages"),
+        activeColorSecondary: kHighlightColor,
+        inactiveColorSecondary: kSecondaryColor,
+      ),
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: const Icon(CupertinoIcons.camera),
+        activeColorPrimary: kHighlightColor,
+        inactiveColorPrimary: kSecondaryColor,
+        title: ("Bookings"),
+        activeColorSecondary: kHighlightColor,
+        inactiveColorSecondary: kSecondaryColor,
+      ),
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: const Icon(CupertinoIcons.chat_bubble),
+        activeColorPrimary: kHighlightColor,
+        inactiveColorPrimary: kSecondaryColor,
+        title: ("Chat"),
+        activeColorSecondary: kHighlightColor,
+        inactiveColorSecondary: kSecondaryColor,
+      ),
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: const Icon(CupertinoIcons.settings),
+        activeColorPrimary: kHighlightColor,
+        inactiveColorPrimary: kSecondaryColor,
+        title: ("Settings"),
+        activeColorSecondary: kHighlightColor,
+        inactiveColorSecondary: kSecondaryColor,
+      ),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    bool isPhotographer =
+        Provider.of<ProfileP>(context).isVerifiedPhotographer();
+    bool isloggedIn = Provider.of<Authentication>(context).isAuth;
+    return PersistentTabView(
+      context,
+      controller: _controller,
+      screens: isPhotographer
+          ? _buildScreensPhotographer()
+          : isloggedIn
+              ? _buildScreens()
+              : _buildScreens(),
+      items: isPhotographer
+          ? _navBarsItemsPhotographer()
+          : isloggedIn
+              ? _navBarsItems()
+              : _navBarsItems(),
+      confineInSafeArea: true,
+      backgroundColor: kPrimaryColor,
+      handleAndroidBackButtonPress: true,
+      resizeToAvoidBottomInset: true,
+      stateManagement: true,
+      hideNavigationBarWhenKeyboardShows: true,
+      decoration: NavBarDecoration(
+        colorBehindNavBar: kPrimaryColor,
+      ),
+      popAllScreensOnTapOfSelectedTab: true,
+      popActionScreens: PopActionScreensType.all,
+      itemAnimationProperties: const ItemAnimationProperties(
+        duration: Duration(milliseconds: 200),
+        curve: Curves.ease,
+      ),
+      screenTransitionAnimation: const ScreenTransitionAnimation(
+        animateTabTransition: true,
+        curve: Curves.ease,
+        duration: Duration(milliseconds: 200),
+      ),
+      navBarStyle: NavBarStyle.style3,
+    );
+  }
+}

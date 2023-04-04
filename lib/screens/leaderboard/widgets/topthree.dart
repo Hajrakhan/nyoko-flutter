@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+import 'package:nyoko/consts.dart';
+
+class TopThreeLeaderBoard extends StatelessWidget {
+  TopThreeLeaderBoard({Key? key}) : super(key: key);
+
+  // Sample data for the top three photographers
+  final List<String> topThree = ['Alif Khan', 'Barren Gurrana', 'Test User'];
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: kBackgroundColor,
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Leaderboard',
+            style: Theme.of(context).textTheme.headline5!.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+          ),
+          //Devider between the title and the list
+          Container(
+            margin: const EdgeInsets.symmetric(vertical: 8),
+            height: 1,
+            color: Colors.white,
+          ),
+          const SizedBox(height: 10),
+          for (var i = 0; i < topThree.length; i++)
+            Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  color: i == 0 ? kAccentColor : kPrimaryColor),
+              child: ListTile(
+                style: ListTileStyle.list,
+                visualDensity: VisualDensity.compact,
+                splashColor: kAccentColor,
+                leading: CircleAvatar(
+                  backgroundColor: Colors.white,
+                  child: Text(
+                    '${i + 1}',
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.primaryVariant,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                title: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      topThree[i],
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Doha, Qatar',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+                trailing: Text(
+                  '${i == 0 ? '🥇' : i == 1 ? '🥈' : '🥉'}',
+                  style: TextStyle(fontSize: 24),
+                ),
+                tileColor: kAccentColor,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                contentPadding:
+                    const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

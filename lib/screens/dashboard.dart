@@ -67,72 +67,67 @@ class _DashboardScreenState extends State<DashboardScreen> {
     List<BookingModel> pendingRequests =
         Provider.of<BookingP>(context).pendingBookings;
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: kBackgroundColor,
-          elevation: 0,
-          title: TopBar(
-            title: 'NYOKO',
-            logedIn: false,
-          ),
+      appBar: AppBar(
+        backgroundColor: kBackgroundColor,
+        elevation: 0,
+        title: TopBar(
+          title: 'NYOKO',
+          logedIn: false,
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              children: [
-                topGridDesktop(),
-                listDashboardDesktop(context),
-                Container(
-                  height: 1,
-                  width: double.infinity,
-                  color: kAccentColor,
-                ),
-                pendinReqBarDesktop(context, pendingRequests.length.toString()),
-                ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: pendingRequests.length + 1,
-                  itemBuilder: (context, index) {
-                    if (index == 0) {
-                      if (pendingRequests.isEmpty) {
-                        return noRequestFound();
-                      }
-                      return const SizedBox(
-                        height: 0,
-                      );
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              topGridDesktop(),
+              listDashboardDesktop(context),
+              Container(
+                height: 1,
+                width: double.infinity,
+                color: kAccentColor,
+              ),
+              pendinReqBarDesktop(context, pendingRequests.length.toString()),
+              ListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: pendingRequests.length + 1,
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    if (pendingRequests.isEmpty) {
+                      return noRequestFound();
                     }
-
-                    return RequestCard(
-                      booking: pendingRequests[index - 1],
-                      key: ValueKey(pendingRequests[index - 1].id),
-                      name:
-                          '${pendingRequests[index - 1].user!.firstName}  ${pendingRequests[index - 1].user!.lastName}',
-                      location: pendingRequests[index - 1].location!.isEmpty
-                          ? 'No location'
-                          : '${pendingRequests[index - 1].location![0].address}',
-                      avatar: pendingRequests[index - 1].user!.profilePhoto ??
-                          'https://via.placeholder.com/150',
-                      time:
-                          '${pendingRequests[index - 1].startDate.hour} : ${pendingRequests[index - 1].startDate.minute}',
-                      date:
-                          '${pendingRequests[index - 1].startDate.year} - ${pendingRequests[index - 1].startDate.month} - ${pendingRequests[index - 1].startDate.day}',
-                      message: pendingRequests[index - 1].about,
-                      price:
-                          pendingRequests[index - 1].bookingItemId.price ?? "",
-                      isPhotographer: isPhotographer,
-                      status: pendingRequests[index - 1].bookingStatus?.name,
-                      bookingItem: pendingRequests[index - 1].bookingItemId,
+                    return const SizedBox(
+                      height: 0,
                     );
-                  },
-                ),
-              ],
-            ),
+                  }
+
+                  return RequestCard(
+                    booking: pendingRequests[index - 1],
+                    key: ValueKey(pendingRequests[index - 1].id),
+                    name:
+                        '${pendingRequests[index - 1].user!.firstName}  ${pendingRequests[index - 1].user!.lastName}',
+                    location: pendingRequests[index - 1].location!.isEmpty
+                        ? 'No location'
+                        : '${pendingRequests[index - 1].location![0].address}',
+                    avatar: pendingRequests[index - 1].user!.profilePhoto ??
+                        'https://via.placeholder.com/150',
+                    time:
+                        '${pendingRequests[index - 1].startDate.hour} : ${pendingRequests[index - 1].startDate.minute}',
+                    date:
+                        '${pendingRequests[index - 1].startDate.year} - ${pendingRequests[index - 1].startDate.month} - ${pendingRequests[index - 1].startDate.day}',
+                    message: pendingRequests[index - 1].about,
+                    price: pendingRequests[index - 1].bookingItemId.price ?? "",
+                    isPhotographer: isPhotographer,
+                    status: pendingRequests[index - 1].bookingStatus?.name,
+                    bookingItem: pendingRequests[index - 1].bookingItemId,
+                  );
+                },
+              ),
+            ],
           ),
         ),
-        bottomNavigationBar: isPhotographer
-            ? const AuthBottomBar(currentIndex: 0)
-            : const BottomBar(
-                currentIndex: 0,
-              ));
+      ),
+    );
   }
 }

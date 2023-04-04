@@ -5,7 +5,9 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/widgets/search_bar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({Key? key}) : super(key: key);
@@ -185,9 +187,11 @@ class _MapScreenState extends State<MapScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          Navigator.of(context).pushNamed(
-            '/searched',
-            arguments: _searchController.text,
+          PersistentNavBarNavigator.pushNewScreen(
+            context,
+            screen: SearcedScreen(_searchController.text),
+            withNavBar: true,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
         },
         label: const Text('Pick'),

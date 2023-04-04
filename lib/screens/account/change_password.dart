@@ -28,152 +28,145 @@ class _ChangePasswordState extends State<ChangePassword> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: kBackgroundColor,
-          elevation: 0,
-          title: TopBar(
-            title: 'NYOKO',
-            logedIn: false,
-          ),
+      appBar: AppBar(
+        backgroundColor: kBackgroundColor,
+        elevation: 0,
+        title: TopBar(
+          title: 'NYOKO',
+          logedIn: false,
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                headingCommon('Change Password'),
-                const SizedBox(height: 20),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-                  decoration: BoxDecoration(
-                    color: kCommonContainerColor,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Column(
-                    children: [
-                      inputFeildSettings(
-                        hintText: 'Old Password',
-                        controller: _oldPasswordController,
-                        inputType: TextInputType.visiblePassword,
-                        obscureText: true,
-                        maxLines: 1,
-                        validator: (value) {
-                          if (value.isEmpty) {
-                            return 'Please enter your email';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 10),
-                      inputFeildSettings(
-                        hintText: 'New Password',
-                        controller: _newPasswordController,
-                        inputType: TextInputType.visiblePassword,
-                        obscureText: true,
-                        maxLines: 1,
-                        validator: (value) {
-                          if (value.isEmpty) {
-                            return 'Please enter your email';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 10),
-                      inputFeildSettings(
-                        hintText: 'Repeat Password',
-                        controller: _confirmPasswordController,
-                        inputType: TextInputType.visiblePassword,
-                        obscureText: true,
-                        maxLines: 1,
-                        validator: (value) {
-                          if (value.isEmpty) {
-                            return 'Please enter your email';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 10),
-                      const SizedBox(height: 10),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          cancelBtnCommon(
-                              text: 'Cnacel',
-                              onPressed: (() => {Navigator.of(context).pop()})),
-                          isLoading
-                              ? submitBtnCommon(
-                                  text: 'Submitting..', onPressed: (() => {}))
-                              : submitBtnCommon(
-                                  text: 'Submit',
-                                  onPressed: () {
-                                    isLoading = true;
-                                    if (_newPasswordController.text !=
-                                        _confirmPasswordController.text) {
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(const SnackBar(
-                                        content: Text(
-                                            'New password and confirm password does not match'),
-                                      ));
-                                      return;
-                                    }
-                                    if (_newPasswordController.text.length <
-                                        6) {
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(const SnackBar(
-                                        content: Text(
-                                            'Password must be at least 6 characters'),
-                                      ));
-                                      return;
-                                    }
-
-                                    UpdatePasswordModel updatePasswordModel =
-                                        UpdatePasswordModel(
-                                            currentPassword:
-                                                _oldPasswordController.text,
-                                            newPassword:
-                                                _newPasswordController.text,
-                                            reNewPassword:
-                                                _confirmPasswordController
-                                                    .text);
-                                    Provider.of<ProfileP>(context,
-                                            listen: false)
-                                        .setPassword(updatePasswordModel)
-                                        .then((value) {
-                                      if (value == 204) {
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(const SnackBar(
-                                          backgroundColor: Colors.green,
-                                          content: Text(
-                                              'Password changed successfully',
-                                              style: TextStyle(
-                                                  color: Colors.white)),
-                                        ));
-                                        Navigator.of(context).pop();
-                                      } else {
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(const SnackBar(
-                                          content: Text(
-                                              'Something went wrong, please try again'),
-                                        ));
-                                      }
-                                    });
-                                  }),
-                        ],
-                      )
-                    ],
-                  ),
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              headingCommon('Change Password'),
+              const SizedBox(height: 20),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                decoration: BoxDecoration(
+                  color: kCommonContainerColor,
+                  borderRadius: BorderRadius.circular(10),
                 ),
-              ],
-            ),
+                child: Column(
+                  children: [
+                    inputFeildSettings(
+                      hintText: 'Old Password',
+                      controller: _oldPasswordController,
+                      inputType: TextInputType.visiblePassword,
+                      obscureText: true,
+                      maxLines: 1,
+                      validator: (value) {
+                        if (value.isEmpty) {
+                          return 'Please enter your email';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                    inputFeildSettings(
+                      hintText: 'New Password',
+                      controller: _newPasswordController,
+                      inputType: TextInputType.visiblePassword,
+                      obscureText: true,
+                      maxLines: 1,
+                      validator: (value) {
+                        if (value.isEmpty) {
+                          return 'Please enter your email';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                    inputFeildSettings(
+                      hintText: 'Repeat Password',
+                      controller: _confirmPasswordController,
+                      inputType: TextInputType.visiblePassword,
+                      obscureText: true,
+                      maxLines: 1,
+                      validator: (value) {
+                        if (value.isEmpty) {
+                          return 'Please enter your email';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                    const SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        cancelBtnCommon(
+                            text: 'Cnacel',
+                            onPressed: (() => {Navigator.of(context).pop()})),
+                        isLoading
+                            ? submitBtnCommon(
+                                text: 'Submitting..', onPressed: (() => {}))
+                            : submitBtnCommon(
+                                text: 'Submit',
+                                onPressed: () {
+                                  isLoading = true;
+                                  if (_newPasswordController.text !=
+                                      _confirmPasswordController.text) {
+                                    ScaffoldMessenger.of(context)
+                                        .showSnackBar(const SnackBar(
+                                      content: Text(
+                                          'New password and confirm password does not match'),
+                                    ));
+                                    return;
+                                  }
+                                  if (_newPasswordController.text.length < 6) {
+                                    ScaffoldMessenger.of(context)
+                                        .showSnackBar(const SnackBar(
+                                      content: Text(
+                                          'Password must be at least 6 characters'),
+                                    ));
+                                    return;
+                                  }
+
+                                  UpdatePasswordModel updatePasswordModel =
+                                      UpdatePasswordModel(
+                                          currentPassword:
+                                              _oldPasswordController.text,
+                                          newPassword:
+                                              _newPasswordController.text,
+                                          reNewPassword:
+                                              _confirmPasswordController.text);
+                                  Provider.of<ProfileP>(context, listen: false)
+                                      .setPassword(updatePasswordModel)
+                                      .then((value) {
+                                    if (value == 204) {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(const SnackBar(
+                                        backgroundColor: Colors.green,
+                                        content: Text(
+                                            'Password changed successfully',
+                                            style:
+                                                TextStyle(color: Colors.white)),
+                                      ));
+                                      Navigator.of(context).pop();
+                                    } else {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(const SnackBar(
+                                        content: Text(
+                                            'Something went wrong, please try again'),
+                                      ));
+                                    }
+                                  });
+                                }),
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
-        bottomNavigationBar: isPhotographer
-            ? AuthBottomBar(currentIndex: 4)
-            : BottomBar(
-                currentIndex: 4,
-              ));
+      ),
+    );
   }
 }

@@ -88,9 +88,6 @@ class _BookMarkedUserScreenState extends State<BookMarkedUserScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: BottomBar(
-        currentIndex: 4,
-      ),
     );
   }
 }

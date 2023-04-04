@@ -18,6 +18,7 @@ import 'package:nyoko/screens/chat/widgets/dropDown.dart';
 import 'package:nyoko/screens/chat/widgets/notification.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:badges/badges.dart' as badges;
 
@@ -34,279 +35,273 @@ class NotificationsScreen extends StatelessWidget {
     Provider.of<ChatProvider>(context, listen: false).getChats();
     bool isLogedIn = Provider.of<Authentication>(context).isAuth;
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: kBackgroundColor,
-          elevation: 0,
-          title: TopBar(
-            title: 'NYOKO',
-            logedIn: false,
-          ),
+      appBar: AppBar(
+        backgroundColor: kBackgroundColor,
+        elevation: 0,
+        title: TopBar(
+          title: 'NYOKO',
+          logedIn: false,
         ),
-        body: ContainedTabBarView(
-          tabs: [
-            Tab(
-              text: 'Messages',
-            ),
-            Consumer<NotificationProvider>(
-              builder: (context, NotificationProvider notif, child) {
-                return Tab(
-                  child: badges.Badge(
-                    position: badges.BadgePosition.topEnd(top: 0, end: 3),
-                    showBadge: notif.notifications.isNotEmpty
-                        ? notif.notifications
-                                .map((e) => e.read == false ? 1 : 0)
-                                .reduce((value, element) => value + element) >
-                            0
-                        : false,
-                    badgeContent: Text(
-                      '${notif.notifications.isNotEmpty ? notif.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
-                      style: const TextStyle(color: Colors.white),
-                    ),
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 10),
-                      child: Text('Notifications'),
-                    ),
+      ),
+      body: ContainedTabBarView(
+        tabs: [
+          Tab(
+            text: 'Messages',
+          ),
+          Consumer<NotificationProvider>(
+            builder: (context, NotificationProvider notif, child) {
+              return Tab(
+                child: badges.Badge(
+                  position: badges.BadgePosition.topEnd(top: 0, end: 3),
+                  showBadge: notif.notifications.isNotEmpty
+                      ? notif.notifications
+                              .map((e) => e.read == false ? 1 : 0)
+                              .reduce((value, element) => value + element) >
+                          0
+                      : false,
+                  badgeContent: Text(
+                    '${notif.notifications.isNotEmpty ? notif.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
+                    style: const TextStyle(color: Colors.white),
                   ),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 10),
+                    child: Text('Notifications'),
+                  ),
+                ),
+              );
+            },
+          ),
+          Tab(
+            text: 'New',
+          ),
+        ],
+        onChange: (index) {
+          if (index == 0) {
+            Provider.of<ChatProvider>(context, listen: false).getChats();
+          }
+        },
+        tabBarProperties: TabBarProperties(
+            height: 50,
+            margin:
+                const EdgeInsets.only(bottom: 30, top: 20, left: 20, right: 20),
+            background: Container(
+              decoration: const BoxDecoration(
+                color: kInputFieldColor,
+                borderRadius: BorderRadius.all(Radius.circular(10)),
+              ),
+            ),
+            indicatorColor: kSecondaryColor,
+            labelColor: kSecondaryColor,
+            unselectedLabelColor: kTextColor,
+            labelStyle: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+            unselectedLabelStyle: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            )),
+        views: [
+          //a simple message screen
+          Container(
+            alignment: Alignment.centerLeft,
+            child: Consumer<ChatProvider>(
+              builder: (context, ChatProvider chat, child) {
+                if (chat.chats.isEmpty) {
+                  if (chat.chatIsLoading) {
+                    return const Center(
+                        child: SpinKitSpinningLines(
+                      color: kSecondaryColor,
+                      size: 50.0,
+                    ));
+                  } else {
+                    return Center(
+                      child: Container(
+                        width: 300,
+                        height: 200,
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: kInputFieldColor,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: const [
+                            Icon(
+                              Icons.message,
+                              size: 50,
+                              color: kSecondaryColor,
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            Text(
+                              'No messages yet',
+                              style: TextStyle(
+                                color: kTextColor,
+                                fontSize: 20,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            Text(
+                              'You can start a conversation with a photographer by clicking the button below',
+                              style: TextStyle(
+                                color: kTextColor,
+                                fontFamily: kFontFamily,
+                                fontSize: 16,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }
+                }
+                return ListView.builder(
+                  itemCount: chat.chats.length,
+                  itemBuilder: (context, index) {
+                    return chatTile(
+                      image: isPhotographer
+                          ? '${chat.chats[index].chat.userId.profilePhoto}'
+                          : '${chat.chats[index].chat.photographerId.profilePhoto}',
+                      title: isPhotographer
+                          ? '${chat.chats[index].chat.userId.firstName} ${chat.chats[index].chat.userId.lastName}'
+                          : '${chat.chats[index].chat.photographerId.firstName} ${chat.chats[index].chat.photographerId.lastName}',
+                      time: timeAgo(chat.chats[index].lastMessage.created),
+                      subtitle: chat.chats[index].lastMessage.message,
+                      isSeen: chat.chats[index].lastMessage.userId?.username ==
+                                  chat.chats[index].chat.photographerId
+                                      .username &&
+                              isPhotographer
+                          ? chat.chats[index].lastMessage.seen
+                          : true,
+                      onTap: () {
+                        PersistentNavBarNavigator.pushNewScreen(
+                          context,
+                          screen: MessagingScreen(
+                            chatId: chat.chats[index].chat.id,
+                            name: isPhotographer
+                                ? '${chat.chats[index].chat.userId.firstName} ${chat.chats[index].chat.userId.lastName}'
+                                : '${chat.chats[index].chat.photographerId.firstName} ${chat.chats[index].chat.photographerId.lastName}',
+                            avatar: isPhotographer
+                                ? '${chat.chats[index].chat.userId.profilePhoto}'
+                                : '${chat.chats[index].chat.photographerId.profilePhoto}',
+                          ),
+                          withNavBar: false,
+                        );
+                      },
+                    );
+                  },
                 );
               },
             ),
-            Tab(
-              text: 'New',
-            ),
-          ],
-          onChange: (index) {
-            if (index == 0) {
-              Provider.of<ChatProvider>(context, listen: false).getChats();
-            }
-          },
-          tabBarProperties: TabBarProperties(
-              height: 50,
-              margin: const EdgeInsets.only(
-                  bottom: 30, top: 20, left: 20, right: 20),
-              background: Container(
-                decoration: const BoxDecoration(
-                  color: kInputFieldColor,
-                  borderRadius: BorderRadius.all(Radius.circular(10)),
-                ),
-              ),
-              indicatorColor: kSecondaryColor,
-              labelColor: kSecondaryColor,
-              unselectedLabelColor: kTextColor,
-              labelStyle: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
-              unselectedLabelStyle: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              )),
-          views: [
-            //a simple message screen
-            Container(
-              alignment: Alignment.centerLeft,
-              child: Consumer<ChatProvider>(
-                builder: (context, ChatProvider chat, child) {
-                  if (chat.chats.isEmpty) {
-                    if (chat.chatIsLoading) {
-                      return const Center(
-                          child: SpinKitSpinningLines(
-                        color: kSecondaryColor,
-                        size: 50.0,
-                      ));
-                    } else {
-                      return Center(
-                        child: Container(
-                          width: 300,
-                          height: 200,
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: kInputFieldColor,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: const [
-                              Icon(
-                                Icons.message,
-                                size: 50,
-                                color: kSecondaryColor,
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              Text(
-                                'No messages yet',
-                                style: TextStyle(
-                                  color: kTextColor,
-                                  fontSize: 20,
-                                  fontFamily: kFontFamily,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              Text(
-                                'You can start a conversation with a photographer by clicking the button below',
-                                style: TextStyle(
-                                  color: kTextColor,
-                                  fontFamily: kFontFamily,
-                                  fontSize: 16,
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    }
-                  }
-                  return ListView.builder(
-                    itemCount: chat.chats.length,
-                    itemBuilder: (context, index) {
-                      return chatTile(
-                        image: isPhotographer
-                            ? '${chat.chats[index].chat.userId.profilePhoto}'
-                            : '${chat.chats[index].chat.photographerId.profilePhoto}',
-                        title: isPhotographer
-                            ? '${chat.chats[index].chat.userId.firstName} ${chat.chats[index].chat.userId.lastName}'
-                            : '${chat.chats[index].chat.photographerId.firstName} ${chat.chats[index].chat.photographerId.lastName}',
-                        time: timeAgo(chat.chats[index].lastMessage.created),
-                        subtitle: chat.chats[index].lastMessage.message,
-                        isSeen:
-                            chat.chats[index].lastMessage.userId?.username ==
-                                        chat.chats[index].chat.photographerId
-                                            .username &&
-                                    isPhotographer
-                                ? chat.chats[index].lastMessage.seen
-                                : true,
+          ),
+
+          Container(
+            alignment: Alignment.centerLeft,
+            child: Consumer<NotificationProvider>(
+              builder: (context, NotificationProvider notification, child) {
+                return Column(
+                  children: [
+                    //mark all as read icon
+                    Container(
+                      padding: const EdgeInsets.only(right: 10),
+                      margin: const EdgeInsets.symmetric(horizontal: 20),
+                      alignment: Alignment.centerRight,
+                      child: GestureDetector(
                         onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => MessagingScreen(
-                                chatId: chat.chats[index].chat.id,
-                                name: isPhotographer
-                                    ? '${chat.chats[index].chat.userId.firstName} ${chat.chats[index].chat.userId.lastName}'
-                                    : '${chat.chats[index].chat.photographerId.firstName} ${chat.chats[index].chat.photographerId.lastName}',
-                                avatar: isPhotographer
-                                    ? '${chat.chats[index].chat.userId.profilePhoto}'
-                                    : '${chat.chats[index].chat.photographerId.profilePhoto}',
+                          Provider.of<NotificationProvider>(context,
+                                  listen: false)
+                              .markAllAsRead();
+                        },
+                        child: Row(
+                          children: const [
+                            Text(
+                              'Mark all as read',
+                              style: TextStyle(
+                                color: kTextColor,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
-                          );
-                        },
-                      );
+                            SizedBox(
+                              width: 10,
+                            ),
+                            Icon(
+                              Icons.check_circle,
+                              color: kSecondaryColor,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    //notification list
+                    Consumer<NotificationProvider>(
+                      builder:
+                          (context, NotificationProvider notification, child) {
+                        return Expanded(
+                          flex: 1,
+                          child: ListView.builder(
+                            itemCount: notification.notifications.length,
+                            itemBuilder: (context, index) {
+                              return NotificationTile(
+                                  notification:
+                                      notification.notifications[index]);
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+          //announcements
+          ChangeNotifierProvider(
+            create: (context) => AnoouncementP(),
+            child: Container(
+              padding: const EdgeInsets.all(20),
+              alignment: Alignment.centerLeft,
+              child: Consumer<AnoouncementP>(
+                builder: (context, AnoouncementP announcement, child) {
+                  return ListView.builder(
+                    itemCount: announcement.announcements.length,
+                    itemBuilder: (context, index) {
+                      return announcementCard(
+                          time: timeAgo(
+                              announcement.announcements[index].created),
+                          date:
+                              '${announcement.announcements[index].created!.day}/${announcement.announcements[index].created!.month}/${announcement.announcements[index].created!.year}',
+                          title: '${announcement.announcements[index].title}',
+                          description:
+                              '${announcement.announcements[index].description}',
+                          id: '${announcement.announcements[index].id}',
+                          image:
+                              '${announcement.announcements[index].featuredImage}',
+                          url: announcement.announcements[index].url,
+                          location: 'Dhaka, Bangladesh',
+                          category: 'Announcement',
+                          context: context);
                     },
                   );
                 },
               ),
             ),
-
-            Container(
-              alignment: Alignment.centerLeft,
-              child: Consumer<NotificationProvider>(
-                builder: (context, NotificationProvider notification, child) {
-                  return Column(
-                    children: [
-                      //mark all as read icon
-                      Container(
-                        padding: const EdgeInsets.only(right: 10),
-                        margin: const EdgeInsets.symmetric(horizontal: 20),
-                        alignment: Alignment.centerRight,
-                        child: GestureDetector(
-                          onTap: () {
-                            Provider.of<NotificationProvider>(context,
-                                    listen: false)
-                                .markAllAsRead();
-                          },
-                          child: Row(
-                            children: const [
-                              Text(
-                                'Mark all as read',
-                                style: TextStyle(
-                                  color: kTextColor,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(
-                                width: 10,
-                              ),
-                              Icon(
-                                Icons.check_circle,
-                                color: kSecondaryColor,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      //notification list
-                      Consumer<NotificationProvider>(
-                        builder: (context, NotificationProvider notification,
-                            child) {
-                          return Expanded(
-                            flex: 1,
-                            child: ListView.builder(
-                              itemCount: notification.notifications.length,
-                              itemBuilder: (context, index) {
-                                return NotificationTile(
-                                    notification:
-                                        notification.notifications[index]);
-                              },
-                            ),
-                          );
-                        },
-                      ),
-                    ],
-                  );
-                },
-              ),
-            ),
-            //announcements
-            ChangeNotifierProvider(
-              create: (context) => AnoouncementP(),
-              child: Container(
-                padding: const EdgeInsets.all(20),
-                alignment: Alignment.centerLeft,
-                child: Consumer<AnoouncementP>(
-                  builder: (context, AnoouncementP announcement, child) {
-                    return ListView.builder(
-                      itemCount: announcement.announcements.length,
-                      itemBuilder: (context, index) {
-                        return announcementCard(
-                            time: timeAgo(
-                                announcement.announcements[index].created),
-                            date:
-                                '${announcement.announcements[index].created!.day}/${announcement.announcements[index].created!.month}/${announcement.announcements[index].created!.year}',
-                            title: '${announcement.announcements[index].title}',
-                            description:
-                                '${announcement.announcements[index].description}',
-                            id: '${announcement.announcements[index].id}',
-                            image:
-                                '${announcement.announcements[index].featuredImage}',
-                            url: announcement.announcements[index].url,
-                            location: 'Dhaka, Bangladesh',
-                            category: 'Announcement',
-                            context: context);
-                      },
-                    );
-                  },
-                ),
-              ),
-            ),
-          ],
-        ),
-        bottomNavigationBar: isPhotographer
-            ? const AuthBottomBar(currentIndex: 3)
-            : const BottomBar(
-                currentIndex: 3,
-              ));
+          ),
+        ],
+      ),
+    );
   }
 }

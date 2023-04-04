@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 Widget FileShowWidget(String url, BuildContext context) {
   String filename = url.split('/').last;
@@ -25,8 +26,11 @@ Widget FileShowWidget(String url, BuildContext context) {
       children: [
         isImage
             ? GestureDetector(
-                onTap: (() => Navigator.of(context)
-                    .pushNamed(ViewPictureScreen.routeName, arguments: url)),
+                onTap: (() => PersistentNavBarNavigator.pushNewScreen(context,
+                    withNavBar: false,
+                    screen: ViewPictureScreen(
+                      url: url,
+                    ))),
                 child: Image.network(
                   url,
                   height: 100,

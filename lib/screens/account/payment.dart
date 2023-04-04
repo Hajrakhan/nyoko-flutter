@@ -22,43 +22,39 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: kBackgroundColor,
-          elevation: 0,
-          title: TopBar(
-            title: 'NYOKO',
-            logedIn: false,
+      appBar: AppBar(
+        backgroundColor: kBackgroundColor,
+        elevation: 0,
+        title: TopBar(
+          title: 'NYOKO',
+          logedIn: false,
+        ),
+      ),
+      body: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(
+                height: 20,
+              ),
+              const Text(
+                'Add Your Payment Method',
+                style: TextStyle(
+                  color: kTextColor,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: kFontFamily,
+                ),
+              ),
+              addPaypal(context),
+              addCraditCard(context)
+            ],
           ),
         ),
-        body: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 20),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(
-                  height: 20,
-                ),
-                const Text(
-                  'Add Your Payment Method',
-                  style: TextStyle(
-                    color: kTextColor,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    fontFamily: kFontFamily,
-                  ),
-                ),
-                addPaypal(context),
-                addCraditCard(context)
-              ],
-            ),
-          ),
-        ),
-        bottomNavigationBar: isPhotographer
-            ? AuthBottomBar(currentIndex: 4)
-            : BottomBar(
-                currentIndex: 4,
-              ));
+      ),
+    );
   }
 }

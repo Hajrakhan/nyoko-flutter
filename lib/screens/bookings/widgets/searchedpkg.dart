@@ -4,6 +4,8 @@ import 'package:nyoko/models/searched.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/reviewsp.dart';
+import 'package:nyoko/screens/bookings/photographer.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -18,8 +20,14 @@ class SearchedPackage extends StatelessWidget {
     //a container with rounded corners a background picture and a text with slightlu darken from bottom
     return GestureDetector(
       onTap: () {
-        Navigator.pushNamed(context, '/photographer',
-            arguments: searched.bookingitem.photographerId);
+        PersistentNavBarNavigator.pushNewScreen(
+          context,
+          screen: PhotographerProfile(
+            id: searched.bookingitem.photographerId ?? 0,
+          ),
+          withNavBar: true,
+          pageTransitionAnimation: PageTransitionAnimation.cupertino,
+        );
       },
       child: Container(
         height: 230,

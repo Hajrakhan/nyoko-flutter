@@ -146,9 +146,6 @@ class _FilesScreenState extends State<FilesScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: const BottomBar(
-        currentIndex: 2,
-      ),
     );
   }
 }

@@ -22,30 +22,26 @@ class _StorageScreenState extends State<StorageScreen> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: kBackgroundColor,
-          elevation: 0,
-          title: TopBar(
-            title: 'NYOKO',
-            logedIn: false,
-          ),
+      appBar: AppBar(
+        backgroundColor: kBackgroundColor,
+        elevation: 0,
+        title: TopBar(
+          title: 'NYOKO',
+          logedIn: false,
         ),
-        body: SingleChildScrollView(
-            child: Container(
-          margin: EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              storageConnectButton(context),
-              storageConected(context, 'Dropbox', 'app.nyoko@gmail.com')
-            ],
-          ),
-        )),
-        bottomNavigationBar: isPhotographer
-            ? AuthBottomBar(currentIndex: 4)
-            : BottomBar(
-                currentIndex: 4,
-              ));
+      ),
+      body: SingleChildScrollView(
+          child: Container(
+        margin: EdgeInsets.symmetric(horizontal: 20),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            storageConnectButton(context),
+            storageConected(context, 'Dropbox', 'app.nyoko@gmail.com')
+          ],
+        ),
+      )),
+    );
   }
 }

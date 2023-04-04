@@ -4,26 +4,35 @@ import 'package:nyoko/models/login.dart';
 import 'package:nyoko/models/signup.dart';
 import 'package:nyoko/utils/api.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 class Auth {
   static final LocalStorage storage = LocalStorage('nyoko');
   static Future<int> login(String email, String password) async {
-    final response = await ApiWrapper.post(
-      '/auth/jwt/create',
-      body: {
-        'email': email,
-        'password': password,
-      },
-    );
-    if (response.statusCode == 200) {
-      final data = json.decode(response.body);
-      final login = LoginModel.fromJson(data);
-      storage.setItem('token', login.token);
-      storage.setItem('refresh', login.refreshToken);
+    try {
+      final response = await ApiWrapper.post(
+        '/auth/jwt/create',
+        body: {
+          'email': email,
+          'password': password,
+        },
+      );
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        final login = LoginModel.fromJson(data);
+        storage.setItem('token', login.token);
+        storage.setItem('refresh', login.refreshToken);
 
-      return response.statusCode;
-    } else {
-      return response.statusCode;
+        return response.statusCode;
+      } else {
+        return response.statusCode;
+      }
+    } catch (e, stackTrace) {
+      await Sentry.captureException(
+        e,
+        stackTrace: stackTrace,
+      );
+      return 500;
     }
   }
 

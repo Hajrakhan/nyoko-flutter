@@ -25,6 +25,13 @@ class UserP extends ChangeNotifier {
     return UserModel.fromJson(response);
   }
 
+  //save user data
+  Future<int> saveUserData(int user) async {
+    var response = await UserData().bookmarkUser(user);
+    //return data
+    return response;
+  }
+
   //get saved user data
   Future<List<BookmarkedUserModel>> getSavedUserData() async {
     var response = await UserData().getBookmarkUser();

@@ -1,12 +1,14 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
 import 'package:nyoko/backend/auth.dart';
 
 //test login
-void main() {
+Future<void> main() async {
+  await dotenv.load(fileName: '.env');
   test('Login', () async {
     Auth auth = new Auth();
     final response = await Auth.login('saif', '12345678');
+    //expect response to be 200
     expect(response, 200);
   });
 }

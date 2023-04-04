@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/photovault/files.dart';
 import 'package:nyoko/screens/photovault/widgets/folder.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class FoldersScreen extends StatefulWidget {
@@ -72,7 +74,7 @@ class _FoldersScreenState extends State<FoldersScreen> {
               height: 20,
             ),
             Consumer<PhotoVaultP>(
-              builder: (context, photovault, child) {
+              builder: (context, PhotoVaultP photovault, child) {
                 return Expanded(
                   child: GridView.builder(
                     gridDelegate:
@@ -85,10 +87,16 @@ class _FoldersScreenState extends State<FoldersScreen> {
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
-                          Navigator.of(context).pushNamed(
-                            '/photovault/files',
-                            arguments: photovault.deliverables[index].folder,
-                          );
+                          // Navigator.of(context).pushNamed(
+                          //   '/photovault/files',
+                          //   arguments: photovault.deliverables[index].folder,
+                          // );
+                          PersistentNavBarNavigator.pushNewScreen(context,
+                              withNavBar: true,
+                              screen: FilesScreen(
+                                  folderName:
+                                      photovault.deliverables[index].folder ??
+                                          ''));
                         },
                         child: FolderWidget(
                           deliverable: photovault.deliverables[index],
@@ -102,9 +110,6 @@ class _FoldersScreenState extends State<FoldersScreen> {
             ),
           ],
         ),
-      ),
-      bottomNavigationBar: const BottomBar(
-        currentIndex: 2,
       ),
     );
   }

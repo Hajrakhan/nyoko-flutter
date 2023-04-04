@@ -17,6 +17,15 @@ class UserData {
     return response.body;
   }
 
+  //bookmark user
+  Future<int> bookmarkUser(int id) async {
+    var response =
+        await ApiWrapper.post('/user/bookmarks/', isauthenticated: true, body: {
+      'bookmarked_user': id,
+    });
+    return response.statusCode;
+  }
+
   Future<List<BookmarkedUserModel>> getBookmarkUser() async {
     var response =
         await ApiWrapper.get('/user/bookmarks/', isauthenticated: true);
@@ -41,7 +50,6 @@ class UserData {
   ///POST : /user/availability/
   ///
   Future<int> setAvailability(SetAvailibityModel model) async {
-    print(model.toMap());
     var response = await ApiWrapper.post('/user/availability/',
         isauthenticated: true, body: model.toMap());
     return response.statusCode;

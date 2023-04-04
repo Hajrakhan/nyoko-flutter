@@ -22,29 +22,25 @@ class _RevenueScreenState extends State<RevenueScreen> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: kBackgroundColor,
-          elevation: 0,
-          title: TopBar(
-            title: 'NYOKO',
-            logedIn: false,
-          ),
+      appBar: AppBar(
+        backgroundColor: kBackgroundColor,
+        elevation: 0,
+        title: TopBar(
+          title: 'NYOKO',
+          logedIn: false,
         ),
-        body: Container(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            children: [
-              topGridIcome(),
-              const SizedBox(height: 20),
-              withdrawCard(context),
-              const SizedBox(height: 20),
-            ],
-          ),
+      ),
+      body: Container(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            topGridIcome(),
+            const SizedBox(height: 20),
+            withdrawCard(context),
+            const SizedBox(height: 20),
+          ],
         ),
-        bottomNavigationBar: isPhotographer
-            ? AuthBottomBar(currentIndex: 4)
-            : BottomBar(
-                currentIndex: 4,
-              ));
+      ),
+    );
   }
 }

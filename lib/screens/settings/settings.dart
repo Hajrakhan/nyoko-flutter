@@ -4,9 +4,20 @@ import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/auth/login.dart';
+import 'package:nyoko/screens/auth/signup.dart';
+import 'package:nyoko/screens/becomePhotographer.dart';
+import 'package:nyoko/screens/calander/calander.dart';
+import 'package:nyoko/screens/common/contact_us.dart';
+import 'package:nyoko/screens/common/feedback.dart';
+import 'package:nyoko/screens/common/invite.dart';
+import 'package:nyoko/screens/profile/profile.dart';
+import 'package:nyoko/screens/settings/account.dart';
+import 'package:nyoko/screens/settings/bookmarkeduser.dart';
 import 'package:nyoko/screens/settings/widgets/settingTile.dart';
 import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -58,8 +69,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: Colors.white,
                             ),
                             onTap: () {
-                              Navigator.pushNamed(
-                                  context, '/become-photographer');
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: const BecomePhotographerScreen(),
+                                  withNavBar: true);
                             },
                           )
                         : const SizedBox(),
@@ -97,7 +109,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: Colors.white,
                             ),
                             onTap: () {
-                              Navigator.pushNamed(context, '/profile');
+                              PersistentNavBarNavigator.pushNewScreen(
+                                context,
+                                screen: ProfileScreen(),
+                                withNavBar: true,
+                                pageTransitionAnimation:
+                                    PageTransitionAnimation.cupertino,
+                              );
                             },
                           )
                         : settingTile(
@@ -107,7 +125,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: Colors.white,
                             ),
                             onTap: () {
-                              Navigator.pushNamed(context, '/login');
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: const LoginScreen(),
+                                  withNavBar: true);
                             },
                           ),
                     isLogedIn
@@ -116,7 +136,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             icon:
                                 const Icon(Icons.settings, color: Colors.white),
                             onTap: () {
-                              Navigator.pushNamed(context, '/account');
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: const AccountScreen(),
+                                  withNavBar: true);
                             },
                           )
                         : settingTile(
@@ -126,7 +148,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: Colors.white,
                             ),
                             onTap: () {
-                              Navigator.pushNamed(context, '/signup');
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: const SignUpScreen(),
+                                  withNavBar: true);
                             },
                           ),
                     isLogedIn
@@ -137,7 +161,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: Colors.white,
                             ),
                             onTap: () {
-                              Navigator.pushNamed(context, '/bookmarkeduser');
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: const BookMarkedUserScreen(),
+                                  withNavBar: true);
                             },
                           )
                         : const SizedBox(),
@@ -150,7 +176,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: Colors.white,
                             ),
                             onTap: () {
-                              Navigator.pushNamed(context, '/calender');
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: const CalanderScreen(),
+                                  withNavBar: true);
                             },
                           )
                         : const SizedBox(),
@@ -164,7 +192,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: const Icon(Icons.feedback_outlined,
                           color: Colors.white),
                       onTap: () {
-                        Navigator.pushNamed(context, '/feedback');
+                        PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: const FeedBackScreen(), withNavBar: true);
                       },
                     ),
                     settingTile(
@@ -172,7 +201,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon:
                           const Icon(Icons.phone_outlined, color: Colors.white),
                       onTap: () {
-                        Navigator.pushNamed(context, '/contactUs');
+                        PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: const ContactUs(), withNavBar: true);
                       },
                     ),
                     settingTile(
@@ -180,7 +210,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon:
                           const Icon(Icons.share_outlined, color: Colors.white),
                       onTap: () {
-                        Navigator.pushNamed(context, '/invite');
+                        PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: const InviteScreen(), withNavBar: true);
                       },
                     ),
                     const Divider(
@@ -191,7 +222,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       title: 'About',
                       icon: const Icon(Icons.info_outline, color: Colors.white),
                       onTap: () {
-                        Navigator.pushNamed(context, '/about');
+                        PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: const AboutDialog(), withNavBar: true);
                       },
                     ),
                     //logout tile
@@ -214,10 +246,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
             ),
-            bottomNavigationBar: isPhotographer
-                ? AuthBottomBar(currentIndex: isLogedIn ? 4 : 3)
-                : BottomBar(
-                    currentIndex: 4,
-                  ));
+          );
   }
 }

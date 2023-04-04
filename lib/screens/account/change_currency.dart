@@ -27,128 +27,123 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
 
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: kBackgroundColor,
-          elevation: 0,
-          title: TopBar(
-            title: 'NYOKO',
-            logedIn: false,
-          ),
+      appBar: AppBar(
+        backgroundColor: kBackgroundColor,
+        elevation: 0,
+        title: TopBar(
+          title: 'NYOKO',
+          logedIn: false,
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                headingCommon('Change Currency'),
-                const SizedBox(height: 20),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-                  decoration: BoxDecoration(
-                    color: kCommonContainerColor,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Column(
-                    children: [
-                      Consumer<ProfileP>(
-                        builder: (context, ProfileP profileP, child) {
-                          return FutureBuilder(
-                            future: profileP.getCurrency(),
-                            builder: (context, snapshot) {
-                              List<DropdownMenuItem<String>>? dropdownItems =
-                                  [];
-                              if (snapshot.hasData) {
-                                List<CurrencyModel> currencies =
-                                    snapshot.data as List<CurrencyModel>;
-                                currencies.forEach((element) {
-                                  dropdownItems.add(
-                                    DropdownMenuItem(
-                                      value: element.code,
-                                      child: Text(element.code),
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              headingCommon('Change Currency'),
+              const SizedBox(height: 20),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                decoration: BoxDecoration(
+                  color: kCommonContainerColor,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Column(
+                  children: [
+                    Consumer<ProfileP>(
+                      builder: (context, ProfileP profileP, child) {
+                        return FutureBuilder(
+                          future: profileP.getCurrency(),
+                          builder: (context, snapshot) {
+                            List<DropdownMenuItem<String>>? dropdownItems = [];
+                            if (snapshot.hasData) {
+                              List<CurrencyModel> currencies =
+                                  snapshot.data as List<CurrencyModel>;
+                              currencies.forEach((element) {
+                                dropdownItems.add(
+                                  DropdownMenuItem(
+                                    value: element.code,
+                                    child: Text(element.code),
+                                  ),
+                                );
+                              });
+                            }
+                            if (snapshot.hasData) {
+                              return DropdownButtonFormField(
+                                  icon: const Icon(
+                                    Icons.arrow_drop_down,
+                                    color: Colors.white,
+                                  ),
+                                  decoration: InputDecoration(
+                                    enabledBorder: OutlineInputBorder(
+                                      borderSide: const BorderSide(
+                                          color: Colors.black, width: 2),
+                                      borderRadius: BorderRadius.circular(20),
                                     ),
-                                  );
+                                    border: OutlineInputBorder(
+                                      borderSide: const BorderSide(
+                                          color: Colors.black, width: 2),
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    filled: true,
+                                    fillColor: Colors.black38,
+                                  ),
+                                  validator: (value) => value == null
+                                      ? "Select a Currency"
+                                      : null,
+                                  dropdownColor: Colors.black,
+                                  value: selectedValue,
+                                  onChanged: (String? newValue) {
+                                    setState(() {
+                                      selectedValue = newValue!;
+                                    });
+                                  },
+                                  items: dropdownItems);
+                            }
+                            return const Center(
+                              child: CircularProgressIndicator(),
+                            );
+                          },
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        cancelBtnCommon(
+                            text: 'Cancel',
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            }),
+                        submitBtnCommon(
+                            text: 'Update',
+                            onPressed: () {
+                              if (selectedValue != null) {
+                                setState(() {
+                                  _isLoading = true;
+                                });
+                                Provider.of<ProfileP>(context, listen: false)
+                                    .updateCurrency(selectedValue!)
+                                    .then((value) {
+                                  setState(() {
+                                    _isLoading = false;
+                                  });
                                 });
                               }
-                              if (snapshot.hasData) {
-                                return DropdownButtonFormField(
-                                    icon: const Icon(
-                                      Icons.arrow_drop_down,
-                                      color: Colors.white,
-                                    ),
-                                    decoration: InputDecoration(
-                                      enabledBorder: OutlineInputBorder(
-                                        borderSide: const BorderSide(
-                                            color: Colors.black, width: 2),
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                      border: OutlineInputBorder(
-                                        borderSide: const BorderSide(
-                                            color: Colors.black, width: 2),
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                      filled: true,
-                                      fillColor: Colors.black38,
-                                    ),
-                                    validator: (value) => value == null
-                                        ? "Select a Currency"
-                                        : null,
-                                    dropdownColor: Colors.black,
-                                    value: selectedValue,
-                                    onChanged: (String? newValue) {
-                                      setState(() {
-                                        selectedValue = newValue!;
-                                      });
-                                    },
-                                    items: dropdownItems);
-                              }
-                              return const Center(
-                                child: CircularProgressIndicator(),
-                              );
-                            },
-                          );
-                        },
-                      ),
-                      const SizedBox(height: 20),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          cancelBtnCommon(
-                              text: 'Cancel',
-                              onPressed: () {
-                                Navigator.of(context).pop();
-                              }),
-                          submitBtnCommon(
-                              text: 'Update',
-                              onPressed: () {
-                                if (selectedValue != null) {
-                                  setState(() {
-                                    _isLoading = true;
-                                  });
-                                  Provider.of<ProfileP>(context, listen: false)
-                                      .updateCurrency(selectedValue!)
-                                      .then((value) {
-                                    setState(() {
-                                      _isLoading = false;
-                                    });
-                                  });
-                                }
-                              }),
-                        ],
-                      ),
-                    ],
-                  ),
+                            }),
+                      ],
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-        bottomNavigationBar: isPhotographer
-            ? const AuthBottomBar(currentIndex: 4)
-            : const BottomBar(
-                currentIndex: 4,
-              ));
+      ),
+    );
   }
 }

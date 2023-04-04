@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookmark.dart';
+import 'package:nyoko/screens/bookings/photographer.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 Widget SaveUserTile(BookmarkedUserModel user, BuildContext context) {
   return GestureDetector(
     onTap: () {
-      Navigator.pushNamed(context, '/photographer',
-          arguments: user.bookmarkedUser.id);
+      PersistentNavBarNavigator.pushNewScreen(
+        context,
+        screen: PhotographerProfile(
+          id: user.bookmarkedUser.id ?? 0,
+        ),
+        withNavBar: true,
+        pageTransitionAnimation: PageTransitionAnimation.cupertino,
+      );
     },
     child: Container(
       margin: EdgeInsets.symmetric(vertical: 5),

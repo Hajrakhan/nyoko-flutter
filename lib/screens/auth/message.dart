@@ -5,6 +5,7 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/auth/widgets/heading.dart';
 import 'package:nyoko/widgets/topbar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 import 'widgets/text.dart';
 
@@ -49,8 +50,14 @@ class MessageScreen extends StatelessWidget {
                 title: args.button,
                 onPressed: () {
                   //push named and clear stack
-                  Navigator.of(context).pushNamedAndRemoveUntil(
-                      args.route, (Route<dynamic> route) => false);
+                  // Navigator.of(context).pushNamedAndRemoveUntil(
+                  //     args.route, (Route<dynamic> route) => false);
+                  PersistentNavBarNavigator.pushNewScreen(
+                    context,
+                    screen: args.route,
+                    withNavBar: true,
+                    pageTransitionAnimation: PageTransitionAnimation.cupertino,
+                  );
                 },
               ),
             ],
@@ -65,7 +72,7 @@ class ScreenArguments {
   final String title;
   final String message;
   final String button;
-  final String route;
+  final Widget route;
 
   ScreenArguments(
       {required this.title,

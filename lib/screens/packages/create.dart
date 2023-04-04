@@ -578,7 +578,6 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                 ),
               ),
             ),
-            bottomNavigationBar: const AuthBottomBar(currentIndex: 1),
           );
   }
 }
