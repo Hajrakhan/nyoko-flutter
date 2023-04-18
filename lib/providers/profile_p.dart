@@ -116,8 +116,8 @@ class ProfileP with ChangeNotifier {
 
   //completionStatus
   Future<int> completionStatus() async {
-    String status = await Profile.completionStatus();
-    return int.parse(status);
+    int status = await Profile.completionStatus();
+    return status;
   }
 
   //get currency

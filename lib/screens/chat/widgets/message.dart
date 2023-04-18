@@ -26,7 +26,7 @@ class MessageTile extends StatelessWidget {
         mainAxisAlignment:
             isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
         children: [
-          if (!isMe)
+          if (!isMe && profileImageUrl != '' && profileImageUrl != null)
             Container(
               width: 20,
               height: 20,
@@ -96,7 +96,7 @@ class MessageTile extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          if (isMe)
+          if (isMe && profileImageUrl != '' && profileImageUrl != null)
             Container(
               width: 20,
               height: 20,

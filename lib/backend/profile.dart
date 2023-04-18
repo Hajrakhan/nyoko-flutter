@@ -82,14 +82,14 @@ class Profile {
   //completion status of the photographer
   ///user/profile/completed
   /// return int
-  static Future<String> completionStatus() async {
+  static Future<int> completionStatus() async {
     final response =
         await ApiWrapper.get('/user/profile/completed/', isauthenticated: true);
     if (response.statusCode == 200) {
       var body = json.decode(response.body);
       return body['profile_completion_percentage'];
     }
-    return '0';
+    return 0;
   }
 
   ///user/update/currency/

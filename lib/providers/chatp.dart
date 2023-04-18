@@ -5,6 +5,8 @@ import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/chat.dart';
 import 'package:nyoko/models/user.dart';
+import 'package:nyoko/providers/userP.dart';
+import 'package:provider/provider.dart';
 
 class ChatProvider with ChangeNotifier {
   ChatController chatController = ChatController();
@@ -13,8 +15,7 @@ class ChatProvider with ChangeNotifier {
   bool chatIsLoading = false;
   List<ChatModel> get chats {
     //sort chats by last message
-    _chats.sort(
-        (a, b) => b.lastMessage.created!.compareTo(a.lastMessage.created!));
+    _chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
     return [..._chats];
   }
 
@@ -77,9 +78,6 @@ class ChatProvider with ChangeNotifier {
         try {
           final data = json.decode(event);
           for (var i = 0; i < data['messages_past'].length; i++) {
-            final user = await UserData()
-                .getUserData(data['messages_past'][i]['user_id']);
-            data['messages_past'][i]['user_id'] = json.decode(user);
             final message = Message.fromMap(data['messages_past'][i]);
             _messages.add(message);
 
@@ -87,9 +85,6 @@ class ChatProvider with ChangeNotifier {
           }
         } catch (e) {}
         var newMessage = json.decode(event);
-        final user =
-            await UserData().getUserData(newMessage['message']['user_id']);
-        newMessage['message']['user_id'] = json.decode(user);
         final message_new = Message.fromMap(newMessage['message']);
         addMessage(message_new);
       });
@@ -110,9 +105,9 @@ class ChatProvider with ChangeNotifier {
       await chatController.sendMessage(message).then((value) => {
             //update last message
             message = value,
-            _chats[_chats
-                    .indexWhere((element) => element.chat.id == message.chatId)]
-                .lastMessage = message,
+            _chats[_chats.indexWhere(
+                    (element) => element.chat!.id == message.chatId)]
+                .message = message,
             notifyListeners()
           });
     } catch (e) {

@@ -1,116 +1,119 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
-
-// make a widget for the time range picker like a calendar day range picker
-// takes the selected date and a list for busy hours
-// returns the start date time and end date time according to the selected time range
 
 class TimeRangePickCustom extends StatefulWidget {
   final DateTime selectedDate;
   final List<DateTime> busyHours;
   final void Function(DateTime, DateTime) onDateRangeSelected;
 
-  const TimeRangePickCustom({
-    Key? key,
+  TimeRangePickCustom({
     required this.selectedDate,
     required this.busyHours,
     required this.onDateRangeSelected,
-  }) : super(key: key);
+  });
 
   @override
   _TimeRangePickCustomState createState() => _TimeRangePickCustomState();
 }
 
 class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
-  DateTime _startTime = DateTime.now();
-  DateTime _endTime = DateTime.now();
+  DateTime? _start;
+  DateTime? _end;
+  bool _isInRange(DateTime time) {
+    if (_start == null || _end == null) {
+      return true;
+    }
+    return time.isBefore(_start!) || time.isAfter(_end!);
+  }
 
-  void _updateDateRange() {
-    widget.onDateRangeSelected(_startTime, _endTime);
+  List<Widget> _buildChips() {
+    final now = DateTime.now();
+    final start = DateTime(now.year, now.month, now.day);
+    final end = start.add(Duration(days: 1));
+    final allTimes = List.generate(end.difference(start).inHours,
+        (index) => start.add(Duration(hours: index)));
+    final times =
+        allTimes.where((time) => time.isAfter(now) && !_isBusy(time)).toList();
+    final rows = List<Widget>.generate(
+      times.length,
+      (index) {
+        return _buildChip(times[index]);
+      },
+    ).toList();
+
+    return rows;
+  }
+
+  bool _isBusy(DateTime time) {
+    return widget.busyHours.any((busyTime) {
+      final start = busyTime;
+      final end = busyTime.add(Duration(hours: 1));
+      return time.isAfter(start) && time.isBefore(end);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    // make a grid of hours with am/pm for the selected date and if the hour is busy make it disabled else they can be range selected
-    return Container(
-      child: GridView.count(
-        crossAxisCount: 3,
-        children: List.generate(24, (index) {
-          var hours = widget.busyHours
-              .where((element) =>
-                  element.hour == index &&
-                  element.day == widget.selectedDate.day &&
-                  element.month == widget.selectedDate.month &&
-                  element.year == widget.selectedDate.year)
-              .toList();
-          return Container(
-            padding: EdgeInsets.symmetric(vertical: 20),
-            margin: EdgeInsets.only(right: 10),
-            child: TextButton(
-              onPressed: hours.length > 0
-                  ? null
-                  : () {
-                      if (_startTime == _endTime ||
-                          index < _startTime.hour ||
-                          index == _startTime.hour) {
-                        setState(() {
-                          _startTime = DateTime(
-                              widget.selectedDate.year,
-                              widget.selectedDate.month,
-                              widget.selectedDate.day,
-                              index);
-                          _endTime = DateTime(
-                              widget.selectedDate.year,
-                              widget.selectedDate.month,
-                              widget.selectedDate.day,
-                              index + 1);
-                        });
-                        _updateDateRange();
-                      } else if (index >= _endTime.hour) {
-                        setState(() {
-                          _endTime = DateTime(
-                              widget.selectedDate.year,
-                              widget.selectedDate.month,
-                              widget.selectedDate.day,
-                              index + 1);
-                        });
-                        _updateDateRange();
-                      } else {
-                        setState(() {
-                          _startTime = DateTime(
-                              widget.selectedDate.year,
-                              widget.selectedDate.month,
-                              widget.selectedDate.day,
-                              index);
-                        });
-                        _updateDateRange();
-                      }
-                    },
-              child: Text(
-                index > 12 ? '${index - 12} PM' : '$index AM',
-                style: TextStyle(
-                    color: hours.length > 0
-                        ? Colors.white
-                        : (_startTime.hour <= index && _endTime.hour > index)
-                            ? Colors.white
-                            : Colors.black),
-              ),
-              style: ButtonStyle(
-                  padding:
-                      MaterialStateProperty.all<EdgeInsets>(EdgeInsets.all(0)),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                      RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20.0),
-                          side: BorderSide.none)),
-                  backgroundColor:
-                      MaterialStateProperty.all<Color>(hours.length > 0
-                          ? Colors.grey
-                          : (_startTime.hour <= index && _endTime.hour > index)
-                              ? kAccentColor
-                              : Colors.white)),
-            ),
-          );
-        }),
+    return SizedBox(
+      height: 3 * 56.0,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        child: Wrap(
+          spacing: 8.0,
+          runSpacing: 8.0,
+          children: _buildChips(),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildChip(DateTime time) {
+    final isSelected = _start != null &&
+        _end != null &&
+        time.isAfter(_start!) &&
+        time.isBefore(_end!);
+    final isInRange = _isInRange(time);
+    final label = '${time.hour.toString().padLeft(2, '0')}:00';
+    final color = isSelected
+        ? Colors.blue
+        : _isBusy(time)
+            ? Colors.red
+            : Colors.green;
+    final textColor = isSelected ? Colors.white : Colors.black;
+    return TextButton(
+      onPressed: isInRange
+          ? () {
+              setState(() {
+                //if any of busy hour _isInRange is true dont do selection
+                if (_isBusy(time)) {
+                  return;
+                }
+                if (_start == null) {
+                  _start = time;
+                  _end = null;
+                } else if (_end == null) {
+                  if (_start!.isBefore(time)) {
+                    _end = time;
+                  } else {
+                    _end = _start;
+                    _start = time;
+                  }
+                } else {
+                  _start = time;
+                  _end = null;
+                }
+              });
+              if (_start != null && _end != null) {
+                widget.onDateRangeSelected(_start!, _end!);
+              }
+            }
+          : null,
+      style: ButtonStyle(
+        backgroundColor: MaterialStateProperty.all(color),
+        shape: MaterialStateProperty.all(const StadiumBorder()),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(color: textColor),
       ),
     );
   }

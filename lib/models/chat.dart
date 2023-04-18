@@ -4,53 +4,60 @@ import 'package:nyoko/models/user.dart';
 
 class ChatModel {
   ChatModel({
-    required this.chat,
-    required this.lastMessage,
+    this.chat,
+    this.message,
   });
 
-  Chat chat;
-  Message lastMessage;
+  Chat? chat;
+  Message? message;
 
   factory ChatModel.fromJson(String str) => ChatModel.fromMap(json.decode(str));
 
   String toJson() => json.encode(toMap());
 
   factory ChatModel.fromMap(Map<String, dynamic> json) => ChatModel(
-        chat: Chat.fromMap(json["chat"]),
-        lastMessage: Message.fromMap(json["last_message"]),
+        chat: json["chat"] == null ? null : Chat.fromMap(json["chat"]),
+        message: json["last_message"] == null
+            ? null
+            : Message.fromMap(json["last_message"]),
       );
 
   Map<String, dynamic> toMap() => {
-        "chat": chat.toMap(),
-        "last_message": lastMessage.toMap(),
+        "chat": chat?.toMap(),
+        "last_message": message?.toMap(),
       };
 }
 
 class Chat {
   Chat({
     required this.id,
-    required this.userId,
-    required this.photographerId,
-    required this.lastSeen,
+    this.userId,
+    this.photographerId,
+    this.lastSeen,
     this.created,
     this.updated,
   });
 
   int id;
-  UserModel userId;
-  UserModel photographerId;
-  DateTime lastSeen;
+  ErId? userId;
+  ErId? photographerId;
+  DateTime? lastSeen;
   DateTime? created;
   DateTime? updated;
+
   factory Chat.fromJson(String str) => Chat.fromMap(json.decode(str));
 
   String toJson() => json.encode(toMap());
 
   factory Chat.fromMap(Map<String, dynamic> json) => Chat(
         id: json["id"],
-        userId: UserModel.fromMap(json["user_id"]),
-        photographerId: UserModel.fromMap(json["photographer_id"]),
-        lastSeen: DateTime.parse(json["last_seen"]),
+        userId: json["user_id"] == null ? null : ErId.fromMap(json["user_id"]),
+        photographerId: json["photographer_id"] == null
+            ? null
+            : ErId.fromMap(json["photographer_id"]),
+        lastSeen: json["last_seen"] == null
+            ? null
+            : DateTime.parse(json["last_seen"]),
         created:
             json["created"] == null ? null : DateTime.parse(json["created"]),
         updated:
@@ -59,28 +66,94 @@ class Chat {
 
   Map<String, dynamic> toMap() => {
         "id": id,
-        "user_id": userId,
-        "photographer_id": photographerId,
-        "last_seen": lastSeen.toIso8601String(),
+        "user_id": userId?.toMap(),
+        "photographer_id": photographerId?.toMap(),
+        "last_seen": lastSeen?.toIso8601String(),
+        "created": created?.toIso8601String(),
+        "updated": updated?.toIso8601String(),
+      };
+}
+
+class ErId {
+  ErId({
+    this.id,
+    this.username,
+    this.firstName,
+    this.lastName,
+    this.email,
+    this.phone,
+    this.currency,
+    this.languages,
+    this.profilePhoto,
+    this.coverPhoto,
+    this.dateBirth,
+  });
+
+  int? id;
+  String? username;
+  String? firstName;
+  String? lastName;
+  String? email;
+  String? phone;
+  int? currency;
+  String? languages;
+  String? profilePhoto;
+  String? coverPhoto;
+  DateTime? dateBirth;
+
+  factory ErId.fromJson(String str) => ErId.fromMap(json.decode(str));
+
+  String toJson() => json.encode(toMap());
+
+  factory ErId.fromMap(Map<String, dynamic> json) => ErId(
+        id: json["id"],
+        username: json["username"],
+        firstName: json["first_name"],
+        lastName: json["last_name"],
+        email: json["email"],
+        phone: json["phone"],
+        currency: json["currency"],
+        languages: json["languages"],
+        profilePhoto: json["profile_photo"],
+        coverPhoto: json["cover_photo"],
+        dateBirth: json["date_birth"] == null
+            ? null
+            : DateTime.parse(json["date_birth"]),
+      );
+
+  Map<String, dynamic> toMap() => {
+        "id": id,
+        "username": username,
+        "first_name": firstName,
+        "last_name": lastName,
+        "email": email,
+        "phone": phone,
+        "currency": currency,
+        "languages": languages,
+        "profile_photo": profilePhoto,
+        "cover_photo": coverPhoto,
+        "date_birth": dateBirth?.toIso8601String(),
       };
 }
 
 class Message {
   Message({
     this.id,
-    required this.chatId,
+    this.chatId,
     this.userId,
-    required this.seen,
-    required this.message,
+    this.seen,
+    this.seenByUser,
+    this.message,
     this.created,
     this.updated,
   });
 
   int? id;
-  int chatId;
-  UserModel? userId;
-  bool seen;
-  String message;
+  int? chatId;
+  ErId? userId;
+  bool? seen;
+  bool? seenByUser;
+  String? message;
   DateTime? created;
   DateTime? updated;
 
@@ -91,8 +164,9 @@ class Message {
   factory Message.fromMap(Map<String, dynamic> json) => Message(
         id: json["id"],
         chatId: json["chat_id"],
-        userId: UserModel.fromMap(json["user_id"]),
+        userId: json["user_id"] == null ? null : ErId.fromMap(json["user_id"]),
         seen: json["seen"],
+        seenByUser: json["seen_by_user"],
         message: json["message"],
         created:
             json["created"] == null ? null : DateTime.parse(json["created"]),
@@ -103,8 +177,11 @@ class Message {
   Map<String, dynamic> toMap() => {
         "id": id,
         "chat_id": chatId,
-        "user_id": userId,
+        "user_id": userId?.toMap(),
         "seen": seen,
+        "seen_by_user": seenByUser,
         "message": message,
+        "created": created?.toIso8601String(),
+        "updated": updated?.toIso8601String(),
       };
 }

@@ -1,6 +1,5 @@
 import 'dart:isolate';
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -230,8 +229,7 @@ class MyApp extends StatelessWidget {
           DashboardScreen.routeName: (context) => const DashboardScreen(),
           PackagesScreen.routeName: (context) => const PackagesScreen(),
           PhotoshootScreen.routeName: (context) => const PhotoshootScreen(),
-          NotificationsScreen.routeName: (context) =>
-              const NotificationsScreen(),
+          NotificationsScreen.routeName: (context) => NotificationsScreen(),
           ChangeCurrency.routeName: (context) => const ChangeCurrency(),
           ChangeUsername.routeName: (context) => const ChangeUsername(),
           ChangePassword.routeName: (context) => const ChangePassword(),

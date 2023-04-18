@@ -87,6 +87,7 @@ class SearchData {
       }
       return searched;
     } else {
+      print(response.statusCode);
       return [];
     }
   }

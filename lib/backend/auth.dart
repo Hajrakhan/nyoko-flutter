@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:nyoko/models/login.dart';
 import 'package:nyoko/models/signup.dart';
-import 'package:nyoko/utils/api.dart';
+import 'package:nyoko/Utils/api.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 

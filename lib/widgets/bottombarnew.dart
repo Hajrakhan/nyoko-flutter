@@ -28,22 +28,22 @@ class _BottomBarNewState extends State<BottomBarNew> {
       PersistentTabController(initialIndex: 0);
 
   List<Widget> _buildScreens() {
-    return const [
-      HomeScreen(),
-      PhotoshootScreen(),
-      ExploreScreen(),
+    return [
+      const HomeScreen(),
+      const PhotoshootScreen(),
+      const ExploreScreen(),
       NotificationsScreen(),
-      SettingsScreen(),
+      const SettingsScreen(),
     ];
   }
 
   List<Widget> _buildScreensPhotographer() {
-    return const [
-      DashboardScreen(),
-      PackagesScreen(),
-      PhotoshootScreen(),
+    return [
+      const DashboardScreen(),
+      const PackagesScreen(),
+      const PhotoshootScreen(),
       NotificationsScreen(),
-      SettingsScreen(),
+      const SettingsScreen(),
     ];
   }
 
@@ -171,7 +171,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
       resizeToAvoidBottomInset: true,
       stateManagement: true,
       hideNavigationBarWhenKeyboardShows: true,
-      decoration: NavBarDecoration(
+      decoration: const NavBarDecoration(
         colorBehindNavBar: kPrimaryColor,
       ),
       popAllScreensOnTapOfSelectedTab: true,

@@ -21,11 +21,14 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:badges/badges.dart' as badges;
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:shimmer/shimmer.dart';
 
 class NotificationsScreen extends StatelessWidget {
   static const routeName = '/notifications';
-  const NotificationsScreen({super.key});
-
+  NotificationsScreen({super.key});
+  RefreshController _chatRefreshController =
+      RefreshController(initialRefresh: false);
   @override
   Widget build(BuildContext context) {
     bool isPhotographer =
@@ -109,11 +112,60 @@ class NotificationsScreen extends StatelessWidget {
               builder: (context, ChatProvider chat, child) {
                 if (chat.chats.isEmpty) {
                   if (chat.chatIsLoading) {
-                    return const Center(
-                        child: SpinKitSpinningLines(
-                      color: kSecondaryColor,
-                      size: 50.0,
-                    ));
+                    return Shimmer.fromColors(
+                      baseColor: Colors.grey[300]!,
+                      highlightColor: Colors.grey[100]!,
+                      child: ListView.builder(
+                        itemCount: 5,
+                        itemBuilder: (context, index) {
+                          return Container(
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 10),
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: kInputFieldColor,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 50,
+                                  height: 50,
+                                  decoration: BoxDecoration(
+                                    color: kSecondaryColor,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 10,
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        width: double.infinity,
+                                        height: 10,
+                                        color: kSecondaryColor,
+                                      ),
+                                      const SizedBox(
+                                        height: 10,
+                                      ),
+                                      Container(
+                                        width: double.infinity,
+                                        height: 10,
+                                        color: kSecondaryColor,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                    );
                   } else {
                     return Center(
                       child: Container(
@@ -165,41 +217,51 @@ class NotificationsScreen extends StatelessWidget {
                     );
                   }
                 }
-                return ListView.builder(
-                  itemCount: chat.chats.length,
-                  itemBuilder: (context, index) {
-                    return chatTile(
-                      image: isPhotographer
-                          ? '${chat.chats[index].chat.userId.profilePhoto}'
-                          : '${chat.chats[index].chat.photographerId.profilePhoto}',
-                      title: isPhotographer
-                          ? '${chat.chats[index].chat.userId.firstName} ${chat.chats[index].chat.userId.lastName}'
-                          : '${chat.chats[index].chat.photographerId.firstName} ${chat.chats[index].chat.photographerId.lastName}',
-                      time: timeAgo(chat.chats[index].lastMessage.created),
-                      subtitle: chat.chats[index].lastMessage.message,
-                      isSeen: chat.chats[index].lastMessage.userId?.username ==
-                                  chat.chats[index].chat.photographerId
-                                      .username &&
-                              isPhotographer
-                          ? chat.chats[index].lastMessage.seen
-                          : true,
-                      onTap: () {
-                        PersistentNavBarNavigator.pushNewScreen(
-                          context,
-                          screen: MessagingScreen(
-                            chatId: chat.chats[index].chat.id,
-                            name: isPhotographer
-                                ? '${chat.chats[index].chat.userId.firstName} ${chat.chats[index].chat.userId.lastName}'
-                                : '${chat.chats[index].chat.photographerId.firstName} ${chat.chats[index].chat.photographerId.lastName}',
-                            avatar: isPhotographer
-                                ? '${chat.chats[index].chat.userId.profilePhoto}'
-                                : '${chat.chats[index].chat.photographerId.profilePhoto}',
-                          ),
-                          withNavBar: false,
-                        );
-                      },
-                    );
+                return SmartRefresher(
+                  controller: _chatRefreshController,
+                  onRefresh: () async {
+                    await Provider.of<ChatProvider>(context, listen: false)
+                        .getChats();
+                    _chatRefreshController.refreshCompleted();
                   },
+                  child: ListView.builder(
+                    itemCount: chat.chats.length,
+                    itemBuilder: (context, index) {
+                      return chatTile(
+                        image: isPhotographer
+                            ? '${chat.chats[index].chat?.userId?.profilePhoto}'
+                            : '${chat.chats[index].chat?.photographerId?.profilePhoto}',
+                        title: isPhotographer
+                            ? '${chat.chats[index].chat?.userId?.firstName} ${chat.chats[index].chat?.userId?.lastName}'
+                            : '${chat.chats[index].chat?.photographerId?.firstName} ${chat.chats[index].chat?.photographerId?.lastName}',
+                        time: timeAgo(chat.chats[index].message?.created),
+                        subtitle: chat.chats[index].message?.message ?? '',
+                        isSeen: chat.chats[index].message?.message != null
+                            ? chat.chats[index].message?.userId?.username ==
+                                        chat.chats[index].chat?.photographerId!
+                                            .username &&
+                                    isPhotographer
+                                ? chat.chats[index].message?.seen ?? false
+                                : true
+                            : false,
+                        onTap: () {
+                          PersistentNavBarNavigator.pushNewScreen(
+                            context,
+                            screen: MessagingScreen(
+                              chatId: chat.chats[index].chat!.id,
+                              name: isPhotographer
+                                  ? '${chat.chats[index].chat!.userId!.firstName} ${chat.chats[index].chat!.userId!.lastName}'
+                                  : '${chat.chats[index].chat!.photographerId!.firstName} ${chat.chats[index].chat!.photographerId!.lastName}',
+                              avatar: isPhotographer
+                                  ? '${chat.chats[index].chat!.userId!.profilePhoto}'
+                                  : '${chat.chats[index].chat!.photographerId!.profilePhoto}',
+                            ),
+                            withNavBar: false,
+                          );
+                        },
+                      );
+                    },
+                  ),
                 );
               },
             ),

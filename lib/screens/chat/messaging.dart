@@ -58,11 +58,15 @@ class _MessagingScreenState extends State<MessagingScreen> {
               Consumer<ChatProvider>(builder: (context, ChatProvider chat, _) {
             return Row(
               children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundImage: NetworkImage(
-                      widget.avatar ?? 'https://via.placeholder.com/150'),
-                ),
+                widget.avatar != null && widget.avatar != ''
+                    ? CircleAvatar(
+                        radius: 20,
+                        backgroundImage: NetworkImage(widget.avatar!),
+                      )
+                    : Icon(
+                        Icons.person,
+                        size: 40,
+                      ),
                 const SizedBox(
                   width: 10,
                 ),
@@ -155,11 +159,11 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       reverse: true,
                       itemBuilder: (context, index) {
                         return MessageTile(
-                            isRead: chat.messages[index].seen,
+                            isRead: chat.messages[index].seen ?? false,
                             time: timeAgo(chat.messages[index].created),
                             profileImageUrl:
                                 '${chat.messages[index].userId!.profilePhoto}',
-                            message: chat.messages[index].message,
+                            message: chat.messages[index].message ?? '',
                             isMe: Provider.of<ProfileP>(context, listen: false)
                                 .isMe(null,
                                     username:
@@ -194,6 +198,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                             message: _messageController.text,
                             seen: false,
                             chatId: widget.chatId,
+                            seenByUser: false,
                           );
 
                           _messageController.clear();
@@ -216,6 +221,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                           message: _messageController.text,
                           seen: false,
                           chatId: widget.chatId,
+                          seenByUser: false,
                         );
 
                         _messageController.clear();

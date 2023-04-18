@@ -28,6 +28,7 @@ Widget topGridDesktop() {
               return FutureBuilder(
                   future: profile.completionStatus(),
                   builder: (context, AsyncSnapshot snapshot) {
+                    print(snapshot.data);
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       crossAxisAlignment: CrossAxisAlignment.center,

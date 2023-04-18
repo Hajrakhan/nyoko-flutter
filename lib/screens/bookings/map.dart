@@ -20,18 +20,12 @@ class _MapScreenState extends State<MapScreen> {
   final Completer<GoogleMapController> _controller =
       Completer<GoogleMapController>();
 
-  static const CameraPosition _kGooglePlex = CameraPosition(
-    target: LatLng(37.42796133580664, -122.085749655962),
-    zoom: 14.4746,
-  );
   //input field controller
-  TextEditingController _searchController = TextEditingController();
-  LatLng? _pickedLocation;
+  final TextEditingController _searchController = TextEditingController();
   bool _mapLoading = true;
   bool serviceEnabled = false;
-  String? _pickedLocationAddress = '';
   //my location
-  LatLng _myLocation = const LatLng(37.42796133580664, -122.085749655962);
+  LatLng _myLocation = LatLng(25.275192, 51.528550);
   @override
   void initState() {
     locationService();
@@ -61,7 +55,7 @@ class _MapScreenState extends State<MapScreen> {
         permission == LocationPermission.always) {
       //get my location
       Position position = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high);
+          desiredAccuracy: LocationAccuracy.bestForNavigation);
       setState(() {
         _myLocation = LatLng(position.latitude, position.longitude);
       });
@@ -94,14 +88,10 @@ class _MapScreenState extends State<MapScreen> {
                       context,
                       controller: _searchController,
                       onChanged: (value) {
-                        setState(() {
-                          _pickedLocationAddress = value;
-                        });
+                        setState(() {});
                       },
                       inSubmit: (value) {
-                        setState(() {
-                          _pickedLocationAddress = value;
-                        });
+                        setState(() {});
                       },
                     )),
                   ],
@@ -110,7 +100,7 @@ class _MapScreenState extends State<MapScreen> {
               //map
               Container(
                 height: MediaQuery.of(context).size.height * 0.85,
-                width: double.infinity,
+                width: MediaQuery.of(context).size.width,
                 color: kPrimaryColor,
                 child: Stack(
                   children: <Widget>[
@@ -123,26 +113,27 @@ class _MapScreenState extends State<MapScreen> {
                       ),
                       mapToolbarEnabled: false,
                       myLocationEnabled: true,
+                      myLocationButtonEnabled: false,
                       buildingsEnabled: false,
                       scrollGesturesEnabled: true,
+                      zoomControlsEnabled: false,
+                      zoomGesturesEnabled: true,
                       cameraTargetBounds: CameraTargetBounds.unbounded,
                       onCameraMove: (position) {
                         // Make center of the map as the picked location
-                        setState(() {
-                          _pickedLocation = position.target;
-                        });
+                        setState(() {});
                       },
                       onCameraIdle: () async {
                         // Get the current camera position
                         final GoogleMapController controller =
                             await _controller.future;
+                        print((MediaQuery.of(context).size.width / 2).floor());
+                        print(
+                            (MediaQuery.of(context).size.height * 0.1).floor());
                         final LatLng latLng = await controller.getLatLng(
                           ScreenCoordinate(
                             x: (MediaQuery.of(context).size.width / 2).floor(),
-                            y: ((MediaQuery.of(context).size.height -
-                                        kToolbarHeight -
-                                        kBottomNavigationBarHeight) /
-                                    2)
+                            y: ((MediaQuery.of(context).size.height) / 2)
                                 .floor(),
                           ),
                         );
@@ -158,6 +149,17 @@ class _MapScreenState extends State<MapScreen> {
                         });
                       },
                       onMapCreated: (GoogleMapController controller) {
+                        setState(() {
+                          controller.moveCamera(
+                            CameraUpdate.newCameraPosition(
+                              CameraPosition(
+                                target: _myLocation,
+                                zoom: 15,
+                              ),
+                            ),
+                          );
+                        });
+
                         _controller.complete(controller);
                       },
                     ),
