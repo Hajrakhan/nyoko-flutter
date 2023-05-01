@@ -29,7 +29,7 @@ class PhotovaultBackend {
         isauthenticated: true);
     if (response.statusCode == 200) {
       //from the files node in the json returnlist of Strings
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
 
       List<DropboxFileModel> dropboxFiles = [];
       for (var i = 0; i < data.length; i++) {
@@ -49,7 +49,7 @@ class PhotovaultBackend {
         isauthenticated: true);
     if (response.statusCode == 200) {
       //from the files node in the json returnlist of Strings
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       var folders = data['dilerables'];
       List<DeliverableModel> deliverables = [];
       for (var i = 0; i < folders.length; i++) {
@@ -82,7 +82,7 @@ class PhotovaultBackend {
         isauthenticated: true);
     if (response.statusCode == 200) {
       //from the files node in the json returnlist of Strings
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       return data['url'];
     } else {
       return '';

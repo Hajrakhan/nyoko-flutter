@@ -13,7 +13,7 @@ class SearchData {
       {String? date}) async {
     final response = await ApiWrapper.get('/search/$search/$date');
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       List<SearchedModel> searched = [];
       for (var i = 0; i < data.length; i++) {
         searched.add(SearchedModel.fromMap(data[i]));
@@ -28,7 +28,7 @@ class SearchData {
   Future<List<SearchedModel>> getExplorePhotographers() async {
     final response = await ApiWrapper.get('/search/recomended');
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       List<SearchedModel> searched = [];
       for (var i = 0; i < data.length; i++) {
         searched.add(SearchedModel.fromMap(data[i]));
@@ -43,7 +43,7 @@ class SearchData {
   Future<List<FileModel>> getFeaturedImages() async {
     final response = await ApiWrapper.get('/search/featuredimages');
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       List<FileModel> featured = [];
       for (var i = 0; i < data.length; i++) {
         featured.add(FileModel.fromMap(data[i]));
@@ -61,7 +61,7 @@ class SearchData {
     final response =
         await ApiWrapper.get('/search/user?format=json&searchterm=$search');
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
 
       List<SearchedUserModel> searched = [];
       for (var i = 0; i < data.length; i++) {
@@ -80,7 +80,7 @@ class SearchData {
     final response =
         await ApiWrapper.get('/search/photographer/searched/$search');
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       List<UserModel> searched = [];
       for (var i = 0; i < data.length; i++) {
         searched.add(UserModel.fromMap(data[i]));
@@ -100,7 +100,7 @@ class SearchData {
     final response =
         await ApiWrapper.get('/user/photographer/$id/?format=json');
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       PhotographerFullProfile profile = PhotographerFullProfile.fromMap(data);
       return profile;
     } else {

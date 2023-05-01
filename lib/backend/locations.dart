@@ -9,9 +9,10 @@ class LocationData {
     final response = await ApiWrapper.post('/booking/location/',
         isauthenticated: true, body: location.toMap());
     if (response.statusCode == 201) {
-      return LocationsModel.fromMap(json.decode(response.body));
+      return LocationsModel.fromMap(
+          json.decode(utf8.decode(response.bodyBytes)));
     } else {
-      throw Exception(response.body);
+      throw Exception(utf8.decode(response.bodyBytes));
     }
   }
 }

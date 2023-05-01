@@ -74,7 +74,6 @@ class ChatProvider with ChangeNotifier {
           .where((event) => event != 'messages_past')
           .listen((event) async {
         //listen to new messages
-        var decoded = json.decode(event);
         try {
           final data = json.decode(event);
           for (var i = 0; i < data['messages_past'].length; i++) {

@@ -14,7 +14,7 @@ class Profile {
     final response =
         await ApiWrapper.get('/user/profile/', isauthenticated: true);
     if (response.statusCode == 200) {
-      profile = ProfileModel.fromJson(response.body);
+      profile = ProfileModel.fromJson(utf8.decode(response.bodyBytes));
       return profile!;
     }
     return profile!;
@@ -86,7 +86,7 @@ class Profile {
     final response =
         await ApiWrapper.get('/user/profile/completed/', isauthenticated: true);
     if (response.statusCode == 200) {
-      var body = json.decode(response.body);
+      var body = json.decode(utf8.decode(response.bodyBytes));
       return body['profile_completion_percentage'];
     }
     return 0;
@@ -99,7 +99,7 @@ class Profile {
     final response =
         await ApiWrapper.get('/user/update/currency/', isauthenticated: true);
     if (response.statusCode == 200) {
-      var dataDecoded = json.decode(response.body);
+      var dataDecoded = json.decode(utf8.decode(response.bodyBytes));
       final List<CurrencyModel> data = [];
       for (var item in dataDecoded) {
         data.add(CurrencyModel.fromMap(item));

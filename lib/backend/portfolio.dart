@@ -12,7 +12,7 @@ class Portfolio {
     final response =
         await ApiWrapper.get('/user/portfolio/', isauthenticated: true);
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       final List<PortfolioModel> portfolio = [];
       for (var i = 0; i < data.length; i++) {
         portfolio.add(PortfolioModel.fromMap(data[i]));

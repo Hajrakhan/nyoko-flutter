@@ -8,13 +8,13 @@ class UserData {
   //get user data by id
   Future<dynamic> getUserData(int id) async {
     var response = await ApiWrapper.get('/user/$id/');
-    return response.body;
+    return utf8.decode(response.bodyBytes);
   }
 
   //get user portfolio by id
   Future<dynamic> getUserPortfolio(int id) async {
     var response = await ApiWrapper.get('/user/portfolio/$id/');
-    return response.body;
+    return utf8.decode(response.bodyBytes);
   }
 
   //bookmark user
@@ -30,7 +30,7 @@ class UserData {
     var response =
         await ApiWrapper.get('/user/bookmarks/', isauthenticated: true);
     List<BookmarkedUserModel> data = [];
-    var ddata = json.decode(response.body);
+    var ddata = json.decode(utf8.decode(response.bodyBytes));
     if (response.statusCode == 200) {
       for (var i in ddata) {
         data.add(BookmarkedUserModel.fromMap(i['bookmarked_user']));
@@ -43,7 +43,7 @@ class UserData {
   Future<dynamic> getProfileChecklist() async {
     var response =
         await ApiWrapper.get('/user/profile/checklist/', isauthenticated: true);
-    return json.decode(response.body);
+    return json.decode(utf8.decode(response.bodyBytes));
   }
 
   ///user/availability/

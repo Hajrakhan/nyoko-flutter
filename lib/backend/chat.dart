@@ -12,7 +12,8 @@ class ChatController {
     final response = await ApiWrapper.get('/chat/', isauthenticated: true);
     if (response.statusCode == 200) {
       List<ChatModel> returnData = [];
-      final data = json.decode(response.body);
+
+      final data = jsonDecode(utf8.decode(response.bodyBytes));
       for (var i = 0; i < data.length; i++) {
         Chat chat = Chat.fromMap(data[i]['chat']);
         //if last message is null
@@ -38,7 +39,7 @@ class ChatController {
     final response = await ApiWrapper.post('/chat/message/',
         body: message.toMap(), isauthenticated: true);
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       final message = Message.fromMap(data);
       return message;
     } else {

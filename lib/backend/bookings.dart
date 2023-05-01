@@ -12,7 +12,7 @@ class Bookings {
   Future<List<BookingModel>> getBookings() async {
     final response = await ApiWrapper.get('/booking/', isauthenticated: true);
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       final List<BookingModel> bookings = [];
       for (var i = 0; i < data.length; i++) {
         //replace the bookingStatus with the status from the booking
@@ -37,7 +37,7 @@ class Bookings {
   Future<int> bookPackage(BookingModel booking) async {
     final response = await ApiWrapper.post('/booking/',
         body: booking.toMap(), isauthenticated: true);
-    debugPrint(response.body);
+    debugPrint(utf8.decode(response.bodyBytes));
     return response.statusCode;
   }
 
@@ -46,7 +46,7 @@ class Bookings {
     final response = await ApiWrapper.get('/booking/catagory/?id=$id',
         isauthenticated: false);
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       return BookingCatagory.fromMap(data[0]);
     } else {
       return BookingCatagory.fromMap({});
@@ -58,7 +58,7 @@ class Bookings {
     final response =
         await ApiWrapper.get('/booking/catagory/', isauthenticated: false);
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       final List<BookingCatagory> catagories = [];
       for (var i = 0; i < data.length; i++) {
         catagories.add(BookingCatagory.fromMap(data[i]));
@@ -74,7 +74,7 @@ class Bookings {
     final response =
         await ApiWrapper.get('/booking/bookingItem/', isauthenticated: true);
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       final List<PackageModel> packages = [];
       for (var i = 0; i < data.length; i++) {
         //add catagory to the package
@@ -92,7 +92,7 @@ class Bookings {
     final response = await ApiWrapper.get('/booking/bookingItem/$id/',
         isauthenticated: false);
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       debugPrint(data.toString());
       return BookingItem.fromMap(data['booking']);
     } else {
@@ -106,7 +106,7 @@ class Bookings {
         '/booking/bookingItem/photographer/$id/',
         isauthenticated: false);
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       final List<BookingItem> packages = [];
       for (var i = 0; i < data.length; i++) {
         packages.add(BookingItem.fromMap(data[i]));
@@ -144,7 +144,7 @@ class Bookings {
     final response = await ApiWrapper.get('/booking/availability/$id/$date/',
         isauthenticated: false);
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       final List<DateTime> times = [];
       for (var i = 0; i < data.length; i++) {
         times.add(DateTime.parse(data[i]));

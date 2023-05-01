@@ -18,7 +18,7 @@ class Auth {
         },
       );
       if (response.statusCode == 200) {
-        final data = json.decode(response.body);
+        final data = json.decode(utf8.decode(response.bodyBytes));
         final login = LoginModel.fromJson(data);
         storage.setItem('token', login.token);
         storage.setItem('refresh', login.refreshToken);
@@ -69,7 +69,7 @@ class Auth {
       },
     );
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       data['refresh'] = storage.getItem('refresh');
       final login = LoginModel.fromJson(data);
       storage.setItem('access', login.token);
@@ -121,13 +121,17 @@ class Auth {
     final response = await ApiWrapper.get('/user/me/', isauthenticated: true);
     //set object in storage
     if (response.statusCode == 200) {
-      storage.setItem('id', json.decode(response.body)['id']);
-      storage.setItem('username', json.decode(response.body)['username']);
-      storage.setItem('email', json.decode(response.body)['email']);
+      storage.setItem('id', json.decode(utf8.decode(response.bodyBytes))['id']);
       storage.setItem(
-          'data_verified', json.decode(response.body)['data_verified']);
-      storage.setItem('published', json.decode(response.body)['published']);
-      storage.setItem('role', json.decode(response.body)['role']);
+          'username', json.decode(utf8.decode(response.bodyBytes))['username']);
+      storage.setItem(
+          'email', json.decode(utf8.decode(response.bodyBytes))['email']);
+      storage.setItem('data_verified',
+          json.decode(utf8.decode(response.bodyBytes))['data_verified']);
+      storage.setItem('published',
+          json.decode(utf8.decode(response.bodyBytes))['published']);
+      storage.setItem(
+          'role', json.decode(utf8.decode(response.bodyBytes))['role']);
     }
     return response.statusCode;
   }

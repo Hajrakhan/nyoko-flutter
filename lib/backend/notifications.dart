@@ -10,7 +10,7 @@ class Notifications {
     final response =
         await ApiWrapper.get('/notification/', isauthenticated: true);
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+      final data = json.decode(utf8.decode(response.bodyBytes));
       final List<NotificationModel> notifications = [];
       for (var i = 0; i < data.length; i++) {
         notifications.add(NotificationModel.fromMap(data[i]));

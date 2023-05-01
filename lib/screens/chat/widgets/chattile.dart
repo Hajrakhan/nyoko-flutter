@@ -75,6 +75,7 @@ Widget chatTile(
     ),
     subtitle: Text(subtitle,
         maxLines: 2,
+        softWrap: true,
         style: const TextStyle(
           color: Colors.white,
           fontSize: 14,

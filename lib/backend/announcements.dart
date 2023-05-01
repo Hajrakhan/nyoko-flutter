@@ -10,7 +10,7 @@ class AnnouncementsData {
         '/notification/announcements/?offset=$offset&limit=$limit');
     if (response.statusCode == 200) {
       final List<AnnouncementModel> announcements = [];
-      final List<dynamic> data = jsonDecode(response.body);
+      final List<dynamic> data = jsonDecode(utf8.decode(response.bodyBytes));
       for (var element in data) {
         announcements.add(AnnouncementModel.fromMap(element));
       }

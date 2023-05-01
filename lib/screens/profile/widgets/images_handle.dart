@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+import 'package:nyoko/Utils/cache.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget bgAndPP({
@@ -20,6 +22,7 @@ Widget bgAndPP({
       children: [
         CachedNetworkImage(
           imageUrl: bgImage == '' ? 'https://via.placeholder.com/150' : bgImage,
+          cacheManager: DefaultCacheManager(),
           imageBuilder: (context, imageProvider) => Container(
             decoration: BoxDecoration(
               image: DecorationImage(
