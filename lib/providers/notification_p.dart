@@ -39,6 +39,15 @@ class NotificationProvider with ChangeNotifier {
     }
   }
 
+  //delete notifications
+  Future<void> deleteNotifications() async {
+    final response = await Notifications().deleteNotifications();
+    if (response) {
+      _notifications = [];
+      notifyListeners();
+    }
+  }
+
   NotificationProvider() {
     getNewNotifications();
   }

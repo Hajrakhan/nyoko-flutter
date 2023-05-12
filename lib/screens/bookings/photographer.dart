@@ -338,7 +338,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     const SizedBox(height: 10),
                     //date and time picker feilds in a row
                     const Text(
-                      'From',
+                      'Booking Time',
                       style: TextStyle(
                         fontSize: 16,
                         fontFamily: kFontFamily,

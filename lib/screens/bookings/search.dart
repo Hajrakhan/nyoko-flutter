@@ -1,3 +1,4 @@
+import 'package:custom_date_range_picker/custom_date_range_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
@@ -30,6 +31,9 @@ class _SearcedScreenState extends State<SearcedScreen> {
       Future.value(const FindAutocompletePredictionsResponse([]));
   final FocusNode _focusNode = FocusNode();
   final LayerLink _layerLink = LayerLink();
+  //start and end date for filter
+  DateTime? startDate = DateTime.now();
+  DateTime? endDate = DateTime.now().add(const Duration(days: 1));
   OverlayEntry? _overlayEntry;
   GlobalKey globalKey = GlobalKey();
   @override
@@ -134,12 +138,33 @@ class _SearcedScreenState extends State<SearcedScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    '${DateTime.now().month}/${DateTime.now().day}/${DateTime.now().year} - ${DateTime.now().add(const Duration(days: 1)).month}/${DateTime.now().add(const Duration(days: 1)).day}/${DateTime.now().add(const Duration(days: 1)).year}',
-                    style: TextStyle(
-                        color: kSecondaryColor.withOpacity(0.5),
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold),
+                  GestureDetector(
+                    onTap: () {
+                      //  range picker
+                      showCustomDateRangePicker(
+                        context,
+                        dismissible: true,
+                        maximumDate:
+                            DateTime.now().add(const Duration(days: 30)),
+                        minimumDate: DateTime.now(),
+                        onApplyClick: (start, end) {
+                          setState(() {
+                            startDate = start;
+                            endDate = end;
+                          });
+                        },
+                        onCancelClick: () {},
+                        backgroundColor: kSecondaryColor,
+                        primaryColor: kPrimaryColor,
+                      );
+                    },
+                    child: Text(
+                      '${startDate?.month}/${startDate?.day}/${startDate?.year} - ${endDate?.month}/${endDate?.day}/${endDate?.year}',
+                      style: TextStyle(
+                          color: kSecondaryColor.withOpacity(0.5),
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold),
+                    ),
                   ),
                   TextButton(
                       style: TextButton.styleFrom(
@@ -369,13 +394,53 @@ class _SearcedScreenState extends State<SearcedScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.6,
-                    child: Text(
-                      '${Provider.of<SearchP>(context).searched.length} Photographers found in ${widget.search}',
-                      style: Theme.of(context).textTheme.headline6!.copyWith(
-                          color: kSecondaryColor, fontWeight: FontWeight.bold),
-                    ),
+                  Consumer<SearchP>(
+                    builder: (context, SearchP searchP, child) {
+                      if (searchP.loading && searchP.searched.isEmpty) {
+                        return Shimmer.fromColors(
+                          baseColor: Colors.grey[300]!,
+                          highlightColor: Colors.grey[100]!,
+                          child: SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.6,
+                            child: Text(
+                              'Loading...',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headline6!
+                                  .copyWith(
+                                      color: kSecondaryColor,
+                                      fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        );
+                      } else if (searchP.searched.isEmpty) {
+                        return SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.6,
+                          child: Text(
+                            'No Photographers found in ${widget.search}',
+                            style: Theme.of(context)
+                                .textTheme
+                                .headline6!
+                                .copyWith(
+                                    color: kSecondaryColor,
+                                    fontWeight: FontWeight.bold),
+                          ),
+                        );
+                      } else {
+                        return SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.6,
+                          child: Text(
+                            '${Provider.of<SearchP>(context).searched.length} Photographers found in ${widget.search}',
+                            style: Theme.of(context)
+                                .textTheme
+                                .headline6!
+                                .copyWith(
+                                    color: kSecondaryColor,
+                                    fontWeight: FontWeight.bold),
+                          ),
+                        );
+                      }
+                    },
                   ),
                   Row(
                     children: [

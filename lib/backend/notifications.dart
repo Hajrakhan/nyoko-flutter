@@ -33,6 +33,17 @@ class Notifications {
     }
   }
 
+  //delete notifications
+  Future<bool> deleteNotifications() async {
+    final response =
+        await ApiWrapper.delete('/notification/', isauthenticated: true);
+    if (response.statusCode == 204) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   //get new notifications websocket
   Future<IOWebSocketChannel> getNewNotifications() async {
     Future<IOWebSocketChannel> channel =

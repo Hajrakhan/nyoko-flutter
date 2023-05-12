@@ -274,36 +274,95 @@ class NotificationsScreen extends StatelessWidget {
                 return Column(
                   children: [
                     //mark all as read icon
-                    Container(
-                      padding: const EdgeInsets.only(right: 10),
-                      margin: const EdgeInsets.symmetric(horizontal: 20),
-                      alignment: Alignment.centerRight,
-                      child: GestureDetector(
-                        onTap: () {
-                          Provider.of<NotificationProvider>(context,
-                                  listen: false)
-                              .markAllAsRead();
-                        },
-                        child: Row(
-                          children: const [
-                            Text(
-                              'Mark all as read',
-                              style: TextStyle(
-                                color: kTextColor,
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(6),
+                          margin: const EdgeInsets.symmetric(horizontal: 20),
+                          alignment: Alignment.centerRight,
+                          //glass effect
+                          decoration: BoxDecoration(
+                            color: kInputFieldColor,
+                            borderRadius: BorderRadius.circular(10),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.green.withOpacity(0.2),
                               ),
+                            ],
+                          ),
+                          child: GestureDetector(
+                            onTap: () {
+                              Provider.of<NotificationProvider>(context,
+                                      listen: false)
+                                  .markAllAsRead();
+                            },
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: const [
+                                Text(
+                                  'Read all',
+                                  style: TextStyle(
+                                    color: kTextColor,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 10,
+                                ),
+                                Icon(
+                                  Icons.check_circle,
+                                  color: kSecondaryColor,
+                                ),
+                              ],
                             ),
-                            SizedBox(
-                              width: 10,
-                            ),
-                            Icon(
-                              Icons.check_circle,
-                              color: kSecondaryColor,
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
+
+                        //delete all icon same as mark all as read
+                        Container(
+                          padding: const EdgeInsets.all(6),
+                          margin: const EdgeInsets.symmetric(horizontal: 20),
+                          alignment: Alignment.centerRight,
+                          decoration: BoxDecoration(
+                            color: kInputFieldColor,
+                            borderRadius: BorderRadius.circular(10),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.red.withOpacity(0.2),
+                              ),
+                            ],
+                          ),
+                          child: GestureDetector(
+                            onTap: () {
+                              Provider.of<NotificationProvider>(context,
+                                      listen: false)
+                                  .deleteNotifications();
+                            },
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: const [
+                                Text(
+                                  'Delete all',
+                                  style: TextStyle(
+                                    color: kTextColor,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 10,
+                                ),
+                                Icon(
+                                  Icons.delete,
+                                  color: kSecondaryColor,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(
                       height: 10,

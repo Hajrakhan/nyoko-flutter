@@ -128,7 +128,7 @@ class _BookingScreenState extends State<BookingScreen> {
                     const SizedBox(height: 10),
                     //discrption for the next section
                     const Text(
-                        '''We Support onlu Cash payment for now, please make sure you have enough cash with you on the day of the shoot.''',
+                        '''We Support only Cash payment for now, please make sure you have enough cash with you on the day of the shoot.''',
                         style: TextStyle(
                           fontFamily: kFontFamily,
                           fontSize: 16,
@@ -151,7 +151,7 @@ class _BookingScreenState extends State<BookingScreen> {
                         const Flexible(
                           fit: FlexFit.loose,
                           child: Text(
-                            'I agree to the Nyoko’s terms and conditions and privacy policy, i also agree to pay social amount as shown below!',
+                            'I agree to Nyoko`s terms and conditions and privacy policy, i also agree to pay social amount as shown below!',
                             style: TextStyle(
                               fontFamily: kFontFamily,
                               color: kAccentColor,

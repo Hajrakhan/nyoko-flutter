@@ -18,6 +18,7 @@ class TimeRangePickCustom extends StatefulWidget {
 class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   DateTime? _start;
   DateTime? _end;
+
   bool _isInRange(DateTime time) {
     if (_start == null || _end == null) {
       return true;
@@ -53,8 +54,8 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
 
   @override
   Widget build(BuildContext context) {
+    _start = widget.selectedDate;
     return SizedBox(
-      height: 3 * 56.0,
       child: SingleChildScrollView(
         scrollDirection: Axis.vertical,
         child: Wrap(
@@ -92,6 +93,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                   _end = null;
                 } else if (_end == null) {
                   if (_start!.isBefore(time)) {
+                    //if start date is in betwen the last hourt the like 11:20 then move the start date to 12:00
                     _end = time;
                   } else {
                     _end = _start;

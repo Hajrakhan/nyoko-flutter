@@ -580,9 +580,106 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   },
                 ),
               const SizedBox(height: 10),
+              //show a box with the current status of the booking and what to do next
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: kPrimaryColor,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Booking Status',
+                      style: TextStyle(
+                        fontFamily: kFontFamily,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Status:',
+                          style: TextStyle(
+                            fontFamily: kFontFamily,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          '${widget.booking?.bookingStatus?.name}',
+                          style: TextStyle(
+                            fontFamily: kFontFamily,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    //show a little description of the status
+                    if (widget.booking!.bookingStatus?.name == 'Pending')
+                      const Text(
+                        'Your booking is pending please wait for the photographer to confirm your booking',
+                        style: TextStyle(
+                          fontFamily: kFontFamily,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    if (widget.booking!.bookingStatus?.name == 'Confirmed')
+                      const Text(
+                        'Your booking is confirmed please wait for the photographer to deliver your photoshoot',
+                        style: TextStyle(
+                          fontFamily: kFontFamily,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    if (widget.booking!.bookingStatus?.name == 'Rejected')
+                      const Text(
+                        'Your booking is rejected please try again with another photographer',
+                        style: TextStyle(
+                          fontFamily: kFontFamily,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
 
+                    if (widget.booking!.bookingStatus?.name == 'Dilivered')
+                      const Text(
+                        'Your booking is dilivered please confirm the photoshoot',
+                        style: TextStyle(
+                          fontFamily: kFontFamily,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    if (widget.booking!.bookingStatus?.name == 'Completed')
+                      const Text(
+                        'Your booking is completed you can download the photoshoot from the download button',
+                        style: TextStyle(
+                          fontFamily: kFontFamily,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
               const SizedBox(height: 10),
-
+              //show a disablerd button if the booking is completed
+              if (widget.booking!.bookingStatus?.name == 'Completed')
+                buttonCustom(
+                  title: 'Completed',
+                  onPressed: () {},
+                ),
+              const SizedBox(height: 10),
               //booking details card
               Container(
                 padding: const EdgeInsets.all(10),

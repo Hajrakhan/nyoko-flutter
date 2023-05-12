@@ -94,18 +94,17 @@ Widget bgAndPP({
 }
 
 Widget shimmerbgandPP() {
+  // The shimmer widget is the background of the card
   return Container(
     height: 150,
     width: double.infinity,
     decoration: const BoxDecoration(
-      //rounded corners
       borderRadius: BorderRadius.all(Radius.circular(10)),
     ),
-    child:
-        //background image and profile image on bottom left corner half clipped
-        Stack(
+    child: Stack(
       clipBehavior: Clip.none,
       children: [
+        // The shimmer widget is the background of the card
         Shimmer.fromColors(
           baseColor: Colors.black,
           highlightColor: Colors.grey,
@@ -116,6 +115,7 @@ Widget shimmerbgandPP() {
             ),
           ),
         ),
+        // The shimmer widget is the background of the profile picture
         Positioned(
           bottom: -50,
           left: 0,
