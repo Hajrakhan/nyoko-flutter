@@ -7,7 +7,6 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/profile/widgets/edit.dart';
 import 'package:nyoko/screens/profile/widgets/portfolio.dart';
 import 'package:nyoko/screens/profile/widgets/profile.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -63,7 +62,7 @@ class ProfileScreen extends StatelessWidget {
           views: [
             ProfileShow(profile: profile),
             EditProfile(profile: profile),
-            if (isVefiedPhotographer) PotfolioWidget(),
+            if (isVefiedPhotographer) const PotfolioWidget(),
           ],
         ),
       ),

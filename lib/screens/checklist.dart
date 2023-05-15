@@ -4,7 +4,6 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/packages/create.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -51,9 +50,9 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                   children: [
                     //checklist
                     Container(
-                        child: Row(
+                        child: const Row(
                       children: [
-                        const Text(
+                        Text(
                           'Checklist',
                           style: TextStyle(
                               color: kSecondaryColor,

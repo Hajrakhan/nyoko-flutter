@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
 
 Widget settingTile(
     {required String title, required Widget icon, required Function() onTap}) {

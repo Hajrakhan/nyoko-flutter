@@ -15,7 +15,6 @@ import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
 import 'package:nyoko/screens/settings/bookmarkeduser.dart';
 import 'package:nyoko/screens/settings/widgets/settingTile.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';

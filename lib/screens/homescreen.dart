@@ -7,7 +7,6 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/bookings/map.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/dashboard.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';

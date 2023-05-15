@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 class FolderWidget extends StatefulWidget {
   final DeliverableModel deliverable;
   final bool isPhotographer;
-  FolderWidget(
+  const FolderWidget(
       {super.key, required this.deliverable, required this.isPhotographer});
 
   @override
@@ -45,7 +45,7 @@ class _FolderWidgetState extends State<FolderWidget> {
                     if (snapshot.connectionState == ConnectionState.done) {
                       return Text(
                         '${snapshot.data?.username}',
-                        style: Theme.of(context).textTheme.bodyText1,
+                        style: Theme.of(context).textTheme.bodyLarge,
                       );
                     }
                     return const Text('Loading...');

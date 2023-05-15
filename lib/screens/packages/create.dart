@@ -18,7 +18,6 @@ import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:nyoko/screens/packages/widgets/cover.dart';
 import 'package:provider/provider.dart';
@@ -44,12 +43,12 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   final _locationController = TextEditingController();
   var _selectedCategory;
   final _formKey = GlobalKey<FormState>();
-  bool _location = false;
-  List<int> _locationIds = [];
-  List<LocationsModel> _locations = [];
+  final bool _location = false;
+  final List<int> _locationIds = [];
+  final List<LocationsModel> _locations = [];
   final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
   Future<FindAutocompletePredictionsResponse> predictions =
-      Future.value(FindAutocompletePredictionsResponse([]));
+      Future.value(const FindAutocompletePredictionsResponse([]));
 
   Future<List<BookingCatagory>> _catagories = Future.value([]);
   bool _locationLoading = false;
@@ -71,12 +70,12 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SpinKitDoubleBounce(
+                const SpinKitDoubleBounce(
                   color: kSecondaryColor,
                   size: 50.0,
                 ),
-                SizedBox(height: 20),
-                Text(
+                const SizedBox(height: 20),
+                const Text(
                   'Creating Package',
                   style: TextStyle(
                     color: kSecondaryColor,
@@ -85,9 +84,9 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                 ),
                 //if time pass more than 5 sec show message
                 DelayedWidget(
-                  delayDuration: Duration(seconds: 5),
-                  animationDuration: Duration(seconds: 1),
-                  child: Column(
+                  delayDuration: const Duration(seconds: 5),
+                  animationDuration: const Duration(seconds: 1),
+                  child: const Column(
                     children: [
                       SizedBox(height: 20),
                       Text(
@@ -384,7 +383,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                               const FindAutocompletePredictionsResponse(
                                                   []));
                                         });
-                                        LocationsModel _location =
+                                        LocationsModel location =
                                             LocationsModel(
                                           name: snapshot.data!
                                               .predictions[index].primaryText,
@@ -412,7 +411,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                         });
                                         Provider.of<LocationP>(context,
                                                 listen: false)
-                                            .addLocation(_location)
+                                            .addLocation(location)
                                             .then((value) {
                                           setState(() {
                                             _locationLoading = false;

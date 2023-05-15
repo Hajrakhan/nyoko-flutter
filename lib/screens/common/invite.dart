@@ -8,7 +8,6 @@ import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/homescreen.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -21,7 +20,7 @@ class InviteScreen extends StatefulWidget {
 }
 
 class _InviteScreenState extends State<InviteScreen> {
-  TextEditingController _emailController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
   bool isPhotographer = false;
   bool isLoading = false;
   @override
@@ -107,7 +106,7 @@ class _InviteScreenState extends State<InviteScreen> {
                                                                     button:
                                                                         'Home',
                                                                     route:
-                                                                        HomeScreen()),
+                                                                        const HomeScreen()),
                                                               )))
                                                 }
                                               else
@@ -125,7 +124,7 @@ class _InviteScreenState extends State<InviteScreen> {
                                                                     button:
                                                                         'Try again',
                                                                     route:
-                                                                        InviteScreen()),
+                                                                        const InviteScreen()),
                                                               )))
                                                 }
                                             });

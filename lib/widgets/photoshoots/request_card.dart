@@ -39,7 +39,7 @@ class RequestCard extends StatefulWidget {
 }
 
 class _RequestCardState extends State<RequestCard> {
-  bool _isUpdating = false;
+  final bool _isUpdating = false;
 
   @override
   Widget build(BuildContext context) {

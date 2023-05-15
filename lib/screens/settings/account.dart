@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -13,7 +11,6 @@ import 'package:nyoko/screens/account/payment.dart';
 import 'package:nyoko/screens/account/revenue.dart';
 import 'package:nyoko/screens/account/storage.dart';
 import 'package:nyoko/screens/settings/widgets/settingTile.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';

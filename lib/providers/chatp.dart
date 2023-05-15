@@ -2,11 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/chat.dart';
-import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/chat.dart';
-import 'package:nyoko/models/user.dart';
-import 'package:nyoko/providers/userP.dart';
-import 'package:provider/provider.dart';
 
 class ChatProvider with ChangeNotifier {
   ChatController chatController = ChatController();
@@ -84,8 +80,8 @@ class ChatProvider with ChangeNotifier {
           }
         } catch (e) {}
         var newMessage = json.decode(event);
-        final message_new = Message.fromMap(newMessage['message']);
-        addMessage(message_new);
+        final messageNew = Message.fromMap(newMessage['message']);
+        addMessage(messageNew);
       });
       // ignore: empty_catches
     } catch (e) {}
@@ -95,7 +91,7 @@ class ChatProvider with ChangeNotifier {
     try {
       await chatController.disconnectFromChat();
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -110,7 +106,7 @@ class ChatProvider with ChangeNotifier {
             notifyListeners()
           });
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 }

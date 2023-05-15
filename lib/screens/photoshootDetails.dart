@@ -1,7 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import "package:flutter/material.dart";
-import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
@@ -9,16 +8,13 @@ import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
-import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/photovault/files.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/photoshoots/halfbutton.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
-import 'package:shimmer/shimmer.dart';
 
 //ReceivePort _port = ReceivePort();
 
@@ -207,8 +203,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               borderRadius: BorderRadius.circular(10),
                               color: kAccentColor,
                             ),
-                            child: Column(
-                              children: const [
+                            child: const Column(
+                              children: [
                                 Icon(Icons.upload_file,
                                     color: kSecondaryColor, size: 30),
                                 SizedBox(height: 10),
@@ -415,8 +411,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               borderRadius: BorderRadius.circular(10),
                               color: kAccentColor,
                             ),
-                            child: Column(
-                              children: const [
+                            child: const Column(
+                              children: [
                                 Icon(Icons.upload_file,
                                     color: kSecondaryColor, size: 30),
                                 SizedBox(height: 10),
@@ -603,7 +599,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
+                        const Text(
                           'Status:',
                           style: TextStyle(
                             fontFamily: kFontFamily,
@@ -613,7 +609,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         ),
                         Text(
                           '${widget.booking?.bookingStatus?.name}',
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontFamily: kFontFamily,
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -738,8 +734,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                 ],
                               ),
                               const SizedBox(height: 10),
-                              Row(
-                                children: const [
+                              const Row(
+                                children: [
                                   Icon(
                                     Icons.star,
                                     color: kSecondaryColor,

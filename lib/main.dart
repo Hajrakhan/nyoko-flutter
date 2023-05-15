@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
-import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -59,7 +58,6 @@ import 'package:nyoko/screens/settings/bookmarkeduser.dart';
 import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/screens/splash.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
@@ -180,20 +178,20 @@ class MyApp extends StatelessWidget {
                 .textTheme
                 .apply(bodyColor: kTextColor)
                 .copyWith(
-                    headline6: Theme.of(context)
+                    titleLarge: Theme.of(context)
                         .textTheme
-                        .headline6!
+                        .titleLarge!
                         .copyWith(color: kTextColor))
-                .bodyText2,
+                .bodyMedium,
             titleTextStyle: Theme.of(context)
                 .textTheme
                 .apply(bodyColor: kTextColor)
                 .copyWith(
-                    headline6: Theme.of(context)
+                    titleLarge: Theme.of(context)
                         .textTheme
-                        .headline6!
+                        .titleLarge!
                         .copyWith(color: kTextColor))
-                .headline6,
+                .titleLarge,
           ),
           colorScheme: ColorScheme.fromSwatch()
               .copyWith(secondary: kPrimaryColor)

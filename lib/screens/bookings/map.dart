@@ -22,10 +22,10 @@ class _MapScreenState extends State<MapScreen> {
 
   //input field controller
   final TextEditingController _searchController = TextEditingController();
-  bool _mapLoading = true;
+  final bool _mapLoading = true;
   bool serviceEnabled = false;
   //my location
-  LatLng _myLocation = LatLng(25.275192, 51.528550);
+  LatLng _myLocation = const LatLng(25.275192, 51.528550);
   @override
   void initState() {
     locationService();
@@ -78,7 +78,7 @@ class _MapScreenState extends State<MapScreen> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Container(
+              SizedBox(
                 height: MediaQuery.of(context).size.height * 0.1,
                 width: double.infinity,
                 child: Row(

@@ -7,7 +7,7 @@ class BookingP with ChangeNotifier {
   //pending bookings
   List<BookingModel> _pendingBookings = [];
   //upcoming bookings
-  List<BookingModel> _upcomingBookings = [];
+  final List<BookingModel> _upcomingBookings = [];
   //completed bookings
   List<BookingModel> _completedBookings = [];
   //cancelled bookings

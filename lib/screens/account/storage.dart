@@ -3,7 +3,6 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/storage_connect_button.dart';
 import 'package:nyoko/screens/account/widgets/storage_connected.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -32,7 +31,7 @@ class _StorageScreenState extends State<StorageScreen> {
       ),
       body: SingleChildScrollView(
           child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 20),
+        margin: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,

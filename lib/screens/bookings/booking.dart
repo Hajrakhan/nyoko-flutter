@@ -7,7 +7,6 @@ import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photographer.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/photoshoots.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -31,7 +30,7 @@ class BookingScreen extends StatefulWidget {
 }
 
 class _BookingScreenState extends State<BookingScreen> {
-  TextEditingController _discController = TextEditingController();
+  final TextEditingController _discController = TextEditingController();
   bool isLoading = false;
   @override
   Widget build(BuildContext context) {
@@ -200,7 +199,7 @@ class _BookingScreenState extends State<BookingScreen> {
                                                             button:
                                                                 'Go To Photoshoots',
                                                             route:
-                                                                PhotoshootScreen()),
+                                                                const PhotoshootScreen()),
                                                       )))
                                         }
                                       else
@@ -303,8 +302,8 @@ class _BookingScreenState extends State<BookingScreen> {
                                               ],
                                             ),
                                             const SizedBox(height: 10),
-                                            Row(
-                                              children: const [
+                                            const Row(
+                                              children: [
                                                 Icon(
                                                   Icons.star,
                                                   color: kSecondaryColor,

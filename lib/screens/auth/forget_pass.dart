@@ -10,7 +10,6 @@ import 'package:nyoko/screens/auth/widgets/heading.dart';
 import 'package:nyoko/screens/auth/widgets/input_feild.dart';
 import 'package:nyoko/screens/auth/widgets/text.dart';
 import 'package:nyoko/screens/homescreen.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -167,7 +166,7 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                                                           message:
                                                               'Please check your email for a link to reset your password. If it doesn’t appear within a few minutes, check your spam folder.',
                                                           button: 'Home',
-                                                          route: HomeScreen()),
+                                                          route: const HomeScreen()),
                                                     )));
                                       }),
                                     }

@@ -6,9 +6,7 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
-import 'package:nyoko/screens/bookings/widgets/searchedpkg.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
@@ -68,10 +66,10 @@ class _SearcedScreenState extends State<SearcedScreen> {
                 link: _layerLink,
                 showWhenUnlinked: false,
                 offset: Offset(0.0, size.height + 5.0),
-                child: Material(
+                child: const Material(
                   elevation: 5.0,
                   child: Column(
-                    children: const [
+                    children: [
                       ListTile(
                         title: Text('India'),
                       ),
@@ -206,7 +204,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                           'Filter',
                                           style: Theme.of(context)
                                               .textTheme
-                                              .headline6!
+                                              .titleLarge!
                                               .copyWith(
                                                   color: kSecondaryColor,
                                                   fontWeight: FontWeight.bold),
@@ -231,7 +229,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                           'Categories',
                                           style: Theme.of(context)
                                               .textTheme
-                                              .headline6!
+                                              .titleLarge!
                                               .copyWith(
                                                   color: kSecondaryColor,
                                                   fontWeight: FontWeight.bold),
@@ -260,7 +258,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                                   snapshot.data![index].name,
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .bodyText1!
+                                                      .bodyLarge!
                                                       .copyWith(
                                                           color: kAccentColor,
                                                           fontWeight:
@@ -298,7 +296,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                           'Price Range',
                                           style: Theme.of(context)
                                               .textTheme
-                                              .headline6!
+                                              .titleLarge!
                                               .copyWith(
                                                   color: kSecondaryColor,
                                                   fontWeight: FontWeight.bold),
@@ -337,7 +335,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                           'Gender',
                                           style: Theme.of(context)
                                               .textTheme
-                                              .headline6!
+                                              .titleLarge!
                                               .copyWith(
                                                   color: kSecondaryColor,
                                                   fontWeight: FontWeight.bold),
@@ -348,13 +346,13 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                       height: 10,
                                     ),
                                     //makt two checkboxes in a row
-                                    Row(
+                                    const Row(
                                       children: [
                                         Chip(
                                           label: Text('Male'),
                                           backgroundColor: kSecondaryColor,
                                         ),
-                                        const SizedBox(
+                                        SizedBox(
                                           width: 10,
                                         ),
                                         Chip(
@@ -371,8 +369,8 @@ class _SearcedScreenState extends State<SearcedScreen> {
                               );
                             });
                       },
-                      child: Row(
-                        children: const [
+                      child: const Row(
+                        children: [
                           Text(
                             'Filter',
                             style: TextStyle(color: kPrimaryColor),
@@ -406,7 +404,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                               'Loading...',
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6!
+                                  .titleLarge!
                                   .copyWith(
                                       color: kSecondaryColor,
                                       fontWeight: FontWeight.bold),
@@ -420,7 +418,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                             'No Photographers found in ${widget.search}',
                             style: Theme.of(context)
                                 .textTheme
-                                .headline6!
+                                .titleLarge!
                                 .copyWith(
                                     color: kSecondaryColor,
                                     fontWeight: FontWeight.bold),
@@ -433,7 +431,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                             '${Provider.of<SearchP>(context).searched.length} Photographers found in ${widget.search}',
                             style: Theme.of(context)
                                 .textTheme
-                                .headline6!
+                                .titleLarge!
                                 .copyWith(
                                     color: kSecondaryColor,
                                     fontWeight: FontWeight.bold),

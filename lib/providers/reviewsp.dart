@@ -3,7 +3,7 @@ import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/models/reviews.dart';
 
 class ReviewsProvider with ChangeNotifier {
-  List<ReviewsModel> _reviews = [];
+  final List<ReviewsModel> _reviews = [];
 
   List<ReviewsModel> get reviews {
     return [..._reviews];
@@ -22,7 +22,7 @@ class ReviewsProvider with ChangeNotifier {
   Future<List> fetchReviewsCountandAvrage(int? id) async {
     double avrage = 0.0;
     int count = 0;
-    var revs = await BookingReviwsData.getReviewsByUserId(id!).then((value) => {
+    await BookingReviwsData.getReviewsByUserId(id!).then((value) => {
           if (value.isNotEmpty)
             {
               for (var i = 0; i < value.length; i++)

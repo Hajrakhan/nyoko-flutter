@@ -21,7 +21,7 @@ class MessagingScreen extends StatefulWidget {
 
 class _MessagingScreenState extends State<MessagingScreen> {
   final ScrollController _scrollController = ScrollController();
-  TextEditingController _messageController = TextEditingController();
+  final TextEditingController _messageController = TextEditingController();
   bool isLoading = false;
   @override
   void initState() {
@@ -63,7 +63,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                         radius: 20,
                         backgroundImage: NetworkImage(widget.avatar!),
                       )
-                    : Icon(
+                    : const Icon(
                         Icons.person,
                         size: 40,
                       ),

@@ -2,8 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/searchedUser.dart';
-import 'package:nyoko/providers/bookings.dart';
-import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';

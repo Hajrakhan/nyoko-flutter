@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
-import 'package:nyoko/screens/auth/message.dart';
 import 'package:provider/provider.dart';
 
 class BottomBar extends StatelessWidget {

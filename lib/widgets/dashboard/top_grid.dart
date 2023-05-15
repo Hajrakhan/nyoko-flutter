@@ -99,16 +99,16 @@ Widget topGridDesktop() {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
-              Text('Ranking',
+              const Text('Ranking',
                   style: TextStyle(
                       color: kSecondaryColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               SvgPicture.asset(
@@ -116,16 +116,16 @@ Widget topGridDesktop() {
                 height: 32,
                 color: kSecondaryColor,
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
-              Text('600',
+              const Text('600',
                   style: TextStyle(
                       color: kSecondaryColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
             ],
@@ -188,7 +188,7 @@ Widget topGridDesktop() {
                               snapshot.data?.profileCompletionPercentage == 100
                                   ? 'Completed'
                                   : 'Incomplete',
-                              style: TextStyle(
+                              style: const TextStyle(
                                   color: kSecondaryColor,
                                   fontFamily: kFontFamily,
                                   fontWeight: FontWeight.w600,

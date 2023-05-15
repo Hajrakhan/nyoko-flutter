@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
 import 'package:nyoko/screens/auth/widgets/text.dart';
 
 Widget checkboxCustom({

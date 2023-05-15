@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/explorep.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedpkg.dart';
 import 'package:nyoko/screens/leaderboard/widgets/topthree.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
-import 'package:nyoko/widgets/featured_image.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -35,7 +31,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             //Search Photographer bu username Heading
@@ -43,10 +39,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Text(
                 'Search Photographer by username',
-                style: Theme.of(context).textTheme.headline5,
+                style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             Container(
@@ -64,7 +60,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     hintText: 'Search Photographer',
                     fillColor: kInputFieldColor,
                     filled: true,
-                    hintStyle: Theme.of(context).textTheme.bodyText1,
+                    hintStyle: Theme.of(context).textTheme.bodyLarge,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -142,11 +138,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
 
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             TopThreeLeaderBoard(),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             //Heading for recommended photographers
@@ -157,23 +153,23 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 children: [
                   Text(
                     'Recommended ',
-                    style: Theme.of(context).textTheme.headline6,
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                   TextButton(
                     onPressed: () {},
                     child: Text(
                       'See all',
-                      style: Theme.of(context).textTheme.bodyText1,
+                      style: Theme.of(context).textTheme.bodyLarge,
                     ),
                   ),
                 ],
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             //Recommended photographers in horizontal list view
-            Container(
+            SizedBox(
               height: 200,
               child: Consumer<ExploreProvider>(
                 builder: (context, ExploreProvider explore, child) {
@@ -187,7 +183,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 },
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             //Categories heading

@@ -103,11 +103,11 @@ class PhotoVaultP with ChangeNotifier {
   Future uploadFile(int bookingId, String file) async {
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     int status = await photovaultBackend.uploadFileToDropbox(bookingId, file);
-    deliverables.forEach((element) {
+    for (var element in deliverables) {
       if (element.booking.id == bookingId) {
         element.totalFiles = element.totalFiles! + 1;
       }
-    });
+    }
     return status;
   }
 }

@@ -19,10 +19,10 @@ Widget listDashboardDesktop(BuildContext context) {
               const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
           header: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Row(
+            child: const Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Profile Statistics',
+                Text('Profile Statistics',
                     style: TextStyle(
                         color: kSecondaryColor,
                         fontFamily: kFontFamily,
@@ -57,10 +57,10 @@ Widget listDashboardDesktop(BuildContext context) {
                   ),
                 ],
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
-              Row(
+              const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('Rating',
@@ -79,10 +79,10 @@ Widget listDashboardDesktop(BuildContext context) {
                   ),
                 ],
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
-              Row(
+              const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('Ravenue',
@@ -101,10 +101,10 @@ Widget listDashboardDesktop(BuildContext context) {
                   ),
                 ],
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
-              Row(
+              const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('Rank',

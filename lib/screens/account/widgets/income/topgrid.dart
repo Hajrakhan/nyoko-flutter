@@ -70,16 +70,16 @@ Widget topGridIcome() {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
-              Text('Pending Clearance',
+              const Text('Pending Clearance',
                   style: TextStyle(
                       color: kSecondaryColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               SvgPicture.asset(
@@ -87,16 +87,16 @@ Widget topGridIcome() {
                 height: 32,
                 color: kSecondaryColor,
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
-              Text('600',
+              const Text('600',
                   style: TextStyle(
                       color: kSecondaryColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
             ],

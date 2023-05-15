@@ -2,7 +2,6 @@
 //
 //     final currencyModel = currencyModelFromMap(jsonString);
 
-import 'package:meta/meta.dart';
 import 'dart:convert';
 
 class CurrencyModel {

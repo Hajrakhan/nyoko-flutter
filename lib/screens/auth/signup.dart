@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
-import 'package:nyoko/models/login.dart';
 import 'package:nyoko/models/signup.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -13,7 +12,6 @@ import 'package:nyoko/screens/auth/widgets/heading.dart';
 import 'package:nyoko/screens/auth/widgets/input_feild.dart';
 import 'package:nyoko/screens/auth/widgets/link.dart';
 import 'package:nyoko/screens/auth/widgets/text.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -194,10 +192,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       }),
                 ],
               ),
-              iserror ? SizedBox(height: 10) : SizedBox(),
+              iserror ? const SizedBox(height: 10) : const SizedBox(),
               iserror
                   ? errorCustom(title: error, context: context)
-                  : SizedBox(),
+                  : const SizedBox(),
               const SizedBox(
                 height: 20,
               ),
@@ -403,7 +401,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                                                   'Please check your email to verify your account and login',
                                                               button: 'Login',
                                                               route:
-                                                                  LoginScreen(),
+                                                                  const LoginScreen(),
                                                             ),
                                                           ))),
                                             },

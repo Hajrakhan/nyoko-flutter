@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/consts.dart';
 
 Widget withdrawCard(BuildContext context) {
@@ -29,9 +28,9 @@ Widget withdrawCard(BuildContext context) {
           height: 10,
         ),
 
-        Text(
+        const Text(
           'A minimum balance of \$50 is required for withdrawal.',
-          style: const TextStyle(
+          style: TextStyle(
             color: kSecondaryColor,
             fontSize: 16,
             fontWeight: FontWeight.w600,

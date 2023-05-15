@@ -1,21 +1,16 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:custom_date_range_picker/custom_date_range_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/booking.dart';
-import 'package:nyoko/screens/bookings/widgets/packagedetail.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
-import 'package:nyoko/widgets/photoshoots/package.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
@@ -43,7 +38,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
   var time = '12:00';
   //only date
   var date = DateTime.now().toString().substring(0, 10);
-  String _startingAt = '0';
+  final String _startingAt = '0';
 
   @override
   void initState() {
@@ -60,7 +55,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () {
             // add your back button logic here
             Navigator.pop(context);
@@ -364,7 +359,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               return AlertDialog(
                                 backgroundColor: kPrimaryColor,
                                 title: const Text('Select Date'),
-                                content: Container(
+                                content: SizedBox(
                                   height: 200,
                                   child: TimeRangePickCustom(
                                     selectedDate: startDateTime,
@@ -801,7 +796,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     return GestureDetector(
                       onTap: () {},
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20),
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
                         child: Container(
                           width: double.infinity,
                           height: 50,

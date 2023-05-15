@@ -13,7 +13,6 @@ import 'package:nyoko/screens/auth/widgets/heading.dart';
 import 'package:nyoko/screens/auth/widgets/input_feild.dart';
 import 'package:nyoko/screens/auth/widgets/link.dart';
 import 'package:nyoko/screens/auth/widgets/text.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';

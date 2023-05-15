@@ -4,7 +4,6 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/photovault/widgets/file.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -42,7 +41,7 @@ class _FilesScreenState extends State<FilesScreen> {
                   builder: (context, PhotoVaultP photovault, child) {
                     return Text(
                       '${photovault.deliverables.where((element) => element.folder == widget.folderName).first.totalFiles} files',
-                      style: Theme.of(context).textTheme.headline6,
+                      style: Theme.of(context).textTheme.titleLarge,
                     );
                   },
                 ),

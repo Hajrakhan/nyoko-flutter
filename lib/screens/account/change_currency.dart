@@ -4,8 +4,6 @@ import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
-import 'package:nyoko/screens/chat/widgets/dropDown.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -62,14 +60,14 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                             if (snapshot.hasData) {
                               List<CurrencyModel> currencies =
                                   snapshot.data as List<CurrencyModel>;
-                              currencies.forEach((element) {
+                              for (var element in currencies) {
                                 dropdownItems.add(
                                   DropdownMenuItem(
                                     value: element.code,
                                     child: Text(element.code),
                                   ),
                                 );
-                              });
+                              }
                             }
                             if (snapshot.hasData) {
                               return DropdownButtonFormField(

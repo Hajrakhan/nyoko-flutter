@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/common.dart';
@@ -14,7 +13,7 @@ import 'package:provider/provider.dart';
 
 class EditProfile extends StatefulWidget {
   final Future<ProfileModel> profile;
-  EditProfile({super.key, required this.profile});
+  const EditProfile({super.key, required this.profile});
 
   @override
   State<EditProfile> createState() => _EditProfileState();

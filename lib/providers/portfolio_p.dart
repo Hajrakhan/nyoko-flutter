@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:image_picker/image_picker.dart';
@@ -8,7 +7,7 @@ import 'package:nyoko/models/portfolio.dart';
 
 class Portfolio_P with ChangeNotifier {
   LocalStorage storage = LocalStorage('nyoko');
-  List<PortfolioModel> _portfolio = [];
+  final List<PortfolioModel> _portfolio = [];
   bool _isSelected = false;
   late XFile _pf;
   List<PortfolioModel> get getPortfolio {

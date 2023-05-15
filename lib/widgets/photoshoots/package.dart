@@ -41,9 +41,9 @@ Widget packageCard({
               child: Shimmer.fromColors(
                 baseColor: Colors.black,
                 highlightColor: Colors.grey,
-                child: Container(
+                child: const SizedBox(
                   height: 150,
-                  child: const Icon(
+                  child: Icon(
                     Icons.image,
                     size: 50,
                   ),

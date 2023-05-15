@@ -11,10 +11,10 @@ Widget noRequestFound() {
       color: Colors.black,
       borderRadius: BorderRadius.circular(16),
     ),
-    child: Column(
+    child: const Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
-      children: const [
+      children: [
         Icon(
           Icons.sentiment_dissatisfied,
           color: kSecondaryColor,

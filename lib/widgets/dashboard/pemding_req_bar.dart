@@ -6,7 +6,7 @@ Widget pendinReqBarDesktop(BuildContext context, String count) {
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
       Text('$count Pending Requests',
-          style: TextStyle(
+          style: const TextStyle(
               color: kSecondaryColor,
               fontFamily: kFontFamily,
               fontWeight: FontWeight.w400,
@@ -15,7 +15,7 @@ Widget pendinReqBarDesktop(BuildContext context, String count) {
         onPressed: () {
           Navigator.popAndPushNamed(context, '/photoshoots');
         },
-        child: Text(
+        child: const Text(
           'View All',
           style: TextStyle(
               color: kSecondaryColor,

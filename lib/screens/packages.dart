@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:nyoko/consts.dart';
-import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/packages/create.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/createpackagebtn.dart';
 import 'package:nyoko/widgets/photoshoots/package.dart';
 import 'package:nyoko/widgets/topbar.dart';
@@ -49,7 +44,7 @@ class _PackagesScreenState extends State<PackagesScreen> {
       ),
       body: SingleChildScrollView(
           child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 20),
+        margin: const EdgeInsets.symmetric(horizontal: 20),
         child: Consumer<PackageProvider>(
           builder: (context, PackageProvider value, child) {
             if (value.packages.isEmpty) {
@@ -75,7 +70,7 @@ class _PackagesScreenState extends State<PackagesScreen> {
                         baseColor: Colors.black12,
                         highlightColor: Colors.grey[100]!,
                         child: Container(
-                          margin: EdgeInsets.only(bottom: 20),
+                          margin: const EdgeInsets.only(bottom: 20),
                           child: Column(
                             children: [
                               Container(

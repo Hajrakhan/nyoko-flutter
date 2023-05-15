@@ -5,7 +5,7 @@ class TimeRangePickCustom extends StatefulWidget {
   final List<DateTime> busyHours;
   final void Function(DateTime, DateTime) onDateRangeSelected;
 
-  TimeRangePickCustom({
+  const TimeRangePickCustom({super.key, 
     required this.selectedDate,
     required this.busyHours,
     required this.onDateRangeSelected,
@@ -29,7 +29,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   List<Widget> _buildChips() {
     final now = DateTime.now();
     final start = DateTime(now.year, now.month, now.day);
-    final end = start.add(Duration(days: 1));
+    final end = start.add(const Duration(days: 1));
     final allTimes = List.generate(end.difference(start).inHours,
         (index) => start.add(Duration(hours: index)));
     final times =
@@ -47,7 +47,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   bool _isBusy(DateTime time) {
     return widget.busyHours.any((busyTime) {
       final start = busyTime;
-      final end = busyTime.add(Duration(hours: 1));
+      final end = busyTime.add(const Duration(hours: 1));
       return time.isAfter(start) && time.isBefore(end);
     });
   }

@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/profile.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/profile/widgets/discription.dart';
 import 'package:nyoko/screens/profile/widgets/heading.dart';
 import 'package:nyoko/screens/profile/widgets/images_handle.dart';
 import 'package:nyoko/screens/profile/widgets/name.dart';
 import 'package:nyoko/screens/profile/widgets/subtitle.dart';
-import 'package:provider/provider.dart';
-import 'package:shimmer/shimmer.dart';
 
 class ProfileShow extends StatelessWidget {
   final Future<ProfileModel> profile;

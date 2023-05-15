@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
-import 'package:progressive_image/progressive_image.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -99,7 +98,7 @@ class _PortfolioElementState extends State<PortfolioElement> {
                     height: 50,
                     width: 50,
                     decoration: BoxDecoration(
-                      color: Color.fromARGB(66, 255, 255, 255),
+                      color: const Color.fromARGB(66, 255, 255, 255),
                       borderRadius: BorderRadius.circular(50),
                     ),
                     child: is_loading

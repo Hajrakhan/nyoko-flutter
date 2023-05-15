@@ -1,6 +1,5 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/consts.dart';
 
 Widget addPaypal(BuildContext context) {
@@ -19,10 +18,10 @@ Widget addPaypal(BuildContext context) {
       dashPattern: const [5, 5],
       child: Container(
         margin: EdgeInsets.only(left: MediaQuery.of(context).size.width * 0.2),
-        child: Column(
+        child: const Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
-          children: const [
+          children: [
             Text(
               'PayPal Account',
               style: TextStyle(

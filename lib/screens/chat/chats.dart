@@ -1,22 +1,16 @@
-import 'package:badges/badges.dart';
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
-import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/providers/announcementp.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/chat/messaging.dart';
 import 'package:nyoko/screens/chat/widgets/annoumcement_card.dart';
 import 'package:nyoko/screens/chat/widgets/chattile.dart';
-import 'package:nyoko/screens/chat/widgets/dropDown.dart';
 import 'package:nyoko/screens/chat/widgets/notification.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -27,7 +21,7 @@ import 'package:shimmer/shimmer.dart';
 class NotificationsScreen extends StatelessWidget {
   static const routeName = '/notifications';
   NotificationsScreen({super.key});
-  RefreshController _chatRefreshController =
+  final RefreshController _chatRefreshController =
       RefreshController(initialRefresh: false);
   @override
   Widget build(BuildContext context) {
@@ -48,7 +42,7 @@ class NotificationsScreen extends StatelessWidget {
       ),
       body: ContainedTabBarView(
         tabs: [
-          Tab(
+          const Tab(
             text: 'Messages',
           ),
           Consumer<NotificationProvider>(
@@ -74,7 +68,7 @@ class NotificationsScreen extends StatelessWidget {
               );
             },
           ),
-          Tab(
+          const Tab(
             text: 'New',
           ),
         ],
@@ -176,9 +170,9 @@ class NotificationsScreen extends StatelessWidget {
                           color: kInputFieldColor,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Column(
+                        child: const Column(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: const [
+                          children: [
                             Icon(
                               Icons.message,
                               size: 50,
@@ -297,9 +291,9 @@ class NotificationsScreen extends StatelessWidget {
                                       listen: false)
                                   .markAllAsRead();
                             },
-                            child: Row(
+                            child: const Row(
                               mainAxisSize: MainAxisSize.min,
-                              children: const [
+                              children: [
                                 Text(
                                   'Read all',
                                   style: TextStyle(
@@ -340,9 +334,9 @@ class NotificationsScreen extends StatelessWidget {
                                       listen: false)
                                   .deleteNotifications();
                             },
-                            child: Row(
+                            child: const Row(
                               mainAxisSize: MainAxisSize.min,
-                              children: const [
+                              children: [
                                 Text(
                                   'Delete all',
                                   style: TextStyle(

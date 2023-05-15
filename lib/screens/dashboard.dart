@@ -3,9 +3,7 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
-import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/dashboard/pemding_req_bar.dart';
 import 'package:nyoko/widgets/dashboard/second_list.dart';
 import 'package:nyoko/widgets/dashboard/top_grid.dart';
@@ -13,8 +11,6 @@ import 'package:nyoko/widgets/photoshoots/not_found.dart';
 import 'package:nyoko/widgets/photoshoots/request_card.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:timezone/timezone.dart';
 
 class DashboardScreen extends StatefulWidget {
   static const routeName = '/dashboard';

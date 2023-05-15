@@ -18,10 +18,10 @@ Widget addCraditCard(BuildContext context) {
       dashPattern: const [5, 5],
       child: Container(
         margin: EdgeInsets.only(left: MediaQuery.of(context).size.width * 0.2),
-        child: Column(
+        child: const Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
-          children: const [
+          children: [
             Text(
               'Add Credit Card',
               style: TextStyle(

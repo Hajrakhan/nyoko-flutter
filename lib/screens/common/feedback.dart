@@ -9,7 +9,6 @@ import 'package:nyoko/screens/common/widgets/checkbox.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/homescreen.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -22,10 +21,10 @@ class FeedBackScreen extends StatefulWidget {
 }
 
 class _FeedBackScreenState extends State<FeedBackScreen> {
-  TextEditingController _fnameController = TextEditingController();
-  TextEditingController _lnameController = TextEditingController();
-  TextEditingController _questionController = TextEditingController();
-  TextEditingController _detailsController = TextEditingController();
+  final TextEditingController _fnameController = TextEditingController();
+  final TextEditingController _lnameController = TextEditingController();
+  final TextEditingController _questionController = TextEditingController();
+  final TextEditingController _detailsController = TextEditingController();
   bool isPhotographer = false;
   var is_loading = false;
   @override
@@ -181,7 +180,7 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                                     button:
                                                                         'Home',
                                                                     route:
-                                                                        HomeScreen()),
+                                                                        const HomeScreen()),
                                                               )))
                                                 }
                                               else
@@ -193,7 +192,7 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                           kSecondaryColor,
                                                       content: Text(
                                                           'Something went wrong please try again $value',
-                                                          style: TextStyle(
+                                                          style: const TextStyle(
                                                               color: Colors
                                                                   .black)),
                                                     ),

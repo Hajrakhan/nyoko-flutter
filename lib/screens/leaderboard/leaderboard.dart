@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/screens/leaderboard/widgets/topthree.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 
 class LeaderBoardScreen extends StatefulWidget {
