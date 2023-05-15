@@ -34,6 +34,7 @@ class _PackagesScreenState extends State<PackagesScreen> {
     ).getPackages();
   }
 
+  @override
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();

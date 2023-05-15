@@ -23,6 +23,7 @@ class _FoldersScreenState extends State<FoldersScreen> {
     Provider.of<PhotoVaultP>(context, listen: false).getDeliverables();
   }
 
+  @override
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();

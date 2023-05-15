@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:custom_date_range_picker/custom_date_range_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:nyoko/consts.dart';
@@ -351,15 +352,6 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         DatePicker.showDateTimePicker(context,
                                 showTitleActions: true,
                                 minTime: DateTime.now(),
-                                theme: const DatePickerTheme(
-                                  containerHeight: 210.0,
-                                  headerColor: kAccentColor,
-                                  backgroundColor: kPrimaryColor,
-                                  itemStyle: TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 18),
-                                ),
                                 onChanged: (date) {}, onConfirm: (date) {
                           setState(() {
                             startDateTime = date;

@@ -7,7 +7,6 @@ import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -113,15 +112,6 @@ class _CalanderScreenState extends State<CalanderScreen> {
                       },
                       currentTime: DateTime.now(),
                       locale: LocaleType.en,
-                      theme: const DatePickerTheme(
-                        containerHeight: 210.0,
-                        headerColor: kAccentColor,
-                        backgroundColor: kPrimaryColor,
-                        itemStyle: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18),
-                      ),
                     );
                   }
                   if (end != null && start != null) {
@@ -169,15 +159,6 @@ class _CalanderScreenState extends State<CalanderScreen> {
                       },
                       currentTime: DateTime.now(),
                       locale: LocaleType.en,
-                      theme: const DatePickerTheme(
-                        containerHeight: 210.0,
-                        headerColor: kAccentColor,
-                        backgroundColor: kPrimaryColor,
-                        itemStyle: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18),
-                      ),
                     );
                   }
                   setState(() {
