@@ -1,6 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -16,6 +15,7 @@ import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
 
+// ignore: must_be_immutable
 class PhotographerProfile extends StatefulWidget {
   static const routeName = '/photographer';
   final int id;
@@ -343,59 +343,60 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     ),
                     const SizedBox(height: 10),
                     GestureDetector(
-                      onTap: () {
-                        DatePicker.showDateTimePicker(context,
-                                showTitleActions: true,
-                                minTime: DateTime.now(),
-                                onChanged: (date) {}, onConfirm: (date) {
+                      onTap: () async {
+                        await showDatePicker(
+                          context: context,
+                          initialDate: DateTime.now(),
+                          firstDate: DateTime.now(),
+                          lastDate: DateTime(2022),
+                        ).then((value) {
                           setState(() {
-                            startDateTime = date;
+                            startDateTime = value ?? DateTime.now();
                           });
-                        }, currentTime: DateTime.now(), locale: LocaleType.en)
-                            .then((value) {
-                          showDialog(
-                            context: context,
-                            builder: (context) {
-                              return AlertDialog(
-                                backgroundColor: kPrimaryColor,
-                                title: const Text('Select Date'),
-                                content: SizedBox(
-                                  height: 200,
-                                  child: TimeRangePickCustom(
-                                    selectedDate: startDateTime,
-                                    busyHours: [
-                                      DateTime(
-                                          startDateTime.year,
-                                          startDateTime.month,
-                                          startDateTime.day,
-                                          12,
-                                          0),
-                                    ],
-                                    onDateRangeSelected: (start, end) {
-                                      setState(() {
-                                        startDateTime = start;
-                                        endDateTime = end;
-                                      });
-                                    },
-                                  ),
-                                ),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () {
-                                      Navigator.pop(context);
-                                    },
-                                    child: const Text(
-                                      'Confirm',
-                                      style: TextStyle(
-                                        color: kAccentColor,
+                        }).then((value) => {
+                              showDialog(
+                                context: context,
+                                builder: (context) {
+                                  return AlertDialog(
+                                    backgroundColor: kPrimaryColor,
+                                    title: const Text('Select Date'),
+                                    content: SizedBox(
+                                      height: 200,
+                                      child: TimeRangePickCustom(
+                                        selectedDate: startDateTime,
+                                        busyHours: [
+                                          DateTime(
+                                              startDateTime.year,
+                                              startDateTime.month,
+                                              startDateTime.day,
+                                              12,
+                                              0),
+                                        ],
+                                        onDateRangeSelected: (start, end) {
+                                          setState(() {
+                                            startDateTime = start;
+                                            endDateTime = end;
+                                          });
+                                        },
                                       ),
                                     ),
-                                  ),
-                                ],
-                              );
-                            },
-                          );
-                        });
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () {
+                                          Navigator.pop(context);
+                                        },
+                                        child: const Text(
+                                          'Confirm',
+                                          style: TextStyle(
+                                            color: kAccentColor,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                },
+                              )
+                            });
                       },
                       child: Container(
                         width: double.infinity,

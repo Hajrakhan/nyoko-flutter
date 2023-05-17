@@ -1,5 +1,3 @@
-import 'dart:isolate';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -60,7 +58,6 @@ import 'package:nyoko/screens/splash.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:timezone/data/latest.dart' as tz;
@@ -75,6 +72,15 @@ void callbackDispatcher() {
   });
 }
 
+final DarwinInitializationSettings initializationSettingsDarwin =
+    DarwinInitializationSettings(notificationCategories: [
+  DarwinNotificationCategory(
+    "MESSAGE_CATEGORY",
+    options: <DarwinNotificationCategoryOption>{
+      DarwinNotificationCategoryOption.hiddenPreviewShowTitle,
+    },
+  ),
+]);
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
@@ -85,6 +91,7 @@ Future<void> main() async {
     InitializationSettings(
       // ignore: prefer_const_constructors
       android: AndroidInitializationSettings('app_icon'),
+      iOS: initializationSettingsDarwin,
     ),
   );
   Workmanager().initialize(
@@ -115,13 +122,6 @@ Future<void> main() async {
   tz.initializeTimeZones();
   await dotenv.load(fileName: '.env');
   runApp(RestartWidget(child: MyApp()));
-}
-
-@pragma('vm:entry-point')
-void downloadCallback(String id, DownloadTaskStatus status, int progress) {
-  final SendPort? send =
-      IsolateNameServer.lookupPortByName('downloader_send_port');
-  send!.send([id, status, progress]);
 }
 
 // ignore: must_be_immutable
