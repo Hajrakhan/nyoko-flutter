@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/availibility.dart';
@@ -62,12 +61,22 @@ class _CalanderScreenState extends State<CalanderScreen> {
                   setState(() {
                     _date = selectedDay;
                   });
-                  DatePicker.showTimePicker(context,
-                      showTitleActions: true,
-                      onChanged: (date) {},
-                      onConfirm: (date) {},
-                      currentTime: DateTime.now(),
-                      locale: LocaleType.en);
+                  showTimePicker(
+                    context: context,
+                    initialTime: TimeOfDay.now(),
+                  ).then((value) {
+                    if (value != null) {
+                      setState(() {
+                        _date = DateTime(
+                          _date.year,
+                          _date.month,
+                          _date.day,
+                          value.hour,
+                          value.minute,
+                        );
+                      });
+                    }
+                  });
                 },
 
                 onFormatChanged: (format) {
@@ -81,50 +90,49 @@ class _CalanderScreenState extends State<CalanderScreen> {
                 rangeStartDay: _rangeStart,
                 rangeEndDay: _rangeEnd,
                 onHeaderTapped: (DateTime focusedDay) {
-                  DatePicker.showDatePicker(context,
-                      showTitleActions: true,
-                      minTime: DateTime(2018, 3, 5),
-                      maxTime: DateTime(2022, 6, 7),
-                      onChanged: (date) {}, onConfirm: (date) {
-                    setState(() {
-                      _date = date;
-                    });
-                  }, currentTime: DateTime.now(), locale: LocaleType.en);
+                  showDatePicker(
+                    context: context,
+                    initialDate: DateTime.now(),
+                    firstDate: DateTime.now(),
+                    lastDate: DateTime(2022),
+                  ).then((value) {
+                    if (value != null) {
+                      setState(() {
+                        _date = value;
+                      });
+                    }
+                  });
                 },
                 onDayLongPressed: (selectedDay, focusedDay) => {},
                 selectedDayPredicate: (day) {
                   return isSameDay(_date, day);
                 },
-                onRangeSelected: (start, end, focusedDay) {
+                onRangeSelected: (start, end, focusedDay) async {
                   //select time if range is selected
                   if (start != null && end == null) {
-                    DatePicker.showTimePicker(
-                      context,
-                      showTitleActions: true,
-                      onChanged: (date) {},
-                      onConfirm: (date) {
+                    await showDatePicker(
+                      context: context,
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime.now(),
+                      lastDate: DateTime(2022),
+                    ).then((value) {
+                      if (value != null) {
                         setState(() {
-                          _rangeStart = _rangeStart.hour == 0
-                              ? DateTime(_rangeStart.year, _rangeStart.month,
-                                  _rangeStart.day, date.hour, date.minute)
-                              : date;
+                          _rangeStart = value;
                         });
-                      },
-                      currentTime: DateTime.now(),
-                      locale: LocaleType.en,
-                    );
+                      }
+                    });
                   }
                   if (end != null && start != null) {
-                    DatePicker.showTimePicker(
-                      context,
-                      showTitleActions: true,
-                      onChanged: (date) {},
-                      onConfirm: (date) {
+                    await showDatePicker(
+                      context: context,
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime.now(),
+                      lastDate: DateTime(2022),
+                    ).then((value) {
+                      if (value != null) {
                         setState(() {
-                          _rangeEnd = _rangeEnd.hour == 0
-                              ? DateTime(_rangeEnd.year, _rangeEnd.month,
-                                  _rangeEnd.day, date.hour, date.minute)
-                              : date;
+                          _rangeEnd = value;
                         });
                         showDialog(
                             context: context,
@@ -152,14 +160,12 @@ class _CalanderScreenState extends State<CalanderScreen> {
                                         );
                                         Navigator.of(context).pop();
                                       },
-                                      child: const Text('Confirm'))
+                                      child: const Text('Confirm')),
                                 ],
                               );
                             });
-                      },
-                      currentTime: DateTime.now(),
-                      locale: LocaleType.en,
-                    );
+                      }
+                    });
                   }
                   setState(() {
                     print(_rangeStart);
