@@ -35,8 +35,9 @@ class Notifications {
 
   //delete notifications
   Future<bool> deleteNotifications() async {
-    final response =
-        await ApiWrapper.delete('/notification/', isauthenticated: true);
+    final response = await ApiWrapper.post(
+        '/notification/clear_all_notifications/',
+        isauthenticated: true);
     if (response.statusCode == 204) {
       return true;
     } else {
