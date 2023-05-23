@@ -9,6 +9,7 @@ import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
 import 'package:nyoko/screens/profile/profile.dart';
+import 'package:nyoko/screens/reviews/review.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -298,13 +299,30 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Starting From $_startingAt',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w800,
-                      ),
+                    //future builder for getting the  starting price of the photographer
+                    FutureBuilder(
+                      future: photographerFUllProfile,
+                      builder: (context, snapshot) {
+                        if (snapshot.hasData) {
+                          return Text(
+                            'Starting from ${snapshot.data?.bookingItems?.first.price}',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          );
+                        } else {
+                          return const Text(
+                            'Starting from 0.0',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          );
+                        }
+                      },
                     ),
                     const SizedBox(height: 10),
                     FutureBuilder(
@@ -331,6 +349,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         }
                       },
                     ),
+
                     const SizedBox(height: 10),
                     //date and time picker feilds in a row
                     const Text(
@@ -632,37 +651,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                             ),
                           ),
                     const SizedBox(height: 10),
-                    const Text(
-                      'You won\'t be charged yet',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
                     //Total price calulated from start date time to enddate time in hours
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Total Price',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Text(
-                          '${_selectedPkg != null ? _selectedPkg!.price.replaceAll(RegExp('[^0-9.]'), '') * (endDateTime.difference(startDateTime).inHours) : 0}',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
                   ],
                 ),
               ),
@@ -798,21 +787,33 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       onTap: () {},
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: Container(
-                          width: double.infinity,
-                          height: 50,
-                          decoration: BoxDecoration(
-                            color: kSecondaryColor,
-                            borderRadius: BorderRadius.circular(25),
-                          ),
-                          child: const Center(
-                            child: Text(
-                              'Show all reviews',
-                              style: TextStyle(
-                                fontSize: 15,
-                                color: kAccentColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ReviewsScreen(
+                                  userId: widget.id.toString(),
+                                ),
+                              ),
+                            );
+                          },
+                          child: Container(
+                            width: double.infinity,
+                            height: 50,
+                            decoration: BoxDecoration(
+                              color: kSecondaryColor,
+                              borderRadius: BorderRadius.circular(25),
+                            ),
+                            child: Center(
+                              child: Text(
+                                'Show all reviews',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  color: kAccentColor,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),
@@ -820,13 +821,25 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       ),
                     );
                   } else {
-                    return const SizedBox();
+                    //show a message if there are no reviews
+                    return const Center(
+                      child: Text(
+                        'This photographer has no reviews yet',
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: kAccentColor,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    );
                   }
                 } else {
                   return const SizedBox();
                 }
               },
             ),
+            const SizedBox(height: 20),
           ],
         ),
       ),

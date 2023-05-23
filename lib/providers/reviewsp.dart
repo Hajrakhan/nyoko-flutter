@@ -1,15 +1,21 @@
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/raiting.dart';
-import 'package:nyoko/models/reviews.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
 
 class ReviewsProvider with ChangeNotifier {
-  final List<ReviewsModel> _reviews = [];
+  final List<Review> _reviews = [];
 
-  List<ReviewsModel> get reviews {
+  List<Review> get reviews {
     return [..._reviews];
   }
 
-  void addReview(ReviewsModel review) {
+  set reviews(List<Review> reviews) {
+    _reviews.clear();
+    _reviews.addAll(reviews);
+    notifyListeners();
+  }
+
+  void addReview(Review review) {
     _reviews.add(review);
     notifyListeners();
   }
@@ -25,9 +31,10 @@ class ReviewsProvider with ChangeNotifier {
     await BookingReviwsData.getReviewsByUserId(id!).then((value) => {
           if (value.isNotEmpty)
             {
+              reviews = value,
               for (var i = 0; i < value.length; i++)
                 {
-                  avrage += value[i].rating,
+                  avrage += double.parse(value[i].rating.toString()),
                   count += 1,
                 },
               avrage = avrage / count,

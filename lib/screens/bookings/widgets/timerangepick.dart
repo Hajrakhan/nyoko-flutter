@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/consts.dart';
 
 class TimeRangePickCustom extends StatefulWidget {
   final DateTime selectedDate;
   final List<DateTime> busyHours;
   final void Function(DateTime, DateTime) onDateRangeSelected;
 
-  const TimeRangePickCustom({super.key, 
+  const TimeRangePickCustom({
+    Key? key,
     required this.selectedDate,
     required this.busyHours,
     required this.onDateRangeSelected,
-  });
+  }) : super(key: key);
 
   @override
   _TimeRangePickCustomState createState() => _TimeRangePickCustomState();
@@ -34,14 +36,9 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
         (index) => start.add(Duration(hours: index)));
     final times =
         allTimes.where((time) => time.isAfter(now) && !_isBusy(time)).toList();
-    final rows = List<Widget>.generate(
-      times.length,
-      (index) {
-        return _buildChip(times[index]);
-      },
-    ).toList();
+    final chips = times.map<Widget>(_buildChip).toList();
 
-    return rows;
+    return chips;
   }
 
   bool _isBusy(DateTime time) {
@@ -53,14 +50,24 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    super.initState();
     _start = widget.selectedDate;
-    return SizedBox(
-      child: SingleChildScrollView(
-        scrollDirection: Axis.vertical,
+    _end = null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      // Wrap with SingleChildScrollView to enable scrolling
+      child: Container(
+        width: MediaQuery.of(context)
+            .size
+            .width, // Set a fixed width for the container
         child: Wrap(
-          spacing: 8.0,
-          runSpacing: 8.0,
+          spacing: 4.0,
+          runSpacing: 4.0,
+          alignment: WrapAlignment.start, // Align chips to the start of the row
           children: _buildChips(),
         ),
       ),
@@ -69,39 +76,39 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
 
   Widget _buildChip(DateTime time) {
     final isSelected = _start != null &&
-        _end != null &&
-        time.isAfter(_start!) &&
-        time.isBefore(_end!);
+            _end != null &&
+            time.isAfter(_start!) &&
+            time.isBefore(_end!) ||
+        _start == time;
     final isInRange = _isInRange(time);
     final label = '${time.hour.toString().padLeft(2, '0')}:00';
     final color = isSelected
-        ? Colors.blue
+        ? kSecondaryColor
         : _isBusy(time)
             ? Colors.red
-            : Colors.green;
-    final textColor = isSelected ? Colors.white : Colors.black;
-    return TextButton(
+            : kAccentColor;
+    final textColor = isSelected ? Colors.black : Colors.white;
+    return ElevatedButton(
       onPressed: isInRange
           ? () {
               setState(() {
-                //if any of busy hour _isInRange is true dont do selection
                 if (_isBusy(time)) {
                   return;
                 }
                 if (_start == null) {
                   _start = time;
-                  _end = null;
+                  _end = time.add(const Duration(hours: 1));
                 } else if (_end == null) {
                   if (_start!.isBefore(time)) {
-                    //if start date is in betwen the last hourt the like 11:20 then move the start date to 12:00
-                    _end = time;
+                    _end = time.add(const Duration(hours: 1));
                   } else {
-                    _end = _start;
+                    _end = _start!.add(const Duration(hours: 1));
                     _start = time;
                   }
                 } else {
                   _start = time;
-                  _end = null;
+                  _end =
+                      null; // Set _end to null if both start and end are already selected
                 }
               });
               if (_start != null && _end != null) {
@@ -111,11 +118,18 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
           : null,
       style: ButtonStyle(
         backgroundColor: MaterialStateProperty.all(color),
-        shape: MaterialStateProperty.all(const StadiumBorder()),
+        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10.0),
+          ),
+        ),
       ),
-      child: Text(
-        label,
-        style: TextStyle(color: textColor),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 0.0),
+        child: Text(
+          label,
+          style: TextStyle(color: textColor),
+        ),
       ),
     );
   }

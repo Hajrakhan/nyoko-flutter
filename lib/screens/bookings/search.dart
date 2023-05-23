@@ -7,6 +7,7 @@ import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
+import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
@@ -139,25 +140,44 @@ class _SearcedScreenState extends State<SearcedScreen> {
                   GestureDetector(
                     onTap: () {
                       //  range picker
-                      showCustomDateRangePicker(
-                        context,
-                        dismissible: true,
-                        maximumDate:
-                            DateTime.now().add(const Duration(days: 30)),
-                        minimumDate: DateTime.now(),
-                        onApplyClick: (start, end) {
-                          setState(() {
-                            startDate = start;
-                            endDate = end;
-                          });
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AlertDialog(
+                            backgroundColor: kPrimaryColor,
+                            title: const Text('Select Date'),
+                            content: SizedBox(
+                              height: 200,
+                              child: TimeRangePickCustom(
+                                selectedDate: DateTime.now(),
+                                busyHours: [],
+                                onDateRangeSelected: (start, end) {
+                                  setState(() {
+                                    startDate = start;
+                                    endDate = end;
+                                  });
+                                },
+                              ),
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pop(context);
+                                },
+                                child: const Text(
+                                  'Confirm',
+                                  style: TextStyle(
+                                    color: kAccentColor,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
                         },
-                        onCancelClick: () {},
-                        backgroundColor: kSecondaryColor,
-                        primaryColor: kPrimaryColor,
                       );
                     },
                     child: Text(
-                      '${startDate?.month}/${startDate?.day}/${startDate?.year} - ${endDate?.month}/${endDate?.day}/${endDate?.year}',
+                      '${startDate?.hour}:${startDate?.minute} - ${endDate?.hour}:${endDate?.minute}',
                       style: TextStyle(
                           color: kSecondaryColor.withOpacity(0.5),
                           fontSize: 14,
