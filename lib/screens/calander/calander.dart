@@ -110,29 +110,37 @@ class _CalanderScreenState extends State<CalanderScreen> {
                 onRangeSelected: (start, end, focusedDay) async {
                   //select time if range is selected
                   if (start != null && end == null) {
-                    await showDatePicker(
+                    await showTimePicker(
                       context: context,
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime.now(),
-                      lastDate: DateTime(2022),
+                      initialTime: TimeOfDay.now(),
                     ).then((value) {
                       if (value != null) {
                         setState(() {
-                          _rangeStart = value;
+                          _rangeStart = DateTime(
+                            start.year,
+                            start.month,
+                            start.day,
+                            value.hour,
+                            value.minute,
+                          );
                         });
                       }
                     });
                   }
                   if (end != null && start != null) {
-                    await showDatePicker(
+                    await showTimePicker(
                       context: context,
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime.now(),
-                      lastDate: DateTime(2022),
+                      initialTime: TimeOfDay.now(),
                     ).then((value) {
                       if (value != null) {
                         setState(() {
-                          _rangeEnd = value;
+                          _rangeEnd = DateTime(
+                            end!.year,
+                            end.month,
+                            end.day,
+                            value.hour,
+                            value.minute,
+                          );
                         });
                         showDialog(
                             context: context,

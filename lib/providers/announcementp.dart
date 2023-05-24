@@ -1,10 +1,22 @@
+import 'dart:ffi';
+
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/announcements.dart';
 import 'package:nyoko/models/announcement.dart';
 
 class AnoouncementP with ChangeNotifier {
+  bool _loading = false;
   List<AnnouncementModel> _announcements = [];
   List<AnnouncementModel> get announcements => _announcements;
+
+  bool get loading => _loading;
+  get length => _announcements.length;
+  get isEmpty => _announcements.isEmpty;
+  get isNotEmpty => _announcements.isNotEmpty;
+  get first => _announcements.first;
+  get last => _announcements.last;
+  get reversed => _announcements.reversed;
+  get single => _announcements.single;
 
   void addAnnouncement(AnnouncementModel announcement) {
     _announcements.add(announcement);
@@ -50,8 +62,10 @@ class AnoouncementP with ChangeNotifier {
   }
   Future<void> fetchAnnouncements(
       {required int offset, required int limit}) async {
+    _loading = true;
     final announcements =
         await AnnouncementsData.getAnnouncements(offset: offset, limit: limit);
     setAnnouncements(announcements);
+    _loading = false;
   }
 }

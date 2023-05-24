@@ -152,7 +152,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   ),
                 ),
               if (!isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Dilivered')
+                      widget.booking!.bookingStatus?.name == 'Dilivered' ||
+                  widget.booking!.bookingStatus?.name == 'Completed')
                 Consumer<PhotoVaultP>(
                   builder: (context, PhotoVaultP photovault, child) {
                     if (photovault.deliverables.isEmpty) {
@@ -203,12 +204,15 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               borderRadius: BorderRadius.circular(10),
                               color: kAccentColor,
                             ),
-                            child: const Column(
+                            child: Column(
                               children: [
                                 Icon(Icons.upload_file,
                                     color: kSecondaryColor, size: 30),
                                 SizedBox(height: 10),
-                                Text('Upload Photos',
+                                Text(
+                                    !isPhotographer
+                                        ? 'View Photos'
+                                        : 'Upload Photos',
                                     style: TextStyle(
                                       fontFamily: kFontFamily,
                                       fontSize: 16,
@@ -575,6 +579,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     });
                   },
                 ),
+
               const SizedBox(height: 10),
               //show a box with the current status of the booking and what to do next
               Container(

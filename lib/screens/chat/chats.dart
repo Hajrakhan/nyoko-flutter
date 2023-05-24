@@ -1,5 +1,6 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/announcementp.dart';
@@ -391,6 +392,12 @@ class NotificationsScreen extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Consumer<AnoouncementP>(
                 builder: (context, AnoouncementP announcement, child) {
+                  if (announcement.loading) {
+                    return const Center(
+                        child: SpinKitCircle(
+                      color: kSecondaryColor,
+                    ));
+                  }
                   return ListView.builder(
                     itemCount: announcement.announcements.length,
                     itemBuilder: (context, index) {
