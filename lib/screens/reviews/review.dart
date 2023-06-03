@@ -50,21 +50,19 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(height: 10),
                         Text(
-                          "Avrage rating: $avrage",
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          "Reviews",
+                          style: Theme.of(context).textTheme.headline1,
                         ),
                         SizedBox(height: 10),
                         Text(
-                          "Total reviews: $count",
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          "Average: $avrage",
+                          style: Theme.of(context).textTheme.headline2,
+                        ),
+                        SizedBox(height: 10),
+                        Text(
+                          "Total: $count",
+                          style: Theme.of(context).textTheme.headline2,
                         ),
                       ],
                     ),

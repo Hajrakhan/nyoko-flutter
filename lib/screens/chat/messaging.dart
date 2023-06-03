@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/chat.dart';
@@ -85,7 +86,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
         body: Container(
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.all(8),
           color: kBackgroundColor,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -174,15 +175,16 @@ class _MessagingScreenState extends State<MessagingScreen> {
                 ),
               ),
               Container(
-                color: Colors.black,
+                decoration: const BoxDecoration(
+                  color: kInputFieldColor,
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(10),
+                  ),
+                ),
                 child: Row(
                   children: [
-                    IconButton(
-                      icon: const Icon(
-                        Icons.attach_file,
-                        color: Colors.white,
-                      ),
-                      onPressed: () {},
+                    const SizedBox(
+                      width: 20,
                     ),
                     Expanded(
                       flex: 1,
@@ -190,17 +192,18 @@ class _MessagingScreenState extends State<MessagingScreen> {
                         controller: _messageController,
                         readOnly: isLoading,
                         autofocus: false,
+                        maxLines: 3,
+                        minLines: 1,
+                        maxLength: 1000,
                         //send on enter
                         onFieldSubmitted: (value) {
                           //dont close keyboard
-
                           Message message = Message(
                             message: _messageController.text,
                             seen: false,
                             chatId: widget.chatId,
                             seenByUser: false,
                           );
-
                           _messageController.clear();
                           Provider.of<ChatProvider>(context, listen: false)
                               .sendMessage(message);
@@ -211,7 +214,15 @@ class _MessagingScreenState extends State<MessagingScreen> {
                           hintStyle: TextStyle(color: Colors.white),
                           //border radius
                           border: InputBorder.none,
+                          //counter text
+                          counterText: '',
                         ),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return 'Please enter a message';
+                          }
+                          return null;
+                        },
                       ),
                     ),
                     IconButton(
@@ -231,6 +242,9 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     ),
                   ],
                 ),
+              ),
+              const SizedBox(
+                height: 20,
               ),
             ],
           ),

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:web_socket_channel/io.dart';
@@ -36,8 +37,9 @@ class Notifications {
   //delete notifications
   Future<bool> deleteNotifications() async {
     final response = await ApiWrapper.post(
-        '/notification/clear_all_notifications/',
+        '/notification/clear_notification_history/',
         isauthenticated: true);
+    debugPrint(response.statusCode.toString());
     if (response.statusCode == 204) {
       return true;
     } else {

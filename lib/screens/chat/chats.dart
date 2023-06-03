@@ -268,97 +268,97 @@ class NotificationsScreen extends StatelessWidget {
               builder: (context, NotificationProvider notification, child) {
                 return Column(
                   children: [
-                    //mark all as read icon
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(6),
-                          margin: const EdgeInsets.symmetric(horizontal: 20),
-                          alignment: Alignment.centerRight,
-                          //glass effect
-                          decoration: BoxDecoration(
-                            color: kInputFieldColor,
-                            borderRadius: BorderRadius.circular(10),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.green.withOpacity(0.2),
-                              ),
-                            ],
-                          ),
-                          child: GestureDetector(
-                            onTap: () {
-                              Provider.of<NotificationProvider>(context,
-                                      listen: false)
-                                  .markAllAsRead();
-                            },
-                            child: const Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  'Read all',
-                                  style: TextStyle(
-                                    color: kTextColor,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                SizedBox(
-                                  width: 10,
-                                ),
-                                Icon(
-                                  Icons.check_circle,
-                                  color: kSecondaryColor,
+                    if (notification.notifications.isNotEmpty)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(6),
+                            margin: const EdgeInsets.symmetric(horizontal: 20),
+                            alignment: Alignment.centerRight,
+                            //glass effect
+                            decoration: BoxDecoration(
+                              color: kInputFieldColor,
+                              borderRadius: BorderRadius.circular(10),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.green.withOpacity(0.2),
                                 ),
                               ],
                             ),
+                            child: GestureDetector(
+                              onTap: () {
+                                Provider.of<NotificationProvider>(context,
+                                        listen: false)
+                                    .markAllAsRead();
+                              },
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    'Read all',
+                                    style: TextStyle(
+                                      color: kTextColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  Icon(
+                                    Icons.check_circle,
+                                    color: kSecondaryColor,
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
 
-                        //delete all icon same as mark all as read
-                        Container(
-                          padding: const EdgeInsets.all(6),
-                          margin: const EdgeInsets.symmetric(horizontal: 20),
-                          alignment: Alignment.centerRight,
-                          decoration: BoxDecoration(
-                            color: kInputFieldColor,
-                            borderRadius: BorderRadius.circular(10),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.red.withOpacity(0.2),
-                              ),
-                            ],
-                          ),
-                          child: GestureDetector(
-                            onTap: () {
-                              Provider.of<NotificationProvider>(context,
-                                      listen: false)
-                                  .deleteNotifications();
-                            },
-                            child: const Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  'Delete all',
-                                  style: TextStyle(
-                                    color: kTextColor,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                SizedBox(
-                                  width: 10,
-                                ),
-                                Icon(
-                                  Icons.delete,
-                                  color: kSecondaryColor,
+                          //delete all icon same as mark all as read
+                          Container(
+                            padding: const EdgeInsets.all(6),
+                            margin: const EdgeInsets.symmetric(horizontal: 20),
+                            alignment: Alignment.centerRight,
+                            decoration: BoxDecoration(
+                              color: kInputFieldColor,
+                              borderRadius: BorderRadius.circular(10),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.red.withOpacity(0.2),
                                 ),
                               ],
                             ),
+                            child: GestureDetector(
+                              onTap: () {
+                                Provider.of<NotificationProvider>(context,
+                                        listen: false)
+                                    .deleteNotifications();
+                              },
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    'Delete all',
+                                    style: TextStyle(
+                                      color: kTextColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  Icon(
+                                    Icons.delete,
+                                    color: kSecondaryColor,
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
+                        ],
+                      ),
                     const SizedBox(
                       height: 10,
                     ),
@@ -366,17 +366,68 @@ class NotificationsScreen extends StatelessWidget {
                     Consumer<NotificationProvider>(
                       builder:
                           (context, NotificationProvider notification, child) {
-                        return Expanded(
-                          flex: 1,
-                          child: ListView.builder(
-                            itemCount: notification.notifications.length,
-                            itemBuilder: (context, index) {
-                              return NotificationTile(
-                                  notification:
-                                      notification.notifications[index]);
-                            },
-                          ),
-                        );
+                        if (notification.notifications.isEmpty) {
+                          return Center(
+                            child: Container(
+                              width: 300,
+                              height: 200,
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: kInputFieldColor,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: const Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.notifications_off,
+                                    size: 50,
+                                    color: kSecondaryColor,
+                                  ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  Text(
+                                    'No new notifications yet',
+                                    style: TextStyle(
+                                      color: kTextColor,
+                                      fontSize: 20,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  Text(
+                                    'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
+                                    style: TextStyle(
+                                      color: kTextColor,
+                                      fontFamily: kFontFamily,
+                                      fontSize: 16,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        } else {
+                          return Expanded(
+                            flex: 1,
+                            child: ListView.builder(
+                              itemCount: notification.notifications.length,
+                              itemBuilder: (context, index) {
+                                return NotificationTile(
+                                    notification:
+                                        notification.notifications[index]);
+                              },
+                            ),
+                          );
+                        }
                       },
                     ),
                   ],

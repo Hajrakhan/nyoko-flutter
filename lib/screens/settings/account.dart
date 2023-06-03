@@ -55,20 +55,6 @@ class AccountScreen extends StatelessWidget {
                 thickness: 1,
               ),
               settingTile(
-                  title: 'Storage',
-                  icon: const Icon(
-                    Icons.storage_outlined,
-                    color: Colors.white,
-                  ),
-                  onTap: () {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: const StorageScreen(), withNavBar: true);
-                  }),
-              const Divider(
-                color: Colors.white,
-                thickness: 1,
-              ),
-              settingTile(
                   title: 'Payment Methods',
                   icon: const Icon(
                     Icons.payment_outlined,

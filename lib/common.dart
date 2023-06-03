@@ -5,44 +5,46 @@ import 'package:nyoko/Utils/api.dart';
 import 'package:localstorage/localstorage.dart';
 
 //refresh the token
-Future<void> refreshToken() async {
+Future<int> refreshToken() async {
   final LocalStorage storage = LocalStorage('nyoko');
   final token = storage.getItem('refreshToken');
   if (token != null) {
     final response = await ApiWrapper.post(
-      '/auth/refresh',
+      '/auth/jwt/refresh',
       headers: {'Content-Type': 'application'},
       body: {'token': token},
     );
     if (response.statusCode == 200) {
       final data = response.body;
       storage.setItem('token', data);
+      return 200;
     } else {
-      throw Exception('Failed to refresh token');
+      return response.statusCode;
     }
   } else {
-    throw Exception('No token found');
+    return 401;
   }
 }
 
 //verify the token
-Future<void> verifyToken() async {
+Future<int> verifyToken() async {
   final LocalStorage storage = LocalStorage('nyoko');
   final token = storage.getItem('token');
   if (token != null) {
     final response = await ApiWrapper.post(
-      '/auth/verify',
+      '/auth/jwt/verify',
       headers: {'Content-Type': 'application'},
       body: {'token': token},
     );
     if (response.statusCode == 200) {
       final data = response.body;
       storage.setItem('token', data);
+      return 200;
     } else {
-      throw Exception('Failed to verify token');
+      return response.statusCode;
     }
   } else {
-    throw Exception('No token found');
+    return 401;
   }
 }
 

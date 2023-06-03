@@ -31,6 +31,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   TextEditingController passwordController = TextEditingController();
   RegExp email = RegExp(kEmailRegEx);
   RegExp password = RegExp(kPasswordRegEx);
+  bool showPassword = false;
   bool privacy = false;
   bool loading = false;
   bool iserror = false;
@@ -228,6 +229,38 @@ class _SignUpScreenState extends State<SignUpScreen> {
               const SizedBox(
                 height: 20,
               ),
+              isemailerror
+                  ? inputCustom(
+                      hint: 'Email',
+                      controller: emailController,
+                      obscureText: false,
+                      errorText: 'Please enter a valid email',
+                      keyboardType: TextInputType.emailAddress,
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter your email';
+                        }
+                        return null;
+                      },
+                    )
+                  : inputCustom(
+                      hint: 'Email',
+                      controller: emailController,
+                      obscureText: false,
+                      keyboardType: TextInputType.emailAddress,
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter your email';
+                        }
+                        return null;
+                      },
+                    ),
+
+              const SizedBox(
+                height: 20,
+              ),
+              //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
+
               isusernameerror
                   ? inputCustom(
                       hint: 'Username',
@@ -257,32 +290,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
               const SizedBox(
                 height: 20,
               ),
-              isemailerror
-                  ? inputCustom(
-                      hint: 'Email',
-                      controller: emailController,
-                      obscureText: false,
-                      errorText: 'Please enter a valid email',
-                      keyboardType: TextInputType.emailAddress,
-                      validator: (value) {
-                        if (value!.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        return null;
-                      },
-                    )
-                  : inputCustom(
-                      hint: 'Email',
-                      controller: emailController,
-                      obscureText: false,
-                      keyboardType: TextInputType.emailAddress,
-                      validator: (value) {
-                        if (value!.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        return null;
-                      },
-                    ),
+              Text(
+                'Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.',
+                style: TextStyle(
+                  color: Colors.grey,
+                  fontSize: 12,
+                ),
+              ),
               const SizedBox(
                 height: 20,
               ),
@@ -290,7 +304,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ? inputCustom(
                       hint: 'Password',
                       controller: passwordController,
-                      obscureText: true,
+                      obscureText: showPassword,
+                      trailingIcon: IconButton(
+                        onPressed: () {
+                          setState(() {
+                            showPassword = !showPassword;
+                          });
+                        },
+                        icon: Icon(
+                          Icons.remove_red_eye,
+                          color: Colors.grey,
+                        ),
+                      ),
                       errorText:
                           'use uppercase,lowercase,numbers and special character',
                       keyboardType: TextInputType.visiblePassword,
@@ -304,7 +329,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   : inputCustom(
                       hint: 'Password',
                       controller: passwordController,
-                      obscureText: true,
+                      obscureText: showPassword,
+                      trailingIcon: IconButton(
+                        onPressed: () {
+                          setState(() {
+                            showPassword = !showPassword;
+                          });
+                        },
+                        icon: Icon(
+                          Icons.remove_red_eye,
+                          color: Colors.grey,
+                          size: 20,
+                        ),
+                      ),
                       keyboardType: TextInputType.visiblePassword,
                       validator: (value) {
                         if (value!.isEmpty) {
@@ -315,6 +352,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
               const SizedBox(
                 height: 10,
+              ),
+
+              //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
+              Text(
+                "note: Password should consist of at least 8 characters, including at least one lower case, one upper case, one numeric digit one special character.",
+                style: TextStyle(
+                  color: Colors.grey,
+                  fontSize: 12,
+                ),
+              ),
+              const SizedBox(
+                height: 20,
               ),
               Row(
                 children: [

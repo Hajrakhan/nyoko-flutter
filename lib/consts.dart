@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const Color kPrimaryColor = Color.fromARGB(255, 43, 43, 43);
 const Color kSecondaryColor = Color(0xFFFFFFFF);
 const Color kHighlightColor = Color(0xFF717AFF);
-const Color kBackgroundColor = Color(0xFF131313);
+const Color kBackgroundColor = Color.fromARGB(255, 0, 0, 0);
 const Color kBottonBarBackgroundColor = Color(0xFF282828);
 const Color kAccentColor = Color(0xFF515151);
 const Color kInputFieldColor = Color(0x2EFFFFFF);
@@ -17,7 +17,6 @@ const String kFontFamily = 'notoSans';
 //regEx
 const String kEmailRegEx = r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$';
 const String kPasswordRegEx = r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$';
-
 // text styles
 const TextStyle kTitleTextStyle = TextStyle(
   fontFamily: kFontFamily,

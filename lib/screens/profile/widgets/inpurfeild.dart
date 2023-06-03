@@ -7,6 +7,7 @@ Widget inputFeild({
   String? errorText,
   int? maxLines,
   bool? enabled,
+  BuildContext? context,
   required TextEditingController controller,
   required TextInputType inputType,
   required bool obscureText,
@@ -21,6 +22,9 @@ Widget inputFeild({
     keyboardType: inputType,
     validator: (value) => validator(value!),
     autofocus: false,
+    onFieldSubmitted: (value) {
+      FocusScope.of(context!).nextFocus();
+    },
     enableSuggestions: true,
     cursorColor: kSecondaryColor,
     textInputAction: TextInputAction.next,

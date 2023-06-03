@@ -130,6 +130,22 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                                   setState(() {
                                     _isLoading = false;
                                   });
+                                  showDialog(
+                                    context: context,
+                                    builder: (context) => AlertDialog(
+                                      title: const Text('Success'),
+                                      content: const Text(
+                                          'Currency Updated Successfully'),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: const Text('OK'),
+                                        ),
+                                      ],
+                                    ),
+                                  );
                                 });
                               }
                             }),

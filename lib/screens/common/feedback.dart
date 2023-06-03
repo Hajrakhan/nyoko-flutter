@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/feedback.dart';
+import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/common_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/checkbox.dart';
@@ -37,9 +39,22 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    bool isLogedin = Provider.of<Authentication>(context).isAuth;
+    if (isLogedin) {
+      isPhotographer = Provider.of<ProfileP>(context).isPhotographer();
+      setState(() {
+        is_loading = false;
+        isPhotographer = isPhotographer;
+      });
+    }
+    if (!isLogedin) {
+      Navigator.of(context).pushReplacementNamed(LoginScreen.routeName);
+    }
+    super.didChangeDependencies();
+  }
+
   Widget build(BuildContext context) {
-    bool isPhotographerbar =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
@@ -192,9 +207,10 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                           kSecondaryColor,
                                                       content: Text(
                                                           'Something went wrong please try again $value',
-                                                          style: const TextStyle(
-                                                              color: Colors
-                                                                  .black)),
+                                                          style:
+                                                              const TextStyle(
+                                                                  color: Colors
+                                                                      .black)),
                                                     ),
                                                   )
                                                 }

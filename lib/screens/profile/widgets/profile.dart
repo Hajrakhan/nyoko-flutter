@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/screens/profile/widgets/discription.dart';
@@ -18,6 +19,8 @@ class ProfileShow extends StatelessWidget {
             future: profile,
             builder: (context, snapshot) {
               if (snapshot.hasData) {
+                String profileUrl =
+                    "https://www.nyoko.com/${snapshot.data!.username}";
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,9 +109,26 @@ class ProfileShow extends StatelessWidget {
                     const SizedBox(
                       height: 10,
                     ),
-                    discriptionP(
-                        title:
-                            'https://www.nyoko.com/${snapshot.data!.username}'),
+                    Row(
+                      children: [
+                        discriptionP(title: profileUrl),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        IconButton(
+                            onPressed: () {
+                              Clipboard.setData(
+                                  ClipboardData(text: profileUrl));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                      content: Text('Copied to Clipboard')));
+                            },
+                            icon: Icon(
+                              Icons.copy,
+                              color: Colors.grey,
+                            ))
+                      ],
+                    ),
                     const SizedBox(
                       height: 20,
                     ),

@@ -28,23 +28,26 @@ Widget priceFeildPkg({
     style: kInputFieldTextStyle,
     decoration: InputDecoration(
       //background color of the text field
-      suffixIcon: Container(
-        width: 60,
-        height: 60,
-        decoration: const BoxDecoration(
-          color: kInputFieldColor,
-          borderRadius: BorderRadius.only(
-            bottomRight: Radius.circular(16),
-            topRight: Radius.circular(16),
+      suffixIcon: GestureDetector(
+        onTap: () {},
+        child: Container(
+          width: 60,
+          height: 60,
+          decoration: const BoxDecoration(
+            color: kInputFieldColor,
+            borderRadius: BorderRadius.only(
+              bottomRight: Radius.circular(16),
+              topRight: Radius.circular(16),
+            ),
           ),
-        ),
-        child: Center(
-          child: Text(
-            currency,
-            style: kInputFieldTextStyle.copyWith(
-              color: kSecondaryColor,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+          child: Center(
+            child: Text(
+              currency,
+              style: kInputFieldTextStyle.copyWith(
+                color: kSecondaryColor,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ),
