@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/consts.dart';
+import 'package:nyoko/widgets/topbar.dart';
 
 class ViewPackage extends StatefulWidget {
   const ViewPackage({super.key});
@@ -13,7 +15,12 @@ class _ViewPackageState extends State<ViewPackage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('View Package'),
+        backgroundColor: kBackgroundColor,
+        elevation: 0,
+        title: TopBar(
+          title: 'NYOKO',
+          logedIn: false,
+        ),
       ),
       body: Center(
         child: Text('View Package'),

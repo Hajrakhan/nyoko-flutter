@@ -155,6 +155,58 @@ class MyApp extends StatelessWidget {
           useMaterial3: false,
           visualDensity: VisualDensity.adaptivePlatformDensity,
           primaryColor: kPrimaryColor,
+          timePickerTheme: TimePickerThemeData(
+            backgroundColor: kPrimaryColor,
+            dialHandColor: kPrimaryColor,
+            dialTextColor: kSecondaryColor,
+            entryModeIconColor: kSecondaryColor,
+            hourMinuteTextColor: kAccentColor,
+            dayPeriodTextColor: kAccentColor,
+            hourMinuteColor: kSecondaryColor,
+            dayPeriodColor: kSecondaryColor,
+            cancelButtonStyle: ButtonStyle(
+              backgroundColor: MaterialStateProperty.all(kAccentColor),
+              foregroundColor: MaterialStateProperty.all(kPrimaryColor),
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+            dialBackgroundColor: kAccentColor,
+            dayPeriodBorderSide: BorderSide(color: kAccentColor, width: 1),
+          ),
+          datePickerTheme: DatePickerThemeData(
+            backgroundColor: kPrimaryColor,
+            todayBorder: BorderSide(color: kPrimaryColor, width: 1),
+            headerBackgroundColor: Colors.black,
+            headerForegroundColor: kSecondaryColor,
+            elevation: 20,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+            weekdayStyle: TextStyle(
+              color: kSecondaryColor,
+              fontWeight: FontWeight.w500,
+              fontFamily: kFontFamily,
+            ),
+            headerHeadlineStyle: Theme.of(context)
+                .textTheme
+                .apply(bodyColor: kTextColor)
+                .titleLarge,
+            headerHelpStyle: TextStyle(color: kSecondaryColor),
+            dayStyle: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w500,
+              fontFamily: kFontFamily,
+            ),
+            todayForegroundColor: MaterialStateProperty.all(kPrimaryColor),
+            todayBackgroundColor: MaterialStateProperty.all(kSecondaryColor),
+            yearStyle: const TextStyle(
+              color: kSecondaryColor,
+              fontWeight: FontWeight.w500,
+              fontFamily: kFontFamily,
+            ),
+            dayForegroundColor: MaterialStateProperty.all(kSecondaryColor),
+          ),
           dialogTheme: DialogTheme(
             backgroundColor: kSecondaryColor,
             elevation: 10,

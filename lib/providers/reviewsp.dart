@@ -44,4 +44,13 @@ class ReviewsProvider with ChangeNotifier {
     avrage = double.parse(avrage.toStringAsFixed(2));
     return [avrage, count];
   }
+
+  //booking reviews
+  Future<List<Review>> fetchReviewsByBookingId(int id) async {
+    List<Review> reviews = [];
+    await BookingReviwsData.getReviewsByBookingId(id).then((value) => {
+          if (value.isNotEmpty) {reviews = value}
+        });
+    return reviews;
+  }
 }

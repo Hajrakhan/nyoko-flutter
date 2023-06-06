@@ -2,11 +2,13 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import "package:flutter/material.dart";
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/photovault/files.dart';
 import 'package:nyoko/widgets/photoshoots/halfbutton.dart';
@@ -30,6 +32,7 @@ class PhotoshootDetailsScreen extends StatefulWidget {
 }
 
 class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
+  TextEditingController _reviewController = TextEditingController();
   @override
   // void initState() {
   //   super.initState();
@@ -51,6 +54,11 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   //       IsolateNameServer.lookupPortByName('downloader_send_port')!;
   //   send.send([id, status, progress]);
   // }
+  //dispose the controller
+  void dispose() {
+    _reviewController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -679,6 +687,187 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 buttonCustom(
                   title: 'Completed',
                   onPressed: () {},
+                ),
+
+              const SizedBox(height: 10),
+              if (widget.booking!.bookingStatus?.name == 'Completed')
+                Consumer<ReviewsProvider>(
+                  builder: (context, ReviewsProvider reviewsp, child) {
+                    return FutureBuilder(
+                      future:
+                          reviewsp.fetchReviewsByBookingId(widget.bookingId),
+                      builder: (context, snapshot) {
+                        if (snapshot.hasData) {
+                          if (snapshot.data!.isEmpty) {
+                            int? rating;
+
+                            return Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: kPrimaryColor,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              padding: const EdgeInsets.all(10),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  //ask user to review the photoshoot
+                                  const Text(
+                                    'Review the photoshoot',
+                                    style: TextStyle(
+                                      fontFamily: kFontFamily,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  RatingBar.builder(
+                                    initialRating: 0,
+                                    minRating: 1,
+                                    direction: Axis.horizontal,
+                                    allowHalfRating: true,
+                                    itemCount: 5,
+                                    itemSize: 30,
+                                    unratedColor: kAccentColor,
+                                    itemPadding: const EdgeInsets.symmetric(
+                                        horizontal: 4.0),
+                                    itemBuilder: (context, _) => const Icon(
+                                      Icons.star,
+                                      color: Colors.amber,
+                                    ),
+                                    onRatingUpdate: (rating) {
+                                      setState(() {
+                                        rating = rating;
+                                      });
+                                    },
+                                  ),
+                                  const SizedBox(height: 10),
+                                  TextFormField(
+                                    controller: _reviewController,
+                                    cursorColor: kSecondaryColor,
+                                    decoration: InputDecoration(
+                                      hintText: 'Write your review here',
+                                      hintStyle: const TextStyle(
+                                        fontFamily: kFontFamily,
+                                        fontSize: 16,
+                                        color: kSecondaryColor,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(10),
+                                        borderSide: const BorderSide(
+                                          color: kSecondaryColor,
+                                        ),
+                                      ),
+                                    ),
+                                    maxLines: 5,
+                                    minLines: 3,
+                                  ),
+                                  const SizedBox(height: 10),
+                                  buttonCustom(
+                                    title: 'Submit',
+                                    onPressed: () {},
+                                  ),
+
+                                  //
+                                ],
+                              ),
+                            );
+                          } else {
+                            //show the reviews
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: kPrimaryColor,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              padding: const EdgeInsets.all(10),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    'Reviews',
+                                    style: TextStyle(
+                                      fontFamily: kFontFamily,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  ListView.builder(
+                                    shrinkWrap: true,
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    itemCount: snapshot.data!.length,
+                                    itemBuilder: (context, index) {
+                                      return Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                'test',
+                                                style: const TextStyle(
+                                                  fontFamily: kFontFamily,
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                              RatingBar.builder(
+                                                initialRating: snapshot
+                                                        .data![index].rating
+                                                        ?.toDouble() ??
+                                                    0,
+                                                minRating: 1,
+                                                direction: Axis.horizontal,
+                                                allowHalfRating: true,
+                                                itemCount: 5,
+                                                itemSize: 20,
+                                                itemPadding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 4.0),
+                                                itemBuilder: (context, _) =>
+                                                    const Icon(
+                                                  Icons.star,
+                                                  color: Colors.amber,
+                                                ),
+                                                onRatingUpdate: (rating) {
+                                                  print(rating);
+                                                },
+                                              ),
+                                            ],
+                                          ),
+                                          const SizedBox(height: 10),
+                                          Text(
+                                            '${snapshot.data![index].review}',
+                                            style: const TextStyle(
+                                              fontFamily: kFontFamily,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 10),
+                                        ],
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
+                            );
+                          }
+                        } else {
+                          return const Center(
+                              child: CircularProgressIndicator());
+                        }
+                      },
+                    );
+                  },
                 ),
               const SizedBox(height: 10),
               //booking details card
