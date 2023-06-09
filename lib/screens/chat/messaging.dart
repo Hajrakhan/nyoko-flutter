@@ -5,6 +5,7 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/chat.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/chat/widgets/message.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -57,28 +58,38 @@ class _MessagingScreenState extends State<MessagingScreen> {
           excludeHeaderSemantics: true,
           title:
               Consumer<ChatProvider>(builder: (context, ChatProvider chat, _) {
-            return Row(
-              children: [
-                widget.avatar != null && widget.avatar != ''
-                    ? CircleAvatar(
-                        radius: 20,
-                        backgroundImage: NetworkImage(widget.avatar!),
-                      )
-                    : const Icon(
-                        Icons.person,
-                        size: 40,
-                      ),
-                const SizedBox(
-                  width: 10,
-                ),
-                Text(
-                  widget.name ?? 'Chat',
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+            return GestureDetector(
+              onTap: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => PhotographerProfile(
+                              id: 0,
+                            )));
+              },
+              child: Row(
+                children: [
+                  widget.avatar != null && widget.avatar != ''
+                      ? CircleAvatar(
+                          radius: 20,
+                          backgroundImage: NetworkImage(widget.avatar!),
+                        )
+                      : const Icon(
+                          Icons.person,
+                          size: 40,
+                        ),
+                  const SizedBox(
+                    width: 10,
                   ),
-                ),
-              ],
+                  Text(
+                    widget.name ?? 'Chat',
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
             );
           }),
           elevation: 10,

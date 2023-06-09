@@ -304,19 +304,19 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                             return null;
                           },
                         ),
-                        const SizedBox(height: 20),
-                        inputFeildCommon(
-                          hintText: 'Avrage Duration',
-                          controller: _durationController,
-                          inputType: TextInputType.number,
-                          obscureText: false,
-                          validator: (value) {
-                            if (value.isEmpty) {
-                              return 'Please enter a duration';
-                            }
-                            return null;
-                          },
-                        ),
+                        // const SizedBox(height: 20),
+                        // inputFeildCommon(
+                        //   hintText: 'Avrage Duration',
+                        //   controller: _durationController,
+                        //   inputType: TextInputType.number,
+                        //   obscureText: false,
+                        //   validator: (value) {
+                        //     if (value.isEmpty) {
+                        //       return 'Please enter a duration';
+                        //     }
+                        //     return null;
+                        //   },
+                        // ),
                         const SizedBox(height: 20),
                         inputFeildCommon(
                           hintText: 'Description',
@@ -452,50 +452,6 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                               .toList(),
                         ),
                         const SizedBox(height: 20),
-                        //checkbox foe getting location
-                        Row(
-                          children: [
-                            Checkbox(
-                              value: _location,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              side: const BorderSide(color: kSecondaryColor),
-                              activeColor: kSecondaryColor,
-                              checkColor: kPrimaryColor,
-                              onChanged: (value) async {
-                                //ask for location permission
-                                serviceEnabled =
-                                    await Geolocator.isLocationServiceEnabled();
-                                if (!serviceEnabled) {
-                                  await Geolocator.openLocationSettings();
-                                  return Future.error(
-                                      'Location services are disabled.');
-                                }
-                                permission = await Geolocator.checkPermission();
-                                if (permission == LocationPermission.denied) {
-                                  permission =
-                                      await Geolocator.requestPermission();
-                                  if (permission ==
-                                      LocationPermission.deniedForever) {
-                                    return Future.error(
-                                        'Location permissions are permantly denied, we cannot request permissions.');
-                                  }
-                                  if (permission == LocationPermission.denied) {
-                                    return Future.error(
-                                        'Location permissions are denied');
-                                  }
-                                }
-                                //get the location
-                                final position =
-                                    await Geolocator.getCurrentPosition(
-                                        desiredAccuracy: LocationAccuracy.low);
-                              },
-                            ),
-                            const Text('Enable Location'),
-                          ],
-                        ),
-                        const SizedBox(height: 20),
                         //button to  submit the form
                         buttonCustom(
                             title: 'Submit',
@@ -504,6 +460,9 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                 _isLoading = true;
                               });
                               if (_formKey.currentState!.validate()) {
+                                _durationController.text.isEmpty
+                                    ? _durationController.text = '60'
+                                    : _durationController.text;
                                 CreateBookingItem bookingItem =
                                     CreateBookingItem(
                                   name: _titleController.text,

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const Color kPrimaryColor = Color.fromARGB(255, 43, 43, 43);
 const Color kSecondaryColor = Color(0xFFFFFFFF);
 const Color kHighlightColor = Color(0xFF717AFF);
-const Color kBackgroundColor = Color.fromARGB(255, 0, 0, 0);
+const Color kBackgroundColor = Color.fromARGB(255, 26, 26, 26);
 const Color kBottonBarBackgroundColor = Color(0xFF282828);
 const Color kAccentColor = Color(0xFF515151);
 const Color kInputFieldColor = Color(0x2EFFFFFF);

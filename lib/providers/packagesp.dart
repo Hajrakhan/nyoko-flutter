@@ -7,7 +7,7 @@ class PackageProvider with ChangeNotifier {
   List<PackageModel> _packages = [];
   bool getIsLoading = false;
   List<PackageModel> get packages => _packages;
-
+  get isloading => getIsLoading;
   set packages(List<PackageModel> value) {
     _packages = value;
     notifyListeners();
@@ -17,6 +17,7 @@ class PackageProvider with ChangeNotifier {
     getIsLoading = true;
     packages = await Bookings().getMyPackages();
     getIsLoading = false;
+    notifyListeners();
   }
 
   //get all catagories

@@ -65,7 +65,7 @@ class _PackagesScreenState extends State<PackagesScreen> {
                         screen: const CreatePkgWidget(), withNavBar: true);
                   });
                 }
-                return value.getIsLoading
+                return value.isloading
                     ? Shimmer.fromColors(
                         baseColor: Colors.black12,
                         highlightColor: Colors.grey[100]!,
