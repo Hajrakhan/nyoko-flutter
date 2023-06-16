@@ -3,6 +3,7 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/packages/create.dart';
+import 'package:nyoko/screens/packages/view.dart';
 import 'package:nyoko/widgets/createpackagebtn.dart';
 import 'package:nyoko/widgets/photoshoots/package.dart';
 import 'package:nyoko/widgets/topbar.dart';
@@ -49,10 +50,30 @@ class _PackagesScreenState extends State<PackagesScreen> {
           builder: (context, PackageProvider value, child) {
             if (value.packages.isEmpty) {
               //show button to create package
-              return createpkgButton(context, () {
-                PersistentNavBarNavigator.pushNewScreen(context,
-                    screen: const CreatePkgWidget());
-              });
+              return Shimmer.fromColors(
+                baseColor: Colors.black12,
+                highlightColor: Colors.grey[100]!,
+                child: Container(
+                  margin: const EdgeInsets.only(bottom: 20),
+                  child: Column(
+                    children: [
+                      Container(
+                        height: 200,
+                        width: double.infinity,
+                        color: Colors.white,
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Container(
+                        height: 200,
+                        width: double.infinity,
+                        color: Colors.white,
+                      ),
+                    ],
+                  ),
+                ),
+              );
             }
             return ListView.builder(
               shrinkWrap: true,
@@ -60,10 +81,13 @@ class _PackagesScreenState extends State<PackagesScreen> {
               itemCount: value.packages.length + 1,
               itemBuilder: (context, index) {
                 if (index == 0) {
-                  return createpkgButton(context, () {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: const CreatePkgWidget(), withNavBar: true);
-                  });
+                  if (value.packages.length <= 4)
+                    return Container();
+                  else if (value.packages.length > 4)
+                    return createpkgButton(context, () {
+                      PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: const CreatePkgWidget(), withNavBar: true);
+                    });
                 }
                 return value.isloading
                     ? Shimmer.fromColors(
@@ -71,8 +95,28 @@ class _PackagesScreenState extends State<PackagesScreen> {
                         highlightColor: Colors.grey[100]!,
                         child: Container(
                           margin: const EdgeInsets.only(bottom: 20),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: Colors.white,
+                          ),
                           child: Column(
                             children: [
+                              Container(
+                                height: 200,
+                                width: double.infinity,
+                                color: Colors.white,
+                              ),
+                              const SizedBox(
+                                height: 10,
+                              ),
+                              Container(
+                                height: 200,
+                                width: double.infinity,
+                                color: Colors.white,
+                              ),
+                              const SizedBox(
+                                height: 10,
+                              ),
                               Container(
                                 height: 200,
                                 width: double.infinity,
@@ -99,7 +143,13 @@ class _PackagesScreenState extends State<PackagesScreen> {
                         location:
                             '${value.packages[index - 1].location![0].address}',
                         category: '${value.packages[index - 1].catagory?.name}',
-                        onPressed: () {},
+                        onPressed: () {
+                          PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: ViewPackage(
+                                package: value.packages[index - 1],
+                              ),
+                              withNavBar: true);
+                        },
                       );
               },
             );

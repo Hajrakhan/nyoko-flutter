@@ -57,6 +57,7 @@ class Auth {
         're_password': signup.password,
       },
     );
+    print(response.body);
     return response.statusCode;
   }
 
