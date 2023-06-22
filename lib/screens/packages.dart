@@ -48,7 +48,7 @@ class _PackagesScreenState extends State<PackagesScreen> {
         margin: const EdgeInsets.symmetric(horizontal: 20),
         child: Consumer<PackageProvider>(
           builder: (context, PackageProvider value, child) {
-            if (value.packages.isEmpty) {
+            if (value.isloading) {
               //show button to create package
               return Shimmer.fromColors(
                 baseColor: Colors.black12,
@@ -81,9 +81,9 @@ class _PackagesScreenState extends State<PackagesScreen> {
               itemCount: value.packages.length + 1,
               itemBuilder: (context, index) {
                 if (index == 0) {
-                  if (value.packages.length <= 4)
+                  if (value.packages.length >= 4)
                     return Container();
-                  else if (value.packages.length > 4)
+                  else if (value.packages.length < 4)
                     return createpkgButton(context, () {
                       PersistentNavBarNavigator.pushNewScreen(context,
                           screen: const CreatePkgWidget(), withNavBar: true);

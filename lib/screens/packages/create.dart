@@ -69,6 +69,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
+        resizeToAvoidBottomInset: true,
         body: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -109,6 +110,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
       return GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: AppBar(title: TopBar(title: 'NYOKO', logedIn: true)),
           body: SingleChildScrollView(
             child: Form(

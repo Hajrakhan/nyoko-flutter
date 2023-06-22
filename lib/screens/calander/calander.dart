@@ -6,9 +6,11 @@ import 'package:nyoko/models/availibility.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/userP.dart';
+import 'package:nyoko/screens/calander/availibility.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/widgets/photoshoots/request_card.dart';
 import 'package:nyoko/widgets/topbar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:scrollable_clean_calendar/controllers/clean_calendar_controller.dart';
 import 'package:scrollable_clean_calendar/models/day_values_model.dart';
@@ -64,6 +66,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                   focusedDay: _date,
                   daysOfWeekHeight: 50,
                   rowHeight: 60,
+                  
                   headerStyle: HeaderStyle(
                     decoration: BoxDecoration(
                       color: kPrimaryColor,
@@ -183,93 +186,12 @@ class _CalanderScreenState extends State<CalanderScreen> {
                           PopupMenuItem(
                             child: TextButton(
                               onPressed: () {
-                                showCupertinoDialog(
-                                  context: context,
-                                  builder: (context) {
-                                    bool _agree = false;
-                                    return CupertinoAlertDialog(
-                                      title: Text(
-                                        "Set Availability",
-                                        style: TextStyle(
-                                          color: Colors.black,
-                                          fontSize: 16,
-                                        ),
-                                      ),
-                                      content: Column(
-                                        children: [
-                                          Text(
-                                            "Set your availability for the selected dates",
-                                            style: TextStyle(
-                                              color: Colors.black,
-                                              fontSize: 16,
-                                            ),
-                                          ),
-                                          SizedBox(height: 10),
-                                          //warning
-                                          Text(
-                                            "Warning: You will not be able to get any bookings for the selected dates",
-                                            style: TextStyle(
-                                              color: Colors.red,
-                                              fontSize: 16,
-                                            ),
-                                          ),
-                                          SizedBox(height: 10),
-                                          //checkbox to agree
-                                          Row(
-                                            children: [
-                                              Checkbox(
-                                                value: _agree,
-                                                onChanged: (value) {
-                                                  setState(() {
-                                                    _agree = value!;
-                                                  });
-                                                },
-                                              ),
-                                              Text(
-                                                "I agree",
-                                                style: TextStyle(
-                                                  color: Colors.black,
-                                                  fontSize: 16,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          SizedBox(height: 10),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceEvenly,
-                                            children: [
-                                              TextButton(
-                                                onPressed: () {
-                                                  Navigator.pop(context);
-                                                },
-                                                child: Text(
-                                                  "Cancel",
-                                                  style: TextStyle(
-                                                    color: Colors.black,
-                                                    fontSize: 16,
-                                                  ),
-                                                ),
-                                              ),
-                                              TextButton(
-                                                onPressed: () {
-                                                  Navigator.pop(context);
-                                                },
-                                                child: Text(
-                                                  "Confirm",
-                                                  style: TextStyle(
-                                                    color: Colors.black,
-                                                    fontSize: 16,
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                );
+                                PersistentNavBarNavigator.pushNewScreen(context,
+                                    screen: AvailibilityScreen(
+                                      startDate: start,
+                                      endDate: end,
+                                    ),
+                                    withNavBar: true);
                               },
                               child: Text(
                                 "Set Availability",

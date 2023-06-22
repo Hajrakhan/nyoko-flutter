@@ -37,4 +37,17 @@ class PackageProvider with ChangeNotifier {
     var response = await Bookings().createnewBookingItem(package);
     return response;
   }
+
+  //delete a package
+  Future<Set<Set<void>>> deleteBookingItem(int id) async {
+    var response = await Bookings().deleteBookingItem(id).then((value) => {
+          if (value == 200)
+            {
+              packages.removeWhere((element) => element.bookingItem?.id == id),
+              notifyListeners()
+            }
+        });
+
+    return response;
+  }
 }

@@ -4,6 +4,8 @@ import 'package:nyoko/models/signup.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/message.dart';
+import 'package:nyoko/screens/auth/otp.dart';
+import 'package:nyoko/screens/auth/verfy.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/auth/widgets/checkbox.dart';
 import 'package:nyoko/screens/auth/widgets/error.dart';
@@ -429,7 +431,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     email: emailController.text,
                                     password: passwordController.text,
                                   );
-                                  loading = false;
                                   emailController.clear();
                                   passwordController.clear();
                                   Provider.of<Authentication>(context,
@@ -439,22 +440,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                             print(value),
                                             if (value == 201)
                                               {
-                                                Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            MessageScreen(
-                                                              args:
-                                                                  ScreenArguments(
-                                                                title:
-                                                                    'Account Created Successfully',
-                                                                message:
-                                                                    'Please check your email to verify your account and login',
-                                                                button: 'Login',
-                                                                route:
-                                                                    const LoginScreen(),
-                                                              ),
-                                                            ))),
+                                                PersistentNavBarNavigator
+                                                    .pushNewScreen(context,
+                                                        screen: OtpVerificationScreen(
+                                                            email: signupModel
+                                                                .email
+                                                                .toString(),
+                                                            password: signupModel
+                                                                .password
+                                                                .toString()),
+                                                        withNavBar: false)
                                               },
                                             if (value != 201)
                                               {

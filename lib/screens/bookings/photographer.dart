@@ -1,13 +1,17 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/booking.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
+import 'package:nyoko/screens/chat/chats.dart';
+import 'package:nyoko/screens/chat/messaging.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/reviews/review.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
@@ -266,21 +270,34 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       ),
                     ),
                   )
-                : Container(
-                    width: double.infinity,
-                    height: 50,
-                    margin: const EdgeInsets.symmetric(horizontal: 20),
-                    decoration: BoxDecoration(
-                      color: kAccentColor,
-                      borderRadius: BorderRadius.circular(25),
-                    ),
-                    child: const Center(
-                      child: Text(
-                        'Send Message',
-                        style: TextStyle(
-                          fontSize: 20,
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
+                : InkWell(
+                    onTap: () => {
+                      EasyLoading.showToast('Creating Chat...'),
+                      Provider.of<ChatProvider>(context, listen: false)
+                          .createChat(widget.id, 0)
+                          .then((value) => {
+                                EasyLoading.dismiss(),
+                                PersistentNavBarNavigator.pushNewScreen(context,
+                                    screen: NotificationsScreen(),
+                                    withNavBar: true)
+                              })
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      height: 50,
+                      margin: const EdgeInsets.symmetric(horizontal: 20),
+                      decoration: BoxDecoration(
+                        color: kAccentColor,
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                      child: const Center(
+                        child: Text(
+                          'Send Message',
+                          style: TextStyle(
+                            fontSize: 20,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
@@ -362,12 +379,13 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     ),
                     const SizedBox(height: 10),
                     GestureDetector(
-                      onTap: () async {
-                        await showDatePicker(
+                      onTap: () => {
+                        showDatePicker(
                           context: context,
                           initialDate: DateTime.now(),
                           firstDate: DateTime.now(),
                           lastDate: DateTime(2022),
+                          //avoid selecting past dates
                         ).then((value) {
                           setState(() {
                             startDateTime = value ?? DateTime.now();
@@ -378,7 +396,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                 builder: (context) {
                                   return AlertDialog(
                                     backgroundColor: kPrimaryColor,
-                                    title: const Text('Select Date'),
+                                    title: const Text('Select Time Range'),
                                     content: SizedBox(
                                       height: 200,
                                       child: TimeRangePickCustom(
@@ -415,7 +433,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                   );
                                 },
                               )
-                            });
+                            })
                       },
                       child: Container(
                         width: double.infinity,

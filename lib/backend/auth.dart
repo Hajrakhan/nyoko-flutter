@@ -1,10 +1,10 @@
 import 'dart:convert';
 
+import 'package:http/http.dart';
 import 'package:nyoko/models/login.dart';
 import 'package:nyoko/models/signup.dart';
 import 'package:nyoko/Utils/api.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 class Auth {
   static final LocalStorage storage = LocalStorage('nyoko');
@@ -28,10 +28,6 @@ class Auth {
         return response.statusCode;
       }
     } catch (e, stackTrace) {
-      await Sentry.captureException(
-        e,
-        stackTrace: stackTrace,
-      );
       return 500;
     }
   }
@@ -135,5 +131,28 @@ class Auth {
           'role', json.decode(utf8.decode(response.bodyBytes))['role']);
     }
     return response.statusCode;
+  }
+
+  //verify email
+  static Future<int> verifyEmail(String email, String otp) async {
+    final response = await ApiWrapper.post(
+      '/user/verify/otp/',
+      body: {
+        'email': email,
+        'otp': otp,
+      },
+    );
+    return response.statusCode;
+  }
+
+  // /resend_activation/
+  static Future<Response> resendActivation(String email) async {
+    final response = await ApiWrapper.post(
+      '/user/resend/otp/',
+      body: {
+        'email': email,
+      },
+    );
+    return response;
   }
 }

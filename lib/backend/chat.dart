@@ -31,7 +31,29 @@ class ChatController {
     }
   }
 
-  //send message
+  //create a chat
+  /// {
+//   "user_id": 0,
+//   "photographer_id": 0
+// }
+  Future<ChatModel> createChat(int id, int? u) async {
+    final response = await ApiWrapper.post('/chat/',
+        body: {
+          'photographer_id': id,
+          'user_id': u,
+        },
+        isauthenticated: true);
+    if (response.statusCode == 200) {
+      final data = jsonDecode(utf8.decode(response.bodyBytes));
+      Chat chat = Chat.fromMap(data['chat']);
+      Message message = Message.fromMap(data['message']);
+      final chatModel = ChatModel(chat: chat, message: message);
+      return chatModel;
+    } else {
+      throw Exception('Failed to create chat');
+    }
+  }
+
   Future<Message> sendMessage(Message message) async {
     print(message.toMap());
     final response = await ApiWrapper.post('/chat/message/',

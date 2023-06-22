@@ -117,6 +117,14 @@ class Bookings {
     }
   }
 
+  // delete a package
+  Future<int> deleteBookingItem(int id) async {
+    final response = await ApiWrapper.post('/booking/bookingItem/?id=$id',
+        isauthenticated: true);
+    debugPrint(utf8.decode(response.bodyBytes));
+    return response.statusCode;
+  }
+
   //create a booking item
   Future<int> createnewBookingItem(CreateBookingItem bookingItem) async {
     final response = await ApiWrapper.createPackageWithMultipart(

@@ -1,100 +1,228 @@
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/backend/auth.dart';
+import 'package:nyoko/consts.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
+import 'package:nyoko/screens/homescreen.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
-class OtpVerficationScreen extends StatefulWidget {
-  const OtpVerficationScreen({super.key});
+class OtpVerificationScreen extends StatefulWidget {
+  final String? email;
+  final String? password;
+  const OtpVerificationScreen({Key? key, this.email, this.password});
 
   @override
-  State<OtpVerficationScreen> createState() => _OtpVerficationScreenState();
+  State<OtpVerificationScreen> createState() => _OtpVerificationScreenState();
 }
 
-class _OtpVerficationScreenState extends State<OtpVerficationScreen> {
+class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  final List<TextEditingController> _otpControllers = List.generate(
+    6,
+    (_) => TextEditingController(),
+  );
+  final FocusNode _focusNode1 = FocusNode();
+  final FocusNode _focusNode2 = FocusNode();
+  final FocusNode _focusNode3 = FocusNode();
+  final FocusNode _focusNode4 = FocusNode();
+  final FocusNode _focusNode5 = FocusNode();
+  final FocusNode _focusNode6 = FocusNode();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    _otpControllers.forEach((controller) => controller.dispose());
+    _focusNode1.dispose();
+    _focusNode2.dispose();
+    _focusNode3.dispose();
+    _focusNode4.dispose();
+    _focusNode5.dispose();
+    _focusNode6.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Otp Verfication Screen'),
+        title: Text('OTP Verification Screen'),
       ),
       body: Column(
         children: [
+          SizedBox(
+            height: 20,
+          ),
           Text('Please enter the OTP sent to your email'),
           SizedBox(
             height: 20,
           ),
-          //make boxes for otp input
+          // otp inputs
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 50,
-                    height: 50,
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: Colors.white,
-                      ),
+            children: List.generate(
+              6,
+              (index) => SizedBox(
+                width: 50,
+                child: TextField(
+                  controller: _otpControllers[index],
+                  keyboardType: TextInputType.number,
+                  maxLength: 1,
+                  textAlign: TextAlign.center,
+                  decoration: InputDecoration(
+                    focusColor: kSecondaryColor,
+                    fillColor: kSecondaryColor,
+                    counterText: '',
+                    border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide(
+                        color: Colors.white, // Change the color to white
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide(
+                        color: Colors.white, // Change the color to white
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide(
+                        color: kSecondaryColor,
+                      ),
                     ),
                   ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Container(
-                    width: 50,
-                    height: 50,
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: Colors.white,
-                      ),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Container(
-                    width: 50,
-                    height: 50,
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: Colors.white,
-                      ),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Container(
-                    width: 50,
-                    height: 50,
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: Colors.white,
-                      ),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                ],
+                  onChanged: (value) {
+                    if (value.length == 1) {
+                      switch (index) {
+                        case 0:
+                          FocusScope.of(context).requestFocus(_focusNode2);
+                          break;
+                        case 1:
+                          FocusScope.of(context).requestFocus(_focusNode3);
+                          break;
+                        case 2:
+                          FocusScope.of(context).requestFocus(_focusNode4);
+                          break;
+                        case 3:
+                          FocusScope.of(context).requestFocus(_focusNode5);
+                          break;
+                        case 4:
+                          FocusScope.of(context).requestFocus(_focusNode6);
+                          break;
+                        case 5:
+                          _focusNode6.unfocus();
+                          break;
+                      }
+                    }
+                  },
+                  focusNode: _getFocusNode(index),
+                ),
               ),
-            ],
+            ),
           ),
-          //resend otp button
           SizedBox(
             height: 20,
           ),
+          // resend otp button
           TextButton(
-            onPressed: () {},
+            onPressed: () {
+              Auth.resendActivation(widget.email!).then((value) => {
+                    if (value.statusCode == 200)
+                      {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('OTP sent'),
+                          ),
+                        )
+                      }
+                    else
+                      {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(value.body),
+                          ),
+                        )
+                      }
+                  });
+            },
             child: Text('Resend OTP'),
           ),
           SizedBox(
             height: 20,
           ),
-          buttonCustom(title: "Verify", onPressed: () {})
+          // verify button
+          Container(
+            width: MediaQuery.of(context).size.width * 0.9,
+            child: buttonCustom(
+              title: 'Verify',
+              onPressed: () {
+                // handle verify button press
+                Auth.verifyEmail(
+                  //email and otp
+                  widget.email!,
+                  _otpControllers.map((controller) => controller.text).join(),
+                ).then((value) => {
+                      if (value == 200)
+                        {
+                          Auth.login(
+                            widget.email!,
+                            widget.password!,
+                          ).then((value) => {
+                                if (value == 200)
+                                  {
+                                    PersistentNavBarNavigator.pushNewScreen(
+                                        context,
+                                        screen: const HomeScreen(),
+                                        withNavBar: true)
+                                  }
+                                else
+                                  {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text('Login failed'),
+                                      ),
+                                    )
+                                  }
+                              })
+                        }
+                      else
+                        {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('OTP verification failed'),
+                            ),
+                          )
+                        }
+                    });
+              },
+            ),
+          ),
         ],
       ),
     );
+  }
+
+  FocusNode _getFocusNode(int index) {
+    switch (index) {
+      case 0:
+        return _focusNode1;
+      case 1:
+        return _focusNode2;
+      case 2:
+        return _focusNode3;
+      case 3:
+        return _focusNode4;
+      case 4:
+        return _focusNode5;
+      case 5:
+        return _focusNode6;
+
+      default:
+        return _focusNode1;
+    }
   }
 }

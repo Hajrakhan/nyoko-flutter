@@ -4,7 +4,6 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   devicelocale
-  sentry_flutter
   url_launcher_linux
 )
 
