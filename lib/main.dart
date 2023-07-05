@@ -58,7 +58,6 @@ import 'package:nyoko/screens/splash.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:workmanager/workmanager.dart';
@@ -106,15 +105,7 @@ Future<void> main() async {
       networkType: NetworkType.connected,
     ),
   );
-  await SentryFlutter.init(
-    (options) {
-      options.dsn =
-          'https://db7fbcc27d344fc2b342d5431d2f9b84@o4504820317224960.ingest.sentry.io/4504951097196544';
-      // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-      // We recommend adjusting this value in production.
-      options.tracesSampleRate = 1.0;
-    },
-  );
+
   // await FlutterDownloader.initialize(
   //     debug: false // optional: set false to disable printing logs to console
   //     );

@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/screens/explore.dart';
@@ -143,6 +144,33 @@ class _BottomBarNewState extends State<BottomBarNew> {
         inactiveColorSecondary: kSecondaryColor,
       ),
     ];
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    Provider.of<Authentication>(context, listen: false)
+        .verifyToken()
+        .then((value) => {
+              if (value != 200)
+                {
+                  Provider.of<Authentication>(context, listen: false)
+                      .refreshToken()
+                      .then((value) => {
+                            if (value != 200)
+                              {
+                                Provider.of<Authentication>(context,
+                                        listen: false)
+                                    .logout()
+                                    .then((value) => {
+                                          Navigator.of(context)
+                                              .pushReplacementNamed(
+                                                  LoginScreen.routeName)
+                                        })
+                              }
+                          })
+                }
+            });
   }
 
   @override

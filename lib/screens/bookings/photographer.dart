@@ -384,7 +384,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           context: context,
                           initialDate: DateTime.now(),
                           firstDate: DateTime.now(),
-                          lastDate: DateTime(2022),
+                          lastDate: DateTime(2050),
                           //avoid selecting past dates
                         ).then((value) {
                           setState(() {
