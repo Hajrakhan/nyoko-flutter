@@ -38,6 +38,12 @@ class PackageProvider with ChangeNotifier {
     return response;
   }
 
+  //update a package
+  Future<int> updateBookingItem(UpdateBookingItem package) async {
+    var response = await Bookings().updateBookingItem(package);
+    return response;
+  }
+
   //delete a package
   Future<Set<Set<void>>> deleteBookingItem(int id) async {
     var response = await Bookings().deleteBookingItem(id).then((value) => {

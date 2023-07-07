@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/packagesp.dart';
+import 'package:nyoko/screens/packages/edit.dart';
 import 'package:nyoko/widgets/topbar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class ViewPackage extends StatefulWidget {
@@ -113,7 +115,11 @@ class _ViewPackageState extends State<ViewPackage> {
                                     Navigator.pop(context),
                                   });
                             } else if (value == 'edit') {
-                              // edit option
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: EditPkgWidget(
+                                    pkg: widget.package,
+                                  ),
+                                  withNavBar: true);
                             }
                           },
                           itemBuilder: (BuildContext context) =>
