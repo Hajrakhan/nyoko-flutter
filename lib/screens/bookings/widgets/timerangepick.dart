@@ -29,13 +29,28 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   }
 
   List<Widget> _buildChips() {
+    // Create a list of all possible times in the day, starting at the top of the hour.
     final now = DateTime.now();
-    final start = DateTime(now.year, now.month, now.day);
-    final end = start.add(const Duration(days: 1));
+    var start = widget.selectedDate;
+    //if the selected date is today, start from the next hour
+    if (start.day == now.day) {
+      start.add(const Duration(hours: 1));
+    } else {
+      //if the selected date is not today, start from 12am to 11pm
+      //reset the time to 12 am
+      start = DateTime(start.year, start.month, start.day, 00, 00);
+    }
+    //only show the chips to the midnight of the selected date
+    final end = DateTime(start.year, start.month, start.day, 23, 59);
+
     final allTimes = List.generate(end.difference(start).inHours,
         (index) => start.add(Duration(hours: index)));
+
+    // Filter out busy times and times in the past.
     final times =
         allTimes.where((time) => time.isAfter(now) && !_isBusy(time)).toList();
+
+    // Build a list of chips.
     final chips = times.map<Widget>(_buildChip).toList();
 
     return chips;
@@ -52,7 +67,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   @override
   void initState() {
     super.initState();
-    _start = widget.selectedDate;
+    _start = null;
     _end = null;
   }
 
@@ -75,19 +90,20 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   }
 
   Widget _buildChip(DateTime time) {
-    final isSelected = _start != null &&
+    final bool isSelected = _start != null &&
             _end != null &&
             time.isAfter(_start!) &&
             time.isBefore(_end!) ||
-        _start == time;
-    final isInRange = _isInRange(time);
-    final label = '${time.hour.toString().padLeft(2, '0')}:00';
-    final color = isSelected
+        _start == time ||
+        _end == time;
+    final bool isInRange = _isInRange(time);
+    final String label = '${time.hour.toString().padLeft(2, '0')}:00';
+    final Color color = isSelected
         ? kSecondaryColor
         : _isBusy(time)
             ? Colors.red
             : kAccentColor;
-    final textColor = isSelected ? Colors.black : Colors.white;
+    final Color textColor = isSelected ? Colors.black : Colors.white;
     return ElevatedButton(
       onPressed: isInRange
           ? () {
@@ -95,20 +111,19 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                 if (_isBusy(time)) {
                   return;
                 }
-                if (_start == null) {
+                if (_start == null && _end == null) {
                   _start = time;
-                  _end = time.add(const Duration(hours: 1));
-                } else if (_end == null) {
-                  if (_start!.isBefore(time)) {
-                    _end = time.add(const Duration(hours: 1));
+                } else if (_start != null && _end == null) {
+                  if (time.isAfter(_start!)) {
+                    _end = time;
                   } else {
-                    _end = _start!.add(const Duration(hours: 1));
+                    _end = _start;
                     _start = time;
                   }
                 } else {
+                  // Both _start and _end are already set, so we clear _end
                   _start = time;
-                  _end =
-                      null; // Set _end to null if both start and end are already selected
+                  _end = null;
                 }
               });
               if (_start != null && _end != null) {

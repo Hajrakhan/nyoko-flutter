@@ -8,6 +8,10 @@ import 'package:nyoko/models/user.dart';
 import 'package:nyoko/Utils/api.dart';
 
 class Bookings {
+  //call the getBookings api on init
+  Bookings() {
+    getBookings();
+  }
   //get all bookings
   Future<List<BookingModel>> getBookings() async {
     final response = await ApiWrapper.get('/booking/', isauthenticated: true);
@@ -181,6 +185,7 @@ class Bookings {
   Future<int> updateStatus(int id, String status) async {
     final response = await ApiWrapper.put('/booking/update/status/',
         body: {'id': id, 'status': status}, isauthenticated: true);
+    debugPrint(utf8.decode(response.bodyBytes));
     return response.statusCode;
   }
 

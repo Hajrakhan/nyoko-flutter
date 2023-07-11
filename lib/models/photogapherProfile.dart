@@ -53,6 +53,44 @@ class Review {
       };
 }
 
+//post a review
+class CreateReview {
+  CreateReview({
+    required this.bookingId,
+    required this.userId,
+    required this.photographerId,
+    required this.rating,
+    required this.review,
+  });
+
+  int bookingId;
+  int userId;
+  int photographerId;
+  int rating;
+  String review;
+
+  factory CreateReview.fromJson(String str) =>
+      CreateReview.fromMap(json.decode(str));
+
+  String toJson() => json.encode(toMap());
+
+  factory CreateReview.fromMap(Map<String, dynamic> json) => CreateReview(
+        bookingId: json["booking_id"],
+        userId: json["user_id"],
+        photographerId: json["photographer_id"],
+        rating: json["rating"],
+        review: json["review"],
+      );
+
+  Map<String, dynamic> toMap() => {
+        "booking_id": bookingId,
+        "user_id": userId,
+        "photographer_id": photographerId,
+        "rating": rating,
+        "review": review,
+      };
+}
+
 class PhotographerFullProfile {
   PhotographerFullProfile({
     this.id,

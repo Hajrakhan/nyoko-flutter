@@ -5,6 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -33,6 +34,8 @@ class PhotoshootDetailsScreen extends StatefulWidget {
 
 class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   TextEditingController _reviewController = TextEditingController();
+  //form key for review form
+  final _formKey = GlobalKey<FormState>();
   @override
   // void initState() {
   //   super.initState();
@@ -743,31 +746,95 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                     },
                                   ),
                                   const SizedBox(height: 10),
-                                  TextFormField(
-                                    controller: _reviewController,
-                                    cursorColor: kSecondaryColor,
-                                    decoration: InputDecoration(
-                                      hintText: 'Write your review here',
-                                      hintStyle: const TextStyle(
-                                        fontFamily: kFontFamily,
-                                        fontSize: 16,
-                                        color: kSecondaryColor,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                        borderSide: const BorderSide(
+                                  Form(
+                                    key: _formKey,
+                                    child: TextFormField(
+                                      controller: _reviewController,
+                                      cursorColor: kSecondaryColor,
+                                      validator: (value) {
+                                        if (value!.isEmpty) {
+                                          return 'Please enter your review';
+                                        }
+                                      },
+                                      decoration: InputDecoration(
+                                        hintText: 'Write your review here',
+                                        hintStyle: const TextStyle(
+                                          fontFamily: kFontFamily,
+                                          fontSize: 16,
                                           color: kSecondaryColor,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                        border: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          borderSide: const BorderSide(
+                                            color: kSecondaryColor,
+                                          ),
                                         ),
                                       ),
+                                      maxLines: 5,
+                                      minLines: 3,
                                     ),
-                                    maxLines: 5,
-                                    minLines: 3,
                                   ),
                                   const SizedBox(height: 10),
                                   buttonCustom(
                                     title: 'Submit',
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      //validate the form
+                                      _formKey.currentState!.validate();
+                                      //submit the review
+                                      CreateReview review = CreateReview(
+                                        bookingId: widget.booking?.id ?? 0,
+                                        userId: 0,
+                                        photographerId:
+                                            widget.booking!.photographer!.id ??
+                                                0,
+                                        rating: rating ?? 0,
+                                        review: _reviewController.text,
+                                      );
+                                      debugPrint(
+                                          widget.booking?.id.toString() ?? '0');
+
+                                      reviewsp
+                                          .sendReview(
+                                        review,
+                                      )
+                                          .then((value) {
+                                        if (value == 201) {
+                                          //show a snackbar
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            const SnackBar(
+                                              content: Text(
+                                                'Review added successfully',
+                                                style: TextStyle(
+                                                  fontFamily: kFontFamily,
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                          //clear the form
+                                          _reviewController.clear();
+                                        } else {
+                                          //show a snackbar
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            const SnackBar(
+                                              content: Text(
+                                                'Failed to add review',
+                                                style: TextStyle(
+                                                  fontFamily: kFontFamily,
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        }
+                                      });
+                                    },
                                   ),
 
                                   //

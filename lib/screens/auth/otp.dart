@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
@@ -174,10 +175,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                           ).then((value) => {
                                 if (value == 200)
                                   {
-                                    PersistentNavBarNavigator.pushNewScreen(
-                                        context,
-                                        screen: const HomeScreen(),
-                                        withNavBar: true)
+                                    RestartWidget.restartApp(context),
                                   }
                                 else
                                   {

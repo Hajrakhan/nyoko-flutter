@@ -307,7 +307,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ? inputCustom(
                         hint: 'Password',
                         controller: passwordController,
-                        obscureText: showPassword,
+                        obscureText: !showPassword,
                         trailingIcon: IconButton(
                           onPressed: () {
                             setState(() {

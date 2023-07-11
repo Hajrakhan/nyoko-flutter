@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 
@@ -26,13 +27,15 @@ class BookingReviwsData {
       Review review = Review.fromMap(data[i]);
       reviews.add(review);
     }
+    debugPrint(reviews.toString());
     return reviews;
   }
 
   //post review
-  static Future<int> postReview(Review review) async {
+  static Future<int> postReview(CreateReview review) async {
     final response = await ApiWrapper.post('/review/',
         isauthenticated: true, body: review.toMap());
+    debugPrint(response.body);
     return response.statusCode;
   }
 }

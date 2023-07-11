@@ -45,6 +45,19 @@ class ReviewsProvider with ChangeNotifier {
     return [avrage, count];
   }
 
+  // send review
+  Future<int> sendReview(CreateReview review) async {
+    int status = 0;
+    await BookingReviwsData.postReview(review).then((value) => {
+          if (value == 201)
+            {
+              addReview(review as Review),
+              status = 201,
+            }
+        });
+    return status;
+  }
+
   //booking reviews
   Future<List<Review>> fetchReviewsByBookingId(int id) async {
     List<Review> reviews = [];
