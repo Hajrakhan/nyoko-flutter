@@ -23,7 +23,7 @@ Widget imageSliderPP(
             enlargeCenterPage: true,
             scrollDirection: Axis.horizontal,
           ),
-          items: snapshot.data!.portfolioImages!.map((i) {
+          items: snapshot.data?.portfolioImages?.map((i) {
             return Builder(
               builder: (BuildContext context) {
                 return Container(

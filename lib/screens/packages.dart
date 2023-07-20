@@ -86,7 +86,7 @@ class _PackagesScreenState extends State<PackagesScreen> {
                   else if (value.packages.length < 4)
                     return createpkgButton(context, () {
                       PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: const CreatePkgWidget(), withNavBar: true);
+                          screen: const CreatePkgWidget(), withNavBar: false);
                     });
                 }
                 return value.isloading

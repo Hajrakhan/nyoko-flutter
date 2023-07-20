@@ -44,10 +44,10 @@ class ChatController {
         },
         isauthenticated: true);
     if (response.statusCode == 200) {
+      print(response.body);
       final data = jsonDecode(utf8.decode(response.bodyBytes));
-      Chat chat = Chat.fromMap(data['chat']);
-      Message message = Message.fromMap(data['message']);
-      final chatModel = ChatModel(chat: chat, message: message);
+      Chat chat = Chat.fromMap(data);
+      final chatModel = ChatModel(chat: chat);
       return chatModel;
     } else {
       throw Exception('Failed to create chat');

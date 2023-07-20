@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -121,31 +122,18 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                             text: 'Update',
                             onPressed: () {
                               if (selectedValue != null) {
-                                setState(() {
-                                  _isLoading = true;
-                                });
+                                EasyLoading.show(status: 'loading...');
+
                                 Provider.of<ProfileP>(context, listen: false)
                                     .updateCurrency(selectedValue!)
                                     .then((value) {
-                                  setState(() {
-                                    _isLoading = false;
-                                  });
-                                  showDialog(
-                                    context: context,
-                                    builder: (context) => AlertDialog(
-                                      title: const Text('Success'),
-                                      content: const Text(
-                                          'Currency Updated Successfully'),
-                                      actions: [
-                                        TextButton(
-                                          onPressed: () {
-                                            Navigator.of(context).pop();
-                                          },
-                                          child: const Text('OK'),
-                                        ),
-                                      ],
-                                    ),
-                                  );
+                                  if (value == 200) {
+                                    EasyLoading.showSuccess('Currency Updated');
+                                  } else {
+                                    EasyLoading.showError(
+                                        'Something went wrong');
+                                  }
+                                  EasyLoading.dismiss();
                                 });
                               }
                             }),

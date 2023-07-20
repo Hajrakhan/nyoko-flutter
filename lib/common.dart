@@ -1,3 +1,7 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:nyoko/models/notification.dart';
@@ -45,6 +49,25 @@ Future<int> verifyToken() async {
     }
   } else {
     return 401;
+  }
+}
+
+//conver date time to 1 Jan 2021 12:00 AM and also have an option to show time only or date only
+String dateTimeConverterWhole(DateTime date,
+    {bool timeOnly = false, bool round = false}) {
+  //if round is true then round the date to the next hour
+  if (round) {
+    date = DateTime(date.year, date.month, date.day, date.hour + 1);
+  }
+
+  //time only format
+  final formatterTimeonly = DateFormat('hh:mm a');
+
+  final formatter = DateFormat('d MMM yyyy hh:mm a');
+  if (timeOnly) {
+    return formatterTimeonly.format(date);
+  } else {
+    return formatter.format(date);
   }
 }
 
@@ -136,4 +159,15 @@ void sendPushNotification(NotificationModel notification) async {
       ),
     ),
   );
+}
+
+Future<XFile> testCompressAndGetFile(XFile file, String targetPath) async {
+  var result = await FlutterImageCompress.compressAndGetFile(
+    file.path,
+    targetPath,
+    quality: 50,
+    rotate: 180,
+  );
+
+  return result!;
 }

@@ -308,15 +308,21 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         hint: 'Password',
                         controller: passwordController,
                         obscureText: !showPassword,
-                        trailingIcon: IconButton(
-                          onPressed: () {
+                        trailingIcon: GestureDetector(
+                          onTap: () {
                             setState(() {
                               showPassword = !showPassword;
                             });
                           },
-                          icon: Icon(
-                            Icons.remove_red_eye,
-                            color: Colors.grey,
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 10),
+                            child: Icon(
+                              showPassword
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                              color: Colors.grey,
+                              size: 20,
+                            ),
                           ),
                         ),
                         errorText:
@@ -333,16 +339,21 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         hint: 'Password',
                         controller: passwordController,
                         obscureText: showPassword,
-                        trailingIcon: IconButton(
-                          onPressed: () {
+                        trailingIcon: GestureDetector(
+                          onTap: () {
                             setState(() {
                               showPassword = !showPassword;
                             });
                           },
-                          icon: Icon(
-                            Icons.remove_red_eye,
-                            color: Colors.grey,
-                            size: 20,
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 10),
+                            child: Icon(
+                              showPassword
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                              color: Colors.grey,
+                              size: 20,
+                            ),
                           ),
                         ),
                         keyboardType: TextInputType.visiblePassword,

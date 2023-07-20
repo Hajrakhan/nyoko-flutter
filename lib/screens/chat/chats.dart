@@ -244,6 +244,9 @@ class NotificationsScreen extends StatelessWidget {
                             context,
                             screen: MessagingScreen(
                               chatId: chat.chats[index].chat!.id,
+                              id: isPhotographer
+                                  ? chat.chats[index].chat!.userId!.id
+                                  : chat.chats[index].chat!.photographerId!.id,
                               name: isPhotographer
                                   ? '${chat.chats[index].chat!.userId!.firstName} ${chat.chats[index].chat!.userId!.lastName}'
                                   : '${chat.chats[index].chat!.photographerId!.firstName} ${chat.chats[index].chat!.photographerId!.lastName}',

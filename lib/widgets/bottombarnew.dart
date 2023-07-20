@@ -178,40 +178,45 @@ class _BottomBarNewState extends State<BottomBarNew> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isloggedIn = Provider.of<Authentication>(context).isAuth;
-    return PersistentTabView(
-      context,
-      controller: _controller,
-      screens: isPhotographer
-          ? _buildScreensPhotographer()
-          : isloggedIn
-              ? _buildScreens()
-              : _buildScreens(),
-      items: isPhotographer
-          ? _navBarsItemsPhotographer()
-          : isloggedIn
-              ? _navBarsItems()
-              : _navBarsItems(),
-      confineInSafeArea: true,
-      backgroundColor: kPrimaryColor,
-      handleAndroidBackButtonPress: true,
-      resizeToAvoidBottomInset: true,
-      stateManagement: true,
-      hideNavigationBarWhenKeyboardShows: true,
-      decoration: const NavBarDecoration(
-        colorBehindNavBar: kPrimaryColor,
+    return GestureDetector(
+      onTap: () {
+        FocusScope.of(context).unfocus();
+      },
+      child: PersistentTabView(
+        context,
+        controller: _controller,
+        screens: isPhotographer
+            ? _buildScreensPhotographer()
+            : isloggedIn
+                ? _buildScreens()
+                : _buildScreens(),
+        items: isPhotographer
+            ? _navBarsItemsPhotographer()
+            : isloggedIn
+                ? _navBarsItems()
+                : _navBarsItems(),
+        confineInSafeArea: true,
+        backgroundColor: kPrimaryColor,
+        handleAndroidBackButtonPress: true,
+        resizeToAvoidBottomInset: false,
+        stateManagement: true,
+        hideNavigationBarWhenKeyboardShows: true,
+        decoration: const NavBarDecoration(
+          colorBehindNavBar: kPrimaryColor,
+        ),
+        popAllScreensOnTapOfSelectedTab: true,
+        popActionScreens: PopActionScreensType.all,
+        itemAnimationProperties: const ItemAnimationProperties(
+          duration: Duration(milliseconds: 200),
+          curve: Curves.ease,
+        ),
+        screenTransitionAnimation: const ScreenTransitionAnimation(
+          animateTabTransition: true,
+          curve: Curves.ease,
+          duration: Duration(milliseconds: 200),
+        ),
+        navBarStyle: NavBarStyle.style3,
       ),
-      popAllScreensOnTapOfSelectedTab: true,
-      popActionScreens: PopActionScreensType.all,
-      itemAnimationProperties: const ItemAnimationProperties(
-        duration: Duration(milliseconds: 200),
-        curve: Curves.ease,
-      ),
-      screenTransitionAnimation: const ScreenTransitionAnimation(
-        animateTabTransition: true,
-        curve: Curves.ease,
-        duration: Duration(milliseconds: 200),
-      ),
-      navBarStyle: NavBarStyle.style3,
     );
   }
 }

@@ -36,6 +36,9 @@ class _SearcedScreenState extends State<SearcedScreen> {
   DateTime? endDate = DateTime.now().add(const Duration(days: 1));
   OverlayEntry? _overlayEntry;
   GlobalKey globalKey = GlobalKey();
+
+  //date related variables
+
   @override
   void initState() {
     super.initState();
@@ -101,6 +104,14 @@ class _SearcedScreenState extends State<SearcedScreen> {
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context, listen: false).isVerifiedPhotographer();
+    final start = DateTime.now().add(Duration(minutes: 30));
+    final roundedStart =
+        DateTime(start.year, start.month, start.day, start.hour + 1);
+    final formattedDate = DateFormat('MMM d, hh:mm a').format(roundedStart);
+    final end = DateTime.now().add(Duration(hours: 1));
+    final roundedEnd = DateTime(end.year, end.month, end.day, end.hour + 1);
+    final formattedEndDate = DateFormat(' hh:mm a').format(roundedEnd);
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
@@ -191,27 +202,12 @@ class _SearcedScreenState extends State<SearcedScreen> {
 
                       //  range picker
                     },
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${DateFormat.yMMMd().format(startDate!)}',
-                          style: TextStyle(
-                              color: kSecondaryColor.withOpacity(0.5),
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold),
-                        ),
-                        const SizedBox(
-                          height: 5,
-                        ),
-                        Text(
-                          'From ${DateFormat.jm().format(startDate!)} to ${DateFormat.jm().format(endDate!)}',
-                          style: TextStyle(
-                              color: kSecondaryColor.withOpacity(0.5),
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold),
-                        ),
-                      ],
+                    child: Text(
+                      'From  $formattedDate to $formattedEndDate',
+                      style: TextStyle(
+                          color: kSecondaryColor.withOpacity(0.5),
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold),
                     ),
                   ),
                 ],

@@ -7,15 +7,17 @@ import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/chat/widgets/message.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class MessagingScreen extends StatefulWidget {
   final int chatId;
   final String? name;
+  final int? id;
   final String? avatar;
   const MessagingScreen(
-      {super.key, required this.chatId, this.name, this.avatar});
+      {super.key, required this.chatId, this.name, this.avatar, this.id});
 
   @override
   State<MessagingScreen> createState() => _MessagingScreenState();
@@ -60,12 +62,11 @@ class _MessagingScreenState extends State<MessagingScreen> {
               Consumer<ChatProvider>(builder: (context, ChatProvider chat, _) {
             return GestureDetector(
               onTap: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => PhotographerProfile(
-                              id: 0,
-                            )));
+                PersistentNavBarNavigator.pushNewScreen(context,
+                    screen: PhotographerProfile(
+                      id: widget.id ?? 0,
+                    ),
+                    withNavBar: true);
               },
               child: Row(
                 children: [

@@ -3,6 +3,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/models/forgotpass.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/auth/widgets/error.dart';
@@ -56,12 +57,12 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
-    return SingleChildScrollView(
-      child: Scaffold(
-        body: GestureDetector(
-          onTap: () {
-            FocusScope.of(context).unfocus();
-          },
+    return Scaffold(
+      body: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: SingleChildScrollView(
           child: Container(
             height: MediaQuery.of(context).size.height,
             width: MediaQuery.of(context).size.width,
@@ -76,9 +77,23 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                   const SizedBox(
                     height: 50,
                   ),
-                  TopBar(
-                    title: 'NYOKO',
-                    logedIn: false,
+                  Row(
+                    children: [
+                      //add a back button
+                      IconButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        icon: const Icon(
+                          Icons.arrow_back_ios,
+                          color: Colors.white,
+                        ),
+                      ),
+                      TopBar(
+                        title: 'NYOKO',
+                        logedIn: false,
+                      ),
+                    ],
                   ),
                   const SizedBox(
                     height: 50,
@@ -170,9 +185,9 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                                                                   'Password reset link sent',
                                                               message:
                                                                   'Please check your email for a link to reset your password. If it doesn’t appear within a few minutes, check your spam folder.',
-                                                              button: 'Home',
+                                                              button: 'Login',
                                                               route:
-                                                                  const HomeScreen()),
+                                                                  const LoginScreen()),
                                                         )));
                                           }),
                                         }

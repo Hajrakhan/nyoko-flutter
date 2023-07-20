@@ -33,6 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool isemailerr = false;
   bool ispasserr = false;
   bool iserr = false;
+  bool showPass = false;
   String error = '';
   bool validate() {
     if (emailController.text.isEmpty) {
@@ -152,7 +153,24 @@ class _LoginScreenState extends State<LoginScreen> {
                       ? inputCustom(
                           hint: 'Password',
                           controller: passwordController,
-                          obscureText: true,
+                          obscureText: showPass ? false : true,
+                          trailingIcon: GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                showPass = !showPass;
+                              });
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 10),
+                              child: Icon(
+                                showPass
+                                    ? Icons.visibility
+                                    : Icons.visibility_off,
+                                color: Colors.grey,
+                                size: 20,
+                              ),
+                            ),
+                          ),
                           keyboardType: TextInputType.visiblePassword,
                           errorText: 'Please enter your password',
                           validator: (value) {
@@ -166,7 +184,24 @@ class _LoginScreenState extends State<LoginScreen> {
                       : inputCustom(
                           hint: 'Password',
                           controller: passwordController,
-                          obscureText: true,
+                          obscureText: showPass ? false : true,
+                          trailingIcon: GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                showPass = !showPass;
+                              });
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 10),
+                              child: Icon(
+                                showPass
+                                    ? Icons.visibility
+                                    : Icons.visibility_off,
+                                color: Colors.grey,
+                                size: 20,
+                              ),
+                            ),
+                          ),
                           keyboardType: TextInputType.visiblePassword,
                           validator: (value) {
                             if (value!.isEmpty) {

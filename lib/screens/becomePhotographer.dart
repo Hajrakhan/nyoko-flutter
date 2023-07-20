@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/message.dart';
@@ -23,6 +26,9 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   String? nationalId;
   String? policeClearance;
   String? portfolio;
+  int idCardSize = 0;
+  int policeClearanceSize = 0;
+  int portfolioSize = 0;
   bool loading = false;
   @override
   Widget build(BuildContext context) {
@@ -38,10 +44,18 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 ),
                 SizedBox(height: 20),
                 Text(
-                  'Please wait...',
+                  'Uploading Documents',
                   style: TextStyle(
                     color: kSecondaryColor,
                     fontSize: 20,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'This may take a while depending on your internet connection',
+                  style: TextStyle(
+                    color: kSecondaryColor,
+                    fontSize: 15,
                   ),
                 ),
               ],
@@ -91,6 +105,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                             .pickImage(source: ImageSource.gallery)
                             .then((value) {
                           if (value != null) {
+                            // size of X file in mb assigned to totalSi
+
                             setState(() {
                               nationalId = value.path;
                             });
@@ -198,6 +214,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                         setState(() {
                           loading = true;
                         });
+
                         Provider.of<ProfileP>(context, listen: false)
                             .becomePhotographer(
                                 nationalId!, policeClearance!, portfolio!)

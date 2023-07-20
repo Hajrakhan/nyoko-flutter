@@ -2,7 +2,7 @@ name: nyoko
 description: A new Flutter project.
 publish_to: 'none' 
 
-version: 1.0.7+8
+version: 1.0.9+10
 
 environment:
   sdk: '>=2.18.4 <3.0.0'
@@ -63,6 +63,7 @@ dependencies:
   flutter_rating_bar: ^4.0.1
   scrollable_clean_calendar: ^1.4.1
   calendar_view: ^1.0.3
+  flutter_image_compress: ^2.0.3
   
 dev_dependencies: 
   flutter_test:

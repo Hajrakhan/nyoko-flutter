@@ -49,463 +49,472 @@ class _BookingScreenState extends State<BookingScreen> {
               ),
             )
           : SingleChildScrollView(
-              child: Container(
-                margin:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('About your photo shoot',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 24,
-                          fontWeight: FontWeight.w600,
-                        )),
-                    const SizedBox(height: 10),
-                    const Text(
-                        '''In general, please list everyone who lives in your circle if someone is photographer, just count them as one nyoko member, we’ll ask about the photographer later.
-  
-  contact@nyoko.com
-''',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                        )),
-                    const SizedBox(height: 10),
-                    //Text box for Description
-                    TextFormField(
-                      controller: _discController,
-                      style: const TextStyle(
-                        color: kSecondaryColor,
-                        fontFamily: kFontFamily,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      maxLength: 1000,
-                      maxLines: 5,
-                      decoration: const InputDecoration(
-                        border: OutlineInputBorder(
-                          borderSide: BorderSide(color: kAccentColor),
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
+              physics: const BouncingScrollPhysics(),
+              child: GestureDetector(
+                onTap: () {
+                  FocusScope.of(context).unfocus();
+                },
+                child: Container(
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: kPrimaryColor,
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                        hintText: 'Description',
-                        hintStyle: TextStyle(
-                          color: kAccentColor,
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(color: kAccentColor),
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(color: kAccentColor),
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
-                        ),
-                        enabled: true,
-                      ),
-                      cursorColor: kSecondaryColor,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Please enter some text';
-                        }
-                        return null;
-                      },
-                      autovalidateMode: AutovalidateMode.onUserInteraction,
-                    ),
-                    const SizedBox(height: 10),
-                    //heading for the next section
-                    const Text('2. Select Payment Method',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 24,
-                          fontWeight: FontWeight.w600,
-                        )),
-                    const SizedBox(height: 10),
-                    //discrption for the next section
-                    const Text(
-                        '''We Support only Cash payment for now, please make sure you have enough cash with you on the day of the shoot.''',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                        )),
-                    const SizedBox(height: 10),
-                    //terms and conditions checkbox
-                    Row(
-                      children: [
-                        Checkbox(
-                            splashRadius: 20,
-                            value: true,
-                            fillColor: MaterialStateProperty.all(kAccentColor),
-                            checkColor: kSecondaryColor,
-                            onChanged: (value) {},
-                            activeColor: Colors.grey,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(1),
-                            )),
-                        const Flexible(
-                          fit: FlexFit.loose,
-                          child: Text(
-                            'I agree to Nyoko`s terms and conditions and privacy policy, i also agree to pay social amount as shown below!',
-                            style: TextStyle(
-                              fontFamily: kFontFamily,
-                              color: kAccentColor,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    //Send Request button
-                    SizedBox(
-                      width: double.infinity,
-                      height: 50,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          if (_discController.text.isNotEmpty) {
-                            setState(() {
-                              isLoading = true;
-                            });
-                            Provider.of<BookingP>(context, listen: false)
-                                .makeBookingRequest(BookingModel(
-                                  bookingItemId: BookingItemBookingModel(
-                                      id: widget.packageId!.id),
-                                  startDate: widget.startDate,
-                                  endDate: widget.endDate,
-                                  about: _discController.text,
-                                ))
-                                .then((value) => {
-                                      setState(() {
-                                        isLoading = false;
-                                      }),
-                                      if (value == 201)
-                                        {
-                                          Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      MessageScreen(
-                                                        args: ScreenArguments(
-                                                            title:
-                                                                'Booking Request Sent',
-                                                            message:
-                                                                'Your booking request has been sent successfully, Photographer will Accept or Reject your request soon if he/she is available on the selected date.Note: Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-                                                            button:
-                                                                'Go To Photoshoots',
-                                                            route:
-                                                                const PhotoshootScreen()),
-                                                      )))
-                                        }
-                                      else
-                                        {
-                                          setState(() {
-                                            isLoading = false;
-                                          }),
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(const SnackBar(
-                                                  content: Text(
-                                                      'Something went wrong, please try again later')))
-                                        }
-                                    });
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                    content:
-                                        Text('Please enter a description')));
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: kSecondaryColor,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(25),
-                          ),
-                        ),
-                        child: const Text(
-                          'Send Request',
-                          style: TextStyle(
-                            fontFamily: kFontFamily,
-                            fontSize: 16,
-                            color: kPrimaryColor,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    //card for Booking Details
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: kPrimaryColor,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          //row from photographer screen with round avatar and name of photographer on other side
-                          FutureBuilder(
-                              future: userData,
-                              builder: (context, snapshot) {
-                                if (snapshot.hasData) {
-                                  return Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      const SizedBox(width: 20),
-                                      CircleAvatar(
-                                        radius: 50,
-                                        backgroundImage:
-                                            CachedNetworkImageProvider(
-                                          '${snapshot.data?.profilePhoto}',
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            //row from photographer screen with round avatar and name of photographer on other side
+                            FutureBuilder(
+                                future: userData,
+                                builder: (context, snapshot) {
+                                  if (snapshot.hasData) {
+                                    return Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      children: [
+                                        const SizedBox(width: 20),
+                                        CircleAvatar(
+                                          radius: 50,
+                                          backgroundImage:
+                                              CachedNetworkImageProvider(
+                                            '${snapshot.data?.profilePhoto}',
+                                          ),
                                         ),
-                                      ),
-                                      const SizedBox(width: 20),
-                                      Flexible(
-                                        fit: FlexFit.loose,
-                                        child: Column(
+                                        const SizedBox(width: 20),
+                                        Flexible(
+                                          fit: FlexFit.loose,
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                '${snapshot.data!.firstName} ${snapshot.data?.lastName}',
+                                                style: const TextStyle(
+                                                  fontSize: 20,
+                                                  fontFamily: kFontFamily,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 10),
+                                              Row(
+                                                children: [
+                                                  const Icon(
+                                                    Icons.location_on_outlined,
+                                                    color: kSecondaryColor,
+                                                  ),
+                                                  Text(
+                                                    '${snapshot.data?.homeLocation}',
+                                                    style: const TextStyle(
+                                                      fontSize: 15,
+                                                      fontFamily: kFontFamily,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              const SizedBox(height: 10),
+                                              const Row(
+                                                children: [
+                                                  Icon(
+                                                    Icons.star,
+                                                    color: kSecondaryColor,
+                                                  ),
+                                                  SizedBox(width: 5),
+                                                  Text(
+                                                    '4.5 (100 reviews)',
+                                                    style: TextStyle(
+                                                      fontSize: 15,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  } else {
+                                    return Center(
+                                      child: Shimmer.fromColors(
+                                        baseColor: Colors.grey,
+                                        highlightColor: Colors.white,
+                                        child: Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.start,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              '${snapshot.data!.firstName} ${snapshot.data?.lastName}',
-                                              style: const TextStyle(
-                                                fontSize: 20,
-                                                fontFamily: kFontFamily,
-                                                fontWeight: FontWeight.w600,
-                                              ),
+                                            const SizedBox(width: 20),
+                                            const CircleAvatar(
+                                              radius: 50,
                                             ),
-                                            const SizedBox(height: 10),
-                                            Row(
+                                            const SizedBox(width: 20),
+                                            Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
                                               children: [
-                                                const Icon(
-                                                  Icons.location_on_outlined,
-                                                  color: kSecondaryColor,
+                                                Container(
+                                                  width: 200,
+                                                  height: 20,
+                                                  color: kPrimaryColor,
                                                 ),
-                                                Text(
-                                                  '${snapshot.data?.homeLocation}',
-                                                  style: const TextStyle(
-                                                    fontSize: 15,
-                                                    fontFamily: kFontFamily,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            const SizedBox(height: 10),
-                                            const Row(
-                                              children: [
-                                                Icon(
-                                                  Icons.star,
-                                                  color: kSecondaryColor,
-                                                ),
-                                                SizedBox(width: 5),
-                                                Text(
-                                                  '4.5 (100 reviews)',
-                                                  style: TextStyle(
-                                                    fontSize: 15,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                                const SizedBox(height: 10),
+                                                Container(
+                                                  width: 200,
+                                                  height: 20,
+                                                  color: kPrimaryColor,
                                                 ),
                                               ],
                                             ),
                                           ],
                                         ),
                                       ),
-                                    ],
-                                  );
-                                } else {
-                                  return Center(
-                                    child: Shimmer.fromColors(
-                                      baseColor: Colors.grey,
-                                      highlightColor: Colors.white,
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          const SizedBox(width: 20),
-                                          const CircleAvatar(
-                                            radius: 50,
-                                          ),
-                                          const SizedBox(width: 20),
-                                          Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Container(
-                                                width: 200,
-                                                height: 20,
-                                                color: kPrimaryColor,
-                                              ),
-                                              const SizedBox(height: 10),
-                                              Container(
-                                                width: 200,
-                                                height: 20,
-                                                color: kPrimaryColor,
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  );
-                                }
-                              }),
-                          const SizedBox(height: 10),
-                          Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: kAccentColor,
-                                width: 2,
+                                    );
+                                  }
+                                }),
+                            const SizedBox(height: 10),
+                            Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: kAccentColor,
+                                  width: 2,
+                                ),
                               ),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      const Text(
-                                        'Start Date: ',
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          fontFamily: kFontFamily,
-                                          color: kSecondaryColor,
-                                          fontWeight: FontWeight.w500,
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        const Text(
+                                          'Start Date: ',
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            fontFamily: kFontFamily,
+                                            color: kSecondaryColor,
+                                            fontWeight: FontWeight.w500,
+                                          ),
                                         ),
-                                      ),
-                                      const SizedBox(width: 20),
-                                      Text(
-                                        '${widget.startDate.day}/${widget.startDate.month}/${widget.startDate.year} ${widget.startDate.hour}:${widget.startDate.minute}',
-                                        style: const TextStyle(
-                                          fontSize: 16,
-                                          fontFamily: kFontFamily,
-                                          color: kSecondaryColor,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 10),
-                                  //devide line
-                                  Container(
-                                    height: 1,
-                                    color: kAccentColor,
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      const Text(
-                                        'End Date: ',
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 20),
-                                      Text(
-                                        '${widget.endDate.day}/${widget.endDate.month}/${widget.endDate.year} ${widget.endDate.hour}:${widget.endDate.minute}',
-                                        style: const TextStyle(
-                                          fontSize: 16,
-                                          fontFamily: kFontFamily,
-                                          color: kSecondaryColor,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 10),
-                                  //devide line
-                                  Container(
-                                    height: 1,
-                                    color: kAccentColor,
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      const Text(
-                                        'package: ',
-                                        style: TextStyle(
-                                          fontSize: 20,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 20),
-                                      Flexible(
-                                        fit: FlexFit.loose,
-                                        child: Text(
-                                          '${widget.packageId.name}',
+                                        const SizedBox(width: 20),
+                                        Text(
+                                          '${widget.startDate.day}/${widget.startDate.month}/${widget.startDate.year} ${widget.startDate.hour}:${widget.startDate.minute}',
                                           style: const TextStyle(
-                                            fontSize: 14,
+                                            fontSize: 16,
                                             fontFamily: kFontFamily,
                                             color: kSecondaryColor,
                                             fontWeight: FontWeight.w400,
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 10),
-                                  //devide line
-                                  Container(
-                                    height: 1,
-                                    color: kAccentColor,
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      const Text(
-                                        'Total Price: ',
-                                        style: TextStyle(
-                                          fontSize: 20,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.w500,
+                                      ],
+                                    ),
+                                    const SizedBox(height: 10),
+                                    //devide line
+                                    Container(
+                                      height: 1,
+                                      color: kAccentColor,
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        const Text(
+                                          'End Date: ',
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            fontFamily: kFontFamily,
+                                            fontWeight: FontWeight.w500,
+                                          ),
                                         ),
-                                      ),
-                                      const SizedBox(width: 20),
-                                      Text(
-                                        '${widget.packageId.price}',
-                                        style: const TextStyle(
-                                          fontSize: 18,
-                                          fontFamily: kFontFamily,
-                                          color: kSecondaryColor,
-                                          fontWeight: FontWeight.w600,
+                                        const SizedBox(width: 20),
+                                        Text(
+                                          '${widget.endDate.day}/${widget.endDate.month}/${widget.endDate.year} ${widget.endDate.hour}:${widget.endDate.minute}',
+                                          style: const TextStyle(
+                                            fontSize: 16,
+                                            fontFamily: kFontFamily,
+                                            color: kSecondaryColor,
+                                            fontWeight: FontWeight.w400,
+                                          ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
+                                      ],
+                                    ),
+                                    const SizedBox(height: 10),
+                                    //devide line
+                                    Container(
+                                      height: 1,
+                                      color: kAccentColor,
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        const Text(
+                                          'package: ',
+                                          style: TextStyle(
+                                            fontSize: 20,
+                                            fontFamily: kFontFamily,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 20),
+                                        Flexible(
+                                          fit: FlexFit.loose,
+                                          child: Text(
+                                            '${widget.packageId.name}',
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                              fontFamily: kFontFamily,
+                                              color: kSecondaryColor,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 10),
+                                    //devide line
+                                    Container(
+                                      height: 1,
+                                      color: kAccentColor,
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        const Text(
+                                          'Total Price: ',
+                                          style: TextStyle(
+                                            fontSize: 20,
+                                            fontFamily: kFontFamily,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 20),
+                                        Text(
+                                          '${widget.packageId.price}',
+                                          style: const TextStyle(
+                                            fontSize: 18,
+                                            fontFamily: kFontFamily,
+                                            color: kSecondaryColor,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      const Text('About your photo shoot',
+                          style: TextStyle(
+                            fontFamily: kFontFamily,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w600,
+                          )),
+                      const SizedBox(height: 10),
+                      const Text(
+                          '''Please mention a few words to describe how you'd like to conduct the photoshoot with your photographer.
+                          ''',
+                          style: TextStyle(
+                            fontFamily: kFontFamily,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                          )),
+                      const SizedBox(height: 10),
+                      //Text box for Description
+                      TextFormField(
+                        controller: _discController,
+                        style: const TextStyle(
+                          color: kSecondaryColor,
+                          fontFamily: kFontFamily,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400,
+                        ),
+                        maxLength: 1000,
+                        maxLines: 5,
+                        decoration: const InputDecoration(
+                          border: OutlineInputBorder(
+                            borderSide: BorderSide(color: kAccentColor),
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                          ),
+                          hintText: 'Description',
+                          hintStyle: TextStyle(
+                            color: kAccentColor,
+                            fontFamily: kFontFamily,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: kAccentColor),
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: kAccentColor),
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                          ),
+                          enabled: true,
+                        ),
+                        cursorColor: kSecondaryColor,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter some text';
+                          }
+                          return null;
+                        },
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                      ),
+                      const SizedBox(height: 10),
+                      //heading for the next section
+                      const Text('2. Select Payment Method',
+                          style: TextStyle(
+                            fontFamily: kFontFamily,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w600,
+                          )),
+                      const SizedBox(height: 10),
+                      //discrption for the next section
+                      const Text(
+                          '''We Support only Cash payment for now, please make sure you have enough cash with you on the day of the shoot.''',
+                          style: TextStyle(
+                            fontFamily: kFontFamily,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                          )),
+                      const SizedBox(height: 10),
+                      //terms and conditions checkbox
+                      Row(
+                        children: [
+                          Checkbox(
+                              splashRadius: 20,
+                              value: true,
+                              fillColor:
+                                  MaterialStateProperty.all(kAccentColor),
+                              checkColor: kSecondaryColor,
+                              onChanged: (value) {},
+                              activeColor: Colors.grey,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(1),
+                              )),
+                          const Flexible(
+                            fit: FlexFit.loose,
+                            child: Text(
+                              'I agree to Nyoko`s terms and conditions and privacy policy.',
+                              style: TextStyle(
+                                fontFamily: kFontFamily,
+                                color: kAccentColor,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),
                         ],
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 10),
+                      //Send Request button
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            if (_discController.text.isNotEmpty) {
+                              setState(() {
+                                isLoading = true;
+                              });
+                              Provider.of<BookingP>(context, listen: false)
+                                  .makeBookingRequest(BookingModel(
+                                    bookingItemId: BookingItemBookingModel(
+                                        id: widget.packageId!.id),
+                                    startDate: widget.startDate,
+                                    endDate: widget.endDate,
+                                    about: _discController.text,
+                                  ))
+                                  .then((value) => {
+                                        setState(() {
+                                          isLoading = false;
+                                        }),
+                                        if (value == 201)
+                                          {
+                                            Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        MessageScreen(
+                                                          args: ScreenArguments(
+                                                              title:
+                                                                  'Booking Request Sent',
+                                                              message:
+                                                                  'Your booking request has been sent successfully, Photographer will Accept or Reject your request soon if he/she is available on the selected date.Note: Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                                                              button:
+                                                                  'Go To Photoshoots',
+                                                              route:
+                                                                  const PhotoshootScreen()),
+                                                        )))
+                                          }
+                                        else
+                                          {
+                                            setState(() {
+                                              isLoading = false;
+                                            }),
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(const SnackBar(
+                                                    content: Text(
+                                                        'Something went wrong, please try again later')))
+                                          }
+                                      });
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                      content:
+                                          Text('Please enter a description')));
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: kSecondaryColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(25),
+                            ),
+                          ),
+                          child: const Text(
+                            'Send Request',
+                            style: TextStyle(
+                              fontFamily: kFontFamily,
+                              fontSize: 16,
+                              color: kPrimaryColor,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 10),
+
+                      //card for Booking Details
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -111,15 +111,15 @@ class ChatProvider with ChangeNotifier {
   }
 
   //create a new chat
-  Future<void> createChat(int id, int u) async {
+  Future<ChatModel> createChat(int id, int u) async {
     try {
-      await chatController.createChat(id, u).then((value) => {
-            //add chat to the list
-            sendMessage(Message(
-                chatId: value.chat?.id, message: "Started a Conversation")),
-            _chats.add(value),
-            notifyListeners()
-          });
+      ChatModel chat = await chatController.createChat(id, u);
+      //if not already in chats
+      if (_chats.indexWhere((element) => element.chat!.id == chat.chat!.id) ==
+          -1) {
+        _chats.add(chat);
+      }
+      return chat;
     } catch (e) {
       rethrow;
     }

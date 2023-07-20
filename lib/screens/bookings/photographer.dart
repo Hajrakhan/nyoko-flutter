@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:intl/intl.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -35,7 +37,7 @@ class PhotographerProfile extends StatefulWidget {
 
 class _PhotographerProfileState extends State<PhotographerProfile> {
   DateTime startDateTime = DateTime.now();
-  DateTime endDateTime = DateTime.now();
+  DateTime endDateTime = DateTime.now().add(const Duration(hours: 1));
   Future<PhotographerFullProfile> photographerFUllProfile =
       Future.value(PhotographerFullProfile());
 
@@ -278,8 +280,15 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           .then((value) => {
                                 EasyLoading.dismiss(),
                                 PersistentNavBarNavigator.pushNewScreen(context,
-                                    screen: NotificationsScreen(),
-                                    withNavBar: true)
+                                    screen: MessagingScreen(
+                                      chatId: value.chat!.id,
+                                      id: widget.id,
+                                      name:
+                                          '${value.chat!.photographerId!.firstName} ${value.chat!.photographerId!.lastName}',
+                                      avatar: value
+                                          .chat!.photographerId!.coverPhoto,
+                                    ),
+                                    withNavBar: false)
                               })
                     },
                     child: Container(
@@ -444,7 +453,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                 BorderRadius.all(Radius.circular(10))),
                         child: Center(
                           child: Text(
-                            '${startDateTime.day}/${startDateTime.month}/${startDateTime.year} ${startDateTime.hour}:${startDateTime.minute} ${startDateTime.hour > 12 ? 'PM' : 'AM'} - ${endDateTime.hour}:${endDateTime.minute} ${endDateTime.hour > 12 ? 'PM' : 'AM'}',
+                            '${dateTimeConverterWhole(startDateTime, round: true)} - ${dateTimeConverterWhole(endDateTime, timeOnly: true, round: true)}',
                             style: const TextStyle(
                               fontSize: 16,
                               color: Colors.white,
@@ -774,7 +783,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                   return ListView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: snapshot.data!.reviews!.length,
+                    itemCount: snapshot.data?.reviews!.length,
                     itemBuilder: (context, index) {
                       return reviewCard(
                         snapshot.data!.reviews![index],

@@ -51,8 +51,7 @@ class ReviewsProvider with ChangeNotifier {
     await BookingReviwsData.postReview(review).then((value) => {
           if (value == 201)
             {
-              addReview(review as Review),
-              status = 201,
+              status = value,
             }
         });
     return status;
