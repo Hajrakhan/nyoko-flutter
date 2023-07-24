@@ -62,7 +62,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back_ios_new),
           onPressed: () {
             // add your back button logic here
             Navigator.pop(context);

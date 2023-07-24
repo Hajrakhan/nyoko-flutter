@@ -7,6 +7,7 @@ Widget priceFeildPkg({
   String? errorText,
   int? maxLines,
   bool? enabled,
+  int? maxLength,
   required TextEditingController controller,
   required TextInputType inputType,
   required bool obscureText,
@@ -16,6 +17,7 @@ Widget priceFeildPkg({
   return TextFormField(
     initialValue: initialValue,
     controller: controller,
+    maxLength: maxLength,
     maxLines: maxLines,
     obscureText: obscureText,
     enabled: enabled,

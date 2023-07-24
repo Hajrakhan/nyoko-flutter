@@ -95,40 +95,58 @@ Widget topGridDesktop() {
               width: 0,
             ),
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(
-                height: 20,
-              ),
-              const Text('Ranking',
-                  style: TextStyle(
-                      color: kSecondaryColor,
-                      fontFamily: kFontFamily,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12)),
-              const SizedBox(
-                height: 20,
-              ),
-              SvgPicture.asset(
-                rankingIcon,
-                height: 32,
-                color: kSecondaryColor,
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              const Text('600',
-                  style: TextStyle(
-                      color: kSecondaryColor,
-                      fontFamily: kFontFamily,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12)),
-              const SizedBox(
-                height: 20,
-              ),
-            ],
+          child: Consumer<ProfileP>(
+            builder: (context, ProfileP profile, child) {
+              return FutureBuilder(
+                  future: profile.completionStatus(),
+                  builder: (context, AsyncSnapshot snapshot) {
+                    print(snapshot.data);
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        const Text('Profile Status',
+                            style: TextStyle(
+                                color: kSecondaryColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12)),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        snapshot.data == 100
+                            ? SvgPicture.asset(
+                                roundedTickIcon,
+                                height: 32,
+                                color: Colors.green,
+                              )
+                            : const Icon(
+                                Icons.incomplete_circle,
+                                color: kSecondaryColor,
+                                size: 32,
+                              ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Text(
+                            snapshot.data != null
+                                ? '${snapshot.data}% Complete'
+                                : '0% Complete',
+                            style: const TextStyle(
+                                color: kSecondaryColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12)),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                      ],
+                    );
+                  });
+            },
           ),
         ),
       ),

@@ -159,6 +159,7 @@ class _EditProfileState extends State<EditProfile> {
                             hintText: 'First name',
                             controller: firstName,
                             inputType: TextInputType.name,
+                            maxLength: 30,
                             obscureText: false,
                             validator: (value) {
                               if (value.isEmpty) {
@@ -173,6 +174,7 @@ class _EditProfileState extends State<EditProfile> {
                           inputFeild(
                             hintText: 'Last name',
                             controller: lastName,
+                            maxLength: 30,
                             inputType: TextInputType.name,
                             obscureText: false,
                             validator: (value) {
@@ -200,6 +202,7 @@ class _EditProfileState extends State<EditProfile> {
                           inputFeild(
                             hintText: 'Home Address',
                             controller: homeAdress,
+                            maxLength: 100,
                             inputType: TextInputType.text,
                             obscureText: false,
                             validator: (p0) => null,
@@ -233,11 +236,12 @@ class _EditProfileState extends State<EditProfile> {
                           ),
 
                           const SizedBox(
-                            height: 10,
+                            height: 20,
                           ),
                           //phone
                           inputFeild(
                             hintText: 'Phone',
+                            maxLength: 15,
                             controller: phoneController,
                             inputType: TextInputType.phone,
                             obscureText: false,
@@ -262,6 +266,9 @@ class _EditProfileState extends State<EditProfile> {
                             hintText: 'About you',
                             controller: bioController,
                             context: context,
+                            maxLines: 3,
+                            minLines: 3,
+                            maxLength: 500,
                             inputType: TextInputType.text,
                             obscureText: false,
                             validator: (p0) => null,
@@ -274,6 +281,7 @@ class _EditProfileState extends State<EditProfile> {
                             hintText: 'Camera',
                             controller: cameraController,
                             inputType: TextInputType.text,
+                            maxLength: 30,
                             obscureText: false,
                             validator: (p0) => null,
                           ),

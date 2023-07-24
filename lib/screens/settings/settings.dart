@@ -11,6 +11,7 @@ import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
+import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
 import 'package:nyoko/screens/settings/bookmarkeduser.dart';
@@ -169,14 +170,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     //is loged in and is photographer show settings tile for Calendar
                     isLogedIn && isPhotographer
                         ? settingTile(
-                            title: 'Calendar',
+                            title: 'Packages',
                             icon: const Icon(
-                              Icons.calendar_today_outlined,
+                              Icons.layers_outlined,
                               color: Colors.white,
                             ),
                             onTap: () {
                               PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const CalanderScreen(),
+                                  screen: const PackagesScreen(),
                                   withNavBar: true);
                             },
                           )

@@ -279,6 +279,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                             inputFeildCommon(
                               hintText: 'Title',
                               controller: _titleController,
+                              maxLength: 100,
                               inputType: TextInputType.text,
                               obscureText: false,
                               validator: (value) {
@@ -291,7 +292,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                             const SizedBox(height: 20),
                             //price Feild with trailing icon
                             priceFeildPkg(
-                              hintText: 'Price',
+                              hintText: 'Eg. 10',
                               controller: _priceController,
                               inputType: TextInputType.number,
                               obscureText: false,
@@ -305,8 +306,9 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                             ),
                             const SizedBox(height: 20),
                             inputFeildCommon(
-                              hintText: 'Photos',
+                              hintText: 'Eg. 20 to 30 photos',
                               controller: _photoController,
+                              maxLength: 30,
                               inputType: TextInputType.text,
                               obscureText: false,
                               validator: (value) {
@@ -331,11 +333,12 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                             // ),
                             const SizedBox(height: 20),
                             inputFeildCommon(
-                              hintText: 'Description',
+                              hintText: 'I will ...',
                               controller: _descriptionController,
                               inputType: TextInputType.text,
                               obscureText: false,
                               maxLines: 5,
+                              maxLength: 500,
                               validator: (value) {
                                 if (value.isEmpty) {
                                   return 'Please enter a description';

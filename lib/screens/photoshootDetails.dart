@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import "package:flutter/material.dart";
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:lecle_downloads_path_provider/lecle_downloads_path_provider.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
@@ -163,7 +164,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   ),
                 ),
               if (!isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Dilivered' ||
+                      widget.booking!.bookingStatus?.name == 'Delivered' ||
                   widget.booking!.bookingStatus?.name == 'Completed')
                 Consumer<PhotoVaultP>(
                   builder: (context, PhotoVaultP photovault, child) {
@@ -373,7 +374,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   isPhotographer &&
                       widget.booking!.bookingStatus?.name == 'Rejected' ||
                   isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Dilivered' ||
+                      widget.booking!.bookingStatus?.name == 'Delivered' ||
                   isPhotographer &&
                       widget.booking!.bookingStatus?.name == 'Completed')
                 Consumer<PhotoVaultP>(
@@ -461,9 +462,11 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               var fileName =
                                   '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
                               //get external storage directory
-                              var dir = await getTemporaryDirectory();
+                              var dir =
+                                  await DownloadsPath.downloadsDirectory();
+                              debugPrint(dir?.path);
                               //create path to save file
-                              var filePath = '${dir.path}/$fileName';
+                              var filePath = '${dir?.path}/$fileName';
                               final notificationPush =
                                   FlutterLocalNotificationsPlugin();
                               //ask for storage permission if not granted already
@@ -535,7 +538,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   isPhotographer &&
                       widget.booking!.bookingStatus?.name == 'Rejected' ||
                   isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Dilivered')
+                      widget.booking!.bookingStatus?.name == 'Delivered')
                 const SizedBox(
                   height: 15,
                 ),
@@ -550,18 +553,18 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         .getDownloadLink(widget.bookingId)
                         .then((value) => {
                               Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(widget.bookingId, 'Dilivered'),
+                                  .updateStatus(widget.bookingId, 'Delivered'),
                               setState(() {
                                 widget.booking!.bookingStatus?.name =
-                                    'Dilivered';
+                                    'Delivered';
                               }),
                             });
                   },
                 ),
               if (isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Dilivered')
+                  widget.booking!.bookingStatus?.name == 'Delivered')
                 buttonCustom(
-                  title: 'Dilivered',
+                  title: 'Delivered',
                   onPressed: () {},
                 ),
               if (!isPhotographer &&
@@ -579,7 +582,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       fontWeight: FontWeight.w600,
                     )),
               if (!isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Dilivered')
+                  widget.booking!.bookingStatus?.name == 'Delivered')
                 buttonCustom(
                   title: 'Complete Photoshoot',
                   onPressed: () {
@@ -663,9 +666,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         ),
                       ),
 
-                    if (widget.booking!.bookingStatus?.name == 'Dilivered')
+                    if (widget.booking!.bookingStatus?.name == 'Delivered')
                       const Text(
-                        'Your booking is dilivered please confirm the photoshoot',
+                        'Your booking is Delivered please confirm the photoshoot',
                         style: TextStyle(
                           fontFamily: kFontFamily,
                           fontSize: 16,

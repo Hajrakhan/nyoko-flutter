@@ -3,24 +3,21 @@ import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/models/bookings.dart';
 
 class BookingP with ChangeNotifier {
-  late List<BookingModel> _bookings;
-  late List<BookingModel> _pendingBookings;
-  final List<BookingModel> _upcomingBookings = [];
-  late List<BookingModel> _completedBookings;
-  late List<BookingModel> _cancelledBookings;
-  bool _isBookingLoading = false;
-
-  bool get isBookingLoading => _isBookingLoading;
-
+  List<BookingModel> _bookings = [];
+  //pending bookings
+  List<BookingModel> _pendingBookings = [];
+  //upcoming bookings
+  List<BookingModel> _upcomingBookings = [];
+  //completed bookings
+  List<BookingModel> _completedBookings = [];
+  //cancelled bookings
+  List<BookingModel> _cancelledBookings = [];
   BookingP() {
-    _bookings = [];
-    _pendingBookings = [];
-    _completedBookings = [];
-    _cancelledBookings = [];
     getBookingsBe();
   }
 
   List<BookingModel> get pendingBookings {
+    //sort pending bookings bookingStatus.name == "Pending"
     _pendingBookings
         .sort((a, b) => a.bookingStatus!.name.compareTo(b.bookingStatus!.name));
     return [..._pendingBookings];
@@ -29,7 +26,7 @@ class BookingP with ChangeNotifier {
   List<String> pastBookingStatus = [
     "Accepted",
     "Completed",
-    "Dilivered",
+    "Delivered",
     "Confirmed"
   ];
   List<String> cancelledBookingStatus = [
@@ -39,7 +36,7 @@ class BookingP with ChangeNotifier {
     "Withdrawn",
     "Refunded "
   ];
-
+  // ignore: unnecessary_getters_setters
   List<BookingModel> get completedBookings => _completedBookings;
   List<BookingModel> get upcomingBookings => _upcomingBookings;
   List<BookingModel> get cancelledBookings => _cancelledBookings;
@@ -47,6 +44,7 @@ class BookingP with ChangeNotifier {
 
   set bookings(List<BookingModel> value) {
     _bookings = value;
+    print(_bookings.map((e) => e.bookingStatus!.name).toList());
     getCompletedBookingsAndSet();
     getCancelledBookingsAndSet();
     getPendingBookingsAndSet();
@@ -72,13 +70,9 @@ class BookingP with ChangeNotifier {
   void getCompletedBookingsAndSet() async {
     _completedBookings = [];
     for (var element in _bookings) {
-      switch (element.bookingStatus!.name) {
-        case "Accepted":
-        case "Completed":
-        case "Dilivered":
-        case "Confirmed":
-          _completedBookings.add(element);
-          break;
+      //if element.bookingStatus.name matches any of the pastBookingStatus names
+      if (pastBookingStatus.contains(element.bookingStatus!.name)) {
+        _completedBookings.add(element);
       }
     }
   }
@@ -86,14 +80,9 @@ class BookingP with ChangeNotifier {
   void getCancelledBookingsAndSet() async {
     _cancelledBookings = [];
     for (var element in _bookings) {
-      switch (element.bookingStatus!.name) {
-        case "Cancelled":
-        case "Expired":
-        case "Rejected":
-        case "Withdrawn":
-        case "Refunded ":
-          _cancelledBookings.add(element);
-          break;
+      //if element.bookingStatus.name matches any of the pastBookingStatus names
+      if (cancelledBookingStatus.contains(element.bookingStatus!.name)) {
+        _cancelledBookings.add(element);
       }
     }
   }
@@ -165,6 +154,7 @@ class BookingP with ChangeNotifier {
     notifyListeners();
   }
 
+  //clear bookings
   void clearBookings() {
     _bookings = [];
     notifyListeners();
@@ -185,10 +175,12 @@ class BookingP with ChangeNotifier {
     notifyListeners();
   }
 
+  //get bookings from backend
   Future<void> getBookingsBe() async {
-    _isBookingLoading = true;
-    _bookings = await Bookings().getBookings();
-    _isBookingLoading = false;
+    await Bookings().getBookings().then((value) => {
+          bookings = value,
+        });
+
     notifyListeners();
   }
 
@@ -201,25 +193,14 @@ class BookingP with ChangeNotifier {
     for (var element in _bookings) {
       if (element.id == bookingId) {
         element.bookingStatus!.name = status;
-        if (status == "Pending") {
-          _completedBookings.remove(element);
-          _cancelledBookings.remove(element);
-          _pendingBookings.add(element);
-        } else if (pastBookingStatus.contains(status)) {
-          _pendingBookings.remove(element);
-          _cancelledBookings.remove(element);
-          _completedBookings.add(element);
-        } else if (cancelledBookingStatus.contains(status)) {
-          _pendingBookings.remove(element);
-          _completedBookings.remove(element);
-          _cancelledBookings.add(element);
-        }
       }
     }
+
     notifyListeners();
     return response;
   }
 
+  //get available dates
   Future<List<DateTime>> getAvailableDates(int phId, String date) async {
     return await Bookings().getAvailability(phId, date);
   }

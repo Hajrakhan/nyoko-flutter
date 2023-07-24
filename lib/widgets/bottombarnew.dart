@@ -3,6 +3,7 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
+import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/screens/explore.dart';
@@ -39,7 +40,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
   List<Widget> _buildScreensPhotographer() {
     return [
       const DashboardScreen(),
-      const PackagesScreen(),
+      const CalanderScreen(),
       const PhotoshootScreen(),
       NotificationsScreen(),
       const SettingsScreen(),
@@ -109,10 +110,10 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.square_stack_3d_up),
+        icon: const Icon(CupertinoIcons.calendar),
         activeColorPrimary: kHighlightColor,
         inactiveColorPrimary: kSecondaryColor,
-        title: ("Packages"),
+        title: ("Calender"),
         activeColorSecondary: kHighlightColor,
         inactiveColorSecondary: kSecondaryColor,
       ),
