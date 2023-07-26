@@ -6,6 +6,7 @@ import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/checklist.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 Widget topGridDesktop() {
   return Row(
@@ -28,51 +29,72 @@ Widget topGridDesktop() {
               return FutureBuilder(
                   future: profile.completionStatus(),
                   builder: (context, AsyncSnapshot snapshot) {
-                    print(snapshot.data);
-                    return Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const SizedBox(
-                          height: 20,
+                    if (snapshot.hasData) {
+                      return Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          const Text('Profile Creation',
+                              style: TextStyle(
+                                  color: kSecondaryColor,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14)),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          snapshot.data == 100
+                              ? SvgPicture.asset(
+                                  roundedTickIcon,
+                                  height: 32,
+                                  color: Colors.green,
+                                )
+                              : const Icon(
+                                  Icons.incomplete_circle,
+                                  color: kSecondaryColor,
+                                  size: 32,
+                                ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                              snapshot.data != null
+                                  ? '${snapshot.data}% Complete'
+                                  : '0% Complete',
+                              style: const TextStyle(
+                                  color: kSecondaryColor,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 12)),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                        ],
+                      );
+                    } else {
+                      return Shimmer.fromColors(
+                        direction: ShimmerDirection.ltr,
+                        baseColor: Colors.black38,
+                        highlightColor: Colors.white38,
+                        child: Container(
+                          height: 140,
+                          width: 200,
+                          decoration: BoxDecoration(
+                            color: kAccentColor,
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(10),
+                            ),
+                            border: Border.all(
+                              color: kAccentColor,
+                              width: 0,
+                            ),
+                          ),
                         ),
-                        const Text('Profile Creation',
-                            style: TextStyle(
-                                color: kSecondaryColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 12)),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        snapshot.data == 100
-                            ? SvgPicture.asset(
-                                roundedTickIcon,
-                                height: 32,
-                                color: Colors.green,
-                              )
-                            : const Icon(
-                                Icons.incomplete_circle,
-                                color: kSecondaryColor,
-                                size: 32,
-                              ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        Text(
-                            snapshot.data != null
-                                ? '${snapshot.data}% Complete'
-                                : '0% Complete',
-                            style: const TextStyle(
-                                color: kSecondaryColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 12)),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                      ],
-                    );
+                      );
+                    }
                   });
             },
           ),
@@ -100,51 +122,122 @@ Widget topGridDesktop() {
               return FutureBuilder(
                   future: profile.completionStatus(),
                   builder: (context, AsyncSnapshot snapshot) {
-                    print(snapshot.data);
-                    return Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const SizedBox(
-                          height: 20,
+                    if (snapshot.hasData) {
+                      return Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          const Text('Profile Status',
+                              style: TextStyle(
+                                  color: kSecondaryColor,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14)),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Icon(
+                            Icons.account_circle_outlined,
+                            color:
+                                snapshot.data >= 80 ? Colors.green : Colors.red,
+                            size: 32,
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          snapshot.data >= 80
+                              ?
+                              //just a green color neon circle
+                              Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      height: 15,
+                                      width: 15,
+                                      decoration: BoxDecoration(
+                                        color: Colors.green,
+                                        borderRadius: const BorderRadius.all(
+                                          Radius.circular(50),
+                                        ),
+                                        border: Border.all(
+                                          color: Colors.green,
+                                          width: 0,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      width: 10,
+                                    ),
+                                    Text(
+                                      'Published',
+                                      style: const TextStyle(
+                                          color: kSecondaryColor,
+                                          fontFamily: kFontFamily,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 12),
+                                    ),
+                                  ],
+                                )
+                              : Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      height: 15,
+                                      width: 15,
+                                      decoration: BoxDecoration(
+                                        color: Colors.red,
+                                        borderRadius: const BorderRadius.all(
+                                          Radius.circular(50),
+                                        ),
+                                        border: Border.all(
+                                          color: Colors.red,
+                                          width: 0,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      width: 10,
+                                    ),
+                                    Text(
+                                      'Not Published',
+                                      style: const TextStyle(
+                                          color: kSecondaryColor,
+                                          fontFamily: kFontFamily,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 12),
+                                    ),
+                                  ],
+                                ),
+                          const SizedBox(
+                            height: 18,
+                          ),
+                        ],
+                      );
+                    } else {
+                      return Shimmer.fromColors(
+                        direction: ShimmerDirection.ltr,
+                        baseColor: Colors.black38,
+                        highlightColor: Colors.white38,
+                        child: Container(
+                          height: 140,
+                          width: 200,
+                          decoration: BoxDecoration(
+                            color: kAccentColor,
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(10),
+                            ),
+                            border: Border.all(
+                              color: kAccentColor,
+                              width: 0,
+                            ),
+                          ),
                         ),
-                        const Text('Profile Status',
-                            style: TextStyle(
-                                color: kSecondaryColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 12)),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        snapshot.data == 100
-                            ? SvgPicture.asset(
-                                roundedTickIcon,
-                                height: 32,
-                                color: Colors.green,
-                              )
-                            : const Icon(
-                                Icons.incomplete_circle,
-                                color: kSecondaryColor,
-                                size: 32,
-                              ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        Text(
-                            snapshot.data != null
-                                ? '${snapshot.data}% Complete'
-                                : '0% Complete',
-                            style: const TextStyle(
-                                color: kSecondaryColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 12)),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                      ],
-                    );
+                      );
+                    }
                   });
             },
           ),
@@ -171,7 +264,28 @@ Widget topGridDesktop() {
               return FutureBuilder(
                   future: user.getChecklist(),
                   builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.done) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return Shimmer.fromColors(
+                        direction: ShimmerDirection.ltr,
+                        baseColor: Colors.black38,
+                        highlightColor: Colors.white38,
+                        child: Container(
+                          height: 140,
+                          width: 200,
+                          decoration: BoxDecoration(
+                            color: kAccentColor,
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(10),
+                            ),
+                            border: Border.all(
+                              color: kAccentColor,
+                              width: 0,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    if (snapshot.hasData) {
                       return GestureDetector(
                         onTap: () {
                           PersistentNavBarNavigator.pushNewScreen(context,
@@ -189,8 +303,8 @@ Widget topGridDesktop() {
                                 style: TextStyle(
                                     color: kSecondaryColor,
                                     fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 12)),
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14)),
                             const SizedBox(
                               height: 20,
                             ),
@@ -244,7 +358,7 @@ Widget topGridDesktop() {
                             height: 20,
                           ),
                           const Text(
-                            'Clear',
+                            'Incomplete',
                             style: TextStyle(
                                 color: kSecondaryColor,
                                 fontFamily: kFontFamily,

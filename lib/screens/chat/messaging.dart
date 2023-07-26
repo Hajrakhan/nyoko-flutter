@@ -204,9 +204,10 @@ class _MessagingScreenState extends State<MessagingScreen> {
                         controller: _messageController,
                         readOnly: isLoading,
                         autofocus: false,
-                        maxLines: 3,
+                        maxLines: 1,
                         minLines: 1,
                         maxLength: 1000,
+                        focusNode: FocusNode(),
                         //send on enter
                         onFieldSubmitted: (value) {
                           //dont close keyboard

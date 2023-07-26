@@ -752,6 +752,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
               child: FutureBuilder(
                 future: photographerFUllProfile,
                 builder: (context, snapshot) {
+                  debugPrint('snapshot.hasData ${snapshot.data?.totalRating}');
                   if (snapshot.hasData) {
                     return Text(
                       '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews}) Reviews',

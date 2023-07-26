@@ -66,7 +66,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                   focusedDay: _date,
                   daysOfWeekHeight: 50,
                   rowHeight: 60,
-                  
+
                   headerStyle: HeaderStyle(
                     decoration: BoxDecoration(
                       color: kPrimaryColor,
@@ -298,6 +298,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                         ),
                       for (BookingModel booking in bookings)
                         Container(
+                          key: ValueKey(booking.id),
                           margin: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
                           child: RequestCard(

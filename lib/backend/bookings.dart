@@ -178,6 +178,7 @@ class Bookings {
         body: bookingItem.toMap(),
         isauthenticated: true);
     response.stream.transform(utf8.decoder).listen((value) {});
+    debugPrint(response.statusCode.toString());
     return response.statusCode;
   }
 

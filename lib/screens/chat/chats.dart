@@ -445,7 +445,7 @@ class NotificationsScreen extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               alignment: Alignment.centerLeft,
               child: Consumer<AnoouncementP>(
-                builder: (context, AnoouncementP announcement, child) {
+                builder: (context, AnoouncementP announcement, chisld) {
                   if (announcement.loading) {
                     return const Center(
                         child: SpinKitCircle(
@@ -467,7 +467,7 @@ class NotificationsScreen extends StatelessWidget {
                           image:
                               '${announcement.announcements[index].featuredImage}',
                           url: announcement.announcements[index].url,
-                          location: 'Dhaka, Bangladesh',
+                          location: 'Doha, Qatar',
                           category: 'Announcement',
                           context: context);
                     },

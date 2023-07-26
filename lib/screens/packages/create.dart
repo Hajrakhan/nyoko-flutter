@@ -9,6 +9,7 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/location.dart';
@@ -17,6 +18,7 @@ import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
+import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:nyoko/screens/packages/widgets/cover.dart';
@@ -32,6 +34,7 @@ class CreatePkgWidget extends StatefulWidget {
 }
 
 class _CreatePkgWidgetState extends State<CreatePkgWidget> {
+  PackagesScreen? ancestor;
   bool serviceEnabled = false;
   LocationPermission permission = LocationPermission.denied;
   final _titleController = TextEditingController();
@@ -46,6 +49,8 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   final bool _location = false;
   final List<int> _locationIds = [];
   final List<LocationsModel> _locations = [];
+  //user currency code
+  String _currency = 'USD';
   final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
   Future<FindAutocompletePredictionsResponse> predictions =
       Future.value(const FindAutocompletePredictionsResponse([]));
@@ -57,11 +62,23 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   bool _isLoading = false;
   int longerThenExpected = 5;
   String currentLocation = '';
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _priceController.dispose();
+    _durationController.dispose();
+    _photoController.dispose();
+    _descriptionController.dispose();
+    _locationController.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
     super.initState();
-
+    LocalStorage storage = LocalStorage('nyoko');
+    _currency = storage.getItem('currency');
     _catagories =
         Provider.of<PackageProvider>(context, listen: false).getAllCatagories();
   }
@@ -296,7 +313,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                               controller: _priceController,
                               inputType: TextInputType.number,
                               obscureText: false,
-                              currency: 'USD',
+                              currency: _currency,
                               validator: (value) {
                                 if (value.isEmpty) {
                                   return 'Please enter a price';
@@ -480,9 +497,6 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                             buttonCustom(
                                 title: 'Submit',
                                 onPressed: () {
-                                  setState(() {
-                                    _isLoading = true;
-                                  });
                                   if (_formKey.currentState!.validate()) {
                                     _durationController.text.isEmpty
                                         ? _durationController.text = '60'
@@ -498,26 +512,20 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                       price: _priceController.text,
                                       photos: _photoController.text,
                                     );
+                                    setState(() {
+                                      _isLoading = true;
+                                    });
                                     Provider.of<PackageProvider>(context,
                                             listen: false)
                                         .createBookingItem(bookingItem)
                                         .then((value) {
                                       if (value == 201) {
-                                        Provider.of<PackageProvider>(context,
-                                                listen: false)
-                                            .getPackages()
-                                            .then((value) {
-                                          setState(() {
-                                            _isLoading = false;
-                                          });
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(
-                                            const SnackBar(
-                                              content: Text('Package Created'),
-                                            ),
-                                          );
-                                          Navigator.of(context).pop();
+                                        setState(() {
+                                          _isLoading = false;
                                         });
+
+                                        EasyLoading.showSuccess(
+                                            'Package created successfully');
                                       }
                                       if (value == 400) {
                                         setState(() {
@@ -542,7 +550,17 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                           ),
                                         );
                                       }
-
+                                      if (value == 500) {
+                                        setState(() {
+                                          _isLoading = false;
+                                        });
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          const SnackBar(
+                                            content: Text('Server error'),
+                                          ),
+                                        );
+                                      }
                                       //too many requests
                                       if (value == 429) {
                                         setState(() {

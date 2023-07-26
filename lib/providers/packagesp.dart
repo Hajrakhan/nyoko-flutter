@@ -17,7 +17,6 @@ class PackageProvider with ChangeNotifier {
     getIsLoading = true;
     packages = await Bookings().getMyPackages();
     getIsLoading = false;
-    notifyListeners();
   }
 
   //get all catagories

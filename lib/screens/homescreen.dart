@@ -83,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       inSubmit: (value) => {
                             PersistentNavBarNavigator.pushNewScreen(context,
                                 screen: SearcedScreen(value),
-                                withNavBar: false,
+                                withNavBar: true,
                                 pageTransitionAnimation:
                                     PageTransitionAnimation.cupertino)
                           },
