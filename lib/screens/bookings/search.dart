@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:intl/intl.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
+import 'package:nyoko/screens/bookings/widgets/searcheduserhr.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
 import 'package:nyoko/widgets/search_bar.dart';
@@ -32,11 +34,11 @@ class _SearcedScreenState extends State<SearcedScreen> {
   final FocusNode _focusNode = FocusNode();
   final LayerLink _layerLink = LayerLink();
   //start and end date for filter
-  DateTime? startDate = DateTime.now();
-  DateTime? endDate = DateTime.now().add(const Duration(days: 1));
+  DateTime? start = DateTime.now().add(const Duration(hours: 1));
+  DateTime? end = DateTime.now().add(const Duration(hours: 1));
   OverlayEntry? _overlayEntry;
   GlobalKey globalKey = GlobalKey();
-
+  bool listview = false;
   //date related variables
 
   @override
@@ -104,14 +106,6 @@ class _SearcedScreenState extends State<SearcedScreen> {
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context, listen: false).isVerifiedPhotographer();
-    final start = DateTime.now().add(Duration(minutes: 30));
-    final roundedStart =
-        DateTime(start.year, start.month, start.day, start.hour + 1);
-    final formattedDate = DateFormat('MMM d, hh:mm a').format(roundedStart);
-    final end = DateTime.now().add(Duration(hours: 1));
-    final roundedEnd = DateTime(end.year, end.month, end.day, end.hour + 1);
-    final formattedEndDate = DateFormat(' hh:mm a').format(roundedEnd);
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
@@ -160,7 +154,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                           )).then((value) {
                         if (value != null) {
                           setState(() {
-                            startDate = value;
+                            start = value;
                           });
                           showDialog(
                             context: context,
@@ -173,10 +167,10 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                   child: TimeRangePickCustom(
                                     selectedDate: DateTime.now(),
                                     busyHours: [],
-                                    onDateRangeSelected: (start, end) {
+                                    onDateRangeSelected: (startNew, endNew) {
                                       setState(() {
-                                        startDate = start;
-                                        endDate = end;
+                                        start = startNew;
+                                        end = endNew;
                                       });
                                     },
                                   ),
@@ -203,7 +197,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                       //  range picker
                     },
                     child: Text(
-                      'From  $formattedDate to $formattedEndDate',
+                      'From  ${dateTimeConverterWhole(start!)} to ${dateTimeConverterWhole(end!, timeOnly: true)}',
                       style: TextStyle(
                           color: kSecondaryColor.withOpacity(0.5),
                           fontSize: 14,
@@ -268,21 +262,26 @@ class _SearcedScreenState extends State<SearcedScreen> {
                   ),
                   Row(
                     children: [
-                      IconButton(
-                          onPressed: () {},
-                          icon: const Icon(
-                            Icons.compass_calibration_outlined,
-                            color: kAccentColor,
-                          )),
-                      IconButton(
-                          onPressed: () {},
-                          style: ButtonStyle(
-                              backgroundColor:
-                                  MaterialStateProperty.all(kAccentColor)),
-                          icon: const Icon(
-                            Icons.list,
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            listview = !listview;
+                          });
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.only(right: 10),
+                          height: 40,
+                          width: 40,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: kPrimaryColor,
+                          ),
+                          child: Icon(
+                            listview ? Icons.grid_view_rounded : Icons.list,
                             color: kSecondaryColor,
-                          )),
+                          ),
+                        ),
+                      ),
                     ],
                   )
                 ],
@@ -329,8 +328,18 @@ class _SearcedScreenState extends State<SearcedScreen> {
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: searchP.searched.length,
                         itemBuilder: (context, index) {
+                          if (listview) {
+                            return SearchedUserHorizontal(
+                              searched: searchP.searched[index],
+                              selectedsDate: start!,
+                              selectedeDate: end!,
+                              location: widget.search,
+                            );
+                          }
                           return SearchedUser(
                             searched: searchP.searched[index],
+                            selectedsDate: start!,
+                            selectedeDate: end!,
                             location: widget.search,
                           );
                         });

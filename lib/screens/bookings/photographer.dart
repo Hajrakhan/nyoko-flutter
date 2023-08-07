@@ -26,10 +26,18 @@ import 'package:shimmer/shimmer.dart';
 class PhotographerProfile extends StatefulWidget {
   static const routeName = '/photographer';
   final int id;
+  DateTime? selectedsDate;
+  DateTime? selectedeDate;
   String? location;
   List<int>? packagesonSearch;
-  PhotographerProfile(
-      {super.key, required this.id, this.location, this.packagesonSearch});
+  PhotographerProfile({
+    Key? key,
+    required this.id,
+    this.location,
+    this.packagesonSearch,
+    this.selectedsDate,
+    this.selectedeDate,
+  }) : super(key: key);
 
   @override
   State<PhotographerProfile> createState() => _PhotographerProfileState();
@@ -46,9 +54,16 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
   //only date
   var date = DateTime.now().toString().substring(0, 10);
   final String _startingAt = '0';
+  String reviewdata = '0.0 (0 reviews)';
 
   @override
   void initState() {
+    if (widget.selectedsDate != null) {
+      startDateTime = widget.selectedsDate!;
+    }
+    if (widget.selectedeDate != null) {
+      endDateTime = widget.selectedeDate!;
+    }
     super.initState();
     photographerFUllProfile = Provider.of<SearchP>(context, listen: false)
         .getPhotographerProfile(widget.id);
@@ -132,6 +147,9 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                 FutureBuilder(
                                   future: photographerFUllProfile,
                                   builder: (context, snapshot) {
+                                    reviewdata =
+                                        '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})';
+
                                     if (snapshot.hasData) {
                                       return Text(
                                         '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
@@ -420,8 +438,10 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                         ],
                                         onDateRangeSelected: (start, end) {
                                           setState(() {
-                                            startDateTime = start;
-                                            endDateTime = end;
+                                            startDateTime = start
+                                                .subtract(Duration(hours: 1));
+                                            endDateTime = end
+                                                .subtract(Duration(hours: 1));
                                           });
                                         },
                                       ),
@@ -560,13 +580,20 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                               ))
                                           .toList() ??
                                       [],
-                                  const DropdownMenuItem(
-                                    value: null,
-                                    enabled: false,
-                                    child: Text('Not in Location',
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.bold)),
-                                  ),
+                                  if (snapshot.data!.bookingItems
+                                          ?.where((element) =>
+                                              false ==
+                                              widget.packagesonSearch
+                                                  ?.contains(element.id))
+                                          .isEmpty ==
+                                      false)
+                                    const DropdownMenuItem(
+                                      value: null,
+                                      enabled: false,
+                                      child: Text('Not in Location',
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.bold)),
+                                    ),
                                   // show packages that are not in widget.packagesonSearch
                                   ...snapshot.data!.bookingItems
                                           ?.where((element) =>
@@ -642,10 +669,13 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) => BookingScreen(
-                                        startDate: startDateTime,
-                                        endDate: endDateTime,
+                                        startDate: startDateTime
+                                            .add(const Duration(hours: 1)),
+                                        endDate: endDateTime
+                                            .add(const Duration(hours: 1)),
                                         packageId: _selectedPkg!,
                                         userDate: widget.id,
+                                        reviewDetails: reviewdata,
                                       ),
                                     ),
                                   );

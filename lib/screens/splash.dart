@@ -42,6 +42,12 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   @override
+  //dispose
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(

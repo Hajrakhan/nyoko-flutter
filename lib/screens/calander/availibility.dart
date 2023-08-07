@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/models/availibility.dart';
+import 'package:nyoko/providers/userP.dart';
+import 'package:provider/provider.dart';
 
 class AvailibilityScreen extends StatefulWidget {
   final DateTime startDate;
@@ -239,9 +242,41 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                         borderRadius: BorderRadius.circular(16),
                       ),
                     ),
-                    onPressed: () {},
-                    child: const Text(
-                      'Submit',
+                    onPressed: () {
+                      if (_accepted) {
+                        setState(() {
+                          _isLoading = true;
+                        });
+                        Provider.of<UserP>(context, listen: false)
+                            .setAvailability(SetAvailibityModel(
+                          startDate: widget.startDate,
+                          endDate: widget.endDate,
+                        ))
+                            .then((value) {
+                          setState(() {
+                            _isLoading = false;
+                          });
+                          if (value == 201) {
+                            Navigator.of(context).pop();
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Something went wrong',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                    fontFamily: kFontFamily,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }
+                        });
+                      }
+                    },
+                    child: Text(
+                      _isLoading ? 'Loading...' : 'Submit',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,

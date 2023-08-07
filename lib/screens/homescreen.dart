@@ -53,10 +53,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
-    bool isloggedIn = Provider.of<Authentication>(context).isAuth;
-
     return Scaffold(
       backgroundColor: kBackgroundColor,
       appBar: AppBar(
@@ -138,7 +134,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               );
                             } else {
-                              if (predictionsUpdated.isEmpty) {
+                              if (predictionsUpdated.isEmpty ||
+                                  controller.text.isEmpty) {
                                 return const SizedBox();
                               }
 

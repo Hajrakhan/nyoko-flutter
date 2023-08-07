@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/user.dart';
@@ -18,12 +19,14 @@ class BookingScreen extends StatefulWidget {
   final packageId;
   // ignore: prefer_typing_uninitialized_variables
   final userDate;
+  final String? reviewDetails;
   const BookingScreen(
       {super.key,
       required this.startDate,
       required this.endDate,
       required this.packageId,
-      this.userDate});
+      this.userDate,
+      this.reviewDetails});
 
   @override
   State<BookingScreen> createState() => _BookingScreenState();
@@ -64,7 +67,6 @@ class _BookingScreenState extends State<BookingScreen> {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: kPrimaryColor,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Column(
@@ -76,75 +78,84 @@ class _BookingScreenState extends State<BookingScreen> {
                                 future: userData,
                                 builder: (context, snapshot) {
                                   if (snapshot.hasData) {
-                                    return Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      children: [
-                                        const SizedBox(width: 20),
-                                        CircleAvatar(
-                                          radius: 50,
-                                          backgroundImage:
-                                              CachedNetworkImageProvider(
-                                            '${snapshot.data?.profilePhoto}',
+                                    return Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 10, horizontal: 6),
+                                      decoration: BoxDecoration(
+                                        color: kPrimaryColor,
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        children: [
+                                          CircleAvatar(
+                                            radius: 50,
+                                            backgroundImage:
+                                                CachedNetworkImageProvider(
+                                              '${snapshot.data?.profilePhoto}',
+                                            ),
                                           ),
-                                        ),
-                                        const SizedBox(width: 20),
-                                        Flexible(
-                                          fit: FlexFit.loose,
-                                          child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                '${snapshot.data!.firstName} ${snapshot.data?.lastName}',
-                                                style: const TextStyle(
-                                                  fontSize: 20,
-                                                  fontFamily: kFontFamily,
-                                                  fontWeight: FontWeight.w600,
+                                          const SizedBox(width: 20),
+                                          Flexible(
+                                            fit: FlexFit.loose,
+                                            child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  '${snapshot.data!.firstName} ${snapshot.data?.lastName}',
+                                                  style: const TextStyle(
+                                                    fontSize: 20,
+                                                    fontFamily: kFontFamily,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
                                                 ),
-                                              ),
-                                              const SizedBox(height: 10),
-                                              Row(
-                                                children: [
-                                                  const Icon(
-                                                    Icons.location_on_outlined,
-                                                    color: kSecondaryColor,
-                                                  ),
-                                                  Text(
-                                                    '${snapshot.data?.homeLocation}',
-                                                    style: const TextStyle(
-                                                      fontSize: 15,
-                                                      fontFamily: kFontFamily,
-                                                      fontWeight:
-                                                          FontWeight.w600,
+                                                const SizedBox(height: 10),
+                                                Row(
+                                                  children: [
+                                                    const Icon(
+                                                      Icons
+                                                          .location_on_outlined,
+                                                      color: kSecondaryColor,
                                                     ),
-                                                  ),
-                                                ],
-                                              ),
-                                              const SizedBox(height: 10),
-                                              const Row(
-                                                children: [
-                                                  Icon(
-                                                    Icons.star,
-                                                    color: kSecondaryColor,
-                                                  ),
-                                                  SizedBox(width: 5),
-                                                  Text(
-                                                    '4.5 (100 reviews)',
-                                                    style: TextStyle(
-                                                      fontSize: 15,
-                                                      fontWeight:
-                                                          FontWeight.bold,
+                                                    Text(
+                                                      '${snapshot.data?.homeLocation}',
+                                                      style: const TextStyle(
+                                                        fontSize: 15,
+                                                        fontFamily: kFontFamily,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
                                                     ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ],
+                                                  ],
+                                                ),
+                                                const SizedBox(height: 10),
+                                                Row(
+                                                  children: [
+                                                    const Icon(
+                                                      Icons.star,
+                                                      color: kSecondaryColor,
+                                                    ),
+                                                    const SizedBox(width: 5),
+                                                    Text(
+                                                      widget.reviewDetails ??
+                                                          '',
+                                                      style: const TextStyle(
+                                                        fontSize: 15,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     );
                                   } else {
                                     return Center(
@@ -207,17 +218,16 @@ class _BookingScreenState extends State<BookingScreen> {
                                         const Text(
                                           'Start Date: ',
                                           style: TextStyle(
-                                            fontSize: 16,
                                             fontFamily: kFontFamily,
                                             color: kSecondaryColor,
-                                            fontWeight: FontWeight.w500,
+                                            fontWeight: FontWeight.w800,
                                           ),
                                         ),
                                         const SizedBox(width: 20),
                                         Text(
-                                          '${widget.startDate.day}/${widget.startDate.month}/${widget.startDate.year} ${widget.startDate.hour}:${widget.startDate.minute}',
+                                          dateTimeConverterWhole(
+                                              widget.startDate),
                                           style: const TextStyle(
-                                            fontSize: 16,
                                             fontFamily: kFontFamily,
                                             color: kSecondaryColor,
                                             fontWeight: FontWeight.w400,
@@ -239,16 +249,15 @@ class _BookingScreenState extends State<BookingScreen> {
                                         const Text(
                                           'End Date: ',
                                           style: TextStyle(
-                                            fontSize: 16,
                                             fontFamily: kFontFamily,
-                                            fontWeight: FontWeight.w500,
+                                            fontWeight: FontWeight.w800,
                                           ),
                                         ),
                                         const SizedBox(width: 20),
                                         Text(
-                                          '${widget.endDate.day}/${widget.endDate.month}/${widget.endDate.year} ${widget.endDate.hour}:${widget.endDate.minute}',
+                                          dateTimeConverterWhole(
+                                              widget.endDate),
                                           style: const TextStyle(
-                                            fontSize: 16,
                                             fontFamily: kFontFamily,
                                             color: kSecondaryColor,
                                             fontWeight: FontWeight.w400,
@@ -270,9 +279,8 @@ class _BookingScreenState extends State<BookingScreen> {
                                         const Text(
                                           'package: ',
                                           style: TextStyle(
-                                            fontSize: 20,
                                             fontFamily: kFontFamily,
-                                            fontWeight: FontWeight.w500,
+                                            fontWeight: FontWeight.w800,
                                           ),
                                         ),
                                         const SizedBox(width: 20),
@@ -281,7 +289,6 @@ class _BookingScreenState extends State<BookingScreen> {
                                           child: Text(
                                             '${widget.packageId.name}',
                                             style: const TextStyle(
-                                              fontSize: 14,
                                               fontFamily: kFontFamily,
                                               color: kSecondaryColor,
                                               fontWeight: FontWeight.w400,
@@ -306,17 +313,17 @@ class _BookingScreenState extends State<BookingScreen> {
                                           style: TextStyle(
                                             fontSize: 20,
                                             fontFamily: kFontFamily,
-                                            fontWeight: FontWeight.w500,
+                                            fontWeight: FontWeight.w800,
                                           ),
                                         ),
                                         const SizedBox(width: 20),
                                         Text(
                                           '${widget.packageId.price}',
                                           style: const TextStyle(
-                                            fontSize: 18,
+                                            fontSize: 20,
                                             fontFamily: kFontFamily,
                                             color: kSecondaryColor,
-                                            fontWeight: FontWeight.w600,
+                                            fontWeight: FontWeight.w800,
                                           ),
                                         ),
                                       ],

@@ -28,22 +28,20 @@ class NotificationProvider with ChangeNotifier {
 
   //mark all notifications as read
   Future<void> markAllAsRead() async {
-    final response = await Notifications().markAllAsRead();
-    if (response) {
-      for (var i = 0; i < _notifications.length; i++) {
-        _notifications[i].read = true;
-      }
+    for (var i = 0; i < _notifications.length; i++) {
+      _notifications[i].read = true;
+
       notifyListeners();
+      final response = await Notifications().markAllAsRead();
     }
   }
 
   //delete notifications
   Future<void> deleteNotifications() async {
+    _notifications = [];
     final response = await Notifications().deleteNotifications();
-    if (response) {
-      _notifications = [];
-      notifyListeners();
-    }
+
+    notifyListeners();
   }
 
   NotificationProvider() {

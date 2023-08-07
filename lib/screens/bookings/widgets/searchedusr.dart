@@ -10,9 +10,16 @@ import 'package:shimmer/shimmer.dart';
 
 class SearchedUser extends StatefulWidget {
   final SearchedUserModel searched;
+  final DateTime selectedsDate;
+  final DateTime selectedeDate;
   final String? location;
 
-  const SearchedUser({super.key, required this.searched, this.location});
+  const SearchedUser(
+      {super.key,
+      required this.searched,
+      this.location,
+      required this.selectedsDate,
+      required this.selectedeDate});
 
   @override
   State<SearchedUser> createState() => _SearchedUserState();
@@ -34,6 +41,8 @@ class _SearchedUserState extends State<SearchedUser> {
                 builder: (context) => PhotographerProfile(
                       id: widget.searched.photographer!.id ?? 0,
                       location: widget.location,
+                      selectedsDate: widget.selectedsDate,
+                      selectedeDate: widget.selectedeDate,
                       // id of the photographer bookingitems
                       packagesonSearch: [
                         for (var i in widget.searched.bookingItems!) i.id ?? 0

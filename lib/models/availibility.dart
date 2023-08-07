@@ -24,7 +24,7 @@ class SetAvailibityModel {
       );
 
   Map<String, dynamic> toMap() => {
-        "start_date": startDate?.toIso8601String(),
-        "end_date": endDate?.toIso8601String(),
+        "start_date": "${startDate?.toIso8601String()}",
+        "end_date": "${endDate?.toIso8601String()}",
       };
 }

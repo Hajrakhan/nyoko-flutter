@@ -46,7 +46,7 @@ class BookingModel {
             ? null
             : List<Location>.from(
                 json["location"].map((x) => Location.fromMap(x))),
-        bookingStatus: json["bookingStatus"],
+        bookingStatus: json["status"],
       );
 
   Map<String, dynamic> toMap() => {

@@ -40,7 +40,7 @@ class PhotoshootScreen extends StatelessWidget {
         child: ContainedTabBarView(
           tabs: const [
             Tab(
-              text: 'Pending',
+              text: 'Active',
             ),
             Tab(
               text: 'Past',

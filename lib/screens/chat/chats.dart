@@ -43,14 +43,34 @@ class NotificationsScreen extends StatelessWidget {
       ),
       body: ContainedTabBarView(
         tabs: [
-          const Tab(
-            text: 'Messages',
+          Consumer<ChatProvider>(
+            builder: (context, ChatProvider notif, child) {
+              return Tab(
+                child: badges.Badge(
+                  position: badges.BadgePosition.topEnd(top: -10, end: -25),
+                  showBadge: notif.chats.isNotEmpty
+                      ? notif.chats
+                              .map((e) => e.message?.seen == false ? 1 : 0)
+                              .reduce((value, element) => value + element) >
+                          0
+                      : false,
+                  badgeContent: Text(
+                    '${notif.chats.isNotEmpty ? notif.chats.map((e) => e.message?.seen == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 10),
+                    child: Text('Messages'),
+                  ),
+                ),
+              );
+            },
           ),
           Consumer<NotificationProvider>(
             builder: (context, NotificationProvider notif, child) {
               return Tab(
                 child: badges.Badge(
-                  position: badges.BadgePosition.topEnd(top: 0, end: 3),
+                  position: badges.BadgePosition.topEnd(top: -10, end: -25),
                   showBadge: notif.notifications.isNotEmpty
                       ? notif.notifications
                               .map((e) => e.read == false ? 1 : 0)

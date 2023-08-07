@@ -20,8 +20,8 @@ class Bookings {
       final List<BookingModel> bookings = [];
       for (var i = 0; i < data.length; i++) {
         //replace the bookingStatus with the status from the booking
-        data[i]['booking']['bookingStatus'] =
-            BookingStatus.fromMap(data[i]['status']);
+        data[i]['booking']['status'] =
+            BookingStatus.fromMap(data[i]['booking']['status']);
         data[i]['booking']['user'] = UserModel.fromJson(
             await UserData().getUserData(data[i]['booking']['user']));
         data[i]['booking']['photographer'] =

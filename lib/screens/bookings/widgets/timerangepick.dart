@@ -20,7 +20,7 @@ class TimeRangePickCustom extends StatefulWidget {
 class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   DateTime? _start;
   DateTime? _end;
-
+  bool jumpOverBusy = false;
   bool _isInRange(DateTime time) {
     if (_start == null || _end == null) {
       return true;
@@ -47,8 +47,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
         (index) => start.add(Duration(hours: index)));
 
     // Filter out busy times and times in the past.
-    final times =
-        allTimes.where((time) => time.isAfter(now) && !_isBusy(time)).toList();
+    final times = allTimes.where((time) => time.isAfter(now));
 
     // Build a list of chips.
     final chips = times.map<Widget>(_buildChip).toList();
@@ -75,16 +74,32 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       // Wrap with SingleChildScrollView to enable scrolling
-      child: Container(
-        width: MediaQuery.of(context)
-            .size
-            .width, // Set a fixed width for the container
-        child: Wrap(
-          spacing: 4.0,
-          runSpacing: 4.0,
-          alignment: WrapAlignment.start, // Align chips to the start of the row
-          children: _buildChips(),
-        ),
+      child: Column(
+        children: [
+          //Error message
+          if (jumpOverBusy)
+            const Text(
+              'You cannot select a time that is already booked',
+              style: TextStyle(color: Colors.red),
+            ),
+          if (jumpOverBusy)
+            const SizedBox(
+              height: 10,
+            ),
+          Container(
+            width: MediaQuery.of(context).size.width,
+            // Set a fixed width for the container
+            height: 300,
+            child: GridView.count(
+              shrinkWrap: true,
+              mainAxisSpacing: 4,
+              padding: const EdgeInsets.all(4),
+              crossAxisSpacing: 4,
+              crossAxisCount: 3,
+              children: _buildChips(),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -111,10 +126,25 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                 if (_isBusy(time)) {
                   return;
                 }
-                if (_start == null && _end == null) {
+                if (_start == null && _end == null && !_isBusy(time)) {
                   _start = time;
-                } else if (_start != null && _end == null) {
+                } else if (_start != null && _end == null && !_isBusy(time)) {
+                  //if there is any busy time between the start and end time, then do not set the end time
+                  for (var bt in widget.busyHours) {
+                    if (bt.isAfter(_start!) && bt.isBefore(time)) {
+                      jumpOverBusy = true;
+                      _start = time;
+                      return;
+                    }
+                  }
                   if (time.isAfter(_start!)) {
+                    for (var bt in widget.busyHours) {
+                      if (bt.isAfter(_start!) && bt.isBefore(time)) {
+                        jumpOverBusy = true;
+                        _start = time;
+                        return;
+                      }
+                    }
                     _end = time;
                   } else {
                     _end = _start;
@@ -122,12 +152,15 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                   }
                 } else {
                   // Both _start and _end are already set, so we clear _end
-                  _start = time;
-                  _end = null;
+                  if (_start != time) {
+                    _start = time;
+                    _end = null;
+                  }
                 }
               });
               if (_start != null && _end != null) {
                 widget.onDateRangeSelected(_start!, _end!);
+                Navigator.pop(context);
               }
             }
           : null,
@@ -139,7 +172,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
           ),
         ),
       ),
-      child: Padding(
+      child: Container(
         padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 0.0),
         child: Text(
           label,

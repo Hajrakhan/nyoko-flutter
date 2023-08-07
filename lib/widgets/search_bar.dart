@@ -29,7 +29,7 @@ Widget searchBar(
       fillColor: kInputFieldColor,
       filled: true,
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(25),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(
           color: kInputFieldColor,
         ),
@@ -51,7 +51,7 @@ Widget searchBar(
         ),
       ),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(25),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(
           color: kInputFieldColor,
         ),
