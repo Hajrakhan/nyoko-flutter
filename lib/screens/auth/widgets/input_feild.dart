@@ -41,7 +41,7 @@ Widget inputCustom({
       fillColor: kInputFieldColor,
       filled: true,
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(
           color: kInputFieldColor,
         ),
@@ -58,7 +58,7 @@ Widget inputCustom({
       hintText: hint,
       errorText: errorText,
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(
           color: Colors.red,
         ),
@@ -72,7 +72,7 @@ Widget inputCustom({
         height: 1.2,
       ),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(
           color: kInputFieldColor,
         ),

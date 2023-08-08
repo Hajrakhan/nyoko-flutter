@@ -168,20 +168,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           )
                         : const SizedBox(),
                     //is loged in and is photographer show settings tile for Calendar
-                    isLogedIn && isPhotographer
-                        ? settingTile(
-                            title: 'Packages',
-                            icon: const Icon(
-                              Icons.layers_outlined,
-                              color: Colors.white,
-                            ),
-                            onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const PackagesScreen(),
-                                  withNavBar: true);
-                            },
-                          )
-                        : const SizedBox(),
 
                     const Divider(
                       color: Colors.white,

@@ -21,7 +21,7 @@ Widget checkboxCustom({
         mouseCursor: MouseCursor.defer,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(
-            Radius.circular(2),
+            Radius.circular(1),
           ),
           side: BorderSide(
             color: Colors.white,

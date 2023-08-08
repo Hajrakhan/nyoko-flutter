@@ -10,6 +10,7 @@ import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/models/reviews.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -22,6 +23,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 //ReceivePort _port = ReceivePort();
@@ -30,6 +32,7 @@ class PhotoshootDetailsScreen extends StatefulWidget {
   static const routeName = '/photoshoot-details';
   final int bookingId;
   BookingModel? booking;
+
   PhotoshootDetailsScreen({super.key, required this.bookingId, this.booking});
 
   @override
@@ -40,6 +43,9 @@ class PhotoshootDetailsScreen extends StatefulWidget {
 class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   TextEditingController _reviewController = TextEditingController();
   //form key for review form
+  //local copy the page data that can be updated
+  late BookingModel pageData;
+
   int ratingSelected = 0;
 
   //list of action guides for user side status
@@ -111,12 +117,12 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     {
       'status': 'Cancelled',
       'description':
-          'Your photoshoot has been cancelled, please contact the client for more information',
+          'Your photoshoot has been cancelled by you, You can no longer continue with the photoshoot',
     },
     {
       'status': 'Rejected',
       'description':
-          'Your have rejected the booking, please contact the client for more information',
+          'Your have rejected the booking, you no longer can continue with the photoshoot',
     },
     {
       'status': 'Expired',
@@ -130,28 +136,14 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     }
   ];
   final _formKey = GlobalKey<FormState>();
-  @override
-  // void initState() {
-  //   super.initState();
-  //   IsolateNameServer.registerPortWithName(
-  //       _port.sendPort, 'downloader_send_port');
-  //   _port.listen((dynamic data) {
-  //     String id = data[0];
-  //     DownloadTaskStatus status = data[1];
-  //     int progress = data[2];
-  //     print('id: $id, status: $status, progress: $progress');
-  //   });
-  //   FlutterDownloader.registerCallback(downloadCallback);
-  // }
 
-  // @pragma('vm:entry-point')
-  // static void downloadCallback(
-  //     String id, DownloadTaskStatus status, int progress) {
-  //   final SendPort send =
-  //       IsolateNameServer.lookupPortByName('downloader_send_port')!;
-  //   send.send([id, status, progress]);
-  // }
-  //dispose the controller
+  @override
+  void initState() {
+    super.initState();
+    pageData = widget.booking!;
+  }
+
+  @override
   void dispose() {
     _reviewController.dispose();
     super.dispose();
@@ -162,6 +154,15 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     Provider.of<PhotoVaultP>(context, listen: false).getDeliverables();
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
+
+    List<Review> reviews = Provider.of<ReviewsProvider>(context).reviews;
+    double averageRating = reviews.length > 0
+        ? reviews
+                .map((e) => e.rating)
+                .reduce((value, element) => value! + element!)! /
+            reviews.length
+        : 0;
+    int totalReviews = reviews.length;
     return Scaffold(
       appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
       body: SingleChildScrollView(
@@ -172,7 +173,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               //booking details card
-              bookingCard(),
+              bookingCard(
+                averageRating,
+                totalReviews,
+              ),
               const SizedBox(height: 10),
               const Text('Photoshoot Details',
                   style: TextStyle(
@@ -197,8 +201,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 ),
                 child: Text(
                     '\t\t'
-                    '${widget.booking?.about ?? 'No disciption provided by the client'}',
-                    style: TextStyle(
+                    '${pageData.about ?? 'No disciption provided by the client'}',
+                    style: const TextStyle(
                       fontFamily: kFontFamily,
                       fontSize: 16,
                       color: kSecondaryColor,
@@ -223,10 +227,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       borderRadius: BorderRadius.circular(2),
                       color: kPrimaryColor,
                     ),
-                    child: Row(
+                    child: const Row(
                       children: [
-                        const Icon(Icons.payment, color: kSecondaryColor),
-                        const SizedBox(width: 10),
+                        Icon(Icons.payment, color: kSecondaryColor),
+                        SizedBox(width: 10),
                         Text('Cash ',
                             style: TextStyle(
                               fontFamily: kFontFamily,
@@ -257,8 +261,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   child: isPhotographer
                       ? Text(
                           '\t\t'
-                          '${actionGuidesPhotographer.firstWhere((element) => element['status'] == widget.booking?.bookingStatus?.name)['description']}',
-                          style: TextStyle(
+                          '${actionGuidesPhotographer.firstWhere((element) => element['status'] == pageData.bookingStatus?.name)['description']}',
+                          style: const TextStyle(
                             fontFamily: kFontFamily,
                             fontSize: 16,
                             color: kSecondaryColor,
@@ -266,8 +270,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           ))
                       : Text(
                           '\t\t'
-                          '${actionGuidesUser.firstWhere((element) => element['status'] == widget.booking?.bookingStatus?.name)['description']}',
-                          style: TextStyle(
+                          '${actionGuidesUser.firstWhere((element) => element['status'] == pageData.bookingStatus?.name)['description']}',
+                          style: const TextStyle(
                             fontFamily: kFontFamily,
                             fontSize: 16,
                             color: kSecondaryColor,
@@ -275,7 +279,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           ))),
 
               const SizedBox(height: 10),
-              if (widget.booking!.bookingStatus?.name == 'Pending')
+              if (pageData.bookingStatus?.name == 'Pending')
                 if (isPhotographer)
                   SizedBox(
                     width: MediaQuery.of(context).size.width,
@@ -287,48 +291,52 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             color: Colors.green.withOpacity(0.8),
                             onPressed: () {
                               setState(() {
-                                widget.booking!.bookingStatus?.name =
-                                    'Confirmed';
+                                pageData.bookingStatus?.name = 'Confirmed';
                               });
                               Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(
-                                      widget.booking!.id!, 'Confirmed');
+                                  .updateStatus(pageData.id!, 'Confirmed');
                             }),
                         const SizedBox(width: 10),
                         actionButton(
-                            title: 'Reject',
+                            title: 'Cancel',
                             icon: Icons.cancel,
                             color: Colors.red.withOpacity(0.7),
                             onPressed: () {
+                              setState(() {
+                                pageData.bookingStatus?.name = 'Cancelled';
+                              });
                               Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(
-                                      widget.booking!.id!, 'Rejected');
+                                  .updateStatus(pageData.id!, 'Cancelled');
                             })
                       ],
                     ),
                   ),
-              if (!isPhotographer)
-                SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  child: Row(
-                    children: [
-                      actionButton(
-                          title: 'Withdraw Booking Request',
-                          icon: Icons.cancel,
-                          color: kPrimaryColor,
-                          onPressed: () {
-                            Provider.of<BookingP>(context, listen: false)
-                                .updateStatus(widget.booking!.id!, 'Confirmed');
-                          })
-                    ],
+              if (pageData.bookingStatus?.name == 'Pending')
+                if (!isPhotographer)
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    child: Row(
+                      children: [
+                        actionButton(
+                            title: 'Withdraw Booking Request',
+                            icon: Icons.cancel,
+                            color: kPrimaryColor,
+                            onPressed: () {
+                              Provider.of<BookingP>(context, listen: false)
+                                  .updateStatus(pageData.id!, 'Confirmed');
+                            })
+                      ],
+                    ),
                   ),
-                ),
-              if (widget.booking!.bookingStatus?.name == 'Delivered' ||
-                  widget.booking!.bookingStatus?.name == 'Completed')
-                if (isPhotographer) photographerCRDCmp(),
-              if (!isPhotographer) userDiliverdCompleted(isPhotographer),
 
-              if (widget.booking!.bookingStatus?.name == 'Confirmed')
+              if (pageData.bookingStatus?.name == 'Delivered' ||
+                  pageData.bookingStatus?.name == 'Completed')
+                if (isPhotographer) photographerCRDCmp(),
+              if (pageData.bookingStatus?.name == 'Delivered' ||
+                  pageData.bookingStatus?.name == 'Completed')
+                if (!isPhotographer) userDiliverdCompleted(isPhotographer),
+
+              if (pageData.bookingStatus?.name == 'Confirmed')
                 if (isPhotographer)
                   SizedBox(
                     width: MediaQuery.of(context).size.width,
@@ -340,13 +348,13 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             color: Colors.green.withOpacity(0.8),
                             onPressed: () {
                               Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(
-                                      widget.booking!.id!, 'Delivered');
+                                  .updateStatus(pageData.id!, 'Delivered');
                             }),
                       ],
                     ),
                   ),
-              if (!isPhotographer)
+              if (!isPhotographer &&
+                  pageData.bookingStatus?.name == 'Confirmed')
                 SizedBox(
                   width: MediaQuery.of(context).size.width,
                   child: const Row(
@@ -365,71 +373,40 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 ),
               const SizedBox(height: 10),
               if (isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Confirmed' ||
+                      pageData.bookingStatus?.name == 'Confirmed' ||
                   isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Rejected' ||
-                  isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Delivered' ||
-                  isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Completed')
+                      pageData.bookingStatus?.name == 'Delivered' ||
+                  isPhotographer && pageData.bookingStatus?.name == 'Completed')
                 photographerCRDCmp(),
-              if (isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Confirmed' ||
-                  isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Rejected' ||
-                  isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Delivered')
-                const SizedBox(
-                  height: 15,
-                ),
 
-              if (isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Delivered')
-                buttonCustom(
-                  title: 'Delivered',
-                  onPressed: () {},
-                ),
+              const SizedBox(
+                height: 15,
+              ),
+
               if (!isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Confirmed')
-                const SizedBox(
-                  height: 15,
-                ),
-              if (!isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Confirmed')
-                const Text(
-                    'Waiting for photographer to deliver photoshoot you can see the status in the booking details',
-                    style: TextStyle(
-                      fontFamily: kFontFamily,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    )),
-              if (!isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Delivered')
+                  pageData.bookingStatus?.name == 'Delivered')
                 buttonCustom(
                   title: 'Complete Photoshoot',
                   onPressed: () {
                     Provider.of<BookingP>(context, listen: false)
                         .updateStatus(widget.bookingId, 'Completed');
                     setState(() {
-                      widget.booking!.bookingStatus?.name = 'Completed';
+                      pageData.bookingStatus?.name = 'Completed';
                     });
                   },
+                ),
+              if (!isPhotographer &&
+                  pageData.bookingStatus?.name == 'Confirmed')
+                const SizedBox(
+                  height: 15,
                 ),
 
               const SizedBox(height: 10),
               //show a box with the current status of the booking and what to do next
               statusCard(),
-              const SizedBox(height: 10),
-              //show a disablerd button if the booking is completed
-              if (widget.booking!.bookingStatus?.name == 'Completed')
-                buttonCustom(
-                  title: 'Completed',
-                  onPressed: () {},
-                ),
 
               const SizedBox(height: 10),
-              if (widget.booking!.bookingStatus?.name == 'Completed')
-                reviewSection(),
+              if (pageData.bookingStatus?.name == 'Completed') reviewSection(),
             ],
           ),
         ),
@@ -437,7 +414,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     );
   }
 
-  Container bookingCard() {
+  Container bookingCard(double avrage, int totalReviews) {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -460,7 +437,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 CircleAvatar(
                   radius: 50,
                   backgroundImage: CachedNetworkImageProvider(
-                    '${widget.booking?.user?.profilePhoto}',
+                    '${pageData.user?.profilePhoto}',
                   ),
                 ),
                 const SizedBox(width: 20),
@@ -471,7 +448,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${widget.booking?.user?.firstName} ${widget.booking?.user?.lastName}',
+                        '${pageData.user?.firstName} ${pageData.user?.lastName}',
                         style: const TextStyle(
                           fontSize: 20,
                           fontFamily: kFontFamily,
@@ -488,7 +465,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           Flexible(
                             fit: FlexFit.loose,
                             child: Text(
-                              '${widget.booking?.location?[0].address}',
+                              '${pageData.location?[0].address}',
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontFamily: kFontFamily,
@@ -499,16 +476,16 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         ],
                       ),
                       const SizedBox(height: 10),
-                      const Row(
+                      Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.star,
                             color: kSecondaryColor,
                           ),
-                          SizedBox(width: 5),
+                          const SizedBox(width: 5),
                           Text(
-                            '4.5 (100 reviews)',
-                            style: TextStyle(
+                            avrage.toStringAsFixed(1) + ' ' + '($totalReviews)',
+                            style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
                             ),
@@ -551,7 +528,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       const SizedBox(width: 20),
                       Text(
                         dateTimeConverterWhole(
-                            widget.booking?.startDate ?? DateTime.now()),
+                            pageData.startDate ?? DateTime.now()),
                         style: const TextStyle(
                           fontFamily: kFontFamily,
                           color: kSecondaryColor,
@@ -581,7 +558,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       const SizedBox(width: 20),
                       Text(
                         dateTimeConverterWhole(
-                            widget.booking?.endDate ?? DateTime.now()),
+                            pageData.endDate ?? DateTime.now()),
                         style: const TextStyle(
                           fontFamily: kFontFamily,
                           color: kSecondaryColor,
@@ -612,7 +589,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       Flexible(
                         fit: FlexFit.loose,
                         child: Text(
-                          '${widget.booking?.bookingItemId.name}',
+                          '${pageData.bookingItemId.name}',
                           style: const TextStyle(
                             fontSize: 14,
                             fontFamily: kFontFamily,
@@ -643,7 +620,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       ),
                       const SizedBox(width: 20),
                       Text(
-                        '${widget.booking?.bookingItemId.price}',
+                        '${pageData.bookingItemId.price}',
                         style: const TextStyle(
                           fontSize: 18,
                           fontFamily: kFontFamily,
@@ -765,14 +742,13 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             return;
                           }
                           CreateReview review = CreateReview(
-                            bookingId: widget.booking?.id ?? 0,
+                            bookingId: pageData.id ?? 0,
                             userId: 0,
-                            photographerId:
-                                widget.booking!.photographer!.id ?? 0,
+                            photographerId: pageData.photographer!.id ?? 0,
                             rating: ratingSelected,
                             review: _reviewController.text,
                           );
-                          debugPrint(widget.booking?.id.toString() ?? '0');
+                          debugPrint(pageData.id.toString() ?? '0');
 
                           reviewsp
                               .sendReview(
@@ -913,7 +889,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: kPrimaryColor,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -940,7 +916,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 ),
               ),
               Text(
-                '${widget.booking?.bookingStatus?.name}',
+                '${pageData.bookingStatus?.name}',
                 style: const TextStyle(
                   fontFamily: kFontFamily,
                   fontSize: 16,
@@ -951,7 +927,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           ),
           const SizedBox(height: 10),
           //show a little description of the status
-          if (widget.booking!.bookingStatus?.name == 'Pending')
+          if (pageData.bookingStatus?.name == 'Pending')
             const Text(
               'Your booking is pending please wait for the photographer to confirm your booking',
               style: TextStyle(
@@ -960,7 +936,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 fontWeight: FontWeight.w600,
               ),
             ),
-          if (widget.booking!.bookingStatus?.name == 'Confirmed')
+          if (pageData.bookingStatus?.name == 'Confirmed')
             const Text(
               'Your booking is confirmed please wait for the photographer to deliver your photoshoot',
               style: TextStyle(
@@ -969,7 +945,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 fontWeight: FontWeight.w600,
               ),
             ),
-          if (widget.booking!.bookingStatus?.name == 'Rejected')
+          if (pageData.bookingStatus?.name == 'Rejected')
             const Text(
               'Your booking is rejected please try again with another photographer',
               style: TextStyle(
@@ -979,7 +955,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
               ),
             ),
 
-          if (widget.booking!.bookingStatus?.name == 'Delivered')
+          if (pageData.bookingStatus?.name == 'Delivered')
             const Text(
               'Your booking is Delivered please confirm the photoshoot',
               style: TextStyle(
@@ -988,7 +964,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 fontWeight: FontWeight.w600,
               ),
             ),
-          if (widget.booking!.bookingStatus?.name == 'Completed')
+          if (pageData.bookingStatus?.name == 'Completed')
             const Text(
               'Your booking is completed you can download the photoshoot from the download button',
               style: TextStyle(
@@ -1085,15 +1061,15 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
                   //get external storage directory
                   var dir = await getTemporaryDirectory();
-                  debugPrint(dir?.path);
+                  debugPrint(dir.path);
                   //create path to save file
-                  var filePath = '${dir?.path}/$fileName';
+                  var filePath = '${dir.path}/$fileName';
                   final notificationPush = FlutterLocalNotificationsPlugin();
                   //ask for storage permission if not granted already
                   if (await Permission.storage.request().isGranted) {
                     //download file
                     debugPrint(downloadLink);
-                    await dio.download(downloadLink!, filePath,
+                    await dio.download(downloadLink, filePath,
                         onReceiveProgress: (rec, total) {
                       //show local notification
                       final int progress = ((rec / total) * 100).toInt();
@@ -1156,8 +1132,47 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   Consumer<PhotoVaultP> userDiliverdCompleted(bool isPhotographer) {
     return Consumer<PhotoVaultP>(
       builder: (context, PhotoVaultP photovault, child) {
-        if (photovault.deliverables.isEmpty) {
-          return const Center(child: CircularProgressIndicator());
+        if (photovault.isloading) {
+          return Shimmer.fromColors(
+            baseColor: const Color.fromARGB(255, 70, 67, 67)!,
+            highlightColor: Colors.grey[100]!,
+            child: Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    margin: const EdgeInsets.only(right: 10),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: kAccentColor,
+                    ),
+                    child: const Column(
+                      children: [
+                        Icon(Icons.upload_file,
+                            color: kSecondaryColor, size: 30),
+                        SizedBox(height: 10),
+                        Text('Upload Photos',
+                            style: TextStyle(
+                              fontFamily: kFontFamily,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            )),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.download,
+                        color: kSecondaryColor, size: 30),
+                    onPressed: () {},
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                ],
+              ),
+            ),
+          );
         }
         return Row(
           children: [
@@ -1203,10 +1218,11 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 ),
                 child: Column(
                   children: [
-                    Icon(Icons.upload_file, color: kSecondaryColor, size: 30),
-                    SizedBox(height: 10),
+                    const Icon(Icons.upload_file,
+                        color: kSecondaryColor, size: 30),
+                    const SizedBox(height: 10),
                     Text(!isPhotographer ? 'View Photos' : 'Upload Photos',
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontFamily: kFontFamily,
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -1236,7 +1252,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   //get external storage directory
                   var dir = await getTemporaryDirectory();
                   //create path to save file
-                  var filePath = '${dir?.path}/$fileName';
+                  var filePath = '${dir.path}/$fileName';
                   final notificationPush = FlutterLocalNotificationsPlugin();
                   //ask for storage permission if not granted already
                   launchUrl(Uri.parse(downloadLink!));
@@ -1254,6 +1270,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
       {required String title,
       required IconData icon,
       required Color color,
+      bool disabled = false,
       required Function onPressed}) {
     return ElevatedButton.icon(
       onPressed: () {
@@ -1261,7 +1278,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
       },
       icon: Icon(icon, color: kSecondaryColor),
       label: Text(title,
-          style: TextStyle(
+          style: const TextStyle(
             fontFamily: kFontFamily,
             fontSize: 16,
             fontWeight: FontWeight.w600,

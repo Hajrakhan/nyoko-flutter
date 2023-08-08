@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Common/restart.dart';
+import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/login.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -83,35 +84,22 @@ class _LoginScreenState extends State<LoginScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: SingleChildScrollView(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const SizedBox(
-                    height: 50,
+                    height: 150,
                   ),
-                  TopBar(
-                    title: 'NYOKO',
-                    logedIn: false,
-                  ),
-                  const SizedBox(
-                    height: 50,
-                  ),
-                  headingCustom(
-                    title: 'Sign In to Nyoko',
+                  Text(
+                    'NYOKO',
+                    style: TextStyle(
+                      fontSize: 50,
+                      fontWeight: FontWeight.w800,
+                      color: kSecondaryColor,
+                    ),
                   ),
                   const SizedBox(
                     height: 10,
-                  ),
-                  Row(
-                    children: [
-                      textCustom(title: 'New member?'),
-                      linkCustom(
-                          title: 'Sign Up',
-                          onTap: () {
-                            PersistentNavBarNavigator.pushNewScreen(context,
-                                screen: const SignUpScreen(), withNavBar: true);
-                          }),
-                    ],
                   ),
                   iserr ? const SizedBox(height: 10) : const SizedBox(),
                   iserr
@@ -288,6 +276,21 @@ class _LoginScreenState extends State<LoginScreen> {
                                     });
                           },
                         ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      textCustom(title: 'New member? '),
+                      linkCustom(
+                          title: 'Sign Up',
+                          onTap: () {
+                            PersistentNavBarNavigator.pushNewScreen(context,
+                                screen: const SignUpScreen(), withNavBar: true);
+                          }),
+                    ],
+                  ),
                   const SizedBox(
                     height: 20,
                   ),

@@ -137,75 +137,75 @@ class _SearcedScreenState extends State<SearcedScreen> {
               ),
               //overlay for the search bar
 
-              const SizedBox(
-                height: 20,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      showDatePicker(
-                          context: context,
-                          initialDate: DateTime.now(),
-                          firstDate: DateTime.now(),
-                          lastDate: DateTime.now().add(
-                            const Duration(days: 365),
-                          )).then((value) {
-                        if (value != null) {
-                          setState(() {
-                            start = value;
-                          });
-                          showDialog(
-                            context: context,
-                            builder: (context) {
-                              return AlertDialog(
-                                backgroundColor: kPrimaryColor,
-                                title: const Text('Select Date'),
-                                content: SizedBox(
-                                  height: 200,
-                                  child: TimeRangePickCustom(
-                                    selectedDate: DateTime.now(),
-                                    busyHours: [],
-                                    onDateRangeSelected: (startNew, endNew) {
-                                      setState(() {
-                                        start = startNew;
-                                        end = endNew;
-                                      });
-                                    },
-                                  ),
-                                ),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () {
-                                      Navigator.pop(context);
-                                    },
-                                    child: const Text(
-                                      'Confirm',
-                                      style: TextStyle(
-                                        color: kAccentColor,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              );
-                            },
-                          );
-                        }
-                      });
+              // const SizedBox(
+              //   height: 20,
+              // ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     GestureDetector(
+              //       onTap: () {
+              //         showDatePicker(
+              //             context: context,
+              //             initialDate: DateTime.now(),
+              //             firstDate: DateTime.now(),
+              //             lastDate: DateTime.now().add(
+              //               const Duration(days: 365),
+              //             )).then((value) {
+              //           if (value != null) {
+              //             setState(() {
+              //               start = value;
+              //             });
+              //             showDialog(
+              //               context: context,
+              //               builder: (context) {
+              //                 return AlertDialog(
+              //                   backgroundColor: kPrimaryColor,
+              //                   title: const Text('Select Date'),
+              //                   content: SizedBox(
+              //                     height: 200,
+              //                     child: TimeRangePickCustom(
+              //                       selectedDate: DateTime.now(),
+              //                       busyHours: [],
+              //                       onDateRangeSelected: (startNew, endNew) {
+              //                         setState(() {
+              //                           start = startNew;
+              //                           end = endNew;
+              //                         });
+              //                       },
+              //                     ),
+              //                   ),
+              //                   actions: [
+              //                     TextButton(
+              //                       onPressed: () {
+              //                         Navigator.pop(context);
+              //                       },
+              //                       child: const Text(
+              //                         'Confirm',
+              //                         style: TextStyle(
+              //                           color: kAccentColor,
+              //                         ),
+              //                       ),
+              //                     ),
+              //                   ],
+              //                 );
+              //               },
+              //             );
+              //           }
+              //         });
 
-                      //  range picker
-                    },
-                    child: Text(
-                      'From  ${dateTimeConverterWhole(start!)} to ${dateTimeConverterWhole(end!, timeOnly: true)}',
-                      style: TextStyle(
-                          color: kSecondaryColor.withOpacity(0.5),
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                ],
-              ),
+              //         //  range picker
+              //       },
+              //       child: Text(
+              //         'From  ${dateTimeConverterWhole(start!)} to ${dateTimeConverterWhole(end!, timeOnly: true)}',
+              //         style: TextStyle(
+              //             color: kSecondaryColor.withOpacity(0.5),
+              //             fontSize: 14,
+              //             fontWeight: FontWeight.bold),
+              //       ),
+              //     ),
+              //   ],
+              // ),
               const SizedBox(
                 height: 20,
               ),
@@ -251,7 +251,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                             '${Provider.of<SearchP>(context).searched.length} Photographers found in ${widget.search}',
                             style: Theme.of(context)
                                 .textTheme
-                                .titleLarge!
+                                .titleMedium!
                                 .copyWith(
                                     color: kSecondaryColor,
                                     fontWeight: FontWeight.bold),

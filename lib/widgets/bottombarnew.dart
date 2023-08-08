@@ -40,7 +40,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
   List<Widget> _buildScreensPhotographer() {
     return [
       const DashboardScreen(),
-      const CalanderScreen(),
+      const PackagesScreen(),
       const PhotoshootScreen(),
       NotificationsScreen(),
       const SettingsScreen(),
@@ -110,10 +110,10 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.calendar),
+        icon: const Icon(CupertinoIcons.square_stack_fill),
         activeColorPrimary: kHighlightColor,
         inactiveColorPrimary: kSecondaryColor,
-        title: ("Calender"),
+        title: ("Packages"),
         activeColorSecondary: kHighlightColor,
         inactiveColorSecondary: kSecondaryColor,
       ),
