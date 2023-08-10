@@ -1,7 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 
-Widget noRequestFound() {
+Widget noRequestFound(int index) {
+  //text for no request found according to index
+  String text = '';
+  switch (index) {
+    case 1:
+      text = 'You currently don\'t have any upcoming photoshoots.';
+      break;
+    case 2:
+      text = 'You currently don\'t have any completed photoshoots.';
+      break;
+    case 3:
+      text = 'You currently don\'t have any cancelled photoshoots.';
+      break;
+    default:
+      text = 'You currently don\'t have any photoshoots.';
+  }
   return Container(
     margin: const EdgeInsets.symmetric(vertical: 10),
     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
@@ -11,7 +26,7 @@ Widget noRequestFound() {
       color: Colors.black,
       borderRadius: BorderRadius.circular(16),
     ),
-    child: const Column(
+    child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -32,7 +47,7 @@ Widget noRequestFound() {
         SizedBox(
           height: 10,
         ),
-        Text('You do not have any request yet, check again within some time!',
+        Text('${text}',
             textAlign: TextAlign.center,
             style: TextStyle(
                 color: kAccentColor,

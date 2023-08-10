@@ -1,6 +1,8 @@
+import 'package:badges/badges.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/calander/calander.dart';
@@ -26,7 +28,6 @@ class BottomBarNew extends StatefulWidget {
 class _BottomBarNewState extends State<BottomBarNew> {
   final PersistentTabController _controller =
       PersistentTabController(initialIndex: 0);
-
   List<Widget> _buildScreens() {
     return [
       const HomeScreen(),
@@ -47,7 +48,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
     ];
   }
 
-  List<PersistentBottomNavBarItem> _navBarsItems() {
+  List<PersistentBottomNavBarItem> _navBarsItems(int notificationcount) {
     return [
       PersistentBottomNavBarItem(
         contentPadding: 0,
@@ -78,7 +79,12 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.chat_bubble),
+        icon: Badge(
+            showBadge: notificationcount > 0,
+            badgeContent: Text(
+              notificationcount.toString(),
+            ),
+            child: const Icon(CupertinoIcons.chat_bubble)),
         activeColorPrimary: kHighlightColor,
         inactiveColorPrimary: kSecondaryColor,
         title: ("Chat"),
@@ -97,7 +103,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
     ];
   }
 
-  List<PersistentBottomNavBarItem> _navBarsItemsPhotographer() {
+  List<PersistentBottomNavBarItem> _navBarsItemsPhotographer(
+      int notificationcount) {
     return [
       PersistentBottomNavBarItem(
         contentPadding: 0,
@@ -128,7 +135,12 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.chat_bubble),
+        icon: Badge(
+            showBadge: notificationcount > 0,
+            badgeContent: Text(
+              notificationcount.toString(),
+            ),
+            child: const Icon(CupertinoIcons.chat_bubble)),
         activeColorPrimary: kHighlightColor,
         inactiveColorPrimary: kSecondaryColor,
         title: ("Chat"),
@@ -179,6 +191,11 @@ class _BottomBarNewState extends State<BottomBarNew> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isloggedIn = Provider.of<Authentication>(context).isAuth;
+    int notificationcount = Provider.of<NotificationProvider>(context)
+        .notifications
+        .where((element) => element.read == false)
+        .toList()
+        .length;
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -192,10 +209,10 @@ class _BottomBarNewState extends State<BottomBarNew> {
                 ? _buildScreens()
                 : _buildScreens(),
         items: isPhotographer
-            ? _navBarsItemsPhotographer()
+            ? _navBarsItemsPhotographer(notificationcount)
             : isloggedIn
-                ? _navBarsItems()
-                : _navBarsItems(),
+                ? _navBarsItems(notificationcount)
+                : _navBarsItems(notificationcount),
         confineInSafeArea: true,
         backgroundColor: kPrimaryColor,
         handleAndroidBackButtonPress: true,

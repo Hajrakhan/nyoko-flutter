@@ -40,6 +40,7 @@ class BookingItem {
     this.photographerId,
     this.price,
     this.time,
+    this.priceindigit,
     this.photos,
     this.description,
     this.coverImage,
@@ -51,6 +52,7 @@ class BookingItem {
   int? photographerId;
   String? price;
   int? time;
+  int? priceindigit;
   String? photos;
   String? description;
   String? coverImage;
@@ -67,6 +69,7 @@ class BookingItem {
         photographerId: json["photographer_id"],
         price: json["price"],
         time: json["time"],
+        priceindigit: json["priceindigit"],
         photos: json["photos"],
         description: json["description"],
         coverImage: json["cover_image"],

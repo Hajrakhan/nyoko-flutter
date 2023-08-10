@@ -122,7 +122,7 @@ class _ContactUsState extends State<ContactUs> {
                     ),
                     const SizedBox(height: 10),
                     inputFeildCommon(
-                      hintText: 'Explain your question in detail',
+                      hintText: 'Provide additional information here...',
                       controller: _detailsController,
                       inputType: TextInputType.text,
                       obscureText: false,
@@ -195,7 +195,7 @@ class _ContactUsState extends State<ContactUs> {
                                                                 title:
                                                                     'Thank you',
                                                                 message:
-                                                                    'Your message has been sent successfully our team will review it and get back to you as soon as possible',
+                                                                    'Your message has been sent successfully our team will review it and get back to you as soon as possible.',
                                                                 button: 'Home',
                                                                 route:
                                                                     const HomeScreen()),

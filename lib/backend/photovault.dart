@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:nyoko/models/deliverable%20.dart';
 import 'package:nyoko/models/dropboxFile.dart';
 import 'package:nyoko/Utils/api.dart';
@@ -70,6 +71,7 @@ class PhotovaultBackend {
         '/files/upload-file-to-dropbox/',
         body: {'booking_id': bookingId.toString(), 'files': file},
         isauthenticated: true);
+    debugPrint(response.statusCode.toString());
     return response.statusCode;
   }
 

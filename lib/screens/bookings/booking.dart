@@ -6,6 +6,7 @@ import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photographer.dart';
+import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/widgets/topbar.dart';
@@ -40,6 +41,8 @@ class _BookingScreenState extends State<BookingScreen> {
     Future<UserModel> userData =
         Provider.of<PhotographerProfilrProvider>(context, listen: false)
             .getPhotographerProfile(widget.userDate);
+    Future<String> currency = Provider.of<UserP>(context).getCurrency();
+
     return Scaffold(
       appBar: AppBar(title: TopBar(title: 'NYOKO', logedIn: true)),
       body: isLoading
@@ -317,13 +320,16 @@ class _BookingScreenState extends State<BookingScreen> {
                                           ),
                                         ),
                                         const SizedBox(width: 20),
-                                        Text(
-                                          '${widget.packageId.price}',
-                                          style: const TextStyle(
-                                            fontSize: 20,
-                                            fontFamily: kFontFamily,
-                                            color: kSecondaryColor,
-                                            fontWeight: FontWeight.w800,
+                                        FutureBuilder(
+                                          future: currency,
+                                          builder: (context, snapshot) => Text(
+                                            '${snapshot.hasData ? snapshot.data : 'USD'} ${(widget.startDate.difference(widget.endDate).inHours * double.parse(widget.packageId!.priceindigits)).abs()}',
+                                            style: const TextStyle(
+                                              fontSize: 20,
+                                              fontFamily: kFontFamily,
+                                              color: kSecondaryColor,
+                                              fontWeight: FontWeight.w800,
+                                            ),
                                           ),
                                         ),
                                       ],

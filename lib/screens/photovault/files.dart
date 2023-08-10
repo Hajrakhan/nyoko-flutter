@@ -17,6 +17,8 @@ class FilesScreen extends StatefulWidget {
 }
 
 class _FilesScreenState extends State<FilesScreen> {
+  int totalFiles = 0;
+  int uploadedFiles = 0;
   @override
   Widget build(BuildContext context) {
     bool isPhotographer =
@@ -55,23 +57,90 @@ class _FilesScreenState extends State<FilesScreen> {
                             focusColor: kSecondaryColor,
                             onPressed: () => {
                               ImagePicker()
-                                  .pickImage(
-                                      source: ImageSource.gallery,
-                                      imageQuality: 50)
+                                  .pickMultiImage(imageQuality: 50)
                                   .then((value) => {
-                                        if (value != null)
-                                          {
-                                            Provider.of<PhotoVaultP>(context,
-                                                    listen: false)
-                                                .uploadFile(
-                                                    int.parse(widget.folderName
-                                                        .split('/')[1]),
-                                                    value.path)
-                                                .then((value) => {
-                                                      if (value == 200)
-                                                        {setState(() {})}
-                                                    })
-                                          }
+                                        setState(() {
+                                          totalFiles = value.length;
+                                          uploadedFiles = 0;
+                                        }),
+                                        showDialog(
+                                          barrierColor: kBackgroundColor,
+                                          barrierDismissible: false,
+                                          context: context,
+                                          builder: (context) {
+                                            return StatefulBuilder(
+                                              builder: (context, setState) {
+                                                for (var file in value) {
+                                                  Provider.of<PhotoVaultP>(
+                                                          context,
+                                                          listen: false)
+                                                      .uploadFile(
+                                                          int.parse(widget
+                                                              .folderName
+                                                              .split('/')[1]),
+                                                          file.path)
+                                                      .then((value) => {
+                                                            if (value == 200)
+                                                              setState(() {
+                                                                uploadedFiles +=
+                                                                    1;
+                                                              })
+                                                          });
+                                                }
+                                                return AlertDialog(
+                                                  backgroundColor:
+                                                      kPrimaryColor,
+                                                  title: const Text(
+                                                      'Uploading Files'),
+                                                  content: Column(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      const Text(
+                                                          'Please wait while we upload your files'),
+                                                      //total files
+                                                      const SizedBox(
+                                                          height: 16),
+                                                      Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        children: [
+                                                          Text(
+                                                              '$totalFiles files'),
+                                                          const Spacer(),
+                                                          Text(
+                                                              '$uploadedFiles uploaded'),
+                                                        ],
+                                                      ),
+                                                      //progress bar
+
+                                                      const SizedBox(
+                                                          height: 16),
+                                                      LinearProgressIndicator(
+                                                        backgroundColor:
+                                                            kBackgroundColor,
+                                                        color: kSecondaryColor,
+                                                        value: uploadedFiles /
+                                                            totalFiles,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  actions: [
+                                                    TextButton(
+                                                      onPressed: () {
+                                                        // Cancel the upload
+                                                        Navigator.pop(context);
+                                                      },
+                                                      child:
+                                                          const Text('Cancel'),
+                                                    ),
+                                                  ],
+                                                );
+                                              },
+                                            );
+                                          },
+                                        ),
                                       })
                             },
                             icon: const Icon(Icons.add_a_photo_rounded,

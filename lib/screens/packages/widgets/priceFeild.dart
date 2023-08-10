@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/screens/account/change_currency.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 Widget priceFeildPkg({
   required String hintText,
@@ -8,6 +10,8 @@ Widget priceFeildPkg({
   int? maxLines,
   bool? enabled,
   int? maxLength,
+  //context
+  required BuildContext context,
   required TextEditingController controller,
   required TextInputType inputType,
   required bool obscureText,
@@ -43,12 +47,18 @@ Widget priceFeildPkg({
             ),
           ),
           child: Center(
-            child: Text(
-              currency,
-              style: kInputFieldTextStyle.copyWith(
-                color: kSecondaryColor,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
+            child: InkWell(
+              onTap: () {
+                PersistentNavBarNavigator.pushNewScreen(context,
+                    screen: const ChangeCurrency(), withNavBar: true);
+              },
+              child: Text(
+                currency,
+                style: kInputFieldTextStyle.copyWith(
+                  color: kSecondaryColor,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),

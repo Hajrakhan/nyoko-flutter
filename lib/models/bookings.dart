@@ -13,6 +13,7 @@ class BookingModel {
     required this.endDate,
     required this.bookingItemId,
     required this.about,
+    this.price,
     this.location,
     this.bookingStatus,
   });
@@ -25,6 +26,7 @@ class BookingModel {
   final DateTime endDate;
   final BookingItemBookingModel bookingItemId;
   final String about;
+  String? price;
   List<Location>? location;
   BookingStatus? bookingStatus;
 
@@ -42,6 +44,7 @@ class BookingModel {
         endDate: DateTime.parse(json["end_date"]),
         bookingItemId: BookingItemBookingModel.fromMap(json["bookingItem_id"]),
         about: json["about"],
+        price: json["price"],
         location: json["location"] == null
             ? null
             : List<Location>.from(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/packages/view.dart';
 import 'package:nyoko/widgets/createpackagebtn.dart';
@@ -21,6 +22,7 @@ class PackagesScreen extends StatefulWidget {
 
 class _PackagesScreenState extends State<PackagesScreen> {
   int currentIndex = 0;
+  String currency = 'USD';
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -28,6 +30,16 @@ class _PackagesScreenState extends State<PackagesScreen> {
       context,
       listen: false,
     ).getPackages();
+  }
+
+  @override
+  initState() {
+    super.initState();
+    Provider.of<UserP>(context, listen: false).getCurrency().then((value) {
+      setState(() {
+        currency = value;
+      });
+    });
   }
 
   @override
@@ -137,7 +149,7 @@ class _PackagesScreenState extends State<PackagesScreen> {
                     : packageCard(
                         title: '${value.packages[index - 1].bookingItem!.name}',
                         price:
-                            '${value.packages[index - 1].bookingItem!.price}',
+                            ' ${value.packages[index - 1].bookingItem!.price}',
                         image:
                             '${value.packages[index - 1].bookingItem!.coverImage}',
                         location:

@@ -43,7 +43,7 @@ class ProfileShow extends StatelessWidget {
                     ),
                     subTitle(
                         title:
-                            'Upload your cover photo that reflectes the package'),
+                            'Edit your profile to add more information about yourself'),
                     const SizedBox(
                       height: 20,
                     ),

@@ -4,10 +4,12 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:intl/intl.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
+import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/bookings/booking.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
@@ -71,6 +73,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
 
   @override
   Widget build(BuildContext context) {
+    Future<String> currency = Provider.of<UserP>(context).getCurrency();
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -632,6 +635,33 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         },
                       )),
                     ),
+                    const SizedBox(height: 10),
+                    // total price
+                    if (_selectedPkg != null)
+                      FutureBuilder(
+                        future: currency,
+                        builder: (context, snapshot) => Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Text(
+                              'Total Price: ',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            Text(
+                              '${snapshot.hasData ? snapshot.data : 'USD'} ${(startDateTime.difference(endDateTime).inHours * double.parse(_selectedPkg!.priceindigits)).abs()}',
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     const SizedBox(height: 10),
                     Provider.of<ProfileP>(context, listen: false)
                             .isMe(widget.id)

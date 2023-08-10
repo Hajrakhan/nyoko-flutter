@@ -38,9 +38,6 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
               }
               if (snapshot.hasError) {
                 throw Exception(snapshot.error);
-                return Center(
-                  child: Text('An error occured!${snapshot.error}'),
-                );
               }
               return Container(
                 padding: const EdgeInsets.all(20),
@@ -67,10 +64,10 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     PieChart(
                       totalValue: 100,
                       dataMap: {
-                        'Completed': snapshot.data?.profileCompletionPercentage
+                        'Inomplete': snapshot.data?.profileCompletionPercentage
                                 .toDouble() ??
                             0,
-                        'Incomplete': snapshot.data?.profileCompletionPercentage
+                        'Completed': snapshot.data?.profileCompletionPercentage
                                 .toDouble() ??
                             0 - 100,
                       },
@@ -78,8 +75,8 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       chartLegendSpacing: 32,
                       chartRadius: MediaQuery.of(context).size.width / 3.2,
                       colorList: const [
-                        kSecondaryColor,
-                        kAccentColor,
+                        Colors.red,
+                        Colors.green,
                       ],
                       initialAngleInDegree: 0,
                       chartType: ChartType.ring,
@@ -117,7 +114,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                           color: kPrimaryColor,
-                          borderRadius: BorderRadius.circular(10)),
+                          borderRadius: BorderRadius.circular(6)),
                       child: Row(
                         children: [
                           const SizedBox(
@@ -126,7 +123,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                           snapshot.data?.profilePicture == true
                               ? const Icon(
                                   Icons.check_circle_outline,
-                                  color: kSecondaryColor,
+                                  color: Colors.green,
                                   size: 30,
                                 )
                               : const Icon(
@@ -161,7 +158,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                           color: kPrimaryColor,
-                          borderRadius: BorderRadius.circular(10)),
+                          borderRadius: BorderRadius.circular(6)),
                       child: Row(
                         children: [
                           const SizedBox(
@@ -170,7 +167,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                           snapshot.data?.coverPhoto == true
                               ? const Icon(
                                   Icons.check_circle_outline,
-                                  color: kSecondaryColor,
+                                  color: Colors.green,
                                   size: 30,
                                 )
                               : const Icon(
@@ -208,8 +205,9 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                           color: kPrimaryColor,
-                          borderRadius: BorderRadius.circular(10)),
+                          borderRadius: BorderRadius.circular(6)),
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           const SizedBox(
                             width: 20,
@@ -217,7 +215,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                           snapshot.data?.portfolio == true
                               ? const Icon(
                                   Icons.check_circle_outline,
-                                  color: kSecondaryColor,
+                                  color: Colors.green,
                                   size: 30,
                                 )
                               : const Icon(
@@ -260,8 +258,9 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                             color: kPrimaryColor,
-                            borderRadius: BorderRadius.circular(10)),
+                            borderRadius: BorderRadius.circular(6)),
                         child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             const SizedBox(
                               width: 20,
@@ -269,7 +268,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                             snapshot.data?.bookingItem == true
                                 ? const Icon(
                                     Icons.check_circle_outline,
-                                    color: kSecondaryColor,
+                                    color: Colors.green,
                                     size: 30,
                                   )
                                 : const Icon(

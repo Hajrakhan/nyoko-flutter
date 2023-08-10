@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import "package:flutter/material.dart";
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:lecle_downloads_path_provider/lecle_downloads_path_provider.dart';
@@ -130,7 +131,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           'Your booking offer has been expired because of no response from client, please contact the client for more information',
     },
     {
-      'status': 'Accepted',
+      'status': 'Completed',
       'description':
           'Your booking has been accepted ,please rate the client and provide a review for the photoshoot',
     }
@@ -322,8 +323,11 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             icon: Icons.cancel,
                             color: kPrimaryColor,
                             onPressed: () {
+                              setState(() {
+                                pageData.bookingStatus?.name = 'Withdrawn';
+                              });
                               Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(pageData.id!, 'Confirmed');
+                                  .updateStatus(pageData.id!, 'Withdrawn');
                             })
                       ],
                     ),
@@ -347,8 +351,20 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             icon: Icons.check,
                             color: Colors.green.withOpacity(0.8),
                             onPressed: () {
-                              Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(pageData.id!, 'Delivered');
+                              EasyLoading.show(status: 'Please wait...');
+                              Provider.of<PhotoVaultP>(context, listen: false)
+                                  .getDownloadLink(widget.bookingId)
+                                  .then((value) => {
+                                        Provider.of<BookingP>(context,
+                                                listen: false)
+                                            .updateStatus(
+                                                widget.bookingId, 'Delivered'),
+                                        setState(() {
+                                          widget.booking!.bookingStatus?.name =
+                                              'Delivered';
+                                        }),
+                                        EasyLoading.dismiss(),
+                                      });
                             }),
                       ],
                     ),
@@ -372,12 +388,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   ),
                 ),
               const SizedBox(height: 10),
-              if (isPhotographer &&
-                      pageData.bookingStatus?.name == 'Confirmed' ||
-                  isPhotographer &&
-                      pageData.bookingStatus?.name == 'Delivered' ||
-                  isPhotographer && pageData.bookingStatus?.name == 'Completed')
-                photographerCRDCmp(),
 
               const SizedBox(
                 height: 15,

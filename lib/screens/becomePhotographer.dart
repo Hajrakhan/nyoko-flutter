@@ -51,11 +51,13 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                Text(
-                  'This may take a while depending on your internet connection',
-                  style: TextStyle(
-                    color: kSecondaryColor,
-                    fontSize: 15,
+                Center(
+                  child: Text(
+                    'This may take a while depending on your internet connection',
+                    style: TextStyle(
+                      color: kSecondaryColor,
+                      fontSize: 15,
+                    ),
                   ),
                 ),
               ],
@@ -75,7 +77,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
                     child: Text(
-                      'You are about to become a photographer on Nyoko. This means you will be able to get offers from clients and earn money. It will require you to upload your portfolio and other details. Are you sure you want to proceed?',
+                      'You are about to become a photographer on Nyoko. This means you will be able to recive booking request and earn money.You will need to upload your portfolio and other details',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 18,
@@ -181,7 +183,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
                     child: Text(
-                      'We will review your application and get back to you within 24 hours',
+                      'We will review your application and get back to you within 24 hours.',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 18,
@@ -200,7 +202,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text(
-                                'Please attach all the required documents',
+                                'Please attach all the required documents.',
                                 style: TextStyle(
                                   color: kSecondaryColor,
                                   fontSize: 18,
@@ -230,7 +232,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                             args: ScreenArguments(
                                           title: 'Application Submitted',
                                           message:
-                                              'Your application has been submitted. We will get back to you within 24 hours',
+                                              'Your application has been submitted. We will get back to you within 24 hours.',
                                           button: "Back to Home",
                                           route: const HomeScreen(),
                                         ))));
@@ -242,7 +244,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                             args: ScreenArguments(
                                           title: 'Application Failed',
                                           message:
-                                              'Your application has failed. Please try again',
+                                              'Your application has failed. Please try again.',
                                           button: "Back to Home",
                                           route: const HomeScreen(),
                                         ))));

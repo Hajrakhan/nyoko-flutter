@@ -91,7 +91,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 itemBuilder: (context, index) {
                   if (index == 0) {
                     if (pendingRequests.isEmpty) {
-                      return noRequestFound();
+                      return noRequestFound(1);
                     }
                     return const SizedBox(
                       height: 0,

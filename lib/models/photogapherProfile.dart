@@ -228,6 +228,7 @@ class BookingItem {
     this.catagoryId,
     this.photographerId,
     this.price,
+    this.priceindigits,
     this.time,
     this.photos,
     this.description,
@@ -240,6 +241,8 @@ class BookingItem {
   CatagoryId? catagoryId;
   int? photographerId;
   String? price;
+  String? priceindigits;
+
   int? time;
   String? photos;
   String? description;
@@ -259,6 +262,7 @@ class BookingItem {
             : CatagoryId.fromMap(json["catagory_id"]),
         photographerId: json["photographer_id"],
         price: json["price"],
+        priceindigits: json["priceindigit"].toString(),
         time: json["time"],
         photos: json["photos"],
         description: json["description"],

@@ -325,6 +325,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                         priceFeildPkg(
                           hintText: 'Price',
                           controller: _priceController,
+                          context: context,
                           inputType: TextInputType.number,
                           obscureText: false,
                           currency: 'USD',

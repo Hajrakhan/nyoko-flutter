@@ -153,7 +153,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   withNavBar: true);
                             },
                           ),
-                    isLogedIn
+                    isLogedIn && !isPhotographer
                         ? settingTile(
                             title: 'Saved Photographers',
                             icon: const Icon(

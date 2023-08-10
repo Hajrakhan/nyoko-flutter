@@ -319,6 +319,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                   inputType: TextInputType.number,
                                   obscureText: false,
                                   currency: _currency,
+                                  context: context,
                                   validator: (value) {
                                     if (value.isEmpty) {
                                       return 'Please enter a price';

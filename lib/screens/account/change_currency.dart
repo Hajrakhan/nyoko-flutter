@@ -3,6 +3,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/widgets/topbar.dart';
@@ -21,6 +22,16 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
   final _dropdownFormKey = GlobalKey<FormState>();
   bool _isLoading = false;
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    Provider.of<UserP>(context, listen: false).getCurrency().then((value) => {
+          setState(() {
+            selectedValue = value;
+          })
+        });
+  }
+
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();

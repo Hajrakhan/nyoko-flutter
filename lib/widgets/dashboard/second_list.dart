@@ -11,6 +11,7 @@ Widget listDashboardDesktop(BuildContext context) {
       paddingListHorizontal: 0,
       paddingListBottom: 0,
       openAndCloseAnimation: true,
+      headerBorderRadius: 6,
       scaleWhenAnimating: false,
       children: [
         AccordionSection(
@@ -103,25 +104,6 @@ Widget listDashboardDesktop(BuildContext context) {
               ),
               const SizedBox(
                 height: 10,
-              ),
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('Rank',
-                      style: TextStyle(
-                          color: kSecondaryColor,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 18)),
-                  Text(
-                    '0',
-                    style: TextStyle(
-                        color: Colors.amber,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 18),
-                  ),
-                ],
               ),
             ],
           ),

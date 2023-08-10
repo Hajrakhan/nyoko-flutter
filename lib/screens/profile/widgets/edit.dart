@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
@@ -39,6 +40,9 @@ class _EditProfileState extends State<EditProfile> {
   TextEditingController cameraController = TextEditingController();
 
   DateTime? selectedDate;
+
+  //FORM KEY
+  final _formKey = GlobalKey<FormState>();
   @override
   void dispose() {
     firstName.dispose();
@@ -91,8 +95,13 @@ class _EditProfileState extends State<EditProfile> {
                                   .pickImage(source: ImageSource.gallery)
                                   .then((value) {
                                 if (value != null) {
+                                  EasyLoading.show(status: 'Uploading');
                                   Provider.of<ProfileP>(context, listen: false)
-                                      .uploadProfileImage(value.path);
+                                      .uploadProfileImage(value.path)
+                                      .then((value) => {
+                                            if (value == 200)
+                                              {EasyLoading.dismiss()}
+                                          });
                                 }
                               })
                             }),
@@ -125,8 +134,13 @@ class _EditProfileState extends State<EditProfile> {
                                   .pickImage(source: ImageSource.gallery)
                                   .then((value) {
                                 if (value != null) {
+                                  EasyLoading.show(status: 'Uploading');
                                   Provider.of<ProfileP>(context, listen: false)
-                                      .uploadCoverPhoto(value.path);
+                                      .uploadCoverPhoto(value.path)
+                                      .then((value) => {
+                                            if (value == 200)
+                                              {EasyLoading.dismiss()}
+                                          });
                                 }
                               })
                             }),
@@ -152,196 +166,246 @@ class _EditProfileState extends State<EditProfile> {
                         color: kPortfolioButtonColor,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          inputFeild(
-                            hintText: 'First name',
-                            controller: firstName,
-                            inputType: TextInputType.name,
-                            maxLength: 30,
-                            obscureText: false,
-                            validator: (value) {
-                              if (value.isEmpty) {
-                                return 'Please enter your first name';
-                              }
-                              return null;
-                            },
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          inputFeild(
-                            hintText: 'Last name',
-                            controller: lastName,
-                            maxLength: 30,
-                            inputType: TextInputType.name,
-                            obscureText: false,
-                            validator: (value) {
-                              if (value.isEmpty) {
-                                return 'Please enter your last name';
-                              }
-                              return null;
-                            },
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          //gender
-                          inputFeild(
-                            hintText: 'Gender',
-                            controller: gender,
-                            inputType: TextInputType.text,
-                            obscureText: false,
-                            validator: (p0) => null,
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          //home town
-                          inputFeild(
-                            hintText: 'Home Address',
-                            controller: homeAdress,
-                            maxLength: 100,
-                            inputType: TextInputType.text,
-                            obscureText: false,
-                            validator: (p0) => null,
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          //dob
-                          GestureDetector(
-                            onTap: () async {
-                              final DateTime? picked = await showDatePicker(
-                                context: context,
-                                initialDate: DateTime.now(),
-                                firstDate: DateTime(1900, 1),
-                                lastDate: DateTime(2101),
-                              );
-                              if (picked != null && picked != selectedDate) {
-                                dobController.text =
-                                    '${picked.day} ${monthName(picked.month)} ${picked.year}';
-                                selectedDate = picked;
-                              }
-                            },
-                            child: inputFeild(
-                              hintText: 'Date of Birth',
-                              controller: dobController,
-                              inputType: TextInputType.datetime,
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            inputFeild(
+                              hintText: 'First name',
+                              controller: firstName,
+                              inputType: TextInputType.name,
+                              maxLength: 30,
                               obscureText: false,
-                              validator: (p0) => null,
-                              enabled: false,
+                              validator: (value) {
+                                if (value.isEmpty) {
+                                  return 'Please enter your first name';
+                                }
+                                return null;
+                              },
                             ),
-                          ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            inputFeild(
+                              hintText: 'Last name',
+                              controller: lastName,
+                              maxLength: 30,
+                              inputType: TextInputType.name,
+                              obscureText: false,
+                              validator: (value) {
+                                if (value.isEmpty) {
+                                  return 'Please enter your last name';
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            //gender
+                            inputFeild(
+                              hintText: 'Gender',
+                              controller: gender,
+                              inputType: TextInputType.text,
+                              obscureText: false,
+                              validator: (value) {
+                                if (value.isEmpty) {
+                                  return 'Please Add your gender';
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            //home town
+                            inputFeild(
+                              hintText: 'Home Address',
+                              controller: homeAdress,
+                              maxLength: 100,
+                              inputType: TextInputType.text,
+                              obscureText: false,
+                              validator: (value) {
+                                if (value.isEmpty) {
+                                  return 'Please Add your home address';
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            //dob
+                            GestureDetector(
+                              onTap: () async {
+                                final DateTime? picked = await showDatePicker(
+                                  context: context,
+                                  initialDate: DateTime.now(),
+                                  firstDate: DateTime(1900, 1),
+                                  lastDate: DateTime(2101),
+                                );
+                                if (picked != null && picked != selectedDate) {
+                                  dobController.text =
+                                      '${picked.day} ${monthName(picked.month)} ${picked.year}';
+                                  setState(() {
+                                    selectedDate = picked;
+                                  });
+                                }
+                              },
+                              child: inputFeild(
+                                hintText: 'Date of Birth',
+                                controller: dobController,
+                                inputType: TextInputType.datetime,
+                                obscureText: false,
+                                validator: (value) {
+                                  //check if more than 18
+                                  if (value.isEmpty) {
+                                    return 'Please Add your date of birth';
+                                  }
 
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          //phone
-                          inputFeild(
-                            hintText: 'Phone',
-                            maxLength: 15,
-                            controller: phoneController,
-                            inputType: TextInputType.phone,
-                            obscureText: false,
-                            validator: (p0) => null,
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          //language
-                          inputFeild(
-                            hintText: 'Languages',
-                            controller: languageController,
-                            inputType: TextInputType.text,
-                            obscureText: false,
-                            validator: (p0) => null,
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          //bio
-                          inputFeild(
-                            hintText: 'About you',
-                            controller: bioController,
-                            context: context,
-                            maxLines: 3,
-                            minLines: 3,
-                            maxLength: 500,
-                            inputType: TextInputType.text,
-                            obscureText: false,
-                            validator: (p0) => null,
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          //camera
-                          inputFeild(
-                            hintText: 'Camera',
-                            controller: cameraController,
-                            inputType: TextInputType.text,
-                            maxLength: 30,
-                            obscureText: false,
-                            validator: (p0) => null,
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              submitButton(
-                                  text: 'Submit',
-                                  onPressed: () {
-                                    ProfileModel profileModel = ProfileModel(
-                                      firstName: firstName.text,
-                                      lastName: lastName.text,
-                                      gender: gender.text,
-                                      homeLocation: homeAdress.text,
-                                      dateBirth: selectedDate ?? DateTime.now(),
-                                      phone: phoneController.text,
-                                      languages: languageController.text,
-                                      about: bioController.text,
-                                      camera: cameraController.text,
-                                    );
-                                    Provider.of<ProfileP>(context,
-                                            listen: false)
-                                        .updateProfile(profileModel)
-                                        .then((value) => {
-                                              if (value == 200)
-                                                {
-                                                  //alert
-                                                  showDialog(
-                                                    context: context,
-                                                    builder: (context) =>
-                                                        const AlertDialog(
-                                                      backgroundColor:
-                                                          kPrimaryColor,
-                                                      icon: Icon(
-                                                        Icons.check_circle,
-                                                        color: Colors.green,
-                                                      ),
-                                                      title: Text(
-                                                        'Success',
-                                                        style: TextStyle(
-                                                          color: Colors.green,
+                                  return null;
+                                },
+                                enabled: false,
+                              ),
+                            ),
+
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            //phone
+                            inputFeild(
+                              hintText: 'Phone',
+                              maxLength: 15,
+                              controller: phoneController,
+                              inputType: TextInputType.phone,
+                              obscureText: false,
+                              validator: (value) {
+                                if (value.isEmpty) {
+                                  return 'Please Add your phone number';
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            //language
+                            inputFeild(
+                              hintText: 'Languages',
+                              controller: languageController,
+                              inputType: TextInputType.text,
+                              obscureText: false,
+                              validator: (value) {
+                                if (value.isEmpty) {
+                                  return 'Please Add your languages';
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            //bio
+                            inputFeild(
+                              hintText: 'About you',
+                              controller: bioController,
+                              context: context,
+                              maxLines: 3,
+                              minLines: 3,
+                              maxLength: 500,
+                              inputType: TextInputType.text,
+                              obscureText: false,
+                              validator: (value) {
+                                if (value.isEmpty) {
+                                  return 'Please Add your bio';
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            //camera
+                            inputFeild(
+                              hintText: 'Camera',
+                              controller: cameraController,
+                              inputType: TextInputType.text,
+                              maxLength: 30,
+                              obscureText: false,
+                              validator: (value) {
+                                if (value.isEmpty) {
+                                  return 'Please Add your camera';
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                submitButton(
+                                    text: 'Submit',
+                                    onPressed: () {
+                                      ProfileModel profileModel = ProfileModel(
+                                        firstName: firstName.text,
+                                        lastName: lastName.text,
+                                        gender: gender.text,
+                                        homeLocation: homeAdress.text,
+                                        dateBirth:
+                                            selectedDate ?? DateTime.now(),
+                                        phone: phoneController.text,
+                                        languages: languageController.text,
+                                        about: bioController.text,
+                                        camera: cameraController.text,
+                                      );
+                                      if (_formKey.currentState!.validate()) {
+                                        Provider.of<ProfileP>(context,
+                                                listen: false)
+                                            .updateProfile(profileModel)
+                                            .then((value) => {
+                                                  if (value == 200)
+                                                    {
+                                                      //alert
+                                                      showDialog(
+                                                        context: context,
+                                                        builder: (context) =>
+                                                            const AlertDialog(
+                                                          backgroundColor:
+                                                              kPrimaryColor,
+                                                          icon: Icon(
+                                                            Icons.check_circle,
+                                                            color: Colors.green,
+                                                          ),
+                                                          title: Text(
+                                                            'Success',
+                                                            style: TextStyle(
+                                                              color:
+                                                                  Colors.green,
+                                                            ),
+                                                          ),
+                                                          content: Center(
+                                                            heightFactor: 1.5,
+                                                            child: Text(
+                                                              'Profile updated successfully',
+                                                              style: TextStyle(
+                                                                color: Colors
+                                                                    .green,
+                                                              ),
+                                                            ),
+                                                          ),
                                                         ),
                                                       ),
-                                                      content: Text(
-                                                        'Profile updated successfully',
-                                                        style: TextStyle(
-                                                          color: Colors.green,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                }
-                                            });
-                                  }),
-                            ],
-                          ),
-                        ],
+                                                    }
+                                                });
+                                      }
+                                    }),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

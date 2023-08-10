@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/availibility.dart';
 import 'package:nyoko/models/bookmark.dart';
@@ -48,5 +49,13 @@ class UserP extends ChangeNotifier {
   Future<int> setAvailability(SetAvailibityModel model) async {
     var response = await UserData().setAvailability(model);
     return response;
+  }
+
+  //get currency from local storage
+  Future<String> getCurrency() async {
+    LocalStorage storage = LocalStorage('nyoko');
+    await storage.ready;
+    String currency = storage.getItem('currency') ?? 'USD';
+    return currency;
   }
 }

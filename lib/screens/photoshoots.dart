@@ -74,7 +74,7 @@ class PhotoshootScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     if (index == 0) {
                       if (booking.pendingBookings.isEmpty) {
-                        return noRequestFound();
+                        return noRequestFound(1);
                       }
                       return Container(
                         margin: const EdgeInsets.symmetric(horizontal: 20),
@@ -107,8 +107,7 @@ class PhotoshootScreen extends StatelessWidget {
                             '${booking.pendingBookings[index - 1].startDate.year} - ${booking.pendingBookings[index - 1].startDate.month} - ${booking.pendingBookings[index - 1].startDate.day}',
                         message: booking.pendingBookings[index - 1].about,
                         isPhotographer: isPhotographer,
-                        price:
-                            '${booking.pendingBookings[index - 1].bookingItemId.price}',
+                        price: '${booking.pendingBookings[index - 1].price}',
                         status: booking
                             .pendingBookings[index - 1].bookingStatus?.name,
                         bookingItem:
@@ -128,7 +127,7 @@ class PhotoshootScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     if (index == 0) {
                       if (booking.completedBookings.isEmpty) {
-                        return noRequestFound();
+                        return noRequestFound(2);
                       }
                       return Container(
                         margin: const EdgeInsets.symmetric(horizontal: 20),
@@ -159,8 +158,7 @@ class PhotoshootScreen extends StatelessWidget {
                       date:
                           '${booking.completedBookings[index - 1].startDate.year} - ${booking.completedBookings[index - 1].startDate.month} - ${booking.completedBookings[index - 1].startDate.day}',
                       message: booking.completedBookings[index - 1].about,
-                      price:
-                          '${booking.completedBookings[index - 1].bookingItemId.price}',
+                      price: '${booking.completedBookings[index - 1].price}',
                       isPhotographer: isPhotographer,
                       status: booking
                           .completedBookings[index - 1].bookingStatus?.name,
@@ -179,7 +177,7 @@ class PhotoshootScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     if (index == 0) {
                       if (booking.cancelledBookings.isEmpty) {
-                        return noRequestFound();
+                        return noRequestFound(3);
                       }
                       return Container(
                         margin: const EdgeInsets.symmetric(horizontal: 20),
@@ -210,8 +208,7 @@ class PhotoshootScreen extends StatelessWidget {
                       date:
                           '${booking.cancelledBookings[index - 1].startDate.year} - ${booking.cancelledBookings[index - 1].startDate.month} - ${booking.cancelledBookings[index - 1].startDate.day}',
                       message: booking.cancelledBookings[index - 1].about,
-                      price:
-                          '${booking.cancelledBookings[index - 1].bookingItemId.price}',
+                      price: '${booking.cancelledBookings[index - 1].price}',
                       isPhotographer: isPhotographer,
                       status: booking
                           .cancelledBookings[index - 1].bookingStatus?.name,

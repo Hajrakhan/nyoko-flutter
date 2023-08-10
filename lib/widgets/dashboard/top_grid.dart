@@ -17,7 +17,7 @@ Widget topGridDesktop() {
           decoration: BoxDecoration(
             color: kAccentColor,
             borderRadius: const BorderRadius.all(
-              Radius.circular(10),
+              Radius.circular(6),
             ),
             border: Border.all(
               color: kAccentColor,
@@ -85,7 +85,7 @@ Widget topGridDesktop() {
                           decoration: BoxDecoration(
                             color: kAccentColor,
                             borderRadius: const BorderRadius.all(
-                              Radius.circular(10),
+                              Radius.circular(6),
                             ),
                             border: Border.all(
                               color: kAccentColor,
@@ -110,7 +110,7 @@ Widget topGridDesktop() {
           decoration: BoxDecoration(
             color: kAccentColor,
             borderRadius: const BorderRadius.all(
-              Radius.circular(10),
+              Radius.circular(6),
             ),
             border: Border.all(
               color: kAccentColor,
@@ -131,7 +131,7 @@ Widget topGridDesktop() {
                           const SizedBox(
                             height: 20,
                           ),
-                          const Text('Profile Status',
+                          const Text('Rank',
                               style: TextStyle(
                                   color: kSecondaryColor,
                                   fontFamily: kFontFamily,
@@ -141,7 +141,7 @@ Widget topGridDesktop() {
                             height: 20,
                           ),
                           Icon(
-                            Icons.account_circle_outlined,
+                            Icons.leaderboard,
                             color:
                                 snapshot.data >= 80 ? Colors.green : Colors.red,
                             size: 32,
@@ -149,69 +149,12 @@ Widget topGridDesktop() {
                           const SizedBox(
                             height: 20,
                           ),
-                          snapshot.data >= 80
-                              ?
-                              //just a green color neon circle
-                              Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Container(
-                                      height: 15,
-                                      width: 15,
-                                      decoration: BoxDecoration(
-                                        color: Colors.green,
-                                        borderRadius: const BorderRadius.all(
-                                          Radius.circular(50),
-                                        ),
-                                        border: Border.all(
-                                          color: Colors.green,
-                                          width: 0,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(
-                                      width: 10,
-                                    ),
-                                    Text(
-                                      'Published',
-                                      style: const TextStyle(
-                                          color: kSecondaryColor,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 12),
-                                    ),
-                                  ],
-                                )
-                              : Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Container(
-                                      height: 15,
-                                      width: 15,
-                                      decoration: BoxDecoration(
-                                        color: Colors.red,
-                                        borderRadius: const BorderRadius.all(
-                                          Radius.circular(50),
-                                        ),
-                                        border: Border.all(
-                                          color: Colors.red,
-                                          width: 0,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(
-                                      width: 10,
-                                    ),
-                                    Text(
-                                      'Not Published',
-                                      style: const TextStyle(
-                                          color: kSecondaryColor,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 12),
-                                    ),
-                                  ],
-                                ),
+                          const Text('0',
+                              style: TextStyle(
+                                  color: kSecondaryColor,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 12)),
                           const SizedBox(
                             height: 18,
                           ),
@@ -228,7 +171,7 @@ Widget topGridDesktop() {
                           decoration: BoxDecoration(
                             color: kAccentColor,
                             borderRadius: const BorderRadius.all(
-                              Radius.circular(10),
+                              Radius.circular(6),
                             ),
                             border: Border.all(
                               color: kAccentColor,
@@ -253,7 +196,7 @@ Widget topGridDesktop() {
             decoration: BoxDecoration(
               color: kAccentColor,
               borderRadius: const BorderRadius.all(
-                Radius.circular(10),
+                Radius.circular(6),
               ),
               border: Border.all(
                 color: kAccentColor,
@@ -275,7 +218,7 @@ Widget topGridDesktop() {
                           decoration: BoxDecoration(
                             color: kAccentColor,
                             borderRadius: const BorderRadius.all(
-                              Radius.circular(10),
+                              Radius.circular(6),
                             ),
                             border: Border.all(
                               color: kAccentColor,
