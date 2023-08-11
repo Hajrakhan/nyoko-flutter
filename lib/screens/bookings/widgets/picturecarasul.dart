@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -12,13 +13,13 @@ Widget imageSliderPP(
       if (snapshot.hasData) {
         return CarouselSlider(
           options: CarouselOptions(
-            aspectRatio: 2.0,
+            aspectRatio: 16 / 9,
             animateToClosest: false,
             viewportFraction: 1.0,
-            height: 200.0,
             autoPlay: true,
-            autoPlayInterval: const Duration(seconds: 15),
-            autoPlayAnimationDuration: const Duration(milliseconds: 800),
+            height: 300,
+            autoPlayInterval: const Duration(seconds: 4),
+            autoPlayAnimationDuration: const Duration(milliseconds: 300),
             autoPlayCurve: Curves.fastOutSlowIn,
             enlargeCenterPage: true,
             scrollDirection: Axis.horizontal,
@@ -32,27 +33,76 @@ Widget imageSliderPP(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: CachedNetworkImage(
-                    imageUrl: i.file ?? '',
-                    useOldImageOnUrlChange: true,
-                    fit: BoxFit.cover,
-                    placeholder: (context, url) => Center(
-                      child: Shimmer.fromColors(
-                        baseColor: Colors.grey,
-                        highlightColor: Colors.black,
-                        child: Container(
-                          height: 200,
-                          width: MediaQuery.of(context).size.width,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            color: Colors.grey,
+                  child: GestureDetector(
+                    onTap: () {
+                      //show image in full screen using hero animation in a dialog
+                      showDialog(
+                          context: context,
+                          barrierColor: kBackgroundColor,
+                          builder: (BuildContext context) {
+                            return Dialog(
+                              elevation: 50,
+                              backgroundColor: Colors.transparent,
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    width: MediaQuery.of(context).size.width,
+                                    decoration: BoxDecoration(
+                                      color: Colors.transparent,
+                                      shape: BoxShape.rectangle,
+                                      borderRadius: const BorderRadius.only(
+                                          topLeft: Radius.circular(10),
+                                          topRight: Radius.circular(10)),
+                                      image: DecorationImage(
+                                        image: NetworkImage(i.file ?? ''),
+                                        fit: BoxFit.fitWidth,
+                                        onError: (exception, stackTrace) {
+                                          //retr
+                                        },
+                                        opacity: 0.9,
+                                      ),
+                                    ),
+                                  ),
+                                  Positioned(
+                                    top: 10,
+                                    right: 10,
+                                    child: IconButton(
+                                      onPressed: () {
+                                        Navigator.pop(context);
+                                      },
+                                      icon: const Icon(
+                                        Icons.close,
+                                        color: kTextColor,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          });
+                    },
+                    child: CachedNetworkImage(
+                      imageUrl: i.file ?? '',
+                      useOldImageOnUrlChange: true,
+                      fit: BoxFit.fitHeight,
+                      placeholder: (context, url) => Center(
+                        child: Shimmer.fromColors(
+                          baseColor: Colors.grey,
+                          highlightColor: Colors.black,
+                          child: Container(
+                            height: 300,
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: Colors.grey,
+                            ),
                           ),
                         ),
                       ),
+                      errorWidget: (context, url, error) =>
+                          const Icon(Icons.error),
+                      //retry the image loading
                     ),
-                    errorWidget: (context, url, error) =>
-                        const Icon(Icons.error),
-                    //retry the image loading
                   ),
                 );
               },

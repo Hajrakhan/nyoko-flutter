@@ -68,7 +68,7 @@ class _NotificationTileState extends State<NotificationTile> {
                 const SizedBox(height: 5),
                 Text(
                   widget.notification.description ?? '',
-                  maxLines: readMore ? 10 : 1,
+                  maxLines: readMore ? 10 : 3,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: Colors.white,
@@ -86,20 +86,21 @@ class _NotificationTileState extends State<NotificationTile> {
                         fontSize: 12,
                       ),
                     ),
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          readMore = !readMore;
-                        });
-                      },
-                      child: Text(
-                        readMore ? 'Read less' : 'Read more',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ),
+                    //   GestureDetector(
+                    //     onTap: () {
+                    //       setState(() {
+                    //         readMore = !readMore;
+                    //       });
+                    //     },
+                    //     child: Text(
+                    //       readMore ? 'Read less' : 'Read more',
+                    //       style: const TextStyle(
+                    //         color: Colors.white,
+                    //         fontSize: 12,
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ],
                   ],
                 ),
               ],

@@ -307,6 +307,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                             location: booking.location![0].address ?? '',
                             time:
                                 '${booking.startDate.hour} : ${booking.startDate.minute} - ${booking.endDate.hour} : ${booking.endDate.minute}',
+                            totalPrices: booking.priceindigit.toString(),
                             date: booking.startDate.day.toString(),
                             avatar: booking.user?.profilePhoto ?? '',
                             status: booking.bookingStatus?.name,

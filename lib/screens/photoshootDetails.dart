@@ -54,12 +54,12 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     {
       'status': 'Pending',
       'description':
-          'Your booking is pending, please wait for the photographer to confirm your booking',
+          'Your booking is pending, please wait for the photographer to confirm your booking.',
     },
     {
       'status': 'Confirmed',
       'description':
-          'Congratulations, your booking has been confirmed, please wait for the photographer to arrive at the location',
+          'Congratulations, your booking has been confirmed, please wait for the photographer to arrive at the location.',
     },
     {
       'status': 'Withdrawn',
@@ -87,7 +87,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           'Your booking offer has been expired because of no response from photographer, please contact the photographer for more information',
     },
     {
-      'status': 'Accepted',
+      'status': 'Completed',
       'description':
           'Your booking has been accepted ,please rate the photographer and provide a review for the photoshoot',
     }
@@ -134,7 +134,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
       'status': 'Completed',
       'description':
           'Your booking has been accepted ,please rate the client and provide a review for the photoshoot',
-    }
+    },
   ];
   final _formKey = GlobalKey<FormState>();
 
@@ -334,8 +334,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   ),
 
               if (pageData.bookingStatus?.name == 'Delivered' ||
-                  pageData.bookingStatus?.name == 'Completed')
+                  pageData.bookingStatus?.name == 'Completed' ||
+                  pageData.bookingStatus?.name == 'Confirmed')
                 if (isPhotographer) photographerCRDCmp(),
+              const SizedBox(height: 10),
               if (pageData.bookingStatus?.name == 'Delivered' ||
                   pageData.bookingStatus?.name == 'Completed')
                 if (!isPhotographer) userDiliverdCompleted(isPhotographer),
@@ -355,6 +357,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               Provider.of<PhotoVaultP>(context, listen: false)
                                   .getDownloadLink(widget.bookingId)
                                   .then((value) => {
+                                        setState(() {
+                                          pageData.bookingStatus?.name =
+                                              'Delivered';
+                                        }),
                                         Provider.of<BookingP>(context,
                                                 listen: false)
                                             .updateStatus(
@@ -630,7 +636,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       ),
                       const SizedBox(width: 20),
                       Text(
-                        '${pageData.bookingItemId.price}',
+                        '${pageData.priceindigit} \$',
                         style: const TextStyle(
                           fontSize: 18,
                           fontFamily: kFontFamily,

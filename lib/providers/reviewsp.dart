@@ -45,6 +45,15 @@ class ReviewsProvider with ChangeNotifier {
     return [avrage, count];
   }
 
+//get all user reviews
+  Future<List<Review>> fetchReviewsByUserId(int id) async {
+    List<Review> reviews = [];
+    await BookingReviwsData.getReviewsByUserId(id).then((value) => {
+          if (value.isNotEmpty) {reviews = value}
+        });
+    return reviews;
+  }
+
   // send review
   Future<int> sendReview(CreateReview review) async {
     int status = 0;

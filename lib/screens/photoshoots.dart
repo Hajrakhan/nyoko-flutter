@@ -108,6 +108,8 @@ class PhotoshootScreen extends StatelessWidget {
                         message: booking.pendingBookings[index - 1].about,
                         isPhotographer: isPhotographer,
                         price: '${booking.pendingBookings[index - 1].price}',
+                        totalPrices:
+                            '${booking.pendingBookings[index - 1].priceindigit}',
                         status: booking
                             .pendingBookings[index - 1].bookingStatus?.name,
                         bookingItem:
@@ -159,6 +161,8 @@ class PhotoshootScreen extends StatelessWidget {
                           '${booking.completedBookings[index - 1].startDate.year} - ${booking.completedBookings[index - 1].startDate.month} - ${booking.completedBookings[index - 1].startDate.day}',
                       message: booking.completedBookings[index - 1].about,
                       price: '${booking.completedBookings[index - 1].price}',
+                      totalPrices:
+                          '${booking.completedBookings[index - 1].priceindigit}',
                       isPhotographer: isPhotographer,
                       status: booking
                           .completedBookings[index - 1].bookingStatus?.name,
@@ -209,6 +213,8 @@ class PhotoshootScreen extends StatelessWidget {
                           '${booking.cancelledBookings[index - 1].startDate.year} - ${booking.cancelledBookings[index - 1].startDate.month} - ${booking.cancelledBookings[index - 1].startDate.day}',
                       message: booking.cancelledBookings[index - 1].about,
                       price: '${booking.cancelledBookings[index - 1].price}',
+                      totalPrices:
+                          '${booking.cancelledBookings[index - 1].priceindigit}',
                       isPhotographer: isPhotographer,
                       status: booking
                           .cancelledBookings[index - 1].bookingStatus?.name,

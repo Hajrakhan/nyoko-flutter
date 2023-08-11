@@ -15,6 +15,7 @@ Widget listDashboardDesktop(BuildContext context) {
       scaleWhenAnimating: false,
       children: [
         AccordionSection(
+          isOpen: true,
           contentBackgroundColor: kPrimaryColor,
           headerPadding:
               const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
@@ -86,7 +87,7 @@ Widget listDashboardDesktop(BuildContext context) {
               const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Ravenue',
+                  Text('Revenue',
                       style: TextStyle(
                           color: kSecondaryColor,
                           fontFamily: kFontFamily,

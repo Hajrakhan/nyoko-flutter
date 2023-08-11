@@ -133,7 +133,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                                 ),
                           const SizedBox(width: 5),
                           const Text(
-                            'Profile Picture Uploaded',
+                            'Profile Updated',
                             style: TextStyle(
                                 color: kSecondaryColor,
                                 fontFamily: kFontFamily,
@@ -146,53 +146,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     const SizedBox(
                       height: 10,
                     ),
-                    const Icon(
-                      Icons.arrow_downward,
-                      color: kSecondaryColor,
-                      size: 20,
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                          color: kPrimaryColor,
-                          borderRadius: BorderRadius.circular(6)),
-                      child: Row(
-                        children: [
-                          const SizedBox(
-                            width: 20,
-                          ),
-                          snapshot.data?.coverPhoto == true
-                              ? const Icon(
-                                  Icons.check_circle_outline,
-                                  color: Colors.green,
-                                  size: 30,
-                                )
-                              : const Icon(
-                                  Icons.circle_outlined,
-                                  color: kSecondaryColor,
-                                  size: 30,
-                                ),
-                          const SizedBox(
-                            width: 5,
-                          ),
-                          const Text(
-                            'Cover Picture Uploaded',
-                            style: TextStyle(
-                                color: kSecondaryColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 20),
-                          ),
-                        ],
-                      ),
-                    ),
-                    //downward arrow
-                    const SizedBox(
-                      height: 10,
-                    ),
+
                     const Icon(
                       Icons.arrow_downward,
                       color: kSecondaryColor,
@@ -227,7 +181,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                             width: 5,
                           ),
                           const Text(
-                            'Upload  photo on portfolio',
+                            'Portfolio Uploaded',
                             style: TextStyle(
                                 color: kSecondaryColor,
                                 fontFamily: kFontFamily,
@@ -280,7 +234,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                               width: 5,
                             ),
                             const Text(
-                              'Add at least 1 package',
+                              'At least 1 package Uploaded',
                               style: TextStyle(
                                   color: kSecondaryColor,
                                   fontFamily: kFontFamily,

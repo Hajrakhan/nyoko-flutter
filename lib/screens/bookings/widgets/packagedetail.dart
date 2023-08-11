@@ -22,6 +22,7 @@ class PackageDetails extends StatelessWidget {
                 //show image in full screen using hero animation in a dialog
                 showDialog(
                     context: context,
+                    barrierColor: kBackgroundColor,
                     builder: (BuildContext context) {
                       return Dialog(
                         elevation: 50,
@@ -29,7 +30,6 @@ class PackageDetails extends StatelessWidget {
                         child: Stack(
                           children: [
                             Container(
-                              height: MediaQuery.of(context).size.height * 0.8,
                               width: MediaQuery.of(context).size.width,
                               decoration: BoxDecoration(
                                 color: Colors.transparent,
@@ -40,7 +40,7 @@ class PackageDetails extends StatelessWidget {
                                 image: DecorationImage(
                                   image: NetworkImage(
                                       bookingItem.coverImage ?? ''),
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.fitWidth,
                                   onError: (exception, stackTrace) {
                                     //retr
                                   },

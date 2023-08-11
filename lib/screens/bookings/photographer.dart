@@ -578,8 +578,10 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                                   ?.contains(element.id))
                                           .map((e) => DropdownMenuItem(
                                                 value: e,
-                                                child: Text(
-                                                    '${e.name} - ${e.price}'),
+                                                child: Center(
+                                                  child: Text(
+                                                      '${e.name} - ${e.price}/hr'),
+                                                ),
                                               ))
                                           .toList() ??
                                       [],

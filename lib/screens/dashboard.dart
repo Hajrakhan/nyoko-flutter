@@ -106,6 +106,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     location: pendingRequests[index - 1].location!.isEmpty
                         ? 'No location'
                         : '${pendingRequests[index - 1].location![0].address}',
+                    totalPrices: '${pendingRequests[index - 1].priceindigit}',
                     avatar: pendingRequests[index - 1].user!.profilePhoto ??
                         'https://via.placeholder.com/150',
                     time:

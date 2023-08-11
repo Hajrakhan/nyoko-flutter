@@ -31,12 +31,15 @@ Widget PortfolioButton(BuildContext context, Function() onPressedbtn) {
               fontFamily: kFontFamily,
             ),
           ),
-          Text(
-            'Add a new photo by clicking here ',
-            style: TextStyle(
-              color: kPortfolioButtonIconColor,
-              fontSize: 12,
-              fontFamily: kFontFamily,
+          Center(
+            child: Text(
+              'Add a new photo by clicking here ',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: kPortfolioButtonIconColor,
+                fontSize: 12,
+                fontFamily: kFontFamily,
+              ),
             ),
           ),
         ],
