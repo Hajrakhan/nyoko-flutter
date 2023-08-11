@@ -52,7 +52,7 @@ class BookingItem {
   int? photographerId;
   String? price;
   int? time;
-  int? priceindigit;
+  String? priceindigit;
   String? photos;
   String? description;
   String? coverImage;
@@ -69,7 +69,7 @@ class BookingItem {
         photographerId: json["photographer_id"],
         price: json["price"],
         time: json["time"],
-        priceindigit: json["priceindigit"],
+        priceindigit: json["priceindigit"].toString(),
         photos: json["photos"],
         description: json["description"],
         coverImage: json["cover_image"],

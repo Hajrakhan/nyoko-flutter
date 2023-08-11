@@ -258,14 +258,7 @@ class _EditProfileState extends State<EditProfile> {
                                 controller: dobController,
                                 inputType: TextInputType.datetime,
                                 obscureText: false,
-                                validator: (value) {
-                                  //check if more than 18
-                                  if (value.isEmpty) {
-                                    return 'Please Add your date of birth';
-                                  }
-
-                                  return null;
-                                },
+                                validator: (value) {},
                                 enabled: false,
                               ),
                             ),
