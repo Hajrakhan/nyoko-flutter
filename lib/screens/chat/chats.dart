@@ -24,13 +24,12 @@ class NotificationsScreen extends StatelessWidget {
   NotificationsScreen({super.key});
   final RefreshController _chatRefreshController =
       RefreshController(initialRefresh: false);
+
   @override
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
-    Provider.of<NotificationProvider>(context, listen: false)
-        .getNotifications();
-    Provider.of<ChatProvider>(context, listen: false).getChats();
+
     bool isLogedIn = Provider.of<Authentication>(context).isAuth;
     return Scaffold(
       appBar: AppBar(
@@ -126,61 +125,63 @@ class NotificationsScreen extends StatelessWidget {
             child: Consumer<ChatProvider>(
               builder: (context, ChatProvider chat, child) {
                 if (chat.chats.isEmpty) {
-                  if (chat.chatIsLoading) {
-                    return Shimmer.fromColors(
-                      baseColor: Colors.grey[300]!,
-                      highlightColor: Colors.grey[100]!,
-                      child: ListView.builder(
-                        itemCount: 5,
-                        itemBuilder: (context, index) {
-                          return Container(
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 20, vertical: 10),
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: kInputFieldColor,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 50,
-                                  height: 50,
-                                  decoration: BoxDecoration(
-                                    color: kSecondaryColor,
-                                    borderRadius: BorderRadius.circular(10),
+                  if (chat.chats.isNotEmpty) {
+                    if (chat.chatIsLoading) {
+                      return Shimmer.fromColors(
+                        baseColor: Colors.grey[300]!,
+                        highlightColor: Colors.grey[100]!,
+                        child: ListView.builder(
+                          itemCount: 5,
+                          itemBuilder: (context, index) {
+                            return Container(
+                              margin: const EdgeInsets.symmetric(
+                                  horizontal: 20, vertical: 10),
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: kInputFieldColor,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 50,
+                                    height: 50,
+                                    decoration: BoxDecoration(
+                                      color: kSecondaryColor,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(
-                                  width: 10,
-                                ),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Container(
-                                        width: double.infinity,
-                                        height: 10,
-                                        color: kSecondaryColor,
-                                      ),
-                                      const SizedBox(
-                                        height: 10,
-                                      ),
-                                      Container(
-                                        width: double.infinity,
-                                        height: 10,
-                                        color: kSecondaryColor,
-                                      ),
-                                    ],
+                                  const SizedBox(
+                                    width: 10,
                                   ),
-                                ),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
-                    );
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Container(
+                                          width: double.infinity,
+                                          height: 10,
+                                          color: kSecondaryColor,
+                                        ),
+                                        const SizedBox(
+                                          height: 10,
+                                        ),
+                                        Container(
+                                          width: double.infinity,
+                                          height: 10,
+                                          color: kSecondaryColor,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      );
+                    }
                   } else {
                     return Center(
                       child: Container(

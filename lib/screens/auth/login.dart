@@ -29,7 +29,6 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
-  bool remember = false;
   bool loading = false;
   bool isemailerr = false;
   bool ispasserr = false;
@@ -199,22 +198,6 @@ class _LoginScreenState extends State<LoginScreen> {
                             return null;
                           },
                         ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  Row(
-                    children: [
-                      checkboxCustom(
-                        text: 'Remember me ',
-                        value: remember,
-                        onChanged: (value) {
-                          setState(() {
-                            remember = value!;
-                          });
-                        },
-                      ),
-                    ],
-                  ),
                   const SizedBox(
                     height: 20,
                   ),

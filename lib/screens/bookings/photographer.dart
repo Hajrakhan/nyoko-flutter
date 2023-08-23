@@ -396,6 +396,35 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         }
                       },
                     ),
+                    const SizedBox(height: 10),
+                    if (widget.location != null)
+                      const Text(
+                        'Location',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    const SizedBox(height: 10),
+                    if (widget.location != null)
+                      Container(
+                        width: double.infinity,
+                        height: 40,
+                        decoration: const BoxDecoration(
+                            color: kAccentColor,
+                            borderRadius: BorderRadius.all(Radius.circular(6))),
+                        child: Center(
+                          child: Text(
+                            '${widget.location}',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                      ),
 
                     const SizedBox(height: 10),
                     //date and time picker feilds in a row
@@ -408,6 +437,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       ),
                     ),
                     const SizedBox(height: 10),
+
                     GestureDetector(
                       onTap: () => {
                         showDatePicker(
@@ -472,50 +502,28 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         height: 40,
                         decoration: const BoxDecoration(
                             color: kAccentColor,
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(10))),
+                            borderRadius: BorderRadius.all(Radius.circular(6))),
                         child: Center(
-                          child: Text(
-                            '${dateTimeConverterWhole(startDateTime, round: true)} - ${dateTimeConverterWhole(endDateTime, timeOnly: true, round: true)}',
-                            style: const TextStyle(
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
+                          child: startDateTime.hour == endDateTime.hour
+                              ? const Text(
+                                  ' Select Date and Time',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                )
+                              : Text(
+                                  '${dateTimeConverterWhole(startDateTime, round: true)} - ${dateTimeConverterWhole(endDateTime, timeOnly: true, round: true)}',
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    if (widget.location != null)
-                      const Text(
-                        'Location',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    const SizedBox(height: 10),
-                    if (widget.location != null)
-                      Container(
-                        width: double.infinity,
-                        height: 40,
-                        decoration: const BoxDecoration(
-                            color: kAccentColor,
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(10))),
-                        child: Center(
-                          child: Text(
-                            '${widget.location}',
-                            style: const TextStyle(
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ),
-                      ),
 
                     const SizedBox(height: 10),
                     const Text(
@@ -532,7 +540,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       height: 50,
                       decoration: BoxDecoration(
                         color: kAccentColor,
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                       child: Center(
                           child: FutureBuilder(
@@ -548,15 +556,17 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                 decoration: const InputDecoration(
                                   border: InputBorder.none,
                                 ),
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: BorderRadius.circular(6),
                                 hint: const Padding(
                                   padding: EdgeInsets.symmetric(horizontal: 10),
-                                  child: Text(
-                                    'Select Package',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
+                                  child: Center(
+                                    child: Text(
+                                      'Select Package',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -639,7 +649,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     ),
                     const SizedBox(height: 10),
                     // total price
-                    if (_selectedPkg != null)
+                    if (_selectedPkg != null && startDateTime != endDateTime)
                       FutureBuilder(
                         future: currency,
                         builder: (context, snapshot) => Row(
@@ -654,7 +664,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               ),
                             ),
                             Text(
-                              '${snapshot.hasData ? snapshot.data : 'USD'} ${(startDateTime.difference(endDateTime).inHours * double.parse(_selectedPkg!.priceindigits)).abs()}',
+                              '${snapshot.hasData ? snapshot.data : 'USD'} ${(startDateTime.difference(endDateTime).inHours * double.parse(_selectedPkg!.priceindigits)).abs().round()}',
                               style: const TextStyle(
                                 fontSize: 16,
                                 fontFamily: kFontFamily,

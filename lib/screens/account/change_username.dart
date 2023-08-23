@@ -29,7 +29,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
         backgroundColor: kBackgroundColor,
         elevation: 0,
         title: TopBar(
-          title: 'NYOKO',
+          title: 'Update Username',
           logedIn: false,
         ),
       ),
@@ -52,20 +52,6 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                 child: Column(
                   children: [
                     inputFeildSettings(
-                      hintText: 'Current Password',
-                      controller: _emailController,
-                      inputType: TextInputType.visiblePassword,
-                      obscureText: true,
-                      maxLines: 1,
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please enter your password';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 10),
-                    inputFeildSettings(
                       hintText: 'New Username',
                       controller: _newEmailController,
                       inputType: TextInputType.emailAddress,
@@ -73,6 +59,20 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                       validator: (value) {
                         if (value.isEmpty) {
                           return 'Please enter your email';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                    inputFeildSettings(
+                      hintText: 'Enter You Account Password',
+                      controller: _emailController,
+                      inputType: TextInputType.visiblePassword,
+                      obscureText: true,
+                      maxLines: 1,
+                      validator: (value) {
+                        if (value.isEmpty) {
+                          return 'Please enter your password';
                         }
                         return null;
                       },

@@ -25,7 +25,7 @@ class BookingModel {
   bool? paymentStatus;
   final DateTime startDate;
   final DateTime endDate;
-  final BookingItemBookingModel bookingItemId;
+  final BookingItemBookingModel? bookingItemId;
   final String about;
   String? price;
   String? priceindigit;
@@ -39,12 +39,13 @@ class BookingModel {
 
   factory BookingModel.fromMap(Map<String, dynamic> json) => BookingModel(
         id: json["id"],
-        photographer: json["photographer"],
-        user: json["user"],
+        photographer: UserModel.fromMap(json["photographer"]),
+        user: UserModel.fromMap(json["user"]),
         paymentStatus: json["payment_status"],
         startDate: DateTime.parse(json["start_date"]),
         endDate: DateTime.parse(json["end_date"]),
-        bookingItemId: BookingItemBookingModel.fromMap(json["bookingItem_id"]),
+        bookingItemId:
+            BookingItemBookingModel.fromMap(json["bookingItem_id"] ?? {}),
         about: json["about"],
         price: json["price"],
         priceindigit: json["priceindigit"].toString(),
@@ -58,7 +59,7 @@ class BookingModel {
   Map<String, dynamic> toMap() => {
         "start_date": startDate.toIso8601String(),
         "end_date": endDate.toIso8601String(),
-        "bookingItem_id": bookingItemId.id as int,
+        "bookingItem_id": bookingItemId?.id as int,
         "about": about,
       };
 }

@@ -87,6 +87,9 @@ class Auth {
     if (response.statusCode == 200) {
       await Auth.me();
     }
+    if (response.statusCode == 401) {
+      await Auth.refreshToken();
+    }
     return response.statusCode;
   }
 

@@ -16,7 +16,7 @@ Widget packageCard({
     child: Container(
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: kCommonContainerColor,
+        color: kPrimaryColor,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(

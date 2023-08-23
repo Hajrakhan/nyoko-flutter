@@ -11,6 +11,7 @@ class SearchedUserModel {
     this.minPrice,
     this.maxPrice,
     this.rating,
+    this.isBookmarked,
   });
 
   Photographer? photographer;
@@ -18,6 +19,7 @@ class SearchedUserModel {
   String? minPrice;
   String? maxPrice;
   double? rating;
+  bool? isBookmarked = false;
 
   factory SearchedUserModel.fromJson(String str) =>
       SearchedUserModel.fromMap(json.decode(str));
@@ -36,6 +38,7 @@ class SearchedUserModel {
         minPrice: json["min_price"],
         maxPrice: json["max_price"],
         rating: json["rating"]?.toDouble(),
+        isBookmarked: json["is_bookmarked"] ?? false,
       );
 
   Map<String, dynamic> toMap() => {
@@ -46,6 +49,7 @@ class SearchedUserModel {
         "min_price": minPrice,
         "max_price": maxPrice,
         "rating": rating,
+        "is_bookmarked": isBookmarked,
       };
 }
 

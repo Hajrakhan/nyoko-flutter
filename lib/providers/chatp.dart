@@ -42,20 +42,19 @@ class ChatProvider with ChangeNotifier {
   }
 
   //call this to get chats when consumer is built
-  //this is called in the consumer
-  ChatProvider() {
-    getChats();
-  }
-  //get chat backend
+  //this is called in the consumer dashboard
   Future<void> getChats() async {
     try {
       chatIsLoading = true;
-      final chats = await ChatController.getChats();
-      _chats = [];
-      for (var i = 0; i < chats.length; i++) {
-        _chats.add(chats[i]);
-      }
-      chatIsLoading = false;
+      final chats = await ChatController.getChats().then((value) => {
+            chatIsLoading = false,
+            _chats = [],
+            for (var i = 0; i < value.length; i++)
+              {
+                _chats.add(value[i]),
+              }
+          });
+      _chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
       notifyListeners();
     } catch (e) {
       rethrow;

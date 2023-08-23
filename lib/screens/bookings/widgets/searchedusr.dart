@@ -91,7 +91,8 @@ class _SearchedUserState extends State<SearchedUser> {
                                 if (value == 200)
                                   {
                                     setState(() {
-                                      bookmarkLoading = true;
+                                      widget.searched.isBookmarked =
+                                          !widget.searched.isBookmarked!;
                                     })
                                   }
                               });

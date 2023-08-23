@@ -605,7 +605,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       Flexible(
                         fit: FlexFit.loose,
                         child: Text(
-                          '${pageData.bookingItemId.name}',
+                          '${pageData.bookingItemId?.name}',
                           style: const TextStyle(
                             fontSize: 14,
                             fontFamily: kFontFamily,

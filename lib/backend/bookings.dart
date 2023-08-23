@@ -22,12 +22,7 @@ class Bookings {
         //replace the bookingStatus with the status from the booking
         data[i]['booking']['status'] =
             BookingStatus.fromMap(data[i]['booking']['status']);
-        data[i]['booking']['user'] = UserModel.fromJson(
-            await UserData().getUserData(data[i]['booking']['user']));
-        data[i]['booking']['photographer'] =
-            UserData().getUserData(data[i]['booking']['photographer']);
-        data[i]['booking']['photographer'] =
-            UserModel.fromJson(await data[i]['booking']['photographer']);
+
         bookings.add(BookingModel.fromMap(data[i]['booking']));
       }
 
@@ -178,7 +173,7 @@ class Bookings {
         body: bookingItem.toMap(),
         isauthenticated: true);
     response.stream.transform(utf8.decoder).listen((value) {});
-    debugPrint(response.statusCode.toString());
+    debugPrint(response.reasonPhrase);
     return response.statusCode;
   }
 

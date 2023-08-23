@@ -135,9 +135,9 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
               scrollDirection: Axis.vertical,
               controller: _scrollController,
               itemBuilder: (context, index) {
-                return SingleChildScrollView(
-                  child: GestureDetector(
-                    onTap: () => FocusScope.of(context).unfocus(),
+                return GestureDetector(
+                  onTap: () => FocusScope.of(context).unfocus(),
+                  child: SingleChildScrollView(
                     child: Container(
                       padding: EdgeInsets.only(
                           bottom: MediaQuery.of(context).viewInsets.bottom),
@@ -247,7 +247,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                             iconSize: 30,
                                             iconEnabledColor: Colors.white,
                                             hint: const Text(
-                                              'Select Category',
+                                              'Select category',
                                               style: TextStyle(
                                                 fontSize: 16,
                                                 color: Colors.white,
@@ -311,36 +311,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                     return null;
                                   },
                                 ),
-                                const SizedBox(height: 20),
-                                //price Feild with trailing icon
-                                priceFeildPkg(
-                                  hintText: 'Eg. 10',
-                                  controller: _priceController,
-                                  inputType: TextInputType.number,
-                                  obscureText: false,
-                                  currency: _currency,
-                                  context: context,
-                                  validator: (value) {
-                                    if (value.isEmpty) {
-                                      return 'Please enter a price';
-                                    }
-                                    return null;
-                                  },
-                                ),
-                                const SizedBox(height: 20),
-                                inputFeildCommon(
-                                  hintText: 'Eg. 20 to 30 photos',
-                                  controller: _photoController,
-                                  maxLength: 30,
-                                  inputType: TextInputType.text,
-                                  obscureText: false,
-                                  validator: (value) {
-                                    if (value.isEmpty) {
-                                      return 'Please enter a duration';
-                                    }
-                                    return null;
-                                  },
-                                ),
+
                                 // const SizedBox(height: 20),
                                 // inputFeildCommon(
                                 //   hintText: 'Avrage Duration',
@@ -356,7 +327,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                 // ),
                                 const SizedBox(height: 20),
                                 inputFeildCommon(
-                                  hintText: 'I will ...',
+                                  hintText: 'Brief description of the package',
                                   controller: _descriptionController,
                                   inputType: TextInputType.text,
                                   obscureText: false,
@@ -365,6 +336,22 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                   validator: (value) {
                                     if (value.isEmpty) {
                                       return 'Please enter a description';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                const SizedBox(height: 20),
+                                //price Feild with trailing icon
+                                priceFeildPkg(
+                                  hintText: 'Price per hour',
+                                  controller: _priceController,
+                                  inputType: TextInputType.number,
+                                  obscureText: false,
+                                  currency: _currency,
+                                  context: context,
+                                  validator: (value) {
+                                    if (value.isEmpty) {
+                                      return 'Please enter a price';
                                     }
                                     return null;
                                   },

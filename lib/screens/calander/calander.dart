@@ -311,7 +311,8 @@ class _CalanderScreenState extends State<CalanderScreen> {
                             date: booking.startDate.day.toString(),
                             avatar: booking.user?.profilePhoto ?? '',
                             status: booking.bookingStatus?.name,
-                            price: booking.bookingItemId.price.toString(),
+                            price:
+                                booking.bookingItemId?.price.toString() ?? '',
                             message: booking.about,
                             isPhotographer: false,
                           ),

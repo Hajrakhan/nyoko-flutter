@@ -77,6 +77,11 @@ class _EditProfileState extends State<EditProfile> {
               languageController.text = snapshot.data!.languages;
               bioController.text = snapshot.data!.about;
               cameraController.text = snapshot.data!.camera;
+              //if snapshot.data!.birthDate is less than 18 years old then empty the dobController
+              if (snapshot.data!.dateBirth
+                  .isAfter(DateTime.now().subtract(const Duration(days: 18)))) {
+                dobController.text = '';
+              }
 
               return Column(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -245,12 +250,10 @@ class _EditProfileState extends State<EditProfile> {
                                   firstDate: DateTime(1900, 1),
                                   lastDate: DateTime(2101),
                                 );
-                                if (picked != null && picked != selectedDate) {
+                                if (picked != null) {
                                   dobController.text =
                                       '${picked.day} ${monthName(picked.month)} ${picked.year}';
-                                  setState(() {
-                                    selectedDate = picked;
-                                  });
+                                  selectedDate = picked;
                                 }
                               },
                               child: inputFeild(
@@ -347,8 +350,9 @@ class _EditProfileState extends State<EditProfile> {
                                         lastName: lastName.text,
                                         gender: gender.text,
                                         homeLocation: homeAdress.text,
-                                        dateBirth:
-                                            selectedDate ?? DateTime.now(),
+                                        dateBirth: selectedDate ??
+                                            DateTime.now().subtract(
+                                                const Duration(days: 18 * 365)),
                                         phone: phoneController.text,
                                         languages: languageController.text,
                                         about: bioController.text,

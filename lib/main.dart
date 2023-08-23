@@ -241,16 +241,13 @@ class MyApp extends StatelessWidget {
               .copyWith(secondary: kPrimaryColor)
               .copyWith(secondary: Colors.white),
         ),
-        home: FutureBuilder(
-          future: storage.ready,
-          builder: (context, snapshot) {
-            if (snapshot.data == null) {
-              return const Scaffold(
-                body: Center(child: SplashScreen()),
-              );
-            } else {
-              return const BottomBarNew();
-            }
+        home: FutureProvider(
+          create: (_) => Authentication().verifyToken(),
+          initialData: null,
+          child: const BottomBarNew(),
+          catchError: (context, error) {
+            print(error);
+            return null;
           },
         ),
         routes: {

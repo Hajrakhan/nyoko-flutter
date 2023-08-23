@@ -153,7 +153,7 @@ class _PackagesScreenState extends State<PackagesScreen> {
                         image:
                             '${value.packages[index - 1].bookingItem!.coverImage}',
                         location:
-                            '${value.packages[index - 1].location![0].address}',
+                            '${value.packages[index - 1].location?.first.address}',
                         category: '${value.packages[index - 1].catagory?.name}',
                         onPressed: () {
                           PersistentNavBarNavigator.pushNewScreen(context,

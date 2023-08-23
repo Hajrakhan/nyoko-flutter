@@ -120,4 +120,6 @@ class Profile {
         isauthenticated: true, body: {'currency': code});
     return response.statusCode;
   }
+
+  //
 }
