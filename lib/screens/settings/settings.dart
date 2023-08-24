@@ -69,9 +69,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: Colors.white,
                             ),
                             onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const BecomePhotographerScreen(),
-                                  withNavBar: true);
+                              var ableToRequest =
+                                  Provider.of<ProfileP>(context, listen: false)
+                                      .ableToRequest;
+                              if (ableToRequest) {
+                                PersistentNavBarNavigator.pushNewScreen(context,
+                                    screen: const BecomePhotographerScreen(),
+                                    withNavBar: true);
+                              } else {
+                                Provider.of<ProfileP>(context, listen: false)
+                                    .switchProfile()
+                                    .then((value) => {
+                                          RestartWidget.restartApp(context),
+                                        });
+                              }
                             },
                           )
                         : const SizedBox(),

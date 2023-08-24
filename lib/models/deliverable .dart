@@ -71,7 +71,7 @@ class Booking {
     required this.paymentStatus,
     required this.startDate,
     required this.endDate,
-    required this.bookingItemId,
+    this.bookingItemId,
     required this.about,
     required this.bookingStatus,
   });
@@ -82,7 +82,7 @@ class Booking {
   bool paymentStatus;
   DateTime startDate;
   DateTime endDate;
-  BookingItemBookingModel bookingItemId;
+  BookingItemBookingModel? bookingItemId;
   String about;
   int bookingStatus;
 

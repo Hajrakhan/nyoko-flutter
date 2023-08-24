@@ -53,7 +53,12 @@ class PhotovaultBackend {
       final data = json.decode(utf8.decode(response.bodyBytes));
       var folders = data['dilerables'];
       List<DeliverableModel> deliverables = [];
+
       for (var i = 0; i < folders.length; i++) {
+        if (folders[i]['booking']['bookingItem_id'] == null) {
+          continue;
+        }
+
         DeliverableModel folder = DeliverableModel.fromMap(folders[i]);
         deliverables.add(folder);
       }

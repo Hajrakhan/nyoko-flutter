@@ -40,7 +40,11 @@ class ChatProvider with ChangeNotifier {
     _messages = [];
     notifyListeners();
   }
+  //constuctor for getting chats on start
 
+  ChatProvider() {
+    getChats();
+  }
   //call this to get chats when consumer is built
   //this is called in the consumer dashboard
   Future<void> getChats() async {
