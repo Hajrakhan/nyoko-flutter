@@ -126,6 +126,7 @@ class BookingItemBookingModel {
     this.catagoryId,
     this.photographerId,
     this.price,
+    this.priceindigit,
     this.time,
     this.photos,
     this.description,
@@ -137,6 +138,7 @@ class BookingItemBookingModel {
   int? catagoryId;
   int? photographerId;
   String? price;
+  String? priceindigit;
   int? time;
   String? photos;
   String? description;
@@ -148,6 +150,7 @@ class BookingItemBookingModel {
     int? catagoryId,
     int? photographerId,
     String? price,
+    String? priceindigit,
     int? time,
     String? photos,
     String? description,
@@ -159,6 +162,7 @@ class BookingItemBookingModel {
         catagoryId: catagoryId ?? this.catagoryId,
         photographerId: photographerId ?? this.photographerId,
         price: price ?? this.price,
+        priceindigit: priceindigit ?? this.priceindigit,
         time: time ?? this.time,
         photos: photos ?? this.photos,
         description: description ?? this.description,
@@ -177,6 +181,7 @@ class BookingItemBookingModel {
         catagoryId: json["catagory_id"],
         photographerId: json["photographer_id"],
         price: json["price"],
+        priceindigit: json["priceindigit"].toString(),
         time: json["time"],
         photos: json["photos"],
         description: json["description"],

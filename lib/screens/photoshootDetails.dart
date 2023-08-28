@@ -636,7 +636,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       ),
                       const SizedBox(width: 20),
                       Text(
-                        '${pageData.priceindigit} \$',
+                        '${pageData.price}',
                         style: const TextStyle(
                           fontSize: 18,
                           fontFamily: kFontFamily,

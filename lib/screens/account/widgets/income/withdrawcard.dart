@@ -11,12 +11,12 @@ Widget withdrawCard(BuildContext context) {
       borderRadius: BorderRadius.circular(15),
       //Kaccentcolor border
     ),
-    child: Column(
+    child: const Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Available Funds: \$5,200 USD',
+        Text(
+          'Revenue Generated: \$5,200 USD',
           style: TextStyle(
             color: kSecondaryColor,
             fontSize: 28,
@@ -24,12 +24,12 @@ Widget withdrawCard(BuildContext context) {
             fontFamily: kFontFamily,
           ),
         ),
-        const SizedBox(
+        SizedBox(
           height: 10,
         ),
 
-        const Text(
-          'A minimum balance of \$50 is required for withdrawal.',
+        Text(
+          "This is how much you've earned through your photoshoots.",
           style: TextStyle(
             color: kSecondaryColor,
             fontSize: 16,
@@ -37,29 +37,10 @@ Widget withdrawCard(BuildContext context) {
             fontFamily: kFontFamily,
           ),
         ),
-        const SizedBox(
+        SizedBox(
           height: 30,
         ),
         //full width rounded corner white button
-        Container(
-          height: 50,
-          width: MediaQuery.of(context).size.width,
-          decoration: BoxDecoration(
-            color: kSecondaryColor,
-            borderRadius: BorderRadius.circular(26),
-          ),
-          child: const Center(
-            child: Text(
-              'Withdraw',
-              style: TextStyle(
-                color: kBackgroundColor,
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-                fontFamily: kFontFamily,
-              ),
-            ),
-          ),
-        ),
       ],
     ),
   );

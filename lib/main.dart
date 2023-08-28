@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
+import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -119,6 +120,7 @@ Future<void> main() async {
 class MyApp extends StatelessWidget {
   MyApp({super.key});
   LocalStorage storage = LocalStorage('nyoko');
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -128,7 +130,6 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => Portfolio_P()),
         ChangeNotifierProvider(create: (_) => Common_P()),
         ChangeNotifierProvider(create: (_) => BookingP()),
-        ChangeNotifierProvider(create: (_) => NotificationProvider()),
         ChangeNotifierProvider(create: (_) => ChatProvider()),
         ChangeNotifierProvider(create: (_) => SearchP()),
         ChangeNotifierProvider(create: (_) => PhotographerProfilrProvider()),
@@ -138,11 +139,17 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => LocationP()),
         ChangeNotifierProvider(create: (_) => UserP()),
         ChangeNotifierProvider(create: (_) => PhotoVaultP()),
+        ChangeNotifierProvider(create: (_) => NotificationProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.dark,
         title: 'NYOKO',
+        checkerboardRasterCacheImages: true,
+        theme: ThemeData(
+          primaryColor: Colors.white,
+          backgroundColor: Colors.white,
+        ),
         darkTheme: ThemeData(
           useMaterial3: false,
           visualDensity: VisualDensity.adaptivePlatformDensity,
@@ -241,13 +248,16 @@ class MyApp extends StatelessWidget {
               .copyWith(secondary: kPrimaryColor)
               .copyWith(secondary: Colors.white),
         ),
-        home: FutureProvider(
-          create: (_) => Authentication().verifyToken(),
-          initialData: null,
-          child: const BottomBarNew(),
-          catchError: (context, error) {
-            print(error);
-            return null;
+        home: FutureBuilder(
+          future: storage.ready,
+          builder: (context, snapshot) {
+            if (snapshot.data == null) {
+              return const Scaffold(
+                body: Center(child: SplashScreen()),
+              );
+            } else {
+              return const BottomBarNew();
+            }
           },
         ),
         routes: {

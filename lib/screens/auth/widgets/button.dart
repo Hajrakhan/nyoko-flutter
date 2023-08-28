@@ -11,7 +11,7 @@ Widget buttonCustom({
     child: ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: kAuthButtonColor,
+        backgroundColor: kSecondaryColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),
@@ -19,8 +19,9 @@ Widget buttonCustom({
       child: Text(
         title,
         style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
+          fontSize: 18,
+          color: kPrimaryColor,
+          fontWeight: FontWeight.w800,
           fontFamily: kFontFamily,
           letterSpacing: 1,
           height: 1.2,

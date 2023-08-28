@@ -197,44 +197,43 @@ class _BottomBarNewState extends State<BottomBarNew> {
         .toList()
         .length;
     return GestureDetector(
-      onTap: () {
-        FocusScope.of(context).unfocus();
-      },
-      child: PersistentTabView(
-        context,
-        controller: _controller,
-        screens: isPhotographer
-            ? _buildScreensPhotographer()
-            : isloggedIn
-                ? _buildScreens()
-                : _buildScreens(),
-        items: isPhotographer
-            ? _navBarsItemsPhotographer(notificationcount)
-            : isloggedIn
-                ? _navBarsItems(notificationcount)
-                : _navBarsItems(notificationcount),
-        confineInSafeArea: true,
-        backgroundColor: kPrimaryColor,
-        handleAndroidBackButtonPress: true,
-        resizeToAvoidBottomInset: false,
-        stateManagement: true,
-        hideNavigationBarWhenKeyboardShows: true,
-        decoration: const NavBarDecoration(
-          colorBehindNavBar: kPrimaryColor,
-        ),
-        popAllScreensOnTapOfSelectedTab: true,
-        popActionScreens: PopActionScreensType.all,
-        itemAnimationProperties: const ItemAnimationProperties(
-          duration: Duration(milliseconds: 200),
-          curve: Curves.ease,
-        ),
-        screenTransitionAnimation: const ScreenTransitionAnimation(
-          animateTabTransition: true,
-          curve: Curves.ease,
-          duration: Duration(milliseconds: 200),
-        ),
-        navBarStyle: NavBarStyle.style3,
-      ),
-    );
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: PersistentTabView(
+          context,
+          controller: _controller,
+          screens: isPhotographer
+              ? _buildScreensPhotographer()
+              : isloggedIn
+                  ? _buildScreens()
+                  : _buildScreens(),
+          items: isPhotographer
+              ? _navBarsItemsPhotographer(notificationcount)
+              : isloggedIn
+                  ? _navBarsItems(notificationcount)
+                  : _navBarsItems(notificationcount),
+          confineInSafeArea: true,
+          backgroundColor: kPrimaryColor,
+          handleAndroidBackButtonPress: true,
+          resizeToAvoidBottomInset: false,
+          stateManagement: true,
+          hideNavigationBarWhenKeyboardShows: true,
+          decoration: const NavBarDecoration(
+            colorBehindNavBar: kPrimaryColor,
+          ),
+          popAllScreensOnTapOfSelectedTab: true,
+          popActionScreens: PopActionScreensType.all,
+          itemAnimationProperties: const ItemAnimationProperties(
+            duration: Duration(milliseconds: 200),
+            curve: Curves.ease,
+          ),
+          screenTransitionAnimation: const ScreenTransitionAnimation(
+            animateTabTransition: true,
+            curve: Curves.ease,
+            duration: Duration(milliseconds: 200),
+          ),
+          navBarStyle: NavBarStyle.style3,
+        ));
   }
 }

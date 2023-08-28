@@ -126,7 +126,6 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
       );
     } else {
       return Scaffold(
-        resizeToAvoidBottomInset: false,
         appBar: AppBar(title: TopBar(title: 'NYOKO', logedIn: true)),
         body: Form(
           key: _formKey,

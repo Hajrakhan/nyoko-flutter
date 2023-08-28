@@ -56,4 +56,13 @@ class UserData {
     debugPrint(response.body.toString());
     return response.statusCode;
   }
+
+  //post /user/reset/password/
+  Future<int> resetPassword(String otp, String newPassword) async {
+    var response = await ApiWrapper.post('/user/reset/password/',
+        isauthenticated: false, body: {'code': otp, 'password': newPassword});
+
+    print(response.body.toString());
+    return response.statusCode;
+  }
 }

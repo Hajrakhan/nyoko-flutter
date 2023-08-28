@@ -6,6 +6,7 @@ import 'package:nyoko/models/login.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
+import 'package:nyoko/screens/auth/invitation.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/auth/widgets/checkbox.dart';
@@ -270,7 +271,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           title: 'Sign Up',
                           onTap: () {
                             PersistentNavBarNavigator.pushNewScreen(context,
-                                screen: const SignUpScreen(), withNavBar: true);
+                                screen: const SignupInvitationCodeScreen(),
+                                withNavBar: true);
                           }),
                     ],
                   ),
