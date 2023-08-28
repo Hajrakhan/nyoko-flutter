@@ -7,7 +7,6 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/bookings/map.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/dashboard.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -54,10 +53,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
-    bool isloggedIn = Provider.of<Authentication>(context).isAuth;
-
     return Scaffold(
       backgroundColor: kBackgroundColor,
       appBar: AppBar(
@@ -68,111 +63,121 @@ class _HomeScreenState extends State<HomeScreen> {
           logedIn: false,
         ),
       ),
-      body: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: SingleChildScrollView(
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
-            const SizedBox(
-              height: 30,
-            ),
-            searchBar(context,
-                controller: controller,
-                inSubmit: (value) => {
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: SearcedScreen(value),
-                          withNavBar: false,
-                          pageTransitionAnimation:
-                              PageTransitionAnimation.cupertino)
-                    },
-                onChanged: (value) => {
-                      if (value.isNotEmpty)
-                        {
-                          setState(() {
-                            predictions =
-                                places.findAutocompletePredictions(value);
-                          })
-                        },
-                      if (value.isEmpty)
-                        {
-                          setState(() {
-                            predictions = Future.value(
-                                const FindAutocompletePredictionsResponse([]));
-                          })
-                        }
-                    }),
-            FutureBuilder(
-              builder: (context, snapshot) {
-                if (snapshot.hasData) {
-                  final predictionsUpdated =
-                      snapshot.data!.predictions.take(3).toList();
-                  return ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: predictionsUpdated.length + 1,
-                    itemBuilder: (context, index) {
-                      if (index < predictionsUpdated.length) {
-                        return GestureDetector(
-                          onTap: () {
-                            controller.text =
-                                predictionsUpdated[index].fullText;
-                            setState(() {
-                              predictions = Future.value(
-                                const FindAutocompletePredictionsResponse([]),
-                              );
-                            });
+      body: InkWell(
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: SingleChildScrollView(
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const SizedBox(
+                    height: 30,
+                  ),
+                  searchBar(context,
+                      controller: controller,
+                      inSubmit: (value) => {
                             PersistentNavBarNavigator.pushNewScreen(context,
-                                screen: SearcedScreen(
-                                    predictionsUpdated[index].fullText),
+                                screen: SearcedScreen(value),
                                 withNavBar: true,
                                 pageTransitionAnimation:
-                                    PageTransitionAnimation.cupertino);
+                                    PageTransitionAnimation.cupertino)
                           },
-                          child: ListTile(
-                            title: Text(predictionsUpdated[index].fullText),
-                          ),
+                      onChanged: (value) => {
+                            if (value.isNotEmpty)
+                              {
+                                setState(() {
+                                  predictions =
+                                      places.findAutocompletePredictions(value);
+                                })
+                              },
+                            if (value.isEmpty)
+                              {
+                                setState(() {
+                                  predictions = Future.value(
+                                      const FindAutocompletePredictionsResponse(
+                                          []));
+                                })
+                              }
+                          }),
+                  FutureBuilder(
+                    builder: (context, snapshot) {
+                      if (snapshot.hasData) {
+                        final predictionsUpdated =
+                            snapshot.data!.predictions.take(3).toList();
+                        return ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: predictionsUpdated.length + 1,
+                          itemBuilder: (context, index) {
+                            if (index < predictionsUpdated.length) {
+                              return GestureDetector(
+                                onTap: () {
+                                  controller.text =
+                                      predictionsUpdated[index].fullText;
+                                  setState(() {
+                                    predictions = Future.value(
+                                      const FindAutocompletePredictionsResponse(
+                                          []),
+                                    );
+                                  });
+                                  PersistentNavBarNavigator.pushNewScreen(
+                                      context,
+                                      screen: SearcedScreen(
+                                          predictionsUpdated[index].fullText),
+                                      withNavBar: true,
+                                      pageTransitionAnimation:
+                                          PageTransitionAnimation.cupertino);
+                                },
+                                child: ListTile(
+                                  title:
+                                      Text(predictionsUpdated[index].fullText),
+                                ),
+                              );
+                            } else {
+                              if (predictionsUpdated.isEmpty ||
+                                  controller.text.isEmpty) {
+                                return const SizedBox();
+                              }
+
+                              return GestureDetector(
+                                onTap: () {
+                                  PersistentNavBarNavigator.pushNewScreen(
+                                      context,
+                                      screen: const MapScreen(),
+                                      withNavBar: false,
+                                      pageTransitionAnimation:
+                                          PageTransitionAnimation.cupertino);
+                                },
+                                child: const ListTile(
+                                  trailing: Icon(Icons.map, color: kTextColor),
+                                  title: Text('Select on map'),
+                                ),
+                              );
+                            }
+                          },
                         );
                       } else {
-                        if (predictionsUpdated.isEmpty) {
-                          return const SizedBox();
-                        }
-
-                        return GestureDetector(
-                          onTap: () {
-                            PersistentNavBarNavigator.pushNewScreen(context,
-                                screen: const MapScreen(),
-                                withNavBar: false,
-                                pageTransitionAnimation:
-                                    PageTransitionAnimation.cupertino);
-                          },
-                          child: const ListTile(
-                            trailing: Icon(Icons.map, color: kTextColor),
-                            title: Text('Select on map'),
-                          ),
-                        );
+                        return const SizedBox();
                       }
                     },
-                  );
-                } else {
-                  return const SizedBox();
-                }
-              },
-              future: predictions,
-            ),
-            const SizedBox(
-              height: 30,
-            ),
-            const Text(
-              'Find a professional  photographer in Qatar',
-              style: TextStyle(
-                color: kTextColor,
-                fontSize: 22,
-                fontWeight: FontWeight.w500,
-                fontFamily: kFontFamily,
-                letterSpacing: 1.2,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ]),
+                    future: predictions,
+                  ),
+                  const SizedBox(
+                    height: 30,
+                  ),
+                  const Text(
+                    'Find a professional  photographer in Qatar',
+                    style: TextStyle(
+                      color: kTextColor,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: kFontFamily,
+                      letterSpacing: 1.2,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ]),
+          ),
         ),
       ),
     );

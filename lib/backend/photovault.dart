@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:nyoko/models/deliverable%20.dart';
 import 'package:nyoko/models/dropboxFile.dart';
 import 'package:nyoko/Utils/api.dart';
@@ -52,7 +53,12 @@ class PhotovaultBackend {
       final data = json.decode(utf8.decode(response.bodyBytes));
       var folders = data['dilerables'];
       List<DeliverableModel> deliverables = [];
+
       for (var i = 0; i < folders.length; i++) {
+        if (folders[i]['booking']['bookingItem_id'] == null) {
+          continue;
+        }
+
         DeliverableModel folder = DeliverableModel.fromMap(folders[i]);
         deliverables.add(folder);
       }
@@ -70,6 +76,7 @@ class PhotovaultBackend {
         '/files/upload-file-to-dropbox/',
         body: {'booking_id': bookingId.toString(), 'files': file},
         isauthenticated: true);
+    debugPrint(response.statusCode.toString());
     return response.statusCode;
   }
 

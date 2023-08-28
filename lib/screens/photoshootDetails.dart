@@ -1,17 +1,23 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import "package:flutter/material.dart";
-import 'package:flutter_downloader/flutter_downloader.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:lecle_downloads_path_provider/lecle_downloads_path_provider.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/models/reviews.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
-import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/photovault/files.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/photoshoots/halfbutton.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:path_provider/path_provider.dart';
@@ -19,6 +25,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 //ReceivePort _port = ReceivePort();
 
@@ -26,6 +33,7 @@ class PhotoshootDetailsScreen extends StatefulWidget {
   static const routeName = '/photoshoot-details';
   final int bookingId;
   BookingModel? booking;
+
   PhotoshootDetailsScreen({super.key, required this.bookingId, this.booking});
 
   @override
@@ -34,33 +42,128 @@ class PhotoshootDetailsScreen extends StatefulWidget {
 }
 
 class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
-  @override
-  // void initState() {
-  //   super.initState();
-  //   IsolateNameServer.registerPortWithName(
-  //       _port.sendPort, 'downloader_send_port');
-  //   _port.listen((dynamic data) {
-  //     String id = data[0];
-  //     DownloadTaskStatus status = data[1];
-  //     int progress = data[2];
-  //     print('id: $id, status: $status, progress: $progress');
-  //   });
-  //   FlutterDownloader.registerCallback(downloadCallback);
-  // }
+  TextEditingController _reviewController = TextEditingController();
+  //form key for review form
+  //local copy the page data that can be updated
+  late BookingModel pageData;
 
-  // @pragma('vm:entry-point')
-  // static void downloadCallback(
-  //     String id, DownloadTaskStatus status, int progress) {
-  //   final SendPort send =
-  //       IsolateNameServer.lookupPortByName('downloader_send_port')!;
-  //   send.send([id, status, progress]);
-  // }
+  int ratingSelected = 0;
+
+  //list of action guides for user side status
+  List actionGuidesUser = [
+    {
+      'status': 'Pending',
+      'description':
+          'Your booking is pending, please wait for the photographer to confirm your booking.',
+    },
+    {
+      'status': 'Confirmed',
+      'description':
+          'Congratulations, your booking has been confirmed, please wait for the photographer to arrive at the location.',
+    },
+    {
+      'status': 'Withdrawn',
+      'description':
+          'Your booking has been withdrawn by you, Photographer will be notified',
+    },
+    {
+      'status': 'Delivered',
+      'description':
+          'Your photoshoot has been dilivered, please check the dileverables section for your photos',
+    },
+    {
+      'status': 'Cancelled',
+      'description':
+          'Your photoshoot has been cancelled, please contact the photographer for more information',
+    },
+    {
+      'status': 'Rejected',
+      'description':
+          'Your have rejected the booking, please contact the photographer for more information',
+    },
+    {
+      'status': 'Expired',
+      'description':
+          'Your booking offer has been expired because of no response from photographer, please contact the photographer for more information',
+    },
+    {
+      'status': 'Completed',
+      'description':
+          'Your booking has been accepted ,please rate the photographer and provide a review for the photoshoot',
+    }
+  ];
+
+  //list of action guides for photographer side status
+  List actionGuidesPhotographer = [
+    {
+      'status': 'Pending',
+      'description':
+          'Your booking is pending, please confirm the booking to start the photoshoot',
+    },
+    {
+      'status': 'Confirmed',
+      'description':
+          'Congratulations, your booking has been confirmed, please arrive at the location on time',
+    },
+    {
+      'status': 'Withdrawn',
+      'description':
+          'Your booking has been withdrawn by the client, please contact the client for more information',
+    },
+    {
+      'status': 'Delivered',
+      'description':
+          'Your photoshoot has been dilivered, please wait for the client to rate and review your photoshoot',
+    },
+    {
+      'status': 'Cancelled',
+      'description':
+          'Your photoshoot has been cancelled by you, You can no longer continue with the photoshoot',
+    },
+    {
+      'status': 'Rejected',
+      'description':
+          'Your have rejected the booking, you no longer can continue with the photoshoot',
+    },
+    {
+      'status': 'Expired',
+      'description':
+          'Your booking offer has been expired because of no response from client, please contact the client for more information',
+    },
+    {
+      'status': 'Completed',
+      'description':
+          'Your booking has been accepted ,please rate the client and provide a review for the photoshoot',
+    },
+  ];
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    super.initState();
+    pageData = widget.booking!;
+  }
+
+  @override
+  void dispose() {
+    _reviewController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     Provider.of<PhotoVaultP>(context, listen: false).getDeliverables();
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
+
+    List<Review> reviews = Provider.of<ReviewsProvider>(context).reviews;
+    double averageRating = reviews.length > 0
+        ? reviews
+                .map((e) => e.rating)
+                .reduce((value, element) => value! + element!)! /
+            reviews.length
+        : 0;
+    int totalReviews = reviews.length;
     return Scaffold(
       appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
       body: SingleChildScrollView(
@@ -70,838 +173,1138 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              //booking details card
+              bookingCard(
+                averageRating,
+                totalReviews,
+              ),
+              const SizedBox(height: 10),
               const Text('Photoshoot Details',
                   style: TextStyle(
                     fontFamily: kFontFamily,
                     fontSize: 24,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w800,
                   )),
-              TextButton(
-                  onPressed: () {},
-                  child: const Text('(View Receipt)',
-                      style: TextStyle(color: kTextColor))),
-              const Text(
-                  '(Will be available once your photoshoot is completed)',
+              const SizedBox(height: 10),
+              const Text('Discription:',
                   style: TextStyle(
                     fontFamily: kFontFamily,
-                    fontSize: 16,
-                    color: kInputFieldColor,
-                    fontWeight: FontWeight.w400,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
                   )),
+              const SizedBox(height: 10),
+              Container(
+                width: MediaQuery.of(context).size.width,
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2),
+                  color: kPrimaryColor,
+                ),
+                child: Text(
+                    '\t\t'
+                    '${pageData.about ?? 'No disciption provided by the client'}',
+                    style: const TextStyle(
+                      fontFamily: kFontFamily,
+                      fontSize: 16,
+                      color: kSecondaryColor,
+                      fontWeight: FontWeight.w400,
+                    )),
+              ),
+              const SizedBox(height: 10),
               const Text('Payment Method',
                   style: TextStyle(
                     fontFamily: kFontFamily,
                     fontSize: 24,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w800,
                   )),
               const SizedBox(height: 10),
-              const Text('Cash Payment',
-                  style: TextStyle(
-                    fontFamily: kFontFamily,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                  )),
-              const SizedBox(height: 10),
-              const Text('Dicription',
-                  style: TextStyle(
-                    fontFamily: kFontFamily,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w600,
-                  )),
-              const SizedBox(height: 10),
-              Text('${widget.booking?.about}',
-                  style: const TextStyle(
-                    fontFamily: kFontFamily,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                  )),
-              const SizedBox(height: 10),
-              const Text('Photoshoot Activity',
-                  style: TextStyle(
-                    fontFamily: kFontFamily,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w600,
-                  )),
-              const SizedBox(height: 10),
-              if (!isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Pending')
-                SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  child: Column(
-                    children: [
-                      const Text(
-                          'Your photoshoot request is pending. You will be notified once the photographer accepts your request.',
-                          style: TextStyle(
-                            fontFamily: kFontFamily,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
-                          )),
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          buttonCustomModified(
-                            title: 'Withdraw Request',
-                            onPressed: () {
-                              Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(widget.bookingId, 'Withdrawn');
-                              setState(() {
-                                widget.booking!.bookingStatus?.name =
-                                    'Withdrawn';
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              if (!isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Dilivered')
-                Consumer<PhotoVaultP>(
-                  builder: (context, PhotoVaultP photovault, child) {
-                    if (photovault.deliverables.isEmpty) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-                    return Row(
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  // a little icon and text card for payment method
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(2),
+                      color: kPrimaryColor,
+                    ),
+                    child: const Row(
                       children: [
-                        GestureDetector(
-                          onTap: () {
-                            var deliverables = photovault.deliverables;
-                            for (var element in deliverables) {
-                              if (element.booking.id == widget.bookingId) {
-                                //if it have folder
-                                //check type of folder
-                                if (element.folder.toString() != '') {
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                    context,
-                                    screen: FilesScreen(
-                                      folderName: element.folder ?? '',
-                                    ),
-                                    withNavBar: true,
-                                  );
-                                } else {
-                                  Provider.of<PhotoVaultP>(context,
-                                          listen: false)
-                                      .makeDeliverable(widget.bookingId)
-                                      .then((value) => {
-                                            element.folder =
-                                                '/${widget.bookingId.toString()}',
-                                            PersistentNavBarNavigator
-                                                .pushNewScreen(
-                                              context,
-                                              screen: FilesScreen(
-                                                folderName:
-                                                    element.folder ?? '',
-                                              ),
-                                              withNavBar: true,
-                                            ),
-                                          });
-                                }
-                              }
-                            }
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.all(10),
-                            margin: const EdgeInsets.only(right: 10),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: kAccentColor,
-                            ),
-                            child: Column(
-                              children: const [
-                                Icon(Icons.upload_file,
-                                    color: kSecondaryColor, size: 30),
-                                SizedBox(height: 10),
-                                Text('Upload Photos',
-                                    style: TextStyle(
-                                      fontFamily: kFontFamily,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    )),
-                              ],
-                            ),
-                          ),
-                        ),
-                        if (photovault.deliverables
-                                .where((element) =>
-                                    element.booking.id == widget.bookingId)
-                                .first
-                                .downloadable ==
-                            true)
-                          IconButton(
-                            icon: const Icon(Icons.download,
-                                color: kSecondaryColor, size: 30),
-                            onPressed: () async {
-                              var dio = Dio();
-                              var downloadLink = photovault.deliverables
-                                  .where((element) =>
-                                      element.booking.id == widget.bookingId)
-                                  .first
-                                  .downloadLink;
-                              //filename as booking id and current date wit extension of .zip
-                              var fileName =
-                                  '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
-                              //get external storage directory
-                              var dir = await getTemporaryDirectory();
-                              //create path to save file
-                              var filePath = '${dir.path}/$fileName';
-                              final notificationPush =
-                                  FlutterLocalNotificationsPlugin();
-                              //ask for storage permission if not granted already
-                              if (await Permission.storage
-                                  .request()
-                                  .isGranted) {
-                                //download file
-                                await dio.download(downloadLink!, filePath,
-                                    onReceiveProgress: (rec, total) {
-                                  //show local notification
-                                  final int progress =
-                                      ((rec / total) * 100).toInt();
-
-                                  notificationPush.show(
-                                    0,
-                                    'Downloading file',
-                                    'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                                    NotificationDetails(
-                                      android: AndroidNotificationDetails(
-                                        'channel id',
-                                        'channel NAME',
-                                        priority: Priority.high,
-                                        importance: Importance.max,
-                                        ongoing: true,
-                                        //show progress bar
-                                        showProgress: true,
-                                        progress: progress,
-                                        maxProgress: 100,
-                                      ),
-                                    ),
-                                  );
-                                  if (progress == 100) {
-                                    //dismiss notification when download is complete
-                                    notificationPush.cancel(0);
-                                    //send notification to user for download complete
-                                    notificationPush.show(
-                                      0,
-                                      'Download complete',
-                                      'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                                      NotificationDetails(
-                                        android: AndroidNotificationDetails(
-                                          'channel id',
-                                          'channel NAME',
-                                          priority: Priority.high,
-                                          importance: Importance.max,
-                                          ongoing: false,
-                                          //show progress bar
-                                          showProgress: false,
-                                          progress: progress,
-                                          maxProgress: 100,
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                });
-                                //move file to downloads folder
-                              } else {
-                                //if permission is not granted
-                                print('Permission not granted');
-                              }
-                            },
-                          ),
+                        Icon(Icons.payment, color: kSecondaryColor),
+                        SizedBox(width: 10),
+                        Text('Cash ',
+                            style: TextStyle(
+                              fontFamily: kFontFamily,
+                              fontSize: 16,
+                              color: kSecondaryColor,
+                              fontWeight: FontWeight.w400,
+                            )),
                       ],
-                    );
-                  },
-                ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
 
-              if (isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Pending')
-                SizedBox(
+              const Text('Actions',
+                  style: TextStyle(
+                    fontFamily: kFontFamily,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                  )),
+              const SizedBox(height: 10),
+              Container(
                   width: MediaQuery.of(context).size.width,
-                  child: Column(
-                    children: [
-                      Text(
-                          'You have a new photoshoot request from ${widget.booking?.user?.firstName} ${widget.booking?.user?.lastName} ',
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                  child: isPhotographer
+                      ? Text(
+                          '\t\t'
+                          '${actionGuidesPhotographer.firstWhere((element) => element['status'] == pageData.bookingStatus?.name)['description']}',
                           style: const TextStyle(
                             fontFamily: kFontFamily,
                             fontSize: 16,
+                            color: kSecondaryColor,
                             fontWeight: FontWeight.w400,
-                          )),
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          buttonCustomModified(
-                            title: 'Accept Photoshoot',
+                          ))
+                      : Text(
+                          '\t\t'
+                          '${actionGuidesUser.firstWhere((element) => element['status'] == pageData.bookingStatus?.name)['description']}',
+                          style: const TextStyle(
+                            fontFamily: kFontFamily,
+                            fontSize: 16,
+                            color: kSecondaryColor,
+                            fontWeight: FontWeight.w400,
+                          ))),
+
+              const SizedBox(height: 10),
+              if (pageData.bookingStatus?.name == 'Pending')
+                if (isPhotographer)
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    child: Row(
+                      children: [
+                        actionButton(
+                            title: 'Accept Booking',
+                            icon: Icons.check,
+                            color: Colors.green.withOpacity(0.8),
                             onPressed: () {
+                              setState(() {
+                                pageData.bookingStatus?.name = 'Confirmed';
+                              });
+                              Provider.of<BookingP>(context, listen: false)
+                                  .updateStatus(pageData.id!, 'Confirmed');
+                            }),
+                        const SizedBox(width: 10),
+                        actionButton(
+                            title: 'Cancel',
+                            icon: Icons.cancel,
+                            color: Colors.red.withOpacity(0.7),
+                            onPressed: () {
+                              setState(() {
+                                pageData.bookingStatus?.name = 'Cancelled';
+                              });
+                              Provider.of<BookingP>(context, listen: false)
+                                  .updateStatus(pageData.id!, 'Cancelled');
+                            })
+                      ],
+                    ),
+                  ),
+              if (pageData.bookingStatus?.name == 'Pending')
+                if (!isPhotographer)
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    child: Row(
+                      children: [
+                        actionButton(
+                            title: 'Withdraw Booking Request',
+                            icon: Icons.cancel,
+                            color: kPrimaryColor,
+                            onPressed: () {
+                              setState(() {
+                                pageData.bookingStatus?.name = 'Withdrawn';
+                              });
+                              Provider.of<BookingP>(context, listen: false)
+                                  .updateStatus(pageData.id!, 'Withdrawn');
+                            })
+                      ],
+                    ),
+                  ),
+
+              if (pageData.bookingStatus?.name == 'Delivered' ||
+                  pageData.bookingStatus?.name == 'Completed' ||
+                  pageData.bookingStatus?.name == 'Confirmed')
+                if (isPhotographer) photographerCRDCmp(),
+              const SizedBox(height: 10),
+              if (pageData.bookingStatus?.name == 'Delivered' ||
+                  pageData.bookingStatus?.name == 'Completed')
+                if (!isPhotographer) userDiliverdCompleted(isPhotographer),
+
+              if (pageData.bookingStatus?.name == 'Confirmed')
+                if (isPhotographer)
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    child: Row(
+                      children: [
+                        actionButton(
+                            title: 'Deliver',
+                            icon: Icons.check,
+                            color: Colors.green.withOpacity(0.8),
+                            onPressed: () {
+                              EasyLoading.show(status: 'Please wait...');
                               Provider.of<PhotoVaultP>(context, listen: false)
-                                  .makeDeliverable(widget.bookingId)
+                                  .getDownloadLink(widget.bookingId)
                                   .then((value) => {
+                                        setState(() {
+                                          pageData.bookingStatus?.name =
+                                              'Delivered';
+                                        }),
                                         Provider.of<BookingP>(context,
                                                 listen: false)
                                             .updateStatus(
-                                                widget.bookingId, 'Confirmed'),
+                                                widget.bookingId, 'Delivered'),
+                                        setState(() {
+                                          widget.booking!.bookingStatus?.name =
+                                              'Delivered';
+                                        }),
+                                        EasyLoading.dismiss(),
                                       });
-                              Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(widget.bookingId, 'Confirmed');
-                            },
-                          ),
-                          const SizedBox(width: 10),
-                          buttonCustomModified(
-                            title: 'Reject',
-                            color: Colors.red,
-                            onPressed: () {
-                              Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(widget.bookingId, 'Rejected');
-                            },
-                          ),
-                        ],
-                      ),
+                            }),
+                      ],
+                    ),
+                  ),
+              if (!isPhotographer &&
+                  pageData.bookingStatus?.name == 'Confirmed')
+                SizedBox(
+                  width: MediaQuery.of(context).size.width,
+                  child: const Row(
+                    children: [
+                      Text(
+                        'Waiting for photographer to deliver',
+                        style: TextStyle(
+                          fontFamily: kFontFamily,
+                          fontSize: 16,
+                          color: kSecondaryColor,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      )
                     ],
                   ),
                 ),
-              if (isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Confirmed' ||
-                  isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Rejected' ||
-                  isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Dilivered' ||
-                  isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Completed')
-                Consumer<PhotoVaultP>(
-                  builder: (context, PhotoVaultP photovault, child) {
-                    if (photovault.deliverables.isEmpty) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-                    return Row(
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            var deliverables = photovault.deliverables;
-                            for (var element in deliverables) {
-                              if (element.booking.id == widget.bookingId) {
-                                //if it have folder
-                                //check type of folder
-                                if (element.folder.toString() != '') {
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                    context,
-                                    screen: FilesScreen(
-                                      folderName: element.folder ?? '',
-                                    ),
-                                    withNavBar: true,
-                                  );
-                                } else {
-                                  Provider.of<PhotoVaultP>(context,
-                                          listen: false)
-                                      .makeDeliverable(widget.bookingId)
-                                      .then((value) => {
-                                            element.folder =
-                                                '/${widget.bookingId.toString()}',
-                                            PersistentNavBarNavigator
-                                                .pushNewScreen(
-                                              context,
-                                              screen: FilesScreen(
-                                                folderName:
-                                                    element.folder ?? '',
-                                              ),
-                                              withNavBar: true,
-                                            ),
-                                          });
-                                }
-                              }
-                            }
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.all(10),
-                            margin: const EdgeInsets.only(right: 10),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: kAccentColor,
-                            ),
-                            child: Column(
-                              children: const [
-                                Icon(Icons.upload_file,
-                                    color: kSecondaryColor, size: 30),
-                                SizedBox(height: 10),
-                                Text('Upload Photos',
-                                    style: TextStyle(
-                                      fontFamily: kFontFamily,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    )),
-                              ],
-                            ),
-                          ),
-                        ),
-                        if (photovault.deliverables
-                                .where((element) =>
-                                    element.booking.id == widget.bookingId)
-                                .first
-                                .downloadable ==
-                            true)
-                          IconButton(
-                            icon: const Icon(Icons.download,
-                                color: kSecondaryColor, size: 30),
-                            onPressed: () async {
-                              var dio = Dio();
-                              var downloadLink = photovault.deliverables
-                                  .where((element) =>
-                                      element.booking.id == widget.bookingId)
-                                  .first
-                                  .downloadLink;
-                              //filename as booking id and current date wit extension of .zip
-                              var fileName =
-                                  '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
-                              //get external storage directory
-                              var dir = await getTemporaryDirectory();
-                              //create path to save file
-                              var filePath = '${dir.path}/$fileName';
-                              final notificationPush =
-                                  FlutterLocalNotificationsPlugin();
-                              //ask for storage permission if not granted already
-                              if (await Permission.storage
-                                  .request()
-                                  .isGranted) {
-                                //download file
-                                await dio.download(downloadLink!, filePath,
-                                    onReceiveProgress: (rec, total) {
-                                  //show local notification
-                                  final int progress =
-                                      ((rec / total) * 100).toInt();
+              const SizedBox(height: 10),
 
-                                  notificationPush.show(
-                                    0,
-                                    'Downloading file',
-                                    'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                                    NotificationDetails(
-                                      android: AndroidNotificationDetails(
-                                        'channel id',
-                                        'channel NAME',
-                                        priority: Priority.high,
-                                        importance: Importance.max,
-                                        ongoing: true,
-                                        //show progress bar
-                                        showProgress: true,
-                                        progress: progress,
-                                        maxProgress: 100,
-                                      ),
-                                    ),
-                                  );
-                                  if (progress == 100) {
-                                    //dismiss notification when download is complete
-                                    notificationPush.cancel(0);
-                                    //send notification to user for download complete
-                                    notificationPush.show(
-                                      0,
-                                      'Download complete',
-                                      'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                                      NotificationDetails(
-                                        android: AndroidNotificationDetails(
-                                          'channel id',
-                                          'channel NAME',
-                                          priority: Priority.high,
-                                          importance: Importance.max,
-                                          ongoing: false,
-                                          //show progress bar
-                                          showProgress: false,
-                                          progress: progress,
-                                          maxProgress: 100,
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                });
-                                //move file to downloads folder
-                              } else {
-                                //if permission is not granted
-                                print('Permission not granted');
-                              }
-                            },
-                          ),
-                      ],
-                    );
-                  },
-                ),
-              if (isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Confirmed' ||
-                  isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Rejected' ||
-                  isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Dilivered')
-                const SizedBox(
-                  height: 15,
-                ),
-              if (isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Confirmed' ||
-                  isPhotographer &&
-                      widget.booking!.bookingStatus?.name == 'Rejected')
-                buttonCustom(
-                  title: 'Deliver Photoshoot',
-                  onPressed: () {
-                    Provider.of<PhotoVaultP>(context, listen: false)
-                        .getDownloadLink(widget.bookingId)
-                        .then((value) => {
-                              Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(widget.bookingId, 'Dilivered'),
-                              setState(() {
-                                widget.booking!.bookingStatus?.name =
-                                    'Dilivered';
-                              }),
-                            });
-                  },
-                ),
-              if (isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Dilivered')
-                buttonCustom(
-                  title: 'Dilivered',
-                  onPressed: () {},
-                ),
+              const SizedBox(
+                height: 15,
+              ),
+
               if (!isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Confirmed')
-                const SizedBox(
-                  height: 15,
-                ),
-              if (!isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Confirmed')
-                const Text(
-                    'Waiting for photographer to deliver photoshoot you can see the status in the booking details',
-                    style: TextStyle(
-                      fontFamily: kFontFamily,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    )),
-              if (!isPhotographer &&
-                  widget.booking!.bookingStatus?.name == 'Dilivered')
+                  pageData.bookingStatus?.name == 'Delivered')
                 buttonCustom(
                   title: 'Complete Photoshoot',
                   onPressed: () {
                     Provider.of<BookingP>(context, listen: false)
                         .updateStatus(widget.bookingId, 'Completed');
                     setState(() {
-                      widget.booking!.bookingStatus?.name = 'Completed';
+                      pageData.bookingStatus?.name = 'Completed';
                     });
                   },
                 ),
+              if (!isPhotographer &&
+                  pageData.bookingStatus?.name == 'Confirmed')
+                const SizedBox(
+                  height: 15,
+                ),
+
               const SizedBox(height: 10),
               //show a box with the current status of the booking and what to do next
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: kPrimaryColor,
-                  borderRadius: BorderRadius.circular(10),
+              statusCard(),
+
+              const SizedBox(height: 10),
+              if (pageData.bookingStatus?.name == 'Completed') reviewSection(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Container bookingCard(double avrage, int totalReviews) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          //row from photographer screen with round avatar and name of photographer on other side
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+            decoration: BoxDecoration(
+              color: kPrimaryColor,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                CircleAvatar(
+                  radius: 50,
+                  backgroundImage: CachedNetworkImageProvider(
+                    '${pageData.user?.profilePhoto}',
+                  ),
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Booking Status',
-                      style: TextStyle(
-                        fontFamily: kFontFamily,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                const SizedBox(width: 20),
+                Flexible(
+                  fit: FlexFit.loose,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${pageData.user?.firstName} ${pageData.user?.lastName}',
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Status:',
-                          style: TextStyle(
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.location_on_outlined,
+                            color: kSecondaryColor,
+                          ),
+                          Flexible(
+                            fit: FlexFit.loose,
+                            child: Text(
+                              '${pageData.location?[0].address}',
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.star,
+                            color: kSecondaryColor,
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            avrage.toStringAsFixed(1) + ' ' + '($totalReviews)',
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 10),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(
+                color: kAccentColor,
+                width: 2,
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Start Date: ',
+                        style: TextStyle(
+                          fontFamily: kFontFamily,
+                          color: kSecondaryColor,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(width: 20),
+                      Text(
+                        dateTimeConverterWhole(
+                            pageData.startDate ?? DateTime.now()),
+                        style: const TextStyle(
+                          fontFamily: kFontFamily,
+                          color: kSecondaryColor,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  //devide line
+                  Container(
+                    height: 1,
+                    color: kAccentColor,
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'End Date: ',
+                        style: TextStyle(
+                          fontFamily: kFontFamily,
+                          color: kSecondaryColor,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(width: 20),
+                      Text(
+                        dateTimeConverterWhole(
+                            pageData.endDate ?? DateTime.now()),
+                        style: const TextStyle(
+                          fontFamily: kFontFamily,
+                          color: kSecondaryColor,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  //devide line
+                  Container(
+                    height: 1,
+                    color: kAccentColor,
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'package: ',
+                        style: TextStyle(
+                          fontFamily: kFontFamily,
+                          color: kSecondaryColor,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(width: 20),
+                      Flexible(
+                        fit: FlexFit.loose,
+                        child: Text(
+                          '${pageData.bookingItemId?.name}',
+                          style: const TextStyle(
+                            fontSize: 14,
                             fontFamily: kFontFamily,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
+                            color: kSecondaryColor,
+                            fontWeight: FontWeight.w400,
                           ),
                         ),
-                        Text(
-                          '${widget.booking?.bookingStatus?.name}',
-                          style: TextStyle(
-                            fontFamily: kFontFamily,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  //devide line
+                  Container(
+                    height: 1,
+                    color: kAccentColor,
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Total Price: ',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const SizedBox(width: 20),
+                      Text(
+                        '${pageData.price}',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontFamily: kFontFamily,
+                          color: kSecondaryColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Consumer<ReviewsProvider> reviewSection() {
+    return Consumer<ReviewsProvider>(
+      builder: (context, ReviewsProvider reviewsp, child) {
+        return FutureBuilder(
+          future: reviewsp.fetchReviewsByBookingId(widget.bookingId),
+          builder: (context, snapshot) {
+            if (snapshot.hasData) {
+              if (snapshot.data!.isEmpty) {
+                return Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: kPrimaryColor,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      //ask user to review the photoshoot
+                      const Text(
+                        'Review the photoshoot',
+                        style: TextStyle(
+                          fontFamily: kFontFamily,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      RatingBar.builder(
+                        initialRating: 0,
+                        minRating: 1,
+                        direction: Axis.horizontal,
+                        allowHalfRating: true,
+                        itemCount: 5,
+                        itemSize: 30,
+                        unratedColor: kAccentColor,
+                        itemPadding:
+                            const EdgeInsets.symmetric(horizontal: 4.0),
+                        itemBuilder: (context, _) => const Icon(
+                          Icons.star,
+                          color: Colors.amber,
+                        ),
+                        onRatingUpdate: (rating) {
+                          setState(() {
+                            ratingSelected =
+                                int.parse(rating.toString().split('.').first);
+                          });
+                        },
+                      ),
+                      const SizedBox(height: 10),
+                      Form(
+                        key: _formKey,
+                        child: TextFormField(
+                          controller: _reviewController,
+                          cursorColor: kSecondaryColor,
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return 'Please enter your review';
+                            }
+                          },
+                          decoration: InputDecoration(
+                            hintText: 'Write your review here',
+                            hintStyle: const TextStyle(
+                              fontFamily: kFontFamily,
+                              fontSize: 16,
+                              color: kSecondaryColor,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: const BorderSide(
+                                color: kSecondaryColor,
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    //show a little description of the status
-                    if (widget.booking!.bookingStatus?.name == 'Pending')
-                      const Text(
-                        'Your booking is pending please wait for the photographer to confirm your booking',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                          maxLines: 5,
+                          minLines: 3,
                         ),
                       ),
-                    if (widget.booking!.bookingStatus?.name == 'Confirmed')
-                      const Text(
-                        'Your booking is confirmed please wait for the photographer to deliver your photoshoot',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    if (widget.booking!.bookingStatus?.name == 'Rejected')
-                      const Text(
-                        'Your booking is rejected please try again with another photographer',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      const SizedBox(height: 10),
+                      buttonCustom(
+                        title: 'Submit',
+                        onPressed: () {
+                          //validate the form
+                          _formKey.currentState!.validate();
+                          //submit the review
+                          if (ratingSelected == 0) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Please select a rating',
+                                  style: TextStyle(
+                                    fontFamily: kFontFamily,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            );
+                            return;
+                          }
+                          CreateReview review = CreateReview(
+                            bookingId: pageData.id ?? 0,
+                            userId: 0,
+                            photographerId: pageData.photographer!.id ?? 0,
+                            rating: ratingSelected,
+                            review: _reviewController.text,
+                          );
+                          debugPrint(pageData.id.toString() ?? '0');
+
+                          reviewsp
+                              .sendReview(
+                            review,
+                          )
+                              .then((value) {
+                            if (value == 201) {
+                              //show a snackbar
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Review added successfully',
+                                    style: TextStyle(
+                                      fontFamily: kFontFamily,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              );
+                              //clear the form
+                              _reviewController.clear();
+                            } else {
+                              //show a snackbar
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Failed to add review',
+                                    style: TextStyle(
+                                      fontFamily: kFontFamily,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            }
+                          });
+                        },
                       ),
 
-                    if (widget.booking!.bookingStatus?.name == 'Dilivered')
+                      //
+                    ],
+                  ),
+                );
+              } else {
+                //show the reviews
+                return Container(
+                  decoration: BoxDecoration(
+                    color: kPrimaryColor,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       const Text(
-                        'Your booking is dilivered please confirm the photoshoot',
+                        'Review',
                         style: TextStyle(
                           fontFamily: kFontFamily,
-                          fontSize: 16,
+                          fontSize: 18,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                    if (widget.booking!.bookingStatus?.name == 'Completed')
-                      const Text(
-                        'Your booking is completed you can download the photoshoot from the download button',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 10),
-              //show a disablerd button if the booking is completed
-              if (widget.booking!.bookingStatus?.name == 'Completed')
-                buttonCustom(
-                  title: 'Completed',
-                  onPressed: () {},
-                ),
-              const SizedBox(height: 10),
-              //booking details card
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: kPrimaryColor,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    //row from photographer screen with round avatar and name of photographer on other side
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        const SizedBox(width: 20),
-                        CircleAvatar(
-                          radius: 50,
-                          backgroundImage: CachedNetworkImageProvider(
-                            '${widget.booking?.user?.profilePhoto}',
-                          ),
-                        ),
-                        const SizedBox(width: 20),
-                        Flexible(
-                          fit: FlexFit.loose,
-                          child: Column(
+                      const SizedBox(height: 10),
+                      ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: snapshot.data!.length,
+                        itemBuilder: (context, index) {
+                          return Column(
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    '${snapshot.data![index].userId?.firstName} ${snapshot.data![index].userId?.lastName}',
+                                    style: const TextStyle(
+                                      fontFamily: kFontFamily,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  RatingBar.builder(
+                                    initialRating: snapshot.data![index].rating
+                                            ?.toDouble() ??
+                                        0,
+                                    minRating: 1,
+                                    direction: Axis.horizontal,
+                                    allowHalfRating: true,
+                                    itemCount: 5,
+                                    itemSize: 20,
+                                    itemPadding: const EdgeInsets.symmetric(
+                                        horizontal: 4.0),
+                                    itemBuilder: (context, _) => const Icon(
+                                      Icons.star,
+                                      color: Colors.amber,
+                                    ),
+                                    onRatingUpdate: (rating) {
+                                      print(rating);
+                                    },
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
                               Text(
-                                '${widget.booking?.user?.firstName} ${widget.booking?.user?.lastName}',
+                                '${snapshot.data![index].review}',
                                 style: const TextStyle(
-                                  fontSize: 20,
                                   fontFamily: kFontFamily,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                               const SizedBox(height: 10),
-                              Row(
-                                children: [
-                                  const Icon(
-                                    Icons.location_on_outlined,
-                                    color: kSecondaryColor,
-                                  ),
-                                  Flexible(
-                                    fit: FlexFit.loose,
-                                    child: Text(
-                                      '${widget.booking?.location?[0].address}',
-                                      style: const TextStyle(
-                                        fontSize: 15,
-                                        fontFamily: kFontFamily,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              Row(
-                                children: const [
-                                  Icon(
-                                    Icons.star,
-                                    color: kSecondaryColor,
-                                  ),
-                                  SizedBox(width: 5),
-                                  Text(
-                                    '4.5 (100 reviews)',
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
                             ],
-                          ),
-                        ),
-                      ],
-                    ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                );
+              }
+            } else {
+              return const Center(child: CircularProgressIndicator());
+            }
+          },
+        );
+      },
+    );
+  }
 
-                    const SizedBox(height: 10),
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: kAccentColor,
-                          width: 2,
-                        ),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                const Text(
-                                  'Start Date: ',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontFamily: kFontFamily,
-                                    color: kSecondaryColor,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                                const SizedBox(width: 20),
-                                Text(
-                                  '${widget.booking?.startDate.day}/${widget.booking?.startDate.month}/${widget.booking?.startDate.year} ${widget.booking?.startDate.hour}:${widget.booking?.startDate.minute}',
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontFamily: kFontFamily,
-                                    color: kSecondaryColor,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            //devide line
-                            Container(
-                              height: 1,
-                              color: kAccentColor,
-                            ),
-                            const SizedBox(height: 10),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                const Text(
-                                  'End Date: ',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                                const SizedBox(width: 20),
-                                Text(
-                                  '${widget.booking?.endDate.day}/${widget.booking?.endDate.month}/${widget.booking?.endDate.year} ${widget.booking?.endDate.hour}:${widget.booking?.endDate.minute}',
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontFamily: kFontFamily,
-                                    color: kSecondaryColor,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            //devide line
-                            Container(
-                              height: 1,
-                              color: kAccentColor,
-                            ),
-                            const SizedBox(height: 10),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                const Text(
-                                  'package: ',
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                                const SizedBox(width: 20),
-                                Flexible(
-                                  fit: FlexFit.loose,
-                                  child: Text(
-                                    '${widget.booking?.bookingItemId.name}',
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      fontFamily: kFontFamily,
-                                      color: kSecondaryColor,
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            //devide line
-                            Container(
-                              height: 1,
-                              color: kAccentColor,
-                            ),
-                            const SizedBox(height: 10),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                const Text(
-                                  'Total Price: ',
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                                const SizedBox(width: 20),
-                                Text(
-                                  '${widget.booking?.bookingItemId.price}',
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                    fontFamily: kFontFamily,
-                                    color: kSecondaryColor,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+  Container statusCard() {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: kPrimaryColor,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Booking Status',
+            style: TextStyle(
+              fontFamily: kFontFamily,
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Status:',
+                style: TextStyle(
+                  fontFamily: kFontFamily,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Text(
+                '${pageData.bookingStatus?.name}',
+                style: const TextStyle(
+                  fontFamily: kFontFamily,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ],
           ),
+          const SizedBox(height: 10),
+          //show a little description of the status
+          if (pageData.bookingStatus?.name == 'Pending')
+            const Text(
+              'Your booking is pending please wait for the photographer to confirm your booking',
+              style: TextStyle(
+                fontFamily: kFontFamily,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          if (pageData.bookingStatus?.name == 'Confirmed')
+            const Text(
+              'Your booking is confirmed please wait for the photographer to deliver your photoshoot',
+              style: TextStyle(
+                fontFamily: kFontFamily,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          if (pageData.bookingStatus?.name == 'Rejected')
+            const Text(
+              'Your booking is rejected please try again with another photographer',
+              style: TextStyle(
+                fontFamily: kFontFamily,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+
+          if (pageData.bookingStatus?.name == 'Delivered')
+            const Text(
+              'Your booking is Delivered please confirm the photoshoot',
+              style: TextStyle(
+                fontFamily: kFontFamily,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          if (pageData.bookingStatus?.name == 'Completed')
+            const Text(
+              'Your booking is completed you can download the photoshoot from the download button',
+              style: TextStyle(
+                fontFamily: kFontFamily,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Consumer<PhotoVaultP> photographerCRDCmp() {
+    return Consumer<PhotoVaultP>(
+      builder: (context, PhotoVaultP photovault, child) {
+        if (photovault.deliverables.isEmpty) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        return Row(
+          children: [
+            GestureDetector(
+              onTap: () {
+                var deliverables = photovault.deliverables;
+                for (var element in deliverables) {
+                  if (element.booking.id == widget.bookingId) {
+                    //if it have folder
+                    //check type of folder
+                    if (element.folder.toString() != '') {
+                      PersistentNavBarNavigator.pushNewScreen(
+                        context,
+                        screen: FilesScreen(
+                          folderName: element.folder ?? '',
+                        ),
+                        withNavBar: true,
+                      );
+                    } else {
+                      Provider.of<PhotoVaultP>(context, listen: false)
+                          .makeDeliverable(widget.bookingId)
+                          .then((value) => {
+                                element.folder =
+                                    '/${widget.bookingId.toString()}',
+                                PersistentNavBarNavigator.pushNewScreen(
+                                  context,
+                                  screen: FilesScreen(
+                                    folderName: element.folder ?? '',
+                                  ),
+                                  withNavBar: true,
+                                ),
+                              });
+                    }
+                  }
+                }
+              },
+              child: Container(
+                padding: const EdgeInsets.all(10),
+                margin: const EdgeInsets.only(right: 10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  color: kAccentColor,
+                ),
+                child: const Column(
+                  children: [
+                    Icon(Icons.upload_file, color: kSecondaryColor, size: 30),
+                    SizedBox(height: 10),
+                    Text('Upload Photos',
+                        style: TextStyle(
+                          fontFamily: kFontFamily,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        )),
+                  ],
+                ),
+              ),
+            ),
+            if (photovault.deliverables
+                    .where((element) => element.booking.id == widget.bookingId)
+                    .first
+                    .downloadable ==
+                true)
+              IconButton(
+                icon: const Icon(Icons.download,
+                    color: kSecondaryColor, size: 30),
+                onPressed: () async {
+                  var dio = Dio();
+                  var downloadLink = photovault.deliverables
+                      .where(
+                          (element) => element.booking.id == widget.bookingId)
+                      .first
+                      .downloadLink;
+                  launchUrl(Uri.parse(downloadLink!));
+                  //filename as booking id and current date wit extension of .zip
+                  var fileName =
+                      '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
+                  //get external storage directory
+                  var dir = await getTemporaryDirectory();
+                  debugPrint(dir.path);
+                  //create path to save file
+                  var filePath = '${dir.path}/$fileName';
+                  final notificationPush = FlutterLocalNotificationsPlugin();
+                  //ask for storage permission if not granted already
+                  if (await Permission.storage.request().isGranted) {
+                    //download file
+                    debugPrint(downloadLink);
+                    await dio.download(downloadLink, filePath,
+                        onReceiveProgress: (rec, total) {
+                      //show local notification
+                      final int progress = ((rec / total) * 100).toInt();
+
+                      notificationPush.show(
+                        0,
+                        'Downloading file',
+                        'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
+                        NotificationDetails(
+                          android: AndroidNotificationDetails(
+                            'channel id',
+                            'channel NAME',
+                            priority: Priority.high,
+                            importance: Importance.min,
+                            ongoing: true,
+                            //show progress bar
+                            showProgress: true,
+                            progress: progress,
+                            maxProgress: 100,
+                          ),
+                        ),
+                      );
+                      if (progress == 100) {
+                        //dismiss notification when download is complete
+                        notificationPush.cancel(0);
+                        //send notification to user for download complete
+                        notificationPush.show(
+                          0,
+                          'Download complete',
+                          'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
+                          NotificationDetails(
+                            android: AndroidNotificationDetails(
+                              'channel id',
+                              'channel NAME',
+                              priority: Priority.high,
+                              importance: Importance.max,
+                              ongoing: false,
+                              //show progress bar
+                              showProgress: false,
+                              progress: progress,
+                              maxProgress: 100,
+                            ),
+                          ),
+                        );
+                      }
+                    });
+                    //move file to downloads folder
+                  } else {
+                    //if permission is not granted
+                    print('Permission not granted');
+                  }
+                },
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Consumer<PhotoVaultP> userDiliverdCompleted(bool isPhotographer) {
+    return Consumer<PhotoVaultP>(
+      builder: (context, PhotoVaultP photovault, child) {
+        if (photovault.isloading) {
+          return Shimmer.fromColors(
+            baseColor: const Color.fromARGB(255, 70, 67, 67)!,
+            highlightColor: Colors.grey[100]!,
+            child: Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    margin: const EdgeInsets.only(right: 10),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: kAccentColor,
+                    ),
+                    child: const Column(
+                      children: [
+                        Icon(Icons.upload_file,
+                            color: kSecondaryColor, size: 30),
+                        SizedBox(height: 10),
+                        Text('Upload Photos',
+                            style: TextStyle(
+                              fontFamily: kFontFamily,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            )),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.download,
+                        color: kSecondaryColor, size: 30),
+                    onPressed: () {},
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+        return Row(
+          children: [
+            GestureDetector(
+              onTap: () {
+                var deliverables = photovault.deliverables;
+                for (var element in deliverables) {
+                  if (element.booking.id == widget.bookingId) {
+                    //if it have folder
+                    //check type of folder
+                    if (element.folder.toString() != '') {
+                      PersistentNavBarNavigator.pushNewScreen(
+                        context,
+                        screen: FilesScreen(
+                          folderName: element.folder ?? '',
+                        ),
+                        withNavBar: true,
+                      );
+                    } else {
+                      Provider.of<PhotoVaultP>(context, listen: false)
+                          .makeDeliverable(widget.bookingId)
+                          .then((value) => {
+                                element.folder =
+                                    '/${widget.bookingId.toString()}',
+                                PersistentNavBarNavigator.pushNewScreen(
+                                  context,
+                                  screen: FilesScreen(
+                                    folderName: element.folder ?? '',
+                                  ),
+                                  withNavBar: true,
+                                ),
+                              });
+                    }
+                  }
+                }
+              },
+              child: Container(
+                padding: const EdgeInsets.all(10),
+                margin: const EdgeInsets.only(right: 10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(6),
+                  color: kAccentColor,
+                ),
+                child: Column(
+                  children: [
+                    const Icon(Icons.upload_file,
+                        color: kSecondaryColor, size: 30),
+                    const SizedBox(height: 10),
+                    Text(!isPhotographer ? 'View Photos' : 'Upload Photos',
+                        style: const TextStyle(
+                          fontFamily: kFontFamily,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        )),
+                  ],
+                ),
+              ),
+            ),
+            if (photovault.deliverables
+                    .where((element) => element.booking.id == widget.bookingId)
+                    .first
+                    .downloadable ==
+                true)
+              IconButton(
+                icon: const Icon(Icons.download,
+                    color: kSecondaryColor, size: 30),
+                onPressed: () async {
+                  var dio = Dio();
+                  var downloadLink = photovault.deliverables
+                      .where(
+                          (element) => element.booking.id == widget.bookingId)
+                      .first
+                      .downloadLink;
+                  //filename as booking id and current date wit extension of .zip
+                  var fileName =
+                      '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
+                  //get external storage directory
+                  var dir = await getTemporaryDirectory();
+                  //create path to save file
+                  var filePath = '${dir.path}/$fileName';
+                  final notificationPush = FlutterLocalNotificationsPlugin();
+                  //ask for storage permission if not granted already
+                  launchUrl(Uri.parse(downloadLink!));
+                  var downP = await DownloadsPath.downloadsDirectory();
+                  File(filePath).copy('${downP?.path}/$fileName}');
+                },
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget actionButton(
+      {required String title,
+      required IconData icon,
+      required Color color,
+      bool disabled = false,
+      required Function onPressed}) {
+    return ElevatedButton.icon(
+      onPressed: () {
+        onPressed();
+      },
+      icon: Icon(icon, color: kSecondaryColor),
+      label: Text(title,
+          style: const TextStyle(
+            fontFamily: kFontFamily,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          )),
+      style: ElevatedButton.styleFrom(
+        backgroundColor: color,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(6),
         ),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       ),
     );
   }

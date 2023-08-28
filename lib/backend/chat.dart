@@ -1,8 +1,6 @@
 import 'dart:convert';
 
-import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/chat.dart';
-import 'package:nyoko/models/user.dart';
 import 'package:nyoko/Utils/api.dart';
 import 'package:web_socket_channel/io.dart';
 
@@ -33,7 +31,29 @@ class ChatController {
     }
   }
 
-  //send message
+  //create a chat
+  /// {
+//   "user_id": 0,
+//   "photographer_id": 0
+// }
+  Future<ChatModel> createChat(int id, int? u) async {
+    final response = await ApiWrapper.post('/chat/',
+        body: {
+          'photographer_id': id,
+          'user_id': u,
+        },
+        isauthenticated: true);
+    if (response.statusCode == 200) {
+      print(response.body);
+      final data = jsonDecode(utf8.decode(response.bodyBytes));
+      Chat chat = Chat.fromMap(data);
+      final chatModel = ChatModel(chat: chat);
+      return chatModel;
+    } else {
+      throw Exception('Failed to create chat');
+    }
+  }
+
   Future<Message> sendMessage(Message message) async {
     print(message.toMap());
     final response = await ApiWrapper.post('/chat/message/',
@@ -61,4 +81,18 @@ class ChatController {
     final response = await WebSocketWrapper.close(channel);
     return response;
   }
+
+  // //create chat
+  // static Future<ChatModel> createChat(int id) async {
+  //   final response = await ApiWrapper.post('/chat/', body: {'id': id});
+  //   if (response.statusCode == 200) {
+  //     final data = jsonDecode(utf8.decode(response.bodyBytes));
+  //     Chat chat = Chat.fromMap(data['chat']);
+  //     Message message = Message.fromMap(data['message']);
+  //     final chatModel = ChatModel(chat: chat, message: message);
+  //     return chatModel;
+  //   } else {
+  //     throw Exception('Failed to create chat');
+  //   }
+  // }
 }

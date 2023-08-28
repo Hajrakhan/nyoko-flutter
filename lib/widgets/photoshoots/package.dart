@@ -16,7 +16,7 @@ Widget packageCard({
     child: Container(
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: kCommonContainerColor,
+        color: kPrimaryColor,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -41,9 +41,9 @@ Widget packageCard({
               child: Shimmer.fromColors(
                 baseColor: Colors.black,
                 highlightColor: Colors.grey,
-                child: Container(
+                child: const SizedBox(
                   height: 150,
-                  child: const Icon(
+                  child: Icon(
                     Icons.image,
                     size: 50,
                   ),
@@ -70,25 +70,32 @@ Widget packageCard({
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisSize: MainAxisSize.max,
               children: [
-                Text(
-                  category,
-                  style: const TextStyle(
-                      color: kPortfolioButtonIconColor,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      fontFamily: kFontFamily,
-                      letterSpacing: 1.2),
-                  overflow: TextOverflow.ellipsis,
+                Expanded(
+                  flex: 7,
+                  child: Text(
+                    category,
+                    style: const TextStyle(
+                        color: kPortfolioButtonIconColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        fontFamily: kFontFamily,
+                        letterSpacing: 1.2),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
-                Text(
-                  price,
-                  style: const TextStyle(
-                      color: kSecondaryColor,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: kFontFamily,
-                      letterSpacing: 1.2),
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    price,
+                    style: const TextStyle(
+                        color: kSecondaryColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: kFontFamily,
+                        letterSpacing: 1.2),
+                  ),
                 ),
               ],
             ),

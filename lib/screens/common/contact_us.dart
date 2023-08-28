@@ -9,7 +9,6 @@ import 'package:nyoko/screens/common/widgets/checkbox.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/homescreen.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -22,11 +21,11 @@ class ContactUs extends StatefulWidget {
 }
 
 class _ContactUsState extends State<ContactUs> {
-  TextEditingController _emailController = TextEditingController();
-  TextEditingController _fnameController = TextEditingController();
-  TextEditingController _lnameController = TextEditingController();
-  TextEditingController _questionController = TextEditingController();
-  TextEditingController _detailsController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _fnameController = TextEditingController();
+  final TextEditingController _lnameController = TextEditingController();
+  final TextEditingController _questionController = TextEditingController();
+  final TextEditingController _detailsController = TextEditingController();
   bool isCritical = false;
   bool is_loading = false;
   @override
@@ -123,7 +122,7 @@ class _ContactUsState extends State<ContactUs> {
                     ),
                     const SizedBox(height: 10),
                     inputFeildCommon(
-                      hintText: 'Explain your question in detail',
+                      hintText: 'Provide additional information here...',
                       controller: _detailsController,
                       inputType: TextInputType.text,
                       obscureText: false,
@@ -196,10 +195,10 @@ class _ContactUsState extends State<ContactUs> {
                                                                 title:
                                                                     'Thank you',
                                                                 message:
-                                                                    'Your message has been sent successfully our team will review it and get back to you as soon as possible',
+                                                                    'Your message has been sent successfully our team will review it and get back to you as soon as possible.',
                                                                 button: 'Home',
                                                                 route:
-                                                                    HomeScreen()),
+                                                                    const HomeScreen()),
                                                           )))
                                             });
                                   }

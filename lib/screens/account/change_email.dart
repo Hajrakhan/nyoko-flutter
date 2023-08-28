@@ -5,7 +5,6 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -18,9 +17,9 @@ class ChangeEmail extends StatefulWidget {
 }
 
 class _ChangeEmailState extends State<ChangeEmail> {
-  TextEditingController _emailController = TextEditingController();
-  TextEditingController _newEmailController = TextEditingController();
-  TextEditingController _repatEmailController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _newEmailController = TextEditingController();
+  final TextEditingController _repatEmailController = TextEditingController();
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
@@ -139,7 +138,7 @@ class _ChangeEmailState extends State<ChangeEmail> {
                                                           Navigator.of(context)
                                                               .pop();
                                                         },
-                                                        child: Text('Ok'))
+                                                        child: const Text('Ok'))
                                                   ],
                                                 );
                                               });
@@ -161,7 +160,7 @@ class _ChangeEmailState extends State<ChangeEmail> {
                                                           Navigator.of(context)
                                                               .pop();
                                                         },
-                                                        child: Text('Ok'))
+                                                        child: const Text('Ok'))
                                                   ],
                                                 );
                                               });
@@ -176,8 +175,8 @@ class _ChangeEmailState extends State<ChangeEmail> {
                                             return AlertDialog(
                                               backgroundColor: kAccentColor,
                                               elevation: 20,
-                                              title: Text('Error'),
-                                              content: Text(
+                                              title: const Text('Error'),
+                                              content: const Text(
                                                   'Please enter same email in both fields'),
                                               actions: [
                                                 TextButton(
@@ -185,7 +184,7 @@ class _ChangeEmailState extends State<ChangeEmail> {
                                                       Navigator.of(context)
                                                           .pop();
                                                     },
-                                                    child: Text('Ok'))
+                                                    child: const Text('Ok'))
                                               ],
                                             );
                                           });
@@ -197,15 +196,15 @@ class _ChangeEmailState extends State<ChangeEmail> {
                                         pageBuilder: (context, animation,
                                             secondaryAnimation) {
                                           return AlertDialog(
-                                            title: Text('Error'),
-                                            content: Text(
+                                            title: const Text('Error'),
+                                            content: const Text(
                                                 'Please fill all the fields'),
                                             actions: [
                                               TextButton(
                                                   onPressed: () {
                                                     Navigator.of(context).pop();
                                                   },
-                                                  child: Text('Ok'))
+                                                  child: const Text('Ok'))
                                             ],
                                           );
                                         });

@@ -23,11 +23,12 @@ class BookingP with ChangeNotifier {
     return [..._pendingBookings];
   }
 
+  List<String> get pendingBookingStatus => ["Pending", 'Confirmed'];
+
   List<String> pastBookingStatus = [
     "Accepted",
     "Completed",
-    "Dilivered",
-    "Confirmed"
+    "Delivered",
   ];
   List<String> cancelledBookingStatus = [
     "Cancelled",
@@ -61,7 +62,7 @@ class BookingP with ChangeNotifier {
   void getPendingBookingsAndSet() async {
     _pendingBookings = [];
     for (var element in _bookings) {
-      if (element.bookingStatus!.name == "Pending") {
+      if (pendingBookingStatus.contains(element.bookingStatus!.name)) {
         _pendingBookings.add(element);
       }
     }

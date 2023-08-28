@@ -25,7 +25,7 @@ class CommonFunctinalities {
   static Future<int> sendInvite(InviteModel inviteModel) async {
     final response = await ApiWrapper.post(
       '/post_invite/',
-      isauthenticated: false,
+      isauthenticated: true,
       body: inviteModel.toMap(),
     );
     return response.statusCode;

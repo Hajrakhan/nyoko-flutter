@@ -58,7 +58,7 @@ Widget FileShowWidget(String url, BuildContext context) {
                   child: Center(
                     child: Text(
                       fileType,
-                      style: Theme.of(context).textTheme.bodyText1,
+                      style: Theme.of(context).textTheme.bodyLarge,
                     ),
                   ),
                 ),
@@ -67,8 +67,8 @@ Widget FileShowWidget(String url, BuildContext context) {
           height: 10,
         ),
         Text(
-          '$filename',
-          style: Theme.of(context).textTheme.bodyText1,
+          filename,
+          style: Theme.of(context).textTheme.bodyLarge,
           overflow: TextOverflow.ellipsis,
         ),
       ],

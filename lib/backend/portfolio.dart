@@ -37,7 +37,7 @@ class Portfolio {
         'file': pf.path,
       },
     );
-    debugPrint(response.statusCode.toString());
+    debugPrint(response.reasonPhrase.toString());
     return response;
   }
 }

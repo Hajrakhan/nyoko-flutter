@@ -38,12 +38,12 @@ class PortfolioModel {
       );
 
   Map<String, dynamic> toMap() => {
-        "id": id == null ? null : id,
-        "user": user == null ? null : user,
-        "type": type == null ? null : type,
-        "file": file == null ? null : file,
-        "details": details == null ? null : details,
-        "featured": featured == null ? null : featured,
-        "tags": tags == null ? null : tags,
+        "id": id,
+        "user": user,
+        "type": type,
+        "file": file,
+        "details": details,
+        "featured": featured,
+        "tags": tags,
       };
 }

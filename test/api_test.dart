@@ -6,7 +6,7 @@ import 'package:nyoko/backend/auth.dart';
 Future<void> main() async {
   await dotenv.load(fileName: '.env');
   test('Login', () async {
-    Auth auth = new Auth();
+    Auth auth = Auth();
     final response = await Auth.login('saif', '12345678');
     //expect response to be 200
     expect(response, 200);

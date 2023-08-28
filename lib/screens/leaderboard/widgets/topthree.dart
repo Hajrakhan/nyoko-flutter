@@ -19,7 +19,7 @@ class TopThreeLeaderBoard extends StatelessWidget {
         children: [
           Text(
             'Leaderboard',
-            style: Theme.of(context).textTheme.headline5!.copyWith(
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                 ),
@@ -46,7 +46,7 @@ class TopThreeLeaderBoard extends StatelessWidget {
                   child: Text(
                     '${i + 1}',
                     style: TextStyle(
-                      color: Theme.of(context).colorScheme.primaryVariant,
+                      color: Theme.of(context).colorScheme.primaryContainer,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -63,9 +63,9 @@ class TopThreeLeaderBoard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(
+                    const Text(
                       'Doha, Qatar',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: Colors.white,
                         fontSize: 12,
                       ),
@@ -73,8 +73,8 @@ class TopThreeLeaderBoard extends StatelessWidget {
                   ],
                 ),
                 trailing: Text(
-                  '${i == 0 ? '🥇' : i == 1 ? '🥈' : '🥉'}',
-                  style: TextStyle(fontSize: 24),
+                  i == 0 ? '🥇' : i == 1 ? '🥈' : '🥉',
+                  style: const TextStyle(fontSize: 24),
                 ),
                 tileColor: kAccentColor,
                 shape: RoundedRectangleBorder(

@@ -1,11 +1,9 @@
-import 'dart:isolate';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
-import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -59,11 +57,8 @@ import 'package:nyoko/screens/settings/bookmarkeduser.dart';
 import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/screens/splash.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_downloader/flutter_downloader.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:workmanager/workmanager.dart';
@@ -77,6 +72,15 @@ void callbackDispatcher() {
   });
 }
 
+final DarwinInitializationSettings initializationSettingsDarwin =
+    DarwinInitializationSettings(notificationCategories: [
+  DarwinNotificationCategory(
+    "MESSAGE_CATEGORY",
+    options: <DarwinNotificationCategoryOption>{
+      DarwinNotificationCategoryOption.hiddenPreviewShowTitle,
+    },
+  ),
+]);
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
@@ -87,6 +91,7 @@ Future<void> main() async {
     InitializationSettings(
       // ignore: prefer_const_constructors
       android: AndroidInitializationSettings('app_icon'),
+      iOS: initializationSettingsDarwin,
     ),
   );
   Workmanager().initialize(
@@ -101,15 +106,7 @@ Future<void> main() async {
       networkType: NetworkType.connected,
     ),
   );
-  await SentryFlutter.init(
-    (options) {
-      options.dsn =
-          'https://db7fbcc27d344fc2b342d5431d2f9b84@o4504820317224960.ingest.sentry.io/4504951097196544';
-      // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-      // We recommend adjusting this value in production.
-      options.tracesSampleRate = 1.0;
-    },
-  );
+
   // await FlutterDownloader.initialize(
   //     debug: false // optional: set false to disable printing logs to console
   //     );
@@ -119,17 +116,11 @@ Future<void> main() async {
   runApp(RestartWidget(child: MyApp()));
 }
 
-@pragma('vm:entry-point')
-void downloadCallback(String id, DownloadTaskStatus status, int progress) {
-  final SendPort? send =
-      IsolateNameServer.lookupPortByName('downloader_send_port');
-  send!.send([id, status, progress]);
-}
-
 // ignore: must_be_immutable
 class MyApp extends StatelessWidget {
   MyApp({super.key});
   LocalStorage storage = LocalStorage('nyoko');
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -139,7 +130,6 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => Portfolio_P()),
         ChangeNotifierProvider(create: (_) => Common_P()),
         ChangeNotifierProvider(create: (_) => BookingP()),
-        ChangeNotifierProvider(create: (_) => NotificationProvider()),
         ChangeNotifierProvider(create: (_) => ChatProvider()),
         ChangeNotifierProvider(create: (_) => SearchP()),
         ChangeNotifierProvider(create: (_) => PhotographerProfilrProvider()),
@@ -149,14 +139,73 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => LocationP()),
         ChangeNotifierProvider(create: (_) => UserP()),
         ChangeNotifierProvider(create: (_) => PhotoVaultP()),
+        ChangeNotifierProvider(create: (_) => NotificationProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
+        themeMode: ThemeMode.dark,
         title: 'NYOKO',
+        checkerboardRasterCacheImages: true,
         theme: ThemeData(
+          primaryColor: Colors.white,
+          backgroundColor: Colors.white,
+        ),
+        darkTheme: ThemeData(
           useMaterial3: false,
           visualDensity: VisualDensity.adaptivePlatformDensity,
           primaryColor: kPrimaryColor,
+          timePickerTheme: TimePickerThemeData(
+            backgroundColor: kPrimaryColor,
+            dialHandColor: kPrimaryColor,
+            dialTextColor: kSecondaryColor,
+            entryModeIconColor: kSecondaryColor,
+            hourMinuteTextColor: kAccentColor,
+            dayPeriodTextColor: kAccentColor,
+            hourMinuteColor: kSecondaryColor,
+            dayPeriodColor: kSecondaryColor,
+            cancelButtonStyle: ButtonStyle(
+              backgroundColor: MaterialStateProperty.all(kAccentColor),
+              foregroundColor: MaterialStateProperty.all(kPrimaryColor),
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+            dialBackgroundColor: kAccentColor,
+            dayPeriodBorderSide: BorderSide(color: kAccentColor, width: 1),
+          ),
+          datePickerTheme: DatePickerThemeData(
+            backgroundColor: kPrimaryColor,
+            todayBorder: BorderSide(color: kPrimaryColor, width: 1),
+            headerBackgroundColor: Colors.black,
+            headerForegroundColor: kSecondaryColor,
+            elevation: 20,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+            weekdayStyle: TextStyle(
+              color: kSecondaryColor,
+              fontWeight: FontWeight.w500,
+              fontFamily: kFontFamily,
+            ),
+            headerHeadlineStyle: Theme.of(context)
+                .textTheme
+                .apply(bodyColor: kTextColor)
+                .titleLarge,
+            headerHelpStyle: TextStyle(color: kSecondaryColor),
+            dayStyle: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w500,
+              fontFamily: kFontFamily,
+            ),
+            todayForegroundColor: MaterialStateProperty.all(kPrimaryColor),
+            todayBackgroundColor: MaterialStateProperty.all(kSecondaryColor),
+            yearStyle: const TextStyle(
+              color: kSecondaryColor,
+              fontWeight: FontWeight.w500,
+              fontFamily: kFontFamily,
+            ),
+            dayForegroundColor: MaterialStateProperty.all(kSecondaryColor),
+          ),
           dialogTheme: DialogTheme(
             backgroundColor: kSecondaryColor,
             elevation: 10,
@@ -180,20 +229,20 @@ class MyApp extends StatelessWidget {
                 .textTheme
                 .apply(bodyColor: kTextColor)
                 .copyWith(
-                    headline6: Theme.of(context)
+                    titleLarge: Theme.of(context)
                         .textTheme
-                        .headline6!
+                        .titleLarge!
                         .copyWith(color: kTextColor))
-                .bodyText2,
+                .bodyMedium,
             titleTextStyle: Theme.of(context)
                 .textTheme
                 .apply(bodyColor: kTextColor)
                 .copyWith(
-                    headline6: Theme.of(context)
+                    titleLarge: Theme.of(context)
                         .textTheme
-                        .headline6!
+                        .titleLarge!
                         .copyWith(color: kTextColor))
-                .headline6,
+                .titleLarge,
           ),
           colorScheme: ColorScheme.fromSwatch()
               .copyWith(secondary: kPrimaryColor)

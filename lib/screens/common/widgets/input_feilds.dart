@@ -7,6 +7,7 @@ Widget inputFeildCommon({
   String? errorText,
   int? maxLines,
   bool? enabled,
+  int? maxLength,
   Function(String)? onChanged,
   required TextEditingController controller,
   required TextInputType inputType,
@@ -17,6 +18,7 @@ Widget inputFeildCommon({
     initialValue: initialValue,
     controller: controller,
     maxLines: maxLines,
+    maxLength: maxLength,
     obscureText: obscureText,
     enabled: enabled,
     onChanged: onChanged,
@@ -30,6 +32,13 @@ Widget inputFeildCommon({
     decoration: InputDecoration(
       //background color of the text field
       fillColor: kInputFieldColor,
+      //max length of the text field
+      counterStyle: const TextStyle(
+        color: kSecondaryColor,
+        fontFamily: kFontFamily,
+        fontWeight: FontWeight.w400,
+        fontSize: 14,
+      ),
       filled: true,
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),

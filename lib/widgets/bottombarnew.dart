@@ -1,9 +1,11 @@
+import 'package:badges/badges.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/auth/login.dart';
+import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/screens/explore.dart';
@@ -26,7 +28,6 @@ class BottomBarNew extends StatefulWidget {
 class _BottomBarNewState extends State<BottomBarNew> {
   final PersistentTabController _controller =
       PersistentTabController(initialIndex: 0);
-
   List<Widget> _buildScreens() {
     return [
       const HomeScreen(),
@@ -47,7 +48,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
     ];
   }
 
-  List<PersistentBottomNavBarItem> _navBarsItems() {
+  List<PersistentBottomNavBarItem> _navBarsItems(int notificationcount) {
     return [
       PersistentBottomNavBarItem(
         contentPadding: 0,
@@ -78,7 +79,12 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.chat_bubble),
+        icon: Badge(
+            showBadge: notificationcount > 0,
+            badgeContent: Text(
+              notificationcount.toString(),
+            ),
+            child: const Icon(CupertinoIcons.chat_bubble)),
         activeColorPrimary: kHighlightColor,
         inactiveColorPrimary: kSecondaryColor,
         title: ("Chat"),
@@ -97,7 +103,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
     ];
   }
 
-  List<PersistentBottomNavBarItem> _navBarsItemsPhotographer() {
+  List<PersistentBottomNavBarItem> _navBarsItemsPhotographer(
+      int notificationcount) {
     return [
       PersistentBottomNavBarItem(
         contentPadding: 0,
@@ -110,7 +117,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.square_stack_3d_up),
+        icon: const Icon(CupertinoIcons.square_stack_fill),
         activeColorPrimary: kHighlightColor,
         inactiveColorPrimary: kSecondaryColor,
         title: ("Packages"),
@@ -128,7 +135,12 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.chat_bubble),
+        icon: Badge(
+            showBadge: notificationcount > 0,
+            badgeContent: Text(
+              notificationcount.toString(),
+            ),
+            child: const Icon(CupertinoIcons.chat_bubble)),
         activeColorPrimary: kHighlightColor,
         inactiveColorPrimary: kSecondaryColor,
         title: ("Chat"),
@@ -148,44 +160,80 @@ class _BottomBarNewState extends State<BottomBarNew> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    Provider.of<Authentication>(context, listen: false)
+        .verifyToken()
+        .then((value) => {
+              if (value != 200)
+                {
+                  Provider.of<Authentication>(context, listen: false)
+                      .refreshToken()
+                      .then((value) => {
+                            if (value != 200)
+                              {
+                                Provider.of<Authentication>(context,
+                                        listen: false)
+                                    .logout()
+                                    .then((value) => {
+                                          Navigator.of(context)
+                                              .pushReplacementNamed(
+                                                  LoginScreen.routeName)
+                                        })
+                              }
+                          })
+                }
+            });
+  }
+
+  @override
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isloggedIn = Provider.of<Authentication>(context).isAuth;
-    return PersistentTabView(
-      context,
-      controller: _controller,
-      screens: isPhotographer
-          ? _buildScreensPhotographer()
-          : isloggedIn
-              ? _buildScreens()
-              : _buildScreens(),
-      items: isPhotographer
-          ? _navBarsItemsPhotographer()
-          : isloggedIn
-              ? _navBarsItems()
-              : _navBarsItems(),
-      confineInSafeArea: true,
-      backgroundColor: kPrimaryColor,
-      handleAndroidBackButtonPress: true,
-      resizeToAvoidBottomInset: true,
-      stateManagement: true,
-      hideNavigationBarWhenKeyboardShows: true,
-      decoration: const NavBarDecoration(
-        colorBehindNavBar: kPrimaryColor,
-      ),
-      popAllScreensOnTapOfSelectedTab: true,
-      popActionScreens: PopActionScreensType.all,
-      itemAnimationProperties: const ItemAnimationProperties(
-        duration: Duration(milliseconds: 200),
-        curve: Curves.ease,
-      ),
-      screenTransitionAnimation: const ScreenTransitionAnimation(
-        animateTabTransition: true,
-        curve: Curves.ease,
-        duration: Duration(milliseconds: 200),
-      ),
-      navBarStyle: NavBarStyle.style3,
-    );
+    int notificationcount = Provider.of<NotificationProvider>(context)
+        .notifications
+        .where((element) => element.read == false)
+        .toList()
+        .length;
+    return GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: PersistentTabView(
+          context,
+          controller: _controller,
+          screens: isPhotographer
+              ? _buildScreensPhotographer()
+              : isloggedIn
+                  ? _buildScreens()
+                  : _buildScreens(),
+          items: isPhotographer
+              ? _navBarsItemsPhotographer(notificationcount)
+              : isloggedIn
+                  ? _navBarsItems(notificationcount)
+                  : _navBarsItems(notificationcount),
+          confineInSafeArea: true,
+          backgroundColor: kPrimaryColor,
+          handleAndroidBackButtonPress: true,
+          resizeToAvoidBottomInset: false,
+          stateManagement: true,
+          hideNavigationBarWhenKeyboardShows: true,
+          decoration: const NavBarDecoration(
+            colorBehindNavBar: kPrimaryColor,
+          ),
+          popAllScreensOnTapOfSelectedTab: true,
+          popActionScreens: PopActionScreensType.all,
+          itemAnimationProperties: const ItemAnimationProperties(
+            duration: Duration(milliseconds: 200),
+            curve: Curves.ease,
+          ),
+          screenTransitionAnimation: const ScreenTransitionAnimation(
+            animateTabTransition: true,
+            curve: Curves.ease,
+            duration: Duration(milliseconds: 200),
+          ),
+          navBarStyle: NavBarStyle.style3,
+        ));
   }
 }

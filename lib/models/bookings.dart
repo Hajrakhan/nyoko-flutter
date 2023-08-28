@@ -13,6 +13,8 @@ class BookingModel {
     required this.endDate,
     required this.bookingItemId,
     required this.about,
+    this.price,
+    this.priceindigit,
     this.location,
     this.bookingStatus,
   });
@@ -23,8 +25,10 @@ class BookingModel {
   bool? paymentStatus;
   final DateTime startDate;
   final DateTime endDate;
-  final BookingItemBookingModel bookingItemId;
+  final BookingItemBookingModel? bookingItemId;
   final String about;
+  String? price;
+  String? priceindigit;
   List<Location>? location;
   BookingStatus? bookingStatus;
 
@@ -35,24 +39,27 @@ class BookingModel {
 
   factory BookingModel.fromMap(Map<String, dynamic> json) => BookingModel(
         id: json["id"],
-        photographer: json["photographer"],
-        user: json["user"],
+        photographer: UserModel.fromMap(json["photographer"]),
+        user: UserModel.fromMap(json["user"]),
         paymentStatus: json["payment_status"],
         startDate: DateTime.parse(json["start_date"]),
         endDate: DateTime.parse(json["end_date"]),
-        bookingItemId: BookingItemBookingModel.fromMap(json["bookingItem_id"]),
+        bookingItemId:
+            BookingItemBookingModel.fromMap(json["bookingItem_id"] ?? {}),
         about: json["about"],
+        price: json["price"],
+        priceindigit: json["priceindigit"].toString(),
         location: json["location"] == null
             ? null
             : List<Location>.from(
                 json["location"].map((x) => Location.fromMap(x))),
-        bookingStatus: json["bookingStatus"],
+        bookingStatus: json["status"],
       );
 
   Map<String, dynamic> toMap() => {
         "start_date": startDate.toIso8601String(),
         "end_date": endDate.toIso8601String(),
-        "bookingItem_id": bookingItemId.id as int,
+        "bookingItem_id": bookingItemId?.id as int,
         "about": about,
       };
 }
@@ -119,6 +126,7 @@ class BookingItemBookingModel {
     this.catagoryId,
     this.photographerId,
     this.price,
+    this.priceindigit,
     this.time,
     this.photos,
     this.description,
@@ -130,6 +138,7 @@ class BookingItemBookingModel {
   int? catagoryId;
   int? photographerId;
   String? price;
+  String? priceindigit;
   int? time;
   String? photos;
   String? description;
@@ -141,6 +150,7 @@ class BookingItemBookingModel {
     int? catagoryId,
     int? photographerId,
     String? price,
+    String? priceindigit,
     int? time,
     String? photos,
     String? description,
@@ -152,6 +162,7 @@ class BookingItemBookingModel {
         catagoryId: catagoryId ?? this.catagoryId,
         photographerId: photographerId ?? this.photographerId,
         price: price ?? this.price,
+        priceindigit: priceindigit ?? this.priceindigit,
         time: time ?? this.time,
         photos: photos ?? this.photos,
         description: description ?? this.description,
@@ -170,6 +181,7 @@ class BookingItemBookingModel {
         catagoryId: json["catagory_id"],
         photographerId: json["photographer_id"],
         price: json["price"],
+        priceindigit: json["priceindigit"].toString(),
         time: json["time"],
         photos: json["photos"],
         description: json["description"],

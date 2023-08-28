@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/models/searched.dart';
 import 'package:nyoko/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
 
@@ -18,9 +17,7 @@ class SearchP with ChangeNotifier {
         .where((element) =>
             element.bookingItems!
                 .where((element) => element.catagoryId == id)
-                .toList()
-                .length >
-            0)
+                .toList().isNotEmpty)
         .toList();
     notifyListeners();
   }

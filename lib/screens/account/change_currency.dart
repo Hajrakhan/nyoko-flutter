@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
-import 'package:nyoko/screens/chat/widgets/dropDown.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -22,6 +22,16 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
   final _dropdownFormKey = GlobalKey<FormState>();
   bool _isLoading = false;
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    Provider.of<UserP>(context, listen: false).getCurrency().then((value) => {
+          setState(() {
+            selectedValue = value;
+          })
+        });
+  }
+
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
@@ -62,14 +72,14 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                             if (snapshot.hasData) {
                               List<CurrencyModel> currencies =
                                   snapshot.data as List<CurrencyModel>;
-                              currencies.forEach((element) {
+                              for (var element in currencies) {
                                 dropdownItems.add(
                                   DropdownMenuItem(
                                     value: element.code,
                                     child: Text(element.code),
                                   ),
                                 );
-                              });
+                              }
                             }
                             if (snapshot.hasData) {
                               return DropdownButtonFormField(
@@ -123,15 +133,18 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                             text: 'Update',
                             onPressed: () {
                               if (selectedValue != null) {
-                                setState(() {
-                                  _isLoading = true;
-                                });
+                                EasyLoading.show(status: 'loading...');
+
                                 Provider.of<ProfileP>(context, listen: false)
                                     .updateCurrency(selectedValue!)
                                     .then((value) {
-                                  setState(() {
-                                    _isLoading = false;
-                                  });
+                                  if (value == 200) {
+                                    EasyLoading.showSuccess('Currency Updated');
+                                  } else {
+                                    EasyLoading.showError(
+                                        'Something went wrong');
+                                  }
+                                  EasyLoading.dismiss();
                                 });
                               }
                             }),

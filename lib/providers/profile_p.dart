@@ -129,6 +129,10 @@ class ProfileP with ChangeNotifier {
   //update currency
   Future<int> updateCurrency(String code) async {
     int status = await Profile.updateCurrency(code);
+    LocalStorage storage = LocalStorage('nyoko');
+    storage.setItem('currency', code);
     return status;
   }
+
+  //get leaderboard
 }

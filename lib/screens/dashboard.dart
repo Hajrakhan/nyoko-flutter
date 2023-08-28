@@ -3,9 +3,7 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
-import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/dashboard/pemding_req_bar.dart';
 import 'package:nyoko/widgets/dashboard/second_list.dart';
 import 'package:nyoko/widgets/dashboard/top_grid.dart';
@@ -13,8 +11,6 @@ import 'package:nyoko/widgets/photoshoots/not_found.dart';
 import 'package:nyoko/widgets/photoshoots/request_card.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:timezone/timezone.dart';
 
 class DashboardScreen extends StatefulWidget {
   static const routeName = '/dashboard';
@@ -95,7 +91,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 itemBuilder: (context, index) {
                   if (index == 0) {
                     if (pendingRequests.isEmpty) {
-                      return noRequestFound();
+                      return noRequestFound(1);
                     }
                     return const SizedBox(
                       height: 0,
@@ -110,6 +106,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     location: pendingRequests[index - 1].location!.isEmpty
                         ? 'No location'
                         : '${pendingRequests[index - 1].location![0].address}',
+                    totalPrices: '${pendingRequests[index - 1].priceindigit}',
                     avatar: pendingRequests[index - 1].user!.profilePhoto ??
                         'https://via.placeholder.com/150',
                     time:
@@ -117,7 +114,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     date:
                         '${pendingRequests[index - 1].startDate.year} - ${pendingRequests[index - 1].startDate.month} - ${pendingRequests[index - 1].startDate.day}',
                     message: pendingRequests[index - 1].about,
-                    price: pendingRequests[index - 1].bookingItemId.price ?? "",
+                    price:
+                        pendingRequests[index - 1].bookingItemId?.price ?? "",
                     isPhotographer: isPhotographer,
                     status: pendingRequests[index - 1].bookingStatus?.name,
                     bookingItem: pendingRequests[index - 1].bookingItemId,

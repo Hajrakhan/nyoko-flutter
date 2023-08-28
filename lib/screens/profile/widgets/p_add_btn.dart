@@ -14,10 +14,10 @@ Widget PortfolioButton(BuildContext context, Function() onPressedbtn) {
         border: Border.all(
             color: kPortfolioButtonColor, width: 2, style: BorderStyle.solid),
       ),
-      child: Column(
+      child: const Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
-        children: const [
+        children: [
           Icon(
             Icons.add_box_outlined,
             color: kPortfolioButtonColor,
@@ -31,12 +31,15 @@ Widget PortfolioButton(BuildContext context, Function() onPressedbtn) {
               fontFamily: kFontFamily,
             ),
           ),
-          Text(
-            'Add a new photo by clicking here ',
-            style: TextStyle(
-              color: kPortfolioButtonIconColor,
-              fontSize: 12,
-              fontFamily: kFontFamily,
+          Center(
+            child: Text(
+              'Add a new photo by clicking here ',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: kPortfolioButtonIconColor,
+                fontSize: 12,
+                fontFamily: kFontFamily,
+              ),
             ),
           ),
         ],

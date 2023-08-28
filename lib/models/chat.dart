@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:nyoko/models/user.dart';
 
 class ChatModel {
   ChatModel({

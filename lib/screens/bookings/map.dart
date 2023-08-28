@@ -1,7 +1,9 @@
-import 'dart:async';
+import 'dart:async' show Completer, Future;
 
-import 'package:geocoding/geocoding.dart';
-import 'package:geolocator/geolocator.dart';
+import 'package:geocoding/geocoding.dart'
+    show Placemark, placemarkFromCoordinates;
+import 'package:geolocator/geolocator.dart'
+    show Geolocator, LocationAccuracy, LocationPermission, Position;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
@@ -22,10 +24,10 @@ class _MapScreenState extends State<MapScreen> {
 
   //input field controller
   final TextEditingController _searchController = TextEditingController();
-  bool _mapLoading = true;
+  final bool _mapLoading = true;
   bool serviceEnabled = false;
   //my location
-  LatLng _myLocation = LatLng(25.275192, 51.528550);
+  LatLng _myLocation = const LatLng(25.270192, 51.528550);
   @override
   void initState() {
     locationService();
@@ -70,121 +72,128 @@ class _MapScreenState extends State<MapScreen> {
     //if i have location permission
     //then show my location
     //else show the default location
-    var height = MediaQuery.of(context).size.height;
+    var height = MediaQuery.of(context).size.height * 0.4;
     var width = MediaQuery.of(context).size.width;
     return Scaffold(
+      appBar: AppBar(),
       resizeToAvoidBottomInset: false,
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Container(
-                height: MediaQuery.of(context).size.height * 0.1,
-                width: double.infinity,
-                child: Row(
-                  children: [
-                    Expanded(
-                        child: searchBar(
-                      context,
-                      controller: _searchController,
-                      onChanged: (value) {
-                        setState(() {});
-                      },
-                      inSubmit: (value) {
-                        setState(() {});
-                      },
-                    )),
-                  ],
-                ),
+        child: Column(
+          children: [
+            SizedBox(
+              height: MediaQuery.of(context).size.height * 0.08,
+              width: double.infinity,
+              child: Row(
+                children: [
+                  Expanded(
+                      child: searchBar(
+                    context,
+                    controller: _searchController,
+                    onChanged: (value) {
+                      setState(() {});
+                    },
+                    inSubmit: (value) {
+                      setState(() {});
+                    },
+                  )),
+                ],
               ),
-              //map
-              Container(
-                height: MediaQuery.of(context).size.height * 0.85,
-                width: MediaQuery.of(context).size.width,
-                color: kPrimaryColor,
-                child: Stack(
-                  children: <Widget>[
-                    GoogleMap(
-                      mapType: MapType.terrain,
-                      liteModeEnabled: false,
-                      initialCameraPosition: CameraPosition(
-                        target: _myLocation,
-                        zoom: 15,
-                      ),
-                      mapToolbarEnabled: false,
-                      myLocationEnabled: true,
-                      myLocationButtonEnabled: false,
-                      buildingsEnabled: false,
-                      scrollGesturesEnabled: true,
-                      zoomControlsEnabled: false,
-                      zoomGesturesEnabled: true,
-                      cameraTargetBounds: CameraTargetBounds.unbounded,
-                      onCameraMove: (position) {
-                        // Make center of the map as the picked location
-                        setState(() {});
-                      },
-                      onCameraIdle: () async {
-                        // Get the current camera position
-                        final GoogleMapController controller =
-                            await _controller.future;
-                        print((MediaQuery.of(context).size.width / 2).floor());
-                        print(
-                            (MediaQuery.of(context).size.height * 0.1).floor());
-                        final LatLng latLng = await controller.getLatLng(
-                          ScreenCoordinate(
-                            x: (MediaQuery.of(context).size.width / 2).floor(),
-                            y: ((MediaQuery.of(context).size.height) / 2)
-                                .floor(),
+            ),
+            //map
+            Container(
+              height: MediaQuery.of(context).size.height * 0.70,
+              width: MediaQuery.of(context).size.width,
+              color: kPrimaryColor,
+              child: Stack(
+                children: <Widget>[
+                  GoogleMap(
+                    mapType: MapType.terrain,
+                    liteModeEnabled: false,
+                    initialCameraPosition: CameraPosition(
+                      target: _myLocation,
+                      zoom: 15,
+                    ),
+                    mapToolbarEnabled: false,
+                    myLocationEnabled: true,
+                    myLocationButtonEnabled: false,
+                    buildingsEnabled: false,
+                    scrollGesturesEnabled: true,
+                    zoomControlsEnabled: false,
+                    zoomGesturesEnabled: true,
+                    cameraTargetBounds: CameraTargetBounds.unbounded,
+                    onCameraMove: (position) {
+                      // Make center of the map as the picked location
+                      setState(() {
+                        _myLocation = _searchController.text.isNotEmpty
+                            ? LatLng(
+                                position.target.latitude,
+                                position.target.longitude,
+                              )
+                            : _myLocation;
+                      });
+                    },
+                    onCameraIdle: () async {
+                      // Get the current camera position
+                      final GoogleMapController controller =
+                          await _controller.future;
+
+                      final LatLng latLng = await controller.getLatLng(
+                        ScreenCoordinate(
+                          x: (MediaQuery.of(context).size.width * 0.5).floor(),
+                          y: ((MediaQuery.of(context).size.height) * 0.70 / 2)
+                              .floor(),
+                        ),
+                      );
+
+                      // Get the location address
+                      final List<Placemark> placemarks =
+                          await placemarkFromCoordinates(
+                              latLng.latitude, latLng.longitude);
+                      setState(() {
+                        _searchController.text = placemarks.first != null
+                            ? '${placemarks.first.subLocality},${placemarks.first.locality},${placemarks.first.administrativeArea},${placemarks.first.country}'
+                            : '';
+                      });
+                    },
+                    onMapCreated: (GoogleMapController controller) {
+                      setState(() {
+                        controller.moveCamera(
+                          CameraUpdate.newCameraPosition(
+                            CameraPosition(
+                              target: _myLocation,
+                              zoom: 15,
+                            ),
                           ),
                         );
+                      });
 
-                        // Get the location address
-                        final List<Placemark> placemarks =
-                            await placemarkFromCoordinates(
-                                latLng.latitude, latLng.longitude);
-                        setState(() {
-                          _searchController.text = placemarks.first != null
-                              ? '${placemarks.first.subLocality},${placemarks.first.locality},${placemarks.first.administrativeArea},${placemarks.first.country}'
-                              : '';
-                        });
-                      },
-                      onMapCreated: (GoogleMapController controller) {
-                        setState(() {
-                          controller.moveCamera(
-                            CameraUpdate.newCameraPosition(
-                              CameraPosition(
-                                target: _myLocation,
-                                zoom: 15,
-                              ),
-                            ),
-                          );
-                        });
+                      _controller.complete(controller);
+                    },
+                  ),
 
-                        _controller.complete(controller);
-                      },
-                    ),
-
-                    //pick icon in center
-                    Positioned(
-                      top: MediaQuery.of(context).size.height * 0.4,
-                      left: MediaQuery.of(context).size.width * 0.4,
-                      child: Container(
-                        height: 50,
-                        width: 50,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(50),
-                        ),
-                        child: const Icon(
-                          Icons.location_on,
-                          color: kPrimaryColor,
-                        ),
+                  //pick icon in center
+                  Positioned(
+                    top: MediaQuery.of(context).size.height * 0.70 / 2 - 25,
+                    left: MediaQuery.of(context).size.width * 0.5 - 25,
+                    child: Container(
+                      height: 50,
+                      width: 50,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(50),
+                      ),
+                      child: const Icon(
+                        Icons.location_on,
+                        color: kPrimaryColor,
                       ),
                     ),
-                  ],
-                ),
-              )
-            ],
-          ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(
+              height: MediaQuery.of(context).size.height * 0.05,
+            )
+          ],
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(

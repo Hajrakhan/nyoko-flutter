@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 
@@ -17,10 +16,10 @@ Widget pkgCoverButton(BuildContext context, Function() onTap) {
         border: Border.all(
             color: kPortfolioButtonColor, width: 2, style: BorderStyle.solid),
       ),
-      child: Column(
+      child: const Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
-        children: const [
+        children: [
           Icon(
             Icons.add_box_outlined,
             color: kPortfolioButtonIconColor,

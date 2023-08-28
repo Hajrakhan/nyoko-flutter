@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
-import 'package:readmore/readmore.dart';
 
 class MessageTile extends StatelessWidget {
   final String message;
@@ -8,7 +7,7 @@ class MessageTile extends StatelessWidget {
   final String profileImageUrl;
   final String time;
   final bool isRead;
-  const MessageTile({
+  const MessageTile({super.key, 
     required this.message,
     required this.isMe,
     required this.time,
@@ -26,7 +25,7 @@ class MessageTile extends StatelessWidget {
         mainAxisAlignment:
             isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
         children: [
-          if (!isMe && profileImageUrl != '' && profileImageUrl != null)
+          if (!isMe && profileImageUrl != '')
             Container(
               width: 20,
               height: 20,
@@ -68,7 +67,7 @@ class MessageTile extends StatelessWidget {
                   child: Text(
                     message,
                     softWrap: true,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,
                     ),
@@ -96,7 +95,7 @@ class MessageTile extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          if (isMe && profileImageUrl != '' && profileImageUrl != null)
+          if (isMe && profileImageUrl != '')
             Container(
               width: 20,
               height: 20,

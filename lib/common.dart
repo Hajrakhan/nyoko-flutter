@@ -1,3 +1,7 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:nyoko/models/notification.dart';
@@ -5,44 +9,65 @@ import 'package:nyoko/Utils/api.dart';
 import 'package:localstorage/localstorage.dart';
 
 //refresh the token
-Future<void> refreshToken() async {
+Future<int> refreshToken() async {
   final LocalStorage storage = LocalStorage('nyoko');
   final token = storage.getItem('refreshToken');
   if (token != null) {
     final response = await ApiWrapper.post(
-      '/auth/refresh',
+      '/auth/jwt/refresh',
       headers: {'Content-Type': 'application'},
       body: {'token': token},
     );
     if (response.statusCode == 200) {
       final data = response.body;
       storage.setItem('token', data);
+      return 200;
     } else {
-      throw Exception('Failed to refresh token');
+      return response.statusCode;
     }
   } else {
-    throw Exception('No token found');
+    return 401;
   }
 }
 
 //verify the token
-Future<void> verifyToken() async {
+Future<int> verifyToken() async {
   final LocalStorage storage = LocalStorage('nyoko');
   final token = storage.getItem('token');
   if (token != null) {
     final response = await ApiWrapper.post(
-      '/auth/verify',
+      '/auth/jwt/verify',
       headers: {'Content-Type': 'application'},
       body: {'token': token},
     );
     if (response.statusCode == 200) {
       final data = response.body;
       storage.setItem('token', data);
+      return 200;
     } else {
-      throw Exception('Failed to verify token');
+      return response.statusCode;
     }
   } else {
-    throw Exception('No token found');
+    return 401;
+  }
+}
+
+//conver date time to 1 Jan 2021 12:00 AM and also have an option to show time only or date only
+String dateTimeConverterWhole(DateTime date,
+    {bool timeOnly = false, bool round = false}) {
+  //if round is true then round the date to the next hour
+  if (round) {
+    date = DateTime(date.year, date.month, date.day, date.hour + 1);
+  }
+
+  //time only format
+  final formatterTimeonly = DateFormat('hh:mm a');
+
+  final formatter = DateFormat('d MMM yyyy hh:mm a');
+  if (timeOnly) {
+    return formatterTimeonly.format(date);
+  } else {
+    return formatter.format(date);
   }
 }
 
@@ -134,4 +159,15 @@ void sendPushNotification(NotificationModel notification) async {
       ),
     ),
   );
+}
+
+Future<XFile> testCompressAndGetFile(XFile file, String targetPath) async {
+  var result = await FlutterImageCompress.compressAndGetFile(
+    file.path,
+    targetPath,
+    quality: 50,
+    rotate: 180,
+  );
+
+  return result!;
 }

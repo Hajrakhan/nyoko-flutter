@@ -16,6 +16,7 @@ class RequestCard extends StatefulWidget {
   final String message;
   final String avatar;
   final String price;
+  final String? totalPrices;
   final bool isPhotographer;
   final BookingItemBookingModel? bookingItem;
   BookingModel? booking;
@@ -27,6 +28,7 @@ class RequestCard extends StatefulWidget {
       required this.time,
       required this.avatar,
       required this.price,
+      required this.totalPrices,
       required this.message,
       required this.date,
       required this.isPhotographer,
@@ -39,7 +41,7 @@ class RequestCard extends StatefulWidget {
 }
 
 class _RequestCardState extends State<RequestCard> {
-  bool _isUpdating = false;
+  final bool _isUpdating = false;
 
   @override
   Widget build(BuildContext context) {

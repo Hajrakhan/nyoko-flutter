@@ -4,7 +4,6 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -17,8 +16,8 @@ class ChangeUsername extends StatefulWidget {
 }
 
 class _ChangeUsernameState extends State<ChangeUsername> {
-  TextEditingController _emailController = TextEditingController();
-  TextEditingController _newEmailController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _newEmailController = TextEditingController();
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
@@ -30,7 +29,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
         backgroundColor: kBackgroundColor,
         elevation: 0,
         title: TopBar(
-          title: 'NYOKO',
+          title: 'Update Username',
           logedIn: false,
         ),
       ),
@@ -53,20 +52,6 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                 child: Column(
                   children: [
                     inputFeildSettings(
-                      hintText: 'Current Password',
-                      controller: _emailController,
-                      inputType: TextInputType.visiblePassword,
-                      obscureText: true,
-                      maxLines: 1,
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please enter your password';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 10),
-                    inputFeildSettings(
                       hintText: 'New Username',
                       controller: _newEmailController,
                       inputType: TextInputType.emailAddress,
@@ -74,6 +59,20 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                       validator: (value) {
                         if (value.isEmpty) {
                           return 'Please enter your email';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                    inputFeildSettings(
+                      hintText: 'Enter You Account Password',
+                      controller: _emailController,
+                      inputType: TextInputType.visiblePassword,
+                      obscureText: true,
+                      maxLines: 1,
+                      validator: (value) {
+                        if (value.isEmpty) {
+                          return 'Please enter your password';
                         }
                         return null;
                       },

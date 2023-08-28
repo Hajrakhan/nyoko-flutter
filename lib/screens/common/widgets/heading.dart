@@ -6,7 +6,7 @@ Widget headingCommon(String title) {
     padding: const EdgeInsets.only(left: 20, top: 20),
     child: Text(
       title,
-      style: TextStyle(
+      style: const TextStyle(
         color: Colors.white,
         fontSize: 22,
         fontFamily: kFontFamily,

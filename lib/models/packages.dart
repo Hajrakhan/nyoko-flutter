@@ -40,6 +40,7 @@ class BookingItem {
     this.photographerId,
     this.price,
     this.time,
+    this.priceindigit,
     this.photos,
     this.description,
     this.coverImage,
@@ -51,6 +52,7 @@ class BookingItem {
   int? photographerId;
   String? price;
   int? time;
+  String? priceindigit;
   String? photos;
   String? description;
   String? coverImage;
@@ -67,6 +69,7 @@ class BookingItem {
         photographerId: json["photographer_id"],
         price: json["price"],
         time: json["time"],
+        priceindigit: json["priceindigit"].toString(),
         photos: json["photos"],
         description: json["description"],
         coverImage: json["cover_image"],
@@ -166,6 +169,52 @@ class CreateBookingItem {
         description: json["description"],
         coverImage: json["cover_image"],
         locations: List<int>.from(json["location_ids"].map((x) => x)),
+      );
+
+  String toJson() => json.encode(toMap());
+}
+
+class UpdateBookingItem {
+  UpdateBookingItem({
+    required this.id,
+    required this.name,
+    required this.catagoryId,
+    required this.price,
+    required this.time,
+    required this.photos,
+    required this.description,
+    required this.coverImage,
+  });
+
+  int id;
+  String name;
+  int catagoryId;
+  String price;
+  int time;
+  String photos;
+  String description;
+  String coverImage;
+  Map<String, dynamic> toMap() => {
+        "id": id,
+        "name": name,
+        "catagory_id": catagoryId.toString(),
+        "price": price.toString(),
+        "time": time.toString(),
+        "photos": photos,
+        "description": description,
+        "cover_image": coverImage,
+      };
+
+  factory UpdateBookingItem.fromMap(Map<String, dynamic> json) =>
+      UpdateBookingItem(
+        id: json["id"],
+        name: json["name"],
+        catagoryId: json["catagory_id"],
+        price: json["price"],
+        time: json["time"],
+        photos: json["photos"],
+        description: json["description"],
+        coverImage: json["cover_image"],
       );
 
   String toJson() => json.encode(toMap());

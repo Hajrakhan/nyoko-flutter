@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/screens/bookings/widgets/packagedetail.dart';
-import 'package:nyoko/widgets/photoshoots/package.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget packagesSlider(BuildContext context, List<BookingItem> bookingItem) {
@@ -96,9 +95,9 @@ Widget packageCardProfile({
               child: Shimmer.fromColors(
                 baseColor: Colors.black,
                 highlightColor: Colors.grey,
-                child: Container(
+                child: const SizedBox(
                   height: 150,
-                  child: const Icon(
+                  child: Icon(
                     Icons.image,
                     size: 50,
                   ),

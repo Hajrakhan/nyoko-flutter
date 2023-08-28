@@ -4,7 +4,6 @@ import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/photovault/files.dart';
 import 'package:nyoko/screens/photovault/widgets/folder.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
@@ -23,6 +22,7 @@ class _FoldersScreenState extends State<FoldersScreen> {
     Provider.of<PhotoVaultP>(context, listen: false).getDeliverables();
   }
 
+  @override
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
@@ -37,14 +37,14 @@ class _FoldersScreenState extends State<FoldersScreen> {
             Consumer<PhotoVaultP>(
               builder: (context, photovault, child) {
                 //topbar with count and layout
-                return Container(
+                return SizedBox(
                   height: 50,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         'Folders',
-                        style: Theme.of(context).textTheme.headline6,
+                        style: Theme.of(context).textTheme.titleLarge,
                       ),
                       Row(
                         children: [

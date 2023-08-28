@@ -1,15 +1,21 @@
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/raiting.dart';
-import 'package:nyoko/models/reviews.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
 
 class ReviewsProvider with ChangeNotifier {
-  List<ReviewsModel> _reviews = [];
+  final List<Review> _reviews = [];
 
-  List<ReviewsModel> get reviews {
+  List<Review> get reviews {
     return [..._reviews];
   }
 
-  void addReview(ReviewsModel review) {
+  set reviews(List<Review> reviews) {
+    _reviews.clear();
+    _reviews.addAll(reviews);
+    notifyListeners();
+  }
+
+  void addReview(Review review) {
     _reviews.add(review);
     notifyListeners();
   }
@@ -22,12 +28,13 @@ class ReviewsProvider with ChangeNotifier {
   Future<List> fetchReviewsCountandAvrage(int? id) async {
     double avrage = 0.0;
     int count = 0;
-    var revs = await BookingReviwsData.getReviewsByUserId(id!).then((value) => {
+    await BookingReviwsData.getReviewsByUserId(id!).then((value) => {
           if (value.isNotEmpty)
             {
+              reviews = value,
               for (var i = 0; i < value.length; i++)
                 {
-                  avrage += value[i].rating,
+                  avrage += double.parse(value[i].rating.toString()),
                   count += 1,
                 },
               avrage = avrage / count,
@@ -36,5 +43,35 @@ class ReviewsProvider with ChangeNotifier {
     //round the avrage to 2 decimal places
     avrage = double.parse(avrage.toStringAsFixed(2));
     return [avrage, count];
+  }
+
+//get all user reviews
+  Future<List<Review>> fetchReviewsByUserId(int id) async {
+    List<Review> reviews = [];
+    await BookingReviwsData.getReviewsByUserId(id).then((value) => {
+          if (value.isNotEmpty) {reviews = value}
+        });
+    return reviews;
+  }
+
+  // send review
+  Future<int> sendReview(CreateReview review) async {
+    int status = 0;
+    await BookingReviwsData.postReview(review).then((value) => {
+          if (value == 201)
+            {
+              status = value,
+            }
+        });
+    return status;
+  }
+
+  //booking reviews
+  Future<List<Review>> fetchReviewsByBookingId(int id) async {
+    List<Review> reviews = [];
+    await BookingReviwsData.getReviewsByBookingId(id).then((value) => {
+          if (value.isNotEmpty) {reviews = value}
+        });
+    return reviews;
   }
 }

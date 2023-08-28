@@ -4,7 +4,7 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/packages/create.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
+import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -39,9 +39,6 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
               }
               if (snapshot.hasError) {
                 throw Exception(snapshot.error);
-                return Center(
-                  child: Text('An error occured!${snapshot.error}'),
-                );
               }
               return Container(
                 padding: const EdgeInsets.all(20),
@@ -51,9 +48,9 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                   children: [
                     //checklist
                     Container(
-                        child: Row(
+                        child: const Row(
                       children: [
-                        const Text(
+                        Text(
                           'Checklist',
                           style: TextStyle(
                               color: kSecondaryColor,
@@ -68,10 +65,10 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     PieChart(
                       totalValue: 100,
                       dataMap: {
-                        'Completed': snapshot.data?.profileCompletionPercentage
+                        'Inomplete': snapshot.data?.profileCompletionPercentage
                                 .toDouble() ??
                             0,
-                        'Incomplete': snapshot.data?.profileCompletionPercentage
+                        'Completed': snapshot.data?.profileCompletionPercentage
                                 .toDouble() ??
                             0 - 100,
                       },
@@ -79,8 +76,8 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       chartLegendSpacing: 32,
                       chartRadius: MediaQuery.of(context).size.width / 3.2,
                       colorList: const [
-                        kSecondaryColor,
-                        kAccentColor,
+                        Colors.red,
+                        Colors.green,
                       ],
                       initialAngleInDegree: 0,
                       chartType: ChartType.ring,
@@ -114,42 +111,49 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     ),
                     const SizedBox(height: 20),
 
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                          color: kPrimaryColor,
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Row(
-                        children: [
-                          const SizedBox(
-                            width: 20,
-                          ),
-                          snapshot.data?.profilePicture == true
-                              ? const Icon(
-                                  Icons.check_circle_outline,
+                    GestureDetector(
+                      onTap: () {
+                        PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: ProfileScreen(), withNavBar: true);
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                            color: kPrimaryColor,
+                            borderRadius: BorderRadius.circular(6)),
+                        child: Row(
+                          children: [
+                            const SizedBox(
+                              width: 20,
+                            ),
+                            snapshot.data?.profileCompleted == true
+                                ? const Icon(
+                                    Icons.check_circle_outline,
+                                    color: Colors.green,
+                                    size: 30,
+                                  )
+                                : const Icon(
+                                    Icons.circle_outlined,
+                                    color: kSecondaryColor,
+                                    size: 30,
+                                  ),
+                            const SizedBox(width: 5),
+                            const Text(
+                              'Profile Updated',
+                              style: TextStyle(
                                   color: kSecondaryColor,
-                                  size: 30,
-                                )
-                              : const Icon(
-                                  Icons.circle_outlined,
-                                  color: kSecondaryColor,
-                                  size: 30,
-                                ),
-                          const SizedBox(width: 5),
-                          const Text(
-                            'Profile Picture Uploaded',
-                            style: TextStyle(
-                                color: kSecondaryColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 20),
-                          ),
-                        ],
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 20),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     const SizedBox(
                       height: 10,
                     ),
+
                     const Icon(
                       Icons.arrow_downward,
                       color: kSecondaryColor,
@@ -158,86 +162,46 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     const SizedBox(
                       height: 10,
                     ),
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                          color: kPrimaryColor,
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Row(
-                        children: [
-                          const SizedBox(
-                            width: 20,
-                          ),
-                          snapshot.data?.coverPhoto == true
-                              ? const Icon(
-                                  Icons.check_circle_outline,
+                    GestureDetector(
+                      onTap: () {
+                        PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: ProfileScreen(), withNavBar: true);
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                            color: kPrimaryColor,
+                            borderRadius: BorderRadius.circular(6)),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            const SizedBox(
+                              width: 20,
+                            ),
+                            snapshot.data?.portfolio == true
+                                ? const Icon(
+                                    Icons.check_circle_outline,
+                                    color: Colors.green,
+                                    size: 30,
+                                  )
+                                : const Icon(
+                                    Icons.circle_outlined,
+                                    color: kSecondaryColor,
+                                    size: 30,
+                                  ),
+                            const SizedBox(
+                              width: 5,
+                            ),
+                            const Text(
+                              'Portfolio Uploaded',
+                              style: TextStyle(
                                   color: kSecondaryColor,
-                                  size: 30,
-                                )
-                              : const Icon(
-                                  Icons.circle_outlined,
-                                  color: kSecondaryColor,
-                                  size: 30,
-                                ),
-                          const SizedBox(
-                            width: 5,
-                          ),
-                          const Text(
-                            'Cover Picture Uploaded',
-                            style: TextStyle(
-                                color: kSecondaryColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 20),
-                          ),
-                        ],
-                      ),
-                    ),
-                    //downward arrow
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    const Icon(
-                      Icons.arrow_downward,
-                      color: kSecondaryColor,
-                      size: 20,
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                          color: kPrimaryColor,
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Row(
-                        children: [
-                          const SizedBox(
-                            width: 20,
-                          ),
-                          snapshot.data?.portfolio == true
-                              ? const Icon(
-                                  Icons.check_circle_outline,
-                                  color: kSecondaryColor,
-                                  size: 30,
-                                )
-                              : const Icon(
-                                  Icons.circle_outlined,
-                                  color: kSecondaryColor,
-                                  size: 30,
-                                ),
-                          const SizedBox(
-                            width: 5,
-                          ),
-                          const Text(
-                            'Upload  photo on portfolio',
-                            style: TextStyle(
-                                color: kSecondaryColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 20),
-                          ),
-                        ],
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 20),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     //downward arrow
@@ -261,8 +225,9 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                             color: kPrimaryColor,
-                            borderRadius: BorderRadius.circular(10)),
+                            borderRadius: BorderRadius.circular(6)),
                         child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             const SizedBox(
                               width: 20,
@@ -270,7 +235,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                             snapshot.data?.bookingItem == true
                                 ? const Icon(
                                     Icons.check_circle_outline,
-                                    color: kSecondaryColor,
+                                    color: Colors.green,
                                     size: 30,
                                   )
                                 : const Icon(
@@ -282,7 +247,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                               width: 5,
                             ),
                             const Text(
-                              'Add at least 1 package',
+                              'At least 1 package Uploaded',
                               style: TextStyle(
                                   color: kSecondaryColor,
                                   fontFamily: kFontFamily,

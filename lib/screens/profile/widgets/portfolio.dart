@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/screens/profile/widgets/p_add_btn.dart';
 import 'package:nyoko/screens/profile/widgets/portfolio_element.dart';
@@ -35,6 +35,34 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                 ),
                 itemBuilder: (context, index) {
                   if (index == 0) {
+                    //if the porttfolio is more then 10 do not show the add button
+                    if (value.getPortfolio.length >= 10) {
+                      return Container(
+                        height: 200,
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: kPortfolioButtonColor,
+                          borderRadius: BorderRadius.circular(20),
+                          //dash border
+                          border: Border.all(
+                              color: kPortfolioButtonColor,
+                              width: 2,
+                              style: BorderStyle.solid),
+                        ),
+                        child: const Center(
+                          child: Text(
+                            'You can upload only 10 photos on your portfolio.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: kPortfolioButtonIconColor,
+                              fontSize: 12,
+                              fontFamily: kFontFamily,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
                     return PortfolioButton(
                       context,
                       (() => {
@@ -56,10 +84,61 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                           }),
                     );
                   }
-                  return PortfolioElement(
-                    url: value.getPortfolio[index - 1].file,
-                    thumbnail: value.getPortfolio[index - 1].thumbnail ?? '',
-                    id: value.getPortfolio[index - 1].id.toString(),
+                  return GestureDetector(
+                    onTap: () {
+                      //show image in full screen using hero animation in a dialog
+                      showDialog(
+                          context: context,
+                          barrierColor: kBackgroundColor,
+                          builder: (BuildContext context) {
+                            return Dialog(
+                              elevation: 50,
+                              backgroundColor: Colors.transparent,
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    width: MediaQuery.of(context).size.width,
+                                    decoration: BoxDecoration(
+                                      color: Colors.transparent,
+                                      shape: BoxShape.rectangle,
+                                      borderRadius: const BorderRadius.only(
+                                          topLeft: Radius.circular(10),
+                                          topRight: Radius.circular(10)),
+                                      image: DecorationImage(
+                                        image: NetworkImage(
+                                          value.getPortfolio[index - 1].file,
+                                        ),
+                                        fit: BoxFit.fitWidth,
+                                        onError: (exception, stackTrace) {
+                                          //retr
+                                        },
+                                        opacity: 0.9,
+                                      ),
+                                    ),
+                                  ),
+                                  Positioned(
+                                    top: 10,
+                                    right: 10,
+                                    child: IconButton(
+                                      onPressed: () {
+                                        Navigator.pop(context);
+                                      },
+                                      icon: const Icon(
+                                        Icons.close,
+                                        color: kTextColor,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          });
+                    },
+                    child: PortfolioElement(
+                      url: value.getPortfolio[index - 1].file,
+                      thumbnail: value.getPortfolio[index - 1].thumbnail ?? '',
+                      id: value.getPortfolio[index - 1].id.toString(),
+                    ),
                   );
                 },
               ),

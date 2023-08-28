@@ -6,6 +6,8 @@ Widget inputCustom({
   required TextEditingController controller,
   required bool obscureText,
   required TextInputType keyboardType,
+  //optional trailing icon
+  Widget? trailingIcon,
   required String? Function(String?)? validator,
   Function()? onEditingComplete,
   String? errorText,
@@ -33,20 +35,30 @@ Widget inputCustom({
       color: kSecondaryColor,
       height: 1.2,
     ),
+
     decoration: InputDecoration(
       //background color of the text field
       fillColor: kInputFieldColor,
       filled: true,
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(
           color: kInputFieldColor,
         ),
       ),
+      suffix: trailingIcon,
+      suffixStyle: const TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        fontFamily: kFontFamily,
+        letterSpacing: 1,
+        color: kSecondaryColor,
+        height: 1.2,
+      ),
       hintText: hint,
       errorText: errorText,
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(
           color: Colors.red,
         ),
@@ -60,7 +72,7 @@ Widget inputCustom({
         height: 1.2,
       ),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(
           color: kInputFieldColor,
         ),

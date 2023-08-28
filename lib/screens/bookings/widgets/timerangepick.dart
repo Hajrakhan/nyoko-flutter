@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/consts.dart';
 
 class TimeRangePickCustom extends StatefulWidget {
   final DateTime selectedDate;
   final List<DateTime> busyHours;
   final void Function(DateTime, DateTime) onDateRangeSelected;
 
-  TimeRangePickCustom({
+  const TimeRangePickCustom({
+    Key? key,
     required this.selectedDate,
     required this.busyHours,
     required this.onDateRangeSelected,
-  });
+  }) : super(key: key);
 
   @override
   _TimeRangePickCustomState createState() => _TimeRangePickCustomState();
@@ -18,7 +20,7 @@ class TimeRangePickCustom extends StatefulWidget {
 class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   DateTime? _start;
   DateTime? _end;
-
+  bool jumpOverBusy = false;
   bool _isInRange(DateTime time) {
     if (_start == null || _end == null) {
       return true;
@@ -27,95 +29,155 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   }
 
   List<Widget> _buildChips() {
+    // Create a list of all possible times in the day, starting at the top of the hour.
     final now = DateTime.now();
-    final start = DateTime(now.year, now.month, now.day);
-    final end = start.add(Duration(days: 1));
+    var start = widget.selectedDate;
+    //if the selected date is today, start from the next hour
+    if (start.day == now.day) {
+      start.add(const Duration(hours: 1));
+    } else {
+      //if the selected date is not today, start from 12am to 11pm
+      //reset the time to 12 am
+      start = DateTime(start.year, start.month, start.day, 00, 00);
+    }
+    //only show the chips to the midnight of the selected date
+    final end = DateTime(start.year, start.month, start.day, 23, 59);
+
     final allTimes = List.generate(end.difference(start).inHours,
         (index) => start.add(Duration(hours: index)));
-    final times =
-        allTimes.where((time) => time.isAfter(now) && !_isBusy(time)).toList();
-    final rows = List<Widget>.generate(
-      times.length,
-      (index) {
-        return _buildChip(times[index]);
-      },
-    ).toList();
 
-    return rows;
+    // Filter out busy times and times in the past.
+    final times = allTimes.where((time) => time.isAfter(now));
+
+    // Build a list of chips.
+    final chips = times.map<Widget>(_buildChip).toList();
+
+    return chips;
   }
 
   bool _isBusy(DateTime time) {
     return widget.busyHours.any((busyTime) {
       final start = busyTime;
-      final end = busyTime.add(Duration(hours: 1));
+      final end = busyTime.add(const Duration(hours: 1));
       return time.isAfter(start) && time.isBefore(end);
     });
   }
 
   @override
+  void initState() {
+    super.initState();
+    _start = null;
+    _end = null;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    _start = widget.selectedDate;
-    return SizedBox(
-      child: SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: Wrap(
-          spacing: 8.0,
-          runSpacing: 8.0,
-          children: _buildChips(),
-        ),
+    return SingleChildScrollView(
+      // Wrap with SingleChildScrollView to enable scrolling
+      child: Column(
+        children: [
+          //Error message
+          if (jumpOverBusy)
+            const Text(
+              'You cannot select a time that is already booked',
+              style: TextStyle(color: Colors.red),
+            ),
+          if (jumpOverBusy)
+            const SizedBox(
+              height: 10,
+            ),
+          Container(
+            width: MediaQuery.of(context).size.width,
+            // Set a fixed width for the container
+            height: 300,
+            child: GridView.count(
+              shrinkWrap: true,
+              mainAxisSpacing: 4,
+              padding: const EdgeInsets.all(4),
+              crossAxisSpacing: 4,
+              crossAxisCount: 3,
+              children: _buildChips(),
+            ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _buildChip(DateTime time) {
-    final isSelected = _start != null &&
-        _end != null &&
-        time.isAfter(_start!) &&
-        time.isBefore(_end!);
-    final isInRange = _isInRange(time);
-    final label = '${time.hour.toString().padLeft(2, '0')}:00';
-    final color = isSelected
-        ? Colors.blue
+    final bool isSelected = _start != null &&
+            _end != null &&
+            time.isAfter(_start!) &&
+            time.isBefore(_end!) ||
+        _start == time ||
+        _end == time;
+    final bool isInRange = _isInRange(time);
+    final String label = '${time.hour.toString().padLeft(2, '0')}:00';
+    final Color color = isSelected
+        ? kSecondaryColor
         : _isBusy(time)
             ? Colors.red
-            : Colors.green;
-    final textColor = isSelected ? Colors.white : Colors.black;
-    return TextButton(
+            : kAccentColor;
+    final Color textColor = isSelected ? Colors.black : Colors.white;
+    return ElevatedButton(
       onPressed: isInRange
           ? () {
               setState(() {
-                //if any of busy hour _isInRange is true dont do selection
                 if (_isBusy(time)) {
                   return;
                 }
-                if (_start == null) {
+                if (_start == null && _end == null && !_isBusy(time)) {
                   _start = time;
-                  _end = null;
-                } else if (_end == null) {
-                  if (_start!.isBefore(time)) {
-                    //if start date is in betwen the last hourt the like 11:20 then move the start date to 12:00
+                } else if (_start != null && _end == null && !_isBusy(time)) {
+                  //if there is any busy time between the start and end time, then do not set the end time
+                  for (var bt in widget.busyHours) {
+                    if (bt.isAfter(_start!) && bt.isBefore(time)) {
+                      jumpOverBusy = true;
+                      _start = time;
+                      return;
+                    }
+                  }
+                  if (time.isAfter(_start!)) {
+                    for (var bt in widget.busyHours) {
+                      if (bt.isAfter(_start!) && bt.isBefore(time)) {
+                        jumpOverBusy = true;
+                        _start = time;
+                        return;
+                      }
+                    }
                     _end = time;
                   } else {
                     _end = _start;
                     _start = time;
                   }
                 } else {
-                  _start = time;
-                  _end = null;
+                  // Both _start and _end are already set, so we clear _end
+                  if (_start != time) {
+                    _start = time;
+                    _end = null;
+                  }
                 }
               });
               if (_start != null && _end != null) {
                 widget.onDateRangeSelected(_start!, _end!);
+                Navigator.pop(context);
               }
             }
           : null,
       style: ButtonStyle(
         backgroundColor: MaterialStateProperty.all(color),
-        shape: MaterialStateProperty.all(const StadiumBorder()),
+        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10.0),
+          ),
+        ),
       ),
-      child: Text(
-        label,
-        style: TextStyle(color: textColor),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 0.0),
+        child: Text(
+          label,
+          style: TextStyle(color: textColor),
+        ),
       ),
     );
   }

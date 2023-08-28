@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/chat.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/chat/widgets/message.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class MessagingScreen extends StatefulWidget {
   final int chatId;
   final String? name;
+  final int? id;
   final String? avatar;
   const MessagingScreen(
-      {super.key, required this.chatId, this.name, this.avatar});
+      {super.key, required this.chatId, this.name, this.avatar, this.id});
 
   @override
   State<MessagingScreen> createState() => _MessagingScreenState();
@@ -21,7 +25,7 @@ class MessagingScreen extends StatefulWidget {
 
 class _MessagingScreenState extends State<MessagingScreen> {
   final ScrollController _scrollController = ScrollController();
-  TextEditingController _messageController = TextEditingController();
+  final TextEditingController _messageController = TextEditingController();
   bool isLoading = false;
   @override
   void initState() {
@@ -56,28 +60,37 @@ class _MessagingScreenState extends State<MessagingScreen> {
           excludeHeaderSemantics: true,
           title:
               Consumer<ChatProvider>(builder: (context, ChatProvider chat, _) {
-            return Row(
-              children: [
-                widget.avatar != null && widget.avatar != ''
-                    ? CircleAvatar(
-                        radius: 20,
-                        backgroundImage: NetworkImage(widget.avatar!),
-                      )
-                    : Icon(
-                        Icons.person,
-                        size: 40,
-                      ),
-                const SizedBox(
-                  width: 10,
-                ),
-                Text(
-                  widget.name ?? 'Chat',
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+            return GestureDetector(
+              onTap: () {
+                PersistentNavBarNavigator.pushNewScreen(context,
+                    screen: PhotographerProfile(
+                      id: widget.id ?? 0,
+                    ),
+                    withNavBar: true);
+              },
+              child: Row(
+                children: [
+                  widget.avatar != null && widget.avatar != ''
+                      ? CircleAvatar(
+                          radius: 20,
+                          backgroundImage: NetworkImage(widget.avatar!),
+                        )
+                      : const Icon(
+                          Icons.person,
+                          size: 40,
+                        ),
+                  const SizedBox(
+                    width: 10,
                   ),
-                ),
-              ],
+                  Text(
+                    widget.name ?? 'Chat',
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
             );
           }),
           elevation: 10,
@@ -85,7 +98,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
         body: Container(
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.all(8),
           color: kBackgroundColor,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -174,15 +187,16 @@ class _MessagingScreenState extends State<MessagingScreen> {
                 ),
               ),
               Container(
-                color: Colors.black,
+                decoration: const BoxDecoration(
+                  color: kInputFieldColor,
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(10),
+                  ),
+                ),
                 child: Row(
                   children: [
-                    IconButton(
-                      icon: const Icon(
-                        Icons.attach_file,
-                        color: Colors.white,
-                      ),
-                      onPressed: () {},
+                    const SizedBox(
+                      width: 20,
                     ),
                     Expanded(
                       flex: 1,
@@ -190,17 +204,19 @@ class _MessagingScreenState extends State<MessagingScreen> {
                         controller: _messageController,
                         readOnly: isLoading,
                         autofocus: false,
+                        maxLines: 1,
+                        minLines: 1,
+                        maxLength: 1000,
+                        focusNode: FocusNode(),
                         //send on enter
                         onFieldSubmitted: (value) {
                           //dont close keyboard
-
                           Message message = Message(
                             message: _messageController.text,
                             seen: false,
                             chatId: widget.chatId,
                             seenByUser: false,
                           );
-
                           _messageController.clear();
                           Provider.of<ChatProvider>(context, listen: false)
                               .sendMessage(message);
@@ -211,7 +227,15 @@ class _MessagingScreenState extends State<MessagingScreen> {
                           hintStyle: TextStyle(color: Colors.white),
                           //border radius
                           border: InputBorder.none,
+                          //counter text
+                          counterText: '',
                         ),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return 'Please enter a message';
+                          }
+                          return null;
+                        },
                       ),
                     ),
                     IconButton(
@@ -231,6 +255,9 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     ),
                   ],
                 ),
+              ),
+              const SizedBox(
+                height: 20,
               ),
             ],
           ),

@@ -1,12 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/backend/notifications.dart';
-import 'package:web_socket_channel/io.dart';
+import 'package:nyoko/providers/bookings.dart';
+import 'package:nyoko/providers/chatp.dart';
+import 'package:provider/provider.dart';
 
 class NotificationProvider with ChangeNotifier {
   List<NotificationModel> _notifications = [];
@@ -30,22 +32,20 @@ class NotificationProvider with ChangeNotifier {
 
   //mark all notifications as read
   Future<void> markAllAsRead() async {
-    final response = await Notifications().markAllAsRead();
-    if (response) {
-      for (var i = 0; i < _notifications.length; i++) {
-        _notifications[i].read = true;
-      }
+    for (var i = 0; i < _notifications.length; i++) {
+      _notifications[i].read = true;
+
       notifyListeners();
+      final response = await Notifications().markAllAsRead();
     }
   }
 
   //delete notifications
   Future<void> deleteNotifications() async {
+    _notifications = [];
     final response = await Notifications().deleteNotifications();
-    if (response) {
-      _notifications = [];
-      notifyListeners();
-    }
+
+    notifyListeners();
   }
 
   NotificationProvider() {
@@ -58,8 +58,40 @@ class NotificationProvider with ChangeNotifier {
     channel.stream.listen((event) {
       final data = json.decode(event);
       final notification = NotificationModel.fromMap(data['new_notifications']);
+
       addNotification(notification);
       sendPushNotification(notification);
+      //check for notification type and refresh data
+      if (notification.type == 'new_chat') {
+        //refresh chats
+        ChatProvider().getChats();
+      } else if (notification.type == 'booking_request_sent') {
+        //refresh bookings
+        BookingP().getBookingsBe();
+      } else if (notification.type == 'new_booking_request') {
+        //refresh bookings
+        BookingP().getBookingsBe();
+      } else if (notification.type == 'booking_accepted_by_photographer') {
+        //refresh bookings
+        BookingP().getBookingsBe();
+      } else if (notification.type == 'booking_cancelled_by_photographer') {
+        //refresh offers
+        BookingP().getBookingsBe();
+      } else if (notification.type == 'booking_completed') {
+        //refresh products
+        BookingP().getBookingsBe();
+      } else if (notification.type == 'booking_expired') {
+        //refresh services
+        BookingP().getBookingsBe();
+      } else if (notification.type == 'approval_request_approved') {
+        //refresh users
+        LocalStorage storage = LocalStorage('nyoko');
+        storage.deleteItem('data_verified');
+        storage.setItem('data_verified', true);
+      } else if (notification.type == 'approval_request_rejected') {
+        //refresh notifications
+        getNotifications();
+      }
       //show notification
     });
   }

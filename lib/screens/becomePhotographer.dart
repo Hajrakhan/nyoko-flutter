@@ -1,13 +1,15 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/homescreen.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -24,25 +26,38 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   String? nationalId;
   String? policeClearance;
   String? portfolio;
+  int idCardSize = 0;
+  int policeClearanceSize = 0;
+  int portfolioSize = 0;
   bool loading = false;
   @override
   Widget build(BuildContext context) {
     return loading
-        ? Scaffold(
+        ? const Scaffold(
             body: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
-              children: const [
+              children: [
                 SpinKitDoubleBounce(
                   color: kSecondaryColor,
                   size: 50.0,
                 ),
                 SizedBox(height: 20),
                 Text(
-                  'Please wait...',
+                  'Uploading Documents',
                   style: TextStyle(
                     color: kSecondaryColor,
                     fontSize: 20,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Center(
+                  child: Text(
+                    'This may take a while depending on your internet connection',
+                    style: TextStyle(
+                      color: kSecondaryColor,
+                      fontSize: 15,
+                    ),
                   ),
                 ),
               ],
@@ -62,7 +77,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
                     child: Text(
-                      'You are about to become a photographer on Nyoko. This means you will be able to get offers from clients and earn money. It will require you to upload your portfolio and other details. Are you sure you want to proceed?',
+                      'You are about to become a photographer on Nyoko. This means you will be able to recive booking request and earn money.You will need to upload your portfolio and other details',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 18,
@@ -92,6 +107,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                             .pickImage(source: ImageSource.gallery)
                             .then((value) {
                           if (value != null) {
+                            // size of X file in mb assigned to totalSi
+
                             setState(() {
                               nationalId = value.path;
                             });
@@ -166,7 +183,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
                     child: Text(
-                      'We will review your application and get back to you within 24 hours',
+                      'We will review your application and get back to you within 24 hours.',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 18,
@@ -185,7 +202,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text(
-                                'Please attach all the required documents',
+                                'Please attach all the required documents.',
                                 style: TextStyle(
                                   color: kSecondaryColor,
                                   fontSize: 18,
@@ -199,6 +216,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                         setState(() {
                           loading = true;
                         });
+
                         Provider.of<ProfileP>(context, listen: false)
                             .becomePhotographer(
                                 nationalId!, policeClearance!, portfolio!)
@@ -214,9 +232,9 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                             args: ScreenArguments(
                                           title: 'Application Submitted',
                                           message:
-                                              'Your application has been submitted. We will get back to you within 24 hours',
+                                              'Your application has been submitted. We will get back to you within 24 hours.',
                                           button: "Back to Home",
-                                          route: HomeScreen(),
+                                          route: const HomeScreen(),
                                         ))));
                           } else {
                             Navigator.push(
@@ -226,9 +244,9 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                             args: ScreenArguments(
                                           title: 'Application Failed',
                                           message:
-                                              'Your application has failed. Please try again',
+                                              'Your application has failed. Please try again.',
                                           button: "Back to Home",
-                                          route: HomeScreen(),
+                                          route: const HomeScreen(),
                                         ))));
                           }
                         });

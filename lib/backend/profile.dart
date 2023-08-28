@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/currency.dart';
@@ -76,6 +77,8 @@ class Profile {
           'policeClearance': policeClearance,
           'portfolio': portfolio
         });
+
+    debugPrint(response.statusCode.toString());
     return response.statusCode;
   }
 
@@ -117,4 +120,6 @@ class Profile {
         isauthenticated: true, body: {'currency': code});
     return response.statusCode;
   }
+
+  //
 }

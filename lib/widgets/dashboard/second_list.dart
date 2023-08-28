@@ -11,18 +11,20 @@ Widget listDashboardDesktop(BuildContext context) {
       paddingListHorizontal: 0,
       paddingListBottom: 0,
       openAndCloseAnimation: true,
+      headerBorderRadius: 6,
       scaleWhenAnimating: false,
       children: [
         AccordionSection(
+          isOpen: true,
           contentBackgroundColor: kPrimaryColor,
           headerPadding:
               const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
           header: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Row(
+            child: const Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Profile Statistics',
+                Text('Profile Statistics',
                     style: TextStyle(
                         color: kSecondaryColor,
                         fontFamily: kFontFamily,
@@ -57,10 +59,10 @@ Widget listDashboardDesktop(BuildContext context) {
                   ),
                 ],
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
-              Row(
+              const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('Rating',
@@ -79,13 +81,13 @@ Widget listDashboardDesktop(BuildContext context) {
                   ),
                 ],
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
-              Row(
+              const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Ravenue',
+                  Text('Revenue',
                       style: TextStyle(
                           color: kSecondaryColor,
                           fontFamily: kFontFamily,
@@ -101,27 +103,8 @@ Widget listDashboardDesktop(BuildContext context) {
                   ),
                 ],
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('Rank',
-                      style: TextStyle(
-                          color: kSecondaryColor,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 18)),
-                  Text(
-                    '0',
-                    style: TextStyle(
-                        color: Colors.amber,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 18),
-                  ),
-                ],
               ),
             ],
           ),

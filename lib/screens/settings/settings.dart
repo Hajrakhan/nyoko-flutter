@@ -11,11 +11,11 @@ import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
+import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
 import 'package:nyoko/screens/settings/bookmarkeduser.dart';
 import 'package:nyoko/screens/settings/widgets/settingTile.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -69,9 +69,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: Colors.white,
                             ),
                             onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const BecomePhotographerScreen(),
-                                  withNavBar: true);
+                              var ableToRequest =
+                                  Provider.of<ProfileP>(context, listen: false)
+                                      .ableToRequest;
+                              if (ableToRequest) {
+                                PersistentNavBarNavigator.pushNewScreen(context,
+                                    screen: const BecomePhotographerScreen(),
+                                    withNavBar: true);
+                              } else {
+                                Provider.of<ProfileP>(context, listen: false)
+                                    .switchProfile()
+                                    .then((value) => {
+                                          RestartWidget.restartApp(context),
+                                        });
+                              }
                             },
                           )
                         : const SizedBox(),
@@ -153,7 +164,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   withNavBar: true);
                             },
                           ),
-                    isLogedIn
+                    isLogedIn && !isPhotographer
                         ? settingTile(
                             title: 'Saved Photographers',
                             icon: const Icon(
@@ -168,20 +179,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           )
                         : const SizedBox(),
                     //is loged in and is photographer show settings tile for Calendar
-                    isLogedIn && isPhotographer
-                        ? settingTile(
-                            title: 'Calendar',
-                            icon: const Icon(
-                              Icons.calendar_today_outlined,
-                              color: Colors.white,
-                            ),
-                            onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const CalanderScreen(),
-                                  withNavBar: true);
-                            },
-                          )
-                        : const SizedBox(),
 
                     const Divider(
                       color: Colors.white,

@@ -2,13 +2,15 @@ import 'package:custom_date_range_picker/custom_date_range_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
+import 'package:intl/intl.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
-import 'package:nyoko/screens/bookings/widgets/searchedpkg.dart';
+import 'package:nyoko/screens/bookings/widgets/searcheduserhr.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
-import 'package:nyoko/widgets/bootom_bar.dart';
+import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
@@ -32,10 +34,13 @@ class _SearcedScreenState extends State<SearcedScreen> {
   final FocusNode _focusNode = FocusNode();
   final LayerLink _layerLink = LayerLink();
   //start and end date for filter
-  DateTime? startDate = DateTime.now();
-  DateTime? endDate = DateTime.now().add(const Duration(days: 1));
+  DateTime? start = DateTime.now().add(const Duration(hours: 1));
+  DateTime? end = DateTime.now().add(const Duration(hours: 1));
   OverlayEntry? _overlayEntry;
   GlobalKey globalKey = GlobalKey();
+  bool listview = false;
+  //date related variables
+
   @override
   void initState() {
     super.initState();
@@ -68,10 +73,10 @@ class _SearcedScreenState extends State<SearcedScreen> {
                 link: _layerLink,
                 showWhenUnlinked: false,
                 offset: Offset(0.0, size.height + 5.0),
-                child: Material(
+                child: const Material(
                   elevation: 5.0,
                   child: Column(
-                    children: const [
+                    children: [
                       ListTile(
                         title: Text('India'),
                       ),
@@ -132,262 +137,75 @@ class _SearcedScreenState extends State<SearcedScreen> {
               ),
               //overlay for the search bar
 
-              const SizedBox(
-                height: 10,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      //  range picker
-                      showCustomDateRangePicker(
-                        context,
-                        dismissible: true,
-                        maximumDate:
-                            DateTime.now().add(const Duration(days: 30)),
-                        minimumDate: DateTime.now(),
-                        onApplyClick: (start, end) {
-                          setState(() {
-                            startDate = start;
-                            endDate = end;
-                          });
-                        },
-                        onCancelClick: () {},
-                        backgroundColor: kSecondaryColor,
-                        primaryColor: kPrimaryColor,
-                      );
-                    },
-                    child: Text(
-                      '${startDate?.month}/${startDate?.day}/${startDate?.year} - ${endDate?.month}/${endDate?.day}/${endDate?.year}',
-                      style: TextStyle(
-                          color: kSecondaryColor.withOpacity(0.5),
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                  TextButton(
-                      style: TextButton.styleFrom(
-                        backgroundColor: kSecondaryColor.withOpacity(0.4),
-                        shape: const RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(25))),
-                      ),
-                      onPressed: () {
-                        //open the bottom sheet
-                        showModalBottomSheet(
-                            isScrollControlled: true,
-                            backgroundColor: Colors.transparent,
-                            context: context,
-                            elevation: 10,
-                            barrierColor: Colors.black.withOpacity(0.9),
-                            builder: (context) {
-                              var currentRangeValues =
-                                  const RangeValues(0, 1000);
-                              return Container(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 20),
-                                height:
-                                    MediaQuery.of(context).size.height * 0.8,
-                                decoration: const BoxDecoration(
-                                    color: kAccentColor,
-                                    borderRadius: BorderRadius.only(
-                                        topLeft: Radius.circular(20),
-                                        topRight: Radius.circular(20))),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    //header
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          'Filter',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .headline6!
-                                              .copyWith(
-                                                  color: kSecondaryColor,
-                                                  fontWeight: FontWeight.bold),
-                                        ),
-                                        IconButton(
-                                            onPressed: () {
-                                              Navigator.of(context).pop();
-                                            },
-                                            icon: const Icon(
-                                              Icons.close,
-                                              color: kSecondaryColor,
-                                            ))
-                                      ],
-                                    ),
-                                    const SizedBox(
-                                      height: 20,
-                                    ),
-                                    //heading for Categories
-                                    Row(
-                                      children: [
-                                        Text(
-                                          'Categories',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .headline6!
-                                              .copyWith(
-                                                  color: kSecondaryColor,
-                                                  fontWeight: FontWeight.bold),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(
-                                      height: 10,
-                                    ),
-                                    //categories chips list in a row auto break to next line
-                                    FutureBuilder(
-                                      future: Provider.of<PackageProvider>(
-                                              context,
-                                              listen: false)
-                                          .getAllCatagories(),
-                                      builder: (context, snapshot) {
-                                        if (snapshot.hasData) {
-                                          return Wrap(
-                                            spacing: 10,
-                                            runSpacing: 10,
-                                            children: List.generate(
-                                                snapshot.data?.length ?? 0,
-                                                (index) {
-                                              return FilterChip(
-                                                label: Text(
-                                                  snapshot.data![index].name,
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .bodyText1!
-                                                      .copyWith(
-                                                          color: kAccentColor,
-                                                          fontWeight:
-                                                              FontWeight.bold),
-                                                ),
-                                                selected: false,
-                                                onSelected: (value) {
-                                                  print(snapshot
-                                                      .data![index].name);
-                                                  Provider.of<SearchP>(context,
-                                                          listen: false)
-                                                      .filterByCatagory(snapshot
-                                                          .data![index].id);
-                                                  Navigator.of(context).pop();
-                                                },
-                                                backgroundColor:
-                                                    kSecondaryColor,
-                                              );
-                                            }),
-                                          );
-                                        } else {
-                                          return const Center(
-                                            child: CircularProgressIndicator(),
-                                          );
-                                        }
-                                      },
-                                    ),
-                                    const SizedBox(
-                                      height: 20,
-                                    ),
-                                    //heading for Price range
-                                    Row(
-                                      children: [
-                                        Text(
-                                          'Price Range',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .headline6!
-                                              .copyWith(
-                                                  color: kSecondaryColor,
-                                                  fontWeight: FontWeight.bold),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(
-                                      height: 10,
-                                    ),
-                                    //price range slider
-                                    RangeSlider(
-                                      values: currentRangeValues,
-                                      min: 0,
-                                      max: 100000,
-                                      divisions: 100,
-                                      labels: RangeLabels(
-                                          currentRangeValues.start
-                                              .round()
-                                              .toString(),
-                                          currentRangeValues.end
-                                              .round()
-                                              .toString()),
-                                      onChanged: (RangeValues values) {
-                                        setState(() {
-                                          currentRangeValues = values;
-                                        });
-                                      },
-                                    ),
-                                    const SizedBox(
-                                      height: 20,
-                                    ),
-                                    //heading for Gender
-                                    Row(
-                                      children: [
-                                        Text(
-                                          'Gender',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .headline6!
-                                              .copyWith(
-                                                  color: kSecondaryColor,
-                                                  fontWeight: FontWeight.bold),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(
-                                      height: 10,
-                                    ),
-                                    //makt two checkboxes in a row
-                                    Row(
-                                      children: [
-                                        Chip(
-                                          label: Text('Male'),
-                                          backgroundColor: kSecondaryColor,
-                                        ),
-                                        const SizedBox(
-                                          width: 10,
-                                        ),
-                                        Chip(
-                                          label: Text('Female'),
-                                          backgroundColor: kSecondaryColor,
-                                        )
-                                      ],
-                                    ),
-                                    const SizedBox(
-                                      height: 20,
-                                    ),
-                                  ],
-                                ),
-                              );
-                            });
-                      },
-                      child: Row(
-                        children: const [
-                          Text(
-                            'Filter',
-                            style: TextStyle(color: kPrimaryColor),
-                          ),
-                          SizedBox(
-                            width: 5,
-                          ),
-                          Icon(
-                            Icons.sort,
-                            color: kPrimaryColor,
-                          ),
-                        ],
-                      )),
-                ],
-              ),
+              // const SizedBox(
+              //   height: 20,
+              // ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     GestureDetector(
+              //       onTap: () {
+              //         showDatePicker(
+              //             context: context,
+              //             initialDate: DateTime.now(),
+              //             firstDate: DateTime.now(),
+              //             lastDate: DateTime.now().add(
+              //               const Duration(days: 365),
+              //             )).then((value) {
+              //           if (value != null) {
+              //             setState(() {
+              //               start = value;
+              //             });
+              //             showDialog(
+              //               context: context,
+              //               builder: (context) {
+              //                 return AlertDialog(
+              //                   backgroundColor: kPrimaryColor,
+              //                   title: const Text('Select Date'),
+              //                   content: SizedBox(
+              //                     height: 200,
+              //                     child: TimeRangePickCustom(
+              //                       selectedDate: DateTime.now(),
+              //                       busyHours: [],
+              //                       onDateRangeSelected: (startNew, endNew) {
+              //                         setState(() {
+              //                           start = startNew;
+              //                           end = endNew;
+              //                         });
+              //                       },
+              //                     ),
+              //                   ),
+              //                   actions: [
+              //                     TextButton(
+              //                       onPressed: () {
+              //                         Navigator.pop(context);
+              //                       },
+              //                       child: const Text(
+              //                         'Confirm',
+              //                         style: TextStyle(
+              //                           color: kAccentColor,
+              //                         ),
+              //                       ),
+              //                     ),
+              //                   ],
+              //                 );
+              //               },
+              //             );
+              //           }
+              //         });
+
+              //         //  range picker
+              //       },
+              //       child: Text(
+              //         'From  ${dateTimeConverterWhole(start!)} to ${dateTimeConverterWhole(end!, timeOnly: true)}',
+              //         style: TextStyle(
+              //             color: kSecondaryColor.withOpacity(0.5),
+              //             fontSize: 14,
+              //             fontWeight: FontWeight.bold),
+              //       ),
+              //     ),
+              //   ],
+              // ),
               const SizedBox(
                 height: 20,
               ),
@@ -406,7 +224,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                               'Loading...',
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6!
+                                  .titleLarge!
                                   .copyWith(
                                       color: kSecondaryColor,
                                       fontWeight: FontWeight.bold),
@@ -420,7 +238,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                             'No Photographers found in ${widget.search}',
                             style: Theme.of(context)
                                 .textTheme
-                                .headline6!
+                                .titleLarge!
                                 .copyWith(
                                     color: kSecondaryColor,
                                     fontWeight: FontWeight.bold),
@@ -433,7 +251,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                             '${Provider.of<SearchP>(context).searched.length} Photographers found in ${widget.search}',
                             style: Theme.of(context)
                                 .textTheme
-                                .headline6!
+                                .titleMedium!
                                 .copyWith(
                                     color: kSecondaryColor,
                                     fontWeight: FontWeight.bold),
@@ -444,21 +262,26 @@ class _SearcedScreenState extends State<SearcedScreen> {
                   ),
                   Row(
                     children: [
-                      IconButton(
-                          onPressed: () {},
-                          icon: const Icon(
-                            Icons.compass_calibration_outlined,
-                            color: kAccentColor,
-                          )),
-                      IconButton(
-                          onPressed: () {},
-                          style: ButtonStyle(
-                              backgroundColor:
-                                  MaterialStateProperty.all(kAccentColor)),
-                          icon: const Icon(
-                            Icons.list,
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            listview = !listview;
+                          });
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.only(right: 10),
+                          height: 40,
+                          width: 40,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: kPrimaryColor,
+                          ),
+                          child: Icon(
+                            listview ? Icons.grid_view_rounded : Icons.list,
                             color: kSecondaryColor,
-                          )),
+                          ),
+                        ),
+                      ),
                     ],
                   )
                 ],
@@ -505,8 +328,18 @@ class _SearcedScreenState extends State<SearcedScreen> {
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: searchP.searched.length,
                         itemBuilder: (context, index) {
+                          if (listview) {
+                            return SearchedUserHorizontal(
+                              searched: searchP.searched[index],
+                              selectedsDate: start!,
+                              selectedeDate: end!,
+                              location: widget.search,
+                            );
+                          }
                           return SearchedUser(
                             searched: searchP.searched[index],
+                            selectedsDate: start!,
+                            selectedeDate: end!,
                             location: widget.search,
                           );
                         });

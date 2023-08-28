@@ -2,11 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/chat.dart';
-import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/chat.dart';
-import 'package:nyoko/models/user.dart';
-import 'package:nyoko/providers/userP.dart';
-import 'package:provider/provider.dart';
 
 class ChatProvider with ChangeNotifier {
   ChatController chatController = ChatController();
@@ -44,22 +40,25 @@ class ChatProvider with ChangeNotifier {
     _messages = [];
     notifyListeners();
   }
+  //constuctor for getting chats on start
 
-  //call this to get chats when consumer is built
-  //this is called in the consumer
   ChatProvider() {
     getChats();
   }
-  //get chat backend
+  //call this to get chats when consumer is built
+  //this is called in the consumer dashboard
   Future<void> getChats() async {
     try {
       chatIsLoading = true;
-      final chats = await ChatController.getChats();
-      _chats = [];
-      for (var i = 0; i < chats.length; i++) {
-        _chats.add(chats[i]);
-      }
-      chatIsLoading = false;
+      final chats = await ChatController.getChats().then((value) => {
+            chatIsLoading = false,
+            _chats = [],
+            for (var i = 0; i < value.length; i++)
+              {
+                _chats.add(value[i]),
+              }
+          });
+      _chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
       notifyListeners();
     } catch (e) {
       rethrow;
@@ -84,8 +83,8 @@ class ChatProvider with ChangeNotifier {
           }
         } catch (e) {}
         var newMessage = json.decode(event);
-        final message_new = Message.fromMap(newMessage['message']);
-        addMessage(message_new);
+        final messageNew = Message.fromMap(newMessage['message']);
+        addMessage(messageNew);
       });
       // ignore: empty_catches
     } catch (e) {}
@@ -95,7 +94,7 @@ class ChatProvider with ChangeNotifier {
     try {
       await chatController.disconnectFromChat();
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -110,7 +109,22 @@ class ChatProvider with ChangeNotifier {
             notifyListeners()
           });
     } catch (e) {
-      throw e;
+      rethrow;
+    }
+  }
+
+  //create a new chat
+  Future<ChatModel> createChat(int id, int u) async {
+    try {
+      ChatModel chat = await chatController.createChat(id, u);
+      //if not already in chats
+      if (_chats.indexWhere((element) => element.chat!.id == chat.chat!.id) ==
+          -1) {
+        _chats.add(chat);
+      }
+      return chat;
+    } catch (e) {
+      rethrow;
     }
   }
 }

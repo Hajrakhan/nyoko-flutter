@@ -2,8 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/searchedUser.dart';
-import 'package:nyoko/providers/bookings.dart';
-import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
@@ -12,9 +10,16 @@ import 'package:shimmer/shimmer.dart';
 
 class SearchedUser extends StatefulWidget {
   final SearchedUserModel searched;
+  final DateTime selectedsDate;
+  final DateTime selectedeDate;
   final String? location;
 
-  const SearchedUser({super.key, required this.searched, this.location});
+  const SearchedUser(
+      {super.key,
+      required this.searched,
+      this.location,
+      required this.selectedsDate,
+      required this.selectedeDate});
 
   @override
   State<SearchedUser> createState() => _SearchedUserState();
@@ -36,6 +41,8 @@ class _SearchedUserState extends State<SearchedUser> {
                 builder: (context) => PhotographerProfile(
                       id: widget.searched.photographer!.id ?? 0,
                       location: widget.location,
+                      selectedsDate: widget.selectedsDate,
+                      selectedeDate: widget.selectedeDate,
                       // id of the photographer bookingitems
                       packagesonSearch: [
                         for (var i in widget.searched.bookingItems!) i.id ?? 0
@@ -84,7 +91,8 @@ class _SearchedUserState extends State<SearchedUser> {
                                 if (value == 200)
                                   {
                                     setState(() {
-                                      bookmarkLoading = true;
+                                      widget.searched.isBookmarked =
+                                          !widget.searched.isBookmarked!;
                                     })
                                   }
                               });

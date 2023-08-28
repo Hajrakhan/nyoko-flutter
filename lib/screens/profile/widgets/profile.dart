@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/profile.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/profile/widgets/discription.dart';
 import 'package:nyoko/screens/profile/widgets/heading.dart';
 import 'package:nyoko/screens/profile/widgets/images_handle.dart';
 import 'package:nyoko/screens/profile/widgets/name.dart';
 import 'package:nyoko/screens/profile/widgets/subtitle.dart';
-import 'package:provider/provider.dart';
-import 'package:shimmer/shimmer.dart';
 
 class ProfileShow extends StatelessWidget {
   final Future<ProfileModel> profile;
@@ -21,6 +19,8 @@ class ProfileShow extends StatelessWidget {
             future: profile,
             builder: (context, snapshot) {
               if (snapshot.hasData) {
+                String profileUrl =
+                    "https://www.nyoko.com/${snapshot.data!.username}";
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,7 +43,7 @@ class ProfileShow extends StatelessWidget {
                     ),
                     subTitle(
                         title:
-                            'Upload your cover photo that reflectes the package'),
+                            'Edit your profile to add more information about yourself'),
                     const SizedBox(
                       height: 20,
                     ),
@@ -109,9 +109,26 @@ class ProfileShow extends StatelessWidget {
                     const SizedBox(
                       height: 10,
                     ),
-                    discriptionP(
-                        title:
-                            'https://www.nyoko.com/${snapshot.data!.username}'),
+                    Row(
+                      children: [
+                        discriptionP(title: profileUrl),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        IconButton(
+                            onPressed: () {
+                              Clipboard.setData(
+                                  ClipboardData(text: profileUrl));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                      content: Text('Copied to Clipboard')));
+                            },
+                            icon: Icon(
+                              Icons.copy,
+                              color: Colors.grey,
+                            ))
+                      ],
+                    ),
                     const SizedBox(
                       height: 20,
                     ),

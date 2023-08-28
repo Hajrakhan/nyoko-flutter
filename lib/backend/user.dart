@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/availibility.dart';
 import 'package:nyoko/models/bookmark.dart';
@@ -52,6 +53,16 @@ class UserData {
   Future<int> setAvailability(SetAvailibityModel model) async {
     var response = await ApiWrapper.post('/user/availability/',
         isauthenticated: true, body: model.toMap());
+    debugPrint(response.body.toString());
+    return response.statusCode;
+  }
+
+  //post /user/reset/password/
+  Future<int> resetPassword(String otp, String newPassword) async {
+    var response = await ApiWrapper.post('/user/reset/password/',
+        isauthenticated: false, body: {'code': otp, 'password': newPassword});
+
+    print(response.body.toString());
     return response.statusCode;
   }
 }
