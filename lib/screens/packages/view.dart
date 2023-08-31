@@ -2,9 +2,14 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/packagesp.dart';
+import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages/edit.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -22,6 +27,9 @@ class ViewPackage extends StatefulWidget {
 
 class _ViewPackageState extends State<ViewPackage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  Future<FindAutocompletePredictionsResponse> predictions =
+      Future.value(const FindAutocompletePredictionsResponse([]));
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -205,15 +213,215 @@ class _ViewPackageState extends State<ViewPackage> {
                     ),
                   ),
                   //heading of locations
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(horizontal: 10),
-                    child: Text(
-                      'Locations',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: kFontFamily,
-                      ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Locations',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            fontFamily: kFontFamily,
+                          ),
+                        ),
+                        //add location button
+                        InkWell(
+                          onTap: () {
+                            //show dialog to add location
+                            bool _locationLoading = false;
+                            TextEditingController _locationController =
+                                TextEditingController();
+                            List<String> _locationIds = [];
+                            List<String> _locationNames = [];
+                            showModalBottomSheet(
+                              isScrollControlled: true,
+                              showDragHandle: true,
+                              useSafeArea: true,
+                              context: context,
+                              shape: const RoundedRectangleBorder(
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(10),
+                                  topRight: Radius.circular(10),
+                                ),
+                              ),
+                              backgroundColor: kBackgroundColor,
+                              builder: (BuildContext context) => Container(
+                                padding: const EdgeInsets.all(10),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    //heading
+                                    const Text(
+                                      'Add Location',
+                                      style: TextStyle(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w600,
+                                        fontFamily: kFontFamily,
+                                        color: kSecondaryColor,
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    //form to add location
+                                    Form(
+                                      child: Column(
+                                        children: [
+                                          inputFeildCommon(
+                                            hintText: 'Location',
+                                            controller: _locationController,
+                                            inputType: TextInputType.text,
+                                            obscureText: false,
+                                            enabled:
+                                                _locationLoading ? false : true,
+                                            onChanged: (value) {
+                                              setState(() {
+                                                predictions = places
+                                                    .findAutocompletePredictions(
+                                                  value,
+                                                );
+                                              });
+                                            },
+                                            validator: (value) {
+                                              if (_locationIds.isEmpty) {
+                                                return 'Please enter a location';
+                                              }
+                                              return null;
+                                            },
+                                          ),
+                                          const SizedBox(
+                                            height: 10,
+                                          ),
+                                          FutureBuilder(
+                                            future: predictions,
+                                            builder: (context, snapshot) {
+                                              if (snapshot.hasError) {
+                                                return const Text('Error');
+                                              }
+                                              if (snapshot.connectionState ==
+                                                  ConnectionState.waiting) {
+                                                return const LinearProgressIndicator();
+                                              }
+                                              if (snapshot.hasData) {
+                                                return ListView.builder(
+                                                  shrinkWrap: true,
+                                                  itemCount: snapshot
+                                                      .data?.predictions.length,
+                                                  itemBuilder:
+                                                      (context, index) {
+                                                    return ListTile(
+                                                      title: Text(
+                                                          snapshot
+                                                              .data!
+                                                              .predictions[
+                                                                  index]
+                                                              .fullText,
+                                                          style:
+                                                              const TextStyle(
+                                                            color:
+                                                                kSecondaryColor,
+                                                            fontSize: 14,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            fontFamily:
+                                                                kFontFamily,
+                                                          )),
+                                                      onTap: () {
+                                                        setState(() {
+                                                          _locationController
+                                                              .text = '';
+                                                          predictions =
+                                                              Future.value(
+                                                                  const FindAutocompletePredictionsResponse(
+                                                                      []));
+                                                        });
+                                                        LocationsModel
+                                                            location =
+                                                            LocationsModel(
+                                                          name: snapshot
+                                                              .data!
+                                                              .predictions[
+                                                                  index]
+                                                              .primaryText,
+                                                          googlePlaceId:
+                                                              snapshot
+                                                                  .data!
+                                                                  .predictions[
+                                                                      index]
+                                                                  .placeId,
+                                                          address: snapshot
+                                                              .data!
+                                                              .predictions[
+                                                                  index]
+                                                              .fullText,
+                                                          locality: snapshot
+                                                              .data!
+                                                              .predictions[
+                                                                  index]
+                                                              .secondaryText
+                                                              .trim()
+                                                              .split(',')
+                                                              .first,
+                                                          areaLevel1: snapshot
+                                                              .data!
+                                                              .predictions[
+                                                                  index]
+                                                              .primaryText,
+                                                          areaLevel2: snapshot
+                                                              .data!
+                                                              .predictions[
+                                                                  index]
+                                                              .secondaryText,
+                                                          country: snapshot
+                                                              .data!
+                                                              .predictions[
+                                                                  index]
+                                                              .secondaryText
+                                                              .trim()
+                                                              .split(',')
+                                                              .last,
+                                                        );
+                                                        setState(() {
+                                                          _locationLoading =
+                                                              true;
+                                                        });
+                                                        Provider.of<LocationP>(
+                                                                context,
+                                                                listen: false)
+                                                            .addLocation(
+                                                                location)
+                                                            .then((value) {
+                                                          setState(() {
+                                                            _locationLoading =
+                                                                false;
+                                                          });
+                                                        });
+                                                      },
+                                                    );
+                                                  },
+                                                );
+                                              }
+                                              return const SizedBox();
+                                            },
+                                          ),
+                                          const SizedBox(height: 20),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                          child: const Icon(
+                            Icons.add,
+                            size: 20,
+                            color: kSecondaryColor,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(

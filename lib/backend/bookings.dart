@@ -1,10 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/rendering.dart';
-import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/models/user.dart';
 import 'package:nyoko/Utils/api.dart';
 
 class Bookings {

@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/profile.dart';
+import 'package:nyoko/backend/transactions.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/profile.dart';
+import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
 
@@ -134,5 +136,9 @@ class ProfileP with ChangeNotifier {
     return status;
   }
 
-  //get leaderboard
+  //get all transactions
+  Future<List<Transaction>> getTransactions() async {
+    List<Transaction> transactions = await TransactionsBe.payments();
+    return transactions;
+  }
 }

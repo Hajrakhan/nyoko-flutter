@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 
-Widget withdrawCard(BuildContext context) {
+Widget withdrawCard(BuildContext context, int? amount) {
   return Container(
     width: MediaQuery.of(context).size.width,
     margin: const EdgeInsets.only(top: 20),

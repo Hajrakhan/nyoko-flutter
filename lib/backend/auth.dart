@@ -27,7 +27,7 @@ class Auth {
       } else {
         return response.statusCode;
       }
-    } catch (e, stackTrace) {
+    } catch (e) {
       return 500;
     }
   }
@@ -53,7 +53,6 @@ class Auth {
         're_password': signup.password,
       },
     );
-    print(response.body);
     return response.statusCode;
   }
 
