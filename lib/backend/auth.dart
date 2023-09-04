@@ -159,4 +159,15 @@ class Auth {
     );
     return response;
   }
+
+  // /user/verify/invite/
+  static Future<int> verifyInvite(String code) async {
+    final response = await ApiWrapper.post(
+      '/user/verify/invite/',
+      body: {
+        'code': code,
+      },
+    );
+    return response.statusCode;
+  }
 }

@@ -97,7 +97,7 @@ class _ChangeEmailState extends State<ChangeEmail> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        cancelBtnCommon(text: 'Cnacel', onPressed: (() => {})),
+                        cancelBtnCommon(text: 'Cancel', onPressed: (() => {})),
                         isLoading
                             ? submitBtnCommon(
                                 text: 'Submitting..', onPressed: (() => {}))

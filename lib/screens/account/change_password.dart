@@ -19,7 +19,8 @@ class ChangePassword extends StatefulWidget {
 class _ChangePasswordState extends State<ChangePassword> {
   final TextEditingController _oldPasswordController = TextEditingController();
   final TextEditingController _newPasswordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
   int currentIndex = 0;
   bool isLoading = false;
   @override
@@ -100,7 +101,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         cancelBtnCommon(
-                            text: 'Cnacel',
+                            text: 'Cancel',
                             onPressed: (() => {Navigator.of(context).pop()})),
                         isLoading
                             ? submitBtnCommon(

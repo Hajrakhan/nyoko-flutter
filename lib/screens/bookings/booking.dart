@@ -280,7 +280,7 @@ class _BookingScreenState extends State<BookingScreen> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         const Text(
-                                          'package: ',
+                                          'Package: ',
                                           style: TextStyle(
                                             fontFamily: kFontFamily,
                                             fontWeight: FontWeight.w800,
@@ -411,7 +411,7 @@ class _BookingScreenState extends State<BookingScreen> {
                       const SizedBox(height: 10),
                       //discrption for the next section
                       const Text(
-                          '''We Support only Cash payment for now, please make sure you have enough cash with you on the day of the shoot.''',
+                          '''We support only cash payment for now, please make sure you have enough cash with you on the day of the shoot.''',
                           style: TextStyle(
                             fontFamily: kFontFamily,
                             fontSize: 16,

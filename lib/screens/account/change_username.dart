@@ -51,6 +51,31 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                 ),
                 child: Column(
                   children: [
+                    //show old username
+                    FutureBuilder(
+                      future: Provider.of<ProfileP>(context).getProfile(),
+                      builder: (context, snapshot) {
+                        if (snapshot.hasData) {
+                          return Text(
+                            'Current Username: ${snapshot.data!.username}',
+                            style: const TextStyle(
+                              color: kTextColor,
+                              fontSize: 16,
+                            ),
+                          );
+                        } else {
+                          return const Text(
+                            'Current Username: ',
+                            style: TextStyle(
+                              color: kTextColor,
+                              fontSize: 16,
+                            ),
+                          );
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 10),
+
                     inputFeildSettings(
                       hintText: 'New Username',
                       controller: _newEmailController,
@@ -65,7 +90,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                     ),
                     const SizedBox(height: 10),
                     inputFeildSettings(
-                      hintText: 'Enter You Account Password',
+                      hintText: 'Verify  Password',
                       controller: _emailController,
                       inputType: TextInputType.visiblePassword,
                       obscureText: true,
@@ -81,7 +106,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        cancelBtnCommon(text: 'Cnacel', onPressed: (() => {})),
+                        cancelBtnCommon(text: 'Cancel', onPressed: (() => {})),
                         isLoading
                             ? submitBtnCommon(
                                 text: 'Submitting..', onPressed: (() => {}))

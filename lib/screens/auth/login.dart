@@ -238,8 +238,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                         {
                                           EasyLoading.showError(
                                               'Invalid email or password'),
-                                          emailController.clear(),
-                                          passwordController.clear(),
                                           setState(() {
                                             loading = false;
                                             iserr = true;
@@ -249,8 +247,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                       if (value == 500)
                                         {
                                           EasyLoading.showError('Server error'),
-                                          emailController.clear(),
-                                          passwordController.clear(),
                                           setState(() {
                                             loading = false;
                                             iserr = true;

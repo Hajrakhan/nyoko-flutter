@@ -11,12 +11,12 @@ Widget withdrawCard(BuildContext context, int? amount) {
       borderRadius: BorderRadius.circular(15),
       //Kaccentcolor border
     ),
-    child: const Column(
+    child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Revenue Generated: \$5,200 USD',
+          'Revenue Generated: \$${amount.toString()}',
           style: TextStyle(
             color: kSecondaryColor,
             fontSize: 28,

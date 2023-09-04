@@ -141,7 +141,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             const SizedBox(
               height: 20,
             ),
-            TopThreeLeaderBoard(),
+            //TopThreeLeaderBoard(),
             const SizedBox(
               height: 20,
             ),

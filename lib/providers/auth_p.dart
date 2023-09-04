@@ -49,4 +49,9 @@ class Authentication with ChangeNotifier {
   Future<int> forgotPassword(ForgotPassModel fpassm) async {
     return await Auth.forgotPassword(fpassm.email);
   }
+
+  //Verify Invite
+  Future<int> verifyInvite(String invite) async {
+    return await Auth.verifyInvite(invite);
+  }
 }

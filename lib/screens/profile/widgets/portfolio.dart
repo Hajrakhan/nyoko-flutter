@@ -1,3 +1,4 @@
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
@@ -89,32 +90,30 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                       //show image in full screen using hero animation in a dialog
                       showDialog(
                           context: context,
-                          barrierColor: kBackgroundColor,
+                          barrierColor: Colors.black54,
                           builder: (BuildContext context) {
                             return Dialog(
                               elevation: 50,
                               backgroundColor: Colors.transparent,
                               child: Stack(
                                 children: [
-                                  Container(
-                                    width: MediaQuery.of(context).size.width,
-                                    decoration: BoxDecoration(
-                                      color: Colors.transparent,
-                                      shape: BoxShape.rectangle,
-                                      borderRadius: const BorderRadius.only(
-                                          topLeft: Radius.circular(10),
-                                          topRight: Radius.circular(10)),
-                                      image: DecorationImage(
-                                        image: NetworkImage(
-                                          value.getPortfolio[index - 1].file,
-                                        ),
-                                        fit: BoxFit.fitWidth,
-                                        onError: (exception, stackTrace) {
-                                          //retr
-                                        },
-                                        opacity: 0.9,
-                                      ),
+                                  CarouselSlider(
+                                    options: CarouselOptions(
+                                      animateToClosest: false,
+                                      viewportFraction: 1.0,
+                                      autoPlay: false,
+                                      enlargeCenterPage: true,
+                                      scrollDirection: Axis.horizontal,
                                     ),
+                                    items: value.getPortfolio
+                                        .map((e) => Hero(
+                                              tag: e.id.toString(),
+                                              child: Image.network(
+                                                e.file,
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ))
+                                        .toList(),
                                   ),
                                   Positioned(
                                     top: 10,

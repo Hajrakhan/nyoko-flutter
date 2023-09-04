@@ -90,13 +90,25 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
             width: MediaQuery.of(context).size.width,
             // Set a fixed width for the container
             height: 300,
-            child: GridView.count(
+            child: GridView.builder(
               shrinkWrap: true,
-              mainAxisSpacing: 4,
               padding: const EdgeInsets.all(4),
-              crossAxisSpacing: 4,
-              crossAxisCount: 3,
-              children: _buildChips(),
+              semanticChildCount: 24,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                mainAxisSpacing: 4,
+                crossAxisSpacing: 4,
+              ),
+              itemBuilder: (context, index) {
+                final now = DateTime.now();
+                final time = DateTime(
+                  now.year,
+                  now.month,
+                  now.day,
+                  index,
+                );
+                return _buildChip(time);
+              },
             ),
           ),
         ],
@@ -166,14 +178,14 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
           : null,
       style: ButtonStyle(
         backgroundColor: MaterialStateProperty.all(color),
-        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+        shape: MaterialStateProperty.all(
           RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10.0),
+            borderRadius: BorderRadius.circular(6),
           ),
         ),
       ),
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 0.0),
+        padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
         child: Text(
           label,
           style: TextStyle(color: textColor),

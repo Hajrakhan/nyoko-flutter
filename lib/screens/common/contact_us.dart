@@ -149,7 +149,7 @@ class _ContactUsState extends State<ContactUs> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         cancelBtnCommon(
-                            text: 'Cnacel',
+                            text: 'Cancel',
                             onPressed: (() => {
                                   Navigator.of(context).pop(),
                                 })),

@@ -135,6 +135,14 @@ class _FilesScreenState extends State<FilesScreen> {
                                                       child:
                                                           const Text('Cancel'),
                                                     ),
+                                                    TextButton(
+                                                      onPressed: () {
+                                                        // Cancel the upload
+                                                        Navigator.pop(context);
+                                                      },
+                                                      child: const Text(
+                                                          'Complete'),
+                                                    ),
                                                   ],
                                                 );
                                               },

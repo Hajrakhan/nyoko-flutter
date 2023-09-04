@@ -52,11 +52,7 @@ class ChatProvider with ChangeNotifier {
       chatIsLoading = true;
       final chats = await ChatController.getChats().then((value) => {
             chatIsLoading = false,
-            _chats = [],
-            for (var i = 0; i < value.length; i++)
-              {
-                _chats.add(value[i]),
-              }
+            if (_chats != value) _chats = value,
           });
       _chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
       notifyListeners();
@@ -83,8 +79,10 @@ class ChatProvider with ChangeNotifier {
           }
         } catch (e) {}
         var newMessage = json.decode(event);
-        final messageNew = Message.fromMap(newMessage['message']);
-        addMessage(messageNew);
+        if (newMessage['message'] != null) {
+          final messageNew = Message.fromMap(newMessage['message']);
+          addMessage(messageNew);
+        }
       });
       // ignore: empty_catches
     } catch (e) {}

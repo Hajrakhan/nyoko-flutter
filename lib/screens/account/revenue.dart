@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -54,8 +55,8 @@ class _RevenueScreenState extends State<RevenueScreen> {
                   }
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Shimmer.fromColors(
-                      baseColor: Colors.grey[300]!,
-                      highlightColor: Colors.grey[100]!,
+                      baseColor: Colors.black38,
+                      highlightColor: Colors.grey[700]!,
                       child: Container(
                         width: MediaQuery.of(context).size.width,
                         margin: const EdgeInsets.only(top: 20),
@@ -71,10 +72,10 @@ class _RevenueScreenState extends State<RevenueScreen> {
                           children: [
                             Container(
                               width: 200,
-                              height: 30,
+                              height: 41,
                               color: Colors.white,
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: 10,
                             ),
                             Container(
@@ -82,7 +83,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                               height: 30,
                               color: Colors.white,
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: 30,
                             ),
                             //full width rounded corner white button
@@ -92,68 +93,145 @@ class _RevenueScreenState extends State<RevenueScreen> {
                     );
                   }
 
-                  return Container();
+                  return withdrawCard(context, 0);
                 },
               ),
 
               const SizedBox(height: 20),
               // table for transactions
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 decoration: BoxDecoration(
                   color: kPrimaryColor,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: 30,
-                  itemBuilder: (context, index) {
-                    return Container(
-                      padding: EdgeInsets.symmetric(vertical: 10),
-                      decoration: BoxDecoration(
-                        border: Border(
-                          bottom: BorderSide(
-                            color: kAccentColor,
-                            width: 1,
-                          ),
+                child: FutureBuilder(
+                    future: transactions,
+                    builder: (context, snapshot) {
+                      if (snapshot.hasData) {
+                        return ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: 30,
+                          itemBuilder: (context, index) {
+                            return Container(
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              decoration: const BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(
+                                    color: kAccentColor,
+                                    width: 1,
+                                  ),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    dateTimeConverterWhole(
+                                        snapshot.data![0].created),
+                                    style: const TextStyle(
+                                      color: kSecondaryColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                      fontFamily: kFontFamily,
+                                    ),
+                                  ),
+                                  const Text(
+                                    'Cash',
+                                    style: TextStyle(
+                                      color: kSecondaryColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                      fontFamily: kFontFamily,
+                                    ),
+                                  ),
+                                  Text(
+                                    snapshot.data![0].amount,
+                                    style: const TextStyle(
+                                      color: kSecondaryColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                      fontFamily: kFontFamily,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      }
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: 30,
+                          itemBuilder: (context, index) {
+                            return Container(
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              decoration: const BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(
+                                    color: kAccentColor,
+                                    width: 1,
+                                  ),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Container(
+                                    width: 100,
+                                    height: 20,
+                                    color: Colors.black38,
+                                  ),
+                                  Container(
+                                    width: 100,
+                                    height: 20,
+                                    color: Colors.grey[700]!,
+                                  ),
+                                  Container(
+                                    width: 100,
+                                    height: 20,
+                                    color: Colors.black38,
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      }
+                      return Container(
+                        height: 300,
+                        width: MediaQuery.of(context).size.width,
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: const Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            //No Transactions
+                            Text(
+                              'No Transactions',
+                              style: TextStyle(
+                                color: kSecondaryColor,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
+                                fontFamily: kFontFamily,
+                              ),
+                            ),
+
+                            SizedBox(
+                              height: 10,
+                            ),
+
+                            //No Transactions
+                          ],
                         ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            '2021-05-20',
-                            style: TextStyle(
-                              color: kSecondaryColor,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              fontFamily: kFontFamily,
-                            ),
-                          ),
-                          Text(
-                            'Cash',
-                            style: TextStyle(
-                              color: kSecondaryColor,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              fontFamily: kFontFamily,
-                            ),
-                          ),
-                          Text(
-                            'QR200',
-                            style: TextStyle(
-                              color: kSecondaryColor,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              fontFamily: kFontFamily,
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
+                      );
+                    }),
               ),
             ],
           ),

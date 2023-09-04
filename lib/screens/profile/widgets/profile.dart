@@ -39,12 +39,6 @@ class ProfileShow extends StatelessWidget {
                               '${snapshot.data!.firstName} ${snapshot.data!.lastName}'),
                     ),
                     const SizedBox(
-                      height: 10,
-                    ),
-                    subTitle(
-                        title:
-                            'Edit your profile to add more information about yourself'),
-                    const SizedBox(
                       height: 20,
                     ),
                     headingProfile(title: 'About Me', fontSize: 20),

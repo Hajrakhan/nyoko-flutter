@@ -53,7 +53,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 const SizedBox(height: 20),
                 Center(
                   child: Text(
-                    'This may take a while depending on your internet connection',
+                    'This may take a while depending on your internet connection.',
                     style: TextStyle(
                       color: kSecondaryColor,
                       fontSize: 15,
@@ -77,7 +77,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
                     child: Text(
-                      'You are about to become a photographer on Nyoko. This means you will be able to recive booking request and earn money.You will need to upload your portfolio and other details',
+                      'You are about to become a photographer on Nyoko. This means you will be able to receive booking request and earn money.You will need to upload your portfolio and other details.',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 18,
@@ -88,7 +88,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
                     child: Text(
-                      'Attach the clear copy of your ID card',
+                      'Attach a clear copy of your ID card',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 18,

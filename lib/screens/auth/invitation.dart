@@ -2,12 +2,16 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:provider/provider.dart';
 
 class SignupInvitationCodeScreen extends StatefulWidget {
   final String? email;
@@ -137,7 +141,31 @@ class _SignupInvitationCodeScreenState
             width: MediaQuery.of(context).size.width * 0.9,
             child: buttonCustom(
               title: 'Next',
-              onPressed: () {},
+              onPressed: () {
+                EasyLoading.show(status: 'Verifying Invitation Code');
+                Provider.of<Authentication>(context, listen: false)
+                    .verifyInvite(
+                  _otpControllers
+                      .map((controller) => controller.text)
+                      .toList()
+                      .join(),
+                )
+                    .then((value) {
+                  if (value == 200) {
+                    EasyLoading.dismiss();
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (context) => SignUpScreen(),
+                      ),
+                    );
+                  } else {
+                    EasyLoading.dismiss();
+                    EasyLoading.showError(
+                        'Invalid Invitation Code. Please try again.');
+                  }
+                });
+                EasyLoading.dismiss();
+              },
             ),
           ),
         ],

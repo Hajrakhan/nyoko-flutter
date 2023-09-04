@@ -186,7 +186,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     fontWeight: FontWeight.w800,
                   )),
               const SizedBox(height: 10),
-              const Text('Discription:',
+              const Text('Description:',
                   style: TextStyle(
                     fontFamily: kFontFamily,
                     fontSize: 18,
@@ -357,19 +357,29 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               Provider.of<PhotoVaultP>(context, listen: false)
                                   .getDownloadLink(widget.bookingId)
                                   .then((value) => {
-                                        setState(() {
-                                          pageData.bookingStatus?.name =
-                                              'Delivered';
-                                        }),
                                         Provider.of<BookingP>(context,
                                                 listen: false)
                                             .updateStatus(
-                                                widget.bookingId, 'Delivered'),
-                                        setState(() {
-                                          widget.booking!.bookingStatus?.name =
-                                              'Delivered';
-                                        }),
-                                        EasyLoading.dismiss(),
+                                                widget.bookingId, 'Delivered')
+                                            .then((value) => {
+                                                  if (value == 400)
+                                                    {
+                                                      EasyLoading.dismiss(),
+                                                      EasyLoading.showError(
+                                                          'Failed to update status. Upload your deliverables first')
+                                                    }
+                                                  else
+                                                    {
+                                                      setState(() {
+                                                        widget
+                                                                .booking!
+                                                                .bookingStatus
+                                                                ?.name =
+                                                            'Delivered';
+                                                      }),
+                                                      EasyLoading.dismiss(),
+                                                    }
+                                                })
                                       });
                             }),
                       ],

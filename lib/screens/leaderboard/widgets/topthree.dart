@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/models/topten.dart';
 
 class TopThreeLeaderBoard extends StatelessWidget {
-  TopThreeLeaderBoard({Key? key}) : super(key: key);
+  final List<Datum> topThreePhotographers;
+  TopThreeLeaderBoard({Key? key, required this.topThreePhotographers})
+      : super(key: key);
 
   // Sample data for the top three photographers
-  final List<String> topThree = ['Alif Khan', 'Barren Gurrana', 'Test User'];
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -18,7 +21,7 @@ class TopThreeLeaderBoard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Leaderboard',
+            'Top 3 Photographers',
             style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
@@ -31,7 +34,7 @@ class TopThreeLeaderBoard extends StatelessWidget {
             color: Colors.white,
           ),
           const SizedBox(height: 10),
-          for (var i = 0; i < topThree.length; i++)
+          for (var i = 0; i < topThreePhotographers.length; i++)
             Container(
               margin: const EdgeInsets.only(bottom: 8),
               decoration: BoxDecoration(
@@ -55,7 +58,7 @@ class TopThreeLeaderBoard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      topThree[i],
+                      '${topThreePhotographers[i].photographer.firstName} ${topThreePhotographers[i].photographer.lastName}',
                       style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -63,9 +66,9 @@ class TopThreeLeaderBoard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    const Text(
-                      'Doha, Qatar',
-                      style: TextStyle(
+                    Text(
+                      '${topThreePhotographers[i].photographer.homeLocation}',
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
                       ),
@@ -73,7 +76,11 @@ class TopThreeLeaderBoard extends StatelessWidget {
                   ],
                 ),
                 trailing: Text(
-                  i == 0 ? '🥇' : i == 1 ? '🥈' : '🥉',
+                  i == 0
+                      ? '🥇'
+                      : i == 1
+                          ? '🥈'
+                          : '🥉',
                   style: const TextStyle(fontSize: 24),
                 ),
                 tileColor: kAccentColor,

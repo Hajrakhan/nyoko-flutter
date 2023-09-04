@@ -71,9 +71,12 @@ class _MessagingScreenState extends State<MessagingScreen> {
               child: Row(
                 children: [
                   widget.avatar != null && widget.avatar != ''
-                      ? CircleAvatar(
-                          radius: 20,
-                          backgroundImage: NetworkImage(widget.avatar!),
+                      ? Hero(
+                          tag: 'chatImage${widget.avatar}',
+                          child: CircleAvatar(
+                            radius: 20,
+                            backgroundImage: NetworkImage(widget.avatar!),
+                          ),
                         )
                       : const Icon(
                           Icons.person,

@@ -117,7 +117,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.square_stack_fill),
+        icon: const Icon(CupertinoIcons.square_stack_3d_up_fill),
         activeColorPrimary: kHighlightColor,
         inactiveColorPrimary: kSecondaryColor,
         title: ("Packages"),
