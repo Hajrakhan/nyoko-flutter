@@ -13,7 +13,7 @@ Widget buttonCustom({
       style: ElevatedButton.styleFrom(
         backgroundColor: kSecondaryColor,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(6),
         ),
       ),
       child: Text(

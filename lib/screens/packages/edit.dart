@@ -322,33 +322,25 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                         ),
                         const SizedBox(height: 20),
                         //price Feild with trailing icon
-                        priceFeildPkg(
-                          hintText: 'Price',
-                          controller: _priceController,
-                          context: context,
-                          inputType: TextInputType.number,
-                          obscureText: false,
-                          currency: 'USD',
-                          validator: (value) {
-                            if (value.isEmpty) {
-                              return 'Please enter a price';
-                            }
-                            return null;
+                        Consumer<PackageProvider>(
+                          builder: (context, value, child) {
+                            return priceFeildPkg(
+                              hintText: 'Price per hour',
+                              controller: _priceController,
+                              inputType: TextInputType.number,
+                              obscureText: false,
+                              currency: value.currentCurrency,
+                              context: context,
+                              validator: (value) {
+                                if (value.isEmpty) {
+                                  return 'Please enter a price';
+                                }
+                                return null;
+                              },
+                            );
                           },
                         ),
-                        const SizedBox(height: 20),
-                        inputFeildCommon(
-                          hintText: 'Photos',
-                          controller: _photoController,
-                          inputType: TextInputType.text,
-                          obscureText: false,
-                          validator: (value) {
-                            if (value.isEmpty) {
-                              return 'Please enter a duration';
-                            }
-                            return null;
-                          },
-                        ),
+
                         // const SizedBox(height: 20),
                         // inputFeildCommon(
                         //   hintText: 'Avrage Duration',

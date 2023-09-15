@@ -40,34 +40,22 @@ class AccountScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              settingTile(
-                  title: 'Revenue',
-                  icon: const Icon(
-                    Icons.attach_money_outlined,
-                    color: Colors.white,
-                  ),
-                  onTap: () {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: const RevenueScreen(), withNavBar: true);
-                  }),
-              const Divider(
-                color: Colors.white,
-                thickness: 1,
-              ),
-              settingTile(
-                  title: 'Payment Methods',
-                  icon: const Icon(
-                    Icons.payment_outlined,
-                    color: Colors.white,
-                  ),
-                  onTap: () {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: const PaymentsScreen(), withNavBar: true);
-                  }),
-              const Divider(
-                color: Colors.white,
-                thickness: 1,
-              ),
+              if (isPhotographer)
+                settingTile(
+                    title: 'Revenue',
+                    icon: const Icon(
+                      Icons.attach_money_outlined,
+                      color: Colors.white,
+                    ),
+                    onTap: () {
+                      PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: const RevenueScreen(), withNavBar: true);
+                    }),
+              if (isPhotographer)
+                const Divider(
+                  color: Colors.white,
+                  thickness: 1,
+                ),
               settingTile(
                   title: 'Change Email',
                   icon: const Icon(
@@ -125,7 +113,7 @@ class AccountScreen extends StatelessWidget {
                 thickness: 1,
               ),
               settingTile(
-                  title: 'Delete Account',
+                  title: 'Deactivate Account',
                   icon: const Icon(
                     Icons.delete_outline,
                     color: Colors.white,

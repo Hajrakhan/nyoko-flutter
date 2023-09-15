@@ -8,6 +8,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/checklist.dart';
 import 'package:nyoko/screens/leaderboard/leaderboard.dart';
+import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/rank.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -226,42 +227,48 @@ Widget topGridDesktop() {
             ),
             child: Consumer<PackageProvider>(
                 builder: (context, PackageProvider packages, child) {
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  const Text('Packages',
-                      style: TextStyle(
+              return GestureDetector(
+                onTap: () {
+                  PersistentNavBarNavigator.pushNewScreen(context,
+                      screen: const PackagesScreen(), withNavBar: true);
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    const Text('Packages',
+                        style: TextStyle(
+                            color: kSecondaryColor,
+                            fontFamily: kFontFamily,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14)),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    const Icon(
+                      CupertinoIcons.square_stack_3d_up_fill,
+                      color: kSecondaryColor,
+                      size: 32,
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Text(
+                      packages.packages.length.toString(),
+                      style: const TextStyle(
                           color: kSecondaryColor,
                           fontFamily: kFontFamily,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14)),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  const Icon(
-                    CupertinoIcons.square_stack_3d_up_fill,
-                    color: kSecondaryColor,
-                    size: 32,
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  Text(
-                    packages.packages.length.toString(),
-                    style: const TextStyle(
-                        color: kSecondaryColor,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12),
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                ],
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12),
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                  ],
+                ),
               );
             })),
       ),

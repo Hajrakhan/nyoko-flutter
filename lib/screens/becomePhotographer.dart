@@ -54,6 +54,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 Center(
                   child: Text(
                     'This may take a while depending on your internet connection.',
+                    textAlign: TextAlign.center,
                     style: TextStyle(
                       color: kSecondaryColor,
                       fontSize: 15,

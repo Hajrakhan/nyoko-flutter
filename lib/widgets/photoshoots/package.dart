@@ -92,6 +92,7 @@ Widget packageCard({
                   flex: 3,
                   child: Text(
                     price,
+                    textAlign: TextAlign.end,
                     style: const TextStyle(
                         color: kSecondaryColor,
                         fontSize: 16,

@@ -202,7 +202,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 ),
                 child: Text(
                     '\t\t'
-                    '${pageData.about ?? 'No disciption provided by the client'}',
+                    '${pageData.about ?? 'No description provided by the client'}',
                     style: const TextStyle(
                       fontFamily: kFontFamily,
                       fontSize: 16,
@@ -604,7 +604,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
-                        'package: ',
+                        'Package: ',
                         style: TextStyle(
                           fontFamily: kFontFamily,
                           color: kSecondaryColor,

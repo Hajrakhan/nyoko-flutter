@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/currency.dart';
+import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
@@ -139,6 +140,9 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                                     .updateCurrency(selectedValue!)
                                     .then((value) {
                                   if (value == 200) {
+                                    Provider.of<PackageProvider>(context,
+                                            listen: false)
+                                        .setcurrentCurrency(selectedValue!);
                                     EasyLoading.showSuccess('Currency Updated');
                                   } else {
                                     EasyLoading.showError(

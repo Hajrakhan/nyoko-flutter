@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
@@ -6,11 +7,25 @@ import 'package:nyoko/models/packages.dart';
 class PackageProvider with ChangeNotifier {
   List<PackageModel> _packages = [];
   bool getIsLoading = false;
+  String _currntCurrency = 'USD';
+  get currentCurrency => _currntCurrency;
+  setcurrentCurrency(String value) {
+    _currntCurrency = value;
+    notifyListeners();
+  }
+
   List<PackageModel> get packages => _packages;
   get isloading => getIsLoading;
   set packages(List<PackageModel> value) {
     _packages = value;
-    notifyListeners();
+  }
+
+  //on create
+  PackageProvider() {
+    LocalStorage storage = LocalStorage('nyoko');
+    if (storage.getItem('currency') != null) {
+      _currntCurrency = storage.getItem('currency');
+    }
   }
 
   Future<void> getPackages() async {
@@ -55,5 +70,11 @@ class PackageProvider with ChangeNotifier {
         });
 
     return response;
+  }
+
+  //update bookingitem location
+  Future<int> updateBookingItemLocation(
+      int locationId, int bookingItemId) async {
+    return await Bookings().updateLocation(locationId, bookingItemId);
   }
 }

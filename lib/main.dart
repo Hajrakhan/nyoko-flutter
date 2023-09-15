@@ -73,8 +73,8 @@ void callbackDispatcher() {
   });
 }
 
-final DarwinInitializationSettings initializationSettingsDarwin =
-    const DarwinInitializationSettings(notificationCategories: [
+const DarwinInitializationSettings initializationSettingsDarwin =
+    DarwinInitializationSettings(notificationCategories: [
   DarwinNotificationCategory(
     "MESSAGE_CATEGORY",
     options: <DarwinNotificationCategoryOption>{

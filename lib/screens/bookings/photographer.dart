@@ -23,6 +23,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:time_range_picker/time_range_picker.dart';
 
 // ignore: must_be_immutable
 class PhotographerProfile extends StatefulWidget {
@@ -445,54 +446,107 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           initialDate: DateTime.now(),
                           firstDate: DateTime.now(),
                           lastDate: DateTime(2050),
+                          initialEntryMode: DatePickerEntryMode.calendar,
                           //avoid selecting past dates
                         ).then((value) {
+                          if (value == null) {
+                            debugPrint('null');
+                            return;
+                          }
+                          debugPrint(value.toString());
                           setState(() {
-                            startDateTime = value ?? DateTime.now();
+                            startDateTime = value;
                           });
                         }).then((value) => {
-                              showDialog(
+                              showTimeRangePicker(
                                 context: context,
-                                builder: (context) {
-                                  return AlertDialog(
-                                    backgroundColor: kPrimaryColor,
-                                    title: const Text('Select Time Range'),
-                                    content: SizedBox(
-                                      height: 200,
-                                      child: TimeRangePickCustom(
-                                        selectedDate: startDateTime,
-                                        busyHours: [
-                                          DateTime(
-                                              startDateTime.year,
-                                              startDateTime.month,
-                                              startDateTime.day,
-                                              12,
-                                              0),
-                                        ],
-                                        onDateRangeSelected: (start, end) {
-                                          setState(() {
-                                            startDateTime = start
-                                                .subtract(Duration(hours: 1));
-                                            endDateTime = end
-                                                .subtract(Duration(hours: 1));
-                                          });
-                                        },
-                                      ),
-                                    ),
-                                    actions: [
-                                      TextButton(
-                                        onPressed: () {
-                                          Navigator.pop(context);
-                                        },
-                                        child: const Text(
-                                          'Confirm',
-                                          style: TextStyle(
-                                            color: kAccentColor,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  );
+                                interval: const Duration(hours: 1),
+                                minDuration: const Duration(hours: 2),
+                                maxDuration: const Duration(hours: 23),
+                                paintingStyle: PaintingStyle.values[1],
+                                strokeWidth: 5,
+                                start: startDateTime.day == DateTime.now().day
+                                    ? TimeOfDay(
+                                        hour: startDateTime.hour + 1, minute: 0)
+                                    : const TimeOfDay(hour: 0, minute: 0),
+                                end: startDateTime.day == DateTime.now().day
+                                    ? TimeOfDay(
+                                        hour: startDateTime.hour + 3, minute: 0)
+                                    : const TimeOfDay(hour: 2, minute: 0),
+                                use24HourFormat: false,
+                                disabledColor: Colors.red.shade300,
+                                disabledTime: startDateTime.day ==
+                                        DateTime.now().day
+                                    ? TimeRange(
+                                        startTime:
+                                            const TimeOfDay(hour: 0, minute: 0),
+                                        endTime: TimeOfDay.now().replacing(
+                                            hour: TimeOfDay.now().hour + 1))
+                                    : null,
+                                fromText: 'Start',
+                                toText: 'End',
+                                backgroundColor: Colors.grey,
+                                strokeColor: kBackgroundColor,
+                                snap: true,
+                                clockRotation: 180.00,
+                                labelStyle: const TextStyle(
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                labels: [
+                                  ClockLabel.fromTime(
+                                    time: const TimeOfDay(hour: 0, minute: 0),
+                                    text: '12 am',
+                                  ),
+                                  ClockLabel.fromTime(
+                                    time: const TimeOfDay(hour: 3, minute: 0),
+                                    text: '3 am',
+                                  ),
+                                  ClockLabel.fromTime(
+                                    time: const TimeOfDay(hour: 6, minute: 0),
+                                    text: '6 am',
+                                  ),
+                                  ClockLabel.fromTime(
+                                    time: const TimeOfDay(hour: 9, minute: 0),
+                                    text: '9 am',
+                                  ),
+                                  ClockLabel.fromTime(
+                                    time: const TimeOfDay(hour: 12, minute: 0),
+                                    text: '12 pm',
+                                  ),
+                                  ClockLabel.fromTime(
+                                    time: const TimeOfDay(hour: 15, minute: 0),
+                                    text: '3 pm',
+                                  ),
+                                  ClockLabel.fromTime(
+                                    time: const TimeOfDay(hour: 18, minute: 0),
+                                    text: '6 pm',
+                                  ),
+                                  ClockLabel.fromTime(
+                                    time: const TimeOfDay(hour: 21, minute: 0),
+                                    text: '9 pm',
+                                  ),
+                                ],
+                                handlerColor: kAccentColor,
+                                onStartChange: (value) {
+                                  setState(() {
+                                    startDateTime = DateTime(
+                                        startDateTime.year,
+                                        startDateTime.month,
+                                        startDateTime.day,
+                                        value.hour,
+                                        value.minute);
+                                  });
+                                },
+                                onEndChange: (value) {
+                                  setState(() {
+                                    endDateTime = DateTime(
+                                        startDateTime.year,
+                                        startDateTime.month,
+                                        startDateTime.day,
+                                        value.hour,
+                                        value.minute);
+                                  });
                                 },
                               )
                             })

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/signup.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -294,7 +295,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   height: 20,
                 ),
                 Text(
-                  'Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.',
+                  'Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Username cannot be less than 8 and greater than 20 characters.',
                   style: TextStyle(
                     color: Colors.grey,
                     fontSize: 12,
@@ -365,12 +366,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         },
                       ),
                 const SizedBox(
-                  height: 10,
+                  height: 20,
                 ),
 
                 //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
                 Text(
-                  "note: Password should consist of at least 8 characters, including at least one lower case, one upper case, one numeric digit one special character.",
+                  "Note: Password should consist of at least 8 characters, including at least one lower case, one upper case, one numeric digit one special character.",
                   style: TextStyle(
                     color: Colors.grey,
                     fontSize: 12,
@@ -409,6 +410,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     : buttonCustom(
                         title: 'Sign Up',
                         onPressed: () async {
+                          EasyLoading.show(status: 'loading...');
                           loading = true;
                           setState(() {
                             isnameerror = false;
@@ -422,6 +424,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             usernameAvailability().then((value) {
                               emailAvailability().then((value) {
                                 if (!usernameavailable) {
+                                  EasyLoading.showError(
+                                      'Username already exists');
                                   setState(() {
                                     loading = false;
                                     isusernameerror = true;
@@ -429,6 +433,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     iserror = true;
                                   });
                                 } else if (!emailavailable) {
+                                  EasyLoading.showError('Email already exists');
                                   setState(() {
                                     loading = false;
                                     isemailerror = true;
@@ -451,6 +456,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                             print(value),
                                             if (value == 201)
                                               {
+                                                EasyLoading.dismiss(),
                                                 PersistentNavBarNavigator
                                                     .pushNewScreen(context,
                                                         screen: OtpVerificationScreen(
@@ -464,6 +470,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                               },
                                             if (value != 201)
                                               {
+                                                EasyLoading.dismiss(),
+                                                setState(() {
+                                                  iserror = true;
+                                                  error =
+                                                      'Something went wrong';
+                                                }),
                                                 setState(() {
                                                   iserror = true;
                                                   error =

@@ -86,29 +86,31 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
             const SizedBox(
               height: 10,
             ),
-          Container(
+          SizedBox(
             width: MediaQuery.of(context).size.width,
             // Set a fixed width for the container
             height: 300,
-            child: GridView.builder(
+            child: ListView(
               shrinkWrap: true,
-              padding: const EdgeInsets.all(4),
-              semanticChildCount: 24,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-                mainAxisSpacing: 4,
-                crossAxisSpacing: 4,
-              ),
-              itemBuilder: (context, index) {
-                final now = DateTime.now();
-                final time = DateTime(
-                  now.year,
-                  now.month,
-                  now.day,
-                  index,
-                );
-                return _buildChip(time);
-              },
+              children: [
+                Wrap(
+                  spacing: 4,
+                  runSpacing: 4,
+                  children: List.generate(24, (index) {
+                    final now = DateTime.now();
+                    final time = DateTime(
+                      now.year,
+                      now.month,
+                      now.day,
+                      index,
+                    );
+                    return FittedBox(
+                      fit: BoxFit.scaleDown, // This scales the content to fit
+                      child: _buildChip(time),
+                    );
+                  }),
+                ),
+              ],
             ),
           ),
         ],

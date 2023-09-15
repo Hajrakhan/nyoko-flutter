@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/contactus.dart';
 import 'package:nyoko/providers/common_p.dart';
@@ -174,6 +175,7 @@ class _ContactUsState extends State<ContactUs> {
                                       ),
                                     );
                                   } else {
+                                    EasyLoading.show(status: 'Submitting...');
                                     ContactUsModel contactUsModel =
                                         ContactUsModel(
                                       name:
@@ -186,6 +188,7 @@ class _ContactUsState extends State<ContactUs> {
                                             listen: false)
                                         .contactUs(contactUsModel)
                                         .then((value) => {
+                                              EasyLoading.dismiss(),
                                               Navigator.push(
                                                   context,
                                                   MaterialPageRoute(
@@ -195,7 +198,7 @@ class _ContactUsState extends State<ContactUs> {
                                                                 title:
                                                                     'Thank you',
                                                                 message:
-                                                                    'Your message has been sent successfully our team will review it and get back to you as soon as possible.',
+                                                                    'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
                                                                 button: 'Home',
                                                                 route:
                                                                     const HomeScreen()),

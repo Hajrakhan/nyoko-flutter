@@ -47,6 +47,9 @@ class _RevenueScreenState extends State<RevenueScreen> {
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.done &&
                       snapshot.hasData) {
+                    if (snapshot.data!.isEmpty) {
+                      return withdrawCard(context, 0);
+                    }
                     return withdrawCard(
                         context,
                         int.parse(snapshot.data!
@@ -109,6 +112,35 @@ class _RevenueScreenState extends State<RevenueScreen> {
                 child: FutureBuilder(
                     future: transactions,
                     builder: (context, snapshot) {
+                      if (snapshot.data!.isEmpty) {
+                        return Container(
+                          height: 300,
+                          width: MediaQuery.of(context).size.width,
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: const Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              //No Transactions
+                              Text(
+                                'No Transactions',
+                                style: TextStyle(
+                                  color: kSecondaryColor,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                  fontFamily: kFontFamily,
+                                ),
+                              ),
+
+                              SizedBox(
+                                height: 10,
+                              ),
+
+                              //No Transactions
+                            ],
+                          ),
+                        );
+                      }
                       if (snapshot.hasData) {
                         return ListView.builder(
                           shrinkWrap: true,
@@ -204,6 +236,8 @@ class _RevenueScreenState extends State<RevenueScreen> {
                           },
                         );
                       }
+                      //if we have no data
+
                       return Container(
                         height: 300,
                         width: MediaQuery.of(context).size.width,

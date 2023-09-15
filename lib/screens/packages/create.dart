@@ -84,6 +84,16 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    //update currency
+    LocalStorage storage = LocalStorage('nyoko');
+    _currency = storage.getItem('currency');
+    //get current location
+  }
+  //on come back from the next screen
+
+  @override
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
@@ -341,18 +351,22 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                 ),
                                 const SizedBox(height: 20),
                                 //price Feild with trailing icon
-                                priceFeildPkg(
-                                  hintText: 'Price per hour',
-                                  controller: _priceController,
-                                  inputType: TextInputType.number,
-                                  obscureText: false,
-                                  currency: _currency,
-                                  context: context,
-                                  validator: (value) {
-                                    if (value.isEmpty) {
-                                      return 'Please enter a price';
-                                    }
-                                    return null;
+                                Consumer<PackageProvider>(
+                                  builder: (context, value, child) {
+                                    return priceFeildPkg(
+                                      hintText: 'Price per hour',
+                                      controller: _priceController,
+                                      inputType: TextInputType.number,
+                                      obscureText: false,
+                                      currency: value.currentCurrency,
+                                      context: context,
+                                      validator: (value) {
+                                        if (value.isEmpty) {
+                                          return 'Please enter a price';
+                                        }
+                                        return null;
+                                      },
+                                    );
                                   },
                                 ),
                                 const SizedBox(height: 20),

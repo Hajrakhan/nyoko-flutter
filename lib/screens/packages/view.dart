@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
+import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
@@ -356,9 +358,7 @@ class _ViewPackageState extends State<ViewPackage> {
                                                 );
                                               },
                                               onSuggestionSelected:
-                                                  (suggestion) async {
-                                                await suggestion;
-
+                                                  (suggestion) {
                                                 LocationsModel location =
                                                     LocationsModel(
                                                   name: suggestion.primaryText,
@@ -384,8 +384,18 @@ class _ViewPackageState extends State<ViewPackage> {
                                                         listen: false)
                                                     .addLocation(location)
                                                     .then((value) {
-                                                  setState(() {});
+                                                  setState(() {
+                                                    widget.package.location![0]
+                                                            .address =
+                                                        value.address;
+
+                                                    Bookings().updateLocation(
+                                                        value.id!,
+                                                        widget.package
+                                                            .bookingItem!.id!);
+                                                  });
                                                 });
+                                                Navigator.pop(context);
                                               },
                                             ),
                                             const SizedBox(
