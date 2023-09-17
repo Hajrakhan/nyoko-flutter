@@ -80,7 +80,8 @@ class _EditProfileState extends State<EditProfile> {
               //if snapshot.data!.birthDate is less than 18 years old then empty the dobController
               if (snapshot.data!.dateBirth
                   .isAfter(DateTime.now().subtract(const Duration(days: 18)))) {
-                dobController.text = '';
+                dobController.text =
+                    '${snapshot.data!.dateBirth.day} ${monthName(snapshot.data!.dateBirth.month)} ${snapshot.data!.dateBirth.year}';
               }
 
               return Column(
@@ -243,6 +244,7 @@ class _EditProfileState extends State<EditProfile> {
                             ),
                             //dob
                             GestureDetector(
+                              // Inside the GestureDetector for Date of Birth
                               onTap: () async {
                                 final DateTime? picked = await showDatePicker(
                                   context: context,
@@ -251,11 +253,26 @@ class _EditProfileState extends State<EditProfile> {
                                   lastDate: DateTime(2101),
                                 );
                                 if (picked != null) {
-                                  dobController.text =
-                                      '${picked.day} ${monthName(picked.month)} ${picked.year}';
-                                  selectedDate = picked;
+                                  setState(() {
+                                    dobController.text =
+                                        '${picked.day} ${monthName(picked.month)} ${picked.year}';
+                                    selectedDate = picked;
+                                    // Update the other controllers here with values from snapshot.data
+                                    firstName.text = snapshot.data!.firstName;
+                                    lastName.text = snapshot.data!.lastName;
+                                    gender.text = snapshot.data!.gender;
+                                    homeAdress.text =
+                                        snapshot.data!.homeLocation;
+                                    phoneController.text = snapshot.data!.phone;
+                                    languageController.text =
+                                        snapshot.data!.languages;
+                                    bioController.text = snapshot.data!.about;
+                                    cameraController.text =
+                                        snapshot.data!.camera;
+                                  });
                                 }
                               },
+
                               child: inputFeild(
                                 hintText: 'Date of Birth',
                                 controller: dobController,

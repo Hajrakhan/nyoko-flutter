@@ -92,6 +92,7 @@ class NotificationProvider with ChangeNotifier {
         //refresh notifications
         getNotifications();
       }
+      notifyListeners();
       //show notification
     });
   }

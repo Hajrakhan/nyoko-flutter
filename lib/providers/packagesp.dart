@@ -9,13 +9,13 @@ class PackageProvider with ChangeNotifier {
   bool getIsLoading = false;
   String _currntCurrency = 'USD';
   get currentCurrency => _currntCurrency;
+  get isloading => getIsLoading;
   setcurrentCurrency(String value) {
     _currntCurrency = value;
     notifyListeners();
   }
 
   List<PackageModel> get packages => _packages;
-  get isloading => getIsLoading;
   set packages(List<PackageModel> value) {
     _packages = value;
   }
@@ -31,6 +31,7 @@ class PackageProvider with ChangeNotifier {
   Future<void> getPackages() async {
     getIsLoading = true;
     packages = await Bookings().getMyPackages();
+    notifyListeners();
     getIsLoading = false;
   }
 

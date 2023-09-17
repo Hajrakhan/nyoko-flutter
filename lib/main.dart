@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -156,6 +157,11 @@ class MyApp extends StatelessWidget {
           useMaterial3: false,
           visualDensity: VisualDensity.adaptivePlatformDensity,
           primaryColor: kPrimaryColor,
+          cupertinoOverrideTheme: NoDefaultCupertinoThemeData(
+            brightness: Brightness.dark,
+            scaffoldBackgroundColor: kPrimaryColor,
+          ),
+          dialogBackgroundColor: kPrimaryColor,
           timePickerTheme: TimePickerThemeData(
             backgroundColor: kPrimaryColor,
             dialHandColor: kPrimaryColor,

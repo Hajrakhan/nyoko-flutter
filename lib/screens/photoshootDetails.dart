@@ -177,6 +177,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
               bookingCard(
                 averageRating,
                 totalReviews,
+                isPhotographer,
               ),
               const SizedBox(height: 10),
               const Text('Photoshoot Details',
@@ -440,7 +441,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     );
   }
 
-  Container bookingCard(double avrage, int totalReviews) {
+  Container bookingCard(double avrage, int totalReviews, bool isPhotographer) {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -463,7 +464,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 CircleAvatar(
                   radius: 50,
                   backgroundImage: CachedNetworkImageProvider(
-                    '${pageData.user?.profilePhoto}',
+                    isPhotographer
+                        ? '${pageData.user?.profilePhoto}'
+                        : '${pageData.photographer?.profilePhoto}',
                   ),
                 ),
                 const SizedBox(width: 20),
@@ -474,7 +477,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${pageData.user?.firstName} ${pageData.user?.lastName}',
+                        isPhotographer
+                            ? '${pageData.user?.firstName} ${pageData.user?.lastName}'
+                            : '${pageData.photographer?.firstName} ${pageData.photographer?.lastName}',
                         style: const TextStyle(
                           fontSize: 20,
                           fontFamily: kFontFamily,
@@ -491,7 +496,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           Flexible(
                             fit: FlexFit.loose,
                             child: Text(
-                              '${pageData.location?[0].address}',
+                              isPhotographer
+                                  ? '${pageData.user?.homeLocation}'
+                                  : '${pageData.photographer?.homeLocation}',
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontFamily: kFontFamily,
