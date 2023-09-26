@@ -122,6 +122,13 @@ class _ViewPackageState extends State<ViewPackage> {
                                                       .package
                                                       .bookingItem!
                                                       .id!);
+                                              //remove that from list
+                                              Provider.of<PackageProvider>(
+                                                      context,
+                                                      listen: false)
+                                                  .removePackage(
+                                                      widget.package);
+
                                               Navigator.pop(context);
                                             },
                                           ),

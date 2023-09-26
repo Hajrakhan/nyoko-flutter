@@ -11,7 +11,7 @@ import 'package:shimmer/shimmer.dart';
 
 class RevenueScreen extends StatefulWidget {
   static const routeName = '/revenue';
-  const RevenueScreen({super.key});
+  const RevenueScreen({Key? key}) : super(key: key);
 
   @override
   State<RevenueScreen> createState() => _RevenueScreenState();
@@ -19,12 +19,16 @@ class RevenueScreen extends StatefulWidget {
 
 class _RevenueScreenState extends State<RevenueScreen> {
   int currentIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
-    Future<List<Transaction>> transactions =
-        Provider.of<ProfileP>(context, listen: false).getTransactions();
 
     return Scaffold(
       appBar: AppBar(
@@ -40,21 +44,20 @@ class _RevenueScreenState extends State<RevenueScreen> {
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
-              // topGridIcome(),
-              // const SizedBox(height: 20),
-              FutureBuilder(
-                future: transactions,
+              FutureBuilder<List<Transaction>>(
+                future: Provider.of<ProfileP>(context).getTransactions(),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.done &&
                       snapshot.hasData) {
+                    int totalAmount = snapshot.data!
+                        .map((e) => double.tryParse(e.amount) ?? 0.0)
+                        .reduce((value, element) => value + element)
+                        .toInt();
+
                     if (snapshot.data!.isEmpty) {
                       return withdrawCard(context, 0);
                     }
-                    return withdrawCard(
-                        context,
-                        int.parse(snapshot.data!
-                            .map((e) => e.amount)
-                            .reduce((value, element) => value + element)));
+                    return withdrawCard(context, totalAmount);
                   }
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Shimmer.fromColors(
@@ -109,8 +112,8 @@ class _RevenueScreenState extends State<RevenueScreen> {
                   color: kPrimaryColor,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: FutureBuilder(
-                    future: transactions,
+                child: FutureBuilder<List<Transaction>>(
+                    future: Provider.of<ProfileP>(context).getTransactions(),
                     builder: (context, snapshot) {
                       if (snapshot.data!.isEmpty) {
                         return Container(
@@ -145,7 +148,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                         return ListView.builder(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          itemCount: 30,
+                          itemCount: snapshot.data!.length,
                           itemBuilder: (context, index) {
                             return Container(
                               padding: const EdgeInsets.symmetric(vertical: 10),

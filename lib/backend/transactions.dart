@@ -21,7 +21,6 @@ class TransactionsBe {
         .map((e) => Transaction.fromMap(e as Map<String, dynamic>))
         .toList();
     transactions.sort((a, b) => b.id!.compareTo(a.id!));
-    debugPrint(transactions.toString());
     return transactions;
   }
 }

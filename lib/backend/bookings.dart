@@ -159,9 +159,12 @@ class Bookings {
   // Update booking item by id
   Future<int> updateBookingItem(UpdateBookingItem bookingItem) async {
     // Make a put request to update booking item on server
-    final response = await ApiWrapper.put('/booking/bookingItem/',
-        body: bookingItem.toMap(), isauthenticated: true);
-    debugPrint(utf8.decode(response.bodyBytes));
+    final response = await ApiWrapper.updatePackageWithMultipart(
+        '/booking/bookingItem/',
+        body: bookingItem.toMap(),
+        isauthenticated: true);
+    // Decode the response body to a string
+    debugPrint(response.reasonPhrase);
     return response.statusCode;
   }
 

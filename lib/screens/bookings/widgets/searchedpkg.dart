@@ -29,9 +29,9 @@ class SearchedPackage extends StatelessWidget {
         );
       },
       child: Container(
-        height: 230,
-        margin: const EdgeInsets.only(bottom: 20),
-        width: MediaQuery.of(context).size.width,
+        height: 300,
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        width: MediaQuery.of(context).size.width - 40,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
           image: DecorationImage(
@@ -59,27 +59,7 @@ class SearchedPackage extends StatelessWidget {
           child: Stack(
             children: [
               // top right corner for three dots and favourite
-              const Positioned(
-                top: 20,
-                right: 20,
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.favorite_border,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    Icon(
-                      Icons.more_vert,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                  ],
-                ),
-              ),
+
               Positioned(
                 bottom: 20,
                 left: 20,

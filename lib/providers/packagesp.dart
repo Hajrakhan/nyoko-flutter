@@ -15,6 +15,12 @@ class PackageProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  //remove a package from the list
+  void removePackage(PackageModel package) {
+    packages.remove(package);
+    notifyListeners();
+  }
+
   List<PackageModel> get packages => _packages;
   set packages(List<PackageModel> value) {
     _packages = value;
@@ -56,6 +62,10 @@ class PackageProvider with ChangeNotifier {
 
   //update a package
   Future<int> updateBookingItem(UpdateBookingItem package) async {
+    //if cover image is a url set it to null
+    if (package.coverImage.startsWith('http') ?? false) {
+      package.coverImage = '';
+    }
     var response = await Bookings().updateBookingItem(package);
     return response;
   }

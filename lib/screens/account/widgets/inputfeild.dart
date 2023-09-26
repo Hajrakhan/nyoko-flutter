@@ -7,6 +7,7 @@ Widget inputFeildSettings({
   String? errorText,
   int? maxLines,
   bool? enabled,
+  Widget? suffixIcon,
   required TextEditingController controller,
   required TextInputType inputType,
   required bool obscureText,
@@ -28,6 +29,7 @@ Widget inputFeildSettings({
     decoration: InputDecoration(
       //background color of the text field
       fillColor: kInputFieldColor,
+      suffixIcon: suffixIcon,
       filled: true,
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),

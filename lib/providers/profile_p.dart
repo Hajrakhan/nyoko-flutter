@@ -136,6 +136,14 @@ class ProfileP with ChangeNotifier {
     return status;
   }
 
+  //update username
+  Future updateUsername(String username, String pass) async {
+    dynamic status = await Profile.updateUsername(username, pass);
+    LocalStorage storage = LocalStorage('nyoko');
+    storage.setItem('username', username);
+    return status;
+  }
+
   //get all transactions
   Future<List<Transaction>> getTransactions() async {
     List<Transaction> transactions = await TransactionsBe.payments();

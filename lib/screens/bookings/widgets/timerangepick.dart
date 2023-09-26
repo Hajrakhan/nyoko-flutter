@@ -72,48 +72,82 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      // Wrap with SingleChildScrollView to enable scrolling
-      child: Column(
-        children: [
-          //Error message
-          if (jumpOverBusy)
-            const Text(
-              'You cannot select a time that is already booked',
-              style: TextStyle(color: Colors.red),
-            ),
-          if (jumpOverBusy)
-            const SizedBox(
-              height: 10,
-            ),
-          SizedBox(
-            width: MediaQuery.of(context).size.width,
-            // Set a fixed width for the container
-            height: 300,
-            child: ListView(
-              shrinkWrap: true,
+    return Dialog(
+      backgroundColor: kPrimaryColor,
+      insetPadding: const EdgeInsets.all(16),
+      shadowColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: SizedBox(
+        width: MediaQuery.of(context).size.width,
+        child: ListView.builder(
+          shrinkWrap: true,
+          itemCount: 1,
+          itemBuilder: (context, index) {
+            return Column(
               children: [
-                Wrap(
-                  spacing: 4,
-                  runSpacing: 4,
-                  children: List.generate(24, (index) {
-                    final now = DateTime.now();
-                    final time = DateTime(
-                      now.year,
-                      now.month,
-                      now.day,
-                      index,
-                    );
-                    return FittedBox(
-                      fit: BoxFit.scaleDown, // This scales the content to fit
-                      child: _buildChip(time),
-                    );
-                  }),
+                const Padding(
+                  padding: EdgeInsets.all(16.0),
+                  child: Text(
+                    'Select Time',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: _buildChips(),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        child: Text('Cancel',
+                            style: TextStyle(color: Colors.white)),
+                        style: ButtonStyle(
+                          backgroundColor: MaterialStateProperty.all(
+                            Colors.black,
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 16,
+                      ),
+                      TextButton(
+                        onPressed: _start != null && _end != null
+                            ? () {
+                                widget.onDateRangeSelected(_start!, _end!);
+                                Navigator.pop(context);
+                              }
+                            : null,
+                        child: const Text('Done',
+                            style: TextStyle(color: Colors.black)),
+                        style: ButtonStyle(
+                          backgroundColor: MaterialStateProperty.all(
+                            kSecondaryColor,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
-            ),
-          ),
-        ],
+            );
+          },
+        ),
       ),
     );
   }

@@ -20,6 +20,7 @@ import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/search.dart';
+import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
 import 'package:nyoko/screens/account/change_email.dart';
@@ -125,6 +126,28 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLoading.instance
+      ..displayDuration = const Duration(milliseconds: 1000)
+      ..indicatorType = EasyLoadingIndicatorType.wave
+      ..loadingStyle = EasyLoadingStyle.dark
+      ..loadingStyle = EasyLoadingStyle.custom
+      ..maskType = EasyLoadingMaskType.custom
+      ..animationStyle = EasyLoadingAnimationStyle.scale
+      ..indicatorSize = 80.0
+      ..radius = 6.0
+      ..progressColor = kSecondaryColor
+      ..backgroundColor = Colors.transparent
+      ..textColor = kSecondaryColor
+      ..maskColor = Colors.black
+      ..userInteractions = false
+      ..progressWidth = 20.0
+      ..indicatorColor = kSecondaryColor
+      ..errorWidget = const Icon(
+        Icons.close_rounded,
+        color: Colors.red,
+        size: 100.0,
+      )
+      ..dismissOnTap = false;
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => Authentication()),
@@ -143,6 +166,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => PhotoVaultP()),
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
         ChangeNotifierProvider(create: (_) => LeaderboardProvider()),
+        ChangeNotifierProvider(create: (_) => FileUploadProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -157,7 +181,7 @@ class MyApp extends StatelessWidget {
           useMaterial3: false,
           visualDensity: VisualDensity.adaptivePlatformDensity,
           primaryColor: kPrimaryColor,
-          cupertinoOverrideTheme: NoDefaultCupertinoThemeData(
+          cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
             brightness: Brightness.dark,
             scaffoldBackgroundColor: kPrimaryColor,
           ),

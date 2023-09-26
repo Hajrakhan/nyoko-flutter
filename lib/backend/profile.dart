@@ -121,5 +121,12 @@ class Profile {
     return response.statusCode;
   }
 
-  //
+  //user/update/username/
+  //Update Username
+  static Future updateUsername(String username, String password) async {
+    final response = await ApiWrapper.post('/user/update/username/',
+        isauthenticated: true,
+        body: {'username': username, 'password': password});
+    return {'status': response.statusCode, 'message': response.body.toString()};
+  }
 }

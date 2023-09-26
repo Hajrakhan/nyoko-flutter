@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:intl/intl.dart';
@@ -52,11 +53,11 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
   Future<PhotographerFullProfile> photographerFUllProfile =
       Future.value(PhotographerFullProfile());
 
+  // ignore: prefer_typing_uninitialized_variables
   var _selectedPkg;
   var time = '12:00';
   //only date
   var date = DateTime.now().toString().substring(0, 10);
-  final String _startingAt = '0';
   String reviewdata = '0.0 (0 reviews)';
 
   @override
@@ -450,148 +451,48 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           initialEntryMode: DatePickerEntryMode.calendar,
                           //avoid selecting past dates
                         ).then((value) {
-                          if (value == null) {
-                            debugPrint('null');
-                            return;
-                          }
-                          debugPrint(value.toString());
                           setState(() {
-                            startDateTime = value;
+                            startDateTime = value!;
                           });
                         }).then((value) => {
                               //show cupertino dialog
                               showDialog(
-                                  barrierDismissible: false,
+                                  useSafeArea: true,
                                   context: context,
-                                  barrierColor: Color.fromARGB(255, 69, 69, 69)
-                                      .withOpacity(0.3),
+                                  barrierColor: Colors.black.withOpacity(0.9),
                                   builder: (context) {
-                                    return Padding(
-                                      padding: const EdgeInsets.all(20.0),
-                                      child: TimeRangePicker(
-                                        selectedColor: kSecondaryColor,
-                                        padding: 50,
-                                        ticksColor: Colors.white,
-                                        interval: const Duration(hours: 1),
-                                        minDuration: const Duration(hours: 2),
-                                        maxDuration: const Duration(hours: 23),
-                                        paintingStyle: PaintingStyle.values[1],
-                                        strokeWidth: 15,
-                                        backgroundWidget: Container(
-                                          width: double.infinity,
-                                          height: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              0.4,
-                                          decoration: BoxDecoration(
-                                            color: Colors.black
-                                                .withOpacity(0.7)
-                                                .withAlpha(200),
-                                            borderRadius: BorderRadius.all(
-                                                Radius.circular(20)),
-                                          ),
-                                        ),
-                                        start: startDateTime.day ==
-                                                DateTime.now().day
-                                            ? TimeOfDay(
-                                                hour: DateTime.now().hour + 1,
-                                                minute: 0)
-                                            : const TimeOfDay(
-                                                hour: 0, minute: 0),
-                                        end: startDateTime.day ==
-                                                DateTime.now().day
-                                            ? TimeOfDay(
-                                                hour: DateTime.now().hour + 6,
-                                                minute: 0)
-                                            : const TimeOfDay(
-                                                hour: 2, minute: 0),
-                                        use24HourFormat: false,
-                                        disabledColor: Colors.red.shade300,
-                                        disabledTime: startDateTime.day ==
-                                                DateTime.now().day
-                                            ? TimeRange(
-                                                startTime: const TimeOfDay(
-                                                    hour: 0, minute: 0),
-                                                endTime: TimeOfDay.now()
-                                                    .replacing(
-                                                        hour: TimeOfDay.now()
-                                                                .hour +
-                                                            1))
-                                            : null,
-                                        fromText: 'Start',
-                                        toText: 'End',
-                                        backgroundColor: Colors.grey,
-                                        strokeColor: kSecondaryColor,
-                                        snap: false,
-                                        clockRotation: 180.00,
-                                        labelStyle: const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                        labels: [
-                                          ClockLabel.fromTime(
-                                            time: const TimeOfDay(
-                                                hour: 0, minute: 0),
-                                            text: '12 am',
-                                          ),
-                                          ClockLabel.fromTime(
-                                            time: const TimeOfDay(
-                                                hour: 3, minute: 0),
-                                            text: '3 am',
-                                          ),
-                                          ClockLabel.fromTime(
-                                            time: const TimeOfDay(
-                                                hour: 6, minute: 0),
-                                            text: '6 am',
-                                          ),
-                                          ClockLabel.fromTime(
-                                            time: const TimeOfDay(
-                                                hour: 9, minute: 0),
-                                            text: '9 am',
-                                          ),
-                                          ClockLabel.fromTime(
-                                            time: const TimeOfDay(
-                                                hour: 12, minute: 0),
-                                            text: '12 pm',
-                                          ),
-                                          ClockLabel.fromTime(
-                                            time: const TimeOfDay(
-                                                hour: 15, minute: 0),
-                                            text: '3 pm',
-                                          ),
-                                          ClockLabel.fromTime(
-                                            time: const TimeOfDay(
-                                                hour: 18, minute: 0),
-                                            text: '6 pm',
-                                          ),
-                                          ClockLabel.fromTime(
-                                            time: const TimeOfDay(
-                                                hour: 21, minute: 0),
-                                            text: '9 pm',
-                                          ),
-                                        ],
-                                        handlerColor: kSecondaryColor,
-                                        onStartChange: (value) {
-                                          setState(() {
-                                            startDateTime = DateTime(
+                                    return TimeRangePickCustom(
+                                      busyHours: [
+                                        //if start date is today, then do not show the hours that have passed
+                                        if (startDateTime.day ==
+                                            DateTime.now().day)
+                                          ...List.generate(DateTime.now().hour,
+                                              (index) {
+                                            return DateTime(
+                                                startDateTime.year,
+                                                startDateTime.month,
+                                                startDateTime.day,
+                                                index + 1,
+                                                00);
+                                          }),
+                                      ],
+                                      selectedDate: startDateTime,
+                                      onDateRangeSelected: (start, end) {
+                                        setState(() {
+                                          startDateTime = DateTime(
                                               startDateTime.year,
                                               startDateTime.month,
                                               startDateTime.day,
-                                              value.hour - 1,
-                                            );
-                                          });
-                                        },
-                                        onEndChange: (value) {
-                                          setState(() {
-                                            endDateTime = DateTime(
+                                              start.hour - 1,
+                                              00);
+                                          endDateTime = DateTime(
                                               startDateTime.year,
                                               startDateTime.month,
                                               startDateTime.day,
-                                              value.hour - 1,
-                                            );
-                                          });
-                                        },
-                                      ),
+                                              end.hour - 1,
+                                              00);
+                                        });
+                                      },
                                     );
                                   }),
                             })

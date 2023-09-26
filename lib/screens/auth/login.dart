@@ -30,34 +30,10 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
-  bool loading = false;
-  bool isemailerr = false;
-  bool ispasserr = false;
-  bool iserr = false;
+  //form key
+  final _formKey = GlobalKey<FormState>();
   bool showPass = false;
   String error = '';
-  bool validate() {
-    if (emailController.text.isEmpty) {
-      setState(() {
-        isemailerr = true;
-      });
-      return false;
-    }
-    if (!emailController.text.contains('@')) {
-      setState(() {
-        isemailerr = true;
-      });
-      return false;
-    }
-    if (passwordController.text.isEmpty) {
-      setState(() {
-        ispasserr = true;
-      });
-      return false;
-    }
-
-    return true;
-  }
 
   @override
   void dispose() {
@@ -68,8 +44,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       body: GestureDetector(
         onTap: () {
@@ -83,206 +57,135 @@ class _LoginScreenState extends State<LoginScreen> {
 
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const SizedBox(
-                    height: 150,
-                  ),
-                  Text(
-                    'NYOKO',
-                    style: TextStyle(
-                      fontSize: 50,
-                      fontWeight: FontWeight.w800,
-                      color: kSecondaryColor,
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const SizedBox(
+                      height: 150,
                     ),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  iserr ? const SizedBox(height: 10) : const SizedBox(),
-                  iserr
-                      ? errorCustom(title: error, context: context)
-                      : const SizedBox(),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  isemailerr
-                      ? inputCustom(
-                          hint: 'Email address',
-                          controller: emailController,
-                          obscureText: false,
-                          keyboardType: TextInputType.emailAddress,
-                          errorText: 'Please enter valid email',
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              emailController.text = 'Please enter your email';
-                            }
-                            return null;
-                          },
-                        )
-                      : inputCustom(
-                          hint: 'Email address',
-                          controller: emailController,
-                          obscureText: false,
-                          keyboardType: TextInputType.emailAddress,
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              emailController.text = 'Please enter your email';
-                            }
-                            return null;
-                          },
+                    Text(
+                      'NYOKO',
+                      style: TextStyle(
+                        fontSize: 50,
+                        fontWeight: FontWeight.w800,
+                        color: kSecondaryColor,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    inputCustom(
+                      hint: 'Email address',
+                      controller: emailController,
+                      obscureText: false,
+                      keyboardType: TextInputType.emailAddress,
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter your email address';
+                        }
+                        if (!value.contains('@')) {
+                          return 'Please enter a valid email address';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    inputCustom(
+                      hint: 'Password',
+                      controller: passwordController,
+                      obscureText: showPass ? false : true,
+                      trailingIcon: GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            showPass = !showPass;
+                          });
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 10),
+                          child: Icon(
+                            showPass ? Icons.visibility : Icons.visibility_off,
+                            color: Colors.grey,
+                            size: 20,
+                          ),
                         ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  ispasserr
-                      ? inputCustom(
-                          hint: 'Password',
-                          controller: passwordController,
-                          obscureText: showPass ? false : true,
-                          trailingIcon: GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                showPass = !showPass;
-                              });
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.only(right: 10),
-                              child: Icon(
-                                showPass
-                                    ? Icons.visibility
-                                    : Icons.visibility_off,
-                                color: Colors.grey,
-                                size: 20,
-                              ),
-                            ),
-                          ),
-                          keyboardType: TextInputType.visiblePassword,
-                          errorText: 'Please enter your password',
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              passwordController.text =
-                                  'Please enter your password';
-                            }
-                            return null;
-                          },
-                        )
-                      : inputCustom(
-                          hint: 'Password',
-                          controller: passwordController,
-                          obscureText: showPass ? false : true,
-                          trailingIcon: GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                showPass = !showPass;
-                              });
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.only(right: 10),
-                              child: Icon(
-                                showPass
-                                    ? Icons.visibility
-                                    : Icons.visibility_off,
-                                color: Colors.grey,
-                                size: 20,
-                              ),
-                            ),
-                          ),
-                          keyboardType: TextInputType.visiblePassword,
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              passwordController.text =
-                                  'Please enter your password';
-                            }
-                            return null;
-                          },
-                        ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  loading
-                      ? Center(
-                          child: buttonCustom(
-                            title: 'Please wait...',
-                            onPressed: () {},
-                          ),
-                        )
-                      : buttonCustom(
-                          title: 'Sign In',
-                          onPressed: () {
-                            //validate the form
-                            bool valid = validate();
-                            if (!valid) {
-                              loading = false;
-                              return;
-                            }
-                            //close the keyboard
-                            FocusScope.of(context).unfocus();
-                            EasyLoading.show(status: 'Signing in...');
-                            LoginModel loginModel = LoginModel(
-                              email: emailController.text,
-                              password: passwordController.text,
-                            );
+                      ),
+                      keyboardType: TextInputType.visiblePassword,
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter your password';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    buttonCustom(
+                      title: 'Sign In',
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          //close the keyboard
+                          FocusScope.of(context).unfocus();
+                          EasyLoading.show(status: 'Signing in...');
+                          LoginModel loginModel = LoginModel(
+                            email: emailController.text,
+                            password: passwordController.text,
+                          );
 
-                            Provider.of<Authentication>(context, listen: false)
-                                .login(loginModel)
-                                .then((value) => {
-                                      if (value == 200)
-                                        {
-                                          EasyLoading.dismiss(),
-                                          RestartWidget.restartApp(context),
-                                        },
-                                      if (value == 401)
-                                        {
-                                          EasyLoading.showError(
-                                              'Invalid email or password'),
-                                          setState(() {
-                                            loading = false;
-                                            iserr = true;
-                                            error = 'Invalid email or password';
-                                          }),
-                                        },
-                                      if (value == 500)
-                                        {
-                                          EasyLoading.showError('Server error'),
-                                          setState(() {
-                                            loading = false;
-                                            iserr = true;
-                                            error = 'Server error';
-                                          }),
-                                        },
-                                    });
-                          },
-                        ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      textCustom(title: 'New member? '),
-                      linkCustom(
-                          title: 'Sign Up',
-                          onTap: () {
-                            PersistentNavBarNavigator.pushNewScreen(context,
-                                screen: const SignupInvitationCodeScreen(),
-                                withNavBar: true);
-                          }),
-                    ],
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  linkCustom(
-                    title: 'Forgot Password?',
-                    onTap: () {
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: const ForgotPassScreen(), withNavBar: true);
-                    },
-                  ),
-                ],
+                          Provider.of<Authentication>(context, listen: false)
+                              .login(loginModel)
+                              .then((value) => {
+                                    if (value == 200)
+                                      {
+                                        EasyLoading.dismiss(),
+                                        RestartWidget.restartApp(context),
+                                      },
+                                    if (value == 401)
+                                      {
+                                        EasyLoading.showError(
+                                            'Invalid email or password'),
+                                      },
+                                    if (value == 500)
+                                      {
+                                        EasyLoading.showError('Server error'),
+                                      },
+                                  });
+                        }
+                      },
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        textCustom(title: 'New member? '),
+                        linkCustom(
+                            title: 'Sign Up',
+                            onTap: () {
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: const SignupInvitationCodeScreen(),
+                                  withNavBar: true);
+                            }),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    linkCustom(
+                      title: 'Forgot Password?',
+                      onTap: () {
+                        PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: const ForgotPassScreen(), withNavBar: true);
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
