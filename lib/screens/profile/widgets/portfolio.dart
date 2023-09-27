@@ -68,20 +68,41 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                       context,
                       (() => {
                             //open the image picker
+                            // ImagePicker()
+                            //     .pickImage(source: ImageSource.gallery)
+                            //     .then((value) {
+                            //   if (value != null) {
+                            //     EasyLoading.show(status: 'Uploading...');
+                            //     Provider.of<Portfolio_P>(context, listen: false)
+                            //         .addPortfolioBe(value)
+                            //         .then((value) => {
+                            //               setState(() {
+                            //                 EasyLoading.showSuccess('Uploaded');
+                            //               }),
+                            //             });
+                            //   }
+                            // }),
                             ImagePicker()
-                                .pickImage(source: ImageSource.gallery)
+                                .pickMultiImage(
+                                    maxHeight: 1000,
+                                    maxWidth: 1000,
+                                    imageQuality: 100)
                                 .then((value) {
-                              if (value != null) {
+                              if (value.isNotEmpty) {
                                 EasyLoading.show(status: 'Uploading...');
-                                Provider.of<Portfolio_P>(context, listen: false)
-                                    .addPortfolioBe(value)
-                                    .then((value) => {
-                                          setState(() {
-                                            EasyLoading.showSuccess('Uploaded');
-                                          }),
-                                        });
+                                for (var i = 0; i < value.length; i++) {
+                                  Provider.of<Portfolio_P>(context,
+                                          listen: false)
+                                      .addPortfolioBe(value[i])
+                                      .then((value) => {
+                                            setState(() {
+                                              EasyLoading.showSuccess(
+                                                  'Uploaded');
+                                            }),
+                                          });
+                                }
                               }
-                            }),
+                            })
                           }),
                     );
                   }
