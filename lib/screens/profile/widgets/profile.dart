@@ -105,22 +105,24 @@ class ProfileShow extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        discriptionP(title: profileUrl),
-                        const SizedBox(
-                          width: 10,
+                        Flexible(
+                          child: discriptionP(title: profileUrl),
                         ),
+                        const SizedBox(width: 10),
                         IconButton(
-                            onPressed: () {
-                              Clipboard.setData(
-                                  ClipboardData(text: profileUrl));
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                      content: Text('Copied to Clipboard')));
-                            },
-                            icon: Icon(
-                              Icons.copy,
-                              color: Colors.grey,
-                            ))
+                          onPressed: () {
+                            Clipboard.setData(ClipboardData(text: profileUrl));
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text('Copied to Clipboard'),
+                              ),
+                            );
+                          },
+                          icon: Icon(
+                            Icons.copy,
+                            color: Colors.grey,
+                          ),
+                        )
                       ],
                     ),
                     const SizedBox(
