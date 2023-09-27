@@ -113,12 +113,12 @@ class ProfileShow extends StatelessWidget {
                           onPressed: () {
                             Clipboard.setData(ClipboardData(text: profileUrl));
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
+                              const SnackBar(
                                 content: Text('Copied to Clipboard'),
                               ),
                             );
                           },
-                          icon: Icon(
+                          icon: const Icon(
                             Icons.copy,
                             color: Colors.grey,
                           ),
