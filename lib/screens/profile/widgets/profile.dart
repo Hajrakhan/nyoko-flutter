@@ -41,14 +41,21 @@ class ProfileShow extends StatelessWidget {
                     const SizedBox(
                       height: 20,
                     ),
-                    headingProfile(title: 'About Me', fontSize: 20),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    discriptionP(title: snapshot.data!.about),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    snapshot.data!.about == ''
+                        ? const SizedBox()
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              headingProfile(title: 'About Me', fontSize: 20),
+                              const SizedBox(
+                                height: 10,
+                              ),
+                              discriptionP(title: snapshot.data!.about),
+                              const SizedBox(
+                                height: 20,
+                              ),
+                            ],
+                          ),
                     headingProfile(title: 'Email', fontSize: 18),
                     const SizedBox(
                       height: 10,
@@ -63,42 +70,71 @@ class ProfileShow extends StatelessWidget {
                     ),
                     discriptionP(
                         title:
-                            '${snapshot.data!.dateBirth.day}  ${monthName(snapshot.data!.dateBirth.month)}  ${snapshot.data!.dateBirth.year}'),
+                            '${snapshot.data!.dateBirth.day} ${monthName(snapshot.data!.dateBirth.month)}, ${snapshot.data!.dateBirth.year}'),
                     const SizedBox(
                       height: 20,
                     ),
-                    headingProfile(title: 'Languages', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    discriptionP(title: snapshot.data!.languages),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    headingProfile(title: 'Gender', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    discriptionP(title: snapshot.data!.gender),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    headingProfile(title: 'Home Address', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    discriptionP(title: snapshot.data!.homeLocation),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    headingProfile(title: 'Phone Number', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    discriptionP(title: snapshot.data!.phone),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    snapshot.data!.languages == ''
+                        ? const SizedBox()
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              headingProfile(title: 'Languages', fontSize: 18),
+                              const SizedBox(
+                                height: 10,
+                              ),
+                              discriptionP(title: snapshot.data!.languages),
+                              const SizedBox(
+                                height: 20,
+                              ),
+                            ],
+                          ),
+                    snapshot.data!.gender == ''
+                        ? const SizedBox()
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                                headingProfile(title: 'Gender', fontSize: 18),
+                                const SizedBox(
+                                  height: 10,
+                                ),
+                                discriptionP(title: snapshot.data!.gender),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                              ]),
+                    snapshot.data?.homeLocation == ''
+                        ? const SizedBox()
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              headingProfile(
+                                  title: 'Home Address', fontSize: 18),
+                              const SizedBox(
+                                height: 10,
+                              ),
+                              discriptionP(title: snapshot.data!.homeLocation),
+                              const SizedBox(
+                                height: 20,
+                              ),
+                            ],
+                          ),
+                    snapshot.data?.phone == ''
+                        ? const SizedBox()
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              headingProfile(
+                                  title: 'Phone Number', fontSize: 18),
+                              const SizedBox(
+                                height: 10,
+                              ),
+                              discriptionP(title: snapshot.data!.phone),
+                              const SizedBox(
+                                height: 20,
+                              ),
+                            ],
+                          ),
                     headingProfile(title: 'Custom URL', fontSize: 18),
                     const SizedBox(
                       height: 10,
@@ -128,14 +164,22 @@ class ProfileShow extends StatelessWidget {
                     const SizedBox(
                       height: 20,
                     ),
-                    headingProfile(title: 'Camera Model', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    discriptionP(title: snapshot.data!.camera),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    snapshot.data?.camera == ''
+                        ? const SizedBox()
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              headingProfile(
+                                  title: 'Camera Model', fontSize: 18),
+                              const SizedBox(
+                                height: 10,
+                              ),
+                              discriptionP(title: snapshot.data!.camera),
+                              const SizedBox(
+                                height: 20,
+                              ),
+                            ],
+                          )
                   ],
                 );
               } else if (snapshot.hasError) {
