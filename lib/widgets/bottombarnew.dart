@@ -216,6 +216,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
           confineInSafeArea: true,
           backgroundColor: kPrimaryColor,
           handleAndroidBackButtonPress: true,
+          resizeToAvoidBottomInset: false,
+          bottomScreenMargin: 5,
           stateManagement: true,
           hideNavigationBarWhenKeyboardShows: true,
           decoration: const NavBarDecoration(
