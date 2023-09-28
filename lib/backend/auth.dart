@@ -36,7 +36,7 @@ class Auth {
   static Future<int> signUp(SignupModel signup) async {
     final name = signup.fullName.split(' ');
     String firstName = name[0];
-    String lastName = name[1];
+    String lastName = name.length > 1 ? name[1] : ' ';
     if (name.length > 2) {
       for (int i = 2; i < name.length; i++) {
         lastName += ' ${name[i]}';
@@ -53,6 +53,7 @@ class Auth {
         're_password': signup.password,
       },
     );
+    print(response.body);
     return response.statusCode;
   }
 
