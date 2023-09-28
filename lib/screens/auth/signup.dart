@@ -112,7 +112,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           }),
                     ],
                   ),
-
                   const SizedBox(
                     height: 20,
                   ),
@@ -124,6 +123,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     validator: (value) {
                       if (value!.isEmpty) {
                         return 'Please enter your name';
+                      }
+                      if (value.split(' ').length < 2) {
+                        return 'Please enter your full name';
                       }
                       return null;
                     },
@@ -155,8 +157,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     obscureText: false,
                     keyboardType: TextInputType.name,
                     validator: (value) {
-                      if (value!.isEmpty) {
-                        return 'Please enter your username';
+                      value = value!.trim();
+                      RegExp usernameRegex = RegExp(r'^[a-zA-Z0-9_\,.]{8,20}$');
+                      if (!usernameRegex.hasMatch(value!)) {
+                        return 'Invalid username';
                       }
                       return null;
                     },
