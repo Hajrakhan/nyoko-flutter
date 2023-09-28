@@ -63,7 +63,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     List<BookingModel> pendingRequests =
         Provider.of<BookingP>(context).pendingBookings;
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
         elevation: 0,

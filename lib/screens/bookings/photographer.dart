@@ -77,7 +77,6 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
   Widget build(BuildContext context) {
     Future<String> currency = Provider.of<UserP>(context).getCurrency();
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: Colors.transparent,

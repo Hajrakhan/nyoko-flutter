@@ -165,7 +165,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
         : 0;
     int totalReviews = reviews.length;
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
       body: SingleChildScrollView(
         child: Container(

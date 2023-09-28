@@ -37,7 +37,6 @@ class _ViewPackageState extends State<ViewPackage> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-          resizeToAvoidBottomInset: false,
           extendBodyBehindAppBar: true,
           key: _scaffoldKey,
           appBar: AppBar(

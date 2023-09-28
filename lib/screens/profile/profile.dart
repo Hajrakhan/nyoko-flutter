@@ -22,7 +22,7 @@ class ProfileScreen extends StatelessWidget {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     Provider.of<Portfolio_P>(context, listen: false).getPortfolioBe();
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      //
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
         elevation: 0,

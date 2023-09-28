@@ -27,7 +27,6 @@ class _FoldersScreenState extends State<FoldersScreen> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: const Text('Booking Manager'),
       ),

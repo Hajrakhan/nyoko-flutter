@@ -23,7 +23,6 @@ class PhotoshootScreen extends StatelessWidget {
     bool isLoggedin = Provider.of<Authentication>(context).isAuth;
     Provider.of<BookingP>(context, listen: false).getBookingsBe();
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
         elevation: 0,

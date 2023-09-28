@@ -47,7 +47,6 @@ class _MessagingScreenState extends State<MessagingScreen> {
         return true;
       },
       child: Scaffold(
-        resizeToAvoidBottomInset: false,
         appBar: AppBar(
           backgroundColor: Colors.black,
           leading: IconButton(

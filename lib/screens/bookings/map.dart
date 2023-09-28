@@ -76,7 +76,6 @@ class _MapScreenState extends State<MapScreen> {
     var width = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(),
-      resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: Column(
           children: [

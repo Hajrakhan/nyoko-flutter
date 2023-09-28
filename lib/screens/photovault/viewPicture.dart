@@ -25,7 +25,6 @@ class _ViewPictureScreenState extends State<ViewPictureScreen> {
     }
 
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: Text(filename),
       ),

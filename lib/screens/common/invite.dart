@@ -36,7 +36,6 @@ class _InviteScreenState extends State<InviteScreen> {
     var isPhotographerbar =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
         elevation: 0,

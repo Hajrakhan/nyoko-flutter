@@ -33,7 +33,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   Widget build(BuildContext context) {
     return loading
         ? const Scaffold(
-            resizeToAvoidBottomInset: false,
             body: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -65,7 +64,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
             ),
           )
         : Scaffold(
-            resizeToAvoidBottomInset: false,
             appBar: AppBar(
               title: TopBar(title: 'NYOKO', logedIn: true),
             ),
