@@ -128,34 +128,36 @@ class _LoginScreenState extends State<LoginScreen> {
                     buttonCustom(
                       title: 'Sign In',
                       onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          //close the keyboard
-                          FocusScope.of(context).unfocus();
-                          EasyLoading.show(status: 'Signing in...');
-                          LoginModel loginModel = LoginModel(
-                            email: emailController.text,
-                            password: passwordController.text,
-                          );
+                        EasyLoading.show(status: 'Signing in...');
 
-                          Provider.of<Authentication>(context, listen: false)
-                              .login(loginModel)
-                              .then((value) => {
-                                    if (value == 200)
-                                      {
-                                        EasyLoading.dismiss(),
-                                        RestartWidget.restartApp(context),
-                                      },
-                                    if (value == 401)
-                                      {
-                                        EasyLoading.showError(
-                                            'Invalid email or password'),
-                                      },
-                                    if (value == 500)
-                                      {
-                                        EasyLoading.showError('Server error'),
-                                      },
-                                  });
-                        }
+                        // if (_formKey.currentState!.validate()) {
+                        //   //close the keyboard
+                        //   FocusScope.of(context).unfocus();
+                        //   EasyLoading.show(status: 'Signing in...');
+                        //   LoginModel loginModel = LoginModel(
+                        //     email: emailController.text,
+                        //     password: passwordController.text,
+                        //   );
+
+                        //   Provider.of<Authentication>(context, listen: false)
+                        //       .login(loginModel)
+                        //       .then((value) => {
+                        //             if (value == 200)
+                        //               {
+                        //                 EasyLoading.dismiss(),
+                        //                 RestartWidget.restartApp(context),
+                        //               },
+                        //             if (value == 401)‹
+                        //               {
+                        //                 EasyLoading.showError(
+                        //                     'Invalid email or password'),
+                        //               },
+                        //             if (value == 500)
+                        //               {
+                        //                 EasyLoading.showError('Server error'),
+                        //               },
+                        //           });
+                        // }
                       },
                     ),
                     const SizedBox(
