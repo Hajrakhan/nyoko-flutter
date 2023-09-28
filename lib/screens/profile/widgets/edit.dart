@@ -41,6 +41,26 @@ class _EditProfileState extends State<EditProfile> {
 
   DateTime? selectedDate;
 
+  @override
+  void initState() {
+    widget.profile.then((profileData) {
+      setState(() {
+        firstName.text = profileData.firstName;
+        lastName.text = profileData.lastName;
+        gender.text = profileData.gender;
+        homeAdress.text = profileData.homeLocation;
+        dobController.text =
+            '${profileData.dateBirth.day} ${monthName(profileData.dateBirth.month)} ${profileData.dateBirth.year}';
+        selectedDate = profileData.dateBirth;
+        phoneController.text = profileData.phone;
+        languageController.text = profileData.languages;
+        bioController.text = profileData.about;
+        cameraController.text = profileData.camera;
+      });
+    });
+    super.initState();
+  }
+
   //FORM KEY
   final _formKey = GlobalKey<FormState>();
   @override
@@ -67,23 +87,6 @@ class _EditProfileState extends State<EditProfile> {
           future: widget.profile,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              firstName.text = snapshot.data!.firstName;
-              lastName.text = snapshot.data!.lastName;
-              gender.text = snapshot.data!.gender;
-              homeAdress.text = snapshot.data!.homeLocation;
-              dobController.text =
-                  '${snapshot.data!.dateBirth.day} ${monthName(snapshot.data!.dateBirth.month)} ${snapshot.data!.dateBirth.year}';
-              phoneController.text = snapshot.data!.phone;
-              languageController.text = snapshot.data!.languages;
-              bioController.text = snapshot.data!.about;
-              cameraController.text = snapshot.data!.camera;
-              //if snapshot.data!.birthDate is less than 18 years old then empty the dobController
-              if (snapshot.data!.dateBirth
-                  .isAfter(DateTime.now().subtract(const Duration(days: 18)))) {
-                dobController.text =
-                    '${snapshot.data!.dateBirth.day} ${monthName(snapshot.data!.dateBirth.month)} ${snapshot.data!.dateBirth.year}';
-              }
-
               return Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -258,17 +261,17 @@ class _EditProfileState extends State<EditProfile> {
                                         '${picked.day} ${monthName(picked.month)} ${picked.year}';
                                     selectedDate = picked;
                                     // Update the other controllers here with values from snapshot.data
-                                    firstName.text = snapshot.data!.firstName;
-                                    lastName.text = snapshot.data!.lastName;
-                                    gender.text = snapshot.data!.gender;
-                                    homeAdress.text =
-                                        snapshot.data!.homeLocation;
-                                    phoneController.text = snapshot.data!.phone;
-                                    languageController.text =
-                                        snapshot.data!.languages;
-                                    bioController.text = snapshot.data!.about;
-                                    cameraController.text =
-                                        snapshot.data!.camera;
+                                    // firstName.text = snapshot.data!.firstName;
+                                    // lastName.text = snapshot.data!.lastName;
+                                    // gender.text = snapshot.data!.gender;
+                                    // homeAdress.text =
+                                    //     snapshot.data!.homeLocation;
+                                    // phoneController.text = snapshot.data!.phone;
+                                    // languageController.text =
+                                    //     snapshot.data!.languages;
+                                    // bioController.text = snapshot.data!.about;
+                                    // cameraController.text =
+                                    //     snapshot.data!.camera;
                                   });
                                 }
                               },
