@@ -142,7 +142,7 @@ class MyApp extends StatelessWidget {
       ..maskColor = Colors.black.withOpacity(0.5)
       ..userInteractions = false
       ..progressWidth = 20.0
-      ..indicatorColor = Colors.white.withOpacity(0.2)
+      ..indicatorColor = Colors.white
       ..errorWidget = const Icon(
         Icons.close_rounded,
         color: Colors.red,
