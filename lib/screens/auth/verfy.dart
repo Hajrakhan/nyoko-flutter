@@ -20,6 +20,7 @@ class _VerifyAcoountScreenState extends State<VerifyAcoountScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: Text('Verify Your Email'),
       ),

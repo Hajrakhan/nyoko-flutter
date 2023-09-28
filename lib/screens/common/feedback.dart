@@ -58,6 +58,7 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
 
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
         elevation: 0,

@@ -107,6 +107,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
     bool isPhotographer =
         Provider.of<ProfileP>(context, listen: false).isVerifiedPhotographer();
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
         elevation: 0,

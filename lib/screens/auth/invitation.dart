@@ -55,6 +55,7 @@ class _SignupInvitationCodeScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: Text('Enter Invitation Code'),
       ),

@@ -58,6 +58,7 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       body: GestureDetector(
         onTap: () {
           FocusScope.of(context).unfocus();

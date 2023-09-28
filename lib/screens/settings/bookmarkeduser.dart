@@ -18,6 +18,7 @@ class _BookMarkedUserScreenState extends State<BookMarkedUserScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(title: TopBar(title: 'NYOKO', logedIn: true)),
       body: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20),

@@ -29,6 +29,7 @@ class _ChangeEmailState extends State<ChangeEmail> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isLoading = false;
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
         elevation: 0,

@@ -47,6 +47,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           )
         : Scaffold(
+            resizeToAvoidBottomInset: false,
             appBar: AppBar(
               backgroundColor: kBackgroundColor,
               elevation: 0,

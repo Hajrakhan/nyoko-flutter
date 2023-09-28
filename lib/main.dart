@@ -290,6 +290,7 @@ class MyApp extends StatelessWidget {
           builder: (context, snapshot) {
             if (snapshot.data == null) {
               return const Scaffold(
+                resizeToAvoidBottomInset: false,
                 body: Center(child: SplashScreen()),
               );
             } else {

@@ -38,6 +38,7 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
         elevation: 0,

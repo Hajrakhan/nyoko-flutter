@@ -87,6 +87,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
     return Form(
       key: _formKey,
       child: Scaffold(
+        resizeToAvoidBottomInset: false,
         appBar: AppBar(title: TopBar(title: 'NYOKO', logedIn: true)),
         body: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),

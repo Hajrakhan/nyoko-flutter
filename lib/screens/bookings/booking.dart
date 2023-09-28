@@ -44,6 +44,7 @@ class _BookingScreenState extends State<BookingScreen> {
     Future<String> currency = Provider.of<UserP>(context).getCurrency();
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(title: TopBar(title: 'NYOKO', logedIn: true)),
       body: isLoading
           ? const Center(

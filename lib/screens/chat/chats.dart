@@ -32,6 +32,7 @@ class NotificationsScreen extends StatelessWidget {
 
     bool isLogedIn = Provider.of<Authentication>(context).isAuth;
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
         elevation: 0,

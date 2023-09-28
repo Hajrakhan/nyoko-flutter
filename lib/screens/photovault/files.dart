@@ -26,6 +26,7 @@ class _FilesScreenState extends State<FilesScreen> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: const Text('Booking Manager'),
       ),

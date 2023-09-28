@@ -23,6 +23,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen> {
     //provider
     final uploadProvider = Provider.of<FileUploadProvider>(context);
     return Scaffold(
+        resizeToAvoidBottomInset: false,
         appBar: AppBar(
           title: const Text('Upload Manager'),
         ),
