@@ -184,6 +184,10 @@ class MyApp extends StatelessWidget {
           cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
             brightness: Brightness.dark,
             scaffoldBackgroundColor: kPrimaryColor,
+            barBackgroundColor: kPrimaryColor,
+            applyThemeToAll: true,
+            primaryColor: kPrimaryColor,
+            primaryContrastingColor: kSecondaryColor,
           ),
           dialogBackgroundColor: kPrimaryColor,
           timePickerTheme: TimePickerThemeData(

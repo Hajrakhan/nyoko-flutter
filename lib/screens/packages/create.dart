@@ -330,27 +330,30 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                               ),
                               const SizedBox(height: 20),
                               //A feild to search for a location
-                              inputFeildCommon(
-                                hintText: 'Location',
-                                controller: _locationController,
-                                inputType: TextInputType.text,
-                                obscureText: false,
-                                enabled: _locationLoading ? false : true,
-                                onChanged: (value) {
-                                  setState(() {
-                                    predictions =
-                                        places.findAutocompletePredictions(
-                                      value,
-                                    );
-                                  });
-                                },
-                                validator: (value) {
-                                  if (_locationIds.isEmpty) {
-                                    return 'Please enter a location';
-                                  }
-                                  return null;
-                                },
-                              ),
+                              //hide the feild is locationids is not empty
+                              _locationIds.isEmpty
+                                  ? inputFeildCommon(
+                                      hintText: 'Location',
+                                      controller: _locationController,
+                                      inputType: TextInputType.text,
+                                      obscureText: false,
+                                      enabled: _locationLoading ? false : true,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          predictions = places
+                                              .findAutocompletePredictions(
+                                            value,
+                                          );
+                                        });
+                                      },
+                                      validator: (value) {
+                                        if (_locationIds.isEmpty) {
+                                          return 'Please enter a location';
+                                        }
+                                        return null;
+                                      },
+                                    )
+                                  : const SizedBox(),
                               const SizedBox(height: 20),
                               //show pridicted locations in overlay
                               FutureBuilder(
@@ -380,6 +383,10 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                                 fontFamily: kFontFamily,
                                               )),
                                           onTap: () {
+                                            //show loading
+                                            EasyLoading.show(
+                                                status: 'Adding location');
+
                                             setState(() {
                                               _locationController.text = '';
                                               predictions = Future.value(
@@ -431,6 +438,10 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                                 _locations.add(value);
                                                 _locationIds.add(value.id!);
                                               });
+                                              EasyLoading.showSuccess(
+                                                  'Location added');
+
+                                              EasyLoading.dismiss();
                                             });
                                           },
                                         );
@@ -496,15 +507,9 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                           .createBookingItem(bookingItem)
                                           .then((value) {
                                         if (value == 201) {
-                                          Navigator.of(context).pushReplacement(
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  PackagesScreen(),
-                                            ),
-                                          );
-
                                           EasyLoading.showSuccess(
                                               'Package created successfully');
+                                          Navigator.of(context).pop();
                                         }
                                         if (value == 400) {
                                           setState(() {

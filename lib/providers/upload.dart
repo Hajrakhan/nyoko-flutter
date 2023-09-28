@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:nyoko/backend/photovault.dart';
+import 'package:nyoko/common.dart';
 
 class FileUploadProvider with ChangeNotifier {
   //this is a provider for file uploads it will have Queue of jobs to be uploaded which will be uploaded in the background
@@ -123,42 +125,104 @@ class FileUploadProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  //uploading status
+  void setUploadingStatus(int bookingId, bool status) {
+    _jobs.firstWhere((element) => element.bookingId == bookingId).uploading =
+        status;
+    notifyListeners();
+  }
+
   //upload files
   Future uploadFiles(int bookingId) async {
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
-
-    //get the job
+    // Set the uploading status
+    setUploadingStatus(bookingId, true);
+    // Get the job
     Job job = _jobs.firstWhere((element) => element.bookingId == bookingId);
-    //get the pending files
-    List<XFile> pendingFiles = job.pendingFiles;
-    //loop through the files and upload them
-    for (XFile file in pendingFiles) {
-      //upload the file
-      //add the file to uploading files
-      addFileUploading(bookingId, file);
-      //upload the file
-      int status =
-          await photovaultBackend.uploadFileToDropbox(bookingId, file.path);
-      //if the upload was successful
-      if (status == 200) {
-        //add the file to uploaded files
-        addFileUploaded(bookingId, file);
-      } else {
-        //add the file to failed files
-        addFileFailed(bookingId, file);
+    //send silent notification for the upload progress
+    final notificationPush = FlutterLocalNotificationsPlugin();
+    notificationPush.show(
+      bookingId,
+      'Uploading files',
+      'Uploading files for booking $bookingId',
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'channel id',
+          'channel name',
+          largeIcon: DrawableResourceAndroidBitmap('app_icon'),
+          importance: Importance.max,
+          priority: Priority.high,
+          ongoing: false,
+          autoCancel: false,
+          progress: 0,
+          playSound: true,
+          enableVibration: true,
+          icon: 'app_icon',
+          styleInformation: BigTextStyleInformation(''),
+        ),
+      ),
+    );
+    // Get the pending files
+    List<XFile> pendingFiles =
+        List.from(job.pendingFiles); // Create a copy of the list
+    try {
+      // Loop through the files and upload them
+      for (XFile file in pendingFiles) {
+        // Upload the file
+        // Add the file to uploading files
+        addFileUploading(bookingId, file);
+        // Upload the file
+        int status =
+            await photovaultBackend.uploadFileToDropbox(bookingId, file.path);
+        // If the upload was successful
+        if (status == 200) {
+          // Add the file to uploaded files
+          addFileUploaded(bookingId, file);
+        } else {
+          // Add the file to failed files
+          addFileFailed(bookingId, file);
+        }
+        // Remove the file from uploading files
+        removeFileUploading(bookingId, file);
+        // Send a notification for the upload progress
+        notificationPush.show(
+          bookingId,
+          'Uploading files',
+          'Uploading files for booking $bookingId',
+          const NotificationDetails(
+            android: AndroidNotificationDetails(
+              'channel id',
+              'channel name',
+              largeIcon: DrawableResourceAndroidBitmap('app_icon'),
+              importance: Importance.max,
+              priority: Priority.high,
+              ongoing: false,
+              autoCancel: false,
+              progress: 0,
+              playSound: true,
+              enableVibration: true,
+              icon: 'app_icon',
+              styleInformation: BigTextStyleInformation(''),
+            ),
+          ),
+        );
       }
-
-      //remove the file from uploading files
-      removeFileUploading(bookingId, file);
+      // Unqueue the job
+      unqueueJob(bookingId);
+    } catch (e) {
+      // Handle the exception here
+      print('Error occurred: $e');
+      // Reset the uploading status
+      setUploadingStatus(bookingId, false);
     }
-    //unqueue the job
-    unqueueJob(bookingId);
+    setUploadingStatus(bookingId, false);
   }
 }
 
 //job model
 class Job {
   int bookingId;
+  bool uploading = false;
   bool completed = false;
   XFile? uloadingFile;
   List<XFile> pendingFiles = [];
@@ -202,5 +266,15 @@ class Job {
   //remove a file from uploading files
   void removeFileUploading() {
     uloadingFile = null;
+  }
+
+  //manage the uploading status
+  void setUploadStatus(bool status) {
+    uploading = status;
+  }
+
+  //manage the completed status
+  void setCompletedStatus(bool status) {
+    completed = status;
   }
 }
