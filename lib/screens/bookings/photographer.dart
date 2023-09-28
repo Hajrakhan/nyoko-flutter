@@ -551,7 +551,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               width: double.infinity,
                               child: DropdownButtonFormField(
                                 isExpanded: true,
-                                dropdownColor: kAccentColor,
+                                dropdownColor: kAccentColor.withOpacity(0.9),
                                 value: _selectedPkg,
                                 decoration: const InputDecoration(
                                   border: InputBorder.none,
@@ -570,58 +570,112 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                     ),
                                   ),
                                 ),
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                selectedItemBuilder: (context) {
+                                  return snapshot.data!.bookingItems!
+                                      .map((e) => Center(
+                                            child: Text(
+                                              '${e.name} - ${e.price}/hr',
+                                              maxLines: 1,
+                                              style: const TextStyle(
+                                                fontSize: 16,
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ))
+                                      .toList();
+                                },
                                 items: [
-                                  const DropdownMenuItem(
-                                    value: null,
-                                    enabled: false,
-                                    child: Text('On Selected Location',
-                                        style: TextStyle(
-                                            fontFamily: kFontFamily,
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.white)),
-                                  ),
-                                  // show packages that are in widget.packagesonSearch
+                                  // const DropdownMenuItem(
+                                  //   value: null,
+                                  //   enabled: false,
+                                  //   child: Text('On Selected Location',
+                                  //       style: TextStyle(
+                                  //           fontFamily: kFontFamily,
+                                  //           fontWeight: FontWeight.bold,
+                                  //           color: Colors.white)),
+                                  // ),
+                                  // // show packages that are in widget.packagesonSearch
+                                  // ...snapshot.data!.bookingItems
+                                  //         ?.where((element) =>
+                                  //             false !=
+                                  //             widget.packagesonSearch
+                                  //                 ?.contains(element.id))
+                                  //         .map((e) => DropdownMenuItem(
+                                  //               value: e,
+                                  //               child: Center(
+                                  //                 child: Text(
+                                  //                     '${e.name} - ${e.price}/hr'),
+                                  //               ),
+                                  //             ))
+                                  //         .toList() ??
+                                  //     [],
+                                  // if (snapshot.data!.bookingItems
+                                  //         ?.where((element) =>
+                                  //             false ==
+                                  //             widget.packagesonSearch
+                                  //                 ?.contains(element.id))
+                                  //         .isEmpty ==
+                                  //     false)
+                                  //   const DropdownMenuItem(
+                                  //     value: null,
+                                  //     enabled: false,
+                                  //     child: Text('Not in Location',
+                                  //         style: TextStyle(
+                                  //             fontWeight: FontWeight.bold)),
+                                  //   ),
+                                  // // show packages that are not in widget.packagesonSearch
+                                  // ...snapshot.data!.bookingItems
+                                  //         ?.where((element) =>
+                                  //             false ==
+                                  //             widget.packagesonSearch
+                                  //                 ?.contains(element.id))
+                                  //         .map((e) => DropdownMenuItem(
+                                  //               value: e,
+                                  //               enabled: false,
+                                  //               child: Text(
+                                  //                   '${e.name} - ${e.price}',
+                                  //                   style: const TextStyle(
+                                  //                       color: Colors.grey)),
+                                  //             ))
+                                  //         .toList() ??
+                                  //     [],
+
+                                  //ignore the upper code we want to temporarily show all packages
+
                                   ...snapshot.data!.bookingItems
-                                          ?.where((element) =>
-                                              false !=
-                                              widget.packagesonSearch
-                                                  ?.contains(element.id))
-                                          .map((e) => DropdownMenuItem(
+                                          ?.map((e) => DropdownMenuItem(
                                                 value: e,
-                                                child: Center(
-                                                  child: Text(
-                                                      '${e.name} - ${e.price}/hr'),
+                                                child: Container(
+                                                  padding:
+                                                      const EdgeInsets.all(12),
+                                                  decoration: BoxDecoration(
+                                                    color: kPrimaryColor,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            6),
+                                                  ),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Flexible(
+                                                        child: Text(
+                                                          '  ${e.name}',
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                        ),
+                                                      ),
+                                                      Text('${e.price}/hr'),
+                                                    ],
+                                                  ),
                                                 ),
-                                              ))
-                                          .toList() ??
-                                      [],
-                                  if (snapshot.data!.bookingItems
-                                          ?.where((element) =>
-                                              false ==
-                                              widget.packagesonSearch
-                                                  ?.contains(element.id))
-                                          .isEmpty ==
-                                      false)
-                                    const DropdownMenuItem(
-                                      value: null,
-                                      enabled: false,
-                                      child: Text('Not in Location',
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.bold)),
-                                    ),
-                                  // show packages that are not in widget.packagesonSearch
-                                  ...snapshot.data!.bookingItems
-                                          ?.where((element) =>
-                                              false ==
-                                              widget.packagesonSearch
-                                                  ?.contains(element.id))
-                                          .map((e) => DropdownMenuItem(
-                                                value: e,
-                                                enabled: false,
-                                                child: Text(
-                                                    '${e.name} - ${e.price}',
-                                                    style: const TextStyle(
-                                                        color: Colors.grey)),
                                               ))
                                           .toList() ??
                                       [],
