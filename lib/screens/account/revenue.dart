@@ -48,7 +48,8 @@ class _RevenueScreenState extends State<RevenueScreen> {
                 future: Provider.of<ProfileP>(context).getTransactions(),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.done &&
-                      snapshot.hasData) {
+                      snapshot.hasData &&
+                      snapshot.data!.length > 0) {
                     int totalAmount = snapshot.data!
                         .map((e) => double.tryParse(e.amount) ?? 0.0)
                         .reduce((value, element) => value + element)
