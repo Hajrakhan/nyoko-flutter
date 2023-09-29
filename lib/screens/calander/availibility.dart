@@ -20,7 +20,6 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       extendBody: true,
       appBar: AppBar(
         title: Text('AvailibilityScreen'),

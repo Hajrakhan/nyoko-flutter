@@ -129,7 +129,7 @@ class MyApp extends StatelessWidget {
     EasyLoading.instance
       ..displayDuration = const Duration(milliseconds: 1000)
       ..indicatorType = EasyLoadingIndicatorType.wave
-      ..loadingStyle = EasyLoadingStyle.dark
+      // ..loadingStyle = EasyLoadingStyle.dark
       ..loadingStyle = EasyLoadingStyle.custom
       ..maskType = EasyLoadingMaskType.custom
       ..animationStyle = EasyLoadingAnimationStyle.scale
@@ -137,11 +137,12 @@ class MyApp extends StatelessWidget {
       ..radius = 6.0
       ..progressColor = kSecondaryColor
       ..backgroundColor = Colors.transparent
+      ..boxShadow = <BoxShadow>[]
       ..textColor = kSecondaryColor
-      ..maskColor = Colors.black
+      ..maskColor = Colors.black.withOpacity(0.5)
       ..userInteractions = false
       ..progressWidth = 20.0
-      ..indicatorColor = kSecondaryColor
+      ..indicatorColor = Colors.white
       ..errorWidget = const Icon(
         Icons.close_rounded,
         color: Colors.red,

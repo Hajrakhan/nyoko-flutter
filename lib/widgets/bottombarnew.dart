@@ -217,6 +217,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
           backgroundColor: kPrimaryColor,
           handleAndroidBackButtonPress: true,
           resizeToAvoidBottomInset: false,
+          bottomScreenMargin: 5,
           stateManagement: true,
           hideNavigationBarWhenKeyboardShows: true,
           decoration: const NavBarDecoration(

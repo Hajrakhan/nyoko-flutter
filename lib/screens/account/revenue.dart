@@ -48,7 +48,8 @@ class _RevenueScreenState extends State<RevenueScreen> {
                 future: Provider.of<ProfileP>(context).getTransactions(),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.done &&
-                      snapshot.hasData) {
+                      snapshot.hasData &&
+                      snapshot.data!.length > 0) {
                     int totalAmount = snapshot.data!
                         .map((e) => double.tryParse(e.amount) ?? 0.0)
                         .reduce((value, element) => value + element)
@@ -115,7 +116,135 @@ class _RevenueScreenState extends State<RevenueScreen> {
                 child: FutureBuilder<List<Transaction>>(
                     future: Provider.of<ProfileP>(context).getTransactions(),
                     builder: (context, snapshot) {
-                      if (snapshot.data!.isEmpty) {
+                      if (snapshot.data != null) {
+                        if (snapshot.data!.isEmpty) {
+                          return Container(
+                            height: 300,
+                            width: MediaQuery.of(context).size.width,
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: const Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                //No Transactions
+                                Text(
+                                  'No Transactions',
+                                  style: TextStyle(
+                                    color: kSecondaryColor,
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w800,
+                                    fontFamily: kFontFamily,
+                                  ),
+                                ),
+
+                                SizedBox(
+                                  height: 10,
+                                ),
+
+                                //No Transactions
+                              ],
+                            ),
+                          );
+                        }
+                        if (snapshot.hasData) {
+                          return ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: snapshot.data!.length,
+                            itemBuilder: (context, index) {
+                              return Container(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 10),
+                                decoration: const BoxDecoration(
+                                  border: Border(
+                                    bottom: BorderSide(
+                                      color: kAccentColor,
+                                      width: 1,
+                                    ),
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      dateTimeConverterWhole(
+                                          snapshot.data![0].created),
+                                      style: const TextStyle(
+                                        color: kSecondaryColor,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                        fontFamily: kFontFamily,
+                                      ),
+                                    ),
+                                    const Text(
+                                      'Cash',
+                                      style: TextStyle(
+                                        color: kSecondaryColor,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                        fontFamily: kFontFamily,
+                                      ),
+                                    ),
+                                    Text(
+                                      snapshot.data![0].amount,
+                                      style: const TextStyle(
+                                        color: kSecondaryColor,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                        fontFamily: kFontFamily,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          );
+                        }
+                        if (snapshot.connectionState ==
+                            ConnectionState.waiting) {
+                          return ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: 30,
+                            itemBuilder: (context, index) {
+                              return Container(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 10),
+                                decoration: const BoxDecoration(
+                                  border: Border(
+                                    bottom: BorderSide(
+                                      color: kAccentColor,
+                                      width: 1,
+                                    ),
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Container(
+                                      width: 100,
+                                      height: 20,
+                                      color: Colors.black38,
+                                    ),
+                                    Container(
+                                      width: 100,
+                                      height: 20,
+                                      color: Colors.grey[700]!,
+                                    ),
+                                    Container(
+                                      width: 100,
+                                      height: 20,
+                                      color: Colors.black38,
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          );
+                        }
+                        //if we have no data
                         return Container(
                           height: 300,
                           width: MediaQuery.of(context).size.width,
@@ -144,130 +273,11 @@ class _RevenueScreenState extends State<RevenueScreen> {
                           ),
                         );
                       }
-                      if (snapshot.hasData) {
-                        return ListView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: snapshot.data!.length,
-                          itemBuilder: (context, index) {
-                            return Container(
-                              padding: const EdgeInsets.symmetric(vertical: 10),
-                              decoration: const BoxDecoration(
-                                border: Border(
-                                  bottom: BorderSide(
-                                    color: kAccentColor,
-                                    width: 1,
-                                  ),
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    dateTimeConverterWhole(
-                                        snapshot.data![0].created),
-                                    style: const TextStyle(
-                                      color: kSecondaryColor,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      fontFamily: kFontFamily,
-                                    ),
-                                  ),
-                                  const Text(
-                                    'Cash',
-                                    style: TextStyle(
-                                      color: kSecondaryColor,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      fontFamily: kFontFamily,
-                                    ),
-                                  ),
-                                  Text(
-                                    snapshot.data![0].amount,
-                                    style: const TextStyle(
-                                      color: kSecondaryColor,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      fontFamily: kFontFamily,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                        );
-                      }
-                      if (snapshot.connectionState == ConnectionState.waiting) {
-                        return ListView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: 30,
-                          itemBuilder: (context, index) {
-                            return Container(
-                              padding: const EdgeInsets.symmetric(vertical: 10),
-                              decoration: const BoxDecoration(
-                                border: Border(
-                                  bottom: BorderSide(
-                                    color: kAccentColor,
-                                    width: 1,
-                                  ),
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Container(
-                                    width: 100,
-                                    height: 20,
-                                    color: Colors.black38,
-                                  ),
-                                  Container(
-                                    width: 100,
-                                    height: 20,
-                                    color: Colors.grey[700]!,
-                                  ),
-                                  Container(
-                                    width: 100,
-                                    height: 20,
-                                    color: Colors.black38,
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                        );
-                      }
-                      //if we have no data
-
                       return Container(
-                        height: 300,
-                        width: MediaQuery.of(context).size.width,
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: const Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            //No Transactions
-                            Text(
-                              'No Transactions',
-                              style: TextStyle(
-                                color: kSecondaryColor,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                fontFamily: kFontFamily,
-                              ),
-                            ),
-
-                            SizedBox(
-                              height: 10,
-                            ),
-
-                            //No Transactions
-                          ],
-                        ),
-                      );
+                          height: 250,
+                          width: MediaQuery.of(context).size.width,
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: Center(child: CircularProgressIndicator()));
                     }),
               ),
             ],

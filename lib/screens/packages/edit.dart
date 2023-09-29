@@ -199,8 +199,11 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                               _selectedCategory = snapshot.data!.firstWhere(
                                   (element) =>
                                       element.id ==
-                                      widget.pkg.bookingItem?.catagoryId,
+                                      (_selectedCategory == null
+                                          ? widget.pkg.bookingItem?.catagoryId
+                                          : _selectedCategory.id),
                                   orElse: () => snapshot.data!.first);
+                              print(_selectedCategory);
                               return Container(
                                 width: double.infinity,
                                 padding:

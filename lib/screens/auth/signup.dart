@@ -142,6 +142,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       if (value!.isEmpty) {
                         return 'Please enter your email';
                       }
+                      // Check if the entered email is valid using a regular expression
+                      if (!RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$')
+                          .hasMatch(value)) {
+                        return 'Please enter a valid email address';
+                      }
+
                       return null;
                     },
                   ),
