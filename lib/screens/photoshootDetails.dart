@@ -11,14 +11,12 @@ import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/models/reviews.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/photovault/files.dart';
-import 'package:nyoko/widgets/photoshoots/halfbutton.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -42,7 +40,7 @@ class PhotoshootDetailsScreen extends StatefulWidget {
 }
 
 class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
-  TextEditingController _reviewController = TextEditingController();
+  final TextEditingController _reviewController = TextEditingController();
   //form key for review form
   //local copy the page data that can be updated
   late BookingModel pageData;
@@ -69,7 +67,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     {
       'status': 'Delivered',
       'description':
-          'Your photoshoot has been dilivered, please check the dileverables section for your photos',
+          'Your photoshoot has been delivered, please check the deliverables section for your photos',
     },
     {
       'status': 'Cancelled',
@@ -113,7 +111,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     {
       'status': 'Delivered',
       'description':
-          'Your photoshoot has been dilivered, please wait for the client to rate and review your photoshoot',
+          'Your photoshoot has been delivered, please wait for the client to rate and review your photoshoot',
     },
     {
       'status': 'Cancelled',
@@ -157,7 +155,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
 
     List<Review> reviews = Provider.of<ReviewsProvider>(context).reviews;
-    double averageRating = reviews.length > 0
+    double averageRating = reviews.isNotEmpty
         ? reviews
                 .map((e) => e.rating)
                 .reduce((value, element) => value! + element!)! /
@@ -517,7 +515,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           ),
                           const SizedBox(width: 5),
                           Text(
-                            avrage.toStringAsFixed(1) + ' ' + '($totalReviews)',
+                            '${avrage.toStringAsFixed(1)} ($totalReviews)',
                             style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
@@ -673,6 +671,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   }
 
   Consumer<ReviewsProvider> reviewSection() {
+    //bool for show reply form
+    bool showReplyForm = false;
     return Consumer<ReviewsProvider>(
       builder: (context, ReviewsProvider reviewsp, child) {
         return FutureBuilder(
@@ -732,6 +732,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             if (value!.isEmpty) {
                               return 'Please enter your review';
                             }
+                            return null;
                           },
                           decoration: InputDecoration(
                             hintText: 'Write your review here',
@@ -944,7 +945,21 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                   ),
                                 ),
                                 const SizedBox(height: 10),
+                                //a text button for reply if reply is null
+                                TextButton(
+                                  onPressed: () {},
+                                  child: const Text(
+                                    'Reply',
+                                    style: TextStyle(
+                                      fontFamily: kFontFamily,
+                                      color: kSecondaryColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
                               ],
+                              //build a input for reply shorter the the review box and on right side of the review box
                             ),
                           );
                         },
@@ -1212,7 +1227,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
       builder: (context, PhotoVaultP photovault, child) {
         if (photovault.isloading) {
           return Shimmer.fromColors(
-            baseColor: const Color.fromARGB(255, 70, 67, 67)!,
+            baseColor: const Color.fromARGB(255, 70, 67, 67),
             highlightColor: Colors.grey[100]!,
             child: Container(
               margin: const EdgeInsets.only(bottom: 10),
