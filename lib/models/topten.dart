@@ -3,11 +3,15 @@ import 'dart:convert';
 class TopTenModel {
   String currency;
   String symbol;
+  int rank = 0;
+  double amount = 0;
   List<Datum> data;
 
   TopTenModel({
     required this.currency,
     required this.symbol,
+    required this.rank,
+    required this.amount,
     required this.data,
   });
 
@@ -19,12 +23,16 @@ class TopTenModel {
   factory TopTenModel.fromMap(Map<String, dynamic> json) => TopTenModel(
         currency: json["currency"],
         symbol: json["symbol"],
+        rank: json["rank"],
+        amount: json["amount"],
         data: List<Datum>.from(json["data"].map((x) => Datum.fromMap(x))),
       );
 
   Map<String, dynamic> toMap() => {
         "currency": currency,
         "symbol": symbol,
+        "rank": rank,
+        "amount": amount,
         "data": List<dynamic>.from(data.map((x) => x.toMap())),
       };
 }

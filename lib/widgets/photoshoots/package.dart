@@ -22,35 +22,38 @@ Widget packageCard({
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CachedNetworkImage(
-            imageUrl: image,
-            imageBuilder: (context, imageProvider) => Container(
-              height: 150,
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(20),
-                  topRight: Radius.circular(20),
-                ),
-                image: DecorationImage(
-                  image: imageProvider,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-            placeholder: (context, url) => Center(
-              child: Shimmer.fromColors(
-                baseColor: Colors.black,
-                highlightColor: Colors.grey,
-                child: const SizedBox(
-                  height: 150,
-                  child: Icon(
-                    Icons.image,
-                    size: 50,
+          Hero(
+            tag: 'packageImage$image',
+            child: CachedNetworkImage(
+              imageUrl: image,
+              imageBuilder: (context, imageProvider) => Container(
+                height: 150,
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(20),
+                    topRight: Radius.circular(20),
+                  ),
+                  image: DecorationImage(
+                    image: imageProvider,
+                    fit: BoxFit.cover,
                   ),
                 ),
               ),
+              placeholder: (context, url) => Center(
+                child: Shimmer.fromColors(
+                  baseColor: Colors.black,
+                  highlightColor: Colors.grey,
+                  child: const SizedBox(
+                    height: 150,
+                    child: Icon(
+                      Icons.image,
+                      size: 50,
+                    ),
+                  ),
+                ),
+              ),
+              errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
-            errorWidget: (context, url, error) => const Icon(Icons.error),
           ),
           const SizedBox(height: 10),
           Padding(
@@ -89,6 +92,7 @@ Widget packageCard({
                   flex: 3,
                   child: Text(
                     price,
+                    textAlign: TextAlign.end,
                     style: const TextStyle(
                         color: kSecondaryColor,
                         fontSize: 16,

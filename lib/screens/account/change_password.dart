@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -19,8 +20,10 @@ class ChangePassword extends StatefulWidget {
 class _ChangePasswordState extends State<ChangePassword> {
   final TextEditingController _oldPasswordController = TextEditingController();
   final TextEditingController _newPasswordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
   int currentIndex = 0;
+  bool showPassword = false;
   bool isLoading = false;
   @override
   Widget build(BuildContext context) {
@@ -57,7 +60,20 @@ class _ChangePasswordState extends State<ChangePassword> {
                       hintText: 'Old Password',
                       controller: _oldPasswordController,
                       inputType: TextInputType.visiblePassword,
-                      obscureText: true,
+                      obscureText: !showPassword,
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          showPassword
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                          color: kSecondaryColor,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            showPassword = !showPassword;
+                          });
+                        },
+                      ),
                       maxLines: 1,
                       validator: (value) {
                         if (value.isEmpty) {
@@ -100,15 +116,16 @@ class _ChangePasswordState extends State<ChangePassword> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         cancelBtnCommon(
-                            text: 'Cnacel',
-                            onPressed: (() => {Navigator.of(context).pop()})),
+                            text: 'Cancel',
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            }),
                         isLoading
                             ? submitBtnCommon(
                                 text: 'Submitting..', onPressed: (() => {}))
                             : submitBtnCommon(
                                 text: 'Submit',
                                 onPressed: () {
-                                  isLoading = true;
                                   if (_newPasswordController.text !=
                                       _confirmPasswordController.text) {
                                     ScaffoldMessenger.of(context)
@@ -135,10 +152,15 @@ class _ChangePasswordState extends State<ChangePassword> {
                                               _newPasswordController.text,
                                           reNewPassword:
                                               _confirmPasswordController.text);
+                                  EasyLoading.show(
+                                      status: 'Changing Password...');
                                   Provider.of<ProfileP>(context, listen: false)
                                       .setPassword(updatePasswordModel)
                                       .then((value) {
                                     if (value == 204) {
+                                      EasyLoading.dismiss();
+                                      EasyLoading.showSuccess(
+                                          'Password changed successfully');
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(const SnackBar(
                                         backgroundColor: Colors.green,
@@ -149,6 +171,9 @@ class _ChangePasswordState extends State<ChangePassword> {
                                       ));
                                       Navigator.of(context).pop();
                                     } else {
+                                      EasyLoading.dismiss();
+                                      EasyLoading.showError(
+                                          'Something went wrong, please try again');
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(const SnackBar(
                                         content: Text(

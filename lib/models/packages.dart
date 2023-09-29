@@ -195,12 +195,12 @@ class UpdateBookingItem {
   String description;
   String coverImage;
   Map<String, dynamic> toMap() => {
-        "id": id,
+        "id": id.toString(),
         "name": name,
         "catagory_id": catagoryId.toString(),
         "price": price.toString(),
         "time": time.toString(),
-        "photos": photos,
+        "photos": photos.toString(),
         "description": description,
         "cover_image": coverImage,
       };

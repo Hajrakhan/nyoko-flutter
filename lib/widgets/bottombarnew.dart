@@ -117,7 +117,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.square_stack_fill),
+        icon: const Icon(CupertinoIcons.square_stack_3d_up_fill),
         activeColorPrimary: kHighlightColor,
         inactiveColorPrimary: kSecondaryColor,
         title: ("Packages"),
@@ -217,6 +217,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
           backgroundColor: kPrimaryColor,
           handleAndroidBackButtonPress: true,
           resizeToAvoidBottomInset: false,
+          bottomScreenMargin: 5,
           stateManagement: true,
           hideNavigationBarWhenKeyboardShows: true,
           decoration: const NavBarDecoration(

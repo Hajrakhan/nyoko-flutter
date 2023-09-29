@@ -76,7 +76,6 @@ class _MapScreenState extends State<MapScreen> {
     var width = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(),
-      resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: Column(
           children: [
@@ -151,7 +150,7 @@ class _MapScreenState extends State<MapScreen> {
                               latLng.latitude, latLng.longitude);
                       setState(() {
                         _searchController.text = placemarks.first != null
-                            ? '${placemarks.first.subLocality},${placemarks.first.locality},${placemarks.first.administrativeArea},${placemarks.first.country}'
+                            ? '${placemarks.first.subLocality},${placemarks.first.locality},${placemarks.first.country}'
                             : '';
                       });
                     },

@@ -3,7 +3,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/photovault/upload.dart';
 import 'package:nyoko/screens/photovault/widgets/file.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -56,92 +58,106 @@ class _FilesScreenState extends State<FilesScreen> {
                         ? IconButton(
                             focusColor: kSecondaryColor,
                             onPressed: () => {
-                              ImagePicker()
-                                  .pickMultiImage(imageQuality: 50)
-                                  .then((value) => {
-                                        setState(() {
-                                          totalFiles = value.length;
-                                          uploadedFiles = 0;
-                                        }),
-                                        showDialog(
-                                          barrierColor: kBackgroundColor,
-                                          barrierDismissible: false,
-                                          context: context,
-                                          builder: (context) {
-                                            return StatefulBuilder(
-                                              builder: (context, setState) {
-                                                for (var file in value) {
-                                                  Provider.of<PhotoVaultP>(
-                                                          context,
-                                                          listen: false)
-                                                      .uploadFile(
-                                                          int.parse(widget
-                                                              .folderName
-                                                              .split('/')[1]),
-                                                          file.path)
-                                                      .then((value) => {
-                                                            if (value == 200)
-                                                              setState(() {
-                                                                uploadedFiles +=
-                                                                    1;
-                                                              })
-                                                          });
-                                                }
-                                                return AlertDialog(
-                                                  backgroundColor:
-                                                      kPrimaryColor,
-                                                  title: const Text(
-                                                      'Uploading Files'),
-                                                  content: Column(
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: [
-                                                      const Text(
-                                                          'Please wait while we upload your files'),
-                                                      //total files
-                                                      const SizedBox(
-                                                          height: 16),
-                                                      Row(
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .spaceBetween,
-                                                        children: [
-                                                          Text(
-                                                              '$totalFiles files'),
-                                                          const Spacer(),
-                                                          Text(
-                                                              '$uploadedFiles uploaded'),
-                                                        ],
-                                                      ),
-                                                      //progress bar
+                              //   ImagePicker()
+                              //       .pickMultiImage(imageQuality: 50)
+                              //       .then((value) => {
+                              //             setState(() {
+                              //               totalFiles = value.length;
+                              //               uploadedFiles = 0;
+                              //             }),
+                              //             showDialog(
+                              //               barrierColor: kBackgroundColor,
+                              //               barrierDismissible: false,
+                              //               context: context,
+                              //               builder: (context) {
+                              //                 return StatefulBuilder(
+                              //                   builder: (context, setState) {
+                              //                     for (var file in value) {
+                              //                       Provider.of<PhotoVaultP>(
+                              //                               context,
+                              //                               listen: false)
+                              //                           .uploadFile(
+                              //                               int.parse(widget
+                              //                                   .folderName
+                              //                                   .split('/')[1]),
+                              //                               file.path)
+                              //                           .then((value) => {
+                              //                                 if (value == 200)
+                              //                                   setState(() {
+                              //                                     uploadedFiles +=
+                              //                                         1;
+                              //                                   })
+                              //                               });
+                              //                     }
+                              //                     return AlertDialog(
+                              //                       backgroundColor:
+                              //                           kPrimaryColor,
+                              //                       title: const Text(
+                              //                           'Uploading Files'),
+                              //                       content: Column(
+                              //                         mainAxisSize:
+                              //                             MainAxisSize.min,
+                              //                         children: [
+                              //                           const Text(
+                              //                               'Please wait while we upload your files'),
+                              //                           //total files
+                              //                           const SizedBox(
+                              //                               height: 16),
+                              //                           Row(
+                              //                             mainAxisAlignment:
+                              //                                 MainAxisAlignment
+                              //                                     .spaceBetween,
+                              //                             children: [
+                              //                               Text(
+                              //                                   '$totalFiles files'),
+                              //                               const Spacer(),
+                              //                               Text(
+                              //                                   '$uploadedFiles uploaded'),
+                              //                             ],
+                              //                           ),
+                              //                           //progress bar
 
-                                                      const SizedBox(
-                                                          height: 16),
-                                                      LinearProgressIndicator(
-                                                        backgroundColor:
-                                                            kBackgroundColor,
-                                                        color: kSecondaryColor,
-                                                        value: uploadedFiles /
-                                                            totalFiles,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  actions: [
-                                                    TextButton(
-                                                      onPressed: () {
-                                                        // Cancel the upload
-                                                        Navigator.pop(context);
-                                                      },
-                                                      child:
-                                                          const Text('Cancel'),
-                                                    ),
-                                                  ],
-                                                );
-                                              },
-                                            );
-                                          },
-                                        ),
-                                      })
+                              //                           const SizedBox(
+                              //                               height: 16),
+                              //                           LinearProgressIndicator(
+                              //                             backgroundColor:
+                              //                                 kBackgroundColor,
+                              //                             color: kSecondaryColor,
+                              //                             value: uploadedFiles /
+                              //                                 totalFiles,
+                              //                           ),
+                              //                         ],
+                              //                       ),
+                              //                       actions: [
+                              //                         TextButton(
+                              //                           onPressed: () {
+                              //                             // Cancel the upload
+                              //                             Navigator.pop(context);
+                              //                           },
+                              //                           child:
+                              //                               const Text('Cancel'),
+                              //                         ),
+                              //                         TextButton(
+                              //                           onPressed: () {
+                              //                             // Cancel the upload
+                              //                             Navigator.pop(context);
+                              //                           },
+                              //                           child: const Text(
+                              //                               'Complete'),
+                              //                         ),
+                              //                       ],
+                              //                     );
+                              //                   },
+                              //                 );
+                              //               },
+                              //             ),
+                              //           })
+                              // },
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: UploadManagerScreen(
+                                      bookingId: int.parse(
+                                          widget.folderName.split('/')[1])),
+                                  withNavBar: true)
                             },
                             icon: const Icon(Icons.add_a_photo_rounded,
                                 color: kSecondaryColor),

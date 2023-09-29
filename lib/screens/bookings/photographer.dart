@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:intl/intl.dart';
@@ -23,6 +24,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:time_range_picker/time_range_picker.dart';
 
 // ignore: must_be_immutable
 class PhotographerProfile extends StatefulWidget {
@@ -51,11 +53,11 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
   Future<PhotographerFullProfile> photographerFUllProfile =
       Future.value(PhotographerFullProfile());
 
+  // ignore: prefer_typing_uninitialized_variables
   var _selectedPkg;
   var time = '12:00';
   //only date
   var date = DateTime.now().toString().substring(0, 10);
-  final String _startingAt = '0';
   String reviewdata = '0.0 (0 reviews)';
 
   @override
@@ -445,56 +447,54 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           initialDate: DateTime.now(),
                           firstDate: DateTime.now(),
                           lastDate: DateTime(2050),
+
+                          initialEntryMode: DatePickerEntryMode.calendar,
                           //avoid selecting past dates
                         ).then((value) {
                           setState(() {
-                            startDateTime = value ?? DateTime.now();
+                            startDateTime = value!;
                           });
                         }).then((value) => {
+                              //show cupertino dialog
                               showDialog(
-                                context: context,
-                                builder: (context) {
-                                  return AlertDialog(
-                                    backgroundColor: kPrimaryColor,
-                                    title: const Text('Select Time Range'),
-                                    content: SizedBox(
-                                      height: 200,
-                                      child: TimeRangePickCustom(
-                                        selectedDate: startDateTime,
-                                        busyHours: [
-                                          DateTime(
+                                  useSafeArea: true,
+                                  context: context,
+                                  barrierColor: Colors.black.withOpacity(0.9),
+                                  builder: (context) {
+                                    return TimeRangePickCustom(
+                                      busyHours: [
+                                        //if start date is today, then do not show the hours that have passed
+                                        if (startDateTime.day ==
+                                            DateTime.now().day)
+                                          ...List.generate(DateTime.now().hour,
+                                              (index) {
+                                            return DateTime(
+                                                startDateTime.year,
+                                                startDateTime.month,
+                                                startDateTime.day,
+                                                index + 1,
+                                                00);
+                                          }),
+                                      ],
+                                      selectedDate: startDateTime,
+                                      onDateRangeSelected: (start, end) {
+                                        setState(() {
+                                          startDateTime = DateTime(
                                               startDateTime.year,
                                               startDateTime.month,
                                               startDateTime.day,
-                                              12,
-                                              0),
-                                        ],
-                                        onDateRangeSelected: (start, end) {
-                                          setState(() {
-                                            startDateTime = start
-                                                .subtract(Duration(hours: 1));
-                                            endDateTime = end
-                                                .subtract(Duration(hours: 1));
-                                          });
-                                        },
-                                      ),
-                                    ),
-                                    actions: [
-                                      TextButton(
-                                        onPressed: () {
-                                          Navigator.pop(context);
-                                        },
-                                        child: const Text(
-                                          'Confirm',
-                                          style: TextStyle(
-                                            color: kAccentColor,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  );
-                                },
-                              )
+                                              start.hour - 1,
+                                              00);
+                                          endDateTime = DateTime(
+                                              startDateTime.year,
+                                              startDateTime.month,
+                                              startDateTime.day,
+                                              end.hour - 1,
+                                              00);
+                                        });
+                                      },
+                                    );
+                                  }),
                             })
                       },
                       child: Container(
@@ -551,7 +551,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               width: double.infinity,
                               child: DropdownButtonFormField(
                                 isExpanded: true,
-                                dropdownColor: kAccentColor,
+                                dropdownColor: kAccentColor.withOpacity(0.9),
                                 value: _selectedPkg,
                                 decoration: const InputDecoration(
                                   border: InputBorder.none,
@@ -570,58 +570,112 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                     ),
                                   ),
                                 ),
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                selectedItemBuilder: (context) {
+                                  return snapshot.data!.bookingItems!
+                                      .map((e) => Center(
+                                            child: Text(
+                                              '${e.name} - ${e.price}/hr',
+                                              maxLines: 1,
+                                              style: const TextStyle(
+                                                fontSize: 16,
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ))
+                                      .toList();
+                                },
                                 items: [
-                                  const DropdownMenuItem(
-                                    value: null,
-                                    enabled: false,
-                                    child: Text('On Selected Location',
-                                        style: TextStyle(
-                                            fontFamily: kFontFamily,
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.white)),
-                                  ),
-                                  // show packages that are in widget.packagesonSearch
+                                  // const DropdownMenuItem(
+                                  //   value: null,
+                                  //   enabled: false,
+                                  //   child: Text('On Selected Location',
+                                  //       style: TextStyle(
+                                  //           fontFamily: kFontFamily,
+                                  //           fontWeight: FontWeight.bold,
+                                  //           color: Colors.white)),
+                                  // ),
+                                  // // show packages that are in widget.packagesonSearch
+                                  // ...snapshot.data!.bookingItems
+                                  //         ?.where((element) =>
+                                  //             false !=
+                                  //             widget.packagesonSearch
+                                  //                 ?.contains(element.id))
+                                  //         .map((e) => DropdownMenuItem(
+                                  //               value: e,
+                                  //               child: Center(
+                                  //                 child: Text(
+                                  //                     '${e.name} - ${e.price}/hr'),
+                                  //               ),
+                                  //             ))
+                                  //         .toList() ??
+                                  //     [],
+                                  // if (snapshot.data!.bookingItems
+                                  //         ?.where((element) =>
+                                  //             false ==
+                                  //             widget.packagesonSearch
+                                  //                 ?.contains(element.id))
+                                  //         .isEmpty ==
+                                  //     false)
+                                  //   const DropdownMenuItem(
+                                  //     value: null,
+                                  //     enabled: false,
+                                  //     child: Text('Not in Location',
+                                  //         style: TextStyle(
+                                  //             fontWeight: FontWeight.bold)),
+                                  //   ),
+                                  // // show packages that are not in widget.packagesonSearch
+                                  // ...snapshot.data!.bookingItems
+                                  //         ?.where((element) =>
+                                  //             false ==
+                                  //             widget.packagesonSearch
+                                  //                 ?.contains(element.id))
+                                  //         .map((e) => DropdownMenuItem(
+                                  //               value: e,
+                                  //               enabled: false,
+                                  //               child: Text(
+                                  //                   '${e.name} - ${e.price}',
+                                  //                   style: const TextStyle(
+                                  //                       color: Colors.grey)),
+                                  //             ))
+                                  //         .toList() ??
+                                  //     [],
+
+                                  //ignore the upper code we want to temporarily show all packages
+
                                   ...snapshot.data!.bookingItems
-                                          ?.where((element) =>
-                                              false !=
-                                              widget.packagesonSearch
-                                                  ?.contains(element.id))
-                                          .map((e) => DropdownMenuItem(
+                                          ?.map((e) => DropdownMenuItem(
                                                 value: e,
-                                                child: Center(
-                                                  child: Text(
-                                                      '${e.name} - ${e.price}/hr'),
+                                                child: Container(
+                                                  padding:
+                                                      const EdgeInsets.all(12),
+                                                  decoration: BoxDecoration(
+                                                    color: kPrimaryColor,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            6),
+                                                  ),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Flexible(
+                                                        child: Text(
+                                                          '  ${e.name}',
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                        ),
+                                                      ),
+                                                      Text('${e.price}/hr'),
+                                                    ],
+                                                  ),
                                                 ),
-                                              ))
-                                          .toList() ??
-                                      [],
-                                  if (snapshot.data!.bookingItems
-                                          ?.where((element) =>
-                                              false ==
-                                              widget.packagesonSearch
-                                                  ?.contains(element.id))
-                                          .isEmpty ==
-                                      false)
-                                    const DropdownMenuItem(
-                                      value: null,
-                                      enabled: false,
-                                      child: Text('Not in Location',
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.bold)),
-                                    ),
-                                  // show packages that are not in widget.packagesonSearch
-                                  ...snapshot.data!.bookingItems
-                                          ?.where((element) =>
-                                              false ==
-                                              widget.packagesonSearch
-                                                  ?.contains(element.id))
-                                          .map((e) => DropdownMenuItem(
-                                                value: e,
-                                                enabled: false,
-                                                child: Text(
-                                                    '${e.name} - ${e.price}',
-                                                    style: const TextStyle(
-                                                        color: Colors.grey)),
                                               ))
                                           .toList() ??
                                       [],

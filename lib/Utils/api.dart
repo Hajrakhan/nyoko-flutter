@@ -147,6 +147,42 @@ class ApiWrapper {
         headers: headers, body: body);
   }
 
+  //UPDATE PACKAGE WITH MULTIPART //same as create just if the image is null it will not throw an error
+  static Future<http.StreamedResponse> updatePackageWithMultipart(String path,
+      {Map<String, String>? headers,
+      body,
+      bool isauthenticated = false}) async {
+    if (isauthenticated) {
+      final LocalStorage storage = LocalStorage('nyoko');
+      final token = storage.getItem('token');
+      headers = {
+        'Content-Type': 'multipart/form-data',
+        'Authorization': 'Bearer $token',
+        'Connection': 'keep-alive'
+      };
+    } else {
+      headers = {
+        'Content-Type': 'multipart/form-data',
+      };
+    }
+    var request =
+        http.MultipartRequest('PUT', Uri.parse(_baseUrl! + _version! + path));
+    //cover photo
+    if (body['cover_image'] != null && body['cover_image'] != '') {
+      request.files.add(await http.MultipartFile.fromPath(
+          'cover_image', body['cover_image']));
+    }
+
+    //_InternalLinkedHashMap<String, dynamic> convert body to it
+    //remove cover photo from body
+    body.remove('cover_image');
+    print(body);
+    var bodyMap = Map<String, String>.from(body);
+    request.fields.addAll(bodyMap);
+    request.headers.addAll(headers);
+    return await request.send();
+  }
+
   //package create with multipart
   static Future<http.StreamedResponse> createPackageWithMultipart(String path,
       {Map<String, String>? headers,

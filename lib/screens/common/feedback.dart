@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -11,6 +12,7 @@ import 'package:nyoko/screens/common/widgets/checkbox.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/homescreen.dart';
+import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -148,13 +150,14 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        cancelBtnCommon(text: 'Cnacel', onPressed: (() => {})),
+                        cancelBtnCommon(text: 'Cancel', onPressed: (() => {})),
                         is_loading
                             ? submitBtnCommon(
                                 text: 'Submitting', onPressed: () => {})
                             : submitBtnCommon(
                                 text: 'Submit',
                                 onPressed: () {
+                                  EasyLoading.show(status: 'Submitting...');
                                   if (_fnameController.text.isEmpty ||
                                       _lnameController.text.isEmpty ||
                                       _questionController.text.isEmpty ||
@@ -182,6 +185,7 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                         .then((value) => {
                                               if (value == 201)
                                                 {
+                                                  EasyLoading.dismiss(),
                                                   Navigator.push(
                                                       context,
                                                       MaterialPageRoute(
@@ -193,13 +197,14 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                                     message:
                                                                         'Your message has been sent successfully our team will review it and get back to you as soon as possible',
                                                                     button:
-                                                                        'Home',
+                                                                        'Back',
                                                                     route:
-                                                                        const HomeScreen()),
+                                                                        const SettingsScreen()),
                                                               )))
                                                 }
                                               else
                                                 {
+                                                  EasyLoading.dismiss(),
                                                   ScaffoldMessenger.of(context)
                                                       .showSnackBar(
                                                     SnackBar(

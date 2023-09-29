@@ -22,6 +22,7 @@ class ProfileScreen extends StatelessWidget {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     Provider.of<Portfolio_P>(context, listen: false).getPortfolioBe();
     return Scaffold(
+      //
       appBar: AppBar(
         backgroundColor: kBackgroundColor,
         elevation: 0,
@@ -64,6 +65,7 @@ class ProfileScreen extends StatelessWidget {
             EditProfile(profile: profile),
             if (isVefiedPhotographer) const PotfolioWidget(),
           ],
+          tabBarViewProperties: TabBarViewProperties(),
         ),
       ),
     );

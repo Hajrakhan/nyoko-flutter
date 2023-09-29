@@ -27,7 +27,7 @@ class Auth {
       } else {
         return response.statusCode;
       }
-    } catch (e, stackTrace) {
+    } catch (e) {
       return 500;
     }
   }
@@ -36,7 +36,7 @@ class Auth {
   static Future<int> signUp(SignupModel signup) async {
     final name = signup.fullName.split(' ');
     String firstName = name[0];
-    String lastName = name[1];
+    String lastName = name.length > 1 ? name[1] : ' ';
     if (name.length > 2) {
       for (int i = 2; i < name.length; i++) {
         lastName += ' ${name[i]}';
@@ -159,5 +159,16 @@ class Auth {
       },
     );
     return response;
+  }
+
+  // /user/verify/invite/
+  static Future<int> verifyInvite(String code) async {
+    final response = await ApiWrapper.post(
+      '/user/verify/invite/',
+      body: {
+        'code': code,
+      },
+    );
+    return response.statusCode;
   }
 }

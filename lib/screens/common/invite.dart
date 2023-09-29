@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/providers/common_p.dart';
@@ -8,6 +9,7 @@ import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/homescreen.dart';
+import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -77,13 +79,14 @@ class _InviteScreenState extends State<InviteScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        cancelBtnCommon(text: 'Cnacel', onPressed: (() => {})),
+                        cancelBtnCommon(text: 'Cancel', onPressed: (() => {})),
                         isLoading
                             ? submitBtnCommon(
                                 text: 'Submitting..', onPressed: (() => {}))
                             : submitBtnCommon(
                                 text: 'Submit',
                                 onPressed: () {
+                                  EasyLoading.show(status: 'Inviting...');
                                   isLoading = true;
                                   if (_emailController.text.isNotEmpty) {
                                     Provider.of<Common_P>(context,
@@ -93,6 +96,7 @@ class _InviteScreenState extends State<InviteScreen> {
                                         .then((value) => {
                                               if (value == 201)
                                                 {
+                                                  EasyLoading.dismiss(),
                                                   Navigator.push(
                                                       context,
                                                       MaterialPageRoute(
@@ -104,13 +108,14 @@ class _InviteScreenState extends State<InviteScreen> {
                                                                     message:
                                                                         'Invitation sent successfully',
                                                                     button:
-                                                                        'Home',
+                                                                        'Back',
                                                                     route:
-                                                                        const HomeScreen()),
+                                                                        const SettingsScreen()),
                                                               )))
                                                 }
                                               else
                                                 {
+                                                  EasyLoading.dismiss(),
                                                   Navigator.push(
                                                       context,
                                                       MaterialPageRoute(

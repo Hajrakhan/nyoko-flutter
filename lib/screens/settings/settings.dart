@@ -215,15 +215,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       color: Colors.white,
                       thickness: 1,
                     ),
-                    settingTile(
-                      title: 'About',
-                      icon: const Icon(Icons.info_outline, color: Colors.white),
-                      onTap: () {
-                        PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: const AboutDialog(), withNavBar: true);
-                      },
-                    ),
-                    //logout tile
                     isLogedIn
                         ? settingTile(
                             title: 'Logout',

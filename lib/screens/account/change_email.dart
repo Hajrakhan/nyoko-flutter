@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -21,6 +22,7 @@ class _ChangeEmailState extends State<ChangeEmail> {
   final TextEditingController _newEmailController = TextEditingController();
   final TextEditingController _repatEmailController = TextEditingController();
   int currentIndex = 0;
+  bool showPassword = false;
   @override
   Widget build(BuildContext context) {
     bool isPhotographer =
@@ -57,8 +59,21 @@ class _ChangeEmailState extends State<ChangeEmail> {
                       hintText: 'Current Password',
                       controller: _emailController,
                       inputType: TextInputType.visiblePassword,
-                      obscureText: true,
+                      obscureText: !showPassword,
                       maxLines: 1,
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          showPassword
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                          color: kSecondaryColor,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            showPassword = !showPassword;
+                          });
+                        },
+                      ),
                       validator: (value) {
                         if (value.isEmpty) {
                           return 'Please enter your password';
@@ -97,119 +112,83 @@ class _ChangeEmailState extends State<ChangeEmail> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        cancelBtnCommon(text: 'Cnacel', onPressed: (() => {})),
-                        isLoading
-                            ? submitBtnCommon(
-                                text: 'Submitting..', onPressed: (() => {}))
-                            : submitBtnCommon(
-                                text: 'Submit',
-                                onPressed: () {
-                                  isLoading = true;
-                                  if (_emailController.text.isNotEmpty &&
-                                      _newEmailController.text.isNotEmpty &&
-                                      _repatEmailController.text.isNotEmpty) {
-                                    if (_newEmailController.text ==
-                                        _repatEmailController.text) {
-                                      UpdateEmailModel updateEmailModel =
-                                          UpdateEmailModel(
-                                              newEmail:
-                                                  _newEmailController.text,
-                                              currentPassword:
-                                                  _emailController.text);
-                                      Provider.of<ProfileP>(context,
-                                              listen: false)
-                                          .setEmail(updateEmailModel)
-                                          .then((value) {
-                                        if (value == 204) {
-                                          isLoading = false;
-                                          showGeneralDialog(
-                                              context: context,
-                                              pageBuilder: (context, animation,
-                                                  secondaryAnimation) {
-                                                return AlertDialog(
-                                                  backgroundColor: kAccentColor,
-                                                  elevation: 20,
-                                                  title: const Text('Success'),
-                                                  content: const Text(
-                                                      'Email updated successfully'),
-                                                  actions: [
-                                                    TextButton(
-                                                        onPressed: () {
-                                                          Navigator.of(context)
-                                                              .pop();
-                                                        },
-                                                        child: const Text('Ok'))
-                                                  ],
-                                                );
-                                              });
-                                        } else {
-                                          isLoading = false;
-                                          showGeneralDialog(
-                                              context: context,
-                                              pageBuilder: (context, animation,
-                                                  secondaryAnimation) {
-                                                return AlertDialog(
-                                                  backgroundColor: kAccentColor,
-                                                  elevation: 20,
-                                                  title: const Text('Error'),
-                                                  content: const Text(
-                                                      'Please enter correct password'),
-                                                  actions: [
-                                                    TextButton(
-                                                        onPressed: () {
-                                                          Navigator.of(context)
-                                                              .pop();
-                                                        },
-                                                        child: const Text('Ok'))
-                                                  ],
-                                                );
-                                              });
-                                        }
-                                      });
+                        cancelBtnCommon(
+                            text: 'Cancel',
+                            onPressed: (() => {
+                                  Navigator.of(context).pop(),
+                                })),
+                        submitBtnCommon(
+                            text: 'Submit',
+                            onPressed: () {
+                              EasyLoading.show(status: 'Changing email...');
+                              if (_emailController.text.isNotEmpty &&
+                                  _newEmailController.text.isNotEmpty &&
+                                  _repatEmailController.text.isNotEmpty) {
+                                if (_newEmailController.text ==
+                                    _repatEmailController.text) {
+                                  UpdateEmailModel updateEmailModel =
+                                      UpdateEmailModel(
+                                          newEmail: _newEmailController.text,
+                                          currentPassword:
+                                              _emailController.text);
+                                  EasyLoading.show(status: 'Changing email');
+                                  Provider.of<ProfileP>(context, listen: false)
+                                      .setEmail(updateEmailModel)
+                                      .then((value) {
+                                    if (value == 204) {
+                                      EasyLoading.dismiss();
+                                      EasyLoading.showSuccess(
+                                          'Email changed successfully');
                                     } else {
-                                      isLoading = false;
-                                      showGeneralDialog(
-                                          context: context,
-                                          pageBuilder: (context, animation,
-                                              secondaryAnimation) {
-                                            return AlertDialog(
-                                              backgroundColor: kAccentColor,
-                                              elevation: 20,
-                                              title: const Text('Error'),
-                                              content: const Text(
-                                                  'Please enter same email in both fields'),
-                                              actions: [
-                                                TextButton(
-                                                    onPressed: () {
-                                                      Navigator.of(context)
-                                                          .pop();
-                                                    },
-                                                    child: const Text('Ok'))
-                                              ],
-                                            );
-                                          });
+                                      EasyLoading.dismiss();
+
+                                      EasyLoading.showError(
+                                          'Error changing email');
                                     }
-                                  } else {
-                                    isLoading = false;
-                                    showGeneralDialog(
-                                        context: context,
-                                        pageBuilder: (context, animation,
-                                            secondaryAnimation) {
-                                          return AlertDialog(
-                                            title: const Text('Error'),
-                                            content: const Text(
-                                                'Please fill all the fields'),
-                                            actions: [
-                                              TextButton(
-                                                  onPressed: () {
-                                                    Navigator.of(context).pop();
-                                                  },
-                                                  child: const Text('Ok'))
-                                            ],
-                                          );
-                                        });
-                                  }
-                                }),
+                                  });
+                                } else {
+                                  isLoading = false;
+                                  showGeneralDialog(
+                                      context: context,
+                                      pageBuilder: (context, animation,
+                                          secondaryAnimation) {
+                                        return AlertDialog(
+                                          backgroundColor: kAccentColor,
+                                          elevation: 20,
+                                          title: const Text('Error'),
+                                          content: const Text(
+                                              'Please enter same email in both fields'),
+                                          actions: [
+                                            TextButton(
+                                                onPressed: () {
+                                                  Navigator.of(context).pop();
+                                                },
+                                                child: const Text('Ok'))
+                                          ],
+                                        );
+                                      });
+                                }
+                              } else {
+                                isLoading = false;
+                                showGeneralDialog(
+                                    context: context,
+                                    pageBuilder: (context, animation,
+                                        secondaryAnimation) {
+                                      return AlertDialog(
+                                        title: const Text('Error'),
+                                        content: const Text(
+                                            'Please fill all the fields'),
+                                        actions: [
+                                          TextButton(
+                                              onPressed: () {
+                                                Navigator.of(context).pop();
+                                              },
+                                              child: const Text('Ok'))
+                                        ],
+                                      );
+                                    });
+                              }
+                            }),
                       ],
                     )
                   ],

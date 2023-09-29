@@ -1,10 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/rendering.dart';
-import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/models/user.dart';
 import 'package:nyoko/Utils/api.dart';
 
 class Bookings {
@@ -37,6 +35,7 @@ class Bookings {
     try {
       final response = await ApiWrapper.post('/booking/',
           body: booking.toMap(), isauthenticated: true);
+      debugPrint(utf8.decode(response.bodyBytes));
       return response.statusCode;
     } catch (e) {
       debugPrint(e.toString());
@@ -160,9 +159,12 @@ class Bookings {
   // Update booking item by id
   Future<int> updateBookingItem(UpdateBookingItem bookingItem) async {
     // Make a put request to update booking item on server
-    final response = await ApiWrapper.put('/booking/bookingItem/',
-        body: bookingItem.toMap(), isauthenticated: true);
-    debugPrint(utf8.decode(response.bodyBytes));
+    final response = await ApiWrapper.updatePackageWithMultipart(
+        '/booking/bookingItem/',
+        body: bookingItem.toMap(),
+        isauthenticated: true);
+    // Decode the response body to a string
+    debugPrint(response.reasonPhrase);
     return response.statusCode;
   }
 
@@ -204,5 +206,19 @@ class Bookings {
     } else {
       return [];
     }
+  }
+
+  ///bookingItem/location/update/
+  ///update the location of a booking item
+  /// takes location_id and booking_item_id
+  /// return status code
+
+  Future<int> updateLocation(int locationId, int bookingItemId) async {
+    final response = await ApiWrapper.put(
+        '/booking/bookingItem/location/update/',
+        body: {'location_id': locationId, 'booking_item_id': bookingItemId},
+        isauthenticated: true);
+    debugPrint(utf8.decode(response.bodyBytes));
+    return response.statusCode;
   }
 }

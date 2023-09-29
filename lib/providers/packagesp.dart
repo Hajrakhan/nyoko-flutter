@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
@@ -6,16 +7,37 @@ import 'package:nyoko/models/packages.dart';
 class PackageProvider with ChangeNotifier {
   List<PackageModel> _packages = [];
   bool getIsLoading = false;
-  List<PackageModel> get packages => _packages;
+  String _currntCurrency = 'USD';
+  get currentCurrency => _currntCurrency;
   get isloading => getIsLoading;
+  setcurrentCurrency(String value) {
+    _currntCurrency = value;
+    notifyListeners();
+  }
+
+  //remove a package from the list
+  void removePackage(PackageModel package) {
+    packages.remove(package);
+    notifyListeners();
+  }
+
+  List<PackageModel> get packages => _packages;
   set packages(List<PackageModel> value) {
     _packages = value;
-    notifyListeners();
+  }
+
+  //on create
+  PackageProvider() {
+    LocalStorage storage = LocalStorage('nyoko');
+    if (storage.getItem('currency') != null) {
+      _currntCurrency = storage.getItem('currency');
+    }
   }
 
   Future<void> getPackages() async {
     getIsLoading = true;
     packages = await Bookings().getMyPackages();
+    notifyListeners();
     getIsLoading = false;
   }
 
@@ -40,6 +62,10 @@ class PackageProvider with ChangeNotifier {
 
   //update a package
   Future<int> updateBookingItem(UpdateBookingItem package) async {
+    //if cover image is a url set it to null
+    if (package.coverImage.startsWith('http') ?? false) {
+      package.coverImage = '';
+    }
     var response = await Bookings().updateBookingItem(package);
     return response;
   }
@@ -55,5 +81,11 @@ class PackageProvider with ChangeNotifier {
         });
 
     return response;
+  }
+
+  //update bookingitem location
+  Future<int> updateBookingItemLocation(
+      int locationId, int bookingItemId) async {
+    return await Bookings().updateLocation(locationId, bookingItemId);
   }
 }

@@ -99,7 +99,7 @@ class _ResetPassScreenState extends State<ResetPassScreen> {
                     textCustom(
                       maxLines: 2,
                       title:
-                          'Enter The Code Sent To Your Email To Reset Your Password',
+                          'Enter The Code Sent To Your Email To Reset Your Password.',
                     ),
                     iserr ? const SizedBox(height: 10) : const SizedBox(),
                     iserr

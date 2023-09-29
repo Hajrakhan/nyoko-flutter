@@ -46,12 +46,12 @@ class _DeleteAccountState extends State<DeleteAccount> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              headingCommon('Permanently Delete Account'),
+              headingCommon('Deactivate Account'),
               const SizedBox(
                 height: 20,
               ),
               const Text(
-                'All good things must come to an end and we’re sad to see you leave, but we’re thankful that you were here. Deleting your account means that all your data will be wiped out from our database after 30 days. Within this period, you can re-join at any time and your account will be re-stored. Take care.',
+                'All good things must come to an end and we’re sad to see you leave, but we’re thankful that you were here. Please enter your email address to confirm that you want to deactivate your account.',
                 style: TextStyle(
                   fontSize: 16,
                   color: kAccentColor,

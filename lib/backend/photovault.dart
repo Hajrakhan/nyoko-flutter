@@ -90,7 +90,7 @@ class PhotovaultBackend {
     if (response.statusCode == 200) {
       //from the files node in the json returnlist of Strings
       final data = json.decode(utf8.decode(response.bodyBytes));
-      return data['url'];
+      return data['url'] ?? '';
     } else {
       return '';
     }

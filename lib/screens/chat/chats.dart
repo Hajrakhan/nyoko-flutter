@@ -215,18 +215,6 @@ class NotificationsScreen extends StatelessWidget {
                             SizedBox(
                               height: 10,
                             ),
-                            Text(
-                              'You can start a conversation with a photographer by clicking the button below',
-                              style: TextStyle(
-                                color: kTextColor,
-                                fontFamily: kFontFamily,
-                                fontSize: 16,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            SizedBox(
-                              height: 10,
-                            ),
                           ],
                         ),
                       ),

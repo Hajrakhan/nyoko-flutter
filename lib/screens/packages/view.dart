@@ -2,9 +2,17 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
+import 'package:flutter_typeahead/flutter_typeahead.dart';
+import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/consts.dart';
+import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/providers/bookings.dart';
+import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/packagesp.dart';
+import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages/edit.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -22,6 +30,9 @@ class ViewPackage extends StatefulWidget {
 
 class _ViewPackageState extends State<ViewPackage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  Future<FindAutocompletePredictionsResponse> predictions =
+      Future.value(const FindAutocompletePredictionsResponse([]));
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -38,18 +49,22 @@ class _ViewPackageState extends State<ViewPackage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   //cover image 30 percent of screen
-                  CachedNetworkImage(
-                    imageUrl: widget.package.bookingItem?.coverImage ?? "",
-                    imageBuilder: (context, imageProvider) => Container(
-                      height: MediaQuery.of(context).size.height * 0.3,
-                      decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(10),
-                          topRight: Radius.circular(10),
-                        ),
-                        image: DecorationImage(
-                          image: imageProvider,
-                          fit: BoxFit.cover,
+                  Hero(
+                    tag:
+                        'packageImage${widget.package.bookingItem?.coverImage}',
+                    child: CachedNetworkImage(
+                      imageUrl: widget.package.bookingItem?.coverImage ?? "",
+                      imageBuilder: (context, imageProvider) => Container(
+                        height: MediaQuery.of(context).size.height * 0.3,
+                        decoration: BoxDecoration(
+                          borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(10),
+                            topRight: Radius.circular(10),
+                          ),
+                          image: DecorationImage(
+                            image: imageProvider,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
                     ),
@@ -107,6 +122,13 @@ class _ViewPackageState extends State<ViewPackage> {
                                                       .package
                                                       .bookingItem!
                                                       .id!);
+                                              //remove that from list
+                                              Provider.of<PackageProvider>(
+                                                      context,
+                                                      listen: false)
+                                                  .removePackage(
+                                                      widget.package);
+
                                               Navigator.pop(context);
                                             },
                                           ),
@@ -205,15 +227,203 @@ class _ViewPackageState extends State<ViewPackage> {
                     ),
                   ),
                   //heading of locations
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(horizontal: 10),
-                    child: Text(
-                      'Locations',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: kFontFamily,
-                      ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Location',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            fontFamily: kFontFamily,
+                          ),
+                        ),
+                        //add location button
+                        InkWell(
+                          onTap: () {
+                            showModalBottomSheet(
+                              isScrollControlled: true,
+                              showDragHandle: true,
+                              useSafeArea: true,
+                              context: context,
+                              shape: const RoundedRectangleBorder(
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(10),
+                                  topRight: Radius.circular(10),
+                                ),
+                              ),
+                              backgroundColor: kBackgroundColor,
+                              builder: (BuildContext context) => Container(
+                                padding: const EdgeInsets.all(10),
+                                child: Container(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.6,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      //heading
+                                      const Text(
+                                        'Choose Location',
+                                        style: TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.w600,
+                                          fontFamily: kFontFamily,
+                                          color: kSecondaryColor,
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 10,
+                                      ),
+                                      //form to add location
+                                      Form(
+                                        child: Column(
+                                          children: [
+                                            TypeAheadField(
+                                              suggestionsBoxDecoration:
+                                                  SuggestionsBoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                                color: kPrimaryColor,
+                                              ),
+                                              minCharsForSuggestions: 3,
+                                              hideOnEmpty: true,
+                                              scrollController:
+                                                  ScrollController(),
+                                              textFieldConfiguration:
+                                                  TextFieldConfiguration(
+                                                decoration: InputDecoration(
+                                                  hintText: 'Search Location',
+                                                  fillColor: kInputFieldColor,
+                                                  filled: true,
+                                                  hintStyle: Theme.of(context)
+                                                      .textTheme
+                                                      .bodyLarge,
+                                                  border: OutlineInputBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            10),
+                                                  ),
+                                                ),
+                                              ),
+                                              suggestionsCallback:
+                                                  (pattern) async {
+                                                final response = await places
+                                                    .findAutocompletePredictions(
+                                                        pattern);
+                                                return response.predictions;
+                                              },
+                                              itemBuilder:
+                                                  (context, suggestion) {
+                                                return Container(
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            10),
+                                                    color: kAccentColor,
+                                                    border: Border.all(
+                                                        color: kPrimaryColor),
+                                                  ),
+                                                  padding:
+                                                      const EdgeInsets.all(10),
+                                                  margin: const EdgeInsets
+                                                      .symmetric(vertical: 3),
+                                                  child: ListTile(
+                                                    title: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Text(
+                                                          suggestion.fullText,
+                                                          style:
+                                                              const TextStyle(
+                                                            color:
+                                                                kSecondaryColor,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontSize: 16,
+                                                            letterSpacing: 1,
+                                                          ),
+                                                        ),
+                                                        Text(
+                                                          '',
+                                                          style:
+                                                              const TextStyle(
+                                                            color:
+                                                                kSecondaryColor,
+                                                            fontWeight:
+                                                                FontWeight.w300,
+                                                            fontSize: 14,
+                                                            letterSpacing: 1,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                              onSuggestionSelected:
+                                                  (suggestion) {
+                                                LocationsModel location =
+                                                    LocationsModel(
+                                                  name: suggestion.primaryText,
+                                                  googlePlaceId:
+                                                      suggestion.placeId,
+                                                  address: suggestion.fullText,
+                                                  locality: suggestion
+                                                      .secondaryText
+                                                      .trim()
+                                                      .split(',')
+                                                      .first,
+                                                  areaLevel1:
+                                                      suggestion.primaryText,
+                                                  areaLevel2:
+                                                      suggestion.secondaryText,
+                                                  country: suggestion
+                                                      .secondaryText
+                                                      .trim()
+                                                      .split(',')
+                                                      .last,
+                                                );
+                                                Provider.of<LocationP>(context,
+                                                        listen: false)
+                                                    .addLocation(location)
+                                                    .then((value) {
+                                                  setState(() {
+                                                    widget.package.location![0]
+                                                            .address =
+                                                        value.address;
+
+                                                    Bookings().updateLocation(
+                                                        value.id!,
+                                                        widget.package
+                                                            .bookingItem!.id!);
+                                                  });
+                                                });
+                                                Navigator.pop(context);
+                                              },
+                                            ),
+                                            const SizedBox(
+                                              height: 10,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                          child: const Icon(
+                            Icons.add,
+                            size: 20,
+                            color: kSecondaryColor,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(
@@ -250,22 +460,6 @@ class _ViewPackageState extends State<ViewPackage> {
                                       fontWeight: FontWeight.bold,
                                     ),
                                     overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                const SizedBox(
-                                  width: 5,
-                                ),
-                                //icon to remove location
-                                InkWell(
-                                  mouseCursor: SystemMouseCursors.click,
-                                  onTap: () {
-                                    setState(() {
-                                      widget.package.location!.remove(location);
-                                    });
-                                  },
-                                  child: const Icon(
-                                    Icons.close,
-                                    size: 15,
                                   ),
                                 ),
                               ],

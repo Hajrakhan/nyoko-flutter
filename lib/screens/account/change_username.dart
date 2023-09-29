@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
@@ -16,9 +19,11 @@ class ChangeUsername extends StatefulWidget {
 }
 
 class _ChangeUsernameState extends State<ChangeUsername> {
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _newEmailController = TextEditingController();
+  final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _repeatUsernameController =
+      TextEditingController();
   int currentIndex = 0;
+  bool showPassword = false;
   @override
   Widget build(BuildContext context) {
     bool isPhotographer =
@@ -51,9 +56,34 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                 ),
                 child: Column(
                   children: [
+                    //show old username
+                    FutureBuilder(
+                      future: Provider.of<ProfileP>(context).getProfile(),
+                      builder: (context, snapshot) {
+                        if (snapshot.hasData) {
+                          return Text(
+                            'Current Username: ${snapshot.data!.username}',
+                            style: const TextStyle(
+                              color: kTextColor,
+                              fontSize: 16,
+                            ),
+                          );
+                        } else {
+                          return const Text(
+                            'Current Username: ',
+                            style: TextStyle(
+                              color: kTextColor,
+                              fontSize: 16,
+                            ),
+                          );
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 10),
+
                     inputFeildSettings(
                       hintText: 'New Username',
-                      controller: _newEmailController,
+                      controller: _usernameController,
                       inputType: TextInputType.emailAddress,
                       obscureText: false,
                       validator: (value) {
@@ -65,11 +95,24 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                     ),
                     const SizedBox(height: 10),
                     inputFeildSettings(
-                      hintText: 'Enter You Account Password',
-                      controller: _emailController,
+                      hintText: 'Verify  Password',
+                      controller: _repeatUsernameController,
                       inputType: TextInputType.visiblePassword,
-                      obscureText: true,
+                      obscureText: !showPassword,
                       maxLines: 1,
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          showPassword
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                          color: kSecondaryColor,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            showPassword = !showPassword;
+                          });
+                        },
+                      ),
                       validator: (value) {
                         if (value.isEmpty) {
                           return 'Please enter your password';
@@ -81,11 +124,61 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        cancelBtnCommon(text: 'Cnacel', onPressed: (() => {})),
-                        isLoading
-                            ? submitBtnCommon(
-                                text: 'Submitting..', onPressed: (() => {}))
-                            : submitBtnCommon(text: 'Submit', onPressed: () {}),
+                        cancelBtnCommon(
+                            text: 'Cancel',
+                            onPressed: (() => {
+                                  Navigator.of(context).pop(),
+                                })),
+                        submitBtnCommon(
+                            text: 'Submit',
+                            onPressed: () {
+                              //validate the form
+                              if (_usernameController.text.isEmpty) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Please enter your username',
+                                    ),
+                                  ),
+                                );
+                                return;
+                              }
+                              if (_repeatUsernameController.text.isEmpty) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Please enter your password',
+                                    ),
+                                  ),
+                                );
+                                return;
+                              }
+                              EasyLoading.show(status: 'Loading...');
+                              Provider.of<ProfileP>(context, listen: false)
+                                  .updateUsername(
+                                    _usernameController.text,
+                                    _repeatUsernameController.text,
+                                  )
+                                  .then((value) => {
+                                        //value is dy namic with {status: int, message: String}
+                                        if (value['status'] == 200)
+                                          {
+                                            EasyLoading.dismiss(),
+                                            EasyLoading.showSuccess(
+                                                'Username changed successfully'),
+                                            Navigator.of(context).pop(),
+                                          }
+                                        else
+                                          {
+                                            EasyLoading.dismiss(),
+                                            //json decode the value['message'] and get the error message
+                                            EasyLoading.showError(
+                                              json.decode(value['message']
+                                                  .toString())['error'],
+                                            ),
+                                          },
+                                      });
+                            }),
                       ],
                     )
                   ],

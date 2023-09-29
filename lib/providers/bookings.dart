@@ -191,9 +191,11 @@ class BookingP with ChangeNotifier {
 
   Future<int> updateStatus(int bookingId, String status) async {
     var response = await Bookings().updateStatus(bookingId, status);
-    for (var element in _bookings) {
-      if (element.id == bookingId) {
-        element.bookingStatus!.name = status;
+    if (response == 200) {
+      for (var element in _bookings) {
+        if (element.id == bookingId) {
+          element.bookingStatus!.name = status;
+        }
       }
     }
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 
-Widget withdrawCard(BuildContext context) {
+Widget withdrawCard(BuildContext context, int? amount) {
   return Container(
     width: MediaQuery.of(context).size.width,
     margin: const EdgeInsets.only(top: 20),
@@ -11,12 +11,12 @@ Widget withdrawCard(BuildContext context) {
       borderRadius: BorderRadius.circular(15),
       //Kaccentcolor border
     ),
-    child: const Column(
+    child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Revenue Generated: \$5,200 USD',
+          'Revenue Generated: \$${amount.toString()}',
           style: TextStyle(
             color: kSecondaryColor,
             fontSize: 28,

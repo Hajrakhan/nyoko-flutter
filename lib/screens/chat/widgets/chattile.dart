@@ -25,26 +25,29 @@ Widget chatTile(
               size: 30,
             ),
           )
-        : Container(
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: CachedNetworkImage(
-              imageUrl: image,
-              fit: BoxFit.cover,
-              width: 60,
-              height: 60,
-              placeholder: (context, url) => Shimmer.fromColors(
-                baseColor: Colors.grey[300]!,
-                highlightColor: Colors.grey[100]!,
-                child: Container(
-                  color: Colors.grey,
-                  width: 60,
-                  height: 60,
-                ),
+        : Hero(
+            tag: 'chatImage$image',
+            child: Container(
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
               ),
-              errorWidget: (context, url, error) => const Icon(Icons.error),
+              clipBehavior: Clip.antiAlias,
+              child: CachedNetworkImage(
+                imageUrl: image,
+                fit: BoxFit.cover,
+                width: 60,
+                height: 60,
+                placeholder: (context, url) => Shimmer.fromColors(
+                  baseColor: Colors.grey[300]!,
+                  highlightColor: Colors.grey[100]!,
+                  child: Container(
+                    color: Colors.grey,
+                    width: 60,
+                    height: 60,
+                  ),
+                ),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
+              ),
             ),
           ),
     title: Row(

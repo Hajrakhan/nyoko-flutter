@@ -177,6 +177,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
               bookingCard(
                 averageRating,
                 totalReviews,
+                isPhotographer,
               ),
               const SizedBox(height: 10),
               const Text('Photoshoot Details',
@@ -186,7 +187,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     fontWeight: FontWeight.w800,
                   )),
               const SizedBox(height: 10),
-              const Text('Discription:',
+              const Text('Description:',
                   style: TextStyle(
                     fontFamily: kFontFamily,
                     fontSize: 18,
@@ -202,7 +203,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 ),
                 child: Text(
                     '\t\t'
-                    '${pageData.about ?? 'No disciption provided by the client'}',
+                    '${pageData.about ?? 'No description provided by the client'}',
                     style: const TextStyle(
                       fontFamily: kFontFamily,
                       fontSize: 16,
@@ -357,19 +358,29 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               Provider.of<PhotoVaultP>(context, listen: false)
                                   .getDownloadLink(widget.bookingId)
                                   .then((value) => {
-                                        setState(() {
-                                          pageData.bookingStatus?.name =
-                                              'Delivered';
-                                        }),
                                         Provider.of<BookingP>(context,
                                                 listen: false)
                                             .updateStatus(
-                                                widget.bookingId, 'Delivered'),
-                                        setState(() {
-                                          widget.booking!.bookingStatus?.name =
-                                              'Delivered';
-                                        }),
-                                        EasyLoading.dismiss(),
+                                                widget.bookingId, 'Delivered')
+                                            .then((value) => {
+                                                  if (value == 400)
+                                                    {
+                                                      EasyLoading.dismiss(),
+                                                      EasyLoading.showError(
+                                                          'Failed to update status. Upload your deliverables first')
+                                                    }
+                                                  else
+                                                    {
+                                                      setState(() {
+                                                        widget
+                                                                .booking!
+                                                                .bookingStatus
+                                                                ?.name =
+                                                            'Delivered';
+                                                      }),
+                                                      EasyLoading.dismiss(),
+                                                    }
+                                                })
                                       });
                             }),
                       ],
@@ -430,7 +441,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     );
   }
 
-  Container bookingCard(double avrage, int totalReviews) {
+  Container bookingCard(double avrage, int totalReviews, bool isPhotographer) {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -453,7 +464,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 CircleAvatar(
                   radius: 50,
                   backgroundImage: CachedNetworkImageProvider(
-                    '${pageData.user?.profilePhoto}',
+                    isPhotographer
+                        ? '${pageData.user?.profilePhoto}'
+                        : '${pageData.photographer?.profilePhoto}',
                   ),
                 ),
                 const SizedBox(width: 20),
@@ -464,7 +477,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${pageData.user?.firstName} ${pageData.user?.lastName}',
+                        isPhotographer
+                            ? '${pageData.user?.firstName} ${pageData.user?.lastName}'
+                            : '${pageData.photographer?.firstName} ${pageData.photographer?.lastName}',
                         style: const TextStyle(
                           fontSize: 20,
                           fontFamily: kFontFamily,
@@ -481,7 +496,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           Flexible(
                             fit: FlexFit.loose,
                             child: Text(
-                              '${pageData.location?[0].address}',
+                              isPhotographer
+                                  ? '${pageData.user?.homeLocation}'
+                                  : '${pageData.photographer?.homeLocation}',
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontFamily: kFontFamily,
@@ -594,7 +611,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
-                        'package: ',
+                        'Package: ',
                         style: TextStyle(
                           fontFamily: kFontFamily,
                           color: kSecondaryColor,

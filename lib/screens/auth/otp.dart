@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/consts.dart';
@@ -161,6 +162,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
             child: buttonCustom(
               title: 'Verify',
               onPressed: () {
+                EasyLoading.show(status: 'Verifying...');
                 // handle verify button press
                 Auth.verifyEmail(
                   //email and otp
@@ -169,16 +171,22 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                 ).then((value) => {
                       if (value == 200)
                         {
+                          EasyLoading.show(status: 'Logging in...'),
                           Auth.login(
                             widget.email!,
                             widget.password!,
                           ).then((value) => {
                                 if (value == 200)
                                   {
+                                    EasyLoading.dismiss(),
                                     RestartWidget.restartApp(context),
                                   }
                                 else
                                   {
+                                    EasyLoading.dismiss(),
+                                    EasyLoading.showError(
+                                      'Login failed',
+                                    ),
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
                                         content: Text('Login failed'),

@@ -45,21 +45,24 @@ Widget imageSliderPP(
                               backgroundColor: Colors.transparent,
                               child: Stack(
                                 children: [
-                                  Container(
-                                    width: MediaQuery.of(context).size.width,
-                                    decoration: BoxDecoration(
-                                      color: Colors.transparent,
-                                      shape: BoxShape.rectangle,
-                                      borderRadius: const BorderRadius.only(
-                                          topLeft: Radius.circular(10),
-                                          topRight: Radius.circular(10)),
-                                      image: DecorationImage(
-                                        image: NetworkImage(i.file ?? ''),
-                                        fit: BoxFit.fitWidth,
-                                        onError: (exception, stackTrace) {
-                                          //retr
-                                        },
-                                        opacity: 0.9,
+                                  Hero(
+                                    tag: i.file ?? '',
+                                    child: Container(
+                                      width: MediaQuery.of(context).size.width,
+                                      decoration: BoxDecoration(
+                                        color: Colors.transparent,
+                                        shape: BoxShape.rectangle,
+                                        borderRadius: const BorderRadius.only(
+                                            topLeft: Radius.circular(10),
+                                            topRight: Radius.circular(10)),
+                                        image: DecorationImage(
+                                          image: NetworkImage(i.file ?? ''),
+                                          fit: BoxFit.fitWidth,
+                                          onError: (exception, stackTrace) {
+                                            //retr
+                                          },
+                                          opacity: 0.9,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -81,27 +84,30 @@ Widget imageSliderPP(
                             );
                           });
                     },
-                    child: CachedNetworkImage(
-                      imageUrl: i.file ?? '',
-                      useOldImageOnUrlChange: true,
-                      fit: BoxFit.fitHeight,
-                      placeholder: (context, url) => Center(
-                        child: Shimmer.fromColors(
-                          baseColor: Colors.grey,
-                          highlightColor: Colors.black,
-                          child: Container(
-                            height: 300,
-                            width: MediaQuery.of(context).size.width,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: Colors.grey,
+                    child: Hero(
+                      tag: i.file ?? '',
+                      child: CachedNetworkImage(
+                        imageUrl: i.file ?? '',
+                        useOldImageOnUrlChange: true,
+                        fit: BoxFit.fitHeight,
+                        placeholder: (context, url) => Center(
+                          child: Shimmer.fromColors(
+                            baseColor: Colors.grey,
+                            highlightColor: Colors.black,
+                            child: Container(
+                              height: 300,
+                              width: MediaQuery.of(context).size.width,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: Colors.grey,
+                              ),
                             ),
                           ),
                         ),
+                        errorWidget: (context, url, error) =>
+                            const Icon(Icons.error),
+                        //retry the image loading
                       ),
-                      errorWidget: (context, url, error) =>
-                          const Icon(Icons.error),
-                      //retry the image loading
                     ),
                   ),
                 );

@@ -18,7 +18,7 @@ class _RankScreenState extends State<RankScreen> {
             child: Column(
           children: [
             //top three users
-            TopThreeLeaderBoard(),
+            //TopThreeLeaderBoard(),
             //other 10 users
             //other users
           ],

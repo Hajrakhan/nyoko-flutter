@@ -79,7 +79,7 @@ class PhotoshootScreen extends StatelessWidget {
                       return Container(
                         margin: const EdgeInsets.symmetric(horizontal: 20),
                         child: Text(
-                            '${booking.pendingBookings.length} Panding Requests',
+                            '${booking.pendingBookings.length} Pending Request${booking.pendingBookings.length > 1 ? 's' : ''}',
                             style: const TextStyle(
                                 color: kSecondaryColor,
                                 fontFamily: kFontFamily,

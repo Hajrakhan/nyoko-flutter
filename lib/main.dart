@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -9,6 +10,7 @@ import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/common_p.dart';
 import 'package:nyoko/providers/explorep.dart';
+import 'package:nyoko/providers/leaderboard.dart';
 import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/packagesp.dart';
@@ -18,6 +20,7 @@ import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/search.dart';
+import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
 import 'package:nyoko/screens/account/change_email.dart';
@@ -72,7 +75,7 @@ void callbackDispatcher() {
   });
 }
 
-final DarwinInitializationSettings initializationSettingsDarwin =
+const DarwinInitializationSettings initializationSettingsDarwin =
     DarwinInitializationSettings(notificationCategories: [
   DarwinNotificationCategory(
     "MESSAGE_CATEGORY",
@@ -123,6 +126,29 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLoading.instance
+      ..displayDuration = const Duration(milliseconds: 1000)
+      ..indicatorType = EasyLoadingIndicatorType.wave
+      // ..loadingStyle = EasyLoadingStyle.dark
+      ..loadingStyle = EasyLoadingStyle.custom
+      ..maskType = EasyLoadingMaskType.custom
+      ..animationStyle = EasyLoadingAnimationStyle.scale
+      ..indicatorSize = 80.0
+      ..radius = 6.0
+      ..progressColor = kSecondaryColor
+      ..backgroundColor = Colors.transparent
+      ..boxShadow = <BoxShadow>[]
+      ..textColor = kSecondaryColor
+      ..maskColor = Colors.black.withOpacity(0.5)
+      ..userInteractions = false
+      ..progressWidth = 20.0
+      ..indicatorColor = Colors.white
+      ..errorWidget = const Icon(
+        Icons.close_rounded,
+        color: Colors.red,
+        size: 100.0,
+      )
+      ..dismissOnTap = false;
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => Authentication()),
@@ -140,6 +166,8 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => UserP()),
         ChangeNotifierProvider(create: (_) => PhotoVaultP()),
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
+        ChangeNotifierProvider(create: (_) => LeaderboardProvider()),
+        ChangeNotifierProvider(create: (_) => FileUploadProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -154,6 +182,15 @@ class MyApp extends StatelessWidget {
           useMaterial3: false,
           visualDensity: VisualDensity.adaptivePlatformDensity,
           primaryColor: kPrimaryColor,
+          cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
+            brightness: Brightness.dark,
+            scaffoldBackgroundColor: kPrimaryColor,
+            barBackgroundColor: kPrimaryColor,
+            applyThemeToAll: true,
+            primaryColor: kPrimaryColor,
+            primaryContrastingColor: kSecondaryColor,
+          ),
+          dialogBackgroundColor: kPrimaryColor,
           timePickerTheme: TimePickerThemeData(
             backgroundColor: kPrimaryColor,
             dialHandColor: kPrimaryColor,
@@ -171,18 +208,19 @@ class MyApp extends StatelessWidget {
               borderRadius: BorderRadius.circular(18),
             ),
             dialBackgroundColor: kAccentColor,
-            dayPeriodBorderSide: BorderSide(color: kAccentColor, width: 1),
+            dayPeriodBorderSide:
+                const BorderSide(color: kAccentColor, width: 1),
           ),
           datePickerTheme: DatePickerThemeData(
             backgroundColor: kPrimaryColor,
-            todayBorder: BorderSide(color: kPrimaryColor, width: 1),
+            todayBorder: const BorderSide(color: kPrimaryColor, width: 1),
             headerBackgroundColor: Colors.black,
             headerForegroundColor: kSecondaryColor,
             elevation: 20,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
-            weekdayStyle: TextStyle(
+            weekdayStyle: const TextStyle(
               color: kSecondaryColor,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
@@ -191,7 +229,7 @@ class MyApp extends StatelessWidget {
                 .textTheme
                 .apply(bodyColor: kTextColor)
                 .titleLarge,
-            headerHelpStyle: TextStyle(color: kSecondaryColor),
+            headerHelpStyle: const TextStyle(color: kSecondaryColor),
             dayStyle: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w500,

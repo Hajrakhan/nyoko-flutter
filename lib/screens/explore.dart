@@ -141,7 +141,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             const SizedBox(
               height: 20,
             ),
-            TopThreeLeaderBoard(),
+            //TopThreeLeaderBoard(),
             const SizedBox(
               height: 20,
             ),
@@ -152,15 +152,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Recommended ',
+                    'Recommended  ',
                     style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  TextButton(
-                    onPressed: () {},
-                    child: Text(
-                      'See all',
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
                   ),
                 ],
               ),
@@ -169,8 +162,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
               height: 20,
             ),
             //Recommended photographers in horizontal list view
-            SizedBox(
-              height: 200,
+            Container(
+              height: 250,
               child: Consumer<ExploreProvider>(
                 builder: (context, ExploreProvider explore, child) {
                   return ListView.builder(
