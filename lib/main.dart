@@ -1,10 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
-import 'package:nyoko/backend/auth.dart';
+import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -37,6 +39,7 @@ import 'package:nyoko/screens/becomePhotographer.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/calander/calander.dart';
+import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/checklist.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
@@ -44,9 +47,6 @@ import 'package:nyoko/screens/common/invite.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/screens/explore.dart';
 import 'package:nyoko/screens/homescreen.dart';
-import 'package:nyoko/consts.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/photoshootDetails.dart';
@@ -61,7 +61,6 @@ import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/screens/splash.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 // ignore: depend_on_referenced_packages
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:workmanager/workmanager.dart';
@@ -127,7 +126,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLoading.instance
-      ..displayDuration = const Duration(milliseconds: 1000)
+      ..displayDuration = const Duration(milliseconds: 2000)
       ..indicatorType = EasyLoadingIndicatorType.wave
       // ..loadingStyle = EasyLoadingStyle.dark
       ..loadingStyle = EasyLoadingStyle.custom
@@ -176,7 +175,9 @@ class MyApp extends StatelessWidget {
         checkerboardRasterCacheImages: true,
         theme: ThemeData(
           primaryColor: Colors.white,
-          backgroundColor: Colors.white,
+          colorScheme: ColorScheme.fromSwatch()
+              .copyWith(secondary: kPrimaryColor)
+              .copyWith(secondary: Colors.white),
         ),
         darkTheme: ThemeData(
           useMaterial3: false,

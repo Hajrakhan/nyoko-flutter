@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/models/forgotpass.dart';
 import 'package:nyoko/models/login.dart';
@@ -11,8 +12,8 @@ class Authentication with ChangeNotifier {
     return status;
   }
 
-  Future<int> signUp(SignupModel signup) async {
-    int status = await Auth.signUp(signup);
+  Future<Response> signUp(SignupModel signup) async {
+    Response status = await Auth.signUp(signup);
     return status;
   }
 

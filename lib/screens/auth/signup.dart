@@ -1,15 +1,14 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/signup.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
-import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/auth/otp.dart';
-import 'package:nyoko/screens/auth/verfy.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/auth/widgets/checkbox.dart';
-import 'package:nyoko/screens/auth/widgets/error.dart';
 import 'package:nyoko/screens/auth/widgets/heading.dart';
 import 'package:nyoko/screens/auth/widgets/input_feild.dart';
 import 'package:nyoko/screens/auth/widgets/link.dart';
@@ -165,7 +164,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     validator: (value) {
                       value = value!.trim();
                       RegExp usernameRegex = RegExp(r'^[a-zA-Z0-9_\,.]{8,20}$');
-                      if (!usernameRegex.hasMatch(value!)) {
+                      if (!usernameRegex.hasMatch(value)) {
                         return 'Invalid username';
                       }
                       return null;
@@ -278,14 +277,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 email: emailController.text,
                                 password: passwordController.text,
                               );
-                              emailController.clear();
-                              passwordController.clear();
+
                               Provider.of<Authentication>(context,
                                       listen: false)
                                   .signUp(signupModel)
                                   .then((value) => {
                                         print(value),
-                                        if (value == 201)
+                                        if (value.statusCode == 201)
                                           {
                                             EasyLoading.showSuccess(
                                                 'Account created successfully'),
@@ -302,12 +300,26 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                                                 .toString()),
                                                     withNavBar: false)
                                           },
-                                        if (value != 201)
+                                        if (value.statusCode == 400)
                                           {
-                                            EasyLoading.showError(
-                                                'Something went wrong please try again'),
+                                            //make it line this is {"key": "error "} shows like Key: error
+                                            json
+                                                .decode(value.body)
+                                                .forEach((key, value) => {
+                                                      EasyLoading.showError(
+                                                          '$key: $value'),
+                                                      EasyLoading.dismiss(),
+                                                    }),
+
                                             EasyLoading.dismiss(),
                                           },
+                                        if (value.statusCode == 500)
+                                          {
+                                            EasyLoading.showError(
+                                                'Something went wrong'),
+                                            EasyLoading.dismiss(),
+                                          },
+                                        EasyLoading.dismiss(),
                                       });
                             }
                           });
