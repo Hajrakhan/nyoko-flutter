@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -56,57 +57,39 @@ class _ChangeEmailState extends State<ChangeEmail> {
                 child: Column(
                   children: [
                     inputFeildSettings(
-                      hintText: 'Current Password',
-                      controller: _emailController,
-                      inputType: TextInputType.visiblePassword,
-                      obscureText: !showPassword,
-                      maxLines: 1,
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          showPassword
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                          color: kSecondaryColor,
+                        hintText: 'Current Password',
+                        controller: _emailController,
+                        inputType: TextInputType.visiblePassword,
+                        obscureText: !showPassword,
+                        maxLines: 1,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            showPassword
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                            color: kSecondaryColor,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              showPassword = !showPassword;
+                            });
+                          },
                         ),
-                        onPressed: () {
-                          setState(() {
-                            showPassword = !showPassword;
-                          });
-                        },
-                      ),
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please enter your password';
-                        }
-                        return null;
-                      },
-                    ),
+                        validator: Validators.passwordValidation),
                     const SizedBox(height: 10),
                     inputFeildSettings(
-                      hintText: 'New Email',
-                      controller: _newEmailController,
-                      inputType: TextInputType.emailAddress,
-                      obscureText: false,
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        return null;
-                      },
-                    ),
+                        hintText: 'New Email',
+                        controller: _newEmailController,
+                        inputType: TextInputType.emailAddress,
+                        obscureText: false,
+                        validator: Validators.validateEmail),
                     const SizedBox(height: 10),
                     inputFeildSettings(
-                      hintText: 'Repeat Email',
-                      controller: _repatEmailController,
-                      inputType: TextInputType.emailAddress,
-                      obscureText: false,
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        return null;
-                      },
-                    ),
+                        hintText: 'Repeat Email',
+                        controller: _repatEmailController,
+                        inputType: TextInputType.emailAddress,
+                        obscureText: false,
+                        validator: Validators.validateEmail),
                     const SizedBox(height: 10),
                     const SizedBox(height: 10),
                     Row(

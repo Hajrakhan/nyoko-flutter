@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/models/forgotpass.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -123,25 +124,13 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                           obscureText: false,
                           keyboardType: TextInputType.emailAddress,
                           errorText: 'Please enter valid email',
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              emailController.text = 'Please enter your email';
-                            }
-                            return null;
-                          },
-                        )
+                          validator: Validators.validateEmail)
                       : inputCustom(
                           hint: 'Email address',
                           controller: emailController,
                           obscureText: false,
                           keyboardType: TextInputType.emailAddress,
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              emailController.text = 'Please enter your email';
-                            }
-                            return null;
-                          },
-                        ),
+                          validator: Validators.validateEmail),
                   const SizedBox(
                     height: 20,
                   ),

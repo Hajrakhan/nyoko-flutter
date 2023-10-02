@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -57,59 +58,41 @@ class _ChangePasswordState extends State<ChangePassword> {
                 child: Column(
                   children: [
                     inputFeildSettings(
-                      hintText: 'Old Password',
-                      controller: _oldPasswordController,
-                      inputType: TextInputType.visiblePassword,
-                      obscureText: !showPassword,
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          showPassword
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                          color: kSecondaryColor,
+                        hintText: 'Old Password',
+                        controller: _oldPasswordController,
+                        inputType: TextInputType.visiblePassword,
+                        obscureText: !showPassword,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            showPassword
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                            color: kSecondaryColor,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              showPassword = !showPassword;
+                            });
+                          },
                         ),
-                        onPressed: () {
-                          setState(() {
-                            showPassword = !showPassword;
-                          });
-                        },
-                      ),
-                      maxLines: 1,
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        return null;
-                      },
-                    ),
+                        maxLines: 1,
+                        validator: Validators.validateEmail),
                     const SizedBox(height: 10),
                     inputFeildSettings(
-                      hintText: 'New Password',
-                      controller: _newPasswordController,
-                      inputType: TextInputType.visiblePassword,
-                      obscureText: true,
-                      maxLines: 1,
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        return null;
-                      },
-                    ),
+                        hintText: 'New Password',
+                        controller: _newPasswordController,
+                        inputType: TextInputType.visiblePassword,
+                        obscureText: true,
+                        maxLines: 1,
+                        validator: Validators.validateEmail),
                     const SizedBox(height: 10),
                     inputFeildSettings(
-                      hintText: 'Repeat Password',
-                      controller: _confirmPasswordController,
-                      inputType: TextInputType.visiblePassword,
-                      obscureText: true,
-                      maxLines: 1,
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        return null;
-                      },
-                    ),
+                        hintText: 'Repeat Password',
+                        controller: _confirmPasswordController,
+                        inputType: TextInputType.visiblePassword,
+                        obscureText: true,
+                        maxLines: 1,
+                        validator: Validators.validateEmail),
                     const SizedBox(height: 10),
                     const SizedBox(height: 10),
                     Row(

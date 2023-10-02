@@ -7,6 +7,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:lecle_downloads_path_provider/lecle_downloads_path_provider.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
@@ -728,11 +729,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         child: TextFormField(
                           controller: _reviewController,
                           cursorColor: kSecondaryColor,
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              return 'Please enter your review';
-                            }
-                          },
+                          validator: Validators.reviewValidation,
                           decoration: InputDecoration(
                             hintText: 'Write your review here',
                             hintStyle: const TextStyle(

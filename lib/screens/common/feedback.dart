@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -89,57 +90,33 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                     child: Column(
                       children: [
                         inputFeildCommon(
-                          hintText: 'First Name',
-                          controller: _fnameController,
-                          inputType: TextInputType.name,
-                          obscureText: false,
-                          validator: (value) {
-                            if (value.isEmpty) {
-                              return 'Please enter your first name';
-                            }
-                            return null;
-                          },
-                        ),
+                            hintText: 'First Name',
+                            controller: _fnameController,
+                            inputType: TextInputType.name,
+                            obscureText: false,
+                            validator: Validators.validateFirstName),
                         const SizedBox(height: 10),
                         inputFeildCommon(
-                          hintText: 'Last Name',
-                          controller: _lnameController,
-                          inputType: TextInputType.name,
-                          obscureText: false,
-                          validator: (value) {
-                            if (value.isEmpty) {
-                              return 'Please enter your last name';
-                            }
-                            return null;
-                          },
-                        ),
+                            hintText: 'Last Name',
+                            controller: _lnameController,
+                            inputType: TextInputType.name,
+                            obscureText: false,
+                            validator: Validators.validateLastName),
                         const SizedBox(height: 10),
                         inputFeildCommon(
-                          hintText: 'What is your question about?',
-                          controller: _questionController,
-                          inputType: TextInputType.text,
-                          obscureText: false,
-                          validator: (value) {
-                            if (value.isEmpty) {
-                              return 'Please enter your question';
-                            }
-                            return null;
-                          },
-                        ),
+                            hintText: 'What is your question about?',
+                            controller: _questionController,
+                            inputType: TextInputType.text,
+                            obscureText: false,
+                            validator: Validators.questionValidation),
                         const SizedBox(height: 10),
                         inputFeildCommon(
-                          hintText: 'Explain your question in detail',
-                          controller: _detailsController,
-                          inputType: TextInputType.text,
-                          obscureText: false,
-                          maxLines: 5,
-                          validator: (value) {
-                            if (value.isEmpty) {
-                              return 'Please enter your details';
-                            }
-                            return null;
-                          },
-                        ),
+                            hintText: 'Explain your question in detail',
+                            controller: _detailsController,
+                            inputType: TextInputType.text,
+                            obscureText: false,
+                            maxLines: 5,
+                            validator: Validators.detailValidation),
                         const SizedBox(height: 10),
                         checkboxCommon(
                           text: 'Are you a Photographer?',

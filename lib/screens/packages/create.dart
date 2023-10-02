@@ -10,6 +10,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/location.dart';
@@ -267,18 +268,12 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                               ),
                               const SizedBox(height: 20),
                               inputFeildCommon(
-                                hintText: 'Title',
-                                controller: _titleController,
-                                maxLength: 100,
-                                inputType: TextInputType.text,
-                                obscureText: false,
-                                validator: (value) {
-                                  if (value.isEmpty) {
-                                    return 'Please enter a title';
-                                  }
-                                  return null;
-                                },
-                              ),
+                                  hintText: 'Title',
+                                  controller: _titleController,
+                                  maxLength: 100,
+                                  inputType: TextInputType.text,
+                                  obscureText: false,
+                                  validator: Validators.titleValidation),
 
                               // const SizedBox(height: 20),
                               // inputFeildCommon(
@@ -295,37 +290,25 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                               // ),
                               const SizedBox(height: 20),
                               inputFeildCommon(
-                                hintText: 'Brief description of the package',
-                                controller: _descriptionController,
-                                inputType: TextInputType.text,
-                                obscureText: false,
-                                maxLines: 5,
-                                maxLength: 500,
-                                validator: (value) {
-                                  if (value.isEmpty) {
-                                    return 'Please enter a description';
-                                  }
-                                  return null;
-                                },
-                              ),
+                                  hintText: 'Brief description of the package',
+                                  controller: _descriptionController,
+                                  inputType: TextInputType.text,
+                                  obscureText: false,
+                                  maxLines: 5,
+                                  maxLength: 500,
+                                  validator: Validators.descriptionValidation),
                               const SizedBox(height: 20),
                               //price Feild with trailing icon
                               Consumer<PackageProvider>(
                                 builder: (context, value, child) {
                                   return priceFeildPkg(
-                                    hintText: 'Price per hour',
-                                    controller: _priceController,
-                                    inputType: TextInputType.number,
-                                    obscureText: false,
-                                    currency: value.currentCurrency,
-                                    context: context,
-                                    validator: (value) {
-                                      if (value.isEmpty) {
-                                        return 'Please enter a price';
-                                      }
-                                      return null;
-                                    },
-                                  );
+                                      hintText: 'Price per hour',
+                                      controller: _priceController,
+                                      inputType: TextInputType.number,
+                                      obscureText: false,
+                                      currency: value.currentCurrency,
+                                      context: context,
+                                      validator: Validators.priceValidation);
                                 },
                               ),
                               const SizedBox(height: 20),
@@ -346,13 +329,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                           );
                                         });
                                       },
-                                      validator: (value) {
-                                        if (_locationIds.isEmpty) {
-                                          return 'Please enter a location';
-                                        }
-                                        return null;
-                                      },
-                                    )
+                                      validator: Validators.locationValidation)
                                   : const SizedBox(),
                               const SizedBox(height: 20),
                               //show pridicted locations in overlay
