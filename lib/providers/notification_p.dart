@@ -28,6 +28,7 @@ class NotificationProvider with ChangeNotifier {
   Future<void> getNotifications() async {
     final notifications = await Notifications().getNotifications();
     setNotification(notifications);
+    notifyListeners();
   }
 
   //mark all notifications as read
@@ -50,6 +51,7 @@ class NotificationProvider with ChangeNotifier {
 
   NotificationProvider() {
     getNewNotifications();
+    getNotifications();
   }
   Future<void> getNewNotifications() async {
     final channel = await Notifications().getNewNotifications();
