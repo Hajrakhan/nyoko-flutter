@@ -45,7 +45,6 @@ class _RequestCardState extends State<RequestCard> {
 
   @override
   Widget build(BuildContext context) {
-    print(widget.time);
     return badges.Badge(
       badgeStyle: const BadgeStyle(
         padding: EdgeInsets.all(5),
