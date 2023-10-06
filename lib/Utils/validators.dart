@@ -2,7 +2,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class Validators {
   static String? validateEmail(String? value) {
-    if (value!.isEmpty) {
+    if (value!.isEmpty || value == '') {
       return 'Please enter your email';
     }
     // Check if the entered email is valid using a regular expression
@@ -14,7 +14,7 @@ class Validators {
   }
 
   static String? validateFirstName(String? value) {
-    if (value!.isEmpty) {
+    if (value!.isEmpty || value == '') {
       return 'Please enter your first name';
     }
     return null;
@@ -28,14 +28,17 @@ class Validators {
   }
 
   static String? passwordValidation(String? value) {
-    if (value!.isEmpty) {
+    if (value!.isEmpty || value == '') {
       return 'Please enter your password';
+    }
+    if (value!.length < 8) {
+      return 'Invalid password!';
     }
     return null;
   }
 
   static String? fullNameValidation(String? value) {
-    if (value!.isEmpty) {
+    if (value!.isEmpty || value == '') {
       return 'Please enter your name';
     }
     if (value.split(' ').length < 2) {
