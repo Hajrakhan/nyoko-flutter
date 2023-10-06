@@ -137,6 +137,87 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           'Your booking has been accepted ,please rate the client and provide a review for the photoshoot',
     },
   ];
+
+  List statusGuidesUser = [
+    {
+      'status': 'Pending',
+      'description':
+          'Your booking is pending please wait for the photographer to confirm your booking',
+    },
+    {
+      'status': 'Confirmed',
+      'description':
+          'Your booking is confirmed please wait for the photographer to deliver your photoshoot',
+    },
+    {
+      'status': 'Withdrawn',
+      'description':
+          'Your booking has been withdrawn by you, Photographer will be notified',
+    },
+    {
+      'status': 'Delivered',
+      'description': 'Your booking is Delivered please confirm the photoshoot',
+    },
+    {
+      'status': 'Cancelled',
+      'description':
+          'Your photoshoot has been cancelled, please contact the photographer for more information',
+    },
+    {
+      'status': 'Rejected',
+      'description':
+          'Your booking is rejected please try again with another photographer',
+    },
+    {
+      'status': 'Expired',
+      'description':
+          'Your booking offer has been expired because of no response from photographer, please contact the photographer for more information',
+    },
+    {
+      'status': 'Completed',
+      'description':
+          'Your booking is completed you can download the photoshoot from the download button',
+    }
+  ];
+
+  //list of action guides for photographer side status
+  List statusGuidesPhotographer = [
+    {
+      'status': 'Pending',
+      'description': 'Your booking is pending!',
+    },
+    {
+      'status': 'Confirmed',
+      'description':
+          'your booking has been confirmed, please arrive at the location on time',
+    },
+    {
+      'status': 'Withdrawn',
+      'description': 'Your booking has been withdrawn by the client',
+    },
+    {
+      'status': 'Delivered',
+      'description': 'Your photoshoot has been delivered',
+    },
+    {
+      'status': 'Cancelled',
+      'description': 'Your photoshoot has been cancelled by you',
+    },
+    {
+      'status': 'Rejected',
+      'description': 'Your have rejected the booking',
+    },
+    {
+      'status': 'Expired',
+      'description':
+          'Your booking offer has been expired because of no response from client, please contact the client for more information',
+    },
+    {
+      'status': 'Completed',
+      'description': 'Your booking has been accepted ',
+    },
+  ];
+
   final _formKey = GlobalKey<FormState>();
 
   @override
@@ -431,7 +512,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
 
               const SizedBox(height: 10),
               //show a box with the current status of the booking and what to do next
-              statusCard(),
+              statusCard(isPhotographer),
 
               const SizedBox(height: 10),
               if (pageData.bookingStatus?.name == 'Completed') reviewSection(),
@@ -914,7 +995,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     );
   }
 
-  Container statusCard() {
+  Container statusCard(isPhotographer) {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -956,57 +1037,120 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
             ],
           ),
           const SizedBox(height: 10),
-          //show a little description of the status
-          if (pageData.bookingStatus?.name == 'Pending')
-            const Text(
-              'Your booking is pending please wait for the photographer to confirm your booking',
-              style: TextStyle(
-                fontFamily: kFontFamily,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          if (pageData.bookingStatus?.name == 'Confirmed')
-            const Text(
-              'Your booking is confirmed please wait for the photographer to deliver your photoshoot',
-              style: TextStyle(
-                fontFamily: kFontFamily,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          if (pageData.bookingStatus?.name == 'Rejected')
-            const Text(
-              'Your booking is rejected please try again with another photographer',
-              style: TextStyle(
-                fontFamily: kFontFamily,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-
-          if (pageData.bookingStatus?.name == 'Delivered')
-            const Text(
-              'Your booking is Delivered please confirm the photoshoot',
-              style: TextStyle(
-                fontFamily: kFontFamily,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          if (pageData.bookingStatus?.name == 'Completed')
-            const Text(
-              'Your booking is completed you can download the photoshoot from the download button',
-              style: TextStyle(
-                fontFamily: kFontFamily,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+          isPhotographer
+              ? Text(
+                  '${statusGuidesPhotographer.firstWhere((element) => element['status'] == pageData.bookingStatus?.name)['description']}',
+                  style: const TextStyle(
+                    fontFamily: kFontFamily,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                )
+              : Text(
+                  '${statusGuidesUser.firstWhere((element) => element['status'] == pageData.bookingStatus?.name)['description']}',
+                  style: const TextStyle(
+                    fontFamily: kFontFamily,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ))
         ],
       ),
     );
   }
+
+  // Container statusCard1() {
+  //   return Container(
+  //     padding: const EdgeInsets.all(10),
+  //     decoration: BoxDecoration(
+  //       color: kPrimaryColor,
+  //       borderRadius: BorderRadius.circular(6),
+  //     ),
+  //     child: Column(
+  //       mainAxisAlignment: MainAxisAlignment.start,
+  //       crossAxisAlignment: CrossAxisAlignment.start,
+  //       children: [
+  //         const Text(
+  //           'Booking Status',
+  //           style: TextStyle(
+  //             fontFamily: kFontFamily,
+  //             fontSize: 16,
+  //             fontWeight: FontWeight.w600,
+  //           ),
+  //         ),
+  //         const SizedBox(height: 10),
+  //         Row(
+  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //           children: [
+  //             const Text(
+  //               'Status:',
+  //               style: TextStyle(
+  //                 fontFamily: kFontFamily,
+  //                 fontSize: 16,
+  //                 fontWeight: FontWeight.w600,
+  //               ),
+  //             ),
+  //             Text(
+  //               '${pageData.bookingStatus?.name}',
+  //               style: const TextStyle(
+  //                 fontFamily: kFontFamily,
+  //                 fontSize: 16,
+  //                 fontWeight: FontWeight.w600,
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //         const SizedBox(height: 10),
+  //         //show a little description of the status
+  //         if (pageData.bookingStatus?.name == 'Pending')
+  //           const Text(
+  //             'Your booking is pending please wait for the photographer to confirm your booking',
+  //             style: TextStyle(
+  //               fontFamily: kFontFamily,
+  //               fontSize: 16,
+  //               fontWeight: FontWeight.w600,
+  //             ),
+  //           ),
+  //         if (pageData.bookingStatus?.name == 'Confirmed')
+  //           const Text(
+  //             'Your booking is confirmed please wait for the photographer to deliver your photoshoot',
+  //             style: TextStyle(
+  //               fontFamily: kFontFamily,
+  //               fontSize: 16,
+  //               fontWeight: FontWeight.w600,
+  //             ),
+  //           ),
+  //         if (pageData.bookingStatus?.name == 'Rejected')
+  //           const Text(
+  //             'Your booking is rejected please try again with another photographer',
+  //             style: TextStyle(
+  //               fontFamily: kFontFamily,
+  //               fontSize: 16,
+  //               fontWeight: FontWeight.w600,
+  //             ),
+  //           ),
+
+  //         if (pageData.bookingStatus?.name == 'Delivered')
+  //           const Text(
+  //             'Your booking is Delivered please confirm the photoshoot',
+  //             style: TextStyle(
+  //               fontFamily: kFontFamily,
+  //               fontSize: 16,
+  //               fontWeight: FontWeight.w600,
+  //             ),
+  //           ),
+  //         if (pageData.bookingStatus?.name == 'Completed')
+  //           const Text(
+  //             'Your booking is completed you can download the photoshoot from the download button',
+  //             style: TextStyle(
+  //               fontFamily: kFontFamily,
+  //               fontSize: 16,
+  //               fontWeight: FontWeight.w600,
+  //             ),
+  //           ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   Consumer<PhotoVaultP> photographerCRDCmp() {
     return Consumer<PhotoVaultP>(
