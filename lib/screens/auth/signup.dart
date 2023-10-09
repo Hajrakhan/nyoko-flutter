@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/signup.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -13,6 +14,7 @@ import 'package:nyoko/screens/auth/widgets/heading.dart';
 import 'package:nyoko/screens/auth/widgets/input_feild.dart';
 import 'package:nyoko/screens/auth/widgets/link.dart';
 import 'package:nyoko/screens/auth/widgets/text.dart';
+import 'package:nyoko/screens/profile/widgets/name.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -115,41 +117,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     height: 20,
                   ),
                   inputCustom(
-                    hint: 'Full Name',
-                    controller: nameController,
-                    obscureText: false,
-                    keyboardType: TextInputType.name,
-                    validator: (value) {
-                      if (value!.isEmpty) {
-                        return 'Please enter your name';
-                      }
-                      if (value.split(' ').length < 2) {
-                        return 'Please enter your full name';
-                      }
-                      return null;
-                    },
-                  ),
+                      hint: 'Full Name',
+                      controller: nameController,
+                      obscureText: false,
+                      keyboardType: TextInputType.name,
+                      validator: Validators.fullNameValidation),
                   const SizedBox(
                     height: 20,
                   ),
                   inputCustom(
-                    hint: 'Email',
-                    controller: emailController,
-                    obscureText: false,
-                    keyboardType: TextInputType.emailAddress,
-                    validator: (value) {
-                      if (value!.isEmpty) {
-                        return 'Please enter your email';
-                      }
-                      // Check if the entered email is valid using a regular expression
-                      if (!RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$')
-                          .hasMatch(value)) {
-                        return 'Please enter a valid email address';
-                      }
-
-                      return null;
-                    },
-                  ),
+                      hint: 'Email',
+                      controller: emailController,
+                      obscureText: false,
+                      keyboardType: TextInputType.emailAddress,
+                      validator: Validators.validateEmail),
 
                   const SizedBox(
                     height: 20,
@@ -157,19 +138,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
 
                   inputCustom(
-                    hint: 'Username',
-                    controller: usernameController,
-                    obscureText: false,
-                    keyboardType: TextInputType.name,
-                    validator: (value) {
-                      value = value!.trim();
-                      RegExp usernameRegex = RegExp(r'^[a-zA-Z0-9_\,.]{8,20}$');
-                      if (!usernameRegex.hasMatch(value)) {
-                        return 'Invalid username';
-                      }
-                      return null;
-                    },
-                  ),
+                      hint: 'Username',
+                      controller: usernameController,
+                      obscureText: false,
+                      keyboardType: TextInputType.name,
+                      validator: Validators.usernameValidation),
+
                   const SizedBox(
                     height: 20,
                   ),
@@ -184,34 +158,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     height: 20,
                   ),
                   inputCustom(
-                    hint: 'Password',
-                    controller: passwordController,
-                    obscureText: showPassword,
-                    trailingIcon: GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          showPassword = !showPassword;
-                        });
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.only(right: 10),
-                        child: Icon(
-                          showPassword
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                          color: Colors.grey,
-                          size: 20,
+                      hint: 'Password',
+                      controller: passwordController,
+                      obscureText: showPassword,
+                      trailingIcon: GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            showPassword = !showPassword;
+                          });
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 10),
+                          child: Icon(
+                            showPassword
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                            color: Colors.grey,
+                            size: 20,
+                          ),
                         ),
                       ),
-                    ),
-                    keyboardType: TextInputType.visiblePassword,
-                    validator: (value) {
-                      if (value!.isEmpty) {
-                        return 'Please enter your password';
-                      }
-                      return null;
-                    },
-                  ),
+                      keyboardType: TextInputType.visiblePassword,
+                      validator: Validators.passwordValidation),
                   const SizedBox(
                     height: 20,
                   ),

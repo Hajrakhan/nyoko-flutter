@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/providers/common_p.dart';
@@ -63,17 +64,11 @@ class _InviteScreenState extends State<InviteScreen> {
                 child: Column(
                   children: [
                     inputFeildCommon(
-                      hintText: 'Email',
-                      controller: _emailController,
-                      inputType: TextInputType.emailAddress,
-                      obscureText: false,
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        return null;
-                      },
-                    ),
+                        hintText: 'Email',
+                        controller: _emailController,
+                        inputType: TextInputType.emailAddress,
+                        obscureText: false,
+                        validator: Validators.validateEmail),
                     const SizedBox(height: 10),
                     const SizedBox(height: 10),
                     Row(

@@ -8,6 +8,7 @@ Widget searchBar(
   required Function(String value) inSubmit,
 }) {
   return TextFormField(
+    key: const Key('Search'),
     controller: controller,
     autofocus: false,
     cursorHeight: 20,

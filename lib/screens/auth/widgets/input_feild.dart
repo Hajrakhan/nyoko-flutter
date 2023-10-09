@@ -13,6 +13,7 @@ Widget inputCustom({
   String? errorText,
 }) {
   return TextFormField(
+    key: Key(hint),
     controller: controller,
     obscureText: obscureText,
     keyboardType: keyboardType,

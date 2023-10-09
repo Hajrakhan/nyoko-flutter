@@ -1,5 +1,6 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
@@ -76,6 +77,7 @@ class PhotoshootScreen extends StatelessWidget {
                       if (booking.pendingBookings.isEmpty) {
                         return noRequestFound(1);
                       }
+
                       return Container(
                         margin: const EdgeInsets.symmetric(horizontal: 20),
                         child: Text(
@@ -88,6 +90,8 @@ class PhotoshootScreen extends StatelessWidget {
                       );
                     }
                     if (booking.pendingBookings.isNotEmpty) {
+                      print(booking.pendingBookings[index - 1].startDate.hour);
+
                       return RequestCard(
                         booking: booking.pendingBookings[index - 1],
                         key: ValueKey(booking.pendingBookings[index - 1].id),
@@ -101,10 +105,12 @@ class PhotoshootScreen extends StatelessWidget {
                         avatar: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.profilePhoto}'
                             : '${booking.pendingBookings[index - 1].photographer?.profilePhoto}',
-                        time:
-                            '${booking.pendingBookings[index - 1].startDate.hour} : ${booking.pendingBookings[index - 1].startDate.minute}',
+                        time: CommonFunctions.formatTime(
+                            booking.pendingBookings[index - 1].startDate.hour,
+                            booking
+                                .pendingBookings[index - 1].startDate.minute),
                         date:
-                            '${booking.pendingBookings[index - 1].startDate.year} - ${booking.pendingBookings[index - 1].startDate.month} - ${booking.pendingBookings[index - 1].startDate.day}',
+                            '${booking.pendingBookings[index - 1].startDate.year}-${booking.pendingBookings[index - 1].startDate.month}-${booking.pendingBookings[index - 1].startDate.day}',
                         message: booking.pendingBookings[index - 1].about,
                         isPhotographer: isPhotographer,
                         price: '${booking.pendingBookings[index - 1].price}',

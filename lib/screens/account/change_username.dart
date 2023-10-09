@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
@@ -82,44 +83,32 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                     const SizedBox(height: 10),
 
                     inputFeildSettings(
-                      hintText: 'New Username',
-                      controller: _usernameController,
-                      inputType: TextInputType.emailAddress,
-                      obscureText: false,
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        return null;
-                      },
-                    ),
+                        hintText: 'New Username',
+                        controller: _usernameController,
+                        inputType: TextInputType.emailAddress,
+                        obscureText: false,
+                        validator: Validators.validateEmail),
                     const SizedBox(height: 10),
                     inputFeildSettings(
-                      hintText: 'Verify  Password',
-                      controller: _repeatUsernameController,
-                      inputType: TextInputType.visiblePassword,
-                      obscureText: !showPassword,
-                      maxLines: 1,
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          showPassword
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                          color: kSecondaryColor,
+                        hintText: 'Verify  Password',
+                        controller: _repeatUsernameController,
+                        inputType: TextInputType.visiblePassword,
+                        obscureText: !showPassword,
+                        maxLines: 1,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            showPassword
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                            color: kSecondaryColor,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              showPassword = !showPassword;
+                            });
+                          },
                         ),
-                        onPressed: () {
-                          setState(() {
-                            showPassword = !showPassword;
-                          });
-                        },
-                      ),
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please enter your password';
-                        }
-                        return null;
-                      },
-                    ),
+                        validator: Validators.passwordValidation),
                     const SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,

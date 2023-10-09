@@ -107,13 +107,19 @@ class _ViewPackageState extends State<ViewPackage> {
                                             'Are you sure you want to delete this package?'),
                                         actions: [
                                           CupertinoDialogAction(
-                                            child: const Text('Cancel'),
+                                            child: const Text(
+                                              'Cancel',
+                                              style: TextStyle(
+                                                  color: Colors.white),
+                                            ),
                                             onPressed: () {
                                               Navigator.pop(context);
                                             },
                                           ),
                                           CupertinoDialogAction(
-                                            child: const Text('Delete'),
+                                            child: const Text('Delete',
+                                                style: TextStyle(
+                                                    color: Colors.white)),
                                             onPressed: () {
                                               Provider.of<PackageProvider>(
                                                       context,

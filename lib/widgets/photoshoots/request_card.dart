@@ -204,7 +204,7 @@ class _RequestCardState extends State<RequestCard> {
                   size: 16,
                 ),
                 const SizedBox(
-                  width: 5,
+                  width: 3,
                 ),
                 Text(
                   widget.time,
@@ -222,7 +222,8 @@ class _RequestCardState extends State<RequestCard> {
             ),
             //Devider
             Container(
-              width: 300,
+              margin: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+              // width: 300,
               height: 1,
               color: kAccentColor,
             ),
