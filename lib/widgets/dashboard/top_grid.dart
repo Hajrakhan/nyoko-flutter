@@ -49,12 +49,16 @@ Widget topGridDesktop() {
                             const SizedBox(
                               height: 20,
                             ),
-                            const Text('Profile Creation',
-                                style: TextStyle(
-                                    color: kSecondaryColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14)),
+                            const FittedBox(
+                                fit: BoxFit.fitWidth,
+                                child: Text(
+                                  'Profile Creation',
+                                  style: TextStyle(
+                                      color: kSecondaryColor,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14),
+                                )),
                             const SizedBox(
                               height: 20,
                             ),

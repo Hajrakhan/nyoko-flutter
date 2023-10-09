@@ -19,6 +19,8 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
+import '../../Utils/validators.dart';
+
 class LoginScreen extends StatefulWidget {
   static const routeName = '/login';
   const LoginScreen({super.key});
@@ -78,50 +80,37 @@ class _LoginScreenState extends State<LoginScreen> {
                       height: 10,
                     ),
                     inputCustom(
-                      hint: 'Email address',
-                      controller: emailController,
-                      obscureText: false,
-                      keyboardType: TextInputType.emailAddress,
-                      validator: (value) {
-                        if (value!.isEmpty) {
-                          return 'Please enter your email address';
-                        }
-                        if (!value.contains('@')) {
-                          return 'Please enter a valid email address';
-                        }
-                        return null;
-                      },
-                    ),
+                        hint: 'Email address',
+                        controller: emailController,
+                        obscureText: false,
+                        keyboardType: TextInputType.emailAddress,
+                        validator: Validators.validateEmail),
                     const SizedBox(
                       height: 20,
                     ),
                     inputCustom(
-                      hint: 'Password',
-                      controller: passwordController,
-                      obscureText: showPass ? false : true,
-                      trailingIcon: GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            showPass = !showPass;
-                          });
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 10),
-                          child: Icon(
-                            showPass ? Icons.visibility : Icons.visibility_off,
-                            color: Colors.grey,
-                            size: 20,
+                        hint: 'Password',
+                        controller: passwordController,
+                        obscureText: showPass ? false : true,
+                        trailingIcon: GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              showPass = !showPass;
+                            });
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 10),
+                            child: Icon(
+                              showPass
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                              color: Colors.grey,
+                              size: 20,
+                            ),
                           ),
                         ),
-                      ),
-                      keyboardType: TextInputType.visiblePassword,
-                      validator: (value) {
-                        if (value!.isEmpty) {
-                          return 'Please enter your password';
-                        }
-                        return null;
-                      },
-                    ),
+                        keyboardType: TextInputType.visiblePassword,
+                        validator: Validators.passwordValidation),
                     const SizedBox(
                       height: 20,
                     ),

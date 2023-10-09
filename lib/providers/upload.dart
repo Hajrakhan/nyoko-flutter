@@ -1,8 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:nyoko/backend/photovault.dart';
-import 'package:nyoko/common.dart';
+import 'package:nyoko/providers/photovault.dart';
 
 class FileUploadProvider with ChangeNotifier {
   //this is a provider for file uploads it will have Queue of jobs to be uploaded which will be uploaded in the background
@@ -13,7 +12,7 @@ class FileUploadProvider with ChangeNotifier {
   //A job will have a list of files that are currently being uploaded
   //A job will have a list of files that are waiting to be uploaded
 
-  List<Job> _jobs = [];
+  final List<Job> _jobs = [];
 
   List<Job> get jobs => _jobs;
 
@@ -140,28 +139,7 @@ class FileUploadProvider with ChangeNotifier {
     // Get the job
     Job job = _jobs.firstWhere((element) => element.bookingId == bookingId);
     //send silent notification for the upload progress
-    final notificationPush = FlutterLocalNotificationsPlugin();
-    notificationPush.show(
-      bookingId,
-      'Uploading files',
-      'Uploading files for booking $bookingId',
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'channel id',
-          'channel name',
-          largeIcon: DrawableResourceAndroidBitmap('app_icon'),
-          importance: Importance.max,
-          priority: Priority.high,
-          ongoing: false,
-          autoCancel: false,
-          progress: 0,
-          playSound: true,
-          enableVibration: true,
-          icon: 'app_icon',
-          styleInformation: BigTextStyleInformation(''),
-        ),
-      ),
-    );
+
     // Get the pending files
     List<XFile> pendingFiles =
         List.from(job.pendingFiles); // Create a copy of the list
@@ -185,30 +163,14 @@ class FileUploadProvider with ChangeNotifier {
         // Remove the file from uploading files
         removeFileUploading(bookingId, file);
         // Send a notification for the upload progress
-        notificationPush.show(
-          bookingId,
-          'Uploading files',
-          'Uploading files for booking $bookingId',
-          const NotificationDetails(
-            android: AndroidNotificationDetails(
-              'channel id',
-              'channel name',
-              largeIcon: DrawableResourceAndroidBitmap('app_icon'),
-              importance: Importance.max,
-              priority: Priority.high,
-              ongoing: false,
-              autoCancel: false,
-              progress: 0,
-              playSound: true,
-              enableVibration: true,
-              icon: 'app_icon',
-              styleInformation: BigTextStyleInformation(''),
-            ),
-          ),
-        );
       }
       // Unqueue the job
       unqueueJob(bookingId);
+      //can i call anothrt provider from here
+      //call photovault provider and refresh the files
+      PhotoVaultP photoVaultP = PhotoVaultP();
+      photoVaultP.getDeliverables();
+      // Send a notification for the upload progress
     } catch (e) {
       // Handle the exception here
       print('Error occurred: $e');

@@ -9,6 +9,7 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/location.dart';
@@ -271,35 +272,23 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                       ),
                       const SizedBox(height: 20),
                       inputFeildCommon(
-                        hintText: 'Title',
-                        controller: _titleController,
-                        inputType: TextInputType.text,
-                        obscureText: false,
-                        validator: (value) {
-                          if (value.isEmpty) {
-                            return 'Please enter a title';
-                          }
-                          return null;
-                        },
-                      ),
+                          hintText: 'Title',
+                          controller: _titleController,
+                          inputType: TextInputType.text,
+                          obscureText: false,
+                          validator: Validators.titleValidation),
                       const SizedBox(height: 20),
                       //price Feild with trailing icon
                       Consumer<PackageProvider>(
                         builder: (context, value, child) {
                           return priceFeildPkg(
-                            hintText: 'Price per hour',
-                            controller: _priceController,
-                            inputType: TextInputType.number,
-                            obscureText: false,
-                            currency: value.currentCurrency,
-                            context: context,
-                            validator: (value) {
-                              if (value.isEmpty) {
-                                return 'Please enter a price';
-                              }
-                              return null;
-                            },
-                          );
+                              hintText: 'Price per hour',
+                              controller: _priceController,
+                              inputType: TextInputType.number,
+                              obscureText: false,
+                              currency: value.currentCurrency,
+                              context: context,
+                              validator: Validators.priceValidation);
                         },
                       ),
 
@@ -318,18 +307,12 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                       // ),
                       const SizedBox(height: 20),
                       inputFeildCommon(
-                        hintText: 'Description',
-                        controller: _descriptionController,
-                        inputType: TextInputType.text,
-                        obscureText: false,
-                        maxLines: 5,
-                        validator: (value) {
-                          if (value.isEmpty) {
-                            return 'Please enter a description';
-                          }
-                          return null;
-                        },
-                      ),
+                          hintText: 'Description',
+                          controller: _descriptionController,
+                          inputType: TextInputType.text,
+                          obscureText: false,
+                          maxLines: 5,
+                          validator: Validators.descriptionValidation),
                       const SizedBox(height: 20),
 
                       buttonCustom(

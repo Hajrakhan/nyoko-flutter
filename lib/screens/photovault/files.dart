@@ -44,7 +44,7 @@ class _FilesScreenState extends State<FilesScreen> {
                 Consumer<PhotoVaultP>(
                   builder: (context, PhotoVaultP photovault, child) {
                     return Text(
-                      '${photovault.deliverables.where((element) => element.folder == widget.folderName).first.totalFiles} files',
+                      '${photovault.deliverables.where((element) => element.folder == widget.folderName).first.totalFiles} ${photovault.deliverables.where((element) => element.folder == widget.folderName).first.totalFiles == 1 ? 'file' : 'files'}',
                       style: Theme.of(context).textTheme.titleLarge,
                     );
                   },

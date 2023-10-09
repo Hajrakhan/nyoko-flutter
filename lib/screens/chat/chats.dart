@@ -448,13 +448,62 @@ class NotificationsScreen extends StatelessWidget {
             ),
           ),
           //announcements
-          ChangeNotifierProvider(
-            create: (context) => AnoouncementP(),
-            child: Container(
-              padding: const EdgeInsets.all(20),
-              alignment: Alignment.centerLeft,
+          Container(
+            alignment: Alignment.centerLeft,
+            child: ChangeNotifierProvider(
+              create: (context) => AnoouncementP(),
               child: Consumer<AnoouncementP>(
                 builder: (context, AnoouncementP announcement, chisld) {
+                  if (announcement.isEmpty) {
+                    return Center(
+                      child: Container(
+                        width: 300,
+                        height: 200,
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: kInputFieldColor,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: const Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.notifications_off,
+                              size: 50,
+                              color: kSecondaryColor,
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            Text(
+                              'No new announcements yet',
+                              style: TextStyle(
+                                color: kTextColor,
+                                fontSize: 20,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            Text(
+                              'You don\'t have any new announcements yet, but when you do, you\'ll see them here.',
+                              style: TextStyle(
+                                color: kTextColor,
+                                fontFamily: kFontFamily,
+                                fontSize: 16,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }
                   if (announcement.loading) {
                     return const Center(
                         child: SpinKitCircle(

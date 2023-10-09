@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
@@ -63,17 +64,11 @@ class _DeleteAccountState extends State<DeleteAccount> {
                 height: 20,
               ),
               inputFeildSettings(
-                hintText: 'Current Email',
-                controller: _emailController,
-                inputType: TextInputType.emailAddress,
-                obscureText: false,
-                validator: (value) {
-                  if (value.isEmpty) {
-                    return 'Please enter your email';
-                  }
-                  return null;
-                },
-              ),
+                  hintText: 'Current Email',
+                  controller: _emailController,
+                  inputType: TextInputType.emailAddress,
+                  obscureText: false,
+                  validator: Validators.validateEmail),
               const SizedBox(
                 height: 20,
               ),

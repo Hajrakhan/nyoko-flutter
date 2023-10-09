@@ -67,21 +67,6 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                     return PortfolioButton(
                       context,
                       (() => {
-                            //open the image picker
-                            // ImagePicker()
-                            //     .pickImage(source: ImageSource.gallery)
-                            //     .then((value) {
-                            //   if (value != null) {
-                            //     EasyLoading.show(status: 'Uploading...');
-                            //     Provider.of<Portfolio_P>(context, listen: false)
-                            //         .addPortfolioBe(value)
-                            //         .then((value) => {
-                            //               setState(() {
-                            //                 EasyLoading.showSuccess('Uploaded');
-                            //               }),
-                            //             });
-                            //   }
-                            // }),
                             ImagePicker()
                                 .pickMultiImage(
                                     maxHeight: 1000,
@@ -130,15 +115,17 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                                         .map((e) => Hero(
                                               tag: e.id.toString(),
                                               child: Image.network(
-                                                e.file,
+                                                value.getPortfolio[index - 1]
+                                                    .file,
                                                 fit: BoxFit.cover,
                                               ),
                                             ))
                                         .toList(),
                                   ),
                                   Positioned(
-                                    top: 10,
+                                    top: 2,
                                     right: 10,
+                                    // bottom: 10,
                                     child: IconButton(
                                       onPressed: () {
                                         Navigator.pop(context);

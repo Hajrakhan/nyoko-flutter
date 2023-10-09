@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/profile.dart';
@@ -181,67 +182,44 @@ class _EditProfileState extends State<EditProfile> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             inputFeild(
-                              hintText: 'First name',
-                              controller: firstName,
-                              inputType: TextInputType.name,
-                              maxLength: 30,
-                              obscureText: false,
-                              validator: (value) {
-                                if (value.isEmpty) {
-                                  return 'Please enter your first name';
-                                }
-                                return null;
-                              },
-                            ),
+                                hintText: 'First name',
+                                controller: firstName,
+                                inputType: TextInputType.name,
+                                maxLength: 30,
+                                obscureText: false,
+                                validator: Validators.validateFirstName),
+
                             const SizedBox(
                               height: 10,
                             ),
                             inputFeild(
-                              hintText: 'Last name',
-                              controller: lastName,
-                              maxLength: 30,
-                              inputType: TextInputType.name,
-                              obscureText: false,
-                              validator: (value) {
-                                if (value.isEmpty) {
-                                  return 'Please enter your last name';
-                                }
-                                return null;
-                              },
-                            ),
+                                hintText: 'Last name',
+                                controller: lastName,
+                                maxLength: 30,
+                                inputType: TextInputType.name,
+                                obscureText: false,
+                                validator: Validators.validateLastName),
                             const SizedBox(
                               height: 10,
                             ),
                             //gender
                             inputFeild(
-                              hintText: 'Gender',
-                              controller: gender,
-                              inputType: TextInputType.text,
-                              obscureText: false,
-                              validator: (value) {
-                                if (value.isEmpty) {
-                                  return 'Please Add your gender';
-                                }
-                                return null;
-                              },
-                            ),
+                                hintText: 'Gender',
+                                controller: gender,
+                                inputType: TextInputType.text,
+                                obscureText: false,
+                                validator: Validators.genderValidation),
                             const SizedBox(
                               height: 10,
                             ),
                             //home town
                             inputFeild(
-                              hintText: 'Home Address',
-                              controller: homeAdress,
-                              maxLength: 100,
-                              inputType: TextInputType.text,
-                              obscureText: false,
-                              validator: (value) {
-                                if (value.isEmpty) {
-                                  return 'Please Add your home address';
-                                }
-                                return null;
-                              },
-                            ),
+                                hintText: 'Home Address',
+                                controller: homeAdress,
+                                maxLength: 100,
+                                inputType: TextInputType.text,
+                                obscureText: false,
+                                validator: Validators.addressValidation),
                             const SizedBox(
                               height: 10,
                             ),
@@ -281,7 +259,7 @@ class _EditProfileState extends State<EditProfile> {
                                 controller: dobController,
                                 inputType: TextInputType.datetime,
                                 obscureText: false,
-                                validator: (value) {},
+                                validator: Validators.dobValidation,
                                 enabled: false,
                               ),
                             ),
@@ -291,71 +269,47 @@ class _EditProfileState extends State<EditProfile> {
                             ),
                             //phone
                             inputFeild(
-                              hintText: 'Phone',
-                              maxLength: 15,
-                              controller: phoneController,
-                              inputType: TextInputType.phone,
-                              obscureText: false,
-                              validator: (value) {
-                                if (value.isEmpty) {
-                                  return 'Please Add your phone number';
-                                }
-                                return null;
-                              },
-                            ),
+                                hintText: 'Phone',
+                                maxLength: 15,
+                                controller: phoneController,
+                                inputType: TextInputType.phone,
+                                obscureText: false,
+                                validator: Validators.phoneValidation),
                             const SizedBox(
                               height: 10,
                             ),
                             //language
                             inputFeild(
-                              hintText: 'Languages',
-                              controller: languageController,
-                              inputType: TextInputType.text,
-                              obscureText: false,
-                              validator: (value) {
-                                if (value.isEmpty) {
-                                  return 'Please Add your languages';
-                                }
-                                return null;
-                              },
-                            ),
+                                hintText: 'Languages',
+                                controller: languageController,
+                                inputType: TextInputType.text,
+                                obscureText: false,
+                                validator: Validators.languageValidation),
                             const SizedBox(
                               height: 10,
                             ),
                             //bio
                             inputFeild(
-                              hintText: 'About you',
-                              controller: bioController,
-                              context: context,
-                              maxLines: 3,
-                              minLines: 3,
-                              maxLength: 500,
-                              inputType: TextInputType.text,
-                              obscureText: false,
-                              validator: (value) {
-                                if (value.isEmpty) {
-                                  return 'Please Add your bio';
-                                }
-                                return null;
-                              },
-                            ),
+                                hintText: 'About you',
+                                controller: bioController,
+                                context: context,
+                                maxLines: 3,
+                                minLines: 3,
+                                maxLength: 500,
+                                inputType: TextInputType.text,
+                                obscureText: false,
+                                validator: Validators.bioValidation),
                             const SizedBox(
                               height: 10,
                             ),
                             //camera
                             inputFeild(
-                              hintText: 'Camera',
-                              controller: cameraController,
-                              inputType: TextInputType.text,
-                              maxLength: 30,
-                              obscureText: false,
-                              validator: (value) {
-                                if (value.isEmpty) {
-                                  return 'Please Add your camera';
-                                }
-                                return null;
-                              },
-                            ),
+                                hintText: 'Camera',
+                                controller: cameraController,
+                                inputType: TextInputType.text,
+                                maxLength: 30,
+                                obscureText: false,
+                                validator: Validators.cameraValidation),
                             const SizedBox(
                               height: 20,
                             ),

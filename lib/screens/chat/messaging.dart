@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/chat.dart';
@@ -204,42 +205,36 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     Expanded(
                       flex: 1,
                       child: TextFormField(
-                        controller: _messageController,
-                        readOnly: isLoading,
-                        autofocus: false,
-                        maxLines: 1,
-                        minLines: 1,
-                        maxLength: 1000,
-                        focusNode: FocusNode(),
-                        //send on enter
-                        onFieldSubmitted: (value) {
-                          //dont close keyboard
-                          Message message = Message(
-                            message: _messageController.text,
-                            seen: false,
-                            chatId: widget.chatId,
-                            seenByUser: false,
-                          );
-                          _messageController.clear();
-                          Provider.of<ChatProvider>(context, listen: false)
-                              .sendMessage(message);
-                        },
-                        style: const TextStyle(color: Colors.white),
-                        decoration: const InputDecoration(
-                          hintText: 'Type a message',
-                          hintStyle: TextStyle(color: Colors.white),
-                          //border radius
-                          border: InputBorder.none,
-                          //counter text
-                          counterText: '',
-                        ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Please enter a message';
-                          }
-                          return null;
-                        },
-                      ),
+                          controller: _messageController,
+                          readOnly: isLoading,
+                          autofocus: false,
+                          maxLines: 1,
+                          minLines: 1,
+                          maxLength: 1000,
+                          focusNode: FocusNode(),
+                          //send on enter
+                          onFieldSubmitted: (value) {
+                            //dont close keyboard
+                            Message message = Message(
+                              message: _messageController.text,
+                              seen: false,
+                              chatId: widget.chatId,
+                              seenByUser: false,
+                            );
+                            _messageController.clear();
+                            Provider.of<ChatProvider>(context, listen: false)
+                                .sendMessage(message);
+                          },
+                          style: const TextStyle(color: Colors.white),
+                          decoration: const InputDecoration(
+                            hintText: 'Type a message',
+                            hintStyle: TextStyle(color: Colors.white),
+                            //border radius
+                            border: InputBorder.none,
+                            //counter text
+                            counterText: '',
+                          ),
+                          validator: Validators.messageValidation),
                     ),
                     IconButton(
                       icon: const Icon(Icons.send, color: Colors.white),
