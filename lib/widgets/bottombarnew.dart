@@ -1,5 +1,6 @@
 import 'package:badges/badges.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/notification_p.dart';
@@ -30,7 +31,10 @@ class _BottomBarNewState extends State<BottomBarNew> {
       PersistentTabController(initialIndex: 0);
   List<Widget> _buildScreens() {
     return [
-      const HomeScreen(),
+      HomeScreen(
+        futurePredictions:
+            Future.value(FindAutocompletePredictionsResponse([])),
+      ),
       const PhotoshootScreen(),
       const ExploreScreen(),
       NotificationsScreen(),

@@ -14,7 +14,10 @@ import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
   static const routeName = '/home';
-  const HomeScreen({Key? key}) : super(key: key);
+  Future<FindAutocompletePredictionsResponse?> futurePredictions;
+  // ignore: prefer_const_constructors
+
+  HomeScreen({Key? key, required this.futurePredictions}) : super(key: key);
   @override
   // ignore: library_private_types_in_public_api
   _HomeScreenState createState() => _HomeScreenState();
@@ -24,9 +27,9 @@ class _HomeScreenState extends State<HomeScreen> {
   int currentIndex = 0;
   TextEditingController controller = TextEditingController();
   final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
-  Future<FindAutocompletePredictionsResponse> predictions =
-      // ignore: prefer_const_constructors
-      Future.value(FindAutocompletePredictionsResponse([]));
+  // Future<FindAutocompletePredictionsResponse> predictions =
+  //     // ignore: prefer_const_constructors
+  //     Future.value(FindAutocompletePredictionsResponse([]));
   @override
   void initState() {
     super.initState();
@@ -87,14 +90,14 @@ class _HomeScreenState extends State<HomeScreen> {
                             if (value.isNotEmpty)
                               {
                                 setState(() {
-                                  predictions =
+                                  widget.futurePredictions =
                                       places.findAutocompletePredictions(value);
                                 })
                               },
                             if (value.isEmpty)
                               {
                                 setState(() {
-                                  predictions = Future.value(
+                                  widget.futurePredictions = Future.value(
                                       const FindAutocompletePredictionsResponse(
                                           []));
                                 })
@@ -115,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   controller.text =
                                       predictionsUpdated[index].fullText;
                                   setState(() {
-                                    predictions = Future.value(
+                                    widget.futurePredictions = Future.value(
                                       const FindAutocompletePredictionsResponse(
                                           []),
                                     );
@@ -160,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         return const SizedBox();
                       }
                     },
-                    future: predictions,
+                    future: widget.futurePredictions,
                   ),
                   const SizedBox(
                     height: 30,

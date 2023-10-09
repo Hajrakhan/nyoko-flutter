@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/backend/auth.dart';
@@ -301,7 +302,10 @@ class MyApp extends StatelessWidget {
         routes: {
           BottomBarNew.routeName: (context) => const BottomBarNew(),
           SplashScreen.routeName: (context) => const SplashScreen(),
-          HomeScreen.routeName: (context) => const HomeScreen(),
+          HomeScreen.routeName: (context) => HomeScreen(
+                futurePredictions:
+                    Future.value(FindAutocompletePredictionsResponse([])),
+              ),
           LoginScreen.routeName: (context) => const LoginScreen(),
           SettingsScreen.routeName: (context) => const SettingsScreen(),
           SignUpScreen.routeName: (context) => const SignUpScreen(),

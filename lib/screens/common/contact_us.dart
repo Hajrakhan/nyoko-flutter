@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/contactus.dart';
 import 'package:nyoko/providers/common_p.dart';
@@ -168,18 +169,18 @@ class _ContactUsState extends State<ContactUs> {
                                                 Navigator.push(
                                                     context,
                                                     MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            MessageScreen(
-                                                              args: ScreenArguments(
-                                                                  title:
-                                                                      'Thank you',
-                                                                  message:
-                                                                      'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
-                                                                  button:
-                                                                      'Home',
-                                                                  route:
-                                                                      const HomeScreen()),
-                                                            )))
+                                                        builder:
+                                                            (context) =>
+                                                                MessageScreen(
+                                                                  args: ScreenArguments(
+                                                                      title: 'Thank you',
+                                                                      message: 'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+                                                                      button: 'Home',
+                                                                      route: HomeScreen(
+                                                                        futurePredictions:
+                                                                            Future.value(FindAutocompletePredictionsResponse([])),
+                                                                      )),
+                                                                )))
                                               });
                                     }
                                   }),
