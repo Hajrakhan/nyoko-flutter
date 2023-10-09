@@ -47,7 +47,7 @@ void main() {
 
     // Enter valid email and password
     await tester.enterText(find.byType(TextFormField).first, 'abc');
-    await tester.enterText(find.byType(TextFormField).last, 'Qwert@1');
+    await tester.enterText(find.byType(TextFormField).last, 'Qwert@132');
 
     // Tap the "Sign In" button
     await tester.tap(find.text('Sign In'));
@@ -83,7 +83,6 @@ void main() {
 
     expect(formKey.currentState!.validate(), isFalse);
   });
-
   testWidgets('Login with Right credentials', (WidgetTester tester) async {
     try {
       await tester.pumpWidget(MultiProvider(
