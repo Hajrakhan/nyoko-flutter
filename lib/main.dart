@@ -302,10 +302,7 @@ class MyApp extends StatelessWidget {
         routes: {
           BottomBarNew.routeName: (context) => const BottomBarNew(),
           SplashScreen.routeName: (context) => const SplashScreen(),
-          HomeScreen.routeName: (context) => HomeScreen(
-                futurePredictions:
-                    Future.value(FindAutocompletePredictionsResponse([])),
-              ),
+          HomeScreen.routeName: (context) => HomeScreen(),
           LoginScreen.routeName: (context) => const LoginScreen(),
           SettingsScreen.routeName: (context) => const SettingsScreen(),
           SignUpScreen.routeName: (context) => const SignUpScreen(),

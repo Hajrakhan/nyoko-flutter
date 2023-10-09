@@ -169,18 +169,18 @@ class _ContactUsState extends State<ContactUs> {
                                                 Navigator.push(
                                                     context,
                                                     MaterialPageRoute(
-                                                        builder:
-                                                            (context) =>
-                                                                MessageScreen(
-                                                                  args: ScreenArguments(
-                                                                      title: 'Thank you',
-                                                                      message: 'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
-                                                                      button: 'Home',
-                                                                      route: HomeScreen(
-                                                                        futurePredictions:
-                                                                            Future.value(FindAutocompletePredictionsResponse([])),
-                                                                      )),
-                                                                )))
+                                                        builder: (context) =>
+                                                            MessageScreen(
+                                                              args: ScreenArguments(
+                                                                  title:
+                                                                      'Thank you',
+                                                                  message:
+                                                                      'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+                                                                  button:
+                                                                      'Home',
+                                                                  route:
+                                                                      HomeScreen()),
+                                                            )))
                                               });
                                     }
                                   }),

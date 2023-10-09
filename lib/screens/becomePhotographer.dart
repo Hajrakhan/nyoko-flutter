@@ -235,11 +235,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                           message:
                                               'Your application has been submitted. We will get back to you within 24 hours.',
                                           button: "Back to Home",
-                                          route: HomeScreen(
-                                            futurePredictions: Future.value(
-                                                FindAutocompletePredictionsResponse(
-                                                    [])),
-                                          ),
+                                          route: HomeScreen(),
                                         ))));
                           } else {
                             Navigator.push(
@@ -251,11 +247,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                           message:
                                               'Your application has failed. Please try again.',
                                           button: "Back to Home",
-                                          route: HomeScreen(
-                                            futurePredictions: Future.value(
-                                                FindAutocompletePredictionsResponse(
-                                                    [])),
-                                          ),
+                                          route: HomeScreen(),
                                         ))));
                           }
                         });

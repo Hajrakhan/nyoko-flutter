@@ -31,10 +31,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
       PersistentTabController(initialIndex: 0);
   List<Widget> _buildScreens() {
     return [
-      HomeScreen(
-        futurePredictions:
-            Future.value(FindAutocompletePredictionsResponse([])),
-      ),
+      HomeScreen(),
       const PhotoshootScreen(),
       const ExploreScreen(),
       NotificationsScreen(),
