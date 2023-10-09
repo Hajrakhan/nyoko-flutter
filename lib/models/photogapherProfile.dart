@@ -12,6 +12,7 @@ class Review {
     this.photographerId,
     this.rating,
     this.review,
+    this.reviewReply,
     this.created,
   });
 
@@ -21,6 +22,7 @@ class Review {
   PhotographerFullProfile? photographerId;
   int? rating;
   String? review;
+  String? reviewReply;
   DateTime? created;
 
   factory Review.fromJson(String str) => Review.fromMap(json.decode(str));
@@ -38,6 +40,7 @@ class Review {
             : PhotographerFullProfile.fromMap(json["photographer_id"]),
         rating: json["rating"],
         review: json["review"],
+        reviewReply: json["reply"],
         created:
             json["created"] == null ? null : DateTime.parse(json["created"]),
       );

@@ -5,7 +5,6 @@ import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
-import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/screens/explore.dart';
@@ -217,12 +216,13 @@ class _BottomBarNewState extends State<BottomBarNew> {
           backgroundColor: kPrimaryColor,
           handleAndroidBackButtonPress: true,
           resizeToAvoidBottomInset: false,
-          bottomScreenMargin: 5,
           stateManagement: true,
           hideNavigationBarWhenKeyboardShows: true,
           decoration: const NavBarDecoration(
             colorBehindNavBar: kPrimaryColor,
-          ),
+          ), //if keyboard is open if open set margin to 0 else set margin to 50
+          bottomScreenMargin:
+              MediaQuery.of(context).viewInsets.bottom > 0 ? 5.0 : 50.0,
           popAllScreensOnTapOfSelectedTab: true,
           popActionScreens: PopActionScreensType.all,
           itemAnimationProperties: const ItemAnimationProperties(

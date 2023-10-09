@@ -10,7 +10,6 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searcheduserhr.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
-import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
