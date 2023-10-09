@@ -88,7 +88,7 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  // WidgetsFlutterBinding.ensureInitialized();
   flutterLocalNotificationsPlugin.initialize(
     // ignore: prefer_const_constructors
     InitializationSettings(
@@ -173,7 +173,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.dark,
         title: 'NYOKO',
-        checkerboardRasterCacheImages: true,
+        checkerboardRasterCacheImages: false,
         theme: ThemeData(
           primaryColor: Colors.white,
           backgroundColor: Colors.white,
