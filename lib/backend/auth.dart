@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:http/http.dart';
+import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/login.dart';
 import 'package:nyoko/models/signup.dart';
-import 'package:nyoko/Utils/api.dart';
-import 'package:localstorage/localstorage.dart';
 
 class Auth {
   static final LocalStorage storage = LocalStorage('nyoko');
@@ -33,7 +33,7 @@ class Auth {
   }
 
   //sign up
-  static Future<int> signUp(SignupModel signup) async {
+  static Future<Response> signUp(SignupModel signup) async {
     final name = signup.fullName.split(' ');
     String firstName = name[0];
     String lastName = name.length > 1 ? name[1] : ' ';
@@ -53,8 +53,7 @@ class Auth {
         're_password': signup.password,
       },
     );
-    print(response.body);
-    return response.statusCode;
+    return response;
   }
 
   //refresh token
