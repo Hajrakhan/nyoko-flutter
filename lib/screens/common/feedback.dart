@@ -176,15 +176,22 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                           MaterialPageRoute(
                                                               builder: (context) =>
                                                                   MessageScreen(
-                                                                    args: ScreenArguments(
-                                                                        title:
-                                                                            'Thank you',
-                                                                        message:
-                                                                            'Your message has been sent successfully our team will review it and get back to you as soon as possible',
-                                                                        button:
-                                                                            'Back',
-                                                                        route:
-                                                                            const SettingsScreen()),
+                                                                    args:
+                                                                        ScreenArguments(
+                                                                      title:
+                                                                          'Thank you',
+                                                                      message:
+                                                                          'Your message has been sent successfully our team will review it and get back to you as soon as possible',
+                                                                      button:
+                                                                          'Back',
+                                                                      route: SettingsScreen(
+                                                                          isPhotographer: Provider.of<ProfileP>(context)
+                                                                              .isVerifiedPhotographer(),
+                                                                          isAbleToRequest: Provider.of<ProfileP>(context)
+                                                                              .ableToRequest,
+                                                                          isLogedIn:
+                                                                              Provider.of<Authentication>(context).isAuth),
+                                                                    ),
                                                                   )))
                                                     }
                                                   else

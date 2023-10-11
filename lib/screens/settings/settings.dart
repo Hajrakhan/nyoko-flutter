@@ -22,7 +22,15 @@ import 'package:provider/provider.dart';
 
 class SettingsScreen extends StatefulWidget {
   static const routeName = '/settings';
-  const SettingsScreen({super.key});
+  bool? isLogedIn;
+  bool? isPhotographer;
+
+  bool? isAbleToRequest;
+  SettingsScreen(
+      {super.key,
+      required this.isAbleToRequest,
+      required this.isLogedIn,
+      required this.isPhotographer});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -33,10 +41,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool isSwitching = false;
   @override
   Widget build(BuildContext context) {
-    bool isLogedIn = Provider.of<Authentication>(context).isAuth;
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
-    bool isAbleToRequest = Provider.of<ProfileP>(context).ableToRequest;
     return isSwitching
         ? const Scaffold(
             body: Center(
@@ -61,7 +65,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    isLogedIn && isAbleToRequest
+                    widget.isLogedIn! && widget.isAbleToRequest!
                         ? settingTile(
                             title: 'Become a Photographer',
                             icon: const Icon(
@@ -86,8 +90,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             },
                           )
                         : const SizedBox(),
-                    isLogedIn
-                        ? isAbleToRequest == false
+                    widget.isLogedIn!
+                        ? widget.isAbleToRequest == false
                             ? settingTile(
                                 title: 'Switch Account',
                                 icon: const Icon(
@@ -107,12 +111,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               )
                             : const SizedBox()
                         : const SizedBox(),
-                    if (isLogedIn)
+                    if (widget.isLogedIn!)
                       const Divider(
                         color: Colors.white,
                         thickness: 1,
                       ),
-                    isLogedIn
+                    widget.isLogedIn!
                         ? settingTile(
                             title: 'Profile',
                             icon: const Icon(
@@ -141,7 +145,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   withNavBar: true);
                             },
                           ),
-                    isLogedIn
+                    widget.isLogedIn!
                         ? settingTile(
                             title: 'Account',
                             icon:
@@ -164,7 +168,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   withNavBar: true);
                             },
                           ),
-                    isLogedIn && !isPhotographer
+                    widget.isLogedIn! && !widget.isPhotographer!
                         ? settingTile(
                             title: 'Saved Photographers',
                             icon: const Icon(
@@ -215,7 +219,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       color: Colors.white,
                       thickness: 1,
                     ),
-                    isLogedIn
+                    widget.isLogedIn!
                         ? settingTile(
                             title: 'Logout',
                             icon: const Icon(Icons.logout_outlined,
