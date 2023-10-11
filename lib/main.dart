@@ -89,7 +89,7 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
 Future<void> main() async {
-  // WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized();
   flutterLocalNotificationsPlugin.initialize(
     // ignore: prefer_const_constructors
     InitializationSettings(
@@ -304,11 +304,21 @@ class MyApp extends StatelessWidget {
           SplashScreen.routeName: (context) => const SplashScreen(),
           HomeScreen.routeName: (context) => HomeScreen(),
           LoginScreen.routeName: (context) => const LoginScreen(),
-          SettingsScreen.routeName: (context) => const SettingsScreen(),
+          SettingsScreen.routeName: (context) => SettingsScreen(
+              isPhotographer:
+                  Provider.of<ProfileP>(context).isVerifiedPhotographer(),
+              isAbleToRequest: Provider.of<ProfileP>(context).ableToRequest,
+              isLogedIn: Provider.of<Authentication>(context).isAuth),
+
           SignUpScreen.routeName: (context) => const SignUpScreen(),
           ForgotPassScreen.routeName: (context) => const ForgotPassScreen(),
           // ignore: equal_keys_in_map
-          SettingsScreen.routeName: (context) => const SettingsScreen(),
+          SettingsScreen.routeName: (context) => SettingsScreen(
+              isPhotographer:
+                  Provider.of<ProfileP>(context).isVerifiedPhotographer(),
+              isAbleToRequest: Provider.of<ProfileP>(context).ableToRequest,
+              isLogedIn: Provider.of<Authentication>(context).isAuth),
+
           ProfileScreen.routeName: (context) => ProfileScreen(),
           AccountScreen.routeName: (context) => const AccountScreen(),
           ContactUs.routeName: (context) => const ContactUs(),
