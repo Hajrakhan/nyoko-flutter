@@ -145,6 +145,7 @@ class FileUploadProvider with ChangeNotifier {
         List.from(job.pendingFiles); // Create a copy of the list
     try {
       // Loop through the files and upload them
+      PhotoVaultP photoVaultP = PhotoVaultP();
       for (XFile file in pendingFiles) {
         // Upload the file
         // Add the file to uploading files
@@ -162,13 +163,14 @@ class FileUploadProvider with ChangeNotifier {
         }
         // Remove the file from uploading files
         removeFileUploading(bookingId, file);
+        photoVaultP.getDeliverables();
         // Send a notification for the upload progress
       }
       // Unqueue the job
       unqueueJob(bookingId);
       //can i call anothrt provider from here
       //call photovault provider and refresh the files
-      PhotoVaultP photoVaultP = PhotoVaultP();
+
       photoVaultP.getDeliverables();
       // Send a notification for the upload progress
     } catch (e) {
