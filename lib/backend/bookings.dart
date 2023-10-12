@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/models/searched.dart';
 
 class Bookings {
   //call the getBookings api on init
@@ -138,6 +139,7 @@ class Bookings {
         packages.add(BookingItem.fromMap(data[i]));
       }
       // 5. Return the list of booking items.
+      print(packages);
       return packages;
     } else {
       return [];
@@ -158,6 +160,7 @@ class Bookings {
   //update a package
   // Update booking item by id
   Future<int> updateBookingItem(UpdateBookingItem bookingItem) async {
+    print(Bookingitem);
     // Make a put request to update booking item on server
     final response = await ApiWrapper.updatePackageWithMultipart(
         '/booking/bookingItem/',
@@ -174,6 +177,7 @@ class Bookings {
         '/booking/bookingItem/',
         body: bookingItem.toMap(),
         isauthenticated: true);
+    print(response);
     response.stream.transform(utf8.decoder).listen((value) {});
     debugPrint(response.reasonPhrase);
     return response.statusCode;
