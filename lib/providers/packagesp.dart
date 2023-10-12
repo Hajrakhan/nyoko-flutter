@@ -55,6 +55,7 @@ class PackageProvider with ChangeNotifier {
 
   //Create a package
   Future<int> createBookingItem(CreateBookingItem package) async {
+    print(package.toMap());
     var response = await Bookings().createnewBookingItem(package);
     getPackages();
     return response;

@@ -810,9 +810,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         child: TextFormField(
                           controller: _reviewController,
                           cursorColor: kSecondaryColor,
-
                           validator: Validators.reviewValidation,
-
                           decoration: InputDecoration(
                             hintText: 'Write your review here',
                             hintStyle: const TextStyle(
@@ -1223,6 +1221,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           children: [
             GestureDetector(
               onTap: () {
+                print(widget.bookingId);
                 var deliverables = photovault.deliverables;
                 for (var element in deliverables) {
                   if (element.booking.id == widget.bookingId) {

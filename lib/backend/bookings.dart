@@ -105,23 +105,23 @@ class Bookings {
     }
   }
 
-  // This is the endpoint that returns the package details
-  // it takes the package id as a parameter
-  Future<BookingItem?> getPackage(int id) async {
-    // Make a GET request to the endpoint
-    final response = await ApiWrapper.get('/booking/bookingItem/$id/',
-        isauthenticated: false);
-    // Check that the response is OK
-    if (response.statusCode == 200) {
-      // Decode the JSON data
-      final data = json.decode(utf8.decode(response.bodyBytes));
-      debugPrint(data.toString());
-      // Return the response as a Package object
-      return BookingItem.fromMap(data['booking']);
-    } else {
-      return null;
-    }
-  }
+  // // This is the endpoint that returns the package details
+  // // it takes the package id as a parameter
+  // Future<BookingItem?> getPackage(int id) async {
+  //   // Make a GET request to the endpoint
+  //   final response = await ApiWrapper.get('/booking/bookingItem/$id/',
+  //       isauthenticated: false);
+  //   // Check that the response is OK
+  //   if (response.statusCode == 200) {
+  //     // Decode the JSON data
+  //     final data = json.decode(utf8.decode(response.bodyBytes));
+  //     debugPrint(data.toString());
+  //     // Return the response as a Package object
+  //     return BookingItem.fromMap(data['booking']);
+  //   } else {
+  //     return null;
+  //   }
+  // }
 
   //get packages by photographer id
   Future<List<BookingItem>> getBookingItems(int id) async {
@@ -139,7 +139,7 @@ class Bookings {
         packages.add(BookingItem.fromMap(data[i]));
       }
       // 5. Return the list of booking items.
-      print(packages);
+
       return packages;
     } else {
       return [];
@@ -177,9 +177,9 @@ class Bookings {
         '/booking/bookingItem/',
         body: bookingItem.toMap(),
         isauthenticated: true);
-    print(response);
     response.stream.transform(utf8.decoder).listen((value) {});
     debugPrint(response.reasonPhrase);
+
     return response.statusCode;
   }
 

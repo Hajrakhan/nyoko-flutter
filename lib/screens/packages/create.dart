@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:delayed_widget/delayed_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
@@ -23,6 +24,7 @@ import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:nyoko/screens/packages/widgets/cover.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -454,13 +456,14 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                               //button to  submit the form
                               buttonCustom(
                                   title: 'Submit',
-                                  onPressed: () {
+                                  onPressed: () async {
                                     if (_formKey.currentState!.validate()) {
                                       if (_locationIds.isEmpty) {
                                         EasyLoading.showError(
                                             'Please enter a location');
                                         return;
                                       }
+
                                       _durationController.text.isEmpty
                                           ? _durationController.text = '60'
                                           : _durationController.text;

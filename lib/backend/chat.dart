@@ -44,7 +44,6 @@ class ChatController {
         },
         isauthenticated: true);
     if (response.statusCode == 200) {
-      print(response.body);
       final data = jsonDecode(utf8.decode(response.bodyBytes));
       Chat chat = Chat.fromMap(data);
       final chatModel = ChatModel(chat: chat);

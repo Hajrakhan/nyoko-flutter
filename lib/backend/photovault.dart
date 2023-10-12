@@ -13,14 +13,6 @@ class PhotovaultBackend {
     return response.statusCode;
   }
 
-  //upload picture
-  //takes the files as a single picture
-  Future<int> uploadPicture(int bookingId, String file) async {
-    final response = await ApiWrapper.post('/files/upload/',
-        body: {'booking_id': bookingId, 'file': file}, isauthenticated: true);
-    return response.statusCode;
-  }
-
   //get all pictures for a booking
   //get request
   //takes in the booking id
