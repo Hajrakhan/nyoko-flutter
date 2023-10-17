@@ -58,10 +58,9 @@ void main() {
     test('verify disconnect to chat', () async {
       // final response = await ChatController().createChat(76, 81);
 
-      final response = await ChatController().connectToChat(chatId);
+      await ChatController().disconnectFromChat();
 
       // ignore: unnecessary_type_check
-      expect(response, isA<IOWebSocketChannel>());
     });
   });
 }

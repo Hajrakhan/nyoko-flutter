@@ -116,6 +116,7 @@ class Profile {
   ///Update Currency take Code
 
   static Future<int> updateCurrency(String code) async {
+    print(code);
     final response = await ApiWrapper.post('/user/update/currency/',
         isauthenticated: true, body: {'currency': code});
     return response.statusCode;

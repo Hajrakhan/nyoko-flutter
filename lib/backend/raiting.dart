@@ -33,6 +33,7 @@ class BookingReviwsData {
 
   //post review
   static Future<int> postReview(CreateReview review) async {
+    print(review);
     final response = await ApiWrapper.post('/review/',
         isauthenticated: true, body: review.toMap());
     debugPrint(response.body);

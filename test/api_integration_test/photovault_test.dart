@@ -9,10 +9,11 @@ import 'package:nyoko/models/notification.dart';
 import 'package:web_socket_channel/io.dart';
 
 void main() {
+  var bookingId = 77;
   setUp(() async {
     await dotenv.load(fileName: '.env');
-    const email = 'hajra@nyoko.com';
-    const password = 'Qwerty@123';
+    const email = 'adam@nyoko.com';
+    const password = 'Pass@Pass2';
     final responseLogin = await Auth.login(email, password);
     expect(responseLogin, 200);
   });
@@ -25,36 +26,30 @@ void main() {
     });
 
     test('verify make delivery folder', () async {
-      final response = await PhotovaultBackend().makeDeliveryFolder(72);
+      final response = await PhotovaultBackend().makeDeliveryFolder(bookingId);
       // ignore: unnecessary_type_check
       expect(response, 200);
     });
 
     test('verify get picture', () async {
-      final response = await PhotovaultBackend().getPictures(72);
+      final response = await PhotovaultBackend().getPictures(bookingId);
 
       // ignore: unnecessary_type_check
       expect(response.every((element) => element is DropboxFileModel), true);
     });
 
-    test('verify upload files to dropbox', () async {
-      // final response = await ChatController().createChat(76, 81);
-
-      final response = await PhotovaultBackend().uploadFileToDropbox(
-        83,
-        "/Users/apple/Documents/FlutterDev/projects/nyoko-flutter-main/nyoko-flutter/assets/sample.jpeg",
-      );
+    test('verify upload pictures to dropbox', () async {
+      final response = await PhotovaultBackend().uploadFileToDropbox(79,
+          "/Users/apple/Documents/FlutterDev/projects/nyoko-flutter-main/nyoko-flutter/assets/sample.jpeg");
 
       // ignore: unnecessary_type_check
       expect(response, 200);
     });
 
-    test('verify upload files to dropbox', () async {
+    test('downloadFilesUrl should return string', () async {
       // final response = await ChatController().createChat(76, 81);
 
-      final response = await PhotovaultBackend().downloadFilesUrl(
-        83,
-      );
+      final response = await PhotovaultBackend().downloadFilesUrl(bookingId);
 
       // ignore: unnecessary_type_check
       expect(response, isA<String>());

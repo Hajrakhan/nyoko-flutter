@@ -29,12 +29,12 @@ class Portfolio {
     return response.statusCode;
   }
 
-  static Future<StreamedResponse> addPortfolio(XFile pf) async {
+  static Future<StreamedResponse> addPortfolio(String? path) async {
     final response = await ApiWrapper.multipart(
       '/user/portfolio/',
       isauthenticated: true,
       body: {
-        'file': pf.path,
+        'file': path,
       },
     );
     debugPrint(response.reasonPhrase.toString());
