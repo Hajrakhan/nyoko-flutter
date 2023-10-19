@@ -8,55 +8,67 @@ class PhotovaultBackend {
   //make dilivery folder
   //Takes in the booking id
   Future<int> makeDeliveryFolder(int bookingId) async {
-    final response = await ApiWrapper.post('/files/make-new-dilivry-folder/',
-        body: {'booking_id': bookingId}, isauthenticated: true);
-    return response.statusCode;
+    try {
+      final response = await ApiWrapper.post('/files/make-new-dilivry-folder/',
+          body: {'booking_id': bookingId}, isauthenticated: true);
+      return response.statusCode;
+    } catch (e, s) {
+      throw Exception(e);
+    }
   }
 
   //get all pictures for a booking
   //get request
   //takes in the booking id
   Future<List<DropboxFileModel>> getPictures(int bookingId) async {
-    final response = await ApiWrapper.get(
-        '/files/get-files-from-dropbox/?booking_id=$bookingId',
-        isauthenticated: true);
-    if (response.statusCode == 200) {
-      //from the files node in the json returnlist of Strings
-      final data = json.decode(utf8.decode(response.bodyBytes));
+    try {
+      final response = await ApiWrapper.get(
+          '/files/get-files-from-dropbox/?booking_id=$bookingId',
+          isauthenticated: true);
+      if (response.statusCode == 200) {
+        //from the files node in the json returnlist of Strings
+        final data = json.decode(utf8.decode(response.bodyBytes));
 
-      List<DropboxFileModel> dropboxFiles = [];
-      for (var i = 0; i < data.length; i++) {
-        DropboxFileModel file = DropboxFileModel.fromMap(data[i]);
-        dropboxFiles.add(file);
+        List<DropboxFileModel> dropboxFiles = [];
+        for (var i = 0; i < data.length; i++) {
+          DropboxFileModel file = DropboxFileModel.fromMap(data[i]);
+          dropboxFiles.add(file);
+        }
+        return dropboxFiles;
+      } else {
+        return [];
       }
-      return dropboxFiles;
-    } else {
-      return [];
+    } catch (e, s) {
+      throw Exception(e);
     }
   }
 
   //get all folders for user
   //takes no arguments
   Future<List<DeliverableModel>> getFolders() async {
-    final response = await ApiWrapper.get('/files/get-all-dilivries/',
-        isauthenticated: true);
-    if (response.statusCode == 200) {
-      //from the files node in the json returnlist of Strings
-      final data = json.decode(utf8.decode(response.bodyBytes));
-      var folders = data['dilerables'];
-      List<DeliverableModel> deliverables = [];
+    try {
+      final response = await ApiWrapper.get('/files/get-all-dilivries/',
+          isauthenticated: true);
+      if (response.statusCode == 200) {
+        //from the files node in the json returnlist of Strings
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        var folders = data['dilerables'];
+        List<DeliverableModel> deliverables = [];
 
-      for (var i = 0; i < folders.length; i++) {
-        if (folders[i]['booking']['bookingItem_id'] == null) {
-          continue;
+        for (var i = 0; i < folders.length; i++) {
+          if (folders[i]['booking']['bookingItem_id'] == null) {
+            continue;
+          }
+
+          DeliverableModel folder = DeliverableModel.fromMap(folders[i]);
+          deliverables.add(folder);
         }
-
-        DeliverableModel folder = DeliverableModel.fromMap(folders[i]);
-        deliverables.add(folder);
+        return deliverables;
+      } else {
+        return [];
       }
-      return deliverables;
-    } else {
-      return [];
+    } catch (e, s) {
+      throw Exception(e);
     }
   }
 
@@ -64,27 +76,35 @@ class PhotovaultBackend {
   //upload file to dropbox
   //takes in the booking id and the file
   Future<int> uploadFileToDropbox(int bookingId, String file) async {
-    final response = await ApiWrapper.uploadDropbox(
-        '/files/upload-file-to-dropbox/',
-        body: {'booking_id': bookingId.toString(), 'files': file},
-        isauthenticated: true);
-    debugPrint(response.statusCode.toString());
-    return response.statusCode;
+    try {
+      final response = await ApiWrapper.uploadDropbox(
+          '/files/upload-file-to-dropbox/',
+          body: {'booking_id': bookingId.toString(), 'files': file},
+          isauthenticated: true);
+      debugPrint(response.statusCode.toString());
+      return response.statusCode;
+    } catch (e, s) {
+      throw Exception(e);
+    }
   }
 
   //{{BASE_URL}}/files/download-files/?booking_id=6
   //download files
   //takes in the booking id
   Future<String> downloadFilesUrl(int bookingId) async {
-    final response = await ApiWrapper.get(
-        '/files/download-files/?booking_id=$bookingId',
-        isauthenticated: true);
-    if (response.statusCode == 200) {
-      //from the files node in the json returnlist of Strings
-      final data = json.decode(utf8.decode(response.bodyBytes));
-      return data['url'] ?? '';
-    } else {
-      return '';
+    try {
+      final response = await ApiWrapper.get(
+          '/files/download-files/?booking_id=$bookingId',
+          isauthenticated: true);
+      if (response.statusCode == 200) {
+        //from the files node in the json returnlist of Strings
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        return data['url'] ?? '';
+      } else {
+        return '';
+      }
+    } catch (e, s) {
+      throw Exception(e);
     }
   }
 }

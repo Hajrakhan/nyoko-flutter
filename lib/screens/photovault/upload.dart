@@ -8,16 +8,16 @@ import 'package:nyoko/providers/upload.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
-class UploadManagerScreen extends StatefulWidget {
+class UploadManagerScreen1 extends StatefulWidget {
   //requires a booking id
   final int bookingId;
-  UploadManagerScreen({super.key, required this.bookingId});
+  UploadManagerScreen1({super.key, required this.bookingId});
 
   @override
-  State<UploadManagerScreen> createState() => _UploadManagerScreenState();
+  State<UploadManagerScreen1> createState() => _UploadManagerScreenState();
 }
 
-class _UploadManagerScreenState extends State<UploadManagerScreen> {
+class _UploadManagerScreenState extends State<UploadManagerScreen1> {
   @override
   Widget build(BuildContext context) {
     //provider
@@ -46,9 +46,9 @@ class _UploadManagerScreenState extends State<UploadManagerScreen> {
                         border: Border.all(color: kAccentColor),
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: TextButton(
+                      child: const TextButton(
                         onPressed: null,
-                        child: const Text('Add File to Upload',
+                        child: Text('Add File to Upload',
                             style: TextStyle(
                               color: kAccentColor,
                               fontWeight: FontWeight.bold,
@@ -202,7 +202,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen> {
                             ),
 
                             //progress bar
-                            LinearProgressIndicator(
+                            const LinearProgressIndicator(
                               value: 1,
                               backgroundColor: kSecondaryColor,
                               valueColor:
@@ -210,7 +210,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen> {
                             ),
                           ],
                         ),
-                        subtitle: Text(
+                        subtitle: const Text(
                           'Uploading',
                           style: TextStyle(
                             color: kSecondaryColor,
@@ -385,8 +385,8 @@ class _UploadManagerScreenState extends State<UploadManagerScreen> {
                       border: Border.all(color: kAccentColor),
                       borderRadius: BorderRadius.circular(6),
                     ),
-                    child: Center(
-                      child: const Text(
+                    child: const Center(
+                      child: Text(
                         'No Files Uploaded Yet',
                         style: TextStyle(
                           color: kSecondaryColor,
@@ -503,12 +503,13 @@ class _UploadManagerScreenState extends State<UploadManagerScreen> {
                                             ? 0
                                             : 1,
                                     backgroundColor: kSecondaryColor,
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                        kPrimaryColor),
+                                    valueColor:
+                                        const AlwaysStoppedAnimation<Color>(
+                                            kPrimaryColor),
                                   ),
                                 ],
                               ),
-                              subtitle: Text(
+                              subtitle: const Text(
                                 'Pending',
                                 style: TextStyle(
                                   color: kSecondaryColor,
@@ -531,8 +532,8 @@ class _UploadManagerScreenState extends State<UploadManagerScreen> {
                       border: Border.all(color: kAccentColor),
                       borderRadius: BorderRadius.circular(6),
                     ),
-                    child: Center(
-                      child: const Text(
+                    child: const Center(
+                      child: Text(
                         'No Files to Upload Yet',
                         style: TextStyle(
                           color: kSecondaryColor,

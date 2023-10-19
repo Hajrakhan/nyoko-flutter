@@ -13,21 +13,25 @@ class Bookings {
   }
   //get all bookings
   Future<List<BookingModel>> getBookings() async {
-    final response = await ApiWrapper.get('/booking/', isauthenticated: true);
-    if (response.statusCode == 200) {
-      final data = json.decode(utf8.decode(response.bodyBytes));
-      final List<BookingModel> bookings = [];
-      for (var i = 0; i < data.length; i++) {
-        //replace the bookingStatus with the status from the booking
-        data[i]['booking']['status'] =
-            BookingStatus.fromMap(data[i]['booking']['status']);
+    try {
+      final response = await ApiWrapper.get('/booking/', isauthenticated: true);
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        final List<BookingModel> bookings = [];
+        for (var i = 0; i < data.length; i++) {
+          //replace the bookingStatus with the status from the booking
+          data[i]['booking']['status'] =
+              BookingStatus.fromMap(data[i]['booking']['status']);
 
-        bookings.add(BookingModel.fromMap(data[i]['booking']));
+          bookings.add(BookingModel.fromMap(data[i]['booking']));
+        }
+
+        return bookings;
+      } else {
+        return [];
       }
-
-      return bookings;
-    } else {
-      return [];
+    } catch (e, s) {
+      throw Exception(e);
     }
   }
 
@@ -38,70 +42,82 @@ class Bookings {
           body: booking.toMap(), isauthenticated: true);
       debugPrint(utf8.decode(response.bodyBytes));
       return response.statusCode;
-    } catch (e) {
+    } catch (e, s) {
       debugPrint(e.toString());
-      return 500;
+      throw Exception(e);
     }
   }
 
   //get catagory by id ?id=1
   Future<BookingCatagory> getByCatagoryId(int id) async {
-    final response = await ApiWrapper.get('/booking/catagory/?id=$id',
-        isauthenticated: false);
-    if (response.statusCode == 200) {
-      final data = json.decode(utf8.decode(response.bodyBytes));
-      return BookingCatagory.fromMap(data[0]);
-    } else {
-      return BookingCatagory.fromMap({});
+    try {
+      final response = await ApiWrapper.get('/booking/catagory/?id=$id',
+          isauthenticated: false);
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        return BookingCatagory.fromMap(data[0]);
+      } else {
+        return BookingCatagory.fromMap({});
+      }
+    } catch (e, s) {
+      throw Exception(e);
     }
   }
 
   //get all catagories
   Future<List<BookingCatagory>> getCatagories() async {
     // Make a get request to the booking/catagory endpoint
-    final response =
-        await ApiWrapper.get('/booking/catagory/', isauthenticated: false);
-    if (response.statusCode == 200) {
-      // If the request is successful, decode the response body
-      final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
-      final List<BookingCatagory> catagories = [];
-      // Loop over the response data
-      for (var i = 0; i < data.length; i++) {
-        // Create a new booking catagory from the data
-        catagories.add(BookingCatagory.fromMap(data[i]));
+    try {
+      final response =
+          await ApiWrapper.get('/booking/catagory/', isauthenticated: false);
+      if (response.statusCode == 200) {
+        // If the request is successful, decode the response body
+        final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
+        final List<BookingCatagory> catagories = [];
+        // Loop over the response data
+        for (var i = 0; i < data.length; i++) {
+          // Create a new booking catagory from the data
+          catagories.add(BookingCatagory.fromMap(data[i]));
+        }
+        // Return the list of catagories
+        return catagories;
+      } else {
+        // If the request is unsuccessful, return an empty list
+        return [];
       }
-      // Return the list of catagories
-      return catagories;
-    } else {
-      // If the request is unsuccessful, return an empty list
-      return [];
+    } catch (e, s) {
+      throw Exception(e);
     }
   }
 
   //get a package by login user
   Future<List<PackageModel>> getMyPackages() async {
     //call the api to get the packages
-    final response =
-        await ApiWrapper.get('/booking/bookingItem/', isauthenticated: true);
-    //check if the response was successfull
-    if (response.statusCode == 200) {
-      //decode the response data
-      final data = json.decode(utf8.decode(response.bodyBytes));
-      //create a list of packages
-      final List<PackageModel> packages = [];
-      //loop through the data
-      for (var i = 0; i < data.length; i++) {
-        //add catagory to the package
-        data[i]['catagory'] =
-            await getByCatagoryId(data[i]['booking_item']['catagory_id']);
-        //convert the data to a package and add it to the list
-        packages.add(PackageModel.fromMap(data[i]));
+    try {
+      final response =
+          await ApiWrapper.get('/booking/bookingItem/', isauthenticated: true);
+      //check if the response was successfull
+      if (response.statusCode == 200) {
+        //decode the response data
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        //create a list of packages
+        final List<PackageModel> packages = [];
+        //loop through the data
+        for (var i = 0; i < data.length; i++) {
+          //add catagory to the package
+          data[i]['catagory'] =
+              await getByCatagoryId(data[i]['booking_item']['catagory_id']);
+          //convert the data to a package and add it to the list
+          packages.add(PackageModel.fromMap(data[i]));
+        }
+        //return the packages
+        return packages;
+      } else {
+        //return an empty list
+        return [];
       }
-      //return the packages
-      return packages;
-    } else {
-      //return an empty list
-      return [];
+    } catch (e, s) {
+      throw Exception(e);
     }
   }
 
@@ -126,69 +142,88 @@ class Bookings {
   //get packages by photographer id
   Future<List<BookingItem>> getBookingItems(int id) async {
     // 1. Use the ApiWrapper.get method to get the list of booking items from the API.
-    final response = await ApiWrapper.get(
-        '/booking/bookingItem/photographer/$id/',
-        isauthenticated: false);
-    // 2. If the response is successful, decode the JSON data and store it in a variable.
-    if (response.statusCode == 200) {
-      final data = json.decode(utf8.decode(response.bodyBytes));
-      // 3. Create an empty list of type BookingItem.
-      final List<BookingItem> packages = [];
-      // 4. Loop through the JSON data and add each item to the list.
-      for (var i = 0; i < data.length; i++) {
-        packages.add(BookingItem.fromMap(data[i]));
-      }
-      // 5. Return the list of booking items.
+    try {
+      final response = await ApiWrapper.get(
+          '/booking/bookingItem/photographer/$id/',
+          isauthenticated: false);
+      // 2. If the response is successful, decode the JSON data and store it in a variable.
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        // 3. Create an empty list of type BookingItem.
+        final List<BookingItem> packages = [];
+        // 4. Loop through the JSON data and add each item to the list.
+        for (var i = 0; i < data.length; i++) {
+          packages.add(BookingItem.fromMap(data[i]));
+        }
+        // 5. Return the list of booking items.
 
-      return packages;
-    } else {
-      return [];
+        return packages;
+      } else {
+        return [];
+      }
+    } catch (e, s) {
+      throw Exception(e);
     }
   }
 
   // delete a package
   Future<int> deleteBookingItem(int id) async {
     // Make the API call to delete the item
-    final response = await ApiWrapper.delete('/booking/bookingItem/?id=$id',
-        isauthenticated: true);
-    // Decode the response body to a string
-    debugPrint(utf8.decode(response.bodyBytes));
-    // Return the status code
-    return response.statusCode;
+    try {
+      final response = await ApiWrapper.delete('/booking/bookingItem/?id=$id',
+          isauthenticated: true);
+      // Decode the response body to a string
+      debugPrint(utf8.decode(response.bodyBytes));
+      // Return the status code
+      return response.statusCode;
+    } catch (e, s) {
+      throw Exception(e);
+    }
   }
 
   //update a package
   // Update booking item by id
   Future<int> updateBookingItem(UpdateBookingItem bookingItem) async {
-    print(Bookingitem);
-    // Make a put request to update booking item on server
-    final response = await ApiWrapper.updatePackageWithMultipart(
-        '/booking/bookingItem/',
-        body: bookingItem.toMap(),
-        isauthenticated: true);
-    // Decode the response body to a string
-    debugPrint(response.reasonPhrase);
-    return response.statusCode;
+    try {
+      // Make a put request to update booking item on server
+      final response = await ApiWrapper.updatePackageWithMultipart(
+          '/booking/bookingItem/',
+          body: bookingItem.toMap(),
+          isauthenticated: true);
+      // Decode the response body to a string
+      debugPrint(response.reasonPhrase);
+      return response.statusCode;
+    } catch (e, s) {
+      throw Exception(e);
+    }
   }
 
   //create a booking item
   Future<int> createnewBookingItem(CreateBookingItem bookingItem) async {
-    final response = await ApiWrapper.createPackageWithMultipart(
-        '/booking/bookingItem/',
-        body: bookingItem.toMap(),
-        isauthenticated: true);
-    response.stream.transform(utf8.decoder).listen((value) {});
-    debugPrint(response.reasonPhrase);
+    try {
+      final response = await ApiWrapper.createPackageWithMultipart(
+          '/booking/bookingItem/',
+          body: bookingItem.toMap(),
+          isauthenticated: true);
+      response.stream.transform(utf8.decoder).listen((value) {});
+      debugPrint(response.reasonPhrase);
 
-    return response.statusCode;
+      return response.statusCode;
+    } catch (e, s) {
+      throw Exception(e);
+    }
   }
 
   //update status /booking/update/status/
   Future<int> updateStatus(int id, String status) async {
-    final response = await ApiWrapper.put('/booking/update/status/',
-        body: {'id': id, 'status': status}, isauthenticated: true);
-    debugPrint(utf8.decode(response.bodyBytes));
-    return response.statusCode;
+    try {
+      final response = await ApiWrapper.put('/booking/update/status/',
+          body: {'id': id, 'status': status}, isauthenticated: true);
+      debugPrint(utf8.decode(response.bodyBytes));
+      return response.statusCode;
+    } catch (e, s) {
+      throw Exception(e);
+    }
   }
 
   ///booking/availability/2/2023-03-14
@@ -198,17 +233,21 @@ class Bookings {
   ///return a list of time
 
   Future<List<DateTime>> getAvailability(int id, String date) async {
-    final response = await ApiWrapper.get('/booking/availability/$id/$date/',
-        isauthenticated: false);
-    if (response.statusCode == 200) {
-      final data = json.decode(utf8.decode(response.bodyBytes));
-      final List<DateTime> times = [];
-      for (var i = 0; i < data.length; i++) {
-        times.add(DateTime.parse(data[i]));
+    try {
+      final response = await ApiWrapper.get('/booking/availability/$id/$date/',
+          isauthenticated: false);
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        final List<DateTime> times = [];
+        for (var i = 0; i < data.length; i++) {
+          times.add(DateTime.parse(data[i]));
+        }
+        return times;
+      } else {
+        return [];
       }
-      return times;
-    } else {
-      return [];
+    } catch (e, s) {
+      throw Exception(e);
     }
   }
 
@@ -218,11 +257,15 @@ class Bookings {
   /// return status code
 
   Future<int> updateLocation(int locationId, int bookingItemId) async {
-    final response = await ApiWrapper.put(
-        '/booking/bookingItem/location/update/',
-        body: {'location_id': locationId, 'booking_item_id': bookingItemId},
-        isauthenticated: true);
-    debugPrint(utf8.decode(response.bodyBytes));
-    return response.statusCode;
+    try {
+      final response = await ApiWrapper.put(
+          '/booking/bookingItem/location/update/',
+          body: {'location_id': locationId, 'booking_item_id': bookingItemId},
+          isauthenticated: true);
+      debugPrint(utf8.decode(response.bodyBytes));
+      return response.statusCode;
+    } catch (e, s) {
+      throw Exception(e);
+    }
   }
 }
