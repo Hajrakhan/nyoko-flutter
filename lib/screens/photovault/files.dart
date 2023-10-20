@@ -4,7 +4,7 @@ import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/photovault/upload.dart';
-import 'package:nyoko/screens/photovault/upload1.dart';
+import 'package:nyoko/screens/photovault/upload.dart';
 import 'package:nyoko/screens/photovault/widgets/file.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
