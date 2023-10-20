@@ -37,7 +37,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
           title: const Text('Upload Manager'),
           bottom: TabBar(
             controller: _tabController,
-            tabs: [
+            tabs: const [
               Tab(text: 'Photos to Upload'),
               Tab(text: 'Uploaded Photos'),
             ],
@@ -128,7 +128,6 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                       )),
                 ),
               ),
-          //if there is no job with the booking id then show a button to create a new job
           if (!uploadProvider.jobs
               .any((element) => element.bookingId == widget.bookingId))
             Container(
@@ -168,9 +167,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                     )),
               ),
             ),
-          const SizedBox(
-            height: 20,
-          ),
+
           // hide if no job with the booking id
           if (uploadProvider.jobs
                   .any((element) => element.bookingId == widget.bookingId) &&
@@ -179,17 +176,23 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                       (element) => element.bookingId == widget.bookingId)
                   .pendingFiles
                   .isNotEmpty)
-            const Text(
-              'Files to Upload',
-              style: TextStyle(
-                color: kSecondaryColor,
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.only(bottom: 20, top: 20),
+                  child: const Text(
+                    'Files to Upload',
+                    style: TextStyle(
+                      color: kSecondaryColor,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18,
+                    ),
+                  ),
+                ),
+              ],
             ),
-          const SizedBox(
-            height: 20,
-          ),
+
           //list of files to upload if there is a job with the booking id
           if (uploadProvider.jobs
               .any((element) => element.bookingId == widget.bookingId))
@@ -305,11 +308,11 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                   .isEmpty)
             Container(
               padding: const EdgeInsets.all(18),
-              margin: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                border: Border.all(color: kAccentColor),
-                borderRadius: BorderRadius.circular(6),
-              ),
+              margin: const EdgeInsets.only(bottom: 180),
+              // decoration: BoxDecoration(
+              //   border: Border.all(color: kAccentColor),
+              //   borderRadius: BorderRadius.circular(6),
+              // ),
               child: const Center(
                 child: Text(
                   'No Files to Upload Yet',
@@ -322,31 +325,8 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
               ),
             ),
           Row(
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              //start uploading button
-              //if uploading is in progress then disable the button
-              // if (uploadProvider.jobs
-              //     .any((element) => element.bookingId == widget.bookingId))
-              //   if (uploadProvider.jobs
-              //       .firstWhere(
-              //           (element) => element.bookingId == widget.bookingId)
-              //       .uploading)
-
-              // TextButton(
-              //   onPressed: null,
-              //   style: TextButton.styleFrom(
-              //     backgroundColor: kPrimaryColor,
-              //     padding: const EdgeInsets.all(6),
-              //     shape: RoundedRectangleBorder(
-              //       borderRadius: BorderRadius.circular(6),
-              //     ),
-              //   ),
-              //   child: const Text('Uploading...',
-              //       style: TextStyle(
-              //         color: kSecondaryColor,
-              //         fontWeight: FontWeight.bold,
-              //       )),
-              // ),
               //else enable the button
               if (uploadProvider.jobs.any(
                       (element) => element.bookingId == widget.bookingId) &&
@@ -364,10 +344,14 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                       EasyLoading.show(status: 'Uploading...');
                       var res =
                           await uploadProvider.uploadFiles(widget.bookingId);
-                      if (res == true) {
+                      if (uploadProvider.jobs
+                          .firstWhere((element) =>
+                              element.bookingId == widget.bookingId)
+                          .pendingFiles
+                          .isEmpty) {
                         EasyLoading.dismiss();
+                        _tabController!.animateTo(1);
                       }
-                      _tabController!.animateTo(1);
                     },
                     style: TextButton.styleFrom(
                       backgroundColor: kAccentColor,
@@ -390,17 +374,99 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
   }
 
   Widget _buildUploadedPhotosTab(FileUploadProvider uploadProvider) {
-    // Your UI for the "Uploaded Photos" tab goes here
-    // You can reuse your existing code, but customize it for this tab.
-    // Make sure to use the 'uploadProvider' to retrieve and display the data.
-    // You can list the uploaded photos in this tab.
-
     return Container(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-          // Your UI for the "Uploaded Photos" tab
-          // ...
-          ),
-    );
+        padding: EdgeInsets.all(20),
+        child: Column(children: [
+          if (uploadProvider.jobs
+                  .any((element) => element.bookingId == widget.bookingId) &&
+              //see the file being uploaded in uloadingFile
+              uploadProvider.jobs
+                      .firstWhere(
+                          (element) => element.bookingId == widget.bookingId)
+                      .uloadingFile !=
+                  null)
+            Shimmer.fromColors(
+              baseColor: Colors.black38,
+              highlightColor: Colors.black12,
+              child: Container(
+                padding: const EdgeInsets.all(10),
+                margin: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  border: Border.all(color: kAccentColor),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child:
+                    //list Tile with image text and status
+                    ListTile(
+                  leading: Image.file(
+                    File(uploadProvider.jobs
+                        .firstWhere(
+                            (element) => element.bookingId == widget.bookingId)
+                        .uloadingFile!
+                        .path),
+                    height: 50,
+                    width: 50,
+                    fit: BoxFit.cover,
+                  ),
+                  title: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text(
+                        //get the file name
+                        uploadProvider.jobs
+                            .firstWhere((element) =>
+                                element.bookingId == widget.bookingId)
+                            .uloadingFile!
+                            .path
+                            .split('/')
+                            .last,
+                        style: const TextStyle(
+                          color: kSecondaryColor,
+                          fontWeight: FontWeight.normal,
+                          fontSize: 14,
+                        ),
+                        maxLines: 1,
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+
+                      //progress bar
+                      const LinearProgressIndicator(
+                        value: 1,
+                        backgroundColor: kSecondaryColor,
+                        valueColor:
+                            AlwaysStoppedAnimation<Color>(kPrimaryColor),
+                      ),
+                    ],
+                  ),
+                  subtitle: const Text(
+                    'Uploading',
+                    style: TextStyle(
+                      color: kSecondaryColor,
+                      fontWeight: FontWeight.normal,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            //if there is a job with the booking id then show the number of files uploaded
+            if (uploadProvider.jobs
+                .any((element) => element.bookingId == widget.bookingId))
+              const Text(
+                'Files Uploaded',
+                style: TextStyle(
+                  color: kSecondaryColor,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
+            const SizedBox(
+              width: 10,
+            ),
+          ])
+        ]));
   }
 }
