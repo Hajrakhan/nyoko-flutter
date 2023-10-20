@@ -11,7 +11,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class ProfileScreen extends StatelessWidget {
-  static const routeName = '/profile';
+  static const routeName = 'profile';
   ProfileScreen({super.key});
   int currentIndex = 4;
   @override

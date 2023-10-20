@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/consts.dart';
@@ -168,11 +169,11 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => LeaderboardProvider()),
         ChangeNotifierProvider(create: (_) => FileUploadProvider()),
       ],
-      child: MaterialApp(
+      child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.dark,
         title: 'NYOKO',
-        checkerboardRasterCacheImages: true,
+        checkerboardRasterCacheImages: false,
         theme: ThemeData(
           primaryColor: Colors.white,
           colorScheme: ColorScheme.fromSwatch()
@@ -287,70 +288,161 @@ class MyApp extends StatelessWidget {
               .copyWith(secondary: kPrimaryColor)
               .copyWith(secondary: Colors.white),
         ),
-        home: FutureBuilder(
-          future: storage.ready,
-          builder: (context, snapshot) {
-            if (snapshot.data == null) {
-              return const Scaffold(
-                body: Center(child: SplashScreen()),
-              );
-            } else {
-              return const BottomBarNew();
-            }
-          },
-        ),
-        routes: {
-          BottomBarNew.routeName: (context) => const BottomBarNew(),
-          SplashScreen.routeName: (context) => const SplashScreen(),
-          HomeScreen.routeName: (context) => const HomeScreen(),
-          LoginScreen.routeName: (context) => const LoginScreen(),
-          SettingsScreen.routeName: (context) => const SettingsScreen(),
-          SignUpScreen.routeName: (context) => const SignUpScreen(),
-          ForgotPassScreen.routeName: (context) => const ForgotPassScreen(),
-          // ignore: equal_keys_in_map
-          SettingsScreen.routeName: (context) => const SettingsScreen(),
-          ProfileScreen.routeName: (context) => ProfileScreen(),
-          AccountScreen.routeName: (context) => const AccountScreen(),
-          ContactUs.routeName: (context) => const ContactUs(),
-          FeedBackScreen.routeName: (context) => const FeedBackScreen(),
-          InviteScreen.routeName: (context) => const InviteScreen(),
-          DashboardScreen.routeName: (context) => const DashboardScreen(),
-          PackagesScreen.routeName: (context) => const PackagesScreen(),
-          PhotoshootScreen.routeName: (context) => const PhotoshootScreen(),
-          NotificationsScreen.routeName: (context) => NotificationsScreen(),
-          ChangeCurrency.routeName: (context) => const ChangeCurrency(),
-          ChangeUsername.routeName: (context) => const ChangeUsername(),
-          ChangePassword.routeName: (context) => const ChangePassword(),
-          ChangeEmail.routeName: (context) => const ChangeEmail(),
-          PaymentsScreen.routeName: (context) => const PaymentsScreen(),
-          RevenueScreen.routeName: (context) => const RevenueScreen(),
-          StorageScreen.routeName: (context) => const StorageScreen(),
-          DeleteAccount.routeName: (context) => const DeleteAccount(),
-          PhotographerProfile.routeName: (context) => PhotographerProfile(
-              id: ModalRoute.of(context)!.settings.arguments as int),
-          SearcedScreen.routeName: (context) => SearcedScreen(
-              ModalRoute.of(context)!.settings.arguments as String),
-          ExploreScreen.routeName: (context) => const ExploreScreen(),
-          CreatePkgWidget.routeName: (context) => const CreatePkgWidget(),
-          BookMarkedUserScreen.routeName: (context) =>
-              const BookMarkedUserScreen(),
-          FoldersScreen.routeName: (context) => const FoldersScreen(),
-          FilesScreen.routeName: (context) => FilesScreen(
-                folderName:
-                    ModalRoute.of(context)!.settings.arguments as String,
+        routerConfig: GoRouter(routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, __) => FutureBuilder(
+              future: storage.ready,
+              builder: (context, snapshot) {
+                if (snapshot.data == null) {
+                  return const Scaffold(
+                    body: Center(child: SplashScreen()),
+                  );
+                } else {
+                  return const BottomBarNew();
+                }
+              },
+            ),
+            routes: [
+              GoRoute(
+                path: BottomBarNew.routeName,
+                builder: (_, __) => const BottomBarNew(),
               ),
-          ViewPictureScreen.routeName: (context) => ViewPictureScreen(
-                url: ModalRoute.of(context)!.settings.arguments as String,
+              GoRoute(
+                path: SplashScreen.routeName,
+                builder: (context, __) => const SplashScreen(),
               ),
-          PhotoshootDetailsScreen.routeName: (context) =>
-              PhotoshootDetailsScreen(
-                bookingId: ModalRoute.of(context)!.settings.arguments as int,
-              ),
-          BecomePhotographerScreen.routeName: (context) =>
-              const BecomePhotographerScreen(),
-          CalanderScreen.routeName: (context) => const CalanderScreen(),
-          ChecklistScreen.routeName: (context) => const ChecklistScreen(),
-        },
+              GoRoute(
+                  path: HomeScreen.routeName, builder: (_, __) => HomeScreen()),
+              GoRoute(
+                  path: LoginScreen.routeName,
+                  builder: (_, __) => const LoginScreen()),
+              GoRoute(
+                  path: SettingsScreen.routeName,
+                  builder: (_, __) => SettingsScreen(
+                      isPhotographer: Provider.of<ProfileP>(context)
+                          .isVerifiedPhotographer(),
+                      isAbleToRequest:
+                          Provider.of<ProfileP>(context).ableToRequest,
+                      isLogedIn: Provider.of<Authentication>(context).isAuth)),
+
+              GoRoute(
+                  path: SignUpScreen.routeName,
+                  builder: (_, __) => const SignUpScreen()),
+              GoRoute(
+                  path: ForgotPassScreen.routeName,
+                  builder: (_, __) => const ForgotPassScreen()),
+              // ignore: equal_keys_in_map
+              GoRoute(
+                  path: SettingsScreen.routeName,
+                  builder: (_, __) => SettingsScreen(
+                      isPhotographer: Provider.of<ProfileP>(context)
+                          .isVerifiedPhotographer(),
+                      isAbleToRequest:
+                          Provider.of<ProfileP>(context).ableToRequest,
+                      isLogedIn: Provider.of<Authentication>(context).isAuth)),
+
+              GoRoute(
+                  path: ProfileScreen.routeName,
+                  builder: (_, __) => ProfileScreen()),
+              GoRoute(
+                  path: AccountScreen.routeName,
+                  builder: (_, __) => const AccountScreen()),
+              GoRoute(
+                  path: ContactUs.routeName,
+                  builder: (_, __) => const ContactUs()),
+              GoRoute(
+                  path: FeedBackScreen.routeName,
+                  builder: (_, __) => const FeedBackScreen()),
+              GoRoute(
+                  path: InviteScreen.routeName,
+                  builder: (_, __) => const InviteScreen()),
+              GoRoute(
+                  path: DashboardScreen.routeName,
+                  builder: (_, __) => const DashboardScreen()),
+              GoRoute(
+                  path: PackagesScreen.routeName,
+                  builder: (_, __) => const PackagesScreen()),
+              GoRoute(
+                  path: PhotoshootScreen.routeName,
+                  builder: (_, __) => const PhotoshootScreen()),
+              GoRoute(
+                  path: NotificationsScreen.routeName,
+                  builder: (_, __) => NotificationsScreen()),
+              GoRoute(
+                  path: ChangeCurrency.routeName,
+                  builder: (_, __) => const ChangeCurrency()),
+              GoRoute(
+                  path: ChangeUsername.routeName,
+                  builder: (_, __) => const ChangeUsername()),
+              GoRoute(
+                  path: ChangePassword.routeName,
+                  builder: (_, __) => const ChangePassword()),
+              GoRoute(
+                  path: ChangeEmail.routeName,
+                  builder: (_, __) => const ChangeEmail()),
+              GoRoute(
+                  path: PaymentsScreen.routeName,
+                  builder: (_, __) => const PaymentsScreen()),
+              GoRoute(
+                  path: RevenueScreen.routeName,
+                  builder: (_, __) => const RevenueScreen()),
+              GoRoute(
+                  path: StorageScreen.routeName,
+                  builder: (_, __) => const StorageScreen()),
+              GoRoute(
+                  path: DeleteAccount.routeName,
+                  builder: (_, __) => const DeleteAccount()),
+              GoRoute(
+                  path: PhotographerProfile.routeName,
+                  builder: (_, __) => PhotographerProfile(
+                      id: ModalRoute.of(context)!.settings.arguments as int)),
+              GoRoute(
+                  path: SearcedScreen.routeName,
+                  builder: (_, __) => SearcedScreen(
+                      ModalRoute.of(context)!.settings.arguments as String)),
+              GoRoute(
+                  path: ExploreScreen.routeName,
+                  builder: (_, __) => const ExploreScreen()),
+              GoRoute(
+                  path: CreatePkgWidget.routeName,
+                  builder: (_, __) => const CreatePkgWidget()),
+              GoRoute(
+                  path: BookMarkedUserScreen.routeName,
+                  builder: (_, __) => const BookMarkedUserScreen()),
+              GoRoute(
+                  path: FoldersScreen.routeName,
+                  builder: (_, __) => const FoldersScreen()),
+              GoRoute(
+                  path: FilesScreen.routeName,
+                  builder: (_, __) => FilesScreen(
+                        folderName: ModalRoute.of(context)!.settings.arguments
+                            as String,
+                      )),
+              GoRoute(
+                  path: ViewPictureScreen.routeName,
+                  builder: (_, __) => ViewPictureScreen(
+                        url: ModalRoute.of(context)!.settings.arguments
+                            as String,
+                      )),
+              GoRoute(
+                  path: PhotoshootDetailsScreen.routeName,
+                  builder: (_, __) => PhotoshootDetailsScreen(
+                        bookingId:
+                            ModalRoute.of(context)!.settings.arguments as int,
+                      )),
+              GoRoute(
+                  path: BecomePhotographerScreen.routeName,
+                  builder: (_, __) => const BecomePhotographerScreen()),
+              GoRoute(
+                  path: CalanderScreen.routeName,
+                  builder: (_, __) => const CalanderScreen()),
+              GoRoute(
+                  path: ChecklistScreen.routeName,
+                  builder: (_, __) => const ChecklistScreen()),
+            ],
+          )
+        ]),
         builder: EasyLoading.init(),
       ),
     );

@@ -1,6 +1,7 @@
 // ignore_for_file: file_names
 
 import 'package:flutter/material.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/consts.dart';
@@ -13,7 +14,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class BecomePhotographerScreen extends StatefulWidget {
-  static const String routeName = '/become-photographer';
+  static const String routeName = 'become-photographer';
   const BecomePhotographerScreen({super.key});
 
   @override
@@ -234,7 +235,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                           message:
                                               'Your application has been submitted. We will get back to you within 24 hours.',
                                           button: "Back to Home",
-                                          route: const HomeScreen(),
+                                          route: HomeScreen(),
                                         ))));
                           } else {
                             Navigator.push(
@@ -246,7 +247,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                           message:
                                               'Your application has failed. Please try again.',
                                           button: "Back to Home",
-                                          route: const HomeScreen(),
+                                          route: HomeScreen(),
                                         ))));
                           }
                         });

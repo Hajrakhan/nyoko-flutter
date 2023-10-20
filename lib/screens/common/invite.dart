@@ -3,6 +3,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/invite.dart';
+import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/common_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/message.dart';
@@ -15,7 +16,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class InviteScreen extends StatefulWidget {
-  static const routeName = '/invite';
+  static const routeName = 'invite';
   const InviteScreen({super.key});
 
   @override
@@ -95,18 +96,26 @@ class _InviteScreenState extends State<InviteScreen> {
                                                   Navigator.push(
                                                       context,
                                                       MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              MessageScreen(
-                                                                args: ScreenArguments(
-                                                                    title:
-                                                                        'Invitation sent',
-                                                                    message:
-                                                                        'Invitation sent successfully',
-                                                                    button:
-                                                                        'Back',
-                                                                    route:
-                                                                        const SettingsScreen()),
-                                                              )))
+                                                          builder:
+                                                              (context) =>
+                                                                  MessageScreen(
+                                                                    args:
+                                                                        ScreenArguments(
+                                                                      title:
+                                                                          'Invitation sent',
+                                                                      message:
+                                                                          'Invitation sent successfully',
+                                                                      button:
+                                                                          'Back',
+                                                                      route: SettingsScreen(
+                                                                          isPhotographer: Provider.of<ProfileP>(context)
+                                                                              .isVerifiedPhotographer(),
+                                                                          isAbleToRequest: Provider.of<ProfileP>(context)
+                                                                              .ableToRequest,
+                                                                          isLogedIn:
+                                                                              Provider.of<Authentication>(context).isAuth),
+                                                                    ),
+                                                                  )))
                                                 }
                                               else
                                                 {

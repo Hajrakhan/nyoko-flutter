@@ -1,5 +1,6 @@
 import 'package:badges/badges.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/notification_p.dart';
@@ -16,7 +17,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class BottomBarNew extends StatefulWidget {
-  static const routeName = '/bottombarnew';
+  static const routeName = 'bottombarnew';
   const BottomBarNew({super.key});
 
   @override
@@ -29,11 +30,15 @@ class _BottomBarNewState extends State<BottomBarNew> {
       PersistentTabController(initialIndex: 0);
   List<Widget> _buildScreens() {
     return [
-      const HomeScreen(),
+      HomeScreen(),
       const PhotoshootScreen(),
       const ExploreScreen(),
       NotificationsScreen(),
-      const SettingsScreen(),
+      SettingsScreen(
+          isPhotographer:
+              Provider.of<ProfileP>(context).isVerifiedPhotographer(),
+          isAbleToRequest: Provider.of<ProfileP>(context).ableToRequest,
+          isLogedIn: Provider.of<Authentication>(context).isAuth),
     ];
   }
 
@@ -43,7 +48,11 @@ class _BottomBarNewState extends State<BottomBarNew> {
       const PackagesScreen(),
       const PhotoshootScreen(),
       NotificationsScreen(),
-      const SettingsScreen(),
+      SettingsScreen(
+          isPhotographer:
+              Provider.of<ProfileP>(context).isVerifiedPhotographer(),
+          isAbleToRequest: Provider.of<ProfileP>(context).ableToRequest,
+          isLogedIn: Provider.of<Authentication>(context).isAuth),
     ];
   }
 

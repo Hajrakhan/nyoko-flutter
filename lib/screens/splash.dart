@@ -3,7 +3,7 @@ import 'package:nyoko/providers/auth_p.dart';
 import 'package:provider/provider.dart';
 
 class SplashScreen extends StatefulWidget {
-  static const String routeName = '/splash';
+  static const String routeName = 'splash';
   const SplashScreen({super.key});
 
   @override

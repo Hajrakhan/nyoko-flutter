@@ -18,6 +18,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/photovault/files.dart';
+import 'package:nyoko/screens/photovault/upload.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -29,7 +30,7 @@ import 'package:url_launcher/url_launcher.dart';
 //ReceivePort _port = ReceivePort();
 
 class PhotoshootDetailsScreen extends StatefulWidget {
-  static const routeName = '/photoshoot-details';
+  static const routeName = 'photoshoot-details';
   final int bookingId;
   BookingModel? booking;
 
@@ -810,9 +811,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         child: TextFormField(
                           controller: _reviewController,
                           cursorColor: kSecondaryColor,
-
                           validator: Validators.reviewValidation,
-
                           decoration: InputDecoration(
                             hintText: 'Write your review here',
                             hintStyle: const TextStyle(
@@ -1223,6 +1222,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           children: [
             GestureDetector(
               onTap: () {
+                print(widget.bookingId);
                 var deliverables = photovault.deliverables;
                 for (var element in deliverables) {
                   if (element.booking.id == widget.bookingId) {

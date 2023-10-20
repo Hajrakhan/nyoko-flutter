@@ -146,7 +146,7 @@ class CreateBookingItem {
   int time;
   String photos;
   String description;
-  String coverImage;
+  String? coverImage;
   List<int> locations;
   Map<String, dynamic> toMap() => {
         "name": name,

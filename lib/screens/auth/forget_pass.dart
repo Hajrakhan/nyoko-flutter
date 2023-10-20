@@ -16,7 +16,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class ForgotPassScreen extends StatefulWidget {
-  static const routeName = '/forgotpass';
+  static const routeName = 'forgotpass';
   const ForgotPassScreen({super.key});
 
   @override

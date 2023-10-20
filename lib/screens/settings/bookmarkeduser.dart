@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class BookMarkedUserScreen extends StatefulWidget {
-  static const String routeName = '/bookmarkeduser';
+  static const String routeName = 'bookmarkeduser';
   const BookMarkedUserScreen({super.key});
 
   @override

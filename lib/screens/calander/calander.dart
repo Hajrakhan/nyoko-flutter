@@ -19,7 +19,7 @@ import 'package:scrollable_clean_calendar/utils/enums.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CalanderScreen extends StatefulWidget {
-  static const String routeName = '/calender';
+  static const String routeName = 'calender';
   const CalanderScreen({super.key});
 
   @override

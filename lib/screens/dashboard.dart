@@ -13,7 +13,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class DashboardScreen extends StatefulWidget {
-  static const routeName = '/dashboard';
+  static const routeName = 'dashboard';
   const DashboardScreen({super.key});
 
   @override

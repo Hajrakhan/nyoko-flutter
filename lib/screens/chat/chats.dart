@@ -20,7 +20,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
 
 class NotificationsScreen extends StatelessWidget {
-  static const routeName = '/notifications';
+  static const routeName = 'notifications';
   NotificationsScreen({super.key});
   final RefreshController _chatRefreshController =
       RefreshController(initialRefresh: false);

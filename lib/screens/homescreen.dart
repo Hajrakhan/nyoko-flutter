@@ -13,7 +13,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
-  static const routeName = '/home';
+  static const routeName = 'home';
   const HomeScreen({Key? key}) : super(key: key);
   @override
   // ignore: library_private_types_in_public_api

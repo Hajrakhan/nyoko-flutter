@@ -157,6 +157,7 @@ class FileUploadProvider with ChangeNotifier {
         if (status == 200) {
           // Add the file to uploaded files
           addFileUploaded(bookingId, file);
+          return true;
         } else {
           // Add the file to failed files
           addFileFailed(bookingId, file);

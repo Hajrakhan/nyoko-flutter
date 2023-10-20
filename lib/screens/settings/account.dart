@@ -16,7 +16,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class AccountScreen extends StatelessWidget {
-  static const routeName = '/account';
+  static const routeName = 'account';
   const AccountScreen({super.key});
 
   @override

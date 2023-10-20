@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/contactus.dart';
 import 'package:nyoko/providers/common_p.dart';
@@ -16,7 +17,7 @@ import 'package:provider/provider.dart';
 import '../../Utils/validators.dart';
 
 class ContactUs extends StatefulWidget {
-  static const routeName = '/contactUs';
+  static const routeName = 'contactUs';
   const ContactUs({super.key});
 
   @override
@@ -178,7 +179,7 @@ class _ContactUsState extends State<ContactUs> {
                                                                   button:
                                                                       'Home',
                                                                   route:
-                                                                      const HomeScreen()),
+                                                                      HomeScreen()),
                                                             )))
                                               });
                                     }

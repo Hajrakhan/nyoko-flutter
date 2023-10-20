@@ -20,7 +20,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class SignUpScreen extends StatefulWidget {
-  static const routeName = '/signup';
+  static const routeName = 'signup';
   const SignUpScreen({super.key});
 
   @override

@@ -11,7 +11,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class ChangeCurrency extends StatefulWidget {
-  static const routeName = '/change_currency';
+  static const routeName = 'change_currency';
   const ChangeCurrency({super.key});
 
   @override

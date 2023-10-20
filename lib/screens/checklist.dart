@@ -11,7 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:pie_chart/pie_chart.dart';
 
 class ChecklistScreen extends StatefulWidget {
-  static const routeName = '/checklist';
+  static const routeName = 'checklist';
 
   const ChecklistScreen({super.key});
 

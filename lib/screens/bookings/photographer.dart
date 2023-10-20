@@ -28,7 +28,7 @@ import 'package:time_range_picker/time_range_picker.dart';
 
 // ignore: must_be_immutable
 class PhotographerProfile extends StatefulWidget {
-  static const routeName = '/photographer';
+  static const routeName = 'photographer';
   final int id;
   DateTime? selectedsDate;
   DateTime? selectedeDate;

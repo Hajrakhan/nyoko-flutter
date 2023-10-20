@@ -11,7 +11,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class ChangeEmail extends StatefulWidget {
-  static const routeName = '/change_email';
+  static const routeName = 'change_email';
   const ChangeEmail({super.key});
 
   @override
