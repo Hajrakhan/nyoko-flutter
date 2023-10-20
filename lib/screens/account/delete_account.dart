@@ -9,7 +9,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class DeleteAccount extends StatefulWidget {
-  static const routeName = '/delete_account';
+  static const routeName = 'delete_account';
   const DeleteAccount({super.key});
 
   @override

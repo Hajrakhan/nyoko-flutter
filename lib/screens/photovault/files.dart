@@ -11,7 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class FilesScreen extends StatefulWidget {
-  static const routeName = '/photovault/files';
+  static const routeName = 'photovault/files';
   final String folderName;
   const FilesScreen({super.key, required this.folderName});
 
@@ -60,7 +60,7 @@ class _FilesScreenState extends State<FilesScreen> {
                             focusColor: kSecondaryColor,
                             onPressed: () => {
                               PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: UploadManagerScreen(
+                                  screen: UploadManagerScreen1(
                                       bookingId: int.parse(
                                           widget.folderName.split('/')[1])),
                                   withNavBar: true)

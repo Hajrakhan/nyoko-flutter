@@ -12,7 +12,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class ChangeUsername extends StatefulWidget {
-  static const routeName = '/change_username';
+  static const routeName = 'change_username';
   const ChangeUsername({super.key});
 
   @override

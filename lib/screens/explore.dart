@@ -11,7 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 
 class ExploreScreen extends StatefulWidget {
-  static const routeName = '/explore';
+  static const routeName = 'explore';
   const ExploreScreen({super.key});
 
   @override

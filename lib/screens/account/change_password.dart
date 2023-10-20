@@ -11,7 +11,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class ChangePassword extends StatefulWidget {
-  static const routeName = '/change_password';
+  static const routeName = 'change_password';
   const ChangePassword({super.key});
 
   @override

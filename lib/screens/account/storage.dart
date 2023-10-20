@@ -7,7 +7,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class StorageScreen extends StatefulWidget {
-  static const routeName = '/storage';
+  static const routeName = 'storage';
   const StorageScreen({super.key});
 
   @override

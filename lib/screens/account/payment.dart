@@ -7,7 +7,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class PaymentsScreen extends StatefulWidget {
-  static const routeName = '/add_payment';
+  static const routeName = 'add_payment';
   const PaymentsScreen({super.key});
 
   @override

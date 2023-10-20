@@ -10,7 +10,7 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class RevenueScreen extends StatefulWidget {
-  static const routeName = '/revenue';
+  static const routeName = 'revenue';
   const RevenueScreen({Key? key}) : super(key: key);
 
   @override

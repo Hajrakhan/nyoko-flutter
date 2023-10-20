@@ -17,7 +17,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class BottomBarNew extends StatefulWidget {
-  static const routeName = '/bottombarnew';
+  static const routeName = 'bottombarnew';
   const BottomBarNew({super.key});
 
   @override

@@ -17,7 +17,7 @@ import 'package:provider/provider.dart';
 import '../../Utils/validators.dart';
 
 class ContactUs extends StatefulWidget {
-  static const routeName = '/contactUs';
+  static const routeName = 'contactUs';
   const ContactUs({super.key});
 
   @override

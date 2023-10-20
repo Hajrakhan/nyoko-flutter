@@ -8,7 +8,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class FoldersScreen extends StatefulWidget {
-  static const routeName = '/photovault';
+  static const routeName = 'photovault';
   const FoldersScreen({super.key});
 
   @override

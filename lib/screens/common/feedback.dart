@@ -18,7 +18,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class FeedBackScreen extends StatefulWidget {
-  static const routeName = '/feedback';
+  static const routeName = 'feedback';
   const FeedBackScreen({super.key});
 
   @override

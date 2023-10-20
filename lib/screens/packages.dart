@@ -14,7 +14,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PackagesScreen extends StatefulWidget {
-  static const routeName = '/packages';
+  static const routeName = 'packages';
   const PackagesScreen({super.key});
 
   @override

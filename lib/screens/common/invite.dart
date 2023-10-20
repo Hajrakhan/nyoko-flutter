@@ -16,7 +16,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class InviteScreen extends StatefulWidget {
-  static const routeName = '/invite';
+  static const routeName = 'invite';
   const InviteScreen({super.key});
 
   @override

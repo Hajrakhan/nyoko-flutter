@@ -14,7 +14,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class BecomePhotographerScreen extends StatefulWidget {
-  static const String routeName = '/become-photographer';
+  static const String routeName = 'become-photographer';
   const BecomePhotographerScreen({super.key});
 
   @override

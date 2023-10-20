@@ -29,7 +29,7 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class CreatePkgWidget extends StatefulWidget {
-  static const routeName = '/createPkg';
+  static const routeName = 'createPkg';
   const CreatePkgWidget({super.key});
 
   @override
