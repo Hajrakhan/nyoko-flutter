@@ -60,7 +60,7 @@ class _FilesScreenState extends State<FilesScreen> {
                             focusColor: kSecondaryColor,
                             onPressed: () => {
                               PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: UploadManagerScreen1(
+                                  screen: UploadManagerScreen(
                                       bookingId: int.parse(
                                           widget.folderName.split('/')[1])),
                                   withNavBar: true)

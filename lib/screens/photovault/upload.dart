@@ -46,9 +46,9 @@ class _UploadManagerScreenState extends State<UploadManagerScreen1> {
                         border: Border.all(color: kAccentColor),
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: const TextButton(
+                      child: TextButton(
                         onPressed: null,
-                        child: Text('Add File to Upload',
+                        child: const Text('Add File to Upload',
                             style: TextStyle(
                               color: kAccentColor,
                               fontWeight: FontWeight.bold,
@@ -202,7 +202,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen1> {
                             ),
 
                             //progress bar
-                            const LinearProgressIndicator(
+                            LinearProgressIndicator(
                               value: 1,
                               backgroundColor: kSecondaryColor,
                               valueColor:
@@ -210,7 +210,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen1> {
                             ),
                           ],
                         ),
-                        subtitle: const Text(
+                        subtitle: Text(
                           'Uploading',
                           style: TextStyle(
                             color: kSecondaryColor,
@@ -371,6 +371,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen1> {
                         }),
                   ),
                 //else show no files uploaded
+
                 if (uploadProvider.jobs.any(
                         (element) => element.bookingId == widget.bookingId) &&
                     uploadProvider.jobs
@@ -385,8 +386,8 @@ class _UploadManagerScreenState extends State<UploadManagerScreen1> {
                       border: Border.all(color: kAccentColor),
                       borderRadius: BorderRadius.circular(6),
                     ),
-                    child: const Center(
-                      child: Text(
+                    child: Center(
+                      child: const Text(
                         'No Files Uploaded Yet',
                         style: TextStyle(
                           color: kSecondaryColor,
@@ -503,13 +504,12 @@ class _UploadManagerScreenState extends State<UploadManagerScreen1> {
                                             ? 0
                                             : 1,
                                     backgroundColor: kSecondaryColor,
-                                    valueColor:
-                                        const AlwaysStoppedAnimation<Color>(
-                                            kPrimaryColor),
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                        kPrimaryColor),
                                   ),
                                 ],
                               ),
-                              subtitle: const Text(
+                              subtitle: Text(
                                 'Pending',
                                 style: TextStyle(
                                   color: kSecondaryColor,
@@ -532,8 +532,8 @@ class _UploadManagerScreenState extends State<UploadManagerScreen1> {
                       border: Border.all(color: kAccentColor),
                       borderRadius: BorderRadius.circular(6),
                     ),
-                    child: const Center(
-                      child: Text(
+                    child: Center(
+                      child: const Text(
                         'No Files to Upload Yet',
                         style: TextStyle(
                           color: kSecondaryColor,

@@ -128,6 +128,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                       )),
                 ),
               ),
+          //if there is no job with the booking id then show a button to create a new job
           if (!uploadProvider.jobs
               .any((element) => element.bookingId == widget.bookingId))
             Container(
@@ -379,94 +380,106 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
         child: Column(children: [
           if (uploadProvider.jobs
                   .any((element) => element.bookingId == widget.bookingId) &&
-              //see the file being uploaded in uloadingFile
               uploadProvider.jobs
+                  .firstWhere(
+                      (element) => element.bookingId == widget.bookingId)
+                  .uploadedFiles
+                  .isNotEmpty)
+            Expanded(
+              child: ListView.builder(
+                  itemCount: uploadProvider.jobs
                       .firstWhere(
                           (element) => element.bookingId == widget.bookingId)
-                      .uloadingFile !=
-                  null)
-            Shimmer.fromColors(
-              baseColor: Colors.black38,
-              highlightColor: Colors.black12,
-              child: Container(
-                padding: const EdgeInsets.all(10),
-                margin: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  border: Border.all(color: kAccentColor),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child:
-                    //list Tile with image text and status
-                    ListTile(
-                  leading: Image.file(
-                    File(uploadProvider.jobs
-                        .firstWhere(
-                            (element) => element.bookingId == widget.bookingId)
-                        .uloadingFile!
-                        .path),
-                    height: 50,
-                    width: 50,
-                    fit: BoxFit.cover,
-                  ),
-                  title: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text(
-                        //get the file name
-                        uploadProvider.jobs
-                            .firstWhere((element) =>
-                                element.bookingId == widget.bookingId)
-                            .uloadingFile!
-                            .path
-                            .split('/')
-                            .last,
-                        style: const TextStyle(
-                          color: kSecondaryColor,
-                          fontWeight: FontWeight.normal,
-                          fontSize: 14,
+                      .uploadedFiles
+                      .length,
+                  itemBuilder: (context, index) {
+                    return Container(
+                      padding: const EdgeInsets.all(10),
+                      margin: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: kAccentColor),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child:
+                          //list Tile with image text and status
+                          ListTile(
+                        leading: Image.file(
+                          File(uploadProvider.jobs
+                              .firstWhere((element) =>
+                                  element.bookingId == widget.bookingId)
+                              .uploadedFiles[index]
+                              .path),
+                          height: 50,
+                          width: 50,
+                          fit: BoxFit.cover,
                         ),
-                        maxLines: 1,
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
+                        title: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Text(
+                              //get the file name
+                              uploadProvider.jobs
+                                  .firstWhere((element) =>
+                                      element.bookingId == widget.bookingId)
+                                  .uploadedFiles[index]
+                                  .path
+                                  .split('/')
+                                  .last,
+                              style: const TextStyle(
+                                color: kSecondaryColor,
+                                fontWeight: FontWeight.normal,
+                                fontSize: 14,
+                              ),
+                              maxLines: 1,
+                            ),
+                            const SizedBox(
+                              height: 5,
+                            ),
 
-                      //progress bar
-                      const LinearProgressIndicator(
-                        value: 1,
-                        backgroundColor: kSecondaryColor,
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(kPrimaryColor),
+                            //progress bar
+                            LinearProgressIndicator(
+                              value: 1,
+                              backgroundColor: kSecondaryColor,
+                              valueColor:
+                                  AlwaysStoppedAnimation<Color>(kPrimaryColor),
+                            ),
+                          ],
+                        ),
+                        subtitle: Text('Uploaded',
+                            style: TextStyle(
+                              color: kAccentColor,
+                              fontWeight: FontWeight.normal,
+                              fontSize: 14,
+                            )),
                       ),
-                    ],
-                  ),
-                  subtitle: const Text(
-                    'Uploading',
-                    style: TextStyle(
-                      color: kSecondaryColor,
-                      fontWeight: FontWeight.normal,
-                      fontSize: 14,
-                    ),
+                    );
+                  }),
+            ),
+          if (uploadProvider.jobs
+                  .any((element) => element.bookingId == widget.bookingId) &&
+              uploadProvider.jobs
+                  .firstWhere(
+                      (element) => element.bookingId == widget.bookingId)
+                  .uploadedFiles
+                  .isEmpty)
+            Container(
+              padding: const EdgeInsets.all(18),
+              margin: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                border: Border.all(color: kAccentColor),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Center(
+                child: const Text(
+                  'No Files Uploaded Yet',
+                  style: TextStyle(
+                    color: kSecondaryColor,
+                    fontWeight: FontWeight.normal,
+                    fontSize: 18,
                   ),
                 ),
               ),
             ),
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            //if there is a job with the booking id then show the number of files uploaded
-            if (uploadProvider.jobs
-                .any((element) => element.bookingId == widget.bookingId))
-              const Text(
-                'Files Uploaded',
-                style: TextStyle(
-                  color: kSecondaryColor,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                ),
-              ),
-            const SizedBox(
-              width: 10,
-            ),
-          ])
         ]));
   }
 }
