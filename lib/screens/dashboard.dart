@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -63,16 +64,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
     List<BookingModel> pendingRequests =
         Provider.of<BookingP>(context).pendingBookings;
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
+      // appBar: AppBar(
+      //   backgroundColor: kBackgroundColor,
+      //   elevation: 0,
+      //   title: TopBar(
+      //     title: 'NYOKO',
+      //     logedIn: false,
+      //   ),
+      // ),
       body: SingleChildScrollView(
-        child: Padding(
+        child: Container(
+          margin: const EdgeInsets.only(top: 55),
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
@@ -81,7 +83,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Container(
                 height: 1,
                 width: double.infinity,
-                color: kAccentColor,
+                color: kCardsColor,
               ),
               pendinReqBarDesktop(context, pendingRequests.length.toString()),
               ListView.builder(
@@ -109,8 +111,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     totalPrices: '${pendingRequests[index - 1].priceindigit}',
                     avatar: pendingRequests[index - 1].user!.profilePhoto ??
                         'https://via.placeholder.com/150',
-                    time:
-                        '${pendingRequests[index - 1].startDate.hour} : ${pendingRequests[index - 1].startDate.minute}',
+                    time: CommonFunctions.formatTime(
+                        pendingRequests[index - 1].startDate.hour,
+                        pendingRequests[index - 1].startDate.minute),
                     date:
                         '${pendingRequests[index - 1].startDate.year} - ${pendingRequests[index - 1].startDate.month} - ${pendingRequests[index - 1].startDate.day}',
                     message: pendingRequests[index - 1].about,

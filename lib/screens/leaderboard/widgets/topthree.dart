@@ -39,11 +39,11 @@ class TopThreeLeaderBoard extends StatelessWidget {
               margin: const EdgeInsets.only(bottom: 8),
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  color: i == 0 ? kAccentColor : kPrimaryColor),
+                  color: i == 0 ? kCardsColor : kCardsColor),
               child: ListTile(
                 style: ListTileStyle.list,
                 visualDensity: VisualDensity.compact,
-                splashColor: kAccentColor,
+                splashColor: kCardsColor,
                 leading: CircleAvatar(
                   backgroundColor: Colors.white,
                   child: Text(
@@ -83,7 +83,7 @@ class TopThreeLeaderBoard extends StatelessWidget {
                           : '🥉',
                   style: const TextStyle(fontSize: 24),
                 ),
-                tileColor: kAccentColor,
+                tileColor: kCardsColor,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),

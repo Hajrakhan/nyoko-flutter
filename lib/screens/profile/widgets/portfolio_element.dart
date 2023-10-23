@@ -84,7 +84,7 @@ class _PortfolioElementState extends State<PortfolioElement> {
               child: const Center(
                 child: Icon(
                   Icons.error,
-                  color: kPrimaryColor,
+                  color: kCardsColor,
                 ),
               ),
             ),

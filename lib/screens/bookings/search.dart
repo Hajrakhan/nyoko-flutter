@@ -159,7 +159,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
               //               context: context,
               //               builder: (context) {
               //                 return AlertDialog(
-              //                   backgroundColor: kPrimaryColor,
+              //                   backgroundColor: kCardsColor,
               //                   title: const Text('Select Date'),
               //                   content: SizedBox(
               //                     height: 200,
@@ -182,7 +182,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
               //                       child: const Text(
               //                         'Confirm',
               //                         style: TextStyle(
-              //                           color: kAccentColor,
+              //                           color: kCardsColor,
               //                         ),
               //                       ),
               //                     ),
@@ -198,7 +198,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
               //       child: Text(
               //         'From  ${dateTimeConverterWhole(start!)} to ${dateTimeConverterWhole(end!, timeOnly: true)}',
               //         style: TextStyle(
-              //             color: kSecondaryColor.withOpacity(0.5),
+              //             color: kHeadingsAndLogosColor.withOpacity(0.5),
               //             fontSize: 14,
               //             fontWeight: FontWeight.bold),
               //       ),
@@ -225,7 +225,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                   .textTheme
                                   .titleLarge!
                                   .copyWith(
-                                      color: kSecondaryColor,
+                                      color: kHeadingsAndLogosColor,
                                       fontWeight: FontWeight.bold),
                             ),
                           ),
@@ -239,7 +239,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                 .textTheme
                                 .titleLarge!
                                 .copyWith(
-                                    color: kSecondaryColor,
+                                    color: kHeadingsAndLogosColor,
                                     fontWeight: FontWeight.bold),
                           ),
                         );
@@ -252,7 +252,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                 .textTheme
                                 .titleMedium!
                                 .copyWith(
-                                    color: kSecondaryColor,
+                                    color: kHeadingsAndLogosColor,
                                     fontWeight: FontWeight.bold),
                           ),
                         );
@@ -273,11 +273,11 @@ class _SearcedScreenState extends State<SearcedScreen> {
                           width: 40,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10),
-                            color: kPrimaryColor,
+                            color: kCardsColor,
                           ),
                           child: Icon(
                             listview ? Icons.grid_view_rounded : Icons.list,
-                            color: kSecondaryColor,
+                            color: kHeadingsAndLogosColor,
                           ),
                         ),
                       ),
@@ -302,7 +302,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                               width: double.infinity,
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(10),
-                                  color: kPrimaryColor),
+                                  color: kCardsColor),
                             ),
                             const SizedBox(
                               height: 10,
@@ -313,7 +313,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                               width: double.infinity,
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(10),
-                                  color: kPrimaryColor),
+                                  color: kCardsColor),
                             ),
                           ],
                         ));

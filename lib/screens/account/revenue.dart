@@ -71,7 +71,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                         decoration: BoxDecoration(
                           color: Colors.black,
                           borderRadius: BorderRadius.circular(15),
-                          //Kaccentcolor border
+                          //kCardsColor border
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -110,7 +110,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 decoration: BoxDecoration(
-                  color: kPrimaryColor,
+                  color: kCardsColor,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: FutureBuilder<List<Transaction>>(
@@ -130,7 +130,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                 Text(
                                   'No Transactions',
                                   style: TextStyle(
-                                    color: kSecondaryColor,
+                                    color: kHeadingsAndLogosColor,
                                     fontSize: 18,
                                     fontWeight: FontWeight.w800,
                                     fontFamily: kFontFamily,
@@ -158,7 +158,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                 decoration: const BoxDecoration(
                                   border: Border(
                                     bottom: BorderSide(
-                                      color: kAccentColor,
+                                      color: kCardsColor,
                                       width: 1,
                                     ),
                                   ),
@@ -171,7 +171,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                       dateTimeConverterWhole(
                                           snapshot.data![0].created),
                                       style: const TextStyle(
-                                        color: kSecondaryColor,
+                                        color: kHeadingsAndLogosColor,
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
                                         fontFamily: kFontFamily,
@@ -180,7 +180,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                     const Text(
                                       'Cash',
                                       style: TextStyle(
-                                        color: kSecondaryColor,
+                                        color: kHeadingsAndLogosColor,
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
                                         fontFamily: kFontFamily,
@@ -189,7 +189,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                     Text(
                                       snapshot.data![0].amount,
                                       style: const TextStyle(
-                                        color: kSecondaryColor,
+                                        color: kHeadingsAndLogosColor,
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
                                         fontFamily: kFontFamily,
@@ -214,7 +214,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                 decoration: const BoxDecoration(
                                   border: Border(
                                     bottom: BorderSide(
-                                      color: kAccentColor,
+                                      color: kCardsColor,
                                       width: 1,
                                     ),
                                   ),
@@ -257,7 +257,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                               Text(
                                 'No Transactions',
                                 style: TextStyle(
-                                  color: kSecondaryColor,
+                                  color: kHeadingsAndLogosColor,
                                   fontSize: 18,
                                   fontWeight: FontWeight.w800,
                                   fontFamily: kFontFamily,

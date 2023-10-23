@@ -59,7 +59,7 @@ class _VerifyAcoountScreenState extends State<VerifyAcoountScreen> {
                     fontWeight: FontWeight.w600,
                     fontFamily: kFontFamily,
                     letterSpacing: 1,
-                    color: kSecondaryColor,
+                    color: kHeadingsAndLogosColor,
                     height: 1.2,
                   ),
                   hintText: 'OTP',
@@ -74,7 +74,7 @@ class _VerifyAcoountScreenState extends State<VerifyAcoountScreen> {
                     fontWeight: FontWeight.w600,
                     fontFamily: kFontFamily,
                     letterSpacing: 1,
-                    color: kSecondaryColor,
+                    color: kHeadingsAndLogosColor,
                     height: 1.2,
                   ),
                   border: OutlineInputBorder(

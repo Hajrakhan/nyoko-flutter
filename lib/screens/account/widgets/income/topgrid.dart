@@ -15,7 +15,7 @@ Widget topGridIcome() {
               bottomLeft: Radius.circular(10),
             ),
             border: Border.all(
-              color: kAccentColor,
+              color: kCardsColor,
               width: 2,
             ),
           ),
@@ -28,7 +28,7 @@ Widget topGridIcome() {
               ),
               const Text('Total Earned',
                   style: TextStyle(
-                      color: kSecondaryColor,
+                      color: kHeadingsAndLogosColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
@@ -38,14 +38,14 @@ Widget topGridIcome() {
               SvgPicture.asset(
                 roundedTickIcon,
                 height: 32,
-                color: kSecondaryColor,
+                color: kHeadingsAndLogosColor,
               ),
               const SizedBox(
                 height: 20,
               ),
               const Text('Pending Clearance',
                   style: TextStyle(
-                      color: kSecondaryColor,
+                      color: kHeadingsAndLogosColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
@@ -62,7 +62,7 @@ Widget topGridIcome() {
           decoration: BoxDecoration(
             color: Colors.transparent,
             border: Border.all(
-              color: kAccentColor,
+              color: kCardsColor,
               width: 2,
             ),
           ),
@@ -75,7 +75,7 @@ Widget topGridIcome() {
               ),
               const Text('Pending Clearance',
                   style: TextStyle(
-                      color: kSecondaryColor,
+                      color: kHeadingsAndLogosColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
@@ -85,14 +85,14 @@ Widget topGridIcome() {
               SvgPicture.asset(
                 rankingIcon,
                 height: 32,
-                color: kSecondaryColor,
+                color: kHeadingsAndLogosColor,
               ),
               const SizedBox(
                 height: 20,
               ),
               const Text('600',
                   style: TextStyle(
-                      color: kSecondaryColor,
+                      color: kHeadingsAndLogosColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
@@ -113,7 +113,7 @@ Widget topGridIcome() {
               bottomRight: Radius.circular(10),
             ),
             border: Border.all(
-              color: kAccentColor,
+              color: kCardsColor,
               width: 2,
             ),
           ),
@@ -126,7 +126,7 @@ Widget topGridIcome() {
               ),
               const Text('Paid Out',
                   style: TextStyle(
-                      color: kSecondaryColor,
+                      color: kHeadingsAndLogosColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
@@ -136,7 +136,7 @@ Widget topGridIcome() {
               SvgPicture.asset(
                 checklistsIcon,
                 height: 32,
-                color: kSecondaryColor,
+                color: kHeadingsAndLogosColor,
               ),
               const SizedBox(
                 height: 20,
@@ -144,7 +144,7 @@ Widget topGridIcome() {
               const Text(
                 'Clear',
                 style: TextStyle(
-                    color: kSecondaryColor,
+                    color: kHeadingsAndLogosColor,
                     fontFamily: kFontFamily,
                     fontWeight: FontWeight.w600,
                     fontSize: 12),

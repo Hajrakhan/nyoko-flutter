@@ -45,9 +45,10 @@ Widget SaveUserTile(BookmarkedUserModel user, BuildContext context) {
                 left: 10,
                 right: 10,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
-                    color: kAccentColor,
+                    color: kCardsColor,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(

@@ -173,7 +173,7 @@ class _EditProfileState extends State<EditProfile> {
                     child: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: kPortfolioButtonColor,
+                        color: kCardsColor,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Form(
@@ -345,7 +345,7 @@ class _EditProfileState extends State<EditProfile> {
                                                         builder: (context) =>
                                                             const AlertDialog(
                                                           backgroundColor:
-                                                              kPrimaryColor,
+                                                              kCardsColor,
                                                           icon: Icon(
                                                             Icons.check_circle,
                                                             color: Colors.green,

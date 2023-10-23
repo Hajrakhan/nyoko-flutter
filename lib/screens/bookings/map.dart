@@ -102,7 +102,7 @@ class _MapScreenState extends State<MapScreen> {
             Container(
               height: MediaQuery.of(context).size.height * 0.70,
               width: MediaQuery.of(context).size.width,
-              color: kPrimaryColor,
+              color: kCardsColor,
               child: Stack(
                 children: <Widget>[
                   GoogleMap(
@@ -182,7 +182,7 @@ class _MapScreenState extends State<MapScreen> {
                       ),
                       child: const Icon(
                         Icons.location_on,
-                        color: kPrimaryColor,
+                        color: kCardsColor,
                       ),
                     ),
                   ),
@@ -206,7 +206,7 @@ class _MapScreenState extends State<MapScreen> {
         },
         label: const Text('Pick'),
         icon: const Icon(Icons.check),
-        backgroundColor: kPrimaryColor,
+        backgroundColor: kCardsColor,
       ),
     );
   }

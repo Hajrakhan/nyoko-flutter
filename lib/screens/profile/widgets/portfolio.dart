@@ -43,11 +43,11 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: kPortfolioButtonColor,
+                          color: kCardsColor,
                           borderRadius: BorderRadius.circular(20),
                           //dash border
                           border: Border.all(
-                              color: kPortfolioButtonColor,
+                              color: kCardsColor,
                               width: 2,
                               style: BorderStyle.solid),
                         ),
@@ -56,7 +56,7 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                             'You can upload only 10 photos on your portfolio.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: kPortfolioButtonIconColor,
+                              color: kBodyTextColor,
                               fontSize: 12,
                               fontFamily: kFontFamily,
                             ),

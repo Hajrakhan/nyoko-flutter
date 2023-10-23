@@ -14,7 +14,7 @@ Widget addCraditCard(BuildContext context) {
     child: DottedBorder(
       borderType: BorderType.RRect,
       radius: const Radius.circular(10),
-      color: kAccentColor,
+      color: kCardsColor,
       dashPattern: const [5, 5],
       child: Container(
         margin: EdgeInsets.only(left: MediaQuery.of(context).size.width * 0.2),
@@ -25,7 +25,7 @@ Widget addCraditCard(BuildContext context) {
             Text(
               'Add Credit Card',
               style: TextStyle(
-                color: kAccentColor,
+                color: kCardsColor,
                 fontSize: 26,
                 fontWeight: FontWeight.w300,
                 fontFamily: kFontFamily,

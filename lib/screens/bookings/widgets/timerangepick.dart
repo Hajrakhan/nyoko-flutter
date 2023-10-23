@@ -73,7 +73,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: kPrimaryColor,
+      backgroundColor: kCardsColor,
       insetPadding: const EdgeInsets.all(16),
       shadowColor: Colors.transparent,
       shape: RoundedRectangleBorder(
@@ -137,7 +137,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                             style: TextStyle(color: Colors.black)),
                         style: ButtonStyle(
                           backgroundColor: MaterialStateProperty.all(
-                            kSecondaryColor,
+                            kHeadingsAndLogosColor,
                           ),
                         ),
                       ),
@@ -162,10 +162,10 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
     final bool isInRange = _isInRange(time);
     final String label = '${time.hour.toString().padLeft(2, '0')}:00';
     final Color color = isSelected
-        ? kSecondaryColor
+        ? kHeadingsAndLogosColor
         : _isBusy(time)
             ? Colors.red
-            : kAccentColor;
+            : kCardsColor;
     final Color textColor = isSelected ? Colors.black : Colors.white;
     return ElevatedButton(
       onPressed: isInRange

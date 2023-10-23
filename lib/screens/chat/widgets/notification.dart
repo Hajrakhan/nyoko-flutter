@@ -50,7 +50,7 @@ class _NotificationTileState extends State<NotificationTile> {
         margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: widget.notification.read == true ? Colors.black : kAccentColor,
+          color: widget.notification.read == true ? Colors.black : kCardsColor,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(

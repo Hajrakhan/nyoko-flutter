@@ -89,7 +89,7 @@ class _PackagesScreenState extends State<PackagesScreen> {
               if (value.isloading) {
                 //show button to create package
                 return Shimmer.fromColors(
-                  baseColor: Colors.black12,
+                  baseColor: kCardsColor,
                   highlightColor: Colors.grey[100]!,
                   child: Container(
                     margin: const EdgeInsets.only(bottom: 20),
@@ -119,13 +119,14 @@ class _PackagesScreenState extends State<PackagesScreen> {
                 itemCount: value.packages.length + 1,
                 itemBuilder: (context, index) {
                   if (index == 0) {
-                    if (value.packages.length >= 4)
+                    if (value.packages.length >= 4) {
                       return Container();
-                    else if (value.packages.length < 4)
+                    } else if (value.packages.length < 4) {
                       return createpkgButton(context, () {
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: const CreatePkgWidget(), withNavBar: false);
                       });
+                    }
                   }
                   return value.isloading
                       ? Shimmer.fromColors(

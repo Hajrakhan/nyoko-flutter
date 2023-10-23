@@ -30,21 +30,21 @@ Widget inputFeild({
       FocusScope.of(context!).nextFocus();
     },
     enableSuggestions: true,
-    cursorColor: kSecondaryColor,
+    cursorColor: kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
     style: const TextStyle(
       fontSize: 16,
       fontWeight: FontWeight.w600,
       fontFamily: kFontFamily,
       letterSpacing: 1,
-      color: kSecondaryColor,
+      color: kHeadingsAndLogosColor,
       height: 1.2,
     ),
     decoration: InputDecoration(
       //background color of the text field
       fillColor: kInputFieldColor,
       counterStyle: const TextStyle(
-        color: kSecondaryColor,
+        color: kHeadingsAndLogosColor,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w400,
         fontSize: 14,
@@ -69,7 +69,7 @@ Widget inputFeild({
         fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
         letterSpacing: 1,
-        color: kSecondaryColor,
+        color: kHeadingsAndLogosColor,
         height: 1.2,
       ),
       border: OutlineInputBorder(

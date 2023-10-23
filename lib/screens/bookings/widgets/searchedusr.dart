@@ -104,18 +104,18 @@ class _SearchedUserState extends State<SearchedUser> {
                             child: const Icon(
                               Icons.bookmark_border,
                               size: 30,
-                              color: kSecondaryColor,
+                              color: kHeadingsAndLogosColor,
                             ))
                         : widget.searched.isBookmarked!
                             ? const Icon(
                                 Icons.bookmark,
                                 size: 30,
-                                color: kSecondaryColor,
+                                color: kHeadingsAndLogosColor,
                               )
                             : const Icon(
                                 Icons.bookmark_border,
                                 size: 30,
-                                color: kSecondaryColor,
+                                color: kHeadingsAndLogosColor,
                               )),
               ),
               Positioned(

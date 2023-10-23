@@ -29,7 +29,7 @@ Widget priceFeildPkg({
     validator: (value) => validator(value!),
     autofocus: false,
     enableSuggestions: true,
-    cursorColor: kSecondaryColor,
+    cursorColor: kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
     style: kInputFieldTextStyle,
     decoration: InputDecoration(
@@ -55,7 +55,7 @@ Widget priceFeildPkg({
               child: Text(
                 currency,
                 style: kInputFieldTextStyle.copyWith(
-                  color: kSecondaryColor,
+                  color: kHeadingsAndLogosColor,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),

@@ -69,7 +69,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
 
                   headerStyle: HeaderStyle(
                     decoration: BoxDecoration(
-                      color: kPrimaryColor,
+                      color: kCardsColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
@@ -78,7 +78,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     selectedDecoration: BoxDecoration(
-                      color: kSecondaryColor,
+                      color: kHeadingsAndLogosColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     weekendTextStyle: const TextStyle(
@@ -87,31 +87,31 @@ class _CalanderScreenState extends State<CalanderScreen> {
                         fontSize: 16,
                         fontWeight: FontWeight.bold),
                     weekendDecoration: BoxDecoration(
-                      color: kPrimaryColor,
+                      color: kCardsColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     holidayTextStyle: const TextStyle(
-                        color: kSecondaryColor,
+                        color: kHeadingsAndLogosColor,
                         fontSize: 16,
                         fontWeight: FontWeight.bold),
                     isTodayHighlighted: true,
                     outsideTextStyle: const TextStyle(color: Colors.white),
                     outsideDaysVisible: false,
                     defaultTextStyle: const TextStyle(
-                        color: kSecondaryColor,
+                        color: kHeadingsAndLogosColor,
                         fontSize: 16,
                         fontWeight: FontWeight.bold),
                     outsideDecoration: BoxDecoration(
-                      color: kPrimaryColor,
+                      color: kCardsColor,
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                        color: kSecondaryColor,
+                        color: kHeadingsAndLogosColor,
                         width: 1,
                       ),
                     ),
                     cellMargin: EdgeInsets.all(2),
                     defaultDecoration: BoxDecoration(
-                      color: kPrimaryColor,
+                      color: kCardsColor,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     rangeStartDecoration: BoxDecoration(
@@ -178,7 +178,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                     if (start != null && end != null) {
                       showMenu(
                         context: context,
-                        color: kPrimaryColor,
+                        color: kCardsColor,
                         position:
                             //hundered from the position of the tap
                             RelativeRect.fromLTRB(100, 100, 0, 0),
@@ -265,7 +265,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 20, vertical: 10),
                             decoration: BoxDecoration(
-                              color: kPrimaryColor,
+                              color: kCardsColor,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Column(

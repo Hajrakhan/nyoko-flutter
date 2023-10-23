@@ -13,7 +13,7 @@ Widget searchBar(
     autofocus: false,
     cursorHeight: 20,
     enableSuggestions: true,
-    cursorColor: kSecondaryColor,
+    cursorColor: kHeadingsAndLogosColor,
     textInputAction: TextInputAction.search,
     keyboardType: TextInputType.text,
     onFieldSubmitted: inSubmit,
@@ -23,7 +23,7 @@ Widget searchBar(
       fontWeight: FontWeight.w600,
       fontFamily: kFontFamily,
       letterSpacing: 1,
-      color: kSecondaryColor,
+      color: kHeadingsAndLogosColor,
       height: 1.2,
     ),
     decoration: InputDecoration(
@@ -41,14 +41,14 @@ Widget searchBar(
         fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
         letterSpacing: 1,
-        color: kSecondaryColor,
+        color: kHeadingsAndLogosColor,
         height: 1.2,
       ),
       prefixIcon: const Padding(
         padding: EdgeInsets.symmetric(horizontal: 10),
         child: Icon(
           Icons.search,
-          color: kSecondaryColor,
+          color: kHeadingsAndLogosColor,
         ),
       ),
       border: OutlineInputBorder(

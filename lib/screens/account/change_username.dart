@@ -100,7 +100,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                             showPassword
                                 ? Icons.visibility
                                 : Icons.visibility_off,
-                            color: kSecondaryColor,
+                            color: kHeadingsAndLogosColor,
                           ),
                           onPressed: () {
                             setState(() {

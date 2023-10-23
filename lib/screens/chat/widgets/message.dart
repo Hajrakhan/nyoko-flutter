@@ -62,7 +62,7 @@ class MessageTile extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
               decoration: BoxDecoration(
-                color: !isMe ? kAccentColor : Colors.black,
+                color: !isMe ? kCardsColor : Colors.black,
                 borderRadius: isMe
                     ? const BorderRadius.only(
                         topLeft: Radius.circular(15),
@@ -171,7 +171,7 @@ class MessageTile extends StatelessWidget {
 //           Container(
 //             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
 //             decoration: BoxDecoration(
-//               color: !isMe ? kAccentColor : Colors.black,
+//               color: !isMe ? kCardsColor : Colors.black,
 //               borderRadius: isMe
 //                   ? const BorderRadius.only(
 //                       topLeft: Radius.circular(15),

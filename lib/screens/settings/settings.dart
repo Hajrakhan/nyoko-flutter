@@ -45,7 +45,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ? const Scaffold(
             body: Center(
               child: SpinKitFadingCircle(
-                color: kAccentColor,
+                color: kCardsColor,
                 size: 50.0,
               ),
             ),

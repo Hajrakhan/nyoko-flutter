@@ -56,8 +56,8 @@ class ProfileScreen extends StatelessWidget {
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
               ),
-              indicatorColor: kSecondaryColor,
-              labelColor: kSecondaryColor,
+              indicatorColor: kHeadingsAndLogosColor,
+              labelColor: kHeadingsAndLogosColor,
               unselectedLabelColor: Colors.white,
               indicatorSize: TabBarIndicatorSize.label),
           views: [

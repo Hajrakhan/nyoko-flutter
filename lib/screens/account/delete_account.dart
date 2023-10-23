@@ -55,7 +55,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                 'All good things must come to an end and we’re sad to see you leave, but we’re thankful that you were here. Please enter your email address to confirm that you want to deactivate your account.',
                 style: TextStyle(
                   fontSize: 16,
-                  color: kAccentColor,
+                  color: kCardsColor,
                   fontFamily: kFontFamily,
                   fontWeight: FontWeight.w500,
                 ),

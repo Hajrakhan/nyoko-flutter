@@ -34,7 +34,7 @@ Widget packagesSlider(BuildContext context, List<BookingItem> bookingItem) {
             onPressed: () => {
               //show bottom sheet for package details
               showModalBottomSheet(
-                backgroundColor: kPrimaryColor,
+                backgroundColor: kCardsColor,
                 elevation: 50,
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.only(
@@ -112,7 +112,7 @@ Widget packageCardProfile({
             child: Text(
               title,
               style: const TextStyle(
-                color: kSecondaryColor,
+                color: kHeadingsAndLogosColor,
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
                 fontFamily: kFontFamily,
@@ -128,7 +128,7 @@ Widget packageCardProfile({
                 Text(
                   category,
                   style: const TextStyle(
-                      color: kPortfolioButtonIconColor,
+                      color: kBodyTextColor,
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                       fontFamily: kFontFamily,
@@ -138,7 +138,7 @@ Widget packageCardProfile({
                 Text(
                   price,
                   style: const TextStyle(
-                      color: kSecondaryColor,
+                      color: kHeadingsAndLogosColor,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       fontFamily: kFontFamily,
@@ -149,7 +149,7 @@ Widget packageCardProfile({
           ),
           //Divider
           const Divider(
-            color: kAccentColor,
+            color: kCardsColor,
             thickness: 1,
           ),
           const SizedBox(height: 10),
@@ -160,7 +160,7 @@ Widget packageCardProfile({
               children: [
                 const Icon(
                   Icons.location_on_outlined,
-                  color: kSecondaryColor,
+                  color: kHeadingsAndLogosColor,
                 ),
                 const SizedBox(width: 10),
                 Flexible(
@@ -168,7 +168,7 @@ Widget packageCardProfile({
                   child: Text(
                     location,
                     style: const TextStyle(
-                        color: kSecondaryColor,
+                        color: kHeadingsAndLogosColor,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         fontFamily: kFontFamily,

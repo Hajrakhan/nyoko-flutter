@@ -122,7 +122,7 @@ class PackageDetails extends StatelessWidget {
             ),
             //devider
             const Divider(
-              color: kAccentColor,
+              color: kCardsColor,
               thickness: 1,
             ),
             //description
@@ -145,7 +145,7 @@ class PackageDetails extends StatelessWidget {
             ),
             //devider
             const Divider(
-              color: kAccentColor,
+              color: kCardsColor,
               thickness: 1,
             ),
             //package details eg number of photos, duration etc
@@ -161,7 +161,7 @@ class PackageDetails extends StatelessWidget {
             ),
             //devider
             const Divider(
-              color: kAccentColor,
+              color: kCardsColor,
               thickness: 1,
             ),
             //package details eg number of photos, duration etc in bullet points

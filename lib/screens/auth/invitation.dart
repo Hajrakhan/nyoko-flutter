@@ -80,8 +80,8 @@ class _SignupInvitationCodeScreenState
                   maxLength: 1,
                   textAlign: TextAlign.center,
                   decoration: InputDecoration(
-                    focusColor: kSecondaryColor,
-                    fillColor: kSecondaryColor,
+                    focusColor: kHeadingsAndLogosColor,
+                    fillColor: kHeadingsAndLogosColor,
                     counterText: '',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -98,7 +98,7 @@ class _SignupInvitationCodeScreenState
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(
-                        color: kSecondaryColor,
+                        color: kHeadingsAndLogosColor,
                       ),
                     ),
                   ),

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/gestures.dart';
 import "package:flutter/material.dart";
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -263,6 +264,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
               const SizedBox(height: 10),
               const Text('Photoshoot Details',
                   style: TextStyle(
+                    color: kHeadingsAndLogosColor,
                     fontFamily: kFontFamily,
                     fontSize: 24,
                     fontWeight: FontWeight.w800,
@@ -270,6 +272,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
               const SizedBox(height: 10),
               const Text('Description:',
                   style: TextStyle(
+                    color: kHeadingsAndLogosColor,
                     fontFamily: kFontFamily,
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
@@ -280,7 +283,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(2),
-                  color: kPrimaryColor,
+                  color: kCardsColor,
                 ),
                 child: Text(
                     '\t\t'
@@ -288,13 +291,14 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     style: const TextStyle(
                       fontFamily: kFontFamily,
                       fontSize: 16,
-                      color: kSecondaryColor,
+                      color: kBodyTextColor,
                       fontWeight: FontWeight.w400,
                     )),
               ),
               const SizedBox(height: 10),
               const Text('Payment Method',
                   style: TextStyle(
+                    color: kHeadingsAndLogosColor,
                     fontFamily: kFontFamily,
                     fontSize: 24,
                     fontWeight: FontWeight.w800,
@@ -308,17 +312,17 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(2),
-                      color: kPrimaryColor,
+                      color: kCardsColor,
                     ),
                     child: const Row(
                       children: [
-                        Icon(Icons.payment, color: kSecondaryColor),
+                        Icon(Icons.payment, color: kHeadingsAndLogosColor),
                         SizedBox(width: 10),
                         Text('Cash ',
                             style: TextStyle(
                               fontFamily: kFontFamily,
                               fontSize: 16,
-                              color: kSecondaryColor,
+                              color: kBodyTextColor,
                               fontWeight: FontWeight.w400,
                             )),
                       ],
@@ -332,6 +336,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   style: TextStyle(
                     fontFamily: kFontFamily,
                     fontSize: 24,
+                    color: kHeadingsAndLogosColor,
                     fontWeight: FontWeight.w800,
                   )),
               const SizedBox(height: 10),
@@ -348,7 +353,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           style: const TextStyle(
                             fontFamily: kFontFamily,
                             fontSize: 16,
-                            color: kSecondaryColor,
+                            color: kBodyTextColor,
                             fontWeight: FontWeight.w400,
                           ))
                       : Text(
@@ -357,7 +362,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           style: const TextStyle(
                             fontFamily: kFontFamily,
                             fontSize: 16,
-                            color: kSecondaryColor,
+                            color: kBodyTextColor,
                             fontWeight: FontWeight.w400,
                           ))),
 
@@ -371,7 +376,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         actionButton(
                             title: 'Accept Booking',
                             icon: Icons.check,
-                            color: Colors.green.withOpacity(0.8),
+                            color: kAcceptButtonColor,
                             onPressed: () {
                               setState(() {
                                 pageData.bookingStatus?.name = 'Confirmed';
@@ -383,7 +388,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         actionButton(
                             title: 'Cancel',
                             icon: Icons.cancel,
-                            color: Colors.red.withOpacity(0.7),
+                            color: kCancelButtonColor,
                             onPressed: () {
                               setState(() {
                                 pageData.bookingStatus?.name = 'Cancelled';
@@ -403,7 +408,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         actionButton(
                             title: 'Withdraw Booking Request',
                             icon: Icons.cancel,
-                            color: kPrimaryColor,
+                            
+                            color: kPrimaryButtonColor,
                             onPressed: () {
                               setState(() {
                                 pageData.bookingStatus?.name = 'Withdrawn';
@@ -478,7 +484,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         style: TextStyle(
                           fontFamily: kFontFamily,
                           fontSize: 16,
-                          color: kSecondaryColor,
+                          color: kHeadingsAndLogosColor,
                           fontWeight: FontWeight.w400,
                         ),
                       )
@@ -536,7 +542,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           Container(
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
             decoration: BoxDecoration(
-              color: kPrimaryColor,
+              color: kCardsColor,
               borderRadius: BorderRadius.circular(6),
             ),
             child: Row(
@@ -563,6 +569,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             : '${pageData.photographer?.firstName} ${pageData.photographer?.lastName}',
                         style: const TextStyle(
                           fontSize: 20,
+                          color: kHeadingsAndLogosColor,
                           fontFamily: kFontFamily,
                           fontWeight: FontWeight.w600,
                         ),
@@ -572,7 +579,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         children: [
                           const Icon(
                             Icons.location_on_outlined,
-                            color: kSecondaryColor,
+                            color: kHeadingsAndLogosColor,
                           ),
                           Flexible(
                             fit: FlexFit.loose,
@@ -582,6 +589,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                   : '${pageData.photographer?.homeLocation}',
                               style: const TextStyle(
                                 fontSize: 15,
+                                color: kBodyTextColor,
                                 fontFamily: kFontFamily,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -594,12 +602,13 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         children: [
                           const Icon(
                             Icons.star,
-                            color: kSecondaryColor,
+                            color: kHeadingsAndLogosColor,
                           ),
                           const SizedBox(width: 5),
                           Text(
                             '${avrage.toStringAsFixed(1)} ($totalReviews)',
                             style: const TextStyle(
+                              color: kHeadingsAndLogosColor,
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
                             ),
@@ -618,7 +627,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(6),
               border: Border.all(
-                color: kAccentColor,
+                color: kCardsColor,
                 width: 2,
               ),
             ),
@@ -635,7 +644,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         'Start Date: ',
                         style: TextStyle(
                           fontFamily: kFontFamily,
-                          color: kSecondaryColor,
+                          color: kHeadingsAndLogosColor,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -645,7 +654,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             pageData.startDate ?? DateTime.now()),
                         style: const TextStyle(
                           fontFamily: kFontFamily,
-                          color: kSecondaryColor,
+                          color: kBodyTextColor,
                           fontWeight: FontWeight.w400,
                         ),
                       ),
@@ -655,7 +664,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   //devide line
                   Container(
                     height: 1,
-                    color: kAccentColor,
+                    color: kCardsColor,
                   ),
                   const SizedBox(height: 10),
                   Row(
@@ -665,7 +674,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         'End Date: ',
                         style: TextStyle(
                           fontFamily: kFontFamily,
-                          color: kSecondaryColor,
+                          color: kHeadingsAndLogosColor,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -675,7 +684,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             pageData.endDate ?? DateTime.now()),
                         style: const TextStyle(
                           fontFamily: kFontFamily,
-                          color: kSecondaryColor,
+                          color: kBodyTextColor,
                           fontWeight: FontWeight.w400,
                         ),
                       ),
@@ -685,7 +694,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   //devide line
                   Container(
                     height: 1,
-                    color: kAccentColor,
+                    color: kCardsColor,
                   ),
                   const SizedBox(height: 10),
                   Row(
@@ -695,7 +704,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         'Package: ',
                         style: TextStyle(
                           fontFamily: kFontFamily,
-                          color: kSecondaryColor,
+                          color: kHeadingsAndLogosColor,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -707,7 +716,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           style: const TextStyle(
                             fontSize: 14,
                             fontFamily: kFontFamily,
-                            color: kSecondaryColor,
+                            color: kBodyTextColor,
                             fontWeight: FontWeight.w400,
                           ),
                         ),
@@ -718,7 +727,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   //devide line
                   Container(
                     height: 1,
-                    color: kAccentColor,
+                    color: kCardsColor,
                   ),
                   const SizedBox(height: 10),
                   Row(
@@ -727,10 +736,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       const Text(
                         'Total Price: ',
                         style: TextStyle(
-                          fontSize: 20,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w500,
-                        ),
+                            fontSize: 20,
+                            fontFamily: kFontFamily,
+                            fontWeight: FontWeight.w500,
+                            color: kHeadingsAndLogosColor),
                       ),
                       const SizedBox(width: 20),
                       Text(
@@ -738,7 +747,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         style: const TextStyle(
                           fontSize: 18,
                           fontFamily: kFontFamily,
-                          color: kSecondaryColor,
+                          color: kBodyTextColor,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -766,7 +775,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 return Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: kPrimaryColor,
+                    color: kCardsColor,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   padding: const EdgeInsets.all(10),
@@ -791,7 +800,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         allowHalfRating: true,
                         itemCount: 5,
                         itemSize: 30,
-                        unratedColor: kAccentColor,
+                        unratedColor: kCardsColor,
                         itemPadding:
                             const EdgeInsets.symmetric(horizontal: 4.0),
                         itemBuilder: (context, _) => const Icon(
@@ -810,20 +819,20 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         key: _formKey,
                         child: TextFormField(
                           controller: _reviewController,
-                          cursorColor: kSecondaryColor,
+                          cursorColor: kHeadingsAndLogosColor,
                           validator: Validators.reviewValidation,
                           decoration: InputDecoration(
                             hintText: 'Write your review here',
                             hintStyle: const TextStyle(
                               fontFamily: kFontFamily,
                               fontSize: 16,
-                              color: kSecondaryColor,
+                              color: kHeadingsAndLogosColor,
                               fontWeight: FontWeight.w600,
                             ),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(10),
                               borderSide: const BorderSide(
-                                color: kSecondaryColor,
+                                color: kHeadingsAndLogosColor,
                               ),
                             ),
                           ),
@@ -929,7 +938,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       //devide line
                       Container(
                         height: 1,
-                        color: kAccentColor,
+                        color: kCardsColor,
                       ),
                       const SizedBox(height: 10),
                       ListView.builder(
@@ -941,7 +950,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(6),
-                              color: kPrimaryColor,
+                              color: kCardsColor,
                             ),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.start,
@@ -959,7 +968,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                         decoration: BoxDecoration(
                                           borderRadius:
                                               BorderRadius.circular(6),
-                                          color: kAccentColor,
+                                          color: kCardsColor,
                                         ),
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min,
@@ -1030,7 +1039,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                     'Reply',
                                     style: TextStyle(
                                       fontFamily: kFontFamily,
-                                      color: kSecondaryColor,
+                                      color: kHeadingsAndLogosColor,
                                       fontSize: 16,
                                       fontWeight: FontWeight.w800,
                                     ),
@@ -1059,7 +1068,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: kPrimaryColor,
+        color: kCardsColor,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Column(
@@ -1122,7 +1131,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   //   return Container(
   //     padding: const EdgeInsets.all(10),
   //     decoration: BoxDecoration(
-  //       color: kPrimaryColor,
+  //       color: kCardsColor,
   //       borderRadius: BorderRadius.circular(6),
   //     ),
   //     child: Column(
@@ -1259,11 +1268,12 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 margin: const EdgeInsets.only(right: 10),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: kAccentColor,
+                  color: kCardsColor,
                 ),
                 child: const Column(
                   children: [
-                    Icon(Icons.upload_file, color: kSecondaryColor, size: 30),
+                    Icon(Icons.upload_file,
+                        color: kHeadingsAndLogosColor, size: 30),
                     SizedBox(height: 10),
                     Text('Upload Photos',
                         style: TextStyle(
@@ -1282,7 +1292,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 true)
               IconButton(
                 icon: const Icon(Icons.download,
-                    color: kSecondaryColor, size: 30),
+                    color: kHeadingsAndLogosColor, size: 30),
                 onPressed: () async {
                   var dio = Dio();
                   var downloadLink = photovault.deliverables
@@ -1380,12 +1390,12 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     margin: const EdgeInsets.only(right: 10),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
-                      color: kAccentColor,
+                      color: kCardsColor,
                     ),
                     child: const Column(
                       children: [
                         Icon(Icons.upload_file,
-                            color: kSecondaryColor, size: 30),
+                            color: kHeadingsAndLogosColor, size: 30),
                         SizedBox(height: 10),
                         Text('Upload Photos',
                             style: TextStyle(
@@ -1398,7 +1408,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   ),
                   IconButton(
                     icon: const Icon(Icons.download,
-                        color: kSecondaryColor, size: 30),
+                        color: kHeadingsAndLogosColor, size: 30),
                     onPressed: () {},
                   ),
                   const SizedBox(
@@ -1449,12 +1459,12 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 margin: const EdgeInsets.only(right: 10),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(6),
-                  color: kAccentColor,
+                  color: kCardsColor,
                 ),
                 child: Column(
                   children: [
                     const Icon(Icons.upload_file,
-                        color: kSecondaryColor, size: 30),
+                        color: kHeadingsAndLogosColor, size: 30),
                     const SizedBox(height: 10),
                     Text(!isPhotographer ? 'View Photos' : 'Upload Photos',
                         style: const TextStyle(
@@ -1473,7 +1483,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 true)
               IconButton(
                 icon: const Icon(Icons.download,
-                    color: kSecondaryColor, size: 30),
+                    color: kHeadingsAndLogosColor, size: 30),
                 onPressed: () async {
                   var dio = Dio();
                   var downloadLink = photovault.deliverables
@@ -1511,7 +1521,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
       onPressed: () {
         onPressed();
       },
-      icon: Icon(icon, color: kSecondaryColor),
+      icon: Icon(icon, color: kHeadingsAndLogosColor),
       label: Text(title,
           style: const TextStyle(
             fontFamily: kFontFamily,

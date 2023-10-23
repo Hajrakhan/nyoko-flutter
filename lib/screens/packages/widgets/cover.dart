@@ -10,11 +10,11 @@ Widget pkgCoverButton(BuildContext context, Function() onTap) {
       margin: const EdgeInsets.symmetric(vertical: 10),
       width: double.infinity,
       decoration: BoxDecoration(
-        color: kPortfolioButtonColor,
+        color: kCardsColor,
         borderRadius: BorderRadius.circular(20),
         //dash border
-        border: Border.all(
-            color: kPortfolioButtonColor, width: 2, style: BorderStyle.solid),
+        border:
+            Border.all(color: kCardsColor, width: 2, style: BorderStyle.solid),
       ),
       child: const Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -22,13 +22,13 @@ Widget pkgCoverButton(BuildContext context, Function() onTap) {
         children: [
           Icon(
             Icons.add_box_outlined,
-            color: kPortfolioButtonIconColor,
+            color: kBodyTextColor,
             size: 45,
           ),
           Text(
             'Add Cover',
             style: TextStyle(
-              color: kPortfolioButtonIconColor,
+              color: kBodyTextColor,
               fontSize: 16,
               fontFamily: kFontFamily,
             ),
@@ -37,7 +37,7 @@ Widget pkgCoverButton(BuildContext context, Function() onTap) {
             'Upload a cover image that  best describes your package',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: kPortfolioButtonIconColor,
+              color: kBodyTextColor,
               fontSize: 12,
               fontFamily: kFontFamily,
             ),

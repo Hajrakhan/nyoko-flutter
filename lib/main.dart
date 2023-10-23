@@ -135,10 +135,10 @@ class MyApp extends StatelessWidget {
       ..animationStyle = EasyLoadingAnimationStyle.scale
       ..indicatorSize = 80.0
       ..radius = 6.0
-      ..progressColor = kSecondaryColor
+      ..progressColor = kHeadingsAndLogosColor
       ..backgroundColor = Colors.transparent
       ..boxShadow = <BoxShadow>[]
-      ..textColor = kSecondaryColor
+      ..textColor = kHeadingsAndLogosColor
       ..maskColor = Colors.black.withOpacity(0.5)
       ..userInteractions = false
       ..progressWidth = 20.0
@@ -177,53 +177,52 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           primaryColor: Colors.white,
           colorScheme: ColorScheme.fromSwatch()
-              .copyWith(secondary: kPrimaryColor)
+              .copyWith(secondary: kCardsColor)
               .copyWith(secondary: Colors.white),
         ),
         darkTheme: ThemeData(
           useMaterial3: false,
           visualDensity: VisualDensity.adaptivePlatformDensity,
-          primaryColor: kPrimaryColor,
+          primaryColor: kCardsColor,
           cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
             brightness: Brightness.dark,
-            scaffoldBackgroundColor: kPrimaryColor,
-            barBackgroundColor: kPrimaryColor,
+            scaffoldBackgroundColor: kCardsColor,
+            barBackgroundColor: kCardsColor,
             applyThemeToAll: true,
-            primaryColor: kPrimaryColor,
-            primaryContrastingColor: kSecondaryColor,
+            primaryColor: kCardsColor,
+            primaryContrastingColor: kHeadingsAndLogosColor,
           ),
-          dialogBackgroundColor: kPrimaryColor,
+          dialogBackgroundColor: kCardsColor,
           timePickerTheme: TimePickerThemeData(
-            backgroundColor: kPrimaryColor,
-            dialHandColor: kPrimaryColor,
-            dialTextColor: kSecondaryColor,
-            entryModeIconColor: kSecondaryColor,
-            hourMinuteTextColor: kAccentColor,
-            dayPeriodTextColor: kAccentColor,
-            hourMinuteColor: kSecondaryColor,
-            dayPeriodColor: kSecondaryColor,
+            backgroundColor: kCardsColor,
+            dialHandColor: kCardsColor,
+            dialTextColor: kHeadingsAndLogosColor,
+            entryModeIconColor: kHeadingsAndLogosColor,
+            hourMinuteTextColor: kCardsColor,
+            dayPeriodTextColor: kCardsColor,
+            hourMinuteColor: kHeadingsAndLogosColor,
+            dayPeriodColor: kHeadingsAndLogosColor,
             cancelButtonStyle: ButtonStyle(
-              backgroundColor: MaterialStateProperty.all(kAccentColor),
-              foregroundColor: MaterialStateProperty.all(kPrimaryColor),
+              backgroundColor: MaterialStateProperty.all(kCardsColor),
+              foregroundColor: MaterialStateProperty.all(kCardsColor),
             ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
-            dialBackgroundColor: kAccentColor,
-            dayPeriodBorderSide:
-                const BorderSide(color: kAccentColor, width: 1),
+            dialBackgroundColor: kCardsColor,
+            dayPeriodBorderSide: const BorderSide(color: kCardsColor, width: 1),
           ),
           datePickerTheme: DatePickerThemeData(
-            backgroundColor: kPrimaryColor,
-            todayBorder: const BorderSide(color: kPrimaryColor, width: 1),
+            backgroundColor: kCardsColor,
+            todayBorder: const BorderSide(color: kCardsColor, width: 1),
             headerBackgroundColor: Colors.black,
-            headerForegroundColor: kSecondaryColor,
+            headerForegroundColor: kHeadingsAndLogosColor,
             elevation: 20,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
             weekdayStyle: const TextStyle(
-              color: kSecondaryColor,
+              color: kHeadingsAndLogosColor,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
@@ -231,23 +230,25 @@ class MyApp extends StatelessWidget {
                 .textTheme
                 .apply(bodyColor: kTextColor)
                 .titleLarge,
-            headerHelpStyle: const TextStyle(color: kSecondaryColor),
+            headerHelpStyle: const TextStyle(color: kHeadingsAndLogosColor),
             dayStyle: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
-            todayForegroundColor: MaterialStateProperty.all(kPrimaryColor),
-            todayBackgroundColor: MaterialStateProperty.all(kSecondaryColor),
+            todayForegroundColor: MaterialStateProperty.all(kCardsColor),
+            todayBackgroundColor:
+                MaterialStateProperty.all(kHeadingsAndLogosColor),
             yearStyle: const TextStyle(
-              color: kSecondaryColor,
+              color: kHeadingsAndLogosColor,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
-            dayForegroundColor: MaterialStateProperty.all(kSecondaryColor),
+            dayForegroundColor:
+                MaterialStateProperty.all(kHeadingsAndLogosColor),
           ),
           dialogTheme: DialogTheme(
-            backgroundColor: kSecondaryColor,
+            backgroundColor: kHeadingsAndLogosColor,
             elevation: 10,
             titleTextStyle: Theme.of(context)
                 .textTheme
@@ -285,7 +286,7 @@ class MyApp extends StatelessWidget {
                 .titleLarge,
           ),
           colorScheme: ColorScheme.fromSwatch()
-              .copyWith(secondary: kPrimaryColor)
+              .copyWith(secondary: kCardsColor)
               .copyWith(secondary: Colors.white),
         ),
         routerConfig: GoRouter(routes: [

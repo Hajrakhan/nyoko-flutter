@@ -77,7 +77,7 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                        color: kAccentColor,
+                        color: kCardsColor,
                       ),
                     ),
                     child: Row(
@@ -172,7 +172,7 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                       fontWeight: FontWeight.w600,
                       fontFamily: kFontFamily,
                       letterSpacing: 1,
-                      color: kSecondaryColor,
+                      color: kHeadingsAndLogosColor,
                       height: 1.2,
                     ),
                     hintText: 'Add a personal note',
@@ -187,7 +187,7 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                       fontWeight: FontWeight.w600,
                       fontFamily: kFontFamily,
                       letterSpacing: 1,
-                      color: kSecondaryColor,
+                      color: kHeadingsAndLogosColor,
                       height: 1.2,
                     ),
                     border: OutlineInputBorder(
@@ -206,8 +206,8 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                   children: [
                     Checkbox(
                       value: _accepted,
-                      checkColor: kSecondaryColor,
-                      activeColor: kAccentColor,
+                      checkColor: kHeadingsAndLogosColor,
+                      activeColor: kCardsColor,
                       onChanged: (value) {
                         setState(() {
                           _accepted = value!;
@@ -234,7 +234,7 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                   width: double.infinity,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      primary: kAccentColor,
+                      primary: kCardsColor,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 15),
                       shape: RoundedRectangleBorder(

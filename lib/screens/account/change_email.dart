@@ -67,7 +67,7 @@ class _ChangeEmailState extends State<ChangeEmail> {
                             showPassword
                                 ? Icons.visibility
                                 : Icons.visibility_off,
-                            color: kSecondaryColor,
+                            color: kHeadingsAndLogosColor,
                           ),
                           onPressed: () {
                             setState(() {
@@ -136,7 +136,7 @@ class _ChangeEmailState extends State<ChangeEmail> {
                                       pageBuilder: (context, animation,
                                           secondaryAnimation) {
                                         return AlertDialog(
-                                          backgroundColor: kAccentColor,
+                                          backgroundColor: kCardsColor,
                                           elevation: 20,
                                           title: const Text('Error'),
                                           content: const Text(

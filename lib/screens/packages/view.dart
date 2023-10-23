@@ -82,6 +82,7 @@ class _ViewPackageState extends State<ViewPackage> {
                             widget.package.bookingItem?.name ?? "",
                             style: const TextStyle(
                               fontSize: 24,
+                              color: kHeadingsAndLogosColor,
                               fontWeight: FontWeight.w800,
                               fontFamily: kFontFamily,
                             ),
@@ -89,7 +90,7 @@ class _ViewPackageState extends State<ViewPackage> {
                         ),
                         PopupMenuButton<String>(
                           //theme settings
-                          color: kAccentColor,
+                          color: kCardsColor,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
@@ -163,7 +164,7 @@ class _ViewPackageState extends State<ViewPackage> {
                           ],
                           child: const Icon(
                             Icons.more_vert,
-                            color: kSecondaryColor,
+                            color: kHeadingsAndLogosColor,
                           ),
                         ),
                       ],
@@ -178,6 +179,7 @@ class _ViewPackageState extends State<ViewPackage> {
                       widget.package.bookingItem?.price ?? "",
                       style: const TextStyle(
                         fontSize: 20,
+                        color: kBodyTextColor,
                         fontWeight: FontWeight.w400,
                         fontFamily: kFontFamily,
                       ),
@@ -192,6 +194,7 @@ class _ViewPackageState extends State<ViewPackage> {
                       widget.package.bookingItem?.description ?? "",
                       style: const TextStyle(
                         fontSize: 15,
+                        color: kBodyTextColor,
                         fontWeight: FontWeight.normal,
                       ),
                     ),
@@ -276,7 +279,7 @@ class _ViewPackageState extends State<ViewPackage> {
                                           fontSize: 20,
                                           fontWeight: FontWeight.w600,
                                           fontFamily: kFontFamily,
-                                          color: kSecondaryColor,
+                                          color: kHeadingsAndLogosColor,
                                         ),
                                       ),
                                       const SizedBox(
@@ -291,7 +294,7 @@ class _ViewPackageState extends State<ViewPackage> {
                                                   SuggestionsBoxDecoration(
                                                 borderRadius:
                                                     BorderRadius.circular(10),
-                                                color: kPrimaryColor,
+                                                color: kCardsColor,
                                               ),
                                               minCharsForSuggestions: 3,
                                               hideOnEmpty: true,
@@ -327,9 +330,9 @@ class _ViewPackageState extends State<ViewPackage> {
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             10),
-                                                    color: kAccentColor,
+                                                    color: kCardsColor,
                                                     border: Border.all(
-                                                        color: kPrimaryColor),
+                                                        color: kCardsColor),
                                                   ),
                                                   padding:
                                                       const EdgeInsets.all(10),
@@ -346,7 +349,7 @@ class _ViewPackageState extends State<ViewPackage> {
                                                           style:
                                                               const TextStyle(
                                                             color:
-                                                                kSecondaryColor,
+                                                                kHeadingsAndLogosColor,
                                                             fontWeight:
                                                                 FontWeight.bold,
                                                             fontSize: 16,
@@ -358,7 +361,7 @@ class _ViewPackageState extends State<ViewPackage> {
                                                           style:
                                                               const TextStyle(
                                                             color:
-                                                                kSecondaryColor,
+                                                                kHeadingsAndLogosColor,
                                                             fontWeight:
                                                                 FontWeight.w300,
                                                             fontSize: 14,
@@ -426,7 +429,7 @@ class _ViewPackageState extends State<ViewPackage> {
                           child: const Icon(
                             Icons.add,
                             size: 20,
-                            color: kSecondaryColor,
+                            color: kHeadingsAndLogosColor,
                           ),
                         ),
                       ],

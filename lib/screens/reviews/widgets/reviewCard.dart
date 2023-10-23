@@ -9,7 +9,7 @@ Widget reviewCard(Review review) {
     margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
     padding: const EdgeInsets.all(10),
     decoration: BoxDecoration(
-      color: kPrimaryColor,
+      color: kCardsColor,
       borderRadius: BorderRadius.circular(10),
     ),
     clipBehavior: Clip.antiAlias,
@@ -78,7 +78,7 @@ Widget reviewCard(Review review) {
         ReadMoreText(
           review.review!,
           trimLines: 3,
-          colorClickableText: kPrimaryColor,
+          colorClickableText: kCardsColor,
           trimMode: TrimMode.Line,
           trimCollapsedText: 'Show more',
           trimExpandedText: 'Show less',

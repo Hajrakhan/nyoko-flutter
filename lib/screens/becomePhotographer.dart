@@ -39,14 +39,14 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 SpinKitDoubleBounce(
-                  color: kSecondaryColor,
+                  color: kHeadingsAndLogosColor,
                   size: 50.0,
                 ),
                 SizedBox(height: 20),
                 Text(
                   'Uploading Documents',
                   style: TextStyle(
-                    color: kSecondaryColor,
+                    color: kHeadingsAndLogosColor,
                     fontSize: 20,
                   ),
                 ),
@@ -56,7 +56,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     'This may take a while depending on your internet connection.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: kSecondaryColor,
+                      color: kHeadingsAndLogosColor,
                       fontSize: 15,
                     ),
                   ),
@@ -205,11 +205,11 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               content: Text(
                                 'Please attach all the required documents.',
                                 style: TextStyle(
-                                  color: kSecondaryColor,
+                                  color: kHeadingsAndLogosColor,
                                   fontSize: 18,
                                 ),
                               ),
-                              backgroundColor: kAccentColor,
+                              backgroundColor: kCardsColor,
                             ),
                           );
                           return;

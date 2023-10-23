@@ -52,7 +52,7 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 20),
         decoration: BoxDecoration(
-          color: kPrimaryColor,
+          color: kCardsColor,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Flex(

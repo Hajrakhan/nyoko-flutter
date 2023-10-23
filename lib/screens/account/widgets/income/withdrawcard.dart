@@ -9,7 +9,7 @@ Widget withdrawCard(BuildContext context, int? amount) {
     decoration: BoxDecoration(
       color: Colors.black,
       borderRadius: BorderRadius.circular(15),
-      //Kaccentcolor border
+      //kCardsColor border
     ),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -18,7 +18,7 @@ Widget withdrawCard(BuildContext context, int? amount) {
         Text(
           'Revenue Generated: \$${amount.toString()}',
           style: TextStyle(
-            color: kSecondaryColor,
+            color: kHeadingsAndLogosColor,
             fontSize: 28,
             fontWeight: FontWeight.w600,
             fontFamily: kFontFamily,
@@ -31,7 +31,7 @@ Widget withdrawCard(BuildContext context, int? amount) {
         Text(
           "This is how much you've earned through your photoshoots.",
           style: TextStyle(
-            color: kSecondaryColor,
+            color: kHeadingsAndLogosColor,
             fontSize: 16,
             fontWeight: FontWeight.w600,
             fontFamily: kFontFamily,

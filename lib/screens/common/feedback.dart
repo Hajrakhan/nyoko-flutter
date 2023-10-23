@@ -147,7 +147,7 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                       //   ScaffoldMessenger.of(context)
                                       //       .showSnackBar(
                                       //     const SnackBar(
-                                      //       backgroundColor: kSecondaryColor,
+                                      //       backgroundColor: kHeadingsAndLogosColor,
                                       //       content: Text(
                                       //           'Please fill all the fields',
                                       //           style: TextStyle(
@@ -202,7 +202,7 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                           .showSnackBar(
                                                         SnackBar(
                                                           backgroundColor:
-                                                              kSecondaryColor,
+                                                              kHeadingsAndLogosColor,
                                                           content: Text(
                                                               'Something went wrong please try again $value',
                                                               style: const TextStyle(

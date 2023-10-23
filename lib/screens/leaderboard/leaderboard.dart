@@ -67,7 +67,7 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(8),
                             color: index == 0
-                                ? kAccentColor
+                                ? kCardsColor
                                 : index == 1
                                     ? Colors.grey
                                     : index == 2
@@ -76,7 +76,7 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                         child: ListTile(
                           style: ListTileStyle.list,
                           visualDensity: VisualDensity.compact,
-                          splashColor: kAccentColor,
+                          splashColor: kCardsColor,
                           leading: CircleAvatar(
                             backgroundColor: Colors.white,
                             child: Text(

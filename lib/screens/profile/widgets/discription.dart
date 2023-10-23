@@ -8,7 +8,7 @@ Widget discriptionP({required String title}) {
     child: Text(
       title,
       style: const TextStyle(
-        color: kSecondaryColor,
+        color: kHeadingsAndLogosColor,
         fontSize: 16,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w400,

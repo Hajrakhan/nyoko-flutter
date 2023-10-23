@@ -50,7 +50,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               child: TypeAheadField(
                 suggestionsBoxDecoration: SuggestionsBoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: kPrimaryColor,
+                  color: kCardsColor,
                 ),
                 minCharsForSuggestions: 3,
                 hideOnEmpty: true,
@@ -74,8 +74,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   return Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
-                      color: kAccentColor,
-                      border: Border.all(color: kPrimaryColor),
+                      color: kCardsColor,
+                      border: Border.all(color: kCardsColor),
                     ),
                     padding: const EdgeInsets.all(10),
                     margin: const EdgeInsets.symmetric(vertical: 3),
@@ -98,7 +98,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         },
                         icon: const Icon(
                           Icons.arrow_forward_ios,
-                          color: kSecondaryColor,
+                          color: kHeadingsAndLogosColor,
                         ),
                       ),
                       title: Column(
@@ -107,7 +107,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           Text(
                             '${suggestion.firstName} ${suggestion.lastName}',
                             style: const TextStyle(
-                              color: kSecondaryColor,
+                              color: kHeadingsAndLogosColor,
                               fontWeight: FontWeight.bold,
                               fontSize: 16,
                               letterSpacing: 1,
@@ -116,7 +116,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           Text(
                             suggestion.username ?? '',
                             style: const TextStyle(
-                              color: kSecondaryColor,
+                              color: kHeadingsAndLogosColor,
                               fontWeight: FontWeight.w300,
                               fontSize: 14,
                               letterSpacing: 1,

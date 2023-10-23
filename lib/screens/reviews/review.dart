@@ -135,9 +135,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                         .first["percentage"]
                                         .toString()) /
                                     100,
-                            backgroundColor: kPrimaryColor,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(kSecondaryColor),
+                            backgroundColor: kCardsColor,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                kHeadingsAndLogosColor),
                           ),
                         ),
                         SizedBox(width: 10),
@@ -179,9 +179,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                         .first["percentage"]
                                         .toString()) /
                                     100,
-                            backgroundColor: kPrimaryColor,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(kSecondaryColor),
+                            backgroundColor: kCardsColor,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                kHeadingsAndLogosColor),
                           ),
                         ),
                         SizedBox(width: 10),
@@ -223,9 +223,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                         .first["percentage"]
                                         .toString()) /
                                     100,
-                            backgroundColor: kPrimaryColor,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(kSecondaryColor),
+                            backgroundColor: kCardsColor,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                kHeadingsAndLogosColor),
                           ),
                         ),
                         SizedBox(width: 10),
@@ -267,9 +267,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                         .first["percentage"]
                                         .toString()) /
                                     100,
-                            backgroundColor: kPrimaryColor,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(kSecondaryColor),
+                            backgroundColor: kCardsColor,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                kHeadingsAndLogosColor),
                           ),
                         ),
                         SizedBox(width: 10),
@@ -311,9 +311,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                         .first["percentage"]
                                         .toString()) /
                                     100,
-                            backgroundColor: kPrimaryColor,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(kSecondaryColor),
+                            backgroundColor: kCardsColor,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                kHeadingsAndLogosColor),
                           ),
                         ),
                         SizedBox(width: 10),

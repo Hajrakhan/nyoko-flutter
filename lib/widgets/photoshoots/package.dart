@@ -16,7 +16,7 @@ Widget packageCard({
     child: Container(
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: kPrimaryColor,
+        color: kCardsColor,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -61,7 +61,7 @@ Widget packageCard({
             child: Text(
               title,
               style: const TextStyle(
-                color: kSecondaryColor,
+                color: kHeadingsAndLogosColor,
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
                 fontFamily: kFontFamily,
@@ -80,7 +80,7 @@ Widget packageCard({
                   child: Text(
                     category,
                     style: const TextStyle(
-                        color: kPortfolioButtonIconColor,
+                        color: kBodyTextColor,
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                         fontFamily: kFontFamily,
@@ -90,15 +90,18 @@ Widget packageCard({
                 ),
                 Expanded(
                   flex: 3,
-                  child: Text(
-                    price,
-                    textAlign: TextAlign.end,
-                    style: const TextStyle(
-                        color: kSecondaryColor,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: kFontFamily,
-                        letterSpacing: 1.2),
+                  child: FittedBox(
+                    fit: BoxFit.fitWidth,
+                    child: Text(
+                      price,
+                      textAlign: TextAlign.end,
+                      style: const TextStyle(
+                          color: kBodyTextColor,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          fontFamily: kFontFamily,
+                          letterSpacing: 1.2),
+                    ),
                   ),
                 ),
               ],
@@ -107,7 +110,7 @@ Widget packageCard({
           const SizedBox(height: 0),
           //Divider
           const Divider(
-            color: kAccentColor,
+            color: kCardsColor,
             thickness: 1,
           ),
           const SizedBox(height: 10),
@@ -118,7 +121,7 @@ Widget packageCard({
               children: [
                 const Icon(
                   Icons.location_on_outlined,
-                  color: kSecondaryColor,
+                  color: kHeadingsAndLogosColor,
                 ),
                 const SizedBox(width: 10),
                 Flexible(
@@ -126,7 +129,7 @@ Widget packageCard({
                   child: Text(
                     location,
                     style: const TextStyle(
-                        color: kSecondaryColor,
+                        color: kHeadingsAndLogosColor,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         fontFamily: kFontFamily,

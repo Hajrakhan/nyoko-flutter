@@ -32,7 +32,7 @@ Widget noRequestFound(int index) {
       children: [
         Icon(
           Icons.sentiment_dissatisfied,
-          color: kSecondaryColor,
+          color: kHeadingsAndLogosColor,
           size: 50,
         ),
         SizedBox(
@@ -40,7 +40,7 @@ Widget noRequestFound(int index) {
         ),
         Text('No request found!',
             style: TextStyle(
-                color: kSecondaryColor,
+                color: kHeadingsAndLogosColor,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w600,
                 fontSize: 18)),
@@ -50,7 +50,7 @@ Widget noRequestFound(int index) {
         Text('${text}',
             textAlign: TextAlign.center,
             style: TextStyle(
-                color: kAccentColor,
+                color: kCardsColor,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w400,
                 fontSize: 14)),

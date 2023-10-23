@@ -173,7 +173,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                       height: 30,
                                       width: 30,
                                       decoration: BoxDecoration(
-                                        color: kAccentColor.withOpacity(0.7),
+                                        color: kCardsColor.withOpacity(0.7),
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: const Icon(Icons.delete,
@@ -189,7 +189,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                         width: double.infinity,
                         height: 50,
                         decoration: BoxDecoration(
-                          color: kAccentColor,
+                          color: kCardsColor,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Center(
@@ -211,7 +211,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                     const EdgeInsets.symmetric(horizontal: 20),
                                 child: DropdownButtonFormField(
                                   isExpanded: true,
-                                  dropdownColor: kAccentColor,
+                                  dropdownColor: kCardsColor,
                                   value: _selectedCategory,
                                   menuMaxHeight: 300,
                                   alignment: Alignment.centerLeft,
@@ -259,7 +259,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                   width: double.infinity,
                                   height: 60,
                                   decoration: const BoxDecoration(
-                                    color: kPrimaryColor,
+                                    color: kCardsColor,
                                     borderRadius: BorderRadius.all(
                                       Radius.circular(10),
                                     ),

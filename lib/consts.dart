@@ -1,16 +1,28 @@
 import 'package:flutter/material.dart';
 
 // colors
-const Color kPrimaryColor = Color.fromARGB(255, 43, 43, 43);
-const Color kSecondaryColor = Color(0xFFFFFFFF);
+// const Color kCardsColor = Color.fromARGB(255, 43, 43, 43);
+//kPrimaryColor
+const Color kCardsColor = Color(0xff201f1f);
+const Color kBodyTextColor = Color(0xffB3B4B3);
+const Color kPrimaryButtonColor = Color(0xffD5D3D3);
+
+const Color kSecondaryButtonColor = Color.fromRGBO(213, 211, 211, 1);
+const kHeadingsAndLogosColor = Color(0xffEEEEEE);
+const Color kAcceptButtonColor = Color(0xff34C759);
+const Color kCancelButtonColor = Color(0xffFF453A);
+// const Color kHeadingsAndLogosColor = Color(0xFFFFFFFF);
 const Color kHighlightColor = Color(0xFF717AFF);
-const Color kBackgroundColor = Color.fromARGB(255, 26, 26, 26);
+// const Color kBackgroundColor = Color.fromARGB(255, 26, 26, 26);
+const Color kBackgroundColor = Color(0xff020202);
+
 const Color kBottonBarBackgroundColor = Color(0xFF282828);
-const Color kAccentColor = Color(0xFF515151);
+// const Color kCardsColor = Color(0xFF201F1F);
+
 const Color kInputFieldColor = Color(0x2EFFFFFF);
 const Color kAuthButtonColor = Color(0x83FFFFFF);
-const Color kPortfolioButtonColor = Color.fromARGB(85, 87, 87, 87);
-const Color kPortfolioButtonIconColor = Color.fromARGB(255, 167, 167, 167);
+// const Color kCardsColor = Color.fromARGB(85, 87, 87, 87);
+// const Color kPortfolioButtonIconColor = Color.fromARGB(255, 167, 167, 167);
 const Color kCommonContainerColor = Color(0xFF1A1A1A);
 // fonts
 const String kFontFamily = 'Lato';
@@ -25,28 +37,28 @@ const TextStyle kTitleTextStyle = TextStyle(
   //capitalize all letters
 
   letterSpacing: 2,
-  color: kSecondaryColor,
+  color: kHeadingsAndLogosColor,
 );
 
 const TextStyle kSubtitleTextStyle = TextStyle(
   fontFamily: kFontFamily,
   fontSize: 18,
   fontWeight: FontWeight.w700,
-  color: kSecondaryColor,
+  color: kHeadingsAndLogosColor,
 );
 
 const TextStyle kBodyTextStyle = TextStyle(
   fontFamily: kFontFamily,
   fontSize: 16,
   fontWeight: FontWeight.w400,
-  color: kSecondaryColor,
+  color: kHeadingsAndLogosColor,
 );
 //input field placeholder text style
 const TextStyle kInputFieldTextStyle = TextStyle(
   fontFamily: kFontFamily,
   fontSize: 16,
   fontWeight: FontWeight.w400,
-  color: kSecondaryColor,
+  color: kHeadingsAndLogosColor,
 );
 // Bottom Navigation Bar Icons
 const String homeIcon = 'assets/icons/home.svg';

@@ -52,19 +52,21 @@ class PhotoshootScreen extends StatelessWidget {
           ],
           tabBarProperties: TabBarProperties(
               isScrollable: false,
-              labelPadding: const EdgeInsets.symmetric(horizontal: 20),
+              labelPadding: const EdgeInsets.symmetric(horizontal: 10),
               height: 50,
               margin: const EdgeInsets.only(
                   bottom: 20, top: 20, left: 20, right: 20),
               background: Container(
                 decoration: const BoxDecoration(
-                  color: kInputFieldColor,
-                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  color: kCardsColor,
+                  borderRadius: BorderRadius.all(Radius.circular(40)),
                 ),
               ),
-              indicatorColor: kSecondaryColor,
-              labelColor: kSecondaryColor,
-              unselectedLabelColor: Colors.white,
+              padding: EdgeInsets.zero,
+              indicatorPadding: EdgeInsets.zero,
+              indicatorColor: kHeadingsAndLogosColor,
+              labelColor: kHeadingsAndLogosColor,
+              unselectedLabelColor: kBodyTextColor,
               indicatorSize: TabBarIndicatorSize.label),
           views: [
             Consumer<BookingP>(builder: (context, BookingP booking, child) {
@@ -83,7 +85,7 @@ class PhotoshootScreen extends StatelessWidget {
                         child: Text(
                             '${booking.pendingBookings.length} Pending Request${booking.pendingBookings.length > 1 ? 's' : ''}',
                             style: const TextStyle(
-                                color: kSecondaryColor,
+                                color: kHeadingsAndLogosColor,
                                 fontFamily: kFontFamily,
                                 fontWeight: FontWeight.w400,
                                 fontSize: 14)),
@@ -142,7 +144,7 @@ class PhotoshootScreen extends StatelessWidget {
                         child: Text(
                             '${booking.completedBookings.length} Past Requests',
                             style: const TextStyle(
-                                color: kSecondaryColor,
+                                color: kHeadingsAndLogosColor,
                                 fontFamily: kFontFamily,
                                 fontWeight: FontWeight.w400,
                                 fontSize: 14)),
@@ -194,7 +196,7 @@ class PhotoshootScreen extends StatelessWidget {
                         child: Text(
                             '${booking.cancelledBookings.length} Cancelled Requests',
                             style: const TextStyle(
-                                color: kSecondaryColor,
+                                color: kHeadingsAndLogosColor,
                                 fontFamily: kFontFamily,
                                 fontWeight: FontWeight.w400,
                                 fontSize: 14)),

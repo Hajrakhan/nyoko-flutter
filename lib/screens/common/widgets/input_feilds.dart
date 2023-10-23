@@ -26,7 +26,7 @@ Widget inputFeildCommon({
     validator: (value) => validator(value!),
     autofocus: false,
     enableSuggestions: true,
-    cursorColor: kSecondaryColor,
+    cursorColor: kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
     style: kInputFieldTextStyle,
     decoration: InputDecoration(
@@ -34,7 +34,7 @@ Widget inputFeildCommon({
       fillColor: kInputFieldColor,
       //max length of the text field
       counterStyle: const TextStyle(
-        color: kSecondaryColor,
+        color: kHeadingsAndLogosColor,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w400,
         fontSize: 14,

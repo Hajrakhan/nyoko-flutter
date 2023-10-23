@@ -129,7 +129,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               children: [
                                 const Icon(
                                   Icons.location_on_outlined,
-                                  color: kSecondaryColor,
+                                  color: kHeadingsAndLogosColor,
                                 ),
                                 Text(
                                   '${snapshot.data?.homeLocation}',
@@ -146,7 +146,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               children: [
                                 const Icon(
                                   Icons.star,
-                                  color: kSecondaryColor,
+                                  color: kHeadingsAndLogosColor,
                                 ),
                                 const SizedBox(width: 5),
                                 FutureBuilder(
@@ -202,13 +202,13 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                 Container(
                                   width: 200,
                                   height: 20,
-                                  color: kPrimaryColor,
+                                  color: kCardsColor,
                                 ),
                                 const SizedBox(height: 10),
                                 Container(
                                   width: 200,
                                   height: 20,
-                                  color: kPrimaryColor,
+                                  color: kCardsColor,
                                 ),
                               ],
                             ),
@@ -229,7 +229,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       return ReadMoreText(
                         '${snapshot.data?.about}',
                         trimLines: 3,
-                        colorClickableText: kSecondaryColor,
+                        colorClickableText: kHeadingsAndLogosColor,
                         lessStyle: const TextStyle(
                           fontSize: 15,
                           fontFamily: kFontFamily,
@@ -257,7 +257,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         child: Container(
                           width: double.infinity,
                           height: 20,
-                          color: kPrimaryColor,
+                          color: kCardsColor,
                         ),
                       );
                     }
@@ -280,7 +280,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       height: 50,
                       margin: const EdgeInsets.symmetric(horizontal: 20),
                       decoration: BoxDecoration(
-                        color: kAccentColor,
+                        color: kCardsColor,
                         borderRadius: BorderRadius.circular(25),
                       ),
                       child: const Center(
@@ -319,7 +319,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       height: 50,
                       margin: const EdgeInsets.symmetric(horizontal: 20),
                       decoration: BoxDecoration(
-                        color: kAccentColor,
+                        color: kCardsColor,
                         borderRadius: BorderRadius.circular(25),
                       ),
                       child: const Center(
@@ -339,7 +339,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
             Card(
               clipBehavior: Clip.antiAlias,
               elevation: 5,
-              color: kPrimaryColor,
+              color: kCardsColor,
               margin: const EdgeInsets.symmetric(horizontal: 20),
               child: Padding(
                 padding: const EdgeInsets.all(10),
@@ -414,7 +414,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         width: double.infinity,
                         height: 40,
                         decoration: const BoxDecoration(
-                            color: kAccentColor,
+                            color: kCardsColor,
                             borderRadius: BorderRadius.all(Radius.circular(6))),
                         child: Center(
                           child: Text(
@@ -501,7 +501,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         width: double.infinity,
                         height: 40,
                         decoration: const BoxDecoration(
-                            color: kAccentColor,
+                            color: kCardsColor,
                             borderRadius: BorderRadius.all(Radius.circular(6))),
                         child: Center(
                           child: startDateTime.hour == endDateTime.hour
@@ -539,7 +539,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       width: double.infinity,
                       height: 50,
                       decoration: BoxDecoration(
-                        color: kAccentColor,
+                        color: kCardsColor,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Center(
@@ -551,7 +551,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               width: double.infinity,
                               child: DropdownButtonFormField(
                                 isExpanded: true,
-                                dropdownColor: kAccentColor.withOpacity(0.9),
+                                dropdownColor: kCardsColor.withOpacity(0.9),
                                 value: _selectedPkg,
                                 decoration: const InputDecoration(
                                   border: InputBorder.none,
@@ -655,7 +655,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                                   padding:
                                                       const EdgeInsets.all(12),
                                                   decoration: BoxDecoration(
-                                                    color: kPrimaryColor,
+                                                    color: kCardsColor,
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             6),
@@ -694,7 +694,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               child: Container(
                                 width: double.infinity,
                                 height: 20,
-                                color: kPrimaryColor,
+                                color: kCardsColor,
                               ),
                             );
                           }
@@ -735,7 +735,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                             width: double.infinity,
                             height: 50,
                             decoration: BoxDecoration(
-                              color: kAccentColor,
+                              color: kCardsColor,
                               borderRadius: BorderRadius.circular(25),
                             ),
                             child: const Center(
@@ -788,7 +788,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               width: double.infinity,
                               height: 50,
                               decoration: BoxDecoration(
-                                color: kSecondaryColor,
+                                color: kHeadingsAndLogosColor,
                                 borderRadius: BorderRadius.circular(25),
                               ),
                               child: const Center(
@@ -796,7 +796,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                   'Book Now',
                                   style: TextStyle(
                                     fontSize: 20,
-                                    color: kAccentColor,
+                                    color: kCardsColor,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -845,7 +845,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     child: Container(
                       width: double.infinity,
                       height: 20,
-                      color: kPrimaryColor,
+                      color: kCardsColor,
                     ),
                   );
                 }
@@ -924,7 +924,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     child: Container(
                       width: double.infinity,
                       height: 20,
-                      color: kPrimaryColor,
+                      color: kCardsColor,
                     ),
                   );
                 }
@@ -956,7 +956,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                             width: double.infinity,
                             height: 50,
                             decoration: BoxDecoration(
-                              color: kSecondaryColor,
+                              color: kHeadingsAndLogosColor,
                               borderRadius: BorderRadius.circular(25),
                             ),
                             child: Center(
@@ -964,7 +964,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                 'Show all reviews',
                                 style: TextStyle(
                                   fontSize: 15,
-                                  color: kAccentColor,
+                                  color: kCardsColor,
                                   fontFamily: kFontFamily,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -981,7 +981,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         'This photographer has no reviews yet',
                         style: TextStyle(
                           fontSize: 15,
-                          color: kAccentColor,
+                          color: kCardsColor,
                           fontFamily: kFontFamily,
                           fontWeight: FontWeight.w600,
                         ),

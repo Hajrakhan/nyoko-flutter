@@ -52,16 +52,16 @@ class _FoldersScreenState extends State<FoldersScreen> {
                             width: 10,
                           ),
                           IconButton(
-                            focusColor: kSecondaryColor,
+                            focusColor: kHeadingsAndLogosColor,
                             onPressed: () {},
                             icon: const Icon(Icons.grid_view,
-                                color: kSecondaryColor),
+                                color: kHeadingsAndLogosColor),
                           ),
                           IconButton(
-                            focusColor: kSecondaryColor,
+                            focusColor: kHeadingsAndLogosColor,
                             onPressed: () {},
-                            icon:
-                                const Icon(Icons.list, color: kSecondaryColor),
+                            icon: const Icon(Icons.list,
+                                color: kHeadingsAndLogosColor),
                           ),
                         ],
                       ),

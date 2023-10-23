@@ -73,7 +73,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: TextStyle(
                         fontSize: 50,
                         fontWeight: FontWeight.w800,
-                        color: kSecondaryColor,
+                        color: kHeadingsAndLogosColor,
                       ),
                     ),
                     const SizedBox(

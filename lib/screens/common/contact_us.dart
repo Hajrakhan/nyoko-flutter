@@ -143,7 +143,7 @@ class _ContactUsState extends State<ContactUs> {
                                     //     _detailsController.text.isEmpty) {
                                     //   ScaffoldMessenger.of(context).showSnackBar(
                                     //     const SnackBar(
-                                    //       backgroundColor: kSecondaryColor,
+                                    //       backgroundColor: kHeadingsAndLogosColor,
                                     //       content: Text(
                                     //           'Please fill all the fields',
                                     //           style:

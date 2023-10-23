@@ -176,7 +176,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                               height: 30,
                                               width: 30,
                                               decoration: BoxDecoration(
-                                                color: kAccentColor
+                                                color: kCardsColor
                                                     .withOpacity(0.7),
                                                 borderRadius:
                                                     BorderRadius.circular(10),
@@ -194,7 +194,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                 width: double.infinity,
                                 height: 50,
                                 decoration: BoxDecoration(
-                                  color: kAccentColor,
+                                  color: kCardsColor,
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Center(
@@ -208,7 +208,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                             horizontal: 20),
                                         child: DropdownButtonFormField(
                                           isExpanded: true,
-                                          dropdownColor: kAccentColor,
+                                          dropdownColor: kCardsColor,
                                           value: _selectedCategory,
                                           menuMaxHeight: 300,
                                           alignment: Alignment.centerLeft,
@@ -257,7 +257,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                           width: double.infinity,
                                           height: 60,
                                           decoration: const BoxDecoration(
-                                            color: kPrimaryColor,
+                                            color: kCardsColor,
                                             borderRadius: BorderRadius.all(
                                               Radius.circular(10),
                                             ),
@@ -356,7 +356,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                               snapshot.data!.predictions[index]
                                                   .fullText,
                                               style: const TextStyle(
-                                                color: kSecondaryColor,
+                                                color: kHeadingsAndLogosColor,
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500,
                                                 fontFamily: kFontFamily,

@@ -6,7 +6,7 @@ Widget featuredImage(String image, double rating) {
   return Container(
     margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 10),
     child: Card(
-      color: kAccentColor,
+      color: kCardsColor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

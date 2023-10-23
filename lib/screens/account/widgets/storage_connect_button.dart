@@ -10,9 +10,9 @@ Widget storageConnectButton(BuildContext context) {
     decoration: BoxDecoration(
       color: Colors.transparent,
       borderRadius: BorderRadius.circular(10),
-      //Kaccentcolor border
+      //kCardsColor border
       border:
-          Border.all(color: kAccentColor, style: BorderStyle.solid, width: 2.0),
+          Border.all(color: kCardsColor, style: BorderStyle.solid, width: 2.0),
     ),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -29,7 +29,7 @@ Widget storageConnectButton(BuildContext context) {
         const Text(
           'Connect',
           style: TextStyle(
-            color: kAccentColor,
+            color: kCardsColor,
             fontSize: 28,
             fontWeight: FontWeight.w300,
             fontFamily: kFontFamily,
@@ -41,7 +41,7 @@ Widget storageConnectButton(BuildContext context) {
         const Text(
           'Connect with the storage',
           style: TextStyle(
-            color: kSecondaryColor,
+            color: kHeadingsAndLogosColor,
             fontSize: 18,
             fontWeight: FontWeight.w600,
             fontFamily: kFontFamily,

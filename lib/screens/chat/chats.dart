@@ -107,9 +107,9 @@ class NotificationsScreen extends StatelessWidget {
                 borderRadius: BorderRadius.all(Radius.circular(10)),
               ),
             ),
-            indicatorColor: kSecondaryColor,
-            labelColor: kSecondaryColor,
-            unselectedLabelColor: kTextColor,
+            indicatorColor: kHeadingsAndLogosColor,
+            labelColor: kHeadingsAndLogosColor,
+            unselectedLabelColor: kBodyTextColor,
             labelStyle: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -147,7 +147,7 @@ class NotificationsScreen extends StatelessWidget {
                                     width: 50,
                                     height: 50,
                                     decoration: BoxDecoration(
-                                      color: kSecondaryColor,
+                                      color: kHeadingsAndLogosColor,
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                   ),
@@ -162,7 +162,7 @@ class NotificationsScreen extends StatelessWidget {
                                         Container(
                                           width: double.infinity,
                                           height: 10,
-                                          color: kSecondaryColor,
+                                          color: kHeadingsAndLogosColor,
                                         ),
                                         const SizedBox(
                                           height: 10,
@@ -170,7 +170,7 @@ class NotificationsScreen extends StatelessWidget {
                                         Container(
                                           width: double.infinity,
                                           height: 10,
-                                          color: kSecondaryColor,
+                                          color: kHeadingsAndLogosColor,
                                         ),
                                       ],
                                     ),
@@ -198,7 +198,7 @@ class NotificationsScreen extends StatelessWidget {
                             Icon(
                               Icons.message,
                               size: 50,
-                              color: kSecondaryColor,
+                              color: kHeadingsAndLogosColor,
                             ),
                             SizedBox(
                               height: 10,
@@ -320,7 +320,7 @@ class NotificationsScreen extends StatelessWidget {
                                   ),
                                   Icon(
                                     Icons.check_circle,
-                                    color: kSecondaryColor,
+                                    color: kHeadingsAndLogosColor,
                                   ),
                                 ],
                               ),
@@ -363,7 +363,7 @@ class NotificationsScreen extends StatelessWidget {
                                   ),
                                   Icon(
                                     Icons.delete,
-                                    color: kSecondaryColor,
+                                    color: kHeadingsAndLogosColor,
                                   ),
                                 ],
                               ),
@@ -394,7 +394,7 @@ class NotificationsScreen extends StatelessWidget {
                                   Icon(
                                     Icons.notifications_off,
                                     size: 50,
-                                    color: kSecondaryColor,
+                                    color: kHeadingsAndLogosColor,
                                   ),
                                   SizedBox(
                                     height: 10,
@@ -402,7 +402,7 @@ class NotificationsScreen extends StatelessWidget {
                                   Text(
                                     'No new notifications yet',
                                     style: TextStyle(
-                                      color: kTextColor,
+                                      color: kHeadingsAndLogosColor,
                                       fontSize: 20,
                                       fontFamily: kFontFamily,
                                       fontWeight: FontWeight.bold,
@@ -414,7 +414,7 @@ class NotificationsScreen extends StatelessWidget {
                                   Text(
                                     'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
                                     style: TextStyle(
-                                      color: kTextColor,
+                                      color: kBodyTextColor,
                                       fontFamily: kFontFamily,
                                       fontSize: 16,
                                     ),
@@ -470,7 +470,7 @@ class NotificationsScreen extends StatelessWidget {
                             Icon(
                               Icons.notifications_off,
                               size: 50,
-                              color: kSecondaryColor,
+                              color: kHeadingsAndLogosColor,
                             ),
                             SizedBox(
                               height: 10,
@@ -478,7 +478,7 @@ class NotificationsScreen extends StatelessWidget {
                             Text(
                               'No new announcements yet',
                               style: TextStyle(
-                                color: kTextColor,
+                                color: kHeadingsAndLogosColor,
                                 fontSize: 20,
                                 fontFamily: kFontFamily,
                                 fontWeight: FontWeight.bold,
@@ -490,7 +490,7 @@ class NotificationsScreen extends StatelessWidget {
                             Text(
                               'You don\'t have any new announcements yet, but when you do, you\'ll see them here.',
                               style: TextStyle(
-                                color: kTextColor,
+                                color: kBodyTextColor,
                                 fontFamily: kFontFamily,
                                 fontSize: 16,
                               ),
@@ -507,7 +507,7 @@ class NotificationsScreen extends StatelessWidget {
                   if (announcement.loading) {
                     return const Center(
                         child: SpinKitCircle(
-                      color: kSecondaryColor,
+                      color: kHeadingsAndLogosColor,
                     ));
                   }
                   return ListView.builder(

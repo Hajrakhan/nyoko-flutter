@@ -20,7 +20,7 @@ Widget inputCustom({
     validator: validator,
     autofocus: true,
     enableSuggestions: true,
-    cursorColor: kSecondaryColor,
+    cursorColor: kHeadingsAndLogosColor,
     onEditingComplete: onEditingComplete,
     onFieldSubmitted: (value) => {
       if (onEditingComplete != null) {onEditingComplete()}
@@ -33,7 +33,7 @@ Widget inputCustom({
       fontWeight: FontWeight.w600,
       fontFamily: kFontFamily,
       letterSpacing: 1,
-      color: kSecondaryColor,
+      color: kHeadingsAndLogosColor,
       height: 1.2,
     ),
 
@@ -53,7 +53,7 @@ Widget inputCustom({
         fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
         letterSpacing: 1,
-        color: kSecondaryColor,
+        color: kHeadingsAndLogosColor,
         height: 1.2,
       ),
       hintText: hint,
@@ -69,7 +69,7 @@ Widget inputCustom({
         fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
         letterSpacing: 1,
-        color: kSecondaryColor,
+        color: kHeadingsAndLogosColor,
         height: 1.2,
       ),
       border: OutlineInputBorder(

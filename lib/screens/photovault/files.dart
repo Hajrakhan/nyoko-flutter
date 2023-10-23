@@ -57,7 +57,7 @@ class _FilesScreenState extends State<FilesScreen> {
                     ),
                     isPhotographer
                         ? IconButton(
-                            focusColor: kSecondaryColor,
+                            focusColor: kHeadingsAndLogosColor,
                             onPressed: () => {
                               PersistentNavBarNavigator.pushNewScreen(context,
                                   screen: UploadManagerScreen(
@@ -66,13 +66,14 @@ class _FilesScreenState extends State<FilesScreen> {
                                   withNavBar: true)
                             },
                             icon: const Icon(Icons.add_a_photo_rounded,
-                                color: kSecondaryColor),
+                                color: kHeadingsAndLogosColor),
                           )
                         : const SizedBox(),
                     IconButton(
-                      focusColor: kSecondaryColor,
+                      focusColor: kHeadingsAndLogosColor,
                       onPressed: () {},
-                      icon: const Icon(Icons.list, color: kSecondaryColor),
+                      icon:
+                          const Icon(Icons.list, color: kHeadingsAndLogosColor),
                     ),
                   ],
                 ),

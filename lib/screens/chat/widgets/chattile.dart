@@ -13,12 +13,12 @@ Widget chatTile(
   return ListTile(
     onTap: () => onTap(),
     selected: isSeen ? false : true,
-    selectedTileColor: kAccentColor.withOpacity(0.2),
+    selectedTileColor: kCardsColor.withOpacity(0.2),
     contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
     leading: image == ''
         ? const CircleAvatar(
             radius: 30,
-            backgroundColor: kAccentColor,
+            backgroundColor: kCardsColor,
             child: Icon(
               Icons.person,
               color: Colors.black,
@@ -58,7 +58,7 @@ Widget chatTile(
           child: Text(
             title,
             style: const TextStyle(
-              color: Colors.white,
+              color: kHeadingsAndLogosColor,
               fontSize: 18,
             ),
             overflow: TextOverflow.ellipsis,
@@ -70,7 +70,7 @@ Widget chatTile(
         Text(
           time,
           style: const TextStyle(
-            color: Colors.white,
+            color: kBodyTextColor,
             fontSize: 14,
           ),
         ),
@@ -80,7 +80,7 @@ Widget chatTile(
         maxLines: 2,
         softWrap: true,
         style: const TextStyle(
-          color: Colors.white,
+          color: kBodyTextColor,
           fontSize: 14,
         ),
         overflow: TextOverflow.ellipsis),

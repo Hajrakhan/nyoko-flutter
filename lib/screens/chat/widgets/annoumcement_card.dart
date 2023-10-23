@@ -26,7 +26,7 @@ Widget announcementCard(
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: kAccentColor,
+        color: kCardsColor,
       ),
       child: Column(
         children: [

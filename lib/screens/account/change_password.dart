@@ -67,7 +67,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                             showPassword
                                 ? Icons.visibility
                                 : Icons.visibility_off,
-                            color: kSecondaryColor,
+                            color: kHeadingsAndLogosColor,
                           ),
                           onPressed: () {
                             setState(() {
