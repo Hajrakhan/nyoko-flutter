@@ -75,7 +75,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       body: SingleChildScrollView(
         child: Container(
           margin: const EdgeInsets.only(top: 55),
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(22),
           child: Column(
             children: [
               topGridDesktop(),
@@ -90,12 +90,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: pendingRequests.length + 1,
+                padding: EdgeInsets.zero,
                 itemBuilder: (context, index) {
                   if (index == 0) {
                     if (pendingRequests.isEmpty) {
                       return noRequestFound(1);
                     }
-                    return const SizedBox(
+                    return Container(
+                      color: Colors.green,
                       height: 0,
                     );
                   }
@@ -115,7 +117,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         pendingRequests[index - 1].startDate.hour,
                         pendingRequests[index - 1].startDate.minute),
                     date:
-                        '${pendingRequests[index - 1].startDate.year} - ${pendingRequests[index - 1].startDate.month} - ${pendingRequests[index - 1].startDate.day}',
+                        '${pendingRequests[index - 1].startDate.year}-${pendingRequests[index - 1].startDate.month}-${pendingRequests[index - 1].startDate.day}',
                     message: pendingRequests[index - 1].about,
                     price:
                         pendingRequests[index - 1].bookingItemId?.price ?? "",
@@ -124,7 +126,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     bookingItem: pendingRequests[index - 1].bookingItemId,
                   );
                 },
-              ),
+              )
             ],
           ),
         ),

@@ -6,11 +6,17 @@ import 'package:flutter/material.dart';
 const Color kCardsColor = Color(0xff201f1f);
 const Color kBodyTextColor = Color(0xffB3B4B3);
 const Color kPrimaryButtonColor = Color(0xffD5D3D3);
+const Color otherGrey = Color(0xff5b5a5f);
+const Color other = Color(0xff2D2D2D);
 
 const Color kSecondaryButtonColor = Color.fromRGBO(213, 211, 211, 1);
 const kHeadingsAndLogosColor = Color(0xffEEEEEE);
 const Color kAcceptButtonColor = Color(0xff34C759);
 const Color kCancelButtonColor = Color(0xffFF453A);
+const Color kPendingButtonColor = Color(0xffff9500);
+
+const Color kRankColor = Color(0xff3B82F7);
+
 // const Color kHeadingsAndLogosColor = Color(0xFFFFFFFF);
 const Color kHighlightColor = Color(0xFF717AFF);
 // const Color kBackgroundColor = Color.fromARGB(255, 26, 26, 26);
@@ -33,6 +39,16 @@ const String kPasswordRegEx = r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$';
 const TextStyle kTitleTextStyle = TextStyle(
   fontFamily: kFontFamily,
   fontSize: 24,
+  fontWeight: FontWeight.w700,
+  //capitalize all letters
+
+  letterSpacing: 2,
+  color: kHeadingsAndLogosColor,
+);
+
+const TextStyle inboxHeadingStyle = TextStyle(
+  fontFamily: kFontFamily,
+  fontSize: 30,
   fontWeight: FontWeight.w700,
   //capitalize all letters
 

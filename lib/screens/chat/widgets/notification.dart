@@ -47,7 +47,7 @@ class _NotificationTileState extends State<NotificationTile> {
         }
       },
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: widget.notification.read == true ? Colors.black : kCardsColor,
@@ -55,11 +55,11 @@ class _NotificationTileState extends State<NotificationTile> {
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 30,
-              height: 30,
+              width: 20,
+              height: 20,
               decoration: BoxDecoration(
                 color: widget.notification.read == true
                     ? Colors.white
@@ -71,10 +71,12 @@ class _NotificationTileState extends State<NotificationTile> {
                 child: widget.notification.read == false
                     ? const Icon(
                         Icons.notifications,
+                        size: 15,
                         color: Colors.white,
                       )
                     : const Icon(
                         Icons.notifications,
+                        size: 15,
                         color: Colors.black,
                       ),
               ),

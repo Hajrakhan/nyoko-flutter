@@ -12,7 +12,7 @@ Widget listDashboardDesktop(BuildContext context) {
       paddingListHorizontal: 0,
       paddingListBottom: 0,
       openAndCloseAnimation: true,
-      headerBorderRadius: 6,
+      headerBorderRadius: 7,
       scaleWhenAnimating: false,
       children: [
         AccordionSection(

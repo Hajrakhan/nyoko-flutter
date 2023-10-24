@@ -24,7 +24,7 @@ Widget topGridDesktop() {
           decoration: BoxDecoration(
             color: kCardsColor,
             borderRadius: const BorderRadius.all(
-              Radius.circular(6),
+              Radius.circular(7),
             ),
             border: Border.all(
               color: kCardsColor,
@@ -154,7 +154,7 @@ Widget topGridDesktop() {
                             ),
                             const Icon(
                               Icons.leaderboard,
-                              color: kHeadingsAndLogosColor,
+                              color: kCancelButtonColor,
                               size: 32,
                             ),
                             const SizedBox(
@@ -235,7 +235,7 @@ Widget topGridDesktop() {
                     ),
                     const Icon(
                       CupertinoIcons.square_stack_3d_up_fill,
-                      color: kHeadingsAndLogosColor,
+                      color: kRankColor,
                       size: 32,
                     ),
                     const SizedBox(

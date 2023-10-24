@@ -11,12 +11,13 @@ class RequestCardStyles {
       fontFamily: kFontFamily,
       fontWeight: FontWeight.w600,
       fontSize: 15);
-  static TextStyle locationStyle() => const TextStyle(
-        color: kBodyTextColor,
-        fontFamily: kFontFamily,
-        fontWeight: FontWeight.w400,
-        fontSize: 14,
-      );
+  static TextStyle locationStyleLine() => const TextStyle(
+      color: kBodyTextColor,
+      fontFamily: kFontFamily,
+      fontWeight: FontWeight.w400,
+      fontSize: 14,
+      overflow: TextOverflow.ellipsis);
+
   static TextStyle bookingMessageStyle() => const TextStyle(
       color: kBodyTextColor,
       fontFamily: kFontFamily,
@@ -24,7 +25,7 @@ class RequestCardStyles {
       fontSize: 14,
       letterSpacing: 1.2);
   static TextStyle dateAndTimeStyle() => const TextStyle(
-      color: kBodyTextColor,
+      color: kHeadingsAndLogosColor,
       fontFamily: kFontFamily,
       fontWeight: FontWeight.w600,
       fontSize: 14,

@@ -450,7 +450,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               ],
                             ),
                           ),
-
                       if (pageData!.bookingStatus?.name == 'Delivered' ||
                           pageData!.bookingStatus?.name == 'Completed' ||
                           pageData!.bookingStatus?.name == 'Confirmed')

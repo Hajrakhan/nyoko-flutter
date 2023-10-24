@@ -44,19 +44,24 @@ class RequestCard extends StatefulWidget {
 
 class _RequestCardState extends State<RequestCard> {
   final bool _isUpdating = false;
-
   @override
   Widget build(BuildContext context) {
+    int wordIndex = 0;
     return badges.Badge(
-      badgeStyle: const BadgeStyle(
+      badgeStyle: BadgeStyle(
         padding: EdgeInsets.all(5),
         shape: BadgeShape.square,
-        badgeColor: kPrimaryButtonColor,
+        badgeColor:
+            ((widget.status == 'Confirmed' || widget.status == 'Delivered')
+                ? kAcceptButtonColor
+                : widget.status == 'Pending'
+                    ? kPendingButtonColor
+                    : kCancelButtonColor),
         // borderGradient: BadgeGradient.linear(
         // colors: [kSecondaryButtonColor, kSecondaryButtonColor]),
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: const BorderRadius.all(Radius.circular(7)),
       ),
-      position: BadgePosition.topEnd(top: 20, end: 20),
+      position: BadgePosition.topEnd(top: 30, end: 20),
       badgeContent: Text(
         widget.status!,
         style: RequestCardStyles.bookingStatusStyle(),
@@ -64,10 +69,10 @@ class _RequestCardState extends State<RequestCard> {
       child: Container(
         width: double.infinity,
         margin: const EdgeInsets.symmetric(vertical: 10),
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: kCardsColor,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(7),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -75,6 +80,7 @@ class _RequestCardState extends State<RequestCard> {
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 //avatar circle
                 widget.avatar == ''
@@ -146,16 +152,53 @@ class _RequestCardState extends State<RequestCard> {
                         children: [
                           const Icon(
                             Icons.location_on,
-                            color: kHeadingsAndLogosColor,
+                            color: kCancelButtonColor,
                             size: 16,
                           ),
-                          SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.4,
-                            child: Text(' ${widget.location}',
-                                style: RequestCardStyles.locationStyle()),
+                          Container(
+                            height: 35,
+                            width: MediaQuery.of(context).size.width * 0.5,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  widget.location != null
+                                      ? widget.location.split(' ').map((e) {
+                                          if (wordIndex == 2) {
+                                            if (e.length > 2) {
+                                              wordIndex = wordIndex + 1;
+                                              return '\n${e} ';
+                                            } else {
+                                              wordIndex = wordIndex + 1;
+                                              return ' ${e}\n';
+                                            }
+                                          } else if (e.length > 3) {
+                                            wordIndex = wordIndex + 1;
+                                            return '$e ';
+                                          } else {
+                                            return '$e ';
+                                          }
+                                        }).join()
+                                      : '',
+                                  style: RequestCardStyles.locationStyleLine(),
+                                ),
+                                // Text(
+                                //   widget.location != null
+                                //       ? widget.location
+                                //           .split(' ')
+                                //           .where((word) => word.length > 1)
+                                //           .skip(2)
+                                //           .join(' ')
+                                //       : '',
+                                //   //  maxLines to 1 for the second line
+                                //   overflow: TextOverflow.ellipsis,
+                                //   style: RequestCardStyles.locationStyleLine2(),
+                                // ),
+                              ],
+                            ),
                           ),
                         ],
-                      ),
+                      )
                     ],
                   ),
                 ),
@@ -181,7 +224,7 @@ class _RequestCardState extends State<RequestCard> {
                   size: 16,
                 ),
                 const SizedBox(
-                  width: 5,
+                  width: 7,
                 ),
                 Text(
                   widget.date,
@@ -196,7 +239,7 @@ class _RequestCardState extends State<RequestCard> {
                   size: 16,
                 ),
                 const SizedBox(
-                  width: 3,
+                  width: 7,
                 ),
                 Text(
                   widget.time,
@@ -225,7 +268,7 @@ class _RequestCardState extends State<RequestCard> {
                   style: TextButton.styleFrom(
                     backgroundColor: kSecondaryButtonColor,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(26),
+                      borderRadius: BorderRadius.circular(7),
                     ),
                   ),
                   onPressed: () {
@@ -242,7 +285,7 @@ class _RequestCardState extends State<RequestCard> {
                   },
                   child: Padding(
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        const EdgeInsets.symmetric(horizontal: 35, vertical: 5),
                     child: _isUpdating
                         ? Text('View Details',
                             style: RequestCardStyles.viewDetailStyle())
@@ -253,7 +296,10 @@ class _RequestCardState extends State<RequestCard> {
 
                 //price
                 Text(
-                  widget.price,
+                  widget.price.replaceAllMapped(
+                    RegExp(r'QAR(\d+)'),
+                    (match) => 'QAR ${match.group(1)}',
+                  ),
                   style: RequestCardStyles.priceStyle(),
                 ),
               ],

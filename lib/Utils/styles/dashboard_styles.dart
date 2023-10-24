@@ -32,10 +32,10 @@ class DashboardStyles {
       fontSize: 15);
 
   static TextStyle statisticValueStyle() => const TextStyle(
-      color: Colors.amber,
+      color: kPendingButtonColor,
       fontFamily: kFontFamily,
       fontWeight: FontWeight.w400,
-      fontSize: 15);
+      fontSize: 14);
 
   static TextStyle pendingRequestsStyle() => const TextStyle(
       color: kHeadingsAndLogosColor,
