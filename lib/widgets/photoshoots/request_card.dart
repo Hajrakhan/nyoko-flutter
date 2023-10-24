@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/screens/photoshootDetails.dart';
+import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:badges/badges.dart' as badges;
 
@@ -45,6 +46,14 @@ class _RequestCardState extends State<RequestCard> {
 
   @override
   Widget build(BuildContext context) {
+    print(widget.name);
+    //  widget.name.isNotEmpty
+    //     ? widget.name
+    //         .split(' ')
+    //         .map((name) =>
+    //             '${name[0].toUpperCase()}${name.substring(1)}')
+    //         .join(' ')
+    //     : widget.name,
     return badges.Badge(
       badgeStyle: const BadgeStyle(
         padding: EdgeInsets.all(5),
@@ -125,7 +134,15 @@ class _RequestCardState extends State<RequestCard> {
                       Padding(
                         padding: const EdgeInsets.only(left: 4),
                         child: Text(
-                          widget.name,
+                          widget.name.isNotEmpty
+                              ? widget.name.split(' ').map((name) {
+                                  if (name != '') {
+                                    return name.capitalize();
+                                  } else {
+                                    return ' ';
+                                  }
+                                }).join('')
+                              : widget.name,
                           style: const TextStyle(
                               color: kHeadingsAndLogosColor,
                               fontFamily: kFontFamily,

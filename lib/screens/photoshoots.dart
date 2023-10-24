@@ -98,8 +98,8 @@ class PhotoshootScreen extends StatelessWidget {
                         booking: booking.pendingBookings[index - 1],
                         key: ValueKey(booking.pendingBookings[index - 1].id),
                         name: isPhotographer
-                            ? '${booking.pendingBookings[index - 1].user?.firstName} ${booking.pendingBookings[index - 1].user?.lastName}'
-                            : '${booking.pendingBookings[index - 1].photographer?.firstName} ${booking.pendingBookings[index - 1].photographer?.lastName}',
+                            ? '${booking.pendingBookings[index - 1].user?.firstName}  ${booking.pendingBookings[index - 1].user?.lastName}'
+                            : '${booking.pendingBookings[index - 1].photographer?.firstName}  ${booking.pendingBookings[index - 1].photographer?.lastName}',
                         location: booking
                                 .pendingBookings[index - 1].location!.isEmpty
                             ? 'No location'
@@ -154,8 +154,8 @@ class PhotoshootScreen extends StatelessWidget {
                       booking: booking.completedBookings[index - 1],
                       key: ValueKey(booking.completedBookings[index - 1].id),
                       name: isPhotographer
-                          ? '${booking.completedBookings[index - 1].user?.firstName} ${booking.completedBookings[index - 1].user?.lastName}'
-                          : '${booking.completedBookings[index - 1].photographer?.firstName} ${booking.completedBookings[index - 1].photographer?.lastName}',
+                          ? '${booking.completedBookings[index - 1].user?.firstName}  ${booking.completedBookings[index - 1].user?.lastName}'
+                          : '${booking.completedBookings[index - 1].photographer?.firstName}  ${booking.completedBookings[index - 1].photographer?.lastName}',
                       location: booking
                               .completedBookings[index - 1].location!.isEmpty
                           ? 'No location'
@@ -206,8 +206,8 @@ class PhotoshootScreen extends StatelessWidget {
                       booking: booking.cancelledBookings[index - 1],
                       key: ValueKey(booking.cancelledBookings[index - 1].id),
                       name: isPhotographer
-                          ? '${booking.cancelledBookings[index - 1].user?.firstName} ${booking.cancelledBookings[index - 1].user?.lastName}'
-                          : '${booking.cancelledBookings[index - 1].photographer?.firstName} ${booking.cancelledBookings[index - 1].photographer?.lastName}',
+                          ? '${booking.cancelledBookings[index - 1].user?.firstName}  ${booking.cancelledBookings[index - 1].user?.lastName}'
+                          : '${booking.cancelledBookings[index - 1].photographer?.firstName}  ${booking.cancelledBookings[index - 1].photographer?.lastName}',
                       location: booking
                               .cancelledBookings[index - 1].location!.isEmpty
                           ? 'No location'

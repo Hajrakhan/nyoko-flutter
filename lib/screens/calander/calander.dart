@@ -303,7 +303,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                               horizontal: 10, vertical: 5),
                           child: RequestCard(
                             name:
-                                '${booking.user?.firstName} ${booking.user?.lastName}',
+                                '${booking.user?.firstName}  ${booking.user?.lastName}',
                             location: booking.location![0].address ?? '',
                             time:
                                 '${booking.startDate.hour} : ${booking.startDate.minute} - ${booking.endDate.hour} : ${booking.endDate.minute}',
