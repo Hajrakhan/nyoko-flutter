@@ -135,13 +135,13 @@ class _RequestCardState extends State<RequestCard> {
                         padding: const EdgeInsets.only(left: 4),
                         child: Text(
                           widget.name.isNotEmpty
-                              ? widget.name.split(' ').map((name) {
+                              ? '${widget.name.split(' ').map((name) {
                                   if (name != '') {
                                     return name.capitalize();
                                   } else {
                                     return ' ';
                                   }
-                                }).join('')
+                                }).join('')}'
                               : widget.name,
                           style: const TextStyle(
                               color: kHeadingsAndLogosColor,
@@ -154,6 +154,7 @@ class _RequestCardState extends State<RequestCard> {
                         height: 5,
                       ),
                       Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           const Icon(
@@ -161,10 +162,10 @@ class _RequestCardState extends State<RequestCard> {
                             color: kHeadingsAndLogosColor,
                             size: 16,
                           ),
-                          Flexible(
-                            // fit: FlexFit.,
+                          Container(
+                            width: MediaQuery.of(context).size.width * 0.4,
                             child: Text(
-                              widget.location,
+                              ' ' + widget.location,
                               style: const TextStyle(
                                 color: kBodyTextColor,
                                 fontFamily: kFontFamily,
