@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../../consts.dart';
 
 class RequestCardStyles {
+  static TextStyle bookingStatusStyle() => const TextStyle(
+      color: kBackgroundColor, fontFamily: kFontFamily, fontSize: 12);
   static TextStyle photographerNameStyle() => const TextStyle(
       color: kHeadingsAndLogosColor,
       fontFamily: kFontFamily,

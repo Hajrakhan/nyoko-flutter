@@ -51,7 +51,7 @@ class _RequestCardState extends State<RequestCard> {
       badgeStyle: const BadgeStyle(
         padding: EdgeInsets.all(5),
         shape: BadgeShape.square,
-        badgeColor: kCardsColor,
+        badgeColor: kPrimaryButtonColor,
         // borderGradient: BadgeGradient.linear(
         // colors: [kSecondaryButtonColor, kSecondaryButtonColor]),
         borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -59,7 +59,7 @@ class _RequestCardState extends State<RequestCard> {
       position: BadgePosition.topEnd(top: 20, end: 20),
       badgeContent: Text(
         widget.status!,
-        style: RequestCardStyles.bookingMessageStyle(),
+        style: RequestCardStyles.bookingStatusStyle(),
       ),
       child: Container(
         width: double.infinity,
