@@ -7,6 +7,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
+import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
@@ -428,10 +429,20 @@ class MyApp extends StatelessWidget {
                       )),
               GoRoute(
                   path: PhotoshootDetailsScreen.routeName,
-                  builder: (_, __) => PhotoshootDetailsScreen(
+                  builder: (_, __) {
+                    if (__.pathParameters['id'] != null) {
+                      return PhotoshootDetailsScreen(
+                        booking: null,
+                        bookingId: int.parse(__.pathParameters['id']!),
+                      );
+                    } else {
+                      return PhotoshootDetailsScreen(
+                        booking: null,
                         bookingId:
                             ModalRoute.of(context)!.settings.arguments as int,
-                      )),
+                      );
+                    }
+                  }),
               GoRoute(
                   path: BecomePhotographerScreen.routeName,
                   builder: (_, __) => const BecomePhotographerScreen()),
