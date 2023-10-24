@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import '../../consts.dart';
 
 class DashboardStyles {
+  static TextStyle bookingStatusStyle() => const TextStyle(
+      color: Colors.white, fontFamily: kFontFamily, fontSize: 12);
+
   static TextStyle topGridHeadingStyle() => const TextStyle(
       color: kHeadingsAndLogosColor,
       fontFamily: kFontFamily,

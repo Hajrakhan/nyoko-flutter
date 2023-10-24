@@ -1,6 +1,7 @@
 import 'package:badges/badges.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/styles/request_card_styles.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/screens/photoshootDetails.dart';
@@ -46,28 +47,19 @@ class _RequestCardState extends State<RequestCard> {
 
   @override
   Widget build(BuildContext context) {
-    print(widget.name);
-    //  widget.name.isNotEmpty
-    //     ? widget.name
-    //         .split(' ')
-    //         .map((name) =>
-    //             '${name[0].toUpperCase()}${name.substring(1)}')
-    //         .join(' ')
-    //     : widget.name,
     return badges.Badge(
       badgeStyle: const BadgeStyle(
         padding: EdgeInsets.all(5),
         shape: BadgeShape.square,
         badgeColor: kCardsColor,
-        borderGradient: BadgeGradient.linear(
-            colors: [kSecondaryButtonColor, kSecondaryButtonColor]),
+        // borderGradient: BadgeGradient.linear(
+        // colors: [kSecondaryButtonColor, kSecondaryButtonColor]),
         borderRadius: BorderRadius.all(Radius.circular(10)),
       ),
       position: BadgePosition.topEnd(top: 20, end: 20),
       badgeContent: Text(
         widget.status!,
-        style: const TextStyle(
-            color: Colors.white, fontFamily: kFontFamily, fontSize: 12),
+        style: RequestCardStyles.bookingMessageStyle(),
       ),
       child: Container(
         width: double.infinity,
@@ -134,21 +126,16 @@ class _RequestCardState extends State<RequestCard> {
                       Padding(
                         padding: const EdgeInsets.only(left: 4),
                         child: Text(
-                          widget.name.isNotEmpty
-                              ? '${widget.name.split(' ').map((name) {
-                                  if (name != '') {
-                                    return name.capitalize();
-                                  } else {
-                                    return ' ';
-                                  }
-                                }).join('')}'
-                              : widget.name,
-                          style: const TextStyle(
-                              color: kHeadingsAndLogosColor,
-                              fontFamily: kFontFamily,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 15),
-                        ),
+                            widget.name.isNotEmpty
+                                ? '${widget.name.split(' ').map((name) {
+                                    if (name != '') {
+                                      return name.capitalize();
+                                    } else {
+                                      return ' ';
+                                    }
+                                  }).join('')}'
+                                : widget.name,
+                            style: RequestCardStyles.photographerNameStyle()),
                       ),
                       const SizedBox(
                         height: 5,
@@ -162,17 +149,10 @@ class _RequestCardState extends State<RequestCard> {
                             color: kHeadingsAndLogosColor,
                             size: 16,
                           ),
-                          Container(
+                          SizedBox(
                             width: MediaQuery.of(context).size.width * 0.4,
-                            child: Text(
-                              ' ' + widget.location,
-                              style: const TextStyle(
-                                color: kBodyTextColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w400,
-                                fontSize: 14,
-                              ),
-                            ),
+                            child: Text(' ${widget.location}',
+                                style: RequestCardStyles.locationStyle()),
                           ),
                         ],
                       ),
@@ -184,17 +164,10 @@ class _RequestCardState extends State<RequestCard> {
             const SizedBox(
               height: 20,
             ),
-            Text(
-              widget.message,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                  color: kBodyTextColor,
-                  fontFamily: kFontFamily,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 14,
-                  letterSpacing: 1.2),
-            ),
+            Text(widget.message,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: RequestCardStyles.bookingMessageStyle()),
             const SizedBox(
               height: 10,
             ),
@@ -212,12 +185,7 @@ class _RequestCardState extends State<RequestCard> {
                 ),
                 Text(
                   widget.date,
-                  style: const TextStyle(
-                      color: kBodyTextColor,
-                      fontFamily: kFontFamily,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
-                      letterSpacing: 1.2),
+                  style: RequestCardStyles.dateAndTimeStyle(),
                 ),
                 const SizedBox(
                   width: 10,
@@ -232,12 +200,7 @@ class _RequestCardState extends State<RequestCard> {
                 ),
                 Text(
                   widget.time,
-                  style: const TextStyle(
-                      color: kBodyTextColor,
-                      fontFamily: kFontFamily,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
-                      letterSpacing: 1.2),
+                  style: RequestCardStyles.dateAndTimeStyle(),
                 ),
               ],
             ),
@@ -281,35 +244,17 @@ class _RequestCardState extends State<RequestCard> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     child: _isUpdating
-                        ? const Text(
-                            'View Details',
-                            style: TextStyle(
-                              color: kBackgroundColor,
-                              fontFamily: kFontFamily,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14,
-                            ),
-                          )
-                        : const Text(
-                            "View Details",
-                            style: TextStyle(
-                              color: kBackgroundColor,
-                              fontFamily: kFontFamily,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14,
-                            ),
-                          ),
+                        ? Text('View Details',
+                            style: RequestCardStyles.viewDetailStyle())
+                        : Text("View Details",
+                            style: RequestCardStyles.viewDetailStyle()),
                   ),
                 ),
 
                 //price
                 Text(
                   widget.price,
-                  style: const TextStyle(
-                      color: kBodyTextColor,
-                      fontFamily: kFontFamily,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14),
+                  style: RequestCardStyles.priceStyle(),
                 ),
               ],
             ),
