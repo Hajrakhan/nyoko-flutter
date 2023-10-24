@@ -9,6 +9,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:lecle_downloads_path_provider/lecle_downloads_path_provider.dart';
 import 'package:nyoko/Utils/validators.dart';
+import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/models/bookings.dart';
@@ -31,7 +32,7 @@ import 'package:url_launcher/url_launcher.dart';
 //ReceivePort _port = ReceivePort();
 
 class PhotoshootDetailsScreen extends StatefulWidget {
-  static const routeName = 'photoshoot-details';
+  static const routeName = 'photoshoot-details/:id';
   final int bookingId;
   BookingModel? booking;
 
@@ -46,7 +47,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   final TextEditingController _reviewController = TextEditingController();
   //form key for review form
   //local copy the page data that can be updated
-  late BookingModel pageData;
+  late BookingModel? pageData = null;
 
   int ratingSelected = 0;
 
@@ -223,7 +224,25 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    pageData = widget.booking!;
+
+    if (widget.booking == null) {
+      _fetchBookingData(widget.bookingId);
+      if (pageData == null) {
+        EasyLoading.show(status: 'Loading...');
+      }
+    } else {
+      pageData = widget.booking!;
+    }
+    // print(pageData);
+  }
+
+  Future<void> _fetchBookingData(int bookingId) async {
+    await Bookings().getBookingById(bookingId)!.then((value) {
+      setState(() {
+        pageData = value;
+        EasyLoading.dismiss();
+      });
+    });
   }
 
   @override
@@ -249,282 +268,300 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     return Scaffold(
       appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
       body: SingleChildScrollView(
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              //booking details card
-              bookingCard(
-                averageRating,
-                totalReviews,
-                isPhotographer,
-              ),
-              const SizedBox(height: 10),
-              const Text('Photoshoot Details',
-                  style: TextStyle(
-                    color: kHeadingsAndLogosColor,
-                    fontFamily: kFontFamily,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                  )),
-              const SizedBox(height: 10),
-              const Text('Description:',
-                  style: TextStyle(
-                    color: kHeadingsAndLogosColor,
-                    fontFamily: kFontFamily,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                  )),
-              const SizedBox(height: 10),
-              Container(
-                width: MediaQuery.of(context).size.width,
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2),
-                  color: kCardsColor,
-                ),
-                child: Text(
-                    '\t\t'
-                    '${pageData.about ?? 'No description provided by the client'}',
-                    style: const TextStyle(
-                      fontFamily: kFontFamily,
-                      fontSize: 16,
-                      color: kBodyTextColor,
-                      fontWeight: FontWeight.w400,
-                    )),
-              ),
-              const SizedBox(height: 10),
-              const Text('Payment Method',
-                  style: TextStyle(
-                    color: kHeadingsAndLogosColor,
-                    fontFamily: kFontFamily,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                  )),
-              const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  // a little icon and text card for payment method
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(2),
-                      color: kCardsColor,
-                    ),
-                    child: const Row(
-                      children: [
-                        Icon(Icons.payment, color: kHeadingsAndLogosColor),
-                        SizedBox(width: 10),
-                        Text('Cash ',
-                            style: TextStyle(
+          child: (pageData != null)
+              ? Container(
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      //booking details card
+                      bookingCard(
+                        averageRating,
+                        totalReviews,
+                        isPhotographer,
+                      ),
+                      const SizedBox(height: 10),
+                      const Text('Photoshoot Details',
+                          style: TextStyle(
+                            color: kHeadingsAndLogosColor,
+                            fontFamily: kFontFamily,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w800,
+                          )),
+                      const SizedBox(height: 10),
+                      const Text('Description:',
+                          style: TextStyle(
+                            color: kHeadingsAndLogosColor,
+                            fontFamily: kFontFamily,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                          )),
+                      const SizedBox(height: 10),
+                      Container(
+                        width: MediaQuery.of(context).size.width,
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(2),
+                          color: kCardsColor,
+                        ),
+                        child: Text(
+                            '\t\t'
+                            '${pageData!.about ?? 'No description provided by the client'}',
+                            style: const TextStyle(
                               fontFamily: kFontFamily,
                               fontSize: 16,
                               color: kBodyTextColor,
                               fontWeight: FontWeight.w400,
                             )),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-
-              const Text('Actions',
-                  style: TextStyle(
-                    fontFamily: kFontFamily,
-                    fontSize: 24,
-                    color: kHeadingsAndLogosColor,
-                    fontWeight: FontWeight.w800,
-                  )),
-              const SizedBox(height: 10),
-              Container(
-                  width: MediaQuery.of(context).size.width,
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                  child: isPhotographer
-                      ? Text(
-                          '\t\t'
-                          '${actionGuidesPhotographer.firstWhere((element) => element['status'] == pageData.bookingStatus?.name)['description']}',
-                          style: const TextStyle(
+                      ),
+                      const SizedBox(height: 10),
+                      const Text('Payment Method',
+                          style: TextStyle(
+                            color: kHeadingsAndLogosColor,
                             fontFamily: kFontFamily,
-                            fontSize: 16,
-                            color: kBodyTextColor,
-                            fontWeight: FontWeight.w400,
-                          ))
-                      : Text(
-                          '\t\t'
-                          '${actionGuidesUser.firstWhere((element) => element['status'] == pageData.bookingStatus?.name)['description']}',
-                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.w800,
+                          )),
+                      const SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          // a little icon and text card for payment method
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(2),
+                              color: kCardsColor,
+                            ),
+                            child: const Row(
+                              children: [
+                                Icon(Icons.payment,
+                                    color: kHeadingsAndLogosColor),
+                                SizedBox(width: 10),
+                                Text('Cash ',
+                                    style: TextStyle(
+                                      fontFamily: kFontFamily,
+                                      fontSize: 16,
+                                      color: kBodyTextColor,
+                                      fontWeight: FontWeight.w400,
+                                    )),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+
+                      const Text('Actions',
+                          style: TextStyle(
                             fontFamily: kFontFamily,
-                            fontSize: 16,
-                            color: kBodyTextColor,
-                            fontWeight: FontWeight.w400,
-                          ))),
+                            fontSize: 24,
+                            color: kHeadingsAndLogosColor,
+                            fontWeight: FontWeight.w800,
+                          )),
+                      const SizedBox(height: 10),
+                      Container(
+                          width: MediaQuery.of(context).size.width,
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                          child: isPhotographer
+                              ? Text(
+                                  '\t\t'
+                                  '${actionGuidesPhotographer.firstWhere((element) => element['status'] == pageData!.bookingStatus?.name)['description']}',
+                                  style: const TextStyle(
+                                    fontFamily: kFontFamily,
+                                    fontSize: 16,
+                                    color: kBodyTextColor,
+                                    fontWeight: FontWeight.w400,
+                                  ))
+                              : Text(
+                                  '\t\t'
+                                  '${actionGuidesUser.firstWhere((element) => element['status'] == pageData!.bookingStatus?.name)['description']}',
+                                  style: const TextStyle(
+                                    fontFamily: kFontFamily,
+                                    fontSize: 16,
+                                    color: kBodyTextColor,
+                                    fontWeight: FontWeight.w400,
+                                  ))),
 
-              const SizedBox(height: 10),
-              if (pageData.bookingStatus?.name == 'Pending')
-                if (isPhotographer)
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width,
-                    child: Row(
-                      children: [
-                        actionButton(
-                            title: 'Accept Booking',
-                            icon: Icons.check,
-                            color: kAcceptButtonColor,
-                            onPressed: () {
-                              setState(() {
-                                pageData.bookingStatus?.name = 'Confirmed';
-                              });
-                              Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(pageData.id!, 'Confirmed');
-                            }),
-                        const SizedBox(width: 10),
-                        actionButton(
-                            title: 'Cancel',
-                            icon: Icons.cancel,
-                            color: kCancelButtonColor,
-                            onPressed: () {
-                              setState(() {
-                                pageData.bookingStatus?.name = 'Cancelled';
-                              });
-                              Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(pageData.id!, 'Cancelled');
-                            })
-                      ],
-                    ),
-                  ),
-              if (pageData.bookingStatus?.name == 'Pending')
-                if (!isPhotographer)
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width,
-                    child: Row(
-                      children: [
-                        actionButton(
-                            title: 'Withdraw Booking Request',
-                            icon: Icons.cancel,
-                            
-                            color: kPrimaryButtonColor,
-                            onPressed: () {
-                              setState(() {
-                                pageData.bookingStatus?.name = 'Withdrawn';
-                              });
-                              Provider.of<BookingP>(context, listen: false)
-                                  .updateStatus(pageData.id!, 'Withdrawn');
-                            })
-                      ],
-                    ),
-                  ),
-
-              if (pageData.bookingStatus?.name == 'Delivered' ||
-                  pageData.bookingStatus?.name == 'Completed' ||
-                  pageData.bookingStatus?.name == 'Confirmed')
-                if (isPhotographer) photographerCRDCmp(),
-              const SizedBox(height: 10),
-              if (pageData.bookingStatus?.name == 'Delivered' ||
-                  pageData.bookingStatus?.name == 'Completed')
-                if (!isPhotographer) userDiliverdCompleted(isPhotographer),
-
-              if (pageData.bookingStatus?.name == 'Confirmed')
-                if (isPhotographer)
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width,
-                    child: Row(
-                      children: [
-                        actionButton(
-                            title: 'Deliver',
-                            icon: Icons.check,
-                            color: Colors.green.withOpacity(0.8),
-                            onPressed: () {
-                              EasyLoading.show(status: 'Please wait...');
-                              Provider.of<PhotoVaultP>(context, listen: false)
-                                  .getDownloadLink(widget.bookingId)
-                                  .then((value) => {
-                                        Provider.of<BookingP>(context,
-                                                listen: false)
-                                            .updateStatus(
-                                                widget.bookingId, 'Delivered')
-                                            .then((value) => {
-                                                  if (value == 400)
-                                                    {
-                                                      EasyLoading.dismiss(),
-                                                      EasyLoading.showError(
-                                                          'Failed to update status. Upload your deliverables first')
-                                                    }
-                                                  else
-                                                    {
-                                                      setState(() {
-                                                        widget
-                                                                .booking!
-                                                                .bookingStatus
-                                                                ?.name =
-                                                            'Delivered';
-                                                      }),
-                                                      EasyLoading.dismiss(),
-                                                    }
-                                                })
+                      const SizedBox(height: 10),
+                      if (pageData!.bookingStatus?.name == 'Pending')
+                        if (isPhotographer)
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width,
+                            child: Row(
+                              children: [
+                                actionButton(
+                                    title: 'Accept Booking',
+                                    icon: Icons.check,
+                                    color: kAcceptButtonColor,
+                                    onPressed: () {
+                                      setState(() {
+                                        pageData!.bookingStatus?.name =
+                                            'Confirmed';
                                       });
-                            }),
-                      ],
-                    ),
-                  ),
-              if (!isPhotographer &&
-                  pageData.bookingStatus?.name == 'Confirmed')
-                SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  child: const Row(
-                    children: [
-                      Text(
-                        'Waiting for photographer to deliver',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          color: kHeadingsAndLogosColor,
-                          fontWeight: FontWeight.w400,
+                                      Provider.of<BookingP>(context,
+                                              listen: false)
+                                          .updateStatus(
+                                              pageData!.id!, 'Confirmed');
+                                    }),
+                                const SizedBox(width: 10),
+                                actionButton(
+                                    title: 'Cancel',
+                                    icon: Icons.cancel,
+                                    color: kCancelButtonColor,
+                                    onPressed: () {
+                                      setState(() {
+                                        pageData!.bookingStatus?.name =
+                                            'Cancelled';
+                                      });
+                                      Provider.of<BookingP>(context,
+                                              listen: false)
+                                          .updateStatus(
+                                              pageData!.id!, 'Cancelled');
+                                    })
+                              ],
+                            ),
+                          ),
+                      if (pageData!.bookingStatus?.name == 'Pending')
+                        if (!isPhotographer)
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width,
+                            child: Row(
+                              children: [
+                                actionButton(
+                                    title: 'Withdraw Booking Request',
+                                    icon: Icons.cancel,
+                                    color: kPrimaryButtonColor,
+                                    onPressed: () {
+                                      setState(() {
+                                        pageData!.bookingStatus?.name =
+                                            'Withdrawn';
+                                      });
+                                      Provider.of<BookingP>(context,
+                                              listen: false)
+                                          .updateStatus(
+                                              pageData!.id!, 'Withdrawn');
+                                    })
+                              ],
+                            ),
+                          ),
+
+                      if (pageData!.bookingStatus?.name == 'Delivered' ||
+                          pageData!.bookingStatus?.name == 'Completed' ||
+                          pageData!.bookingStatus?.name == 'Confirmed')
+                        if (isPhotographer) photographerCRDCmp(),
+                      const SizedBox(height: 10),
+                      if (pageData!.bookingStatus?.name == 'Delivered' ||
+                          pageData!.bookingStatus?.name == 'Completed')
+                        if (!isPhotographer)
+                          userDiliverdCompleted(isPhotographer),
+
+                      if (pageData!.bookingStatus?.name == 'Confirmed')
+                        if (isPhotographer)
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width,
+                            child: Row(
+                              children: [
+                                actionButton(
+                                    title: 'Deliver',
+                                    icon: Icons.check,
+                                    color: Colors.green.withOpacity(0.8),
+                                    onPressed: () {
+                                      EasyLoading.show(
+                                          status: 'Please wait...');
+                                      Provider.of<PhotoVaultP>(context,
+                                              listen: false)
+                                          .getDownloadLink(widget.bookingId)
+                                          .then((value) => {
+                                                Provider.of<BookingP>(context,
+                                                        listen: false)
+                                                    .updateStatus(
+                                                        widget.bookingId,
+                                                        'Delivered')
+                                                    .then((value) => {
+                                                          if (value == 400)
+                                                            {
+                                                              EasyLoading
+                                                                  .dismiss(),
+                                                              EasyLoading.showError(
+                                                                  'Failed to update status. Upload your deliverables first')
+                                                            }
+                                                          else
+                                                            {
+                                                              setState(() {
+                                                                widget
+                                                                        .booking!
+                                                                        .bookingStatus
+                                                                        ?.name =
+                                                                    'Delivered';
+                                                              }),
+                                                              EasyLoading
+                                                                  .dismiss(),
+                                                            }
+                                                        })
+                                              });
+                                    }),
+                              ],
+                            ),
+                          ),
+                      if (!isPhotographer &&
+                          pageData!.bookingStatus?.name == 'Confirmed')
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width,
+                          child: const Row(
+                            children: [
+                              Text(
+                                'Waiting for photographer to deliver',
+                                style: TextStyle(
+                                  fontFamily: kFontFamily,
+                                  fontSize: 16,
+                                  color: kHeadingsAndLogosColor,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              )
+                            ],
+                          ),
                         ),
-                      )
+                      const SizedBox(height: 10),
+
+                      const SizedBox(
+                        height: 15,
+                      ),
+
+                      if (!isPhotographer &&
+                          pageData!.bookingStatus?.name == 'Delivered')
+                        buttonCustom(
+                          title: 'Complete Photoshoot',
+                          onPressed: () {
+                            Provider.of<BookingP>(context, listen: false)
+                                .updateStatus(widget.bookingId, 'Completed');
+                            setState(() {
+                              pageData!.bookingStatus?.name = 'Completed';
+                            });
+                          },
+                        ),
+                      if (!isPhotographer &&
+                          pageData!.bookingStatus?.name == 'Confirmed')
+                        const SizedBox(
+                          height: 15,
+                        ),
+
+                      const SizedBox(height: 10),
+                      //show a box with the current status of the booking and what to do next
+                      statusCard(isPhotographer),
+
+                      const SizedBox(height: 10),
+                      if (pageData!.bookingStatus?.name == 'Completed')
+                        reviewSection(),
                     ],
                   ),
-                ),
-              const SizedBox(height: 10),
-
-              const SizedBox(
-                height: 15,
-              ),
-
-              if (!isPhotographer &&
-                  pageData.bookingStatus?.name == 'Delivered')
-                buttonCustom(
-                  title: 'Complete Photoshoot',
-                  onPressed: () {
-                    Provider.of<BookingP>(context, listen: false)
-                        .updateStatus(widget.bookingId, 'Completed');
-                    setState(() {
-                      pageData.bookingStatus?.name = 'Completed';
-                    });
-                  },
-                ),
-              if (!isPhotographer &&
-                  pageData.bookingStatus?.name == 'Confirmed')
-                const SizedBox(
-                  height: 15,
-                ),
-
-              const SizedBox(height: 10),
-              //show a box with the current status of the booking and what to do next
-              statusCard(isPhotographer),
-
-              const SizedBox(height: 10),
-              if (pageData.bookingStatus?.name == 'Completed') reviewSection(),
-            ],
-          ),
-        ),
-      ),
+                )
+              : SizedBox()),
     );
   }
 
@@ -552,8 +589,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   radius: 50,
                   backgroundImage: CachedNetworkImageProvider(
                     isPhotographer
-                        ? '${pageData.user?.profilePhoto}'
-                        : '${pageData.photographer?.profilePhoto}',
+                        ? '${pageData!.user?.profilePhoto}'
+                        : '${pageData!.photographer?.profilePhoto}',
                   ),
                 ),
                 const SizedBox(width: 20),
@@ -565,8 +602,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     children: [
                       Text(
                         isPhotographer
-                            ? '${pageData.user?.firstName} ${pageData.user?.lastName}'
-                            : '${pageData.photographer?.firstName} ${pageData.photographer?.lastName}',
+                            ? '${pageData!.user?.firstName} ${pageData!.user?.lastName}'
+                            : '${pageData!.photographer?.firstName} ${pageData!.photographer?.lastName}',
                         style: const TextStyle(
                           fontSize: 20,
                           color: kHeadingsAndLogosColor,
@@ -585,8 +622,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             fit: FlexFit.loose,
                             child: Text(
                               isPhotographer
-                                  ? '${pageData.user?.homeLocation}'
-                                  : '${pageData.photographer?.homeLocation}',
+                                  ? '${pageData!.user?.homeLocation}'
+                                  : '${pageData!.photographer?.homeLocation}',
                               style: const TextStyle(
                                 fontSize: 15,
                                 color: kBodyTextColor,
@@ -651,7 +688,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       const SizedBox(width: 20),
                       Text(
                         dateTimeConverterWhole(
-                            pageData.startDate ?? DateTime.now()),
+                            pageData!.startDate ?? DateTime.now()),
                         style: const TextStyle(
                           fontFamily: kFontFamily,
                           color: kBodyTextColor,
@@ -681,7 +718,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       const SizedBox(width: 20),
                       Text(
                         dateTimeConverterWhole(
-                            pageData.endDate ?? DateTime.now()),
+                            pageData!.endDate ?? DateTime.now()),
                         style: const TextStyle(
                           fontFamily: kFontFamily,
                           color: kBodyTextColor,
@@ -712,7 +749,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       Flexible(
                         fit: FlexFit.loose,
                         child: Text(
-                          '${pageData.bookingItemId?.name}',
+                          '${pageData!.bookingItemId?.name}',
                           style: const TextStyle(
                             fontSize: 14,
                             fontFamily: kFontFamily,
@@ -743,7 +780,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       ),
                       const SizedBox(width: 20),
                       Text(
-                        '${pageData.price}',
+                        '${pageData!.price}',
                         style: const TextStyle(
                           fontSize: 18,
                           fontFamily: kFontFamily,
@@ -863,13 +900,13 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             return;
                           }
                           CreateReview review = CreateReview(
-                            bookingId: pageData.id ?? 0,
+                            bookingId: pageData!.id ?? 0,
                             userId: 0,
-                            photographerId: pageData.photographer!.id ?? 0,
+                            photographerId: pageData!.photographer!.id ?? 0,
                             rating: ratingSelected,
                             review: _reviewController.text,
                           );
-                          debugPrint(pageData.id.toString() ?? '0');
+                          debugPrint(pageData!.id.toString() ?? '0');
 
                           reviewsp
                               .sendReview(
@@ -1096,7 +1133,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 ),
               ),
               Text(
-                '${pageData.bookingStatus?.name}',
+                '${pageData!.bookingStatus?.name}',
                 style: const TextStyle(
                   fontFamily: kFontFamily,
                   fontSize: 16,
@@ -1108,7 +1145,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           const SizedBox(height: 10),
           isPhotographer
               ? Text(
-                  '${statusGuidesPhotographer.firstWhere((element) => element['status'] == pageData.bookingStatus?.name)['description']}',
+                  '${statusGuidesPhotographer.firstWhere((element) => element['status'] == pageData!.bookingStatus?.name)['description']}',
                   style: const TextStyle(
                     fontFamily: kFontFamily,
                     fontSize: 16,
@@ -1116,7 +1153,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   ),
                 )
               : Text(
-                  '${statusGuidesUser.firstWhere((element) => element['status'] == pageData.bookingStatus?.name)['description']}',
+                  '${statusGuidesUser.firstWhere((element) => element['status'] == pageData!.bookingStatus?.name)['description']}',
                   style: const TextStyle(
                     fontFamily: kFontFamily,
                     fontSize: 16,
@@ -1159,7 +1196,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   //               ),
   //             ),
   //             Text(
-  //               '${pageData.bookingStatus?.name}',
+  //               '${pageData!.bookingStatus?.name}',
   //               style: const TextStyle(
   //                 fontFamily: kFontFamily,
   //                 fontSize: 16,
@@ -1170,7 +1207,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   //         ),
   //         const SizedBox(height: 10),
   //         //show a little description of the status
-  //         if (pageData.bookingStatus?.name == 'Pending')
+  //         if (pageData!.bookingStatus?.name == 'Pending')
   //           const Text(
   //             'Your booking is pending please wait for the photographer to confirm your booking',
   //             style: TextStyle(
@@ -1179,7 +1216,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   //               fontWeight: FontWeight.w600,
   //             ),
   //           ),
-  //         if (pageData.bookingStatus?.name == 'Confirmed')
+  //         if (pageData!.bookingStatus?.name == 'Confirmed')
   //           const Text(
   //             'Your booking is confirmed please wait for the photographer to deliver your photoshoot',
   //             style: TextStyle(
@@ -1188,7 +1225,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   //               fontWeight: FontWeight.w600,
   //             ),
   //           ),
-  //         if (pageData.bookingStatus?.name == 'Rejected')
+  //         if (pageData!.bookingStatus?.name == 'Rejected')
   //           const Text(
   //             'Your booking is rejected please try again with another photographer',
   //             style: TextStyle(
@@ -1198,7 +1235,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   //             ),
   //           ),
 
-  //         if (pageData.bookingStatus?.name == 'Delivered')
+  //         if (pageData!.bookingStatus?.name == 'Delivered')
   //           const Text(
   //             'Your booking is Delivered please confirm the photoshoot',
   //             style: TextStyle(
