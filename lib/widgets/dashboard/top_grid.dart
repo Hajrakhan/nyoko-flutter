@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:nyoko/Utils/styles/dashboard_styles.dart';
 import 'package:nyoko/consts.dart';
 import 'package:nyoko/providers/leaderboard.dart';
 import 'package:nyoko/providers/packagesp.dart';
@@ -21,12 +22,12 @@ Widget topGridDesktop() {
         flex: 20,
         child: Container(
           decoration: BoxDecoration(
-            color: kAccentColor,
+            color: kCardsColor,
             borderRadius: const BorderRadius.all(
               Radius.circular(6),
             ),
             border: Border.all(
-              color: kAccentColor,
+              color: kCardsColor,
               width: 0,
             ),
           ),
@@ -49,15 +50,11 @@ Widget topGridDesktop() {
                             const SizedBox(
                               height: 20,
                             ),
-                            const FittedBox(
+                            FittedBox(
                                 fit: BoxFit.fitWidth,
                                 child: Text(
-                                  'Profile Creation',
-                                  style: TextStyle(
-                                      color: kSecondaryColor,
-                                      fontFamily: kFontFamily,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14),
+                                  'Profile',
+                                  style: DashboardStyles.topGridHeadingStyle(),
                                 )),
                             const SizedBox(
                               height: 20,
@@ -70,7 +67,7 @@ Widget topGridDesktop() {
                                   )
                                 : const Icon(
                                     Icons.incomplete_circle,
-                                    color: kSecondaryColor,
+                                    color: kHeadingsAndLogosColor,
                                     size: 32,
                                   ),
                             const SizedBox(
@@ -78,13 +75,9 @@ Widget topGridDesktop() {
                             ),
                             Text(
                                 snapshot.data != null
-                                    ? '${snapshot.data}% Complete'
-                                    : '0% Complete',
-                                style: const TextStyle(
-                                    color: kSecondaryColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 12)),
+                                    ? '${snapshot.data}% '
+                                    : '0% ',
+                                style: DashboardStyles.topGridBodyStyle()),
                             const SizedBox(
                               height: 20,
                             ),
@@ -100,12 +93,12 @@ Widget topGridDesktop() {
                           height: 140,
                           width: 200,
                           decoration: BoxDecoration(
-                            color: kAccentColor,
+                            color: kCardsColor,
                             borderRadius: const BorderRadius.all(
                               Radius.circular(6),
                             ),
                             border: Border.all(
-                              color: kAccentColor,
+                              color: kCardsColor,
                               width: 0,
                             ),
                           ),
@@ -125,12 +118,12 @@ Widget topGridDesktop() {
         flex: 20,
         child: Container(
           decoration: BoxDecoration(
-            color: kAccentColor,
+            color: kCardsColor,
             borderRadius: const BorderRadius.all(
               Radius.circular(6),
             ),
             border: Border.all(
-              color: kAccentColor,
+              color: kCardsColor,
               width: 0,
             ),
           ),
@@ -154,18 +147,14 @@ Widget topGridDesktop() {
                             const SizedBox(
                               height: 20,
                             ),
-                            const Text('Rank',
-                                style: TextStyle(
-                                    color: kSecondaryColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14)),
+                            Text('Rank',
+                                style: DashboardStyles.topGridHeadingStyle()),
                             const SizedBox(
                               height: 20,
                             ),
                             const Icon(
                               Icons.leaderboard,
-                              color: kSecondaryColor,
+                              color: kHeadingsAndLogosColor,
                               size: 32,
                             ),
                             const SizedBox(
@@ -175,11 +164,7 @@ Widget topGridDesktop() {
                                 snapshot.data != null
                                     ? '${snapshot.data.rank}'
                                     : '0',
-                                style: const TextStyle(
-                                    color: kSecondaryColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 12)),
+                                style: DashboardStyles.topGridBodyStyle()),
                             const SizedBox(
                               height: 18,
                             ),
@@ -195,12 +180,12 @@ Widget topGridDesktop() {
                           height: 140,
                           width: 200,
                           decoration: BoxDecoration(
-                            color: kAccentColor,
+                            color: kCardsColor,
                             borderRadius: const BorderRadius.all(
                               Radius.circular(6),
                             ),
                             border: Border.all(
-                              color: kAccentColor,
+                              color: kCardsColor,
                               width: 0,
                             ),
                           ),
@@ -220,12 +205,12 @@ Widget topGridDesktop() {
         flex: 20,
         child: Container(
             decoration: BoxDecoration(
-              color: kAccentColor,
+              color: kCardsColor,
               borderRadius: const BorderRadius.all(
                 Radius.circular(6),
               ),
               border: Border.all(
-                color: kAccentColor,
+                color: kCardsColor,
                 width: 0,
               ),
             ),
@@ -243,18 +228,14 @@ Widget topGridDesktop() {
                     const SizedBox(
                       height: 20,
                     ),
-                    const Text('Packages',
-                        style: TextStyle(
-                            color: kSecondaryColor,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14)),
+                    Text('Packages',
+                        style: DashboardStyles.topGridHeadingStyle()),
                     const SizedBox(
                       height: 20,
                     ),
                     const Icon(
                       CupertinoIcons.square_stack_3d_up_fill,
-                      color: kSecondaryColor,
+                      color: kHeadingsAndLogosColor,
                       size: 32,
                     ),
                     const SizedBox(
@@ -262,11 +243,7 @@ Widget topGridDesktop() {
                     ),
                     Text(
                       packages.packages.length.toString(),
-                      style: const TextStyle(
-                          color: kSecondaryColor,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 12),
+                      style: DashboardStyles.topGridBodyStyle(),
                     ),
                     const SizedBox(
                       height: 20,

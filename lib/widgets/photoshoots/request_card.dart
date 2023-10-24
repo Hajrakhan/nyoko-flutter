@@ -49,7 +49,9 @@ class _RequestCardState extends State<RequestCard> {
       badgeStyle: const BadgeStyle(
         padding: EdgeInsets.all(5),
         shape: BadgeShape.square,
-        badgeColor: kAccentColor,
+        badgeColor: kCardsColor,
+        borderGradient: BadgeGradient.linear(
+            colors: [kSecondaryButtonColor, kSecondaryButtonColor]),
         borderRadius: BorderRadius.all(Radius.circular(10)),
       ),
       position: BadgePosition.topEnd(top: 20, end: 20),
@@ -63,7 +65,7 @@ class _RequestCardState extends State<RequestCard> {
         margin: const EdgeInsets.symmetric(vertical: 10),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: Colors.black,
+          color: kCardsColor,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -77,7 +79,7 @@ class _RequestCardState extends State<RequestCard> {
                 widget.avatar == ''
                     ? const CircleAvatar(
                         radius: 25,
-                        backgroundColor: kAccentColor,
+                        backgroundColor: kCardsColor,
                         child: Icon(
                           Icons.person,
                           color: Colors.black,
@@ -86,7 +88,7 @@ class _RequestCardState extends State<RequestCard> {
                       )
                     : CircleAvatar(
                         radius: 25,
-                        backgroundColor: kAccentColor,
+                        backgroundColor: kCardsColor,
                         child: ClipOval(
                           child: CachedNetworkImage(
                             imageUrl: widget.avatar,
@@ -120,33 +122,37 @@ class _RequestCardState extends State<RequestCard> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        widget.name,
-                        style: const TextStyle(
-                            color: kSecondaryColor,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 16),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 4),
+                        child: Text(
+                          widget.name,
+                          style: const TextStyle(
+                              color: kHeadingsAndLogosColor,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 15),
+                        ),
                       ),
                       const SizedBox(
                         height: 5,
                       ),
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           const Icon(
                             Icons.location_on,
-                            color: kSecondaryColor,
+                            color: kHeadingsAndLogosColor,
                             size: 16,
                           ),
                           Flexible(
-                            fit: FlexFit.loose,
+                            // fit: FlexFit.,
                             child: Text(
                               widget.location,
                               style: const TextStyle(
-                                color: kSecondaryColor,
+                                color: kBodyTextColor,
                                 fontFamily: kFontFamily,
                                 fontWeight: FontWeight.w400,
-                                fontSize: 16,
+                                fontSize: 14,
                               ),
                             ),
                           ),
@@ -165,7 +171,7 @@ class _RequestCardState extends State<RequestCard> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                  color: kAccentColor,
+                  color: kBodyTextColor,
                   fontFamily: kFontFamily,
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
@@ -180,7 +186,7 @@ class _RequestCardState extends State<RequestCard> {
               children: [
                 const Icon(
                   Icons.calendar_today,
-                  color: kAccentColor,
+                  color: kBodyTextColor,
                   size: 16,
                 ),
                 const SizedBox(
@@ -189,7 +195,7 @@ class _RequestCardState extends State<RequestCard> {
                 Text(
                   widget.date,
                   style: const TextStyle(
-                      color: kAccentColor,
+                      color: kBodyTextColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 14,
@@ -200,7 +206,7 @@ class _RequestCardState extends State<RequestCard> {
                 ),
                 const Icon(
                   Icons.access_time,
-                  color: kAccentColor,
+                  color: kBodyTextColor,
                   size: 16,
                 ),
                 const SizedBox(
@@ -209,7 +215,7 @@ class _RequestCardState extends State<RequestCard> {
                 Text(
                   widget.time,
                   style: const TextStyle(
-                      color: kAccentColor,
+                      color: kBodyTextColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 14,
@@ -222,10 +228,10 @@ class _RequestCardState extends State<RequestCard> {
             ),
             //Devider
             Container(
-              margin: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
               // width: 300,
               height: 1,
-              color: kAccentColor,
+              color: kCardsColor,
             ),
             //space between approve button and price in a row
             const SizedBox(
@@ -236,7 +242,7 @@ class _RequestCardState extends State<RequestCard> {
               children: [
                 TextButton(
                   style: TextButton.styleFrom(
-                    backgroundColor: kSecondaryColor,
+                    backgroundColor: kSecondaryButtonColor,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(26),
                     ),
@@ -260,20 +266,20 @@ class _RequestCardState extends State<RequestCard> {
                         ? const Text(
                             'View Details',
                             style: TextStyle(
-                                color: kAccentColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16,
-                                letterSpacing: 1.2),
+                              color: kBackgroundColor,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                            ),
                           )
                         : const Text(
                             "View Details",
                             style: TextStyle(
-                                color: kAccentColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16,
-                                letterSpacing: 1.2),
+                              color: kBackgroundColor,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                            ),
                           ),
                   ),
                 ),
@@ -282,11 +288,10 @@ class _RequestCardState extends State<RequestCard> {
                 Text(
                   widget.price,
                   style: const TextStyle(
-                      color: kSecondaryColor,
+                      color: kBodyTextColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
-                      fontSize: 16,
-                      letterSpacing: 1.2),
+                      fontSize: 14),
                 ),
               ],
             ),
