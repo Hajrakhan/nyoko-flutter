@@ -7,7 +7,7 @@ class BookingP with ChangeNotifier {
   //pending bookings
   List<BookingModel> _pendingBookings = [];
   //upcoming bookings
-  List<BookingModel> _upcomingBookings = [];
+  final List<BookingModel> _upcomingBookings = [];
   //completed bookings
   List<BookingModel> _completedBookings = [];
   //cancelled bookings
@@ -38,14 +38,32 @@ class BookingP with ChangeNotifier {
     "Refunded "
   ];
   // ignore: unnecessary_getters_setters
-  List<BookingModel> get completedBookings => _completedBookings;
-  List<BookingModel> get upcomingBookings => _upcomingBookings;
-  List<BookingModel> get cancelledBookings => _cancelledBookings;
-  List<BookingModel> get bookings => _bookings;
+  List<BookingModel> get completedBookings {
+    //sort completed bookings by created date
+    _completedBookings.sort((a, b) => b.created!.compareTo(a.created!));
+    return [..._completedBookings];
+  }
+
+  List<BookingModel> get upcomingBookings {
+    //sort upcoming bookings by created date
+    _upcomingBookings.sort((a, b) => b.created!.compareTo(a.created!));
+    return [..._upcomingBookings];
+  }
+
+  List<BookingModel> get cancelledBookings {
+    //sort cancelled bookings by created date
+    _cancelledBookings.sort((a, b) => b.created!.compareTo(a.created!));
+    return [..._cancelledBookings];
+  }
+
+  List<BookingModel> get bookings {
+    //sort bookings by created date
+    _bookings.sort((a, b) => b.created!.compareTo(a.created!));
+    return [..._bookings];
+  }
 
   set bookings(List<BookingModel> value) {
     _bookings = value;
-    print(_bookings.map((e) => e.bookingStatus!.name).toList());
     getCompletedBookingsAndSet();
     getCancelledBookingsAndSet();
     getPendingBookingsAndSet();

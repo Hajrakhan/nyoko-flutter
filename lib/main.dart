@@ -313,7 +313,8 @@ class MyApp extends StatelessWidget {
                 builder: (context, __) => const SplashScreen(),
               ),
               GoRoute(
-                  path: HomeScreen.routeName, builder: (_, __) => HomeScreen()),
+                  path: HomeScreen.routeName,
+                  builder: (_, __) => const HomeScreen()),
               GoRoute(
                   path: LoginScreen.routeName,
                   builder: (_, __) => const LoginScreen()),

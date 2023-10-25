@@ -15,7 +15,7 @@ Widget chatTile(
     selected: isSeen ? false : true,
     selectedTileColor: kAccentColor.withOpacity(0.2),
     contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-    leading: image == ''
+    leading: image == '' || image == 'null'
         ? const CircleAvatar(
             radius: 30,
             backgroundColor: kAccentColor,
