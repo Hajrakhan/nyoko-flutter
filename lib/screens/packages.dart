@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
@@ -65,45 +67,41 @@ class _PackagesScreenState extends State<PackagesScreen> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
-      body: SmartRefresher(
-        controller: _refreshController,
-        enablePullDown: true,
-        onRefresh: () async {
-          Provider.of<PackageProvider>(context, listen: false).getPackages();
-          _refreshController.refreshCompleted();
-        },
-        child: SingleChildScrollView(
-            child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 20),
-          child: Consumer<PackageProvider>(
+      body: Padding(
+        padding: const EdgeInsets.only(
+            top: AlignmentConstants.topPadding,
+            left: AlignmentConstants.horizontalPadding,
+            right: AlignmentConstants.horizontalPadding),
+        child: SmartRefresher(
+          controller: _refreshController,
+          enablePullDown: true,
+          onRefresh: () async {
+            Provider.of<PackageProvider>(context, listen: false).getPackages();
+            _refreshController.refreshCompleted();
+          },
+          child: SingleChildScrollView(
+              child: Consumer<PackageProvider>(
             key: UniqueKey(),
             builder: (context, PackageProvider value, child) {
               if (value.isloading) {
                 //show button to create package
                 return Shimmer.fromColors(
-                  baseColor: kCardsColor,
+                  baseColor: ColorConsts.kCardsColor,
                   highlightColor: Colors.grey[100]!,
                   child: Container(
                     margin: const EdgeInsets.only(bottom: 20),
                     child: Column(
                       children: [
                         Container(
+                          margin: const EdgeInsets.symmetric(
+                              vertical: AlignmentConstants.spaceBetweenCards),
                           height: 200,
                           width: double.infinity,
                           color: Colors.white,
                         ),
-                        const SizedBox(
-                          height: 10,
-                        ),
                         Container(
+                          margin: const EdgeInsets.symmetric(
+                              vertical: AlignmentConstants.spaceBetweenCards),
                           height: 200,
                           width: double.infinity,
                           color: Colors.white,
@@ -117,6 +115,7 @@ class _PackagesScreenState extends State<PackagesScreen> {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: value.packages.length + 1,
+                padding: EdgeInsets.zero,
                 itemBuilder: (context, index) {
                   if (index == 0) {
                     if (value.packages.length >= 4) {
@@ -195,8 +194,8 @@ class _PackagesScreenState extends State<PackagesScreen> {
                 },
               );
             },
-          ),
-        )),
+          )),
+        ),
       ),
     );
   }
