@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/chat.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -103,7 +104,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
           padding: const EdgeInsets.all(8),
-          color: kBackgroundColor,
+          color: ColorConsts.kBackgroundColor,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -192,7 +193,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
               ),
               Container(
                 decoration: const BoxDecoration(
-                  color: kInputFieldColor,
+                  color: ColorConsts.kInputFieldColor,
                   borderRadius: BorderRadius.all(
                     Radius.circular(10),
                   ),
