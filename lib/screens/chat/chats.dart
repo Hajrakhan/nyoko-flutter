@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -13,7 +15,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/chat/messaging.dart';
 import 'package:nyoko/screens/chat/widgets/annoumcement_card.dart';
 import 'package:nyoko/screens/chat/widgets/chattile.dart';
-import 'package:nyoko/screens/chat/widgets/notification.dart';
+import 'package:nyoko/screens/notification.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -50,52 +52,32 @@ class NotificationsScreen extends StatelessWidget {
                 tabs: [
                   Consumer<ChatProvider>(
                     builder: (context, ChatProvider notif, child) {
-                      return Tab(
-                        child: badges.Badge(
-                          position:
-                              badges.BadgePosition.topEnd(top: -10, end: -25),
-                          showBadge: notif.chats.isNotEmpty
-                              ? notif.chats
-                                      .map((e) =>
-                                          e.message?.seen == false ? 1 : 0)
-                                      .reduce(
-                                          (value, element) => value + element) >
-                                  0
-                              : false,
-                          badgeContent: Text(
-                            '${notif.chats.isNotEmpty ? notif.chats.map((e) => e.message?.seen == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
-                            style: const TextStyle(color: Colors.white),
-                          ),
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 10),
-                            child: Text('Messages'),
-                          ),
-                        ),
+                      return getTab(
+                        'Messages',
+                        notif.chats.isNotEmpty
+                            ? notif.chats
+                                    .map(
+                                        (e) => e.message?.seen == false ? 1 : 0)
+                                    .reduce(
+                                        (value, element) => value + element) >
+                                0
+                            : false,
+                        '${notif.chats.isNotEmpty ? notif.chats.map((e) => e.message?.seen == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
                       );
                     },
                   ),
                   Consumer<NotificationProvider>(
                     builder: (context, NotificationProvider notif, child) {
-                      return Tab(
-                        child: badges.Badge(
-                          position:
-                              badges.BadgePosition.topEnd(top: -10, end: -25),
-                          showBadge: notif.notifications.isNotEmpty
-                              ? notif.notifications
-                                      .map((e) => e.read == false ? 1 : 0)
-                                      .reduce(
-                                          (value, element) => value + element) >
-                                  0
-                              : false,
-                          badgeContent: Text(
-                            '${notif.notifications.isNotEmpty ? notif.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
-                            style: const TextStyle(color: Colors.white),
-                          ),
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 10),
-                            child: Text('Notifications'),
-                          ),
-                        ),
+                      return getTab(
+                        'Notifications',
+                        notif.notifications.isNotEmpty
+                            ? notif.notifications
+                                    .map((e) => e.read == false ? 1 : 0)
+                                    .reduce(
+                                        (value, element) => value + element) >
+                                0
+                            : false,
+                        '${notif.notifications.isNotEmpty ? notif.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
                       );
                     },
                   ),
@@ -111,16 +93,19 @@ class NotificationsScreen extends StatelessWidget {
                 },
                 tabBarProperties: TabBarProperties(
                     height: 50,
+                    padding: EdgeInsets.zero,
                     margin: const EdgeInsets.only(
-                        // top: AlignmentConstants.topPadding + 10,
                         bottom: AlignmentConstants.spaceBetweenCards),
                     background: Container(
                       decoration: const BoxDecoration(
                         color: ColorConsts.kInputFieldColor,
-                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        borderRadius: BorderRadius.all(
+                            Radius.circular(AlignmentConstants.borderRadius)),
                       ),
                     ),
                     indicatorColor: ColorConsts.kHeadingsAndLogosColor,
+                    indicatorPadding: const EdgeInsets.symmetric(
+                        horizontal: AlignmentConstants.indicatorPadding),
                     labelColor: ColorConsts.kHeadingsAndLogosColor,
                     unselectedLabelColor: ColorConsts.kBodyTextColor,
                     labelStyle: const TextStyle(
@@ -134,7 +119,7 @@ class NotificationsScreen extends StatelessWidget {
                 views: [
                   //a simple message screen
                   Container(
-                    alignment: Alignment.centerLeft,
+                    alignment: Alignment.topCenter,
                     child: Consumer<ChatProvider>(
                       builder: (context, ChatProvider chat, child) {
                         if (chat.chats.isEmpty) {
@@ -154,7 +139,8 @@ class NotificationsScreen extends StatelessWidget {
                                       padding: const EdgeInsets.all(10),
                                       decoration: BoxDecoration(
                                         color: ColorConsts.kInputFieldColor,
-                                        borderRadius: BorderRadius.circular(10),
+                                        borderRadius: BorderRadius.circular(
+                                            AlignmentConstants.borderRadius),
                                       ),
                                       child: Row(
                                         children: [
@@ -165,7 +151,9 @@ class NotificationsScreen extends StatelessWidget {
                                               color: ColorConsts
                                                   .kHeadingsAndLogosColor,
                                               borderRadius:
-                                                  BorderRadius.circular(10),
+                                                  BorderRadius.circular(
+                                                      AlignmentConstants
+                                                          .borderRadius),
                                             ),
                                           ),
                                           const SizedBox(
@@ -202,42 +190,7 @@ class NotificationsScreen extends StatelessWidget {
                               );
                             }
                           } else {
-                            return Center(
-                              child: Container(
-                                width: 300,
-                                height: 200,
-                                padding: const EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                  color: ColorConsts.kInputFieldColor,
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: const Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.message,
-                                      size: 50,
-                                      color: ColorConsts.kHeadingsAndLogosColor,
-                                    ),
-                                    SizedBox(
-                                      height: 10,
-                                    ),
-                                    Text(
-                                      'No messages yet',
-                                      style: TextStyle(
-                                        color: ColorConsts.kTextColor,
-                                        fontSize: 20,
-                                        fontFamily: kFontFamily,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      height: 10,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
+                            return nothingFound('No Messages yet');
                           }
                         }
                         return SmartRefresher(
@@ -305,7 +258,7 @@ class NotificationsScreen extends StatelessWidget {
                   ),
 
                   Container(
-                    alignment: Alignment.centerLeft,
+                    alignment: Alignment.topCenter,
                     child: Consumer<NotificationProvider>(
                       builder:
                           (context, NotificationProvider notification, child) {
@@ -421,56 +374,8 @@ class NotificationsScreen extends StatelessWidget {
                               builder: (context,
                                   NotificationProvider notification, child) {
                                 if (notification.notifications.isEmpty) {
-                                  return Center(
-                                    child: Container(
-                                      width: 300,
-                                      height: 200,
-                                      padding: const EdgeInsets.all(10),
-                                      decoration: BoxDecoration(
-                                        color: ColorConsts.kInputFieldColor,
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: const Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Icon(
-                                            Icons.notifications_off,
-                                            size: 50,
-                                            color: ColorConsts
-                                                .kHeadingsAndLogosColor,
-                                          ),
-                                          SizedBox(
-                                            height: 10,
-                                          ),
-                                          Text(
-                                            'No new notifications yet',
-                                            style: TextStyle(
-                                              color: ColorConsts
-                                                  .kHeadingsAndLogosColor,
-                                              fontSize: 20,
-                                              fontFamily: kFontFamily,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            height: 10,
-                                          ),
-                                          Text(
-                                            'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
-                                            style: TextStyle(
-                                              color: ColorConsts.kBodyTextColor,
-                                              fontFamily: kFontFamily,
-                                              fontSize: 16,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                          SizedBox(
-                                            height: 10,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
+                                  return nothingFound(
+                                    'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
                                   );
                                 } else {
                                   return Expanded(
@@ -501,36 +406,8 @@ class NotificationsScreen extends StatelessWidget {
                       child: Consumer<AnoouncementP>(
                         builder: (context, AnoouncementP announcement, chisld) {
                           if (announcement.isEmpty) {
-                            return Padding(
-                              padding: const EdgeInsets.only(
-                                  top: 20, left: 22, right: 22),
-                              child: Container(
-                                // padding: EdgeInsets.symmetric(horizontal: 22),
-                                // width: 300,
-                                height: 200,
-                                padding: const EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                  color: ColorConsts.kCardsColor,
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: const Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      'You don\'t have any new announcements yet, but when you do, you\'ll see them here.',
-                                      style: TextStyle(
-                                        color: ColorConsts.kBodyTextColor,
-                                        fontFamily: kFontFamily,
-                                        fontSize: 16,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                    SizedBox(
-                                      height: 10,
-                                    ),
-                                  ],
-                                ),
-                              ),
+                            return nothingFound(
+                              'You don\'t have any new announcements yet, but when you do, you\'ll see them here.',
                             );
                           }
                           if (announcement.loading) {
@@ -572,4 +449,53 @@ class NotificationsScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget getTab(title, bool showBadge, String text) => Tab(
+        child: badges.Badge(
+          position: badges.BadgePosition.topEnd(
+              top: text.length > 1 ? -15 : -18, end: -22),
+          showBadge: showBadge,
+          badgeContent: Text(
+            text,
+            style: TextStyle(
+                color: Colors.white, fontSize: (text.length > 1) ? 10 : 12),
+          ),
+          badgeStyle: badges.BadgeStyle(
+              padding: EdgeInsets.all(text.length > 1 ? 4 : 5),
+              badgeColor: ColorConsts.kCancelButtonColor),
+          child: Text(title),
+        ),
+      );
+  Widget nothingFound(String message) => Container(
+        padding: const EdgeInsets.only(
+          top: 20,
+        ),
+        child: Container(
+          // padding: EdgeInsets.symmetric(horizontal: 22),
+          width: double.infinity,
+          height: 200,
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: ColorConsts.kCardsColor,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                message,
+                style: const TextStyle(
+                  color: ColorConsts.kBodyTextColor,
+                  fontFamily: kFontFamily,
+                  fontSize: 16,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+            ],
+          ),
+        ),
+      );
 }
