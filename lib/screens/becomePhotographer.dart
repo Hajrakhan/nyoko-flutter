@@ -66,9 +66,9 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
             ),
           )
         : Scaffold(
-            appBar: AppBar(
-              title: TopBar(title: 'NYOKO', logedIn: true),
-            ),
+            // appBar: AppBar(
+            //   title: TopBar(title: 'NYOKO', logedIn: true),
+            // ),
             body: SingleChildScrollView(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,

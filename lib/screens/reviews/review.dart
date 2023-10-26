@@ -81,7 +81,6 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
     print(reviewsPercentage);
 
     return Scaffold(
-      appBar: AppBar(title: TopBar(title: "Reviews", logedIn: true)),
       body: SingleChildScrollView(
         child: loading
             ? const Center(child: CircularProgressIndicator())

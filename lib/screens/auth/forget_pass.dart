@@ -90,10 +90,6 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                           color: Colors.white,
                         ),
                       ),
-                      TopBar(
-                        title: 'NYOKO',
-                        logedIn: false,
-                      ),
                     ],
                   ),
                   const SizedBox(

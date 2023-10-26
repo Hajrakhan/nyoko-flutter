@@ -34,14 +34,6 @@ class _ChangeUsernameState extends State<ChangeUsername> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isLoading = false;
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: ColorConsts.kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'Update Username',
-          logedIn: false,
-        ),
-      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(20),

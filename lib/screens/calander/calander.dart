@@ -44,7 +44,6 @@ class _CalanderScreenState extends State<CalanderScreen> {
         onDayTapped: (day) {},
         onRangeSelected: (minDate, maxDate) {});
     return Scaffold(
-      appBar: AppBar(title: TopBar(title: 'Calender', logedIn: true)),
       body: Container(
         child: SingleChildScrollView(
           child: Column(

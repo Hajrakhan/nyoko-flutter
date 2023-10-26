@@ -26,7 +26,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
+      // appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
       body: Consumer<UserP>(builder: (context, UserP user, child) {
         return FutureBuilder(
             future: user.getChecklist(),

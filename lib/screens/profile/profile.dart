@@ -24,14 +24,7 @@ class ProfileScreen extends StatelessWidget {
     Provider.of<Portfolio_P>(context, listen: false).getPortfolioBe();
     return Scaffold(
       //
-      appBar: AppBar(
-        backgroundColor: ColorConsts.kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
+
       body: Container(
         color: ColorConsts.kBackgroundColor,
         child: ContainedTabBarView(

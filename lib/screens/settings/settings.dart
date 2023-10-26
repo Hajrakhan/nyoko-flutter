@@ -52,14 +52,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           )
         : Scaffold(
-            appBar: AppBar(
-              backgroundColor: ColorConsts.kBackgroundColor,
-              elevation: 0,
-              title: TopBar(
-                title: 'NYOKO',
-                logedIn: false,
-              ),
-            ),
             body: Container(
               color: ColorConsts.kBackgroundColor,
               padding: const EdgeInsets.symmetric(horizontal: 20),

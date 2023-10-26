@@ -89,10 +89,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   const SizedBox(
                     height: 50,
                   ),
-                  TopBar(
-                    title: 'NYOKO',
-                    logedIn: false,
-                  ),
+
                   const SizedBox(
                     height: 50,
                   ),

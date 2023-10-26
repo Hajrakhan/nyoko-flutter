@@ -32,14 +32,6 @@ class _RevenueScreenState extends State<RevenueScreen> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
 
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: ColorConsts.kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
       body: SingleChildScrollView(
         child: Container(
           padding: const EdgeInsets.all(20),

@@ -59,10 +59,10 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         backgroundColor: ColorConsts.kBackgroundColor,
         elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
+        // title: TopBar(
+        //   title: 'NYOKO',
+        //   logedIn: false,
+        // ),
       ),
       body: InkWell(
         onTap: () => FocusScope.of(context).unfocus(),

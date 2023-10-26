@@ -107,14 +107,6 @@ class _SearcedScreenState extends State<SearcedScreen> {
     bool isPhotographer =
         Provider.of<ProfileP>(context, listen: false).isVerifiedPhotographer();
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: ColorConsts.kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),

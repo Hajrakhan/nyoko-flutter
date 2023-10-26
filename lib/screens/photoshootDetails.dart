@@ -267,7 +267,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
         : 0;
     int totalReviews = reviews.length;
     return Scaffold(
-      appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
+      // appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
       body: SingleChildScrollView(
           child: (pageData != null)
               ? Container(

@@ -23,11 +23,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-          title: TopBar(
-        title: 'NYOKO',
-        logedIn: true,
-      )),
+      // appBar: AppBar(
+      //     title: TopBar(
+      //   title: 'NYOKO',
+      //   logedIn: true,
+      // )),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

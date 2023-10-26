@@ -81,10 +81,6 @@ class _ResetPassScreenState extends State<ResetPassScreen> {
                             color: Colors.white,
                           ),
                         ),
-                        TopBar(
-                          title: 'NYOKO',
-                          logedIn: false,
-                        ),
                       ],
                     ),
                     const SizedBox(

@@ -19,7 +19,6 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
       body: SingleChildScrollView(
         child: Consumer<LeaderboardProvider>(
           builder: (context, leaderboard, child) {

@@ -26,14 +26,6 @@ class _DeleteAccountState extends State<DeleteAccount> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: ColorConsts.kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
       body: SingleChildScrollView(
           child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),

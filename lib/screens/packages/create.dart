@@ -100,7 +100,6 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: TopBar(title: 'NYOKO', logedIn: true)),
       body: Form(
         key: _formKey,
         child: ListView.builder(
