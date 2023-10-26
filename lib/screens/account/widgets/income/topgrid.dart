@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget topGridIcome() {
   return Row(
@@ -15,7 +16,7 @@ Widget topGridIcome() {
               bottomLeft: Radius.circular(10),
             ),
             border: Border.all(
-              color: kCardsColor,
+              color: ColorConsts.kCardsColor,
               width: 2,
             ),
           ),
@@ -28,7 +29,7 @@ Widget topGridIcome() {
               ),
               const Text('Total Earned',
                   style: TextStyle(
-                      color: kHeadingsAndLogosColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
@@ -38,14 +39,14 @@ Widget topGridIcome() {
               SvgPicture.asset(
                 roundedTickIcon,
                 height: 32,
-                color: kHeadingsAndLogosColor,
+                color: ColorConsts.kHeadingsAndLogosColor,
               ),
               const SizedBox(
                 height: 20,
               ),
               const Text('Pending Clearance',
                   style: TextStyle(
-                      color: kHeadingsAndLogosColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
@@ -62,7 +63,7 @@ Widget topGridIcome() {
           decoration: BoxDecoration(
             color: Colors.transparent,
             border: Border.all(
-              color: kCardsColor,
+              color: ColorConsts.kCardsColor,
               width: 2,
             ),
           ),
@@ -75,7 +76,7 @@ Widget topGridIcome() {
               ),
               const Text('Pending Clearance',
                   style: TextStyle(
-                      color: kHeadingsAndLogosColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
@@ -85,14 +86,14 @@ Widget topGridIcome() {
               SvgPicture.asset(
                 rankingIcon,
                 height: 32,
-                color: kHeadingsAndLogosColor,
+                color: ColorConsts.kHeadingsAndLogosColor,
               ),
               const SizedBox(
                 height: 20,
               ),
               const Text('600',
                   style: TextStyle(
-                      color: kHeadingsAndLogosColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
@@ -113,7 +114,7 @@ Widget topGridIcome() {
               bottomRight: Radius.circular(10),
             ),
             border: Border.all(
-              color: kCardsColor,
+              color: ColorConsts.kCardsColor,
               width: 2,
             ),
           ),
@@ -126,7 +127,7 @@ Widget topGridIcome() {
               ),
               const Text('Paid Out',
                   style: TextStyle(
-                      color: kHeadingsAndLogosColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       fontFamily: kFontFamily,
                       fontWeight: FontWeight.w600,
                       fontSize: 12)),
@@ -136,7 +137,7 @@ Widget topGridIcome() {
               SvgPicture.asset(
                 checklistsIcon,
                 height: 32,
-                color: kHeadingsAndLogosColor,
+                color: ColorConsts.kHeadingsAndLogosColor,
               ),
               const SizedBox(
                 height: 20,
@@ -144,7 +145,7 @@ Widget topGridIcome() {
               const Text(
                 'Clear',
                 style: TextStyle(
-                    color: kHeadingsAndLogosColor,
+                    color: ColorConsts.kHeadingsAndLogosColor,
                     fontFamily: kFontFamily,
                     fontWeight: FontWeight.w600,
                     fontSize: 12),
