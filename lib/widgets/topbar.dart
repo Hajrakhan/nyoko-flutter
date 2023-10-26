@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 // Topbar with logo and a trailing icon or button
 Widget TopBar({

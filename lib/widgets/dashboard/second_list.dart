@@ -1,23 +1,27 @@
 import 'package:accordion/accordion.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/dashboard_styles.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:provider/provider.dart';
 
 Widget listDashboardDesktop(BuildContext context) {
   return Container(
-    margin: const EdgeInsets.symmetric(vertical: 10),
+    margin:
+        EdgeInsets.symmetric(vertical: AlignmentConstants.spaceBetweenCards),
     child: Accordion(
       paddingListHorizontal: 0,
       paddingListBottom: 0,
+      paddingListTop: 0,
       openAndCloseAnimation: true,
       headerBorderRadius: 7,
       scaleWhenAnimating: false,
       children: [
         AccordionSection(
           isOpen: true,
-          contentBackgroundColor: kCardsColor,
+          contentBackgroundColor: ColorConsts.kCardsColor,
           headerPadding:
               const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
           header: Container(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/common.dart';
 import 'package:badges/badges.dart' as badges;
@@ -50,7 +51,9 @@ class _NotificationTileState extends State<NotificationTile> {
         margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: widget.notification.read == true ? Colors.black : kCardsColor,
+          color: widget.notification.read == true
+              ? Colors.black
+              : ColorConsts.kCardsColor,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
@@ -128,7 +131,7 @@ class _NotificationTileState extends State<NotificationTile> {
                       //     child: Text(
                       //       readMore ? 'Read less' : 'Read more',
                       //       style: const TextStyle(
-                      //         color: Colors.white,
+                      //         color:Colors.white,
                       //         fontSize: 12,
                       //       ),
                       //     ),
