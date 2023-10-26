@@ -1,7 +1,8 @@
 import 'package:badges/badges.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -61,29 +62,29 @@ class _BottomBarNewState extends State<BottomBarNew> {
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.home),
-        activeColorPrimary: kHighlightColor,
-        inactiveColorPrimary: kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHighlightColor,
+        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         title: ("Home"),
-        activeColorSecondary: kHighlightColor,
-        inactiveColorSecondary: kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHighlightColor,
+        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.camera),
-        activeColorPrimary: kHighlightColor,
-        inactiveColorPrimary: kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHighlightColor,
+        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         title: ("Bookings"),
-        activeColorSecondary: kHighlightColor,
-        inactiveColorSecondary: kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHighlightColor,
+        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.search),
-        activeColorPrimary: kHighlightColor,
-        inactiveColorPrimary: kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHighlightColor,
+        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         title: ("Explore"),
-        activeColorSecondary: kHighlightColor,
-        inactiveColorSecondary: kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHighlightColor,
+        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
@@ -93,20 +94,20 @@ class _BottomBarNewState extends State<BottomBarNew> {
               notificationcount.toString(),
             ),
             child: const Icon(CupertinoIcons.chat_bubble)),
-        activeColorPrimary: kHighlightColor,
-        inactiveColorPrimary: kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHighlightColor,
+        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         title: ("Chat"),
-        activeColorSecondary: kHighlightColor,
-        inactiveColorSecondary: kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHighlightColor,
+        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.settings),
-        activeColorPrimary: kHighlightColor,
-        inactiveColorPrimary: kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHighlightColor,
+        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         title: ("Settings"),
-        activeColorSecondary: kHighlightColor,
-        inactiveColorSecondary: kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHighlightColor,
+        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
       ),
     ];
   }
@@ -117,29 +118,29 @@ class _BottomBarNewState extends State<BottomBarNew> {
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.chart_bar_square),
-        activeColorPrimary: kHighlightColor,
-        inactiveColorPrimary: kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHighlightColor,
+        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         title: ("Dashboard"),
-        activeColorSecondary: kHighlightColor,
-        inactiveColorSecondary: kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHighlightColor,
+        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.square_stack_3d_up_fill),
-        activeColorPrimary: kHighlightColor,
-        inactiveColorPrimary: kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHighlightColor,
+        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         title: ("Packages"),
-        activeColorSecondary: kHighlightColor,
-        inactiveColorSecondary: kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHighlightColor,
+        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.camera),
-        activeColorPrimary: kHighlightColor,
-        inactiveColorPrimary: kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHighlightColor,
+        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         title: ("Bookings"),
-        activeColorSecondary: kHighlightColor,
-        inactiveColorSecondary: kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHighlightColor,
+        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
@@ -149,20 +150,20 @@ class _BottomBarNewState extends State<BottomBarNew> {
               notificationcount.toString(),
             ),
             child: const Icon(CupertinoIcons.chat_bubble)),
-        activeColorPrimary: kHighlightColor,
-        inactiveColorPrimary: kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHighlightColor,
+        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         title: ("Chat"),
-        activeColorSecondary: kHighlightColor,
-        inactiveColorSecondary: kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHighlightColor,
+        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.settings),
-        activeColorPrimary: kHighlightColor,
-        inactiveColorPrimary: kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHighlightColor,
+        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         title: ("Settings"),
-        activeColorSecondary: kHighlightColor,
-        inactiveColorSecondary: kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHighlightColor,
+        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
       ),
     ];
   }
@@ -222,13 +223,13 @@ class _BottomBarNewState extends State<BottomBarNew> {
                   ? _navBarsItems(notificationcount)
                   : _navBarsItems(notificationcount),
           confineInSafeArea: true,
-          backgroundColor: kCardsColor,
+          backgroundColor: ColorConsts.kCardsColor,
           handleAndroidBackButtonPress: true,
           resizeToAvoidBottomInset: false,
           stateManagement: true,
           hideNavigationBarWhenKeyboardShows: true,
           decoration: const NavBarDecoration(
-            colorBehindNavBar: kCardsColor,
+            colorBehindNavBar: ColorConsts.kCardsColor,
           ), //if keyboard is open if open set margin to 0 else set margin to 50
           bottomScreenMargin:
               MediaQuery.of(context).viewInsets.bottom > 0 ? 5.0 : 50.0,

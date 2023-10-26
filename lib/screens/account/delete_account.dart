@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
@@ -26,7 +27,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
+        backgroundColor: ColorConsts.kBackgroundColor,
         elevation: 0,
         title: TopBar(
           title: 'NYOKO',
@@ -38,7 +39,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
         margin: const EdgeInsets.symmetric(horizontal: 20),
         padding: const EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
-          color: kCommonContainerColor,
+          color: ColorConsts.kCommonContainerColor,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Form(
@@ -55,7 +56,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                 'All good things must come to an end and we’re sad to see you leave, but we’re thankful that you were here. Please enter your email address to confirm that you want to deactivate your account.',
                 style: TextStyle(
                   fontSize: 16,
-                  color: kCardsColor,
+                  color: ColorConsts.kCardsColor,
                   fontFamily: kFontFamily,
                   fontWeight: FontWeight.w500,
                 ),

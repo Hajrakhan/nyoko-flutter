@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:readmore/readmore.dart';
+
+import '../../../Utils/consts/color_consts.dart';
 
 Widget reviewCard(Review review) {
   return Container(
     margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
     padding: const EdgeInsets.all(10),
     decoration: BoxDecoration(
-      color: kCardsColor,
+      color: ColorConsts.kCardsColor,
       borderRadius: BorderRadius.circular(10),
     ),
     clipBehavior: Clip.antiAlias,
@@ -38,7 +40,7 @@ Widget reviewCard(Review review) {
                           fontSize: 16,
                           fontFamily: kFontFamily,
                           fontWeight: FontWeight.w800,
-                          color: kTextColor),
+                          color: ColorConsts.kTextColor),
                     ),
                     Text(
                       dateConverter(review.created!),
@@ -46,7 +48,7 @@ Widget reviewCard(Review review) {
                           fontSize: 16,
                           fontFamily: kFontFamily,
                           fontWeight: FontWeight.w400,
-                          color: kTextColor),
+                          color: ColorConsts.kTextColor),
                     ),
                   ],
                 ),
@@ -66,7 +68,7 @@ Widget reviewCard(Review review) {
                   style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: kTextColor),
+                      color: ColorConsts.kTextColor),
                 ),
               ],
             ),
@@ -78,7 +80,7 @@ Widget reviewCard(Review review) {
         ReadMoreText(
           review.review!,
           trimLines: 3,
-          colorClickableText: kCardsColor,
+          colorClickableText: ColorConsts.kCardsColor,
           trimMode: TrimMode.Line,
           trimCollapsedText: 'Show more',
           trimExpandedText: 'Show less',
@@ -86,7 +88,7 @@ Widget reviewCard(Review review) {
               fontSize: 16,
               fontFamily: kFontFamily,
               fontWeight: FontWeight.w400,
-              color: kTextColor),
+              color: ColorConsts.kTextColor),
         ),
       ],
     ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget storageConected(BuildContext context, String storageName, String email) {
   return Container(
@@ -19,7 +20,7 @@ Widget storageConected(BuildContext context, String storageName, String email) {
         Text(
           storageName,
           style: const TextStyle(
-            color: kHeadingsAndLogosColor,
+            color: ColorConsts.kHeadingsAndLogosColor,
             fontSize: 28,
             fontWeight: FontWeight.w600,
             fontFamily: kFontFamily,
@@ -31,7 +32,7 @@ Widget storageConected(BuildContext context, String storageName, String email) {
         const Text(
           'Conected as',
           style: TextStyle(
-            color: kCardsColor,
+            color: ColorConsts.kCardsColor,
             fontSize: 16,
             fontWeight: FontWeight.w600,
             fontFamily: kFontFamily,
@@ -43,7 +44,7 @@ Widget storageConected(BuildContext context, String storageName, String email) {
         Text(
           email,
           style: const TextStyle(
-            color: kHeadingsAndLogosColor,
+            color: ColorConsts.kHeadingsAndLogosColor,
             fontSize: 16,
             fontWeight: FontWeight.w600,
             fontFamily: kFontFamily,
@@ -57,14 +58,14 @@ Widget storageConected(BuildContext context, String storageName, String email) {
           height: 50,
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            color: kHeadingsAndLogosColor,
+            color: ColorConsts.kHeadingsAndLogosColor,
             borderRadius: BorderRadius.circular(26),
           ),
           child: const Center(
             child: Text(
               'Disconnect',
               style: TextStyle(
-                color: kBackgroundColor,
+                color: ColorConsts.kBackgroundColor,
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
                 fontFamily: kFontFamily,

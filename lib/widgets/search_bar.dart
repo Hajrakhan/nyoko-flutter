@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget searchBar(
   BuildContext context, {
@@ -13,7 +14,7 @@ Widget searchBar(
     autofocus: false,
     cursorHeight: 20,
     enableSuggestions: true,
-    cursorColor: kHeadingsAndLogosColor,
+    cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.search,
     keyboardType: TextInputType.text,
     onFieldSubmitted: inSubmit,
@@ -23,16 +24,16 @@ Widget searchBar(
       fontWeight: FontWeight.w600,
       fontFamily: kFontFamily,
       letterSpacing: 1,
-      color: kHeadingsAndLogosColor,
+      color: ColorConsts.kHeadingsAndLogosColor,
       height: 1.2,
     ),
     decoration: InputDecoration(
-      fillColor: kInputFieldColor,
+      fillColor: ColorConsts.kInputFieldColor,
       filled: true,
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
       hintText: 'Search',
@@ -41,20 +42,20 @@ Widget searchBar(
         fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
         letterSpacing: 1,
-        color: kHeadingsAndLogosColor,
+        color: ColorConsts.kHeadingsAndLogosColor,
         height: 1.2,
       ),
       prefixIcon: const Padding(
         padding: EdgeInsets.symmetric(horizontal: 10),
         child: Icon(
           Icons.search,
-          color: kHeadingsAndLogosColor,
+          color: ColorConsts.kHeadingsAndLogosColor,
         ),
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
     ),

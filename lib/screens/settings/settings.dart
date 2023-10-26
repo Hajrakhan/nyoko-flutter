@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/Common/restart.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
@@ -45,14 +46,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ? const Scaffold(
             body: Center(
               child: SpinKitFadingCircle(
-                color: kCardsColor,
+                color: ColorConsts.kCardsColor,
                 size: 50.0,
               ),
             ),
           )
         : Scaffold(
             appBar: AppBar(
-              backgroundColor: kBackgroundColor,
+              backgroundColor: ColorConsts.kBackgroundColor,
               elevation: 0,
               title: TopBar(
                 title: 'NYOKO',
@@ -60,7 +61,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
             body: Container(
-              color: kBackgroundColor,
+              color: ColorConsts.kBackgroundColor,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: SingleChildScrollView(
                 child: Column(

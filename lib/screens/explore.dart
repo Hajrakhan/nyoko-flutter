@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/explorep.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
@@ -50,7 +51,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               child: TypeAheadField(
                 suggestionsBoxDecoration: SuggestionsBoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: kCardsColor,
+                  color: ColorConsts.kCardsColor,
                 ),
                 minCharsForSuggestions: 3,
                 hideOnEmpty: true,
@@ -58,7 +59,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 textFieldConfiguration: TextFieldConfiguration(
                   decoration: InputDecoration(
                     hintText: 'Search Photographer',
-                    fillColor: kInputFieldColor,
+                    fillColor: ColorConsts.kInputFieldColor,
                     filled: true,
                     hintStyle: Theme.of(context).textTheme.bodyLarge,
                     border: OutlineInputBorder(
@@ -74,8 +75,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   return Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
-                      color: kCardsColor,
-                      border: Border.all(color: kCardsColor),
+                      color: ColorConsts.kCardsColor,
+                      border: Border.all(color: ColorConsts.kCardsColor),
                     ),
                     padding: const EdgeInsets.all(10),
                     margin: const EdgeInsets.symmetric(vertical: 3),
@@ -98,7 +99,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         },
                         icon: const Icon(
                           Icons.arrow_forward_ios,
-                          color: kHeadingsAndLogosColor,
+                          color: ColorConsts.kHeadingsAndLogosColor,
                         ),
                       ),
                       title: Column(
@@ -107,7 +108,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           Text(
                             '${suggestion.firstName} ${suggestion.lastName}',
                             style: const TextStyle(
-                              color: kHeadingsAndLogosColor,
+                              color: ColorConsts.kHeadingsAndLogosColor,
                               fontWeight: FontWeight.bold,
                               fontSize: 16,
                               letterSpacing: 1,
@@ -116,7 +117,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           Text(
                             suggestion.username ?? '',
                             style: const TextStyle(
-                              color: kHeadingsAndLogosColor,
+                              color: ColorConsts.kHeadingsAndLogosColor,
                               fontWeight: FontWeight.w300,
                               fontSize: 14,
                               letterSpacing: 1,

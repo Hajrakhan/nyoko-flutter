@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/contactus.dart';
 import 'package:nyoko/providers/common_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -49,7 +50,7 @@ class _ContactUsState extends State<ContactUs> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
+        backgroundColor: ColorConsts.kBackgroundColor,
         elevation: 0,
         title: TopBar(
           title: 'NYOKO',
@@ -69,7 +70,7 @@ class _ContactUsState extends State<ContactUs> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
                 decoration: BoxDecoration(
-                  color: kCommonContainerColor,
+                  color: ColorConsts.kCommonContainerColor,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Form(
@@ -143,11 +144,11 @@ class _ContactUsState extends State<ContactUs> {
                                     //     _detailsController.text.isEmpty) {
                                     //   ScaffoldMessenger.of(context).showSnackBar(
                                     //     const SnackBar(
-                                    //       backgroundColor: kHeadingsAndLogosColor,
+                                    //       backgroundColor:ColorConsts.kHeadingsAndLogosColor,
                                     //       content: Text(
                                     //           'Please fill all the fields',
                                     //           style:
-                                    //               TextStyle(color: Colors.black)),
+                                    //               TextStyle(color:Colors.black)),
                                     //     ),
                                     //   );
                                     // }

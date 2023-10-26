@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
@@ -29,7 +30,7 @@ Widget priceFeildPkg({
     validator: (value) => validator(value!),
     autofocus: false,
     enableSuggestions: true,
-    cursorColor: kHeadingsAndLogosColor,
+    cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
     style: kInputFieldTextStyle,
     decoration: InputDecoration(
@@ -40,7 +41,7 @@ Widget priceFeildPkg({
           width: 60,
           height: 60,
           decoration: const BoxDecoration(
-            color: kInputFieldColor,
+            color: ColorConsts.kInputFieldColor,
             borderRadius: BorderRadius.only(
               bottomRight: Radius.circular(16),
               topRight: Radius.circular(16),
@@ -55,7 +56,7 @@ Widget priceFeildPkg({
               child: Text(
                 currency,
                 style: kInputFieldTextStyle.copyWith(
-                  color: kHeadingsAndLogosColor,
+                  color: ColorConsts.kHeadingsAndLogosColor,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
@@ -64,12 +65,12 @@ Widget priceFeildPkg({
           ),
         ),
       ),
-      fillColor: kInputFieldColor,
+      fillColor: ColorConsts.kInputFieldColor,
       filled: true,
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
       hintText: hintText,
@@ -84,7 +85,7 @@ Widget priceFeildPkg({
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
     ),

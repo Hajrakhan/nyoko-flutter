@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/leaderboard.dart';
 import 'package:nyoko/screens/leaderboard/widgets/topthree.dart';
 import 'package:nyoko/widgets/topbar.dart';
@@ -67,7 +68,7 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(8),
                             color: index == 0
-                                ? kCardsColor
+                                ? ColorConsts.kCardsColor
                                 : index == 1
                                     ? Colors.grey
                                     : index == 2
@@ -76,7 +77,7 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                         child: ListTile(
                           style: ListTileStyle.list,
                           visualDensity: VisualDensity.compact,
-                          splashColor: kCardsColor,
+                          splashColor: ColorConsts.kCardsColor,
                           leading: CircleAvatar(
                             backgroundColor: Colors.white,
                             child: Text(

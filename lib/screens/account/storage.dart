@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/storage_connect_button.dart';
 import 'package:nyoko/screens/account/widgets/storage_connected.dart';
@@ -22,7 +23,7 @@ class _StorageScreenState extends State<StorageScreen> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
+        backgroundColor: ColorConsts.kBackgroundColor,
         elevation: 0,
         title: TopBar(
           title: 'NYOKO',

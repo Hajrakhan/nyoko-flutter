@@ -6,7 +6,8 @@ import 'package:geolocator/geolocator.dart'
     show Geolocator, LocationAccuracy, LocationPermission, Position;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -102,7 +103,7 @@ class _MapScreenState extends State<MapScreen> {
             Container(
               height: MediaQuery.of(context).size.height * 0.70,
               width: MediaQuery.of(context).size.width,
-              color: kCardsColor,
+              color: ColorConsts.kCardsColor,
               child: Stack(
                 children: <Widget>[
                   GoogleMap(
@@ -182,7 +183,7 @@ class _MapScreenState extends State<MapScreen> {
                       ),
                       child: const Icon(
                         Icons.location_on,
-                        color: kCardsColor,
+                        color: ColorConsts.kCardsColor,
                       ),
                     ),
                   ),
@@ -206,7 +207,7 @@ class _MapScreenState extends State<MapScreen> {
         },
         label: const Text('Pick'),
         icon: const Icon(Icons.check),
-        backgroundColor: kCardsColor,
+        backgroundColor: ColorConsts.kCardsColor,
       ),
     );
   }

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/common_p.dart';
@@ -39,7 +40,7 @@ class _InviteScreenState extends State<InviteScreen> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
+        backgroundColor: ColorConsts.kBackgroundColor,
         elevation: 0,
         title: TopBar(
           title: 'NYOKO',
@@ -59,7 +60,7 @@ class _InviteScreenState extends State<InviteScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
                 decoration: BoxDecoration(
-                  color: kCommonContainerColor,
+                  color: ColorConsts.kCommonContainerColor,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Column(

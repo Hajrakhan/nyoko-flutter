@@ -1,6 +1,7 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -24,7 +25,7 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       //
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
+        backgroundColor: ColorConsts.kBackgroundColor,
         elevation: 0,
         title: TopBar(
           title: 'NYOKO',
@@ -32,7 +33,7 @@ class ProfileScreen extends StatelessWidget {
         ),
       ),
       body: Container(
-        color: kBackgroundColor,
+        color: ColorConsts.kBackgroundColor,
         child: ContainedTabBarView(
           tabs: [
             const Tab(
@@ -52,12 +53,12 @@ class ProfileScreen extends StatelessWidget {
                   bottom: 30, top: 20, left: 20, right: 20),
               background: Container(
                 decoration: const BoxDecoration(
-                  color: kInputFieldColor,
+                  color: ColorConsts.kInputFieldColor,
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
               ),
-              indicatorColor: kHeadingsAndLogosColor,
-              labelColor: kHeadingsAndLogosColor,
+              indicatorColor: ColorConsts.kHeadingsAndLogosColor,
+              labelColor: ColorConsts.kHeadingsAndLogosColor,
               unselectedLabelColor: Colors.white,
               indicatorSize: TabBarIndicatorSize.label),
           views: [

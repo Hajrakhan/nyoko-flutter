@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/backend/auth.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -46,12 +48,12 @@ class _VerifyAcoountScreenState extends State<VerifyAcoountScreen> {
                 },
                 decoration: InputDecoration(
                   //background color of the text field
-                  fillColor: kInputFieldColor,
+                  fillColor: ColorConsts.kInputFieldColor,
                   filled: true,
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: const BorderSide(
-                      color: kInputFieldColor,
+                      color: ColorConsts.kInputFieldColor,
                     ),
                   ),
                   suffixStyle: const TextStyle(
@@ -59,13 +61,13 @@ class _VerifyAcoountScreenState extends State<VerifyAcoountScreen> {
                     fontWeight: FontWeight.w600,
                     fontFamily: kFontFamily,
                     letterSpacing: 1,
-                    color: kHeadingsAndLogosColor,
+                    color: ColorConsts.kHeadingsAndLogosColor,
                     height: 1.2,
                   ),
                   hintText: 'OTP',
                   errorBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(
+                    borderSide: BorderSide(
                       color: Colors.red,
                     ),
                   ),
@@ -74,13 +76,13 @@ class _VerifyAcoountScreenState extends State<VerifyAcoountScreen> {
                     fontWeight: FontWeight.w600,
                     fontFamily: kFontFamily,
                     letterSpacing: 1,
-                    color: kHeadingsAndLogosColor,
+                    color: ColorConsts.kHeadingsAndLogosColor,
                     height: 1.2,
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: const BorderSide(
-                      color: kInputFieldColor,
+                      color: ColorConsts.kInputFieldColor,
                     ),
                   ),
                 ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget inputFeildCommon({
   required String hintText,
@@ -26,15 +27,15 @@ Widget inputFeildCommon({
     validator: (value) => validator(value!),
     autofocus: false,
     enableSuggestions: true,
-    cursorColor: kHeadingsAndLogosColor,
+    cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
     style: kInputFieldTextStyle,
     decoration: InputDecoration(
       //background color of the text field
-      fillColor: kInputFieldColor,
+      fillColor: ColorConsts.kInputFieldColor,
       //max length of the text field
       counterStyle: const TextStyle(
-        color: kHeadingsAndLogosColor,
+        color: ColorConsts.kHeadingsAndLogosColor,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w400,
         fontSize: 14,
@@ -43,7 +44,7 @@ Widget inputFeildCommon({
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
       hintText: hintText,
@@ -58,7 +59,7 @@ Widget inputFeildCommon({
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
     ),

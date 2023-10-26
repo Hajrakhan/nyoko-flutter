@@ -11,8 +11,9 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
@@ -176,7 +177,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                               height: 30,
                                               width: 30,
                                               decoration: BoxDecoration(
-                                                color: kCardsColor
+                                                color: ColorConsts.kCardsColor
                                                     .withOpacity(0.7),
                                                 borderRadius:
                                                     BorderRadius.circular(10),
@@ -194,7 +195,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                 width: double.infinity,
                                 height: 50,
                                 decoration: BoxDecoration(
-                                  color: kCardsColor,
+                                  color: ColorConsts.kCardsColor,
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Center(
@@ -208,7 +209,8 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                             horizontal: 20),
                                         child: DropdownButtonFormField(
                                           isExpanded: true,
-                                          dropdownColor: kCardsColor,
+                                          dropdownColor:
+                                              ColorConsts.kCardsColor,
                                           value: _selectedCategory,
                                           menuMaxHeight: 300,
                                           alignment: Alignment.centerLeft,
@@ -257,7 +259,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                           width: double.infinity,
                                           height: 60,
                                           decoration: const BoxDecoration(
-                                            color: kCardsColor,
+                                            color: ColorConsts.kCardsColor,
                                             borderRadius: BorderRadius.all(
                                               Radius.circular(10),
                                             ),
@@ -356,7 +358,8 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                               snapshot.data!.predictions[index]
                                                   .fullText,
                                               style: const TextStyle(
-                                                color: kHeadingsAndLogosColor,
+                                                color: ColorConsts
+                                                    .kHeadingsAndLogosColor,
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500,
                                                 fontFamily: kFontFamily,

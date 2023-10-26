@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/profile/widgets/cover_image.dart';
@@ -173,7 +174,7 @@ class _EditProfileState extends State<EditProfile> {
                     child: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: kCardsColor,
+                        color: ColorConsts.kCardsColor,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Form(
@@ -345,7 +346,8 @@ class _EditProfileState extends State<EditProfile> {
                                                         builder: (context) =>
                                                             const AlertDialog(
                                                           backgroundColor:
-                                                              kCardsColor,
+                                                              ColorConsts
+                                                                  .kCardsColor,
                                                           icon: Icon(
                                                             Icons.check_circle,
                                                             color: Colors.green,

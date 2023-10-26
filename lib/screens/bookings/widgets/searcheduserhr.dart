@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/searchedUser.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/userP.dart';
@@ -52,7 +53,7 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 20),
         decoration: BoxDecoration(
-          color: kCardsColor,
+          color: ColorConsts.kCardsColor,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Flex(
@@ -245,9 +246,9 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
-                                    Text(
+                                    const Text(
                                       'Min',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: Colors.white,
                                         fontSize: 15,
                                         fontFamily: kFontFamily,

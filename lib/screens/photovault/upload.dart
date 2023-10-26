@@ -4,7 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -73,14 +74,14 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                 padding: const EdgeInsets.all(10),
                 width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
-                  border: Border.all(color: kCardsColor),
+                  border: Border.all(color: ColorConsts.kCardsColor),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: const TextButton(
                   onPressed: null,
                   child: Text('Add File to Upload',
                       style: TextStyle(
-                        color: kCardsColor,
+                        color: ColorConsts.kCardsColor,
                         fontWeight: FontWeight.bold,
                       )),
                 ),
@@ -95,7 +96,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                 padding: const EdgeInsets.all(10),
                 width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
-                  border: Border.all(color: kHeadingsAndLogosColor),
+                  border: Border.all(color: ColorConsts.kHeadingsAndLogosColor),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: TextButton(
@@ -123,7 +124,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                   },
                   child: const Text('Add File to Upload',
                       style: TextStyle(
-                        color: kHeadingsAndLogosColor,
+                        color: ColorConsts.kHeadingsAndLogosColor,
                         fontWeight: FontWeight.bold,
                       )),
                 ),
@@ -135,7 +136,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
               padding: const EdgeInsets.all(10),
               width: MediaQuery.of(context).size.width,
               decoration: BoxDecoration(
-                border: Border.all(color: kHeadingsAndLogosColor),
+                border: Border.all(color: ColorConsts.kHeadingsAndLogosColor),
                 borderRadius: BorderRadius.circular(6),
               ),
               child: TextButton(
@@ -163,7 +164,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                 },
                 child: const Text('Add File to Upload',
                     style: TextStyle(
-                      color: kHeadingsAndLogosColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       fontWeight: FontWeight.bold,
                     )),
               ),
@@ -185,7 +186,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                   child: const Text(
                     'Files to Upload',
                     style: TextStyle(
-                      color: kHeadingsAndLogosColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                     ),
@@ -209,7 +210,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                       padding: const EdgeInsets.all(10),
                       margin: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        border: Border.all(color: kCardsColor),
+                        border: Border.all(color: ColorConsts.kCardsColor),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child:
@@ -237,7 +238,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                           },
                           icon: const Icon(
                             Icons.delete,
-                            color: kHeadingsAndLogosColor,
+                            color: ColorConsts.kHeadingsAndLogosColor,
                           ),
                         ),
                         title: Column(
@@ -253,7 +254,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                                   .split('/')
                                   .last,
                               style: const TextStyle(
-                                color: kHeadingsAndLogosColor,
+                                color: ColorConsts.kHeadingsAndLogosColor,
                                 fontWeight: FontWeight.normal,
                                 fontSize: 14,
                               ),
@@ -281,16 +282,17 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                                                   .path)
                                       ? 0
                                       : 1,
-                              backgroundColor: kHeadingsAndLogosColor,
-                              valueColor:
-                                  AlwaysStoppedAnimation<Color>(kCardsColor),
+                              backgroundColor:
+                                  ColorConsts.kHeadingsAndLogosColor,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                  ColorConsts.kCardsColor),
                             ),
                           ],
                         ),
                         subtitle: const Text(
                           'Pending',
                           style: TextStyle(
-                            color: kHeadingsAndLogosColor,
+                            color: ColorConsts.kHeadingsAndLogosColor,
                             fontWeight: FontWeight.normal,
                             fontSize: 14,
                           ),
@@ -311,14 +313,14 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
               padding: const EdgeInsets.all(18),
               margin: const EdgeInsets.only(bottom: 180),
               // decoration: BoxDecoration(
-              //   border: Border.all(color: kCardsColor),
+              //   border: Border.all(color:ColorConsts.kCardsColor),
               //   borderRadius: BorderRadius.circular(6),
               // ),
               child: const Center(
                 child: Text(
                   'No Files to Upload Yet',
                   style: TextStyle(
-                    color: kHeadingsAndLogosColor,
+                    color: ColorConsts.kHeadingsAndLogosColor,
                     fontWeight: FontWeight.normal,
                     fontSize: 18,
                   ),
@@ -342,7 +344,6 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                     .uploading)
                   TextButton(
                     onPressed: () async {
-                      EasyLoading.show(status: 'Uploading...');
                       var res =
                           await uploadProvider.uploadFiles(widget.bookingId);
                       if (uploadProvider.jobs
@@ -350,12 +351,11 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                               element.bookingId == widget.bookingId)
                           .pendingFiles
                           .isEmpty) {
-                        EasyLoading.dismiss();
-                        _tabController!.animateTo(1);
+                        // _tabController!.animateTo(1);
                       }
                     },
                     style: TextButton.styleFrom(
-                      backgroundColor: kCardsColor,
+                      backgroundColor: ColorConsts.kCardsColor,
                       padding: const EdgeInsets.all(6),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(6),
@@ -363,7 +363,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                     ),
                     child: const Text('Start Uploading',
                         style: TextStyle(
-                          color: kHeadingsAndLogosColor,
+                          color: ColorConsts.kHeadingsAndLogosColor,
                           fontWeight: FontWeight.bold,
                         )),
                   ),
@@ -397,7 +397,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                       padding: const EdgeInsets.all(10),
                       margin: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        border: Border.all(color: kCardsColor),
+                        border: Border.all(color: ColorConsts.kCardsColor),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child:
@@ -426,7 +426,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                                   .split('/')
                                   .last,
                               style: const TextStyle(
-                                color: kHeadingsAndLogosColor,
+                                color: ColorConsts.kHeadingsAndLogosColor,
                                 fontWeight: FontWeight.normal,
                                 fontSize: 14,
                               ),
@@ -439,15 +439,16 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                             //progress bar
                             LinearProgressIndicator(
                               value: 1,
-                              backgroundColor: kHeadingsAndLogosColor,
-                              valueColor:
-                                  AlwaysStoppedAnimation<Color>(kCardsColor),
+                              backgroundColor:
+                                  ColorConsts.kHeadingsAndLogosColor,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                  ColorConsts.kCardsColor),
                             ),
                           ],
                         ),
                         subtitle: Text('Uploaded',
                             style: TextStyle(
-                              color: kCardsColor,
+                              color: ColorConsts.kCardsColor,
                               fontWeight: FontWeight.normal,
                               fontSize: 14,
                             )),
@@ -466,14 +467,14 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
               padding: const EdgeInsets.all(18),
               margin: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                border: Border.all(color: kCardsColor),
+                border: Border.all(color: ColorConsts.kCardsColor),
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Center(
                 child: const Text(
                   'No Files Uploaded Yet',
                   style: TextStyle(
-                    color: kHeadingsAndLogosColor,
+                    color: ColorConsts.kHeadingsAndLogosColor,
                     fontWeight: FontWeight.normal,
                     fontSize: 18,
                   ),

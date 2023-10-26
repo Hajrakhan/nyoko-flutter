@@ -2,7 +2,8 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/screens/profile/widgets/p_add_btn.dart';
 import 'package:nyoko/screens/profile/widgets/portfolio_element.dart';
@@ -43,11 +44,11 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: kCardsColor,
+                          color: ColorConsts.kCardsColor,
                           borderRadius: BorderRadius.circular(20),
                           //dash border
                           border: Border.all(
-                              color: kCardsColor,
+                              color: ColorConsts.kCardsColor,
                               width: 2,
                               style: BorderStyle.solid),
                         ),
@@ -56,7 +57,7 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                             'You can upload only 10 photos on your portfolio.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: kBodyTextColor,
+                              color: ColorConsts.kBodyTextColor,
                               fontSize: 12,
                               fontFamily: kFontFamily,
                             ),
@@ -132,7 +133,7 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                                       },
                                       icon: const Icon(
                                         Icons.close,
-                                        color: kTextColor,
+                                        color: ColorConsts.kTextColor,
                                       ),
                                     ),
                                   ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/add_creditcard.dart';
 import 'package:nyoko/screens/account/widgets/paypal_connect.dart';
@@ -22,7 +23,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
+        backgroundColor: ColorConsts.kBackgroundColor,
         elevation: 0,
         title: TopBar(
           title: 'NYOKO',
@@ -42,7 +43,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
               const Text(
                 'Add Your Payment Method',
                 style: TextStyle(
-                  color: kTextColor,
+                  color: ColorConsts.kBodyTextColor,
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   fontFamily: kFontFamily,

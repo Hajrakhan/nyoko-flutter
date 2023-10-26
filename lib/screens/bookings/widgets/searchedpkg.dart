@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/models/searched.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/reviewsp.dart';

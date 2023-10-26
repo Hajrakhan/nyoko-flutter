@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/searchedUser.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/userP.dart';
@@ -104,18 +105,18 @@ class _SearchedUserState extends State<SearchedUser> {
                             child: const Icon(
                               Icons.bookmark_border,
                               size: 30,
-                              color: kHeadingsAndLogosColor,
+                              color: ColorConsts.kHeadingsAndLogosColor,
                             ))
                         : widget.searched.isBookmarked!
                             ? const Icon(
                                 Icons.bookmark,
                                 size: 30,
-                                color: kHeadingsAndLogosColor,
+                                color: ColorConsts.kHeadingsAndLogosColor,
                               )
                             : const Icon(
                                 Icons.bookmark_border,
                                 size: 30,
-                                color: kHeadingsAndLogosColor,
+                                color: ColorConsts.kHeadingsAndLogosColor,
                               )),
               ),
               Positioned(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget inputFeild({
   required String hintText,
@@ -30,21 +31,21 @@ Widget inputFeild({
       FocusScope.of(context!).nextFocus();
     },
     enableSuggestions: true,
-    cursorColor: kHeadingsAndLogosColor,
+    cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
     style: const TextStyle(
       fontSize: 16,
       fontWeight: FontWeight.w600,
       fontFamily: kFontFamily,
       letterSpacing: 1,
-      color: kHeadingsAndLogosColor,
+      color: ColorConsts.kHeadingsAndLogosColor,
       height: 1.2,
     ),
     decoration: InputDecoration(
       //background color of the text field
-      fillColor: kInputFieldColor,
+      fillColor: ColorConsts.kInputFieldColor,
       counterStyle: const TextStyle(
-        color: kHeadingsAndLogosColor,
+        color: ColorConsts.kHeadingsAndLogosColor,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w400,
         fontSize: 14,
@@ -53,7 +54,7 @@ Widget inputFeild({
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
       hintText: hintText,
@@ -69,13 +70,13 @@ Widget inputFeild({
         fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
         letterSpacing: 1,
-        color: kHeadingsAndLogosColor,
+        color: ColorConsts.kHeadingsAndLogosColor,
         height: 1.2,
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
     ),

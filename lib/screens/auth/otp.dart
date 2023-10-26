@@ -4,8 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Common/restart.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/backend/auth.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -75,8 +76,8 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                   maxLength: 1,
                   textAlign: TextAlign.center,
                   decoration: InputDecoration(
-                    focusColor: kHeadingsAndLogosColor,
-                    fillColor: kHeadingsAndLogosColor,
+                    focusColor: ColorConsts.kHeadingsAndLogosColor,
+                    fillColor: ColorConsts.kHeadingsAndLogosColor,
                     counterText: '',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -93,7 +94,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(
-                        color: kHeadingsAndLogosColor,
+                        color: ColorConsts.kHeadingsAndLogosColor,
                       ),
                     ),
                   ),

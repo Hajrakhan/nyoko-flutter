@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 class TimeRangePickCustom extends StatefulWidget {
   final DateTime selectedDate;
@@ -73,7 +74,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: kCardsColor,
+      backgroundColor: ColorConsts.kCardsColor,
       insetPadding: const EdgeInsets.all(16),
       shadowColor: Colors.transparent,
       shape: RoundedRectangleBorder(
@@ -137,7 +138,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                             style: TextStyle(color: Colors.black)),
                         style: ButtonStyle(
                           backgroundColor: MaterialStateProperty.all(
-                            kHeadingsAndLogosColor,
+                            ColorConsts.kHeadingsAndLogosColor,
                           ),
                         ),
                       ),
@@ -162,10 +163,10 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
     final bool isInRange = _isInRange(time);
     final String label = '${time.hour.toString().padLeft(2, '0')}:00';
     final Color color = isSelected
-        ? kHeadingsAndLogosColor
+        ? ColorConsts.kHeadingsAndLogosColor
         : _isBusy(time)
             ? Colors.red
-            : kCardsColor;
+            : ColorConsts.kCardsColor;
     final Color textColor = isSelected ? Colors.black : Colors.white;
     return ElevatedButton(
       onPressed: isInRange
@@ -224,7 +225,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
         padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
         child: Text(
           label,
-          style: TextStyle(color: textColor),
+          style: TextStyle(color: ColorConsts.kBodyTextColor),
         ),
       ),
     );

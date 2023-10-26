@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/topten.dart';
 
 class TopThreeLeaderBoard extends StatelessWidget {
@@ -14,7 +15,7 @@ class TopThreeLeaderBoard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: kBackgroundColor,
+        color: ColorConsts.kBackgroundColor,
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -39,11 +40,13 @@ class TopThreeLeaderBoard extends StatelessWidget {
               margin: const EdgeInsets.only(bottom: 8),
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  color: i == 0 ? kCardsColor : kCardsColor),
+                  color: i == 0
+                      ? ColorConsts.kCardsColor
+                      : ColorConsts.kCardsColor),
               child: ListTile(
                 style: ListTileStyle.list,
                 visualDensity: VisualDensity.compact,
-                splashColor: kCardsColor,
+                splashColor: ColorConsts.kCardsColor,
                 leading: CircleAvatar(
                   backgroundColor: Colors.white,
                   child: Text(
@@ -83,7 +86,7 @@ class TopThreeLeaderBoard extends StatelessWidget {
                           : '🥉',
                   style: const TextStyle(fontSize: 24),
                 ),
-                tileColor: kCardsColor,
+                tileColor: ColorConsts.kCardsColor,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),

@@ -1,8 +1,11 @@
 import 'package:badges/badges.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/request_card_styles.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/screens/photoshootDetails.dart';
 import 'package:scrollable_clean_calendar/utils/extensions.dart';
@@ -53,13 +56,14 @@ class _RequestCardState extends State<RequestCard> {
         shape: BadgeShape.square,
         badgeColor:
             ((widget.status == 'Confirmed' || widget.status == 'Delivered')
-                ? kAcceptButtonColor
+                ? ColorConsts.kAcceptButtonColor
                 : widget.status == 'Pending'
-                    ? kPendingButtonColor
-                    : kCancelButtonColor),
+                    ? ColorConsts.kPendingButtonColor
+                    : ColorConsts.kCancelButtonColor),
         // borderGradient: BadgeGradient.linear(
         // colors: [kSecondaryButtonColor, kSecondaryButtonColor]),
-        borderRadius: const BorderRadius.all(Radius.circular(7)),
+        borderRadius: const BorderRadius.all(
+            Radius.circular(AlignmentConstants.borderRadius)),
       ),
       position: BadgePosition.topEnd(top: 30, end: 20),
       badgeContent: Text(
@@ -68,11 +72,12 @@ class _RequestCardState extends State<RequestCard> {
       ),
       child: Container(
         width: double.infinity,
-        margin: const EdgeInsets.symmetric(vertical: 10),
+        margin: const EdgeInsets.symmetric(
+            vertical: AlignmentConstants.spaceBetweenCards),
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: kCardsColor,
-          borderRadius: BorderRadius.circular(7),
+          color: ColorConsts.kCardsColor,
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -86,7 +91,7 @@ class _RequestCardState extends State<RequestCard> {
                 widget.avatar == ''
                     ? const CircleAvatar(
                         radius: 25,
-                        backgroundColor: kCardsColor,
+                        backgroundColor: ColorConsts.kCardsColor,
                         child: Icon(
                           Icons.person,
                           color: Colors.black,
@@ -95,7 +100,7 @@ class _RequestCardState extends State<RequestCard> {
                       )
                     : CircleAvatar(
                         radius: 25,
-                        backgroundColor: kCardsColor,
+                        backgroundColor: ColorConsts.kCardsColor,
                         child: ClipOval(
                           child: CachedNetworkImage(
                             imageUrl: widget.avatar,
@@ -152,7 +157,7 @@ class _RequestCardState extends State<RequestCard> {
                         children: [
                           const Icon(
                             Icons.location_on,
-                            color: kCancelButtonColor,
+                            color: ColorConsts.kCancelButtonColor,
                             size: 16,
                           ),
                           Container(
@@ -220,7 +225,7 @@ class _RequestCardState extends State<RequestCard> {
               children: [
                 const Icon(
                   Icons.calendar_today,
-                  color: kBodyTextColor,
+                  color: ColorConsts.kBodyTextColor,
                   size: 16,
                 ),
                 const SizedBox(
@@ -235,7 +240,7 @@ class _RequestCardState extends State<RequestCard> {
                 ),
                 const Icon(
                   Icons.access_time,
-                  color: kBodyTextColor,
+                  color: ColorConsts.kBodyTextColor,
                   size: 16,
                 ),
                 const SizedBox(
@@ -255,7 +260,7 @@ class _RequestCardState extends State<RequestCard> {
               margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
               // width: 300,
               height: 1,
-              color: kCardsColor,
+              color: ColorConsts.kCardsColor,
             ),
             //space between approve button and price in a row
             const SizedBox(
@@ -266,13 +271,13 @@ class _RequestCardState extends State<RequestCard> {
               children: [
                 TextButton(
                   style: TextButton.styleFrom(
-                    backgroundColor: kSecondaryButtonColor,
+                    backgroundColor: ColorConsts.kSecondaryButtonColor,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(7),
-                    ),
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius)),
                   ),
                   onPressed: () {
-                    //move to photovault
+                    // move to photovault
                     Navigator.push(
                       context,
                       MaterialPageRoute(

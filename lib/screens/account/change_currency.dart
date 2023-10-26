@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -39,7 +40,7 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
+        backgroundColor: ColorConsts.kBackgroundColor,
         elevation: 0,
         title: TopBar(
           title: 'NYOKO',
@@ -59,7 +60,7 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
                 decoration: BoxDecoration(
-                  color: kCommonContainerColor,
+                  color: ColorConsts.kCommonContainerColor,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Column(

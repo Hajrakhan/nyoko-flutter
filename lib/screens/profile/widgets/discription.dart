@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget discriptionP({required String title}) {
@@ -8,7 +9,7 @@ Widget discriptionP({required String title}) {
     child: Text(
       title,
       style: const TextStyle(
-        color: kHeadingsAndLogosColor,
+        color: ColorConsts.kHeadingsAndLogosColor,
         fontSize: 16,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w400,

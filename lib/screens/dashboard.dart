@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/common_functions.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
@@ -64,18 +66,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
     List<BookingModel> pendingRequests =
         Provider.of<BookingP>(context).pendingBookings;
     return Scaffold(
-      // appBar: AppBar(
-      //   backgroundColor: kBackgroundColor,
-      //   elevation: 0,
-      //   title: TopBar(
-      //     title: 'NYOKO',
-      //     logedIn: false,
-      //   ),
-      // ),
       body: SingleChildScrollView(
         child: Container(
-          margin: const EdgeInsets.only(top: 55),
-          padding: const EdgeInsets.all(22),
+          margin: const EdgeInsets.only(top: AlignmentConstants.topPadding),
+          padding: const EdgeInsets.symmetric(
+              horizontal: AlignmentConstants.horizontalPadding),
           child: Column(
             children: [
               topGridDesktop(),
@@ -83,7 +78,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Container(
                 height: 1,
                 width: double.infinity,
-                color: kCardsColor,
+                color: ColorConsts.kCardsColor,
               ),
               pendinReqBarDesktop(context, pendingRequests.length.toString()),
               ListView.builder(

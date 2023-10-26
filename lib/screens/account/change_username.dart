@@ -2,8 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
@@ -32,7 +35,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
     bool isLoading = false;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
+        backgroundColor: ColorConsts.kBackgroundColor,
         elevation: 0,
         title: TopBar(
           title: 'Update Username',
@@ -52,7 +55,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
                 decoration: BoxDecoration(
-                  color: kCommonContainerColor,
+                  color: ColorConsts.kCommonContainerColor,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Column(
@@ -64,8 +67,8 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                         if (snapshot.hasData) {
                           return Text(
                             'Current Username: ${snapshot.data!.username}',
-                            style: const TextStyle(
-                              color: kTextColor,
+                            style: TextStyle(
+                              color: ColorConsts.kBodyTextColor,
                               fontSize: 16,
                             ),
                           );
@@ -73,7 +76,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                           return const Text(
                             'Current Username: ',
                             style: TextStyle(
-                              color: kTextColor,
+                              color: ColorConsts.kBodyTextColor,
                               fontSize: 16,
                             ),
                           );
@@ -100,7 +103,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                             showPassword
                                 ? Icons.visibility
                                 : Icons.visibility_off,
-                            color: kHeadingsAndLogosColor,
+                            color: ColorConsts.kHeadingsAndLogosColor,
                           ),
                           onPressed: () {
                             setState(() {

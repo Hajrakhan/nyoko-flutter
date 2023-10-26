@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:intl/intl.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
@@ -107,7 +108,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
         Provider.of<ProfileP>(context, listen: false).isVerifiedPhotographer();
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
+        backgroundColor: ColorConsts.kBackgroundColor,
         elevation: 0,
         title: TopBar(
           title: 'NYOKO',
@@ -159,7 +160,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
               //               context: context,
               //               builder: (context) {
               //                 return AlertDialog(
-              //                   backgroundColor: kCardsColor,
+              //                   backgroundColor:ColorConsts.kCardsColor,
               //                   title: const Text('Select Date'),
               //                   content: SizedBox(
               //                     height: 200,
@@ -182,7 +183,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
               //                       child: const Text(
               //                         'Confirm',
               //                         style: TextStyle(
-              //                           color: kCardsColor,
+              //                           color:ColorConsts.kCardsColor,
               //                         ),
               //                       ),
               //                     ),
@@ -198,7 +199,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
               //       child: Text(
               //         'From  ${dateTimeConverterWhole(start!)} to ${dateTimeConverterWhole(end!, timeOnly: true)}',
               //         style: TextStyle(
-              //             color: kHeadingsAndLogosColor.withOpacity(0.5),
+              //             color:ColorConsts.kHeadingsAndLogosColor.withOpacity(0.5),
               //             fontSize: 14,
               //             fontWeight: FontWeight.bold),
               //       ),
@@ -225,7 +226,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                   .textTheme
                                   .titleLarge!
                                   .copyWith(
-                                      color: kHeadingsAndLogosColor,
+                                      color: ColorConsts.kHeadingsAndLogosColor,
                                       fontWeight: FontWeight.bold),
                             ),
                           ),
@@ -239,7 +240,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                 .textTheme
                                 .titleLarge!
                                 .copyWith(
-                                    color: kHeadingsAndLogosColor,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
                                     fontWeight: FontWeight.bold),
                           ),
                         );
@@ -252,7 +253,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                 .textTheme
                                 .titleMedium!
                                 .copyWith(
-                                    color: kHeadingsAndLogosColor,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
                                     fontWeight: FontWeight.bold),
                           ),
                         );
@@ -273,11 +274,11 @@ class _SearcedScreenState extends State<SearcedScreen> {
                           width: 40,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10),
-                            color: kCardsColor,
+                            color: ColorConsts.kCardsColor,
                           ),
                           child: Icon(
                             listview ? Icons.grid_view_rounded : Icons.list,
-                            color: kHeadingsAndLogosColor,
+                            color: ColorConsts.kHeadingsAndLogosColor,
                           ),
                         ),
                       ),
@@ -302,7 +303,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                               width: double.infinity,
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(10),
-                                  color: kCardsColor),
+                                  color: ColorConsts.kCardsColor),
                             ),
                             const SizedBox(
                               height: 10,
@@ -313,7 +314,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
                               width: double.infinity,
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(10),
-                                  color: kCardsColor),
+                                  color: ColorConsts.kCardsColor),
                             ),
                           ],
                         ));

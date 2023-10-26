@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/photovault/upload.dart';
@@ -57,7 +58,7 @@ class _FilesScreenState extends State<FilesScreen> {
                     ),
                     isPhotographer
                         ? IconButton(
-                            focusColor: kHeadingsAndLogosColor,
+                            focusColor: ColorConsts.kHeadingsAndLogosColor,
                             onPressed: () => {
                               PersistentNavBarNavigator.pushNewScreen(context,
                                   screen: UploadManagerScreen(
@@ -66,14 +67,14 @@ class _FilesScreenState extends State<FilesScreen> {
                                   withNavBar: true)
                             },
                             icon: const Icon(Icons.add_a_photo_rounded,
-                                color: kHeadingsAndLogosColor),
+                                color: ColorConsts.kHeadingsAndLogosColor),
                           )
                         : const SizedBox(),
                     IconButton(
-                      focusColor: kHeadingsAndLogosColor,
+                      focusColor: ColorConsts.kHeadingsAndLogosColor,
                       onPressed: () {},
-                      icon:
-                          const Icon(Icons.list, color: kHeadingsAndLogosColor),
+                      icon: const Icon(Icons.list,
+                          color: ColorConsts.kHeadingsAndLogosColor),
                     ),
                   ],
                 ),

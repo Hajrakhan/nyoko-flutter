@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget headingProfile({required String title, required double fontSize}) {
   return Padding(

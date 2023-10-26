@@ -7,8 +7,9 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -136,10 +137,10 @@ class MyApp extends StatelessWidget {
       ..animationStyle = EasyLoadingAnimationStyle.scale
       ..indicatorSize = 80.0
       ..radius = 6.0
-      ..progressColor = kHeadingsAndLogosColor
+      ..progressColor = ColorConsts.kHeadingsAndLogosColor
       ..backgroundColor = Colors.transparent
       ..boxShadow = <BoxShadow>[]
-      ..textColor = kHeadingsAndLogosColor
+      ..textColor = ColorConsts.kHeadingsAndLogosColor
       ..maskColor = Colors.black.withOpacity(0.5)
       ..userInteractions = false
       ..progressWidth = 20.0
@@ -178,116 +179,124 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           primaryColor: Colors.white,
           colorScheme: ColorScheme.fromSwatch()
-              .copyWith(secondary: kCardsColor)
+              .copyWith(secondary: ColorConsts.kCardsColor)
               .copyWith(secondary: Colors.white),
         ),
         darkTheme: ThemeData(
           useMaterial3: false,
           visualDensity: VisualDensity.adaptivePlatformDensity,
-          primaryColor: kCardsColor,
+          primaryColor: ColorConsts.kCardsColor,
           cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
             brightness: Brightness.dark,
-            scaffoldBackgroundColor: kCardsColor,
-            barBackgroundColor: kCardsColor,
+            scaffoldBackgroundColor: ColorConsts.kCardsColor,
+            barBackgroundColor: ColorConsts.kCardsColor,
             applyThemeToAll: true,
-            primaryColor: kCardsColor,
-            primaryContrastingColor: kHeadingsAndLogosColor,
+            primaryColor: ColorConsts.kCardsColor,
+            primaryContrastingColor: ColorConsts.kHeadingsAndLogosColor,
           ),
-          dialogBackgroundColor: kCardsColor,
+          dialogBackgroundColor: ColorConsts.kCardsColor,
           timePickerTheme: TimePickerThemeData(
-            backgroundColor: kCardsColor,
-            dialHandColor: kCardsColor,
-            dialTextColor: kHeadingsAndLogosColor,
-            entryModeIconColor: kHeadingsAndLogosColor,
-            hourMinuteTextColor: kCardsColor,
-            dayPeriodTextColor: kCardsColor,
-            hourMinuteColor: kHeadingsAndLogosColor,
-            dayPeriodColor: kHeadingsAndLogosColor,
+            backgroundColor: ColorConsts.kCardsColor,
+            dialHandColor: ColorConsts.kCardsColor,
+            dialTextColor: ColorConsts.kHeadingsAndLogosColor,
+            entryModeIconColor: ColorConsts.kHeadingsAndLogosColor,
+            hourMinuteTextColor: ColorConsts.kCardsColor,
+            dayPeriodTextColor: ColorConsts.kCardsColor,
+            hourMinuteColor: ColorConsts.kHeadingsAndLogosColor,
+            dayPeriodColor: ColorConsts.kHeadingsAndLogosColor,
             cancelButtonStyle: ButtonStyle(
-              backgroundColor: MaterialStateProperty.all(kCardsColor),
-              foregroundColor: MaterialStateProperty.all(kCardsColor),
+              backgroundColor:
+                  MaterialStateProperty.all(ColorConsts.kCardsColor),
+              foregroundColor:
+                  MaterialStateProperty.all(ColorConsts.kCardsColor),
             ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
-            dialBackgroundColor: kCardsColor,
-            dayPeriodBorderSide: const BorderSide(color: kCardsColor, width: 1),
+            dialBackgroundColor: ColorConsts.kCardsColor,
+            dayPeriodBorderSide:
+                const BorderSide(color: ColorConsts.kCardsColor, width: 1),
           ),
           datePickerTheme: DatePickerThemeData(
-            backgroundColor: kCardsColor,
-            todayBorder: const BorderSide(color: kCardsColor, width: 1),
+            backgroundColor: ColorConsts.kCardsColor,
+            todayBorder:
+                const BorderSide(color: ColorConsts.kCardsColor, width: 1),
             headerBackgroundColor: Colors.black,
-            headerForegroundColor: kHeadingsAndLogosColor,
+            headerForegroundColor: ColorConsts.kHeadingsAndLogosColor,
             elevation: 20,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
             weekdayStyle: const TextStyle(
-              color: kHeadingsAndLogosColor,
+              color: ColorConsts.kHeadingsAndLogosColor,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
             headerHeadlineStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
+                .apply(bodyColor: ColorConsts.kTextColor)
                 .titleLarge,
-            headerHelpStyle: const TextStyle(color: kHeadingsAndLogosColor),
+            headerHelpStyle:
+                const TextStyle(color: ColorConsts.kHeadingsAndLogosColor),
             dayStyle: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
-            todayForegroundColor: MaterialStateProperty.all(kCardsColor),
+            todayForegroundColor:
+                MaterialStateProperty.all(ColorConsts.kCardsColor),
             todayBackgroundColor:
-                MaterialStateProperty.all(kHeadingsAndLogosColor),
+                MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
             yearStyle: const TextStyle(
-              color: kHeadingsAndLogosColor,
+              color: ColorConsts.kHeadingsAndLogosColor,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
             dayForegroundColor:
-                MaterialStateProperty.all(kHeadingsAndLogosColor),
+                MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
           ),
           dialogTheme: DialogTheme(
-            backgroundColor: kHeadingsAndLogosColor,
+            backgroundColor: ColorConsts.kHeadingsAndLogosColor,
             elevation: 10,
             titleTextStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
+                .apply(bodyColor: ColorConsts.kTextColor)
                 .titleLarge,
             contentTextStyle: Theme.of(context)
                 .textTheme
                 .apply(bodyColor: Colors.white)
                 .bodyMedium,
           ),
-          scaffoldBackgroundColor: kBackgroundColor,
-          textTheme: Theme.of(context).textTheme.apply(bodyColor: kTextColor),
+          scaffoldBackgroundColor: ColorConsts.kBackgroundColor,
+          textTheme: Theme.of(context)
+              .textTheme
+              .apply(bodyColor: ColorConsts.kTextColor),
           appBarTheme: AppBarTheme(
-            color: kBackgroundColor,
+            color: ColorConsts.kBackgroundColor,
             elevation: 0,
-            iconTheme: const IconThemeData(color: kTextColor),
+            iconTheme: const IconThemeData(color: ColorConsts.kTextColor),
             systemOverlayStyle: SystemUiOverlayStyle.light,
             toolbarTextStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
+                .apply(bodyColor: ColorConsts.kTextColor)
                 .copyWith(
                     titleLarge: Theme.of(context)
                         .textTheme
                         .titleLarge!
-                        .copyWith(color: kTextColor))
+                        .copyWith(color: ColorConsts.kTextColor))
                 .bodyMedium,
             titleTextStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
+                .apply(bodyColor: ColorConsts.kTextColor)
                 .copyWith(
                     titleLarge: Theme.of(context)
                         .textTheme
                         .titleLarge!
-                        .copyWith(color: kTextColor))
+                        .copyWith(color: ColorConsts.kTextColor))
                 .titleLarge,
           ),
           colorScheme: ColorScheme.fromSwatch()
-              .copyWith(secondary: kCardsColor)
+              .copyWith(secondary: ColorConsts.kCardsColor)
               .copyWith(secondary: Colors.white),
         ),
         routerConfig: GoRouter(routes: [

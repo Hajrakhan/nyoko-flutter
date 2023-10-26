@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget inputCustom({
   required String hint,
@@ -20,7 +21,7 @@ Widget inputCustom({
     validator: validator,
     autofocus: true,
     enableSuggestions: true,
-    cursorColor: kHeadingsAndLogosColor,
+    cursorColor: ColorConsts.kHeadingsAndLogosColor,
     onEditingComplete: onEditingComplete,
     onFieldSubmitted: (value) => {
       if (onEditingComplete != null) {onEditingComplete()}
@@ -33,18 +34,18 @@ Widget inputCustom({
       fontWeight: FontWeight.w600,
       fontFamily: kFontFamily,
       letterSpacing: 1,
-      color: kHeadingsAndLogosColor,
+      color: ColorConsts.kHeadingsAndLogosColor,
       height: 1.2,
     ),
 
     decoration: InputDecoration(
       //background color of the text field
-      fillColor: kInputFieldColor,
+      fillColor: ColorConsts.kInputFieldColor,
       filled: true,
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
       suffix: trailingIcon,
@@ -53,7 +54,7 @@ Widget inputCustom({
         fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
         letterSpacing: 1,
-        color: kHeadingsAndLogosColor,
+        color: ColorConsts.kHeadingsAndLogosColor,
         height: 1.2,
       ),
       hintText: hint,
@@ -69,13 +70,13 @@ Widget inputCustom({
         fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
         letterSpacing: 1,
-        color: kHeadingsAndLogosColor,
+        color: ColorConsts.kHeadingsAndLogosColor,
         height: 1.2,
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
     ),
