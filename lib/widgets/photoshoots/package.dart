@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget packageCard({
@@ -14,11 +16,11 @@ Widget packageCard({
   return GestureDetector(
     onTap: onPressed,
     child: Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      margin:
+          EdgeInsets.symmetric(vertical: AlignmentConstants.spaceBetweenCards),
       decoration: BoxDecoration(
-        color: kCardsColor,
-        borderRadius: BorderRadius.circular(20),
-      ),
+          color: ColorConsts.kCardsColor,
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -27,11 +29,11 @@ Widget packageCard({
             child: CachedNetworkImage(
               imageUrl: image,
               imageBuilder: (context, imageProvider) => Container(
-                height: 150,
+                height: 200,
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(20),
-                    topRight: Radius.circular(20),
+                    topLeft: Radius.circular(7),
+                    topRight: Radius.circular(7),
                   ),
                   image: DecorationImage(
                     image: imageProvider,
@@ -55,22 +57,56 @@ Widget packageCard({
               errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
           ),
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: kFontFamily,
+                    ),
+                  ),
+                ),
+              ),
+              Container(
+                width: 150,
+                margin: const EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    const Icon(
+                      Icons.location_on_outlined,
+                      size: 17,
+                      color: ColorConsts.kCancelButtonColor,
+                    ),
+                    const SizedBox(width: 3),
+                    Text(
+                      location.length > 15
+                          ? '${location.substring(0, 15)}...'
+                          : location,
+                      style: const TextStyle(
+                          color: ColorConsts.kBodyTextColor,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          fontFamily: kFontFamily,
+                          overflow: TextOverflow.ellipsis),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
           const SizedBox(height: 10),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Text(
-              title,
-              style: const TextStyle(
-                color: kHeadingsAndLogosColor,
-                fontSize: 24,
-                fontWeight: FontWeight.w600,
-                fontFamily: kFontFamily,
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               mainAxisSize: MainAxisSize.max,
@@ -80,66 +116,31 @@ Widget packageCard({
                   child: Text(
                     category,
                     style: const TextStyle(
-                        color: kBodyTextColor,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
+                        color: ColorConsts.kBodyTextColor,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
                         fontFamily: kFontFamily,
-                        letterSpacing: 1.2),
+                        overflow: TextOverflow.ellipsis),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                Expanded(
-                  flex: 3,
-                  child: FittedBox(
-                    fit: BoxFit.fitWidth,
-                    child: Text(
-                      price,
-                      textAlign: TextAlign.end,
-                      style: const TextStyle(
-                          color: kBodyTextColor,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          fontFamily: kFontFamily,
-                          letterSpacing: 1.2),
-                    ),
+                Text(
+                  price.replaceAllMapped(
+                    RegExp(r'QAR(\d+)'),
+                    (match) => 'QAR ${match.group(1)}',
+                  ),
+                  textAlign: TextAlign.end,
+                  style: const TextStyle(
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: kFontFamily,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 0),
-          //Divider
-          const Divider(
-            color: kCardsColor,
-            thickness: 1,
-          ),
-          const SizedBox(height: 10),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                const Icon(
-                  Icons.location_on_outlined,
-                  color: kHeadingsAndLogosColor,
-                ),
-                const SizedBox(width: 10),
-                Flexible(
-                  fit: FlexFit.loose,
-                  child: Text(
-                    location,
-                    style: const TextStyle(
-                        color: kHeadingsAndLogosColor,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: kFontFamily,
-                        letterSpacing: 1.2),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 20),
         ],
       ),
     ),
