@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/add_creditcard.dart';
 import 'package:nyoko/screens/account/widgets/paypal_connect.dart';
@@ -7,7 +8,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class PaymentsScreen extends StatefulWidget {
-  static const routeName = '/add_payment';
+  static const routeName = 'add_payment';
   const PaymentsScreen({super.key});
 
   @override
@@ -21,14 +22,6 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
       body: Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
         child: SingleChildScrollView(
@@ -42,7 +35,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
               const Text(
                 'Add Your Payment Method',
                 style: TextStyle(
-                  color: kTextColor,
+                  color: ColorConsts.kBodyTextColor,
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   fontFamily: kFontFamily,

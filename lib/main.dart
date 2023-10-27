@@ -4,9 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/backend/bookings.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -40,6 +43,7 @@ import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/chat/chats.dart';
+import 'package:nyoko/screens/chat/messaging.dart';
 import 'package:nyoko/screens/checklist.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
@@ -134,10 +138,10 @@ class MyApp extends StatelessWidget {
       ..animationStyle = EasyLoadingAnimationStyle.scale
       ..indicatorSize = 80.0
       ..radius = 6.0
-      ..progressColor = kSecondaryColor
+      ..progressColor = ColorConsts.kHeadingsAndLogosColor
       ..backgroundColor = Colors.transparent
       ..boxShadow = <BoxShadow>[]
-      ..textColor = kSecondaryColor
+      ..textColor = ColorConsts.kHeadingsAndLogosColor
       ..maskColor = Colors.black.withOpacity(0.5)
       ..userInteractions = false
       ..progressWidth = 20.0
@@ -168,189 +172,314 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => LeaderboardProvider()),
         ChangeNotifierProvider(create: (_) => FileUploadProvider()),
       ],
-      child: MaterialApp(
+      child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.dark,
         title: 'NYOKO',
-        checkerboardRasterCacheImages: true,
+        checkerboardRasterCacheImages: false,
         theme: ThemeData(
           primaryColor: Colors.white,
           colorScheme: ColorScheme.fromSwatch()
-              .copyWith(secondary: kPrimaryColor)
+              .copyWith(secondary: ColorConsts.kCardsColor)
               .copyWith(secondary: Colors.white),
         ),
         darkTheme: ThemeData(
           useMaterial3: false,
           visualDensity: VisualDensity.adaptivePlatformDensity,
-          primaryColor: kPrimaryColor,
+          primaryColor: ColorConsts.kCardsColor,
           cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
             brightness: Brightness.dark,
-            scaffoldBackgroundColor: kPrimaryColor,
-            barBackgroundColor: kPrimaryColor,
+            scaffoldBackgroundColor: ColorConsts.kCardsColor,
+            barBackgroundColor: ColorConsts.kCardsColor,
             applyThemeToAll: true,
-            primaryColor: kPrimaryColor,
-            primaryContrastingColor: kSecondaryColor,
+            primaryColor: ColorConsts.kCardsColor,
+            primaryContrastingColor: ColorConsts.kHeadingsAndLogosColor,
           ),
-          dialogBackgroundColor: kPrimaryColor,
+          dialogBackgroundColor: ColorConsts.kCardsColor,
           timePickerTheme: TimePickerThemeData(
-            backgroundColor: kPrimaryColor,
-            dialHandColor: kPrimaryColor,
-            dialTextColor: kSecondaryColor,
-            entryModeIconColor: kSecondaryColor,
-            hourMinuteTextColor: kAccentColor,
-            dayPeriodTextColor: kAccentColor,
-            hourMinuteColor: kSecondaryColor,
-            dayPeriodColor: kSecondaryColor,
+            backgroundColor: ColorConsts.kCardsColor,
+            dialHandColor: ColorConsts.kCardsColor,
+            dialTextColor: ColorConsts.kHeadingsAndLogosColor,
+            entryModeIconColor: ColorConsts.kHeadingsAndLogosColor,
+            hourMinuteTextColor: ColorConsts.kCardsColor,
+            dayPeriodTextColor: ColorConsts.kCardsColor,
+            hourMinuteColor: ColorConsts.kHeadingsAndLogosColor,
+            dayPeriodColor: ColorConsts.kHeadingsAndLogosColor,
             cancelButtonStyle: ButtonStyle(
-              backgroundColor: MaterialStateProperty.all(kAccentColor),
-              foregroundColor: MaterialStateProperty.all(kPrimaryColor),
+              backgroundColor:
+                  MaterialStateProperty.all(ColorConsts.kCardsColor),
+              foregroundColor:
+                  MaterialStateProperty.all(ColorConsts.kCardsColor),
             ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
-            dialBackgroundColor: kAccentColor,
+            dialBackgroundColor: ColorConsts.kCardsColor,
             dayPeriodBorderSide:
-                const BorderSide(color: kAccentColor, width: 1),
+                const BorderSide(color: ColorConsts.kCardsColor, width: 1),
           ),
           datePickerTheme: DatePickerThemeData(
-            backgroundColor: kPrimaryColor,
-            todayBorder: const BorderSide(color: kPrimaryColor, width: 1),
+            backgroundColor: ColorConsts.kCardsColor,
+            todayBorder:
+                const BorderSide(color: ColorConsts.kCardsColor, width: 1),
             headerBackgroundColor: Colors.black,
-            headerForegroundColor: kSecondaryColor,
+            headerForegroundColor: ColorConsts.kHeadingsAndLogosColor,
             elevation: 20,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
             weekdayStyle: const TextStyle(
-              color: kSecondaryColor,
+              color: ColorConsts.kHeadingsAndLogosColor,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
             headerHeadlineStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
+                .apply(bodyColor: ColorConsts.kTextColor)
                 .titleLarge,
-            headerHelpStyle: const TextStyle(color: kSecondaryColor),
+            headerHelpStyle:
+                const TextStyle(color: ColorConsts.kHeadingsAndLogosColor),
             dayStyle: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
-            todayForegroundColor: MaterialStateProperty.all(kPrimaryColor),
-            todayBackgroundColor: MaterialStateProperty.all(kSecondaryColor),
+            todayForegroundColor:
+                MaterialStateProperty.all(ColorConsts.kCardsColor),
+            todayBackgroundColor:
+                MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
             yearStyle: const TextStyle(
-              color: kSecondaryColor,
+              color: ColorConsts.kHeadingsAndLogosColor,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
-            dayForegroundColor: MaterialStateProperty.all(kSecondaryColor),
+            dayForegroundColor:
+                MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
           ),
           dialogTheme: DialogTheme(
-            backgroundColor: kSecondaryColor,
+            backgroundColor: ColorConsts.kHeadingsAndLogosColor,
             elevation: 10,
             titleTextStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
+                .apply(bodyColor: ColorConsts.kTextColor)
                 .titleLarge,
             contentTextStyle: Theme.of(context)
                 .textTheme
                 .apply(bodyColor: Colors.white)
                 .bodyMedium,
           ),
-          scaffoldBackgroundColor: kBackgroundColor,
-          textTheme: Theme.of(context).textTheme.apply(bodyColor: kTextColor),
+          scaffoldBackgroundColor: ColorConsts.kBackgroundColor,
+          textTheme: Theme.of(context)
+              .textTheme
+              .apply(bodyColor: ColorConsts.kTextColor),
           appBarTheme: AppBarTheme(
-            color: kBackgroundColor,
+            color: ColorConsts.kBackgroundColor,
             elevation: 0,
-            iconTheme: const IconThemeData(color: kTextColor),
+            iconTheme: const IconThemeData(color: ColorConsts.kTextColor),
             systemOverlayStyle: SystemUiOverlayStyle.light,
             toolbarTextStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
+                .apply(bodyColor: ColorConsts.kTextColor)
                 .copyWith(
                     titleLarge: Theme.of(context)
                         .textTheme
                         .titleLarge!
-                        .copyWith(color: kTextColor))
+                        .copyWith(color: ColorConsts.kTextColor))
                 .bodyMedium,
             titleTextStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
+                .apply(bodyColor: ColorConsts.kTextColor)
                 .copyWith(
                     titleLarge: Theme.of(context)
                         .textTheme
                         .titleLarge!
-                        .copyWith(color: kTextColor))
+                        .copyWith(color: ColorConsts.kTextColor))
                 .titleLarge,
           ),
           colorScheme: ColorScheme.fromSwatch()
-              .copyWith(secondary: kPrimaryColor)
+              .copyWith(secondary: ColorConsts.kCardsColor)
               .copyWith(secondary: Colors.white),
         ),
-        home: FutureBuilder(
-          future: storage.ready,
-          builder: (context, snapshot) {
-            if (snapshot.data == null) {
-              return const Scaffold(
-                body: Center(child: SplashScreen()),
-              );
-            } else {
-              return const BottomBarNew();
-            }
-          },
-        ),
-        routes: {
-          BottomBarNew.routeName: (context) => const BottomBarNew(),
-          SplashScreen.routeName: (context) => const SplashScreen(),
-          HomeScreen.routeName: (context) => const HomeScreen(),
-          LoginScreen.routeName: (context) => const LoginScreen(),
-          SettingsScreen.routeName: (context) => const SettingsScreen(),
-          SignUpScreen.routeName: (context) => const SignUpScreen(),
-          ForgotPassScreen.routeName: (context) => const ForgotPassScreen(),
-          // ignore: equal_keys_in_map
-          SettingsScreen.routeName: (context) => const SettingsScreen(),
-          ProfileScreen.routeName: (context) => ProfileScreen(),
-          AccountScreen.routeName: (context) => const AccountScreen(),
-          ContactUs.routeName: (context) => const ContactUs(),
-          FeedBackScreen.routeName: (context) => const FeedBackScreen(),
-          InviteScreen.routeName: (context) => const InviteScreen(),
-          DashboardScreen.routeName: (context) => const DashboardScreen(),
-          PackagesScreen.routeName: (context) => const PackagesScreen(),
-          PhotoshootScreen.routeName: (context) => const PhotoshootScreen(),
-          NotificationsScreen.routeName: (context) => NotificationsScreen(),
-          ChangeCurrency.routeName: (context) => const ChangeCurrency(),
-          ChangeUsername.routeName: (context) => const ChangeUsername(),
-          ChangePassword.routeName: (context) => const ChangePassword(),
-          ChangeEmail.routeName: (context) => const ChangeEmail(),
-          PaymentsScreen.routeName: (context) => const PaymentsScreen(),
-          RevenueScreen.routeName: (context) => const RevenueScreen(),
-          StorageScreen.routeName: (context) => const StorageScreen(),
-          DeleteAccount.routeName: (context) => const DeleteAccount(),
-          PhotographerProfile.routeName: (context) => PhotographerProfile(
-              id: ModalRoute.of(context)!.settings.arguments as int),
-          SearcedScreen.routeName: (context) => SearcedScreen(
-              ModalRoute.of(context)!.settings.arguments as String),
-          ExploreScreen.routeName: (context) => const ExploreScreen(),
-          CreatePkgWidget.routeName: (context) => const CreatePkgWidget(),
-          BookMarkedUserScreen.routeName: (context) =>
-              const BookMarkedUserScreen(),
-          FoldersScreen.routeName: (context) => const FoldersScreen(),
-          FilesScreen.routeName: (context) => FilesScreen(
-                folderName:
-                    ModalRoute.of(context)!.settings.arguments as String,
+        routerConfig: GoRouter(routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, __) => FutureBuilder(
+              future: storage.ready,
+              builder: (context, snapshot) {
+                if (snapshot.data == null) {
+                  return const Scaffold(
+                    body: Center(child: SplashScreen()),
+                  );
+                } else {
+                  return const BottomBarNew();
+                }
+              },
+            ),
+            routes: [
+              GoRoute(
+                path: BottomBarNew.routeName,
+                builder: (_, __) => const BottomBarNew(),
               ),
-          ViewPictureScreen.routeName: (context) => ViewPictureScreen(
-                url: ModalRoute.of(context)!.settings.arguments as String,
+              GoRoute(
+                path: SplashScreen.routeName,
+                builder: (context, __) => const SplashScreen(),
               ),
-          PhotoshootDetailsScreen.routeName: (context) =>
-              PhotoshootDetailsScreen(
-                bookingId: ModalRoute.of(context)!.settings.arguments as int,
-              ),
-          BecomePhotographerScreen.routeName: (context) =>
-              const BecomePhotographerScreen(),
-          CalanderScreen.routeName: (context) => const CalanderScreen(),
-          ChecklistScreen.routeName: (context) => const ChecklistScreen(),
-        },
+              GoRoute(
+                  path: HomeScreen.routeName, builder: (_, __) => HomeScreen()),
+              GoRoute(
+                  path: LoginScreen.routeName,
+                  builder: (_, __) => const LoginScreen()),
+              GoRoute(
+                  path: MessagingScreen.routeName,
+                  builder: (_, __) {
+                    if (__.pathParameters['id'] != null) {
+                      return MessagingScreen(
+                        id: int.parse(__.pathParameters['id']!),
+                        chatId: int.parse(__.pathParameters['chatId']!),
+                        name: null,
+                        avatar: null,
+                      );
+                    } else {
+                      return NotificationsScreen();
+                    }
+                  }),
+
+              GoRoute(
+                  path: SettingsScreen.routeName,
+                  builder: (_, __) => SettingsScreen(
+                      isPhotographer: Provider.of<ProfileP>(context)
+                          .isVerifiedPhotographer(),
+                      isAbleToRequest:
+                          Provider.of<ProfileP>(context).ableToRequest,
+                      isLogedIn: Provider.of<Authentication>(context).isAuth)),
+
+              GoRoute(
+                  path: SignUpScreen.routeName,
+                  builder: (_, __) => const SignUpScreen()),
+              GoRoute(
+                  path: ForgotPassScreen.routeName,
+                  builder: (_, __) => const ForgotPassScreen()),
+              // ignore: equal_keys_in_map
+              GoRoute(
+                  path: SettingsScreen.routeName,
+                  builder: (_, __) => SettingsScreen(
+                      isPhotographer: Provider.of<ProfileP>(context)
+                          .isVerifiedPhotographer(),
+                      isAbleToRequest:
+                          Provider.of<ProfileP>(context).ableToRequest,
+                      isLogedIn: Provider.of<Authentication>(context).isAuth)),
+
+              GoRoute(
+                  path: ProfileScreen.routeName,
+                  builder: (_, __) => ProfileScreen()),
+              GoRoute(
+                  path: AccountScreen.routeName,
+                  builder: (_, __) => const AccountScreen()),
+              GoRoute(
+                  path: ContactUs.routeName,
+                  builder: (_, __) => const ContactUs()),
+              GoRoute(
+                  path: FeedBackScreen.routeName,
+                  builder: (_, __) => const FeedBackScreen()),
+              GoRoute(
+                  path: InviteScreen.routeName,
+                  builder: (_, __) => const InviteScreen()),
+              GoRoute(
+                  path: DashboardScreen.routeName,
+                  builder: (_, __) => const DashboardScreen()),
+              GoRoute(
+                  path: PackagesScreen.routeName,
+                  builder: (_, __) => const PackagesScreen()),
+              GoRoute(
+                  path: PhotoshootScreen.routeName,
+                  builder: (_, __) => const PhotoshootScreen()),
+              GoRoute(
+                  path: NotificationsScreen.routeName,
+                  builder: (_, __) => NotificationsScreen()),
+              GoRoute(
+                  path: ChangeCurrency.routeName,
+                  builder: (_, __) => const ChangeCurrency()),
+              GoRoute(
+                  path: ChangeUsername.routeName,
+                  builder: (_, __) => const ChangeUsername()),
+              GoRoute(
+                  path: ChangePassword.routeName,
+                  builder: (_, __) => const ChangePassword()),
+              GoRoute(
+                  path: ChangeEmail.routeName,
+                  builder: (_, __) => const ChangeEmail()),
+              GoRoute(
+                  path: PaymentsScreen.routeName,
+                  builder: (_, __) => const PaymentsScreen()),
+              GoRoute(
+                  path: RevenueScreen.routeName,
+                  builder: (_, __) => const RevenueScreen()),
+              GoRoute(
+                  path: StorageScreen.routeName,
+                  builder: (_, __) => const StorageScreen()),
+              GoRoute(
+                  path: DeleteAccount.routeName,
+                  builder: (_, __) => const DeleteAccount()),
+              GoRoute(
+                  path: PhotographerProfile.routeName,
+                  builder: (_, __) => PhotographerProfile(
+                      id: ModalRoute.of(context)!.settings.arguments as int)),
+              GoRoute(
+                  path: SearcedScreen.routeName,
+                  builder: (_, __) => SearcedScreen(
+                      ModalRoute.of(context)!.settings.arguments as String)),
+              GoRoute(
+                  path: ExploreScreen.routeName,
+                  builder: (_, __) => const ExploreScreen()),
+              GoRoute(
+                  path: CreatePkgWidget.routeName,
+                  builder: (_, __) => const CreatePkgWidget()),
+              GoRoute(
+                  path: BookMarkedUserScreen.routeName,
+                  builder: (_, __) => const BookMarkedUserScreen()),
+              GoRoute(
+                  path: FoldersScreen.routeName,
+                  builder: (_, __) => const FoldersScreen()),
+              GoRoute(
+                  path: FilesScreen.routeName,
+                  builder: (_, __) => FilesScreen(
+                        folderName: ModalRoute.of(context)!.settings.arguments
+                            as String,
+                      )),
+              GoRoute(
+                  path: ViewPictureScreen.routeName,
+                  builder: (_, __) => ViewPictureScreen(
+                        url: ModalRoute.of(context)!.settings.arguments
+                            as String,
+                      )),
+              GoRoute(
+                  path: PhotoshootDetailsScreen.routeName,
+                  builder: (_, __) {
+                    if (__.pathParameters['id'] != null) {
+                      return PhotoshootDetailsScreen(
+                        booking: null,
+                        bookingId: int.parse(__.pathParameters['id']!),
+                      );
+                    } else {
+                      return PhotoshootDetailsScreen(
+                        booking: null,
+                        bookingId:
+                            ModalRoute.of(context)!.settings.arguments as int,
+                      );
+                    }
+                  }),
+              GoRoute(
+                  path: BecomePhotographerScreen.routeName,
+                  builder: (_, __) => const BecomePhotographerScreen()),
+              GoRoute(
+                  path: CalanderScreen.routeName,
+                  builder: (_, __) => const CalanderScreen()),
+              GoRoute(
+                  path: ChecklistScreen.routeName,
+                  builder: (_, __) => const ChecklistScreen()),
+            ],
+          )
+        ]),
         builder: EasyLoading.init(),
       ),
     );

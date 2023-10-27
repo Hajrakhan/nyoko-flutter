@@ -9,35 +9,47 @@ import 'package:nyoko/Utils/api.dart';
 class Portfolio {
   //get the portfolio
   static Future<List<PortfolioModel>> getPortfolio() async {
-    final response =
-        await ApiWrapper.get('/user/portfolio/', isauthenticated: true);
-    if (response.statusCode == 200) {
-      final data = json.decode(utf8.decode(response.bodyBytes));
-      final List<PortfolioModel> portfolio = [];
-      for (var i = 0; i < data.length; i++) {
-        portfolio.add(PortfolioModel.fromMap(data[i]));
+    try {
+      final response =
+          await ApiWrapper.get('/user/portfolio/', isauthenticated: true);
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        final List<PortfolioModel> portfolio = [];
+        for (var i = 0; i < data.length; i++) {
+          portfolio.add(PortfolioModel.fromMap(data[i]));
+        }
+        return portfolio;
       }
-      return portfolio;
+      return [];
+    } catch (e, s) {
+      throw Exception(e);
     }
-    return [];
   }
 
   //delete the portfolio
   static Future<int> deletePortfolio(int id) async {
-    var response = await ApiWrapper.delete('/user/portfolio/?id=$id',
-        isauthenticated: true);
-    return response.statusCode;
+    try {
+      var response = await ApiWrapper.delete('/user/portfolio/?id=$id',
+          isauthenticated: true);
+      return response.statusCode;
+    } catch (e, s) {
+      throw Exception(e);
+    }
   }
 
-  static Future<StreamedResponse> addPortfolio(XFile pf) async {
-    final response = await ApiWrapper.multipart(
-      '/user/portfolio/',
-      isauthenticated: true,
-      body: {
-        'file': pf.path,
-      },
-    );
-    debugPrint(response.reasonPhrase.toString());
-    return response;
+  static Future<StreamedResponse> addPortfolio(String? path) async {
+    try {
+      final response = await ApiWrapper.multipart(
+        '/user/portfolio/',
+        isauthenticated: true,
+        body: {
+          'file': path,
+        },
+      );
+      debugPrint(response.reasonPhrase.toString());
+      return response;
+    } catch (e, s) {
+      throw Exception(e);
+    }
   }
 }

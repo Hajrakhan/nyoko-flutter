@@ -4,6 +4,8 @@ import 'package:nyoko/models/bookings.dart';
 
 class BookingP with ChangeNotifier {
   List<BookingModel> _bookings = [];
+  BookingModel? booking;
+
   //pending bookings
   List<BookingModel> _pendingBookings = [];
   //upcoming bookings
@@ -180,6 +182,14 @@ class BookingP with ChangeNotifier {
   Future<void> getBookingsBe() async {
     await Bookings().getBookings().then((value) => {
           bookings = value,
+        });
+
+    notifyListeners();
+  }
+
+  Future<void> getBookingByIdBe(id) async {
+    await Bookings().getBookingById(id)!.then((value) => {
+          booking = value,
         });
 
     notifyListeners();

@@ -2,8 +2,12 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
@@ -12,7 +16,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class ChangeUsername extends StatefulWidget {
-  static const routeName = '/change_username';
+  static const routeName = 'change_username';
   const ChangeUsername({super.key});
 
   @override
@@ -31,17 +35,12 @@ class _ChangeUsernameState extends State<ChangeUsername> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isLoading = false;
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'Update Username',
-          logedIn: false,
-        ),
-      ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.only(
+              top: AlignmentConstants.topPadding,
+              left: AlignmentConstants.horizontalPadding,
+              right: AlignmentConstants.horizontalPadding),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,11 +48,11 @@ class _ChangeUsernameState extends State<ChangeUsername> {
               headingCommon('Update Username'),
               const SizedBox(height: 20),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                padding: EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                 decoration: BoxDecoration(
-                  color: kCommonContainerColor,
-                  borderRadius: BorderRadius.circular(10),
+                  color: ColorConsts.kCommonContainerColor,
+                  borderRadius:
+                      BorderRadius.circular(AlignmentConstants.borderRadius),
                 ),
                 child: Column(
                   children: [
@@ -64,8 +63,8 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                         if (snapshot.hasData) {
                           return Text(
                             'Current Username: ${snapshot.data!.username}',
-                            style: const TextStyle(
-                              color: kTextColor,
+                            style: TextStyle(
+                              color: ColorConsts.kBodyTextColor,
                               fontSize: 16,
                             ),
                           );
@@ -73,7 +72,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                           return const Text(
                             'Current Username: ',
                             style: TextStyle(
-                              color: kTextColor,
+                              color: ColorConsts.kBodyTextColor,
                               fontSize: 16,
                             ),
                           );
@@ -100,7 +99,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                             showPassword
                                 ? Icons.visibility
                                 : Icons.visibility_off,
-                            color: kSecondaryColor,
+                            color: ColorConsts.kHeadingsAndLogosColor,
                           ),
                           onPressed: () {
                             setState(() {

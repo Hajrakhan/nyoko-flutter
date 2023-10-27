@@ -9,23 +9,6 @@
       <change beforePath="$PROJECT_DIR$/.idea/libraries/Dart_SDK.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Dart_SDK.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/android/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android/app/src/main/AndroidManifest.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/android/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/backend/bookings.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/backend/bookings.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/main.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/main.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/providers/packagesp.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/providers/packagesp.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/account/change_currency.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/account/change_currency.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/account/delete_account.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/account/delete_account.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/bookings/photographer.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/bookings/photographer.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/bookings/widgets/picturecarasul.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/bookings/widgets/picturecarasul.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/bookings/widgets/searchedusr.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/bookings/widgets/searchedusr.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/bookings/widgets/timerangepick.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/bookings/widgets/timerangepick.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/packages/create.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/packages/create.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/packages/edit.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/packages/edit.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/packages/view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/packages/view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/settings/account.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/settings/account.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/widgets/dashboard/top_grid.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/widgets/dashboard/top_grid.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/nyoko.iml" beforeDir="false" afterPath="$PROJECT_DIR$/nyoko.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pubspec.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,10 +36,11 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.cidr.known.project.marker": "true",
     "cidr.known.project.marker": "true",
     "dart.analysis.tool.window.visible": "false",
-    "last_opened_file_path": "/Users/saifullahsaeed/Desktop/job/nyoko/nyoko-flutter",
+    "last_opened_file_path": "/Users/apple/Documents/FlutterDev/projects/nyoko-flutter-main/nyoko-flutter",
     "show.migrate.to.gradle.popup": "false"
   }
 }]]></component>

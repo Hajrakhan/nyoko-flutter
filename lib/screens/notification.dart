@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/common.dart';
 import 'package:badges/badges.dart' as badges;
@@ -47,19 +49,21 @@ class _NotificationTileState extends State<NotificationTile> {
         }
       },
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        padding: const EdgeInsets.all(10),
+        margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
+        padding: EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: widget.notification.read == true ? Colors.black : kAccentColor,
-          borderRadius: BorderRadius.circular(10),
+          color: widget.notification.read == true
+              ? Colors.black
+              : ColorConsts.kCardsColor,
+          borderRadius: BorderRadius.circular(7),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 30,
-              height: 30,
+              width: 20,
+              height: 20,
               decoration: BoxDecoration(
                 color: widget.notification.read == true
                     ? Colors.white
@@ -71,10 +75,12 @@ class _NotificationTileState extends State<NotificationTile> {
                 child: widget.notification.read == false
                     ? const Icon(
                         Icons.notifications,
+                        size: 15,
                         color: Colors.white,
                       )
                     : const Icon(
                         Icons.notifications,
+                        size: 15,
                         color: Colors.black,
                       ),
               ),
@@ -126,7 +132,7 @@ class _NotificationTileState extends State<NotificationTile> {
                       //     child: Text(
                       //       readMore ? 'Read less' : 'Read more',
                       //       style: const TextStyle(
-                      //         color: Colors.white,
+                      //         color:Colors.white,
                       //         fontSize: 12,
                       //       ),
                       //     ),

@@ -62,9 +62,11 @@ class FileUploadProvider with ChangeNotifier {
 
   //remove a file from uploading files
   void removeFileUploading(int bookingId, XFile file) {
+    print(_jobs.firstWhere((element) => element.bookingId == bookingId));
     _jobs
         .firstWhere((element) => element.bookingId == bookingId)
         .removeFileUploading();
+    print(_jobs.firstWhere((element) => element.bookingId == bookingId));
     notifyListeners();
   }
 
@@ -145,6 +147,7 @@ class FileUploadProvider with ChangeNotifier {
         List.from(job.pendingFiles); // Create a copy of the list
     try {
       // Loop through the files and upload them
+      PhotoVaultP photoVaultP = PhotoVaultP();
       for (XFile file in pendingFiles) {
         // Upload the file
         // Add the file to uploading files
@@ -161,14 +164,17 @@ class FileUploadProvider with ChangeNotifier {
           addFileFailed(bookingId, file);
         }
         // Remove the file from uploading files
-        removeFileUploading(bookingId, file);
+        // removeFileUploading(bookingId, file);
+        setUploadingStatus(bookingId, false);
+
+        photoVaultP.getDeliverables();
         // Send a notification for the upload progress
       }
       // Unqueue the job
       unqueueJob(bookingId);
       //can i call anothrt provider from here
       //call photovault provider and refresh the files
-      PhotoVaultP photoVaultP = PhotoVaultP();
+
       photoVaultP.getDeliverables();
       // Send a notification for the upload progress
     } catch (e) {

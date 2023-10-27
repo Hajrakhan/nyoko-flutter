@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 
 class PackageDetails extends StatelessWidget {
@@ -22,7 +24,7 @@ class PackageDetails extends StatelessWidget {
                 //show image in full screen using hero animation in a dialog
                 showDialog(
                     context: context,
-                    barrierColor: kBackgroundColor,
+                    barrierColor: ColorConsts.kBackgroundColor,
                     builder: (BuildContext context) {
                       return Dialog(
                         elevation: 50,
@@ -57,7 +59,7 @@ class PackageDetails extends StatelessWidget {
                                 },
                                 icon: const Icon(
                                   Icons.close,
-                                  color: kTextColor,
+                                  color: ColorConsts.kBodyTextColor,
                                 ),
                               ),
                             ),
@@ -94,7 +96,7 @@ class PackageDetails extends StatelessWidget {
                 style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
-                    color: kTextColor),
+                    color: ColorConsts.kBodyTextColor),
               ),
             ),
             //category and price
@@ -108,21 +110,21 @@ class PackageDetails extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: kTextColor),
+                        color: ColorConsts.kBodyTextColor),
                   ),
                   Text(
                     bookingItem.price ?? '',
                     style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: kTextColor),
+                        color: ColorConsts.kBodyTextColor),
                   ),
                 ],
               ),
             ),
             //devider
             const Divider(
-              color: kAccentColor,
+              color: ColorConsts.kCardsColor,
               thickness: 1,
             ),
             //description
@@ -135,17 +137,17 @@ class PackageDetails extends StatelessWidget {
                   p: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w400,
-                      color: kTextColor),
+                      color: ColorConsts.kBodyTextColor),
                   strong: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: kTextColor),
+                      color: ColorConsts.kBodyTextColor),
                 ),
               ),
             ),
             //devider
             const Divider(
-              color: kAccentColor,
+              color: ColorConsts.kCardsColor,
               thickness: 1,
             ),
             //package details eg number of photos, duration etc
@@ -156,12 +158,12 @@ class PackageDetails extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
-                    color: kTextColor),
+                    color: ColorConsts.kBodyTextColor),
               ),
             ),
             //devider
             const Divider(
-              color: kAccentColor,
+              color: ColorConsts.kCardsColor,
               thickness: 1,
             ),
             //package details eg number of photos, duration etc in bullet points
@@ -174,11 +176,11 @@ class PackageDetails extends StatelessWidget {
                   p: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w400,
-                      color: kTextColor),
+                      color: ColorConsts.kBodyTextColor),
                   strong: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: kTextColor),
+                      color: ColorConsts.kBodyTextColor),
                 ),
               ),
             ),
@@ -191,11 +193,11 @@ class PackageDetails extends StatelessWidget {
                   p: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w400,
-                      color: kTextColor),
+                      color: ColorConsts.kBodyTextColor),
                   strong: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: kTextColor),
+                      color: ColorConsts.kBodyTextColor),
                 ),
               ),
             ),
@@ -212,7 +214,7 @@ class PackageDetails extends StatelessWidget {
             },
             icon: const Icon(
               Icons.close,
-              color: kTextColor,
+              color: ColorConsts.kBodyTextColor,
             ),
           ),
         ),

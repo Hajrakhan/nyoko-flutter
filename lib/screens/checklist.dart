@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/packages/create.dart';
@@ -11,7 +12,7 @@ import 'package:provider/provider.dart';
 import 'package:pie_chart/pie_chart.dart';
 
 class ChecklistScreen extends StatefulWidget {
-  static const routeName = '/checklist';
+  static const routeName = 'checklist';
 
   const ChecklistScreen({super.key});
 
@@ -25,15 +26,15 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
+      // appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
       body: Consumer<UserP>(builder: (context, UserP user, child) {
         return FutureBuilder(
             future: user.getChecklist(),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(
+                return Center(
                     child: SpinKitDoubleBounce(
-                  color: kSecondaryColor,
+                  color: ColorConsts.kHeadingsAndLogosColor,
                   size: 50.0,
                 ));
               }
@@ -53,7 +54,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                         Text(
                           'Checklist',
                           style: TextStyle(
-                              color: kSecondaryColor,
+                              color: ColorConsts.kHeadingsAndLogosColor,
                               fontFamily: kFontFamily,
                               fontWeight: FontWeight.w600,
                               fontSize: 20),
@@ -104,7 +105,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     const Text(
                       'Profile Completion Steps',
                       style: TextStyle(
-                          color: kSecondaryColor,
+                          color: ColorConsts.kHeadingsAndLogosColor,
                           fontFamily: kFontFamily,
                           fontWeight: FontWeight.w600,
                           fontSize: 20),
@@ -119,7 +120,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                            color: kPrimaryColor,
+                            color: ColorConsts.kCardsColor,
                             borderRadius: BorderRadius.circular(6)),
                         child: Row(
                           children: [
@@ -134,14 +135,14 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                                   )
                                 : const Icon(
                                     Icons.circle_outlined,
-                                    color: kSecondaryColor,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
                                     size: 30,
                                   ),
                             const SizedBox(width: 5),
                             const Text(
                               'Profile Updated',
                               style: TextStyle(
-                                  color: kSecondaryColor,
+                                  color: ColorConsts.kHeadingsAndLogosColor,
                                   fontFamily: kFontFamily,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 20),
@@ -156,7 +157,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
                     const Icon(
                       Icons.arrow_downward,
-                      color: kSecondaryColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       size: 20,
                     ),
                     const SizedBox(
@@ -170,7 +171,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                            color: kPrimaryColor,
+                            color: ColorConsts.kCardsColor,
                             borderRadius: BorderRadius.circular(6)),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
@@ -186,7 +187,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                                   )
                                 : const Icon(
                                     Icons.circle_outlined,
-                                    color: kSecondaryColor,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
                                     size: 30,
                                   ),
                             const SizedBox(
@@ -195,7 +196,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                             const Text(
                               'Portfolio Uploaded',
                               style: TextStyle(
-                                  color: kSecondaryColor,
+                                  color: ColorConsts.kHeadingsAndLogosColor,
                                   fontFamily: kFontFamily,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 20),
@@ -210,7 +211,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     ),
                     const Icon(
                       Icons.arrow_downward,
-                      color: kSecondaryColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       size: 20,
                     ),
                     const SizedBox(
@@ -224,7 +225,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                            color: kPrimaryColor,
+                            color: ColorConsts.kCardsColor,
                             borderRadius: BorderRadius.circular(6)),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
@@ -240,7 +241,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                                   )
                                 : const Icon(
                                     Icons.circle_outlined,
-                                    color: kSecondaryColor,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
                                     size: 30,
                                   ),
                             const SizedBox(
@@ -249,7 +250,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                             const Text(
                               'At least 1 package Uploaded',
                               style: TextStyle(
-                                  color: kSecondaryColor,
+                                  color: ColorConsts.kHeadingsAndLogosColor,
                                   fontFamily: kFontFamily,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 20),

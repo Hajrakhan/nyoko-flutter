@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/signup.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
@@ -20,7 +20,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class SignUpScreen extends StatefulWidget {
-  static const routeName = '/signup';
+  static const routeName = 'signup';
   const SignUpScreen({super.key});
 
   @override
@@ -89,10 +89,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   const SizedBox(
                     height: 50,
                   ),
-                  TopBar(
-                    title: 'NYOKO',
-                    logedIn: false,
-                  ),
+
                   const SizedBox(
                     height: 50,
                   ),

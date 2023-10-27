@@ -1,8 +1,12 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:localstorage/localstorage.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/status.dart' as status;
 
@@ -15,11 +19,11 @@ class ApiWrapper {
     if (isauthenticated) {
       final LocalStorage storage = LocalStorage('nyoko');
       final token = storage.getItem('token');
-      print(token);
       headers = {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token'
       };
+      print(token);
     } else {
       headers = {
         'Content-Type': 'application/json',
@@ -204,13 +208,15 @@ class ApiWrapper {
     var request =
         http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
     //cover photo
-    if (body['cover_image'] != null) {
+    if (body['cover_image'] != null &&
+        !body['cover_image'].startsWith('http')) {
       request.files.add(await http.MultipartFile.fromPath(
           'cover_image', body['cover_image']));
+      body.remove('cover_image');
     }
     //_InternalLinkedHashMap<String, dynamic> convert body to it
     //remove cover photo from body
-    body.remove('cover_image');
+    // body.remove('cover_image');
     //remove bracket from location_ids
     body['location_ids'] =
         body['location_ids'].toString().replaceAll('[', '').replaceAll(']', '');

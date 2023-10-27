@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/Common/restart.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
@@ -21,8 +23,16 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class SettingsScreen extends StatefulWidget {
-  static const routeName = '/settings';
-  const SettingsScreen({super.key});
+  static const routeName = 'settings';
+  bool? isLogedIn;
+  bool? isPhotographer;
+
+  bool? isAbleToRequest;
+  SettingsScreen(
+      {super.key,
+      required this.isAbleToRequest,
+      required this.isLogedIn,
+      required this.isPhotographer});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -33,35 +43,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool isSwitching = false;
   @override
   Widget build(BuildContext context) {
-    bool isLogedIn = Provider.of<Authentication>(context).isAuth;
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
-    bool isAbleToRequest = Provider.of<ProfileP>(context).ableToRequest;
     return isSwitching
         ? const Scaffold(
             body: Center(
               child: SpinKitFadingCircle(
-                color: kAccentColor,
+                color: ColorConsts.kCardsColor,
                 size: 50.0,
               ),
             ),
           )
         : Scaffold(
-            appBar: AppBar(
-              backgroundColor: kBackgroundColor,
-              elevation: 0,
-              title: TopBar(
-                title: 'NYOKO',
-                logedIn: false,
-              ),
-            ),
             body: Container(
-              color: kBackgroundColor,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              color: ColorConsts.kBackgroundColor,
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AlignmentConstants.horizontalPadding,
+                  vertical: AlignmentConstants.topPadding),
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    isLogedIn && isAbleToRequest
+                    widget.isLogedIn! && widget.isAbleToRequest!
                         ? settingTile(
                             title: 'Become a Photographer',
                             icon: const Icon(
@@ -86,8 +86,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             },
                           )
                         : const SizedBox(),
-                    isLogedIn
-                        ? isAbleToRequest == false
+                    widget.isLogedIn!
+                        ? widget.isAbleToRequest == false
                             ? settingTile(
                                 title: 'Switch Account',
                                 icon: const Icon(
@@ -107,12 +107,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               )
                             : const SizedBox()
                         : const SizedBox(),
-                    if (isLogedIn)
+                    if (widget.isLogedIn!)
                       const Divider(
                         color: Colors.white,
                         thickness: 1,
                       ),
-                    isLogedIn
+                    widget.isLogedIn!
                         ? settingTile(
                             title: 'Profile',
                             icon: const Icon(
@@ -141,7 +141,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   withNavBar: true);
                             },
                           ),
-                    isLogedIn
+                    widget.isLogedIn!
                         ? settingTile(
                             title: 'Account',
                             icon:
@@ -164,7 +164,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   withNavBar: true);
                             },
                           ),
-                    isLogedIn && !isPhotographer
+                    widget.isLogedIn! && !widget.isPhotographer!
                         ? settingTile(
                             title: 'Saved Photographers',
                             icon: const Icon(
@@ -215,7 +215,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       color: Colors.white,
                       thickness: 1,
                     ),
-                    isLogedIn
+                    widget.isLogedIn!
                         ? settingTile(
                             title: 'Logout',
                             icon: const Icon(Icons.logout_outlined,

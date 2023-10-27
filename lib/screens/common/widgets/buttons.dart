@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 
 Widget submitBtnCommon({
   required String text,
@@ -13,7 +14,7 @@ Widget submitBtnCommon({
       ),
       backgroundColor: Colors.black,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(25),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
       ),
     ),
     child: Text(
@@ -40,7 +41,7 @@ Widget cancelBtnCommon({
       ),
       backgroundColor: Colors.transparent,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(25),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         side: const BorderSide(color: Colors.white),
       ),
     ),

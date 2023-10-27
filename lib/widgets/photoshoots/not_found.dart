@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget noRequestFound(int index) {
   //text for no request found according to index
@@ -32,7 +33,7 @@ Widget noRequestFound(int index) {
       children: [
         Icon(
           Icons.sentiment_dissatisfied,
-          color: kSecondaryColor,
+          color: ColorConsts.kHeadingsAndLogosColor,
           size: 50,
         ),
         SizedBox(
@@ -40,7 +41,7 @@ Widget noRequestFound(int index) {
         ),
         Text('No request found!',
             style: TextStyle(
-                color: kSecondaryColor,
+                color: ColorConsts.kHeadingsAndLogosColor,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w600,
                 fontSize: 18)),
@@ -50,7 +51,7 @@ Widget noRequestFound(int index) {
         Text('${text}',
             textAlign: TextAlign.center,
             style: TextStyle(
-                color: kAccentColor,
+                color: ColorConsts.kCardsColor,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w400,
                 fontSize: 14)),

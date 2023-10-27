@@ -1,7 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -38,7 +39,7 @@ Widget imageSliderPP(
                       //show image in full screen using hero animation in a dialog
                       showDialog(
                           context: context,
-                          barrierColor: kBackgroundColor,
+                          barrierColor: ColorConsts.kBackgroundColor,
                           builder: (BuildContext context) {
                             return Dialog(
                               elevation: 50,
@@ -75,7 +76,7 @@ Widget imageSliderPP(
                                       },
                                       icon: const Icon(
                                         Icons.close,
-                                        color: kTextColor,
+                                        color: ColorConsts.kBodyTextColor,
                                       ),
                                     ),
                                   ),

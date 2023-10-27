@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget inputFeildSettings({
   required String hintText,
@@ -23,33 +25,33 @@ Widget inputFeildSettings({
     validator: (value) => validator(value!),
     autofocus: false,
     enableSuggestions: true,
-    cursorColor: kSecondaryColor,
+    cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
     style: kInputFieldTextStyle,
     decoration: InputDecoration(
       //background color of the text field
-      fillColor: kInputFieldColor,
+      fillColor: ColorConsts.kInputFieldColor,
       suffixIcon: suffixIcon,
       filled: true,
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
       hintText: hintText,
       errorText: errorText,
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
           color: Colors.red,
         ),
       ),
       hintStyle: kInputFieldTextStyle,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
     ),

@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class BookMarkedUserScreen extends StatefulWidget {
-  static const String routeName = '/bookmarkeduser';
+  static const String routeName = 'bookmarkeduser';
   const BookMarkedUserScreen({super.key});
 
   @override
@@ -18,7 +18,6 @@ class _BookMarkedUserScreenState extends State<BookMarkedUserScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: TopBar(title: 'NYOKO', logedIn: true)),
       body: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(

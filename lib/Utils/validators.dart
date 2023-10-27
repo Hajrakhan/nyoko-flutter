@@ -2,6 +2,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class Validators {
   static String? validateEmail(String? value) {
+    print(value);
     if (value!.isEmpty || value == '') {
       return 'Please enter your email';
     }

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:nyoko/consts.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/contactus.dart';
 import 'package:nyoko/providers/common_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -16,7 +19,7 @@ import 'package:provider/provider.dart';
 import '../../Utils/validators.dart';
 
 class ContactUs extends StatefulWidget {
-  static const routeName = '/contactUs';
+  static const routeName = 'contactUs';
   const ContactUs({super.key});
 
   @override
@@ -47,17 +50,12 @@ class _ContactUsState extends State<ContactUs> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.only(
+              top: AlignmentConstants.topPadding,
+              left: AlignmentConstants.horizontalPadding,
+              right: AlignmentConstants.horizontalPadding),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,9 +64,9 @@ class _ContactUsState extends State<ContactUs> {
               const SizedBox(height: 20),
               Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                    const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                 decoration: BoxDecoration(
-                  color: kCommonContainerColor,
+                  color: ColorConsts.kCommonContainerColor,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Form(
@@ -142,11 +140,11 @@ class _ContactUsState extends State<ContactUs> {
                                     //     _detailsController.text.isEmpty) {
                                     //   ScaffoldMessenger.of(context).showSnackBar(
                                     //     const SnackBar(
-                                    //       backgroundColor: kSecondaryColor,
+                                    //       backgroundColor:ColorConsts.kHeadingsAndLogosColor,
                                     //       content: Text(
                                     //           'Please fill all the fields',
                                     //           style:
-                                    //               TextStyle(color: Colors.black)),
+                                    //               TextStyle(color:Colors.black)),
                                     //     ),
                                     //   );
                                     // }
@@ -178,7 +176,7 @@ class _ContactUsState extends State<ContactUs> {
                                                                   button:
                                                                       'Home',
                                                                   route:
-                                                                      const HomeScreen()),
+                                                                      HomeScreen()),
                                                             )))
                                               });
                                     }

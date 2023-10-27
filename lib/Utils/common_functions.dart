@@ -9,4 +9,16 @@ class CommonFunctions {
 
     return formattedTime;
   }
+
+  static String formatPrice(String input) {
+    final match = RegExp(r'([A-Za-z]+)(\d+)').firstMatch(input);
+
+    if (match != null) {
+      final currency = match.group(1);
+      final amount = match.group(2);
+      return '$currency $amount';
+    }
+
+    return input; // Return the original string if no match is found
+  }
 }

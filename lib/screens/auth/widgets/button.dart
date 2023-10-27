@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget buttonCustom({
   required String title,
@@ -11,20 +13,18 @@ Widget buttonCustom({
     child: ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: kSecondaryColor,
+        backgroundColor: ColorConsts.kPrimaryButtonColor,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         ),
       ),
       child: Text(
         title,
         style: const TextStyle(
-          fontSize: 18,
-          color: kPrimaryColor,
-          fontWeight: FontWeight.w800,
+          fontSize: 16,
+          color: ColorConsts.kCardsColor,
+          fontWeight: FontWeight.w600,
           fontFamily: kFontFamily,
-          letterSpacing: 1,
-          height: 1.2,
         ),
       ),
     ),

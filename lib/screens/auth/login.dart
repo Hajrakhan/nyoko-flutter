@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Common/restart.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/login.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -22,7 +23,7 @@ import 'package:provider/provider.dart';
 import '../../Utils/validators.dart';
 
 class LoginScreen extends StatefulWidget {
-  static const routeName = '/login';
+  static const routeName = 'login';
   const LoginScreen({super.key});
 
   @override
@@ -68,12 +69,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(
                       height: 150,
                     ),
-                    Text(
+                    const Text(
                       'NYOKO',
                       style: TextStyle(
                         fontSize: 50,
                         fontWeight: FontWeight.w800,
-                        color: kSecondaryColor,
+                        color: ColorConsts.kHeadingsAndLogosColor,
                       ),
                     ),
                     const SizedBox(

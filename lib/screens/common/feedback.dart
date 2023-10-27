@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/common_p.dart';
@@ -18,7 +20,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class FeedBackScreen extends StatefulWidget {
-  static const routeName = '/feedback';
+  static const routeName = 'feedback';
   const FeedBackScreen({super.key});
 
   @override
@@ -61,17 +63,12 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
 
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.only(
+              top: AlignmentConstants.topPadding,
+              left: AlignmentConstants.horizontalPadding,
+              right: AlignmentConstants.horizontalPadding),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,9 +77,9 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
               const SizedBox(height: 20),
               Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                      EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                   decoration: BoxDecoration(
-                    color: kCommonContainerColor,
+                    color: ColorConsts.kCommonContainerColor,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Form(
@@ -147,11 +144,11 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                       //   ScaffoldMessenger.of(context)
                                       //       .showSnackBar(
                                       //     const SnackBar(
-                                      //       backgroundColor: kSecondaryColor,
+                                      //       backgroundColor:ColorConsts.kHeadingsAndLogosColor,
                                       //       content: Text(
                                       //           'Please fill all the fields',
                                       //           style: TextStyle(
-                                      //               color: Colors.black)),
+                                      //               color:Colors.black)),
                                       //     ),
                                       //   );
                                       // } else {
@@ -176,15 +173,22 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                           MaterialPageRoute(
                                                               builder: (context) =>
                                                                   MessageScreen(
-                                                                    args: ScreenArguments(
-                                                                        title:
-                                                                            'Thank you',
-                                                                        message:
-                                                                            'Your message has been sent successfully our team will review it and get back to you as soon as possible',
-                                                                        button:
-                                                                            'Back',
-                                                                        route:
-                                                                            const SettingsScreen()),
+                                                                    args:
+                                                                        ScreenArguments(
+                                                                      title:
+                                                                          'Thank you',
+                                                                      message:
+                                                                          'Your message has been sent successfully our team will review it and get back to you as soon as possible',
+                                                                      button:
+                                                                          'Back',
+                                                                      route: SettingsScreen(
+                                                                          isPhotographer: Provider.of<ProfileP>(context)
+                                                                              .isVerifiedPhotographer(),
+                                                                          isAbleToRequest: Provider.of<ProfileP>(context)
+                                                                              .ableToRequest,
+                                                                          isLogedIn:
+                                                                              Provider.of<Authentication>(context).isAuth),
+                                                                    ),
                                                                   )))
                                                     }
                                                   else
@@ -195,7 +199,8 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                           .showSnackBar(
                                                         SnackBar(
                                                           backgroundColor:
-                                                              kSecondaryColor,
+                                                              ColorConsts
+                                                                  .kHeadingsAndLogosColor,
                                                           content: Text(
                                                               'Something went wrong please try again $value',
                                                               style: const TextStyle(

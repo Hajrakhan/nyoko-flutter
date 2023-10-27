@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ViewPictureScreen extends StatefulWidget {
-  static const routeName = '/viewPictureScreen';
+  static const routeName = 'viewPictureScreen';
   final String url;
   const ViewPictureScreen({super.key, required this.url});
 

@@ -28,10 +28,6 @@ class MessageScreen extends StatelessWidget {
               const SizedBox(
                 height: 60,
               ),
-              TopBar(
-                title: 'NYOKO',
-                logedIn: false,
-              ),
               const SizedBox(
                 height: 50,
               ),

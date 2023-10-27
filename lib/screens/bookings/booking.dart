@@ -1,7 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/providers/bookings.dart';
@@ -44,7 +46,6 @@ class _BookingScreenState extends State<BookingScreen> {
     Future<String> currency = Provider.of<UserP>(context).getCurrency();
 
     return Scaffold(
-      appBar: AppBar(title: TopBar(title: 'NYOKO', logedIn: true)),
       body: isLoading
           ? const Center(
               child: CircularProgressIndicator(
@@ -85,7 +86,7 @@ class _BookingScreenState extends State<BookingScreen> {
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 10, horizontal: 6),
                                       decoration: BoxDecoration(
-                                        color: kPrimaryColor,
+                                        color: ColorConsts.kCardsColor,
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: Row(
@@ -122,7 +123,8 @@ class _BookingScreenState extends State<BookingScreen> {
                                                     const Icon(
                                                       Icons
                                                           .location_on_outlined,
-                                                      color: kSecondaryColor,
+                                                      color: ColorConsts
+                                                          .kHeadingsAndLogosColor,
                                                     ),
                                                     Text(
                                                       '${snapshot.data?.homeLocation}',
@@ -140,7 +142,8 @@ class _BookingScreenState extends State<BookingScreen> {
                                                   children: [
                                                     const Icon(
                                                       Icons.star,
-                                                      color: kSecondaryColor,
+                                                      color: ColorConsts
+                                                          .kHeadingsAndLogosColor,
                                                     ),
                                                     const SizedBox(width: 5),
                                                     Text(
@@ -183,13 +186,15 @@ class _BookingScreenState extends State<BookingScreen> {
                                                 Container(
                                                   width: 200,
                                                   height: 20,
-                                                  color: kPrimaryColor,
+                                                  color:
+                                                      ColorConsts.kCardsColor,
                                                 ),
                                                 const SizedBox(height: 10),
                                                 Container(
                                                   width: 200,
                                                   height: 20,
-                                                  color: kPrimaryColor,
+                                                  color:
+                                                      ColorConsts.kCardsColor,
                                                 ),
                                               ],
                                             ),
@@ -204,7 +209,7 @@ class _BookingScreenState extends State<BookingScreen> {
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
-                                  color: kAccentColor,
+                                  color: ColorConsts.kCardsColor,
                                   width: 2,
                                 ),
                               ),
@@ -222,7 +227,8 @@ class _BookingScreenState extends State<BookingScreen> {
                                           'Start Date: ',
                                           style: TextStyle(
                                             fontFamily: kFontFamily,
-                                            color: kSecondaryColor,
+                                            color: ColorConsts
+                                                .kHeadingsAndLogosColor,
                                             fontWeight: FontWeight.w800,
                                           ),
                                         ),
@@ -232,7 +238,8 @@ class _BookingScreenState extends State<BookingScreen> {
                                               widget.startDate),
                                           style: const TextStyle(
                                             fontFamily: kFontFamily,
-                                            color: kSecondaryColor,
+                                            color: ColorConsts
+                                                .kHeadingsAndLogosColor,
                                             fontWeight: FontWeight.w400,
                                           ),
                                         ),
@@ -242,7 +249,7 @@ class _BookingScreenState extends State<BookingScreen> {
                                     //devide line
                                     Container(
                                       height: 1,
-                                      color: kAccentColor,
+                                      color: ColorConsts.kCardsColor,
                                     ),
                                     const SizedBox(height: 10),
                                     Row(
@@ -262,7 +269,8 @@ class _BookingScreenState extends State<BookingScreen> {
                                               widget.endDate),
                                           style: const TextStyle(
                                             fontFamily: kFontFamily,
-                                            color: kSecondaryColor,
+                                            color: ColorConsts
+                                                .kHeadingsAndLogosColor,
                                             fontWeight: FontWeight.w400,
                                           ),
                                         ),
@@ -272,7 +280,7 @@ class _BookingScreenState extends State<BookingScreen> {
                                     //devide line
                                     Container(
                                       height: 1,
-                                      color: kAccentColor,
+                                      color: ColorConsts.kCardsColor,
                                     ),
                                     const SizedBox(height: 10),
                                     Row(
@@ -293,7 +301,8 @@ class _BookingScreenState extends State<BookingScreen> {
                                             '${widget.packageId.name}',
                                             style: const TextStyle(
                                               fontFamily: kFontFamily,
-                                              color: kSecondaryColor,
+                                              color: ColorConsts
+                                                  .kHeadingsAndLogosColor,
                                               fontWeight: FontWeight.w400,
                                             ),
                                           ),
@@ -304,7 +313,7 @@ class _BookingScreenState extends State<BookingScreen> {
                                     //devide line
                                     Container(
                                       height: 1,
-                                      color: kAccentColor,
+                                      color: ColorConsts.kCardsColor,
                                     ),
                                     const SizedBox(height: 10),
                                     Row(
@@ -327,7 +336,8 @@ class _BookingScreenState extends State<BookingScreen> {
                                             style: const TextStyle(
                                               fontSize: 20,
                                               fontFamily: kFontFamily,
-                                              color: kSecondaryColor,
+                                              color: ColorConsts
+                                                  .kHeadingsAndLogosColor,
                                               fontWeight: FontWeight.w800,
                                             ),
                                           ),
@@ -362,7 +372,7 @@ class _BookingScreenState extends State<BookingScreen> {
                       TextFormField(
                         controller: _discController,
                         style: const TextStyle(
-                          color: kSecondaryColor,
+                          color: ColorConsts.kHeadingsAndLogosColor,
                           fontFamily: kFontFamily,
                           fontSize: 16,
                           fontWeight: FontWeight.w400,
@@ -371,27 +381,30 @@ class _BookingScreenState extends State<BookingScreen> {
                         maxLines: 5,
                         decoration: const InputDecoration(
                           border: OutlineInputBorder(
-                            borderSide: BorderSide(color: kAccentColor),
+                            borderSide:
+                                BorderSide(color: ColorConsts.kCardsColor),
                             borderRadius: BorderRadius.all(Radius.circular(10)),
                           ),
                           hintText: 'Description',
                           hintStyle: TextStyle(
-                            color: kAccentColor,
+                            color: ColorConsts.kCardsColor,
                             fontFamily: kFontFamily,
                             fontSize: 16,
                             fontWeight: FontWeight.w400,
                           ),
                           enabledBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color: kAccentColor),
+                            borderSide:
+                                BorderSide(color: ColorConsts.kCardsColor),
                             borderRadius: BorderRadius.all(Radius.circular(10)),
                           ),
                           focusedBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color: kAccentColor),
+                            borderSide:
+                                BorderSide(color: ColorConsts.kCardsColor),
                             borderRadius: BorderRadius.all(Radius.circular(10)),
                           ),
                           enabled: true,
                         ),
-                        cursorColor: kSecondaryColor,
+                        cursorColor: ColorConsts.kHeadingsAndLogosColor,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return 'Please enter some text';
@@ -424,9 +437,9 @@ class _BookingScreenState extends State<BookingScreen> {
                           Checkbox(
                               splashRadius: 20,
                               value: true,
-                              fillColor:
-                                  MaterialStateProperty.all(kAccentColor),
-                              checkColor: kSecondaryColor,
+                              fillColor: MaterialStateProperty.all(
+                                  ColorConsts.kCardsColor),
+                              checkColor: ColorConsts.kHeadingsAndLogosColor,
                               onChanged: (value) {},
                               activeColor: Colors.grey,
                               shape: RoundedRectangleBorder(
@@ -438,7 +451,7 @@ class _BookingScreenState extends State<BookingScreen> {
                               'I agree to Nyoko`s terms and conditions and privacy policy.',
                               style: TextStyle(
                                 fontFamily: kFontFamily,
-                                color: kAccentColor,
+                                color: ColorConsts.kCardsColor,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -506,7 +519,7 @@ class _BookingScreenState extends State<BookingScreen> {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: kSecondaryColor,
+                            backgroundColor: ColorConsts.kHeadingsAndLogosColor,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(25),
                             ),
@@ -516,7 +529,7 @@ class _BookingScreenState extends State<BookingScreen> {
                             style: TextStyle(
                               fontFamily: kFontFamily,
                               fontSize: 16,
-                              color: kPrimaryColor,
+                              color: ColorConsts.kCardsColor,
                               fontWeight: FontWeight.w600,
                             ),
                           ),

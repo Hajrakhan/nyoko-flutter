@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/photovault/files.dart';
@@ -8,7 +9,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class FoldersScreen extends StatefulWidget {
-  static const routeName = '/photovault';
+  static const routeName = 'photovault';
   const FoldersScreen({super.key});
 
   @override
@@ -52,16 +53,16 @@ class _FoldersScreenState extends State<FoldersScreen> {
                             width: 10,
                           ),
                           IconButton(
-                            focusColor: kSecondaryColor,
+                            focusColor: ColorConsts.kHeadingsAndLogosColor,
                             onPressed: () {},
                             icon: const Icon(Icons.grid_view,
-                                color: kSecondaryColor),
+                                color: ColorConsts.kHeadingsAndLogosColor),
                           ),
                           IconButton(
-                            focusColor: kSecondaryColor,
+                            focusColor: ColorConsts.kHeadingsAndLogosColor,
                             onPressed: () {},
-                            icon:
-                                const Icon(Icons.list, color: kSecondaryColor),
+                            icon: const Icon(Icons.list,
+                                color: ColorConsts.kHeadingsAndLogosColor),
                           ),
                         ],
                       ),

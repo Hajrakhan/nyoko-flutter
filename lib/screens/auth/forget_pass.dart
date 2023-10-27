@@ -16,7 +16,7 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class ForgotPassScreen extends StatefulWidget {
-  static const routeName = '/forgotpass';
+  static const routeName = 'forgotpass';
   const ForgotPassScreen({super.key});
 
   @override
@@ -89,10 +89,6 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                           Icons.arrow_back_ios,
                           color: Colors.white,
                         ),
-                      ),
-                      TopBar(
-                        title: 'NYOKO',
-                        logedIn: false,
                       ),
                     ],
                   ),
