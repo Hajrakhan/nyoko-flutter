@@ -1,7 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/screens/bookings/widgets/packagedetail.dart';
 import 'package:shimmer/shimmer.dart';
@@ -34,7 +35,7 @@ Widget packagesSlider(BuildContext context, List<BookingItem> bookingItem) {
             onPressed: () => {
               //show bottom sheet for package details
               showModalBottomSheet(
-                backgroundColor: kPrimaryColor,
+                backgroundColor: ColorConsts.kCardsColor,
                 elevation: 50,
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.only(
@@ -70,7 +71,7 @@ Widget packageCardProfile({
     child: Container(
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: kCommonContainerColor,
+        color: ColorConsts.kCommonContainerColor,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -112,7 +113,7 @@ Widget packageCardProfile({
             child: Text(
               title,
               style: const TextStyle(
-                color: kSecondaryColor,
+                color: ColorConsts.kHeadingsAndLogosColor,
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
                 fontFamily: kFontFamily,
@@ -128,7 +129,7 @@ Widget packageCardProfile({
                 Text(
                   category,
                   style: const TextStyle(
-                      color: kPortfolioButtonIconColor,
+                      color: ColorConsts.kBodyTextColor,
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                       fontFamily: kFontFamily,
@@ -138,7 +139,7 @@ Widget packageCardProfile({
                 Text(
                   price,
                   style: const TextStyle(
-                      color: kSecondaryColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       fontFamily: kFontFamily,
@@ -149,7 +150,7 @@ Widget packageCardProfile({
           ),
           //Divider
           const Divider(
-            color: kAccentColor,
+            color: ColorConsts.kCardsColor,
             thickness: 1,
           ),
           const SizedBox(height: 10),
@@ -160,7 +161,7 @@ Widget packageCardProfile({
               children: [
                 const Icon(
                   Icons.location_on_outlined,
-                  color: kSecondaryColor,
+                  color: ColorConsts.kHeadingsAndLogosColor,
                 ),
                 const SizedBox(width: 10),
                 Flexible(
@@ -168,7 +169,7 @@ Widget packageCardProfile({
                   child: Text(
                     location,
                     style: const TextStyle(
-                        color: kSecondaryColor,
+                        color: ColorConsts.kHeadingsAndLogosColor,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         fontFamily: kFontFamily,

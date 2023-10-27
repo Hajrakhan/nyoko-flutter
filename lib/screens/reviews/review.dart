@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/reviews.dart';
 import 'package:nyoko/providers/reviewsp.dart';
@@ -80,7 +81,6 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
     print(reviewsPercentage);
 
     return Scaffold(
-      appBar: AppBar(title: TopBar(title: "Reviews", logedIn: true)),
       body: SingleChildScrollView(
         child: loading
             ? const Center(child: CircularProgressIndicator())
@@ -135,9 +135,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                         .first["percentage"]
                                         .toString()) /
                                     100,
-                            backgroundColor: kPrimaryColor,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(kSecondaryColor),
+                            backgroundColor: ColorConsts.kCardsColor,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                ColorConsts.kHeadingsAndLogosColor),
                           ),
                         ),
                         SizedBox(width: 10),
@@ -179,9 +179,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                         .first["percentage"]
                                         .toString()) /
                                     100,
-                            backgroundColor: kPrimaryColor,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(kSecondaryColor),
+                            backgroundColor: ColorConsts.kCardsColor,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                ColorConsts.kHeadingsAndLogosColor),
                           ),
                         ),
                         SizedBox(width: 10),
@@ -223,9 +223,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                         .first["percentage"]
                                         .toString()) /
                                     100,
-                            backgroundColor: kPrimaryColor,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(kSecondaryColor),
+                            backgroundColor: ColorConsts.kCardsColor,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                ColorConsts.kHeadingsAndLogosColor),
                           ),
                         ),
                         SizedBox(width: 10),
@@ -267,9 +267,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                         .first["percentage"]
                                         .toString()) /
                                     100,
-                            backgroundColor: kPrimaryColor,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(kSecondaryColor),
+                            backgroundColor: ColorConsts.kCardsColor,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                ColorConsts.kHeadingsAndLogosColor),
                           ),
                         ),
                         SizedBox(width: 10),
@@ -311,9 +311,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                         .first["percentage"]
                                         .toString()) /
                                     100,
-                            backgroundColor: kPrimaryColor,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(kSecondaryColor),
+                            backgroundColor: ColorConsts.kCardsColor,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                ColorConsts.kHeadingsAndLogosColor),
                           ),
                         ),
                         SizedBox(width: 10),

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget withdrawCard(BuildContext context, int? amount) {
   return Container(
     width: MediaQuery.of(context).size.width,
     margin: const EdgeInsets.only(top: 20),
-    padding: const EdgeInsets.all(15),
     decoration: BoxDecoration(
       color: Colors.black,
       borderRadius: BorderRadius.circular(15),
-      //Kaccentcolor border
+      //kCardsColor border
     ),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -17,8 +17,8 @@ Widget withdrawCard(BuildContext context, int? amount) {
       children: [
         Text(
           'Revenue Generated: \$${amount.toString()}',
-          style: TextStyle(
-            color: kSecondaryColor,
+          style: const TextStyle(
+            color: ColorConsts.kHeadingsAndLogosColor,
             fontSize: 28,
             fontWeight: FontWeight.w600,
             fontFamily: kFontFamily,
@@ -31,7 +31,7 @@ Widget withdrawCard(BuildContext context, int? amount) {
         Text(
           "This is how much you've earned through your photoshoots.",
           style: TextStyle(
-            color: kSecondaryColor,
+            color: ColorConsts.kHeadingsAndLogosColor,
             fontSize: 16,
             fontWeight: FontWeight.w600,
             fontFamily: kFontFamily,

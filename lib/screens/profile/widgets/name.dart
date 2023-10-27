@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget fullName({required String name}) {

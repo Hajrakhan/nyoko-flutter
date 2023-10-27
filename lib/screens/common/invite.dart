@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/common_p.dart';
@@ -38,17 +40,12 @@ class _InviteScreenState extends State<InviteScreen> {
     var isPhotographerbar =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.only(
+              top: AlignmentConstants.topPadding,
+              left: AlignmentConstants.horizontalPadding,
+              right: AlignmentConstants.horizontalPadding),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,10 +54,11 @@ class _InviteScreenState extends State<InviteScreen> {
               const SizedBox(height: 20),
               Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                    const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                 decoration: BoxDecoration(
-                  color: kCommonContainerColor,
-                  borderRadius: BorderRadius.circular(10),
+                  color: ColorConsts.kCommonContainerColor,
+                  borderRadius:
+                      BorderRadius.circular(AlignmentConstants.borderRadius),
                 ),
                 child: Column(
                   children: [

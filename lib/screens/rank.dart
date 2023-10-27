@@ -13,15 +13,15 @@ class _RankScreenState extends State<RankScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
+        // appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
         body: SingleChildScrollView(
             child: Column(
-          children: [
-            //top three users
-            //TopThreeLeaderBoard(),
-            //other 10 users
-            //other users
-          ],
-        )));
+      children: [
+        //top three users
+        //TopThreeLeaderBoard(),
+        //other 10 users
+        //other users
+      ],
+    )));
   }
 }

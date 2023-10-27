@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -45,9 +46,10 @@ Widget SaveUserTile(BookmarkedUserModel user, BuildContext context) {
                 left: 10,
                 right: 10,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
-                    color: kAccentColor,
+                    color: ColorConsts.kCardsColor,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(

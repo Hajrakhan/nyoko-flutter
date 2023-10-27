@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -84,7 +85,7 @@ class _PortfolioElementState extends State<PortfolioElement> {
               child: const Center(
                 child: Icon(
                   Icons.error,
-                  color: kPrimaryColor,
+                  color: ColorConsts.kCardsColor,
                 ),
               ),
             ),

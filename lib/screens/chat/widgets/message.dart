@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 class MessageTile extends StatelessWidget {
   final String message;
@@ -62,7 +63,7 @@ class MessageTile extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
               decoration: BoxDecoration(
-                color: !isMe ? kAccentColor : Colors.black,
+                color: !isMe ? ColorConsts.kCardsColor : Colors.black,
                 borderRadius: isMe
                     ? const BorderRadius.only(
                         topLeft: Radius.circular(15),
@@ -171,7 +172,7 @@ class MessageTile extends StatelessWidget {
 //           Container(
 //             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
 //             decoration: BoxDecoration(
-//               color: !isMe ? kAccentColor : Colors.black,
+//               color:ColorConsts.!isMe ? kCardsColor : Colors.black,
 //               borderRadius: isMe
 //                   ? const BorderRadius.only(
 //                       topLeft: Radius.circular(15),
@@ -198,7 +199,7 @@ class MessageTile extends StatelessWidget {
 //                     message,
 //                     softWrap: true,
 //                     style: const TextStyle(
-//                       color: Colors.white,
+//                       color:Colors.white,
 //                       fontSize: 14,
 //                     ),
 //                   ),
@@ -208,14 +209,14 @@ class MessageTile extends StatelessWidget {
 //                   children: [
 //                     Icon(
 //                       Icons.done_all,
-//                       color: Colors.grey[400],
+//                       color:Colors.grey[400],
 //                       size: 12,
 //                     ),
 //                     const SizedBox(width: 5),
 //                     Text(
 //                       time,
 //                       style: TextStyle(
-//                         color: Colors.grey[400],
+//                         color:Colors.grey[400],
 //                         fontSize: 12,
 //                       ),
 //                     ),
@@ -241,7 +242,7 @@ class MessageTile extends StatelessWidget {
 //       ),
 //       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
 //       decoration: BoxDecoration(
-//         color: Colors.transparent,
+//         color:Colors.transparent,
 //         borderRadius: isMe
 //             ? const BorderRadius.only(
 //                 topLeft: Radius.circular(15),

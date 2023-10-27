@@ -7,7 +7,9 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/backend/bookings.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -41,6 +43,7 @@ import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/chat/chats.dart';
+import 'package:nyoko/screens/chat/messaging.dart';
 import 'package:nyoko/screens/checklist.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
@@ -135,10 +138,10 @@ class MyApp extends StatelessWidget {
       ..animationStyle = EasyLoadingAnimationStyle.scale
       ..indicatorSize = 80.0
       ..radius = 6.0
-      ..progressColor = kSecondaryColor
+      ..progressColor = ColorConsts.kHeadingsAndLogosColor
       ..backgroundColor = Colors.transparent
       ..boxShadow = <BoxShadow>[]
-      ..textColor = kSecondaryColor
+      ..textColor = ColorConsts.kHeadingsAndLogosColor
       ..maskColor = Colors.black.withOpacity(0.5)
       ..userInteractions = false
       ..progressWidth = 20.0
@@ -177,115 +180,124 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           primaryColor: Colors.white,
           colorScheme: ColorScheme.fromSwatch()
-              .copyWith(secondary: kPrimaryColor)
+              .copyWith(secondary: ColorConsts.kCardsColor)
               .copyWith(secondary: Colors.white),
         ),
         darkTheme: ThemeData(
           useMaterial3: false,
           visualDensity: VisualDensity.adaptivePlatformDensity,
-          primaryColor: kPrimaryColor,
+          primaryColor: ColorConsts.kCardsColor,
           cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
             brightness: Brightness.dark,
-            scaffoldBackgroundColor: kPrimaryColor,
-            barBackgroundColor: kPrimaryColor,
+            scaffoldBackgroundColor: ColorConsts.kCardsColor,
+            barBackgroundColor: ColorConsts.kCardsColor,
             applyThemeToAll: true,
-            primaryColor: kPrimaryColor,
-            primaryContrastingColor: kSecondaryColor,
+            primaryColor: ColorConsts.kCardsColor,
+            primaryContrastingColor: ColorConsts.kHeadingsAndLogosColor,
           ),
-          dialogBackgroundColor: kPrimaryColor,
+          dialogBackgroundColor: ColorConsts.kCardsColor,
           timePickerTheme: TimePickerThemeData(
-            backgroundColor: kPrimaryColor,
-            dialHandColor: kPrimaryColor,
-            dialTextColor: kSecondaryColor,
-            entryModeIconColor: kSecondaryColor,
-            hourMinuteTextColor: kAccentColor,
-            dayPeriodTextColor: kAccentColor,
-            hourMinuteColor: kSecondaryColor,
-            dayPeriodColor: kSecondaryColor,
+            backgroundColor: ColorConsts.kCardsColor,
+            dialHandColor: ColorConsts.kCardsColor,
+            dialTextColor: ColorConsts.kHeadingsAndLogosColor,
+            entryModeIconColor: ColorConsts.kHeadingsAndLogosColor,
+            hourMinuteTextColor: ColorConsts.kCardsColor,
+            dayPeriodTextColor: ColorConsts.kCardsColor,
+            hourMinuteColor: ColorConsts.kHeadingsAndLogosColor,
+            dayPeriodColor: ColorConsts.kHeadingsAndLogosColor,
             cancelButtonStyle: ButtonStyle(
-              backgroundColor: MaterialStateProperty.all(kAccentColor),
-              foregroundColor: MaterialStateProperty.all(kPrimaryColor),
+              backgroundColor:
+                  MaterialStateProperty.all(ColorConsts.kCardsColor),
+              foregroundColor:
+                  MaterialStateProperty.all(ColorConsts.kCardsColor),
             ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
-            dialBackgroundColor: kAccentColor,
+            dialBackgroundColor: ColorConsts.kCardsColor,
             dayPeriodBorderSide:
-                const BorderSide(color: kAccentColor, width: 1),
+                const BorderSide(color: ColorConsts.kCardsColor, width: 1),
           ),
           datePickerTheme: DatePickerThemeData(
-            backgroundColor: kPrimaryColor,
-            todayBorder: const BorderSide(color: kPrimaryColor, width: 1),
+            backgroundColor: ColorConsts.kCardsColor,
+            todayBorder:
+                const BorderSide(color: ColorConsts.kCardsColor, width: 1),
             headerBackgroundColor: Colors.black,
-            headerForegroundColor: kSecondaryColor,
+            headerForegroundColor: ColorConsts.kHeadingsAndLogosColor,
             elevation: 20,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
             weekdayStyle: const TextStyle(
-              color: kSecondaryColor,
+              color: ColorConsts.kHeadingsAndLogosColor,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
             headerHeadlineStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
+                .apply(bodyColor: ColorConsts.kTextColor)
                 .titleLarge,
-            headerHelpStyle: const TextStyle(color: kSecondaryColor),
+            headerHelpStyle:
+                const TextStyle(color: ColorConsts.kHeadingsAndLogosColor),
             dayStyle: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
-            todayForegroundColor: MaterialStateProperty.all(kPrimaryColor),
-            todayBackgroundColor: MaterialStateProperty.all(kSecondaryColor),
+            todayForegroundColor:
+                MaterialStateProperty.all(ColorConsts.kCardsColor),
+            todayBackgroundColor:
+                MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
             yearStyle: const TextStyle(
-              color: kSecondaryColor,
+              color: ColorConsts.kHeadingsAndLogosColor,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
-            dayForegroundColor: MaterialStateProperty.all(kSecondaryColor),
+            dayForegroundColor:
+                MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
           ),
           dialogTheme: DialogTheme(
-            backgroundColor: kSecondaryColor,
+            backgroundColor: ColorConsts.kHeadingsAndLogosColor,
             elevation: 10,
             titleTextStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
+                .apply(bodyColor: ColorConsts.kTextColor)
                 .titleLarge,
             contentTextStyle: Theme.of(context)
                 .textTheme
                 .apply(bodyColor: Colors.white)
                 .bodyMedium,
           ),
-          scaffoldBackgroundColor: kBackgroundColor,
-          textTheme: Theme.of(context).textTheme.apply(bodyColor: kTextColor),
+          scaffoldBackgroundColor: ColorConsts.kBackgroundColor,
+          textTheme: Theme.of(context)
+              .textTheme
+              .apply(bodyColor: ColorConsts.kTextColor),
           appBarTheme: AppBarTheme(
-            color: kBackgroundColor,
+            color: ColorConsts.kBackgroundColor,
             elevation: 0,
-            iconTheme: const IconThemeData(color: kTextColor),
+            iconTheme: const IconThemeData(color: ColorConsts.kTextColor),
             systemOverlayStyle: SystemUiOverlayStyle.light,
             toolbarTextStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
+                .apply(bodyColor: ColorConsts.kTextColor)
                 .copyWith(
                     titleLarge: Theme.of(context)
                         .textTheme
                         .titleLarge!
-                        .copyWith(color: kTextColor))
+                        .copyWith(color: ColorConsts.kTextColor))
                 .bodyMedium,
             titleTextStyle: Theme.of(context)
                 .textTheme
-                .apply(bodyColor: kTextColor)
+                .apply(bodyColor: ColorConsts.kTextColor)
                 .copyWith(
                     titleLarge: Theme.of(context)
                         .textTheme
                         .titleLarge!
-                        .copyWith(color: kTextColor))
+                        .copyWith(color: ColorConsts.kTextColor))
                 .titleLarge,
           ),
           colorScheme: ColorScheme.fromSwatch()
-              .copyWith(secondary: kPrimaryColor)
+              .copyWith(secondary: ColorConsts.kCardsColor)
               .copyWith(secondary: Colors.white),
         ),
         routerConfig: GoRouter(routes: [
@@ -318,6 +330,21 @@ class MyApp extends StatelessWidget {
               GoRoute(
                   path: LoginScreen.routeName,
                   builder: (_, __) => const LoginScreen()),
+              GoRoute(
+                  path: MessagingScreen.routeName,
+                  builder: (_, __) {
+                    if (__.pathParameters['id'] != null) {
+                      return MessagingScreen(
+                        id: int.parse(__.pathParameters['id']!),
+                        chatId: int.parse(__.pathParameters['chatId']!),
+                        name: null,
+                        avatar: null,
+                      );
+                    } else {
+                      return NotificationsScreen();
+                    }
+                  }),
+
               GoRoute(
                   path: SettingsScreen.routeName,
                   builder: (_, __) => SettingsScreen(
@@ -428,10 +455,20 @@ class MyApp extends StatelessWidget {
                       )),
               GoRoute(
                   path: PhotoshootDetailsScreen.routeName,
-                  builder: (_, __) => PhotoshootDetailsScreen(
+                  builder: (_, __) {
+                    if (__.pathParameters['id'] != null) {
+                      return PhotoshootDetailsScreen(
+                        booking: null,
+                        bookingId: int.parse(__.pathParameters['id']!),
+                      );
+                    } else {
+                      return PhotoshootDetailsScreen(
+                        booking: null,
                         bookingId:
                             ModalRoute.of(context)!.settings.arguments as int,
-                      )),
+                      );
+                    }
+                  }),
               GoRoute(
                   path: BecomePhotographerScreen.routeName,
                   builder: (_, __) => const BecomePhotographerScreen()),

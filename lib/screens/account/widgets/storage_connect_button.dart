@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget storageConnectButton(BuildContext context) {
   return Container(
@@ -10,9 +11,9 @@ Widget storageConnectButton(BuildContext context) {
     decoration: BoxDecoration(
       color: Colors.transparent,
       borderRadius: BorderRadius.circular(10),
-      //Kaccentcolor border
-      border:
-          Border.all(color: kAccentColor, style: BorderStyle.solid, width: 2.0),
+      //kCardsColor border
+      border: Border.all(
+          color: ColorConsts.kCardsColor, style: BorderStyle.solid, width: 2.0),
     ),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -29,7 +30,7 @@ Widget storageConnectButton(BuildContext context) {
         const Text(
           'Connect',
           style: TextStyle(
-            color: kAccentColor,
+            color: ColorConsts.kCardsColor,
             fontSize: 28,
             fontWeight: FontWeight.w300,
             fontFamily: kFontFamily,
@@ -41,7 +42,7 @@ Widget storageConnectButton(BuildContext context) {
         const Text(
           'Connect with the storage',
           style: TextStyle(
-            color: kSecondaryColor,
+            color: ColorConsts.kHeadingsAndLogosColor,
             fontSize: 18,
             fontWeight: FontWeight.w600,
             fontFamily: kFontFamily,

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/bookings/map.dart';
@@ -54,26 +56,17 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kBackgroundColor,
-      appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
+      backgroundColor: ColorConsts.kBackgroundColor,
       body: InkWell(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(
+              horizontal: AlignmentConstants.horizontalPadding,
+              vertical: AlignmentConstants.topPadding),
           child: SingleChildScrollView(
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const SizedBox(
-                    height: 30,
-                  ),
                   searchBar(context,
                       controller: controller,
                       inSubmit: (value) => {
@@ -149,7 +142,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                           PageTransitionAnimation.cupertino);
                                 },
                                 child: const ListTile(
-                                  trailing: Icon(Icons.map, color: kTextColor),
+                                  trailing: Icon(Icons.map,
+                                      color: ColorConsts.kTextColor),
                                   title: Text('Select on map'),
                                 ),
                               );
@@ -168,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const Text(
                     'Find a professional  photographer in Qatar',
                     style: TextStyle(
-                      color: kTextColor,
+                      color: ColorConsts.kTextColor,
                       fontSize: 22,
                       fontWeight: FontWeight.w500,
                       fontFamily: kFontFamily,

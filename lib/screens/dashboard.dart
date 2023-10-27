@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/common_functions.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
@@ -63,17 +66,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
     List<BookingModel> pendingRequests =
         Provider.of<BookingP>(context).pendingBookings;
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
+        child: Container(
+          margin: const EdgeInsets.only(top: AlignmentConstants.topPadding),
+          padding: const EdgeInsets.symmetric(
+              horizontal: AlignmentConstants.horizontalPadding),
           child: Column(
             children: [
               topGridDesktop(),
@@ -81,19 +78,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Container(
                 height: 1,
                 width: double.infinity,
-                color: kAccentColor,
+                color: ColorConsts.kCardsColor,
               ),
               pendinReqBarDesktop(context, pendingRequests.length.toString()),
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: pendingRequests.length + 1,
+                padding: EdgeInsets.zero,
                 itemBuilder: (context, index) {
                   if (index == 0) {
                     if (pendingRequests.isEmpty) {
                       return noRequestFound(1);
                     }
-                    return const SizedBox(
+                    return Container(
+                      color: Colors.green,
                       height: 0,
                     );
                   }
@@ -109,10 +108,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     totalPrices: '${pendingRequests[index - 1].priceindigit}',
                     avatar: pendingRequests[index - 1].user!.profilePhoto ??
                         'https://via.placeholder.com/150',
-                    time:
-                        '${pendingRequests[index - 1].startDate.hour} : ${pendingRequests[index - 1].startDate.minute}',
+                    time: CommonFunctions.formatTime(
+                        pendingRequests[index - 1].startDate.hour,
+                        pendingRequests[index - 1].startDate.minute),
                     date:
-                        '${pendingRequests[index - 1].startDate.year} - ${pendingRequests[index - 1].startDate.month} - ${pendingRequests[index - 1].startDate.day}',
+                        '${pendingRequests[index - 1].startDate.year}-${pendingRequests[index - 1].startDate.month}-${pendingRequests[index - 1].startDate.day}',
                     message: pendingRequests[index - 1].about,
                     price:
                         pendingRequests[index - 1].bookingItemId?.price ?? "",
@@ -121,7 +121,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     bookingItem: pendingRequests[index - 1].bookingItemId,
                   );
                 },
-              ),
+              )
             ],
           ),
         ),

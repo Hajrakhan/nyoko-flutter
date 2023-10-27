@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+
+import '../../../Utils/consts/alignment_consts.dart';
 
 Widget priceFeildPkg({
   required String hintText,
@@ -29,10 +32,12 @@ Widget priceFeildPkg({
     validator: (value) => validator(value!),
     autofocus: false,
     enableSuggestions: true,
-    cursorColor: kSecondaryColor,
+    cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
     style: kInputFieldTextStyle,
     decoration: InputDecoration(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+
       //background color of the text field
       suffixIcon: GestureDetector(
         onTap: () {},
@@ -40,10 +45,10 @@ Widget priceFeildPkg({
           width: 60,
           height: 60,
           decoration: const BoxDecoration(
-            color: kInputFieldColor,
+            color: ColorConsts.other,
             borderRadius: BorderRadius.only(
-              bottomRight: Radius.circular(16),
-              topRight: Radius.circular(16),
+              bottomRight: Radius.circular(AlignmentConstants.borderRadius),
+              topRight: Radius.circular(AlignmentConstants.borderRadius),
             ),
           ),
           child: Center(
@@ -55,8 +60,8 @@ Widget priceFeildPkg({
               child: Text(
                 currency,
                 style: kInputFieldTextStyle.copyWith(
-                  color: kSecondaryColor,
-                  fontSize: 20,
+                  color: ColorConsts.kHeadingsAndLogosColor,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -64,27 +69,27 @@ Widget priceFeildPkg({
           ),
         ),
       ),
-      fillColor: kInputFieldColor,
+      fillColor: ColorConsts.kCardsColor,
       filled: true,
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kCardsColor,
         ),
       ),
       hintText: hintText,
       errorText: errorText,
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
           color: Colors.red,
         ),
       ),
       hintStyle: kInputFieldTextStyle,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
-          color: kInputFieldColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
     ),

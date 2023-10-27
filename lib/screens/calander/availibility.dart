@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/availibility.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:provider/provider.dart';
@@ -77,7 +78,7 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                        color: kAccentColor,
+                        color: ColorConsts.kCardsColor,
                       ),
                     ),
                     child: Row(
@@ -158,12 +159,12 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                       bottom: MediaQuery.of(context).viewInsets.bottom),
                   decoration: InputDecoration(
                     //background color of the text field
-                    fillColor: kInputFieldColor,
+                    fillColor: ColorConsts.kInputFieldColor,
                     filled: true,
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: const BorderSide(
-                        color: kInputFieldColor,
+                        color: ColorConsts.kInputFieldColor,
                       ),
                     ),
 
@@ -172,7 +173,7 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                       fontWeight: FontWeight.w600,
                       fontFamily: kFontFamily,
                       letterSpacing: 1,
-                      color: kSecondaryColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       height: 1.2,
                     ),
                     hintText: 'Add a personal note',
@@ -187,13 +188,13 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                       fontWeight: FontWeight.w600,
                       fontFamily: kFontFamily,
                       letterSpacing: 1,
-                      color: kSecondaryColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       height: 1.2,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: const BorderSide(
-                        color: kInputFieldColor,
+                        color: ColorConsts.kInputFieldColor,
                       ),
                     ),
                   ),
@@ -206,8 +207,8 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                   children: [
                     Checkbox(
                       value: _accepted,
-                      checkColor: kSecondaryColor,
-                      activeColor: kAccentColor,
+                      checkColor: ColorConsts.kHeadingsAndLogosColor,
+                      activeColor: ColorConsts.kCardsColor,
                       onChanged: (value) {
                         setState(() {
                           _accepted = value!;
@@ -234,7 +235,7 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                   width: double.infinity,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      primary: kAccentColor,
+                      primary: ColorConsts.kCardsColor,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 15),
                       shape: RoundedRectangleBorder(

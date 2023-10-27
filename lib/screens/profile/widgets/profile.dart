@@ -32,12 +32,9 @@ class ProfileShow extends StatelessWidget {
                     const SizedBox(
                       height: 80,
                     ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: fullName(
-                          name:
-                              '${snapshot.data!.firstName} ${snapshot.data!.lastName}'),
-                    ),
+                    fullName(
+                        name:
+                            '${snapshot.data!.firstName} ${snapshot.data!.lastName}'),
                     const SizedBox(
                       height: 20,
                     ),
@@ -193,10 +190,7 @@ class ProfileShow extends StatelessWidget {
                     const SizedBox(
                       height: 80,
                     ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: shimerName(),
-                    ),
+                    shimerName(),
                     const SizedBox(
                       height: 10,
                     ),

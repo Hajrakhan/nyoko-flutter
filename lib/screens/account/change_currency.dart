@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -38,17 +40,12 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
 
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        elevation: 0,
-        title: TopBar(
-          title: 'NYOKO',
-          logedIn: false,
-        ),
-      ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.only(
+              top: AlignmentConstants.topPadding,
+              left: AlignmentConstants.horizontalPadding,
+              right: AlignmentConstants.horizontalPadding),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,11 +53,11 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
               headingCommon('Change Currency'),
               const SizedBox(height: 20),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                padding: EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                 decoration: BoxDecoration(
-                  color: kCommonContainerColor,
-                  borderRadius: BorderRadius.circular(10),
+                  color: ColorConsts.kCommonContainerColor,
+                  borderRadius:
+                      BorderRadius.circular(AlignmentConstants.borderRadius),
                 ),
                 child: Column(
                   children: [

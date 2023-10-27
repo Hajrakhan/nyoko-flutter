@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
+import 'package:nyoko/backend/bookings.dart';
+import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/chat.dart';
+import 'package:nyoko/models/user.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
@@ -13,11 +18,12 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class MessagingScreen extends StatefulWidget {
+  static const routeName = 'Messages-screen/:id/:chatId';
   final int chatId;
-  final String? name;
+  String? name;
   final int? id;
-  final String? avatar;
-  const MessagingScreen(
+  String? avatar;
+  MessagingScreen(
       {super.key, required this.chatId, this.name, this.avatar, this.id});
 
   @override
@@ -30,9 +36,26 @@ class _MessagingScreenState extends State<MessagingScreen> {
   bool isLoading = false;
   @override
   void initState() {
+    //if name and avatar missing, call user API
+    if (widget.name == null) {
+      _fetchUserData();
+      EasyLoading.show(status: 'Loading...');
+    }
+
     super.initState();
     Provider.of<ChatProvider>(context, listen: false)
         .connectToChat(widget.chatId);
+  }
+
+  Future<void> _fetchUserData() async {
+    await UserData().getUserData(widget.id!)!.then((value) {
+      setState(() {
+        final data = UserModel.fromJson(value);
+        widget.name = '${data.firstName} ${data.lastName}';
+        widget.avatar = data.profilePhoto;
+        EasyLoading.dismiss();
+      });
+    });
   }
 
   @override
@@ -103,7 +126,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
           padding: const EdgeInsets.all(8),
-          color: kBackgroundColor,
+          color: ColorConsts.kBackgroundColor,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -192,7 +215,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
               ),
               Container(
                 decoration: const BoxDecoration(
-                  color: kInputFieldColor,
+                  color: ColorConsts.kInputFieldColor,
                   borderRadius: BorderRadius.all(
                     Radius.circular(10),
                   ),

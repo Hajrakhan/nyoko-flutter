@@ -4,8 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Common/restart.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/backend/auth.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
@@ -80,8 +81,8 @@ class _SignupInvitationCodeScreenState
                   maxLength: 1,
                   textAlign: TextAlign.center,
                   decoration: InputDecoration(
-                    focusColor: kSecondaryColor,
-                    fillColor: kSecondaryColor,
+                    focusColor: ColorConsts.kHeadingsAndLogosColor,
+                    fillColor: ColorConsts.kHeadingsAndLogosColor,
                     counterText: '',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -98,7 +99,7 @@ class _SignupInvitationCodeScreenState
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(
-                        color: kSecondaryColor,
+                        color: ColorConsts.kHeadingsAndLogosColor,
                       ),
                     ),
                   ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 Widget announcementCard(
@@ -26,7 +27,7 @@ Widget announcementCard(
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: kAccentColor,
+        color: ColorConsts.kCardsColor,
       ),
       child: Column(
         children: [

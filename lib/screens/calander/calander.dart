@@ -1,7 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/availibility.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/bookings.dart';
@@ -43,7 +44,6 @@ class _CalanderScreenState extends State<CalanderScreen> {
         onDayTapped: (day) {},
         onRangeSelected: (minDate, maxDate) {});
     return Scaffold(
-      appBar: AppBar(title: TopBar(title: 'Calender', logedIn: true)),
       body: Container(
         child: SingleChildScrollView(
           child: Column(
@@ -52,7 +52,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 5),
                 decoration: BoxDecoration(
-                  color: kBackgroundColor,
+                  color: ColorConsts.kBackgroundColor,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: TableCalendar(
@@ -69,7 +69,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
 
                   headerStyle: HeaderStyle(
                     decoration: BoxDecoration(
-                      color: kPrimaryColor,
+                      color: ColorConsts.kCardsColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
@@ -78,7 +78,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     selectedDecoration: BoxDecoration(
-                      color: kSecondaryColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     weekendTextStyle: const TextStyle(
@@ -87,42 +87,42 @@ class _CalanderScreenState extends State<CalanderScreen> {
                         fontSize: 16,
                         fontWeight: FontWeight.bold),
                     weekendDecoration: BoxDecoration(
-                      color: kPrimaryColor,
+                      color: ColorConsts.kCardsColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     holidayTextStyle: const TextStyle(
-                        color: kSecondaryColor,
+                        color: ColorConsts.kHeadingsAndLogosColor,
                         fontSize: 16,
                         fontWeight: FontWeight.bold),
                     isTodayHighlighted: true,
                     outsideTextStyle: const TextStyle(color: Colors.white),
                     outsideDaysVisible: false,
                     defaultTextStyle: const TextStyle(
-                        color: kSecondaryColor,
+                        color: ColorConsts.kHeadingsAndLogosColor,
                         fontSize: 16,
                         fontWeight: FontWeight.bold),
                     outsideDecoration: BoxDecoration(
-                      color: kPrimaryColor,
+                      color: ColorConsts.kCardsColor,
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                        color: kSecondaryColor,
+                        color: ColorConsts.kHeadingsAndLogosColor,
                         width: 1,
                       ),
                     ),
                     cellMargin: EdgeInsets.all(2),
                     defaultDecoration: BoxDecoration(
-                      color: kPrimaryColor,
+                      color: ColorConsts.kCardsColor,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     rangeStartDecoration: BoxDecoration(
-                      color: kHighlightColor,
+                      color: ColorConsts.kHighlightColor,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     rangeEndDecoration: BoxDecoration(
-                      color: kHighlightColor,
+                      color: ColorConsts.kHighlightColor,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    rangeHighlightColor: kHighlightColor,
+                    rangeHighlightColor: ColorConsts.kHighlightColor,
                     selectedTextStyle: const TextStyle(
                         color: Colors.black,
                         fontFamily: kFontFamily,
@@ -178,7 +178,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                     if (start != null && end != null) {
                       showMenu(
                         context: context,
-                        color: kPrimaryColor,
+                        color: ColorConsts.kCardsColor,
                         position:
                             //hundered from the position of the tap
                             RelativeRect.fromLTRB(100, 100, 0, 0),
@@ -265,7 +265,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 20, vertical: 10),
                             decoration: BoxDecoration(
-                              color: kPrimaryColor,
+                              color: ColorConsts.kCardsColor,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Column(
@@ -303,7 +303,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                               horizontal: 10, vertical: 5),
                           child: RequestCard(
                             name:
-                                '${booking.user?.firstName} ${booking.user?.lastName}',
+                                '${booking.user?.firstName}  ${booking.user?.lastName}',
                             location: booking.location![0].address ?? '',
                             time:
                                 '${booking.startDate.hour} : ${booking.startDate.minute} - ${booking.endDate.hour} : ${booking.endDate.minute}',

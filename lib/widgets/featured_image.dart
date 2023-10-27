@@ -1,12 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget featuredImage(String image, double rating) {
   return Container(
     margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 10),
     child: Card(
-      color: kAccentColor,
+      color: ColorConsts.kCardsColor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

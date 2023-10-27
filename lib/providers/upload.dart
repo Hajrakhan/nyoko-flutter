@@ -62,9 +62,11 @@ class FileUploadProvider with ChangeNotifier {
 
   //remove a file from uploading files
   void removeFileUploading(int bookingId, XFile file) {
+    print(_jobs.firstWhere((element) => element.bookingId == bookingId));
     _jobs
         .firstWhere((element) => element.bookingId == bookingId)
         .removeFileUploading();
+    print(_jobs.firstWhere((element) => element.bookingId == bookingId));
     notifyListeners();
   }
 
@@ -157,13 +159,14 @@ class FileUploadProvider with ChangeNotifier {
         if (status == 200) {
           // Add the file to uploaded files
           addFileUploaded(bookingId, file);
-          return true;
         } else {
           // Add the file to failed files
           addFileFailed(bookingId, file);
         }
         // Remove the file from uploading files
-        removeFileUploading(bookingId, file);
+        // removeFileUploading(bookingId, file);
+        setUploadingStatus(bookingId, false);
+
         photoVaultP.getDeliverables();
         // Send a notification for the upload progress
       }

@@ -11,8 +11,10 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
@@ -99,7 +101,6 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: TopBar(title: 'NYOKO', logedIn: true)),
       body: Form(
         key: _formKey,
         child: ListView.builder(
@@ -150,11 +151,13 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                       },
                                       child: Stack(children: [
                                         Container(
-                                          height: 150,
+                                          height: AlignmentConstants
+                                              .packageImageHeight,
                                           width: double.infinity,
                                           decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(10),
+                                            borderRadius: BorderRadius.circular(
+                                                AlignmentConstants
+                                                    .borderRadius),
                                             image: DecorationImage(
                                               image: FileImage(
                                                 File(_selectedImagePath),
@@ -176,10 +179,12 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                               height: 30,
                                               width: 30,
                                               decoration: BoxDecoration(
-                                                color: kAccentColor
+                                                color: ColorConsts.kCardsColor
                                                     .withOpacity(0.7),
                                                 borderRadius:
-                                                    BorderRadius.circular(10),
+                                                    BorderRadius.circular(
+                                                        AlignmentConstants
+                                                            .borderRadius),
                                               ),
                                               child: const Icon(Icons.delete,
                                                   color: Colors.red),
@@ -194,8 +199,9 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                 width: double.infinity,
                                 height: 50,
                                 decoration: BoxDecoration(
-                                  color: kAccentColor,
-                                  borderRadius: BorderRadius.circular(10),
+                                  color: ColorConsts.kCardsColor,
+                                  borderRadius: BorderRadius.circular(
+                                      AlignmentConstants.borderRadius),
                                 ),
                                 child: Center(
                                     child: FutureBuilder(
@@ -204,11 +210,16 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                     if (snapshot.hasData) {
                                       return Container(
                                         width: double.infinity,
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 20),
+                                        padding: const EdgeInsets.only(
+                                            right: AlignmentConstants
+                                                    .paddingInsideCards -
+                                                5,
+                                            left: AlignmentConstants
+                                                .paddingInsideCards),
                                         child: DropdownButtonFormField(
                                           isExpanded: true,
-                                          dropdownColor: kAccentColor,
+                                          dropdownColor:
+                                              ColorConsts.kCardsColor,
                                           value: _selectedCategory,
                                           menuMaxHeight: 300,
                                           alignment: Alignment.centerLeft,
@@ -216,13 +227,14 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                             border: InputBorder.none,
                                           ),
                                           iconSize: 30,
-                                          iconEnabledColor: Colors.white,
+                                          iconEnabledColor:
+                                              ColorConsts.kBodyTextColor,
                                           hint: const Text(
-                                            'Select category',
+                                            'Select Category',
                                             style: TextStyle(
-                                              fontSize: 16,
+                                              fontSize: 15,
                                               color: Colors.white,
-                                              fontWeight: FontWeight.bold,
+                                              fontWeight: FontWeight.w600,
                                             ),
                                           ),
                                           items: snapshot.data
@@ -234,10 +246,10 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                                         Text(
                                                       '${e.name} ',
                                                       style: const TextStyle(
-                                                        fontSize: 20,
+                                                        fontSize: 15,
                                                         color: Colors.white,
                                                         fontWeight:
-                                                            FontWeight.bold,
+                                                            FontWeight.w600,
                                                       ),
                                                     ),
                                                   ))
@@ -257,9 +269,10 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                           width: double.infinity,
                                           height: 60,
                                           decoration: const BoxDecoration(
-                                            color: kPrimaryColor,
+                                            color: ColorConsts.kCardsColor,
                                             borderRadius: BorderRadius.all(
-                                              Radius.circular(10),
+                                              Radius.circular(AlignmentConstants
+                                                  .borderRadius),
                                             ),
                                           ),
                                         ),
@@ -292,7 +305,8 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                               // ),
                               const SizedBox(height: 20),
                               inputFeildCommon(
-                                  hintText: 'Brief description of the package',
+                                  hintText:
+                                      'Add a short description of your package here.',
                                   controller: _descriptionController,
                                   inputType: TextInputType.text,
                                   obscureText: false,
@@ -356,7 +370,8 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                               snapshot.data!.predictions[index]
                                                   .fullText,
                                               style: const TextStyle(
-                                                color: kSecondaryColor,
+                                                color: ColorConsts
+                                                    .kHeadingsAndLogosColor,
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500,
                                                 fontFamily: kFontFamily,
@@ -438,8 +453,8 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                     .map(
                                       (e) => Chip(
                                         shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(6),
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
                                         ),
                                         label: Text('${e.address}'),
                                         onDeleted: () {
@@ -452,7 +467,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                     )
                                     .toList(),
                               ),
-                              const SizedBox(height: 20),
+                              const SizedBox(height: 30),
                               //button to  submit the form
                               buttonCustom(
                                   title: 'Submit',
@@ -539,6 +554,9 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                             ],
                           ),
                         ),
+                        SizedBox(
+                          height: AlignmentConstants.bottomPadding,
+                        )
                       ],
                     ),
                   ),

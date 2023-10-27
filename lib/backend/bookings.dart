@@ -18,6 +18,7 @@ class Bookings {
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         final List<BookingModel> bookings = [];
+
         for (var i = 0; i < data.length; i++) {
           //replace the bookingStatus with the status from the booking
           data[i]['booking']['status'] =
@@ -29,6 +30,31 @@ class Bookings {
         return bookings;
       } else {
         return [];
+      }
+    } catch (e, s) {
+      throw Exception(e);
+    }
+  }
+
+  //get all bookings
+  Future<BookingModel?> getBookingById(id) async {
+    try {
+      final response =
+          await ApiWrapper.get('/booking/booking/$id', isauthenticated: true);
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        BookingModel? bookings;
+        for (var i = 0; i < data.length; i++) {
+          //replace the bookingStatus with the status from the booking
+          data[i]['booking']['status'] =
+              BookingStatus.fromMap(data[i]['booking']['status']);
+
+          bookings = BookingModel.fromMap(data[i]['booking']);
+        }
+
+        return bookings;
+      } else {
+        return null;
       }
     } catch (e, s) {
       throw Exception(e);

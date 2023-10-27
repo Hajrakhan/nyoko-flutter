@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
@@ -33,20 +34,20 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   @override
   Widget build(BuildContext context) {
     return loading
-        ? const Scaffold(
+        ? Scaffold(
             body: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 SpinKitDoubleBounce(
-                  color: kSecondaryColor,
+                  color: ColorConsts.kHeadingsAndLogosColor,
                   size: 50.0,
                 ),
                 SizedBox(height: 20),
                 Text(
                   'Uploading Documents',
                   style: TextStyle(
-                    color: kSecondaryColor,
+                    color: ColorConsts.kHeadingsAndLogosColor,
                     fontSize: 20,
                   ),
                 ),
@@ -56,7 +57,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     'This may take a while depending on your internet connection.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: kSecondaryColor,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                       fontSize: 15,
                     ),
                   ),
@@ -65,9 +66,9 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
             ),
           )
         : Scaffold(
-            appBar: AppBar(
-              title: TopBar(title: 'NYOKO', logedIn: true),
-            ),
+            // appBar: AppBar(
+            //   title: TopBar(title: 'NYOKO', logedIn: true),
+            // ),
             body: SingleChildScrollView(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -205,11 +206,11 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               content: Text(
                                 'Please attach all the required documents.',
                                 style: TextStyle(
-                                  color: kSecondaryColor,
+                                  color: ColorConsts.kHeadingsAndLogosColor,
                                   fontSize: 18,
                                 ),
                               ),
-                              backgroundColor: kAccentColor,
+                              backgroundColor: ColorConsts.kCardsColor,
                             ),
                           );
                           return;

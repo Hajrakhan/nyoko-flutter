@@ -9,8 +9,10 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
@@ -88,7 +90,6 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
     return Form(
       key: _formKey,
       child: Scaffold(
-        appBar: AppBar(title: TopBar(title: 'NYOKO', logedIn: true)),
         body: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: ConstrainedBox(
@@ -100,7 +101,8 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
               scrollDirection: Axis.vertical,
               children: [
                 Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 20),
+                  margin: const EdgeInsets.symmetric(
+                      horizontal: AlignmentConstants.horizontalPadding),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,11 +135,12 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                 //math the _selectedImagePath with urlRegEx
                                 urlRegex.hasMatch(_selectedImagePath)
                                     ? Container(
-                                        height: 150,
+                                        height: AlignmentConstants
+                                            .packageImageHeight,
                                         width: double.infinity,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
                                           image: DecorationImage(
                                             image: NetworkImage(
                                               _selectedImagePath,
@@ -147,11 +150,11 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                         ),
                                       )
                                     : Container(
-                                        height: 150,
+                                        height: 200,
                                         width: double.infinity,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
                                           image: DecorationImage(
                                             image: FileImage(
                                               File(_selectedImagePath),
@@ -173,8 +176,10 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                       height: 30,
                                       width: 30,
                                       decoration: BoxDecoration(
-                                        color: kAccentColor.withOpacity(0.7),
-                                        borderRadius: BorderRadius.circular(10),
+                                        color: ColorConsts.kCardsColor
+                                            .withOpacity(0.7),
+                                        borderRadius: BorderRadius.circular(
+                                            AlignmentConstants.borderRadius),
                                       ),
                                       child: const Icon(Icons.delete,
                                           color: Colors.red),
@@ -189,8 +194,9 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                         width: double.infinity,
                         height: 50,
                         decoration: BoxDecoration(
-                          color: kAccentColor,
-                          borderRadius: BorderRadius.circular(10),
+                          color: ColorConsts.kCardsColor,
+                          borderRadius: BorderRadius.circular(
+                              AlignmentConstants.borderRadius),
                         ),
                         child: Center(
                             child: FutureBuilder(
@@ -207,11 +213,15 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                               print(_selectedCategory);
                               return Container(
                                 width: double.infinity,
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 20),
+                                padding: const EdgeInsets.only(
+                                    right:
+                                        AlignmentConstants.paddingInsideCards -
+                                            5,
+                                    left:
+                                        AlignmentConstants.paddingInsideCards),
                                 child: DropdownButtonFormField(
                                   isExpanded: true,
-                                  dropdownColor: kAccentColor,
+                                  dropdownColor: ColorConsts.kCardsColor,
                                   value: _selectedCategory,
                                   menuMaxHeight: 300,
                                   alignment: Alignment.centerLeft,
@@ -219,7 +229,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                     border: InputBorder.none,
                                   ),
                                   iconSize: 30,
-                                  iconEnabledColor: Colors.white,
+                                  iconEnabledColor: ColorConsts.kBodyTextColor,
                                   hint: const Text(
                                     'Select Category',
                                     style: TextStyle(
@@ -237,9 +247,9 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                                 Text(
                                               '${e.name} ',
                                               style: const TextStyle(
-                                                fontSize: 20,
+                                                fontSize: 15,
                                                 color: Colors.white,
-                                                fontWeight: FontWeight.bold,
+                                                fontWeight: FontWeight.w600,
                                               ),
                                             ),
                                           ))
@@ -259,9 +269,10 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                   width: double.infinity,
                                   height: 60,
                                   decoration: const BoxDecoration(
-                                    color: kPrimaryColor,
+                                    color: ColorConsts.kCardsColor,
                                     borderRadius: BorderRadius.all(
-                                      Radius.circular(10),
+                                      Radius.circular(
+                                          AlignmentConstants.borderRadius),
                                     ),
                                   ),
                                 ),
@@ -291,29 +302,15 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                               validator: Validators.priceValidation);
                         },
                       ),
-
-                      // const SizedBox(height: 20),
-                      // inputFeildCommon(
-                      //   hintText: 'Avrage Duration',
-                      //   controller: _durationController,
-                      //   inputType: TextInputType.number,
-                      //   obscureText: false,
-                      //   validator: (value) {
-                      //     if (value.isEmpty) {
-                      //       return 'Please enter a duration';
-                      //     }
-                      //     return null;
-                      //   },
-                      // ),
                       const SizedBox(height: 20),
                       inputFeildCommon(
                           hintText: 'Description',
                           controller: _descriptionController,
                           inputType: TextInputType.text,
                           obscureText: false,
-                          maxLines: 5,
+                          maxLines: 8,
                           validator: Validators.descriptionValidation),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 30),
 
                       buttonCustom(
                           title: 'Submit',
@@ -388,7 +385,10 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                 }
                               });
                             }
-                          })
+                          }),
+                      const SizedBox(
+                        height: AlignmentConstants.bottomPadding,
+                      )
                     ],
                   ),
                 ),
