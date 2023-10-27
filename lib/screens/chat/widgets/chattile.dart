@@ -15,10 +15,12 @@ Widget chatTile(
   return ListTile(
     onTap: () => onTap(),
     selected: isSeen ? false : true,
+
     selectedTileColor: ColorConsts.kCardsColor.withOpacity(0.2),
     contentPadding: const EdgeInsets.symmetric(
         vertical: AlignmentConstants.spaceBetweenCards, horizontal: 0),
-    leading: image == ''
+    leading: image == '' || image == 'null'
+
         ? const CircleAvatar(
             radius: 30,
             backgroundColor: ColorConsts.kCardsColor,
