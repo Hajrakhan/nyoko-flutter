@@ -31,7 +31,7 @@ class SearchedPackage extends StatelessWidget {
       },
       child: Container(
         height: 300,
-        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        margin: const EdgeInsets.only(top: 10, bottom: 10, right: 20),
         width: MediaQuery.of(context).size.width - 40,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
