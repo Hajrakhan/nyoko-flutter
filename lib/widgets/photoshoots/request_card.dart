@@ -2,6 +2,7 @@ import 'package:badges/badges.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/request_card_styles.dart';
@@ -301,10 +302,7 @@ class _RequestCardState extends State<RequestCard> {
 
                 //price
                 Text(
-                  widget.price.replaceAllMapped(
-                    RegExp(r'QAR(\d+)'),
-                    (match) => 'QAR ${match.group(1)}',
-                  ),
+                  CommonFunctions.formatPrice(widget.price),
                   style: RequestCardStyles.priceStyle(),
                 ),
               ],
