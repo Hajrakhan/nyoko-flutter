@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/Utils/styles/dashboard_styles.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -20,6 +21,12 @@ class PhotoshootScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tabWidth = [
+      MediaQuery.of(context).size.width * 0.29,
+      MediaQuery.of(context).size.width * 0.28,
+      MediaQuery.of(context).size.width * 0.30,
+    ];
+
     final RefreshController _chatRefreshController =
         RefreshController(initialRefresh: false);
     bool isPhotographer =
@@ -39,36 +46,27 @@ class PhotoshootScreen extends StatelessWidget {
             _chatRefreshController.refreshCompleted();
           },
           child: ContainedTabBarView(
-            tabs: const [
-              Tab(
-                text: 'Active',
+            tabs: [
+              SizedBox(
+                width: tabWidth[0],
+                child: const Tab(
+                  text: 'Active',
+                ),
               ),
-              Tab(
-                text: 'Past',
+              SizedBox(
+                width: tabWidth[1],
+                child: const Tab(
+                  text: 'Past',
+                ),
               ),
-              Tab(
-                text: 'Cancelled',
+              SizedBox(
+                width: tabWidth[2],
+                child: const Tab(
+                  text: 'Cancelled',
+                ),
               ),
             ],
-            tabBarProperties: TabBarProperties(
-                isScrollable: false,
-                labelPadding: const EdgeInsets.symmetric(horizontal: 10),
-                height: 50,
-                margin: const EdgeInsets.symmetric(
-                    vertical: AlignmentConstants.spaceBetweenCards),
-                background: Container(
-                  decoration: const BoxDecoration(
-                    color: ColorConsts.kCardsColor,
-                    borderRadius: BorderRadius.all(
-                        Radius.circular(AlignmentConstants.borderRadius)),
-                  ),
-                ),
-                padding: EdgeInsets.zero,
-                indicatorPadding: EdgeInsets.zero,
-                indicatorColor: ColorConsts.kHeadingsAndLogosColor,
-                labelColor: ColorConsts.kHeadingsAndLogosColor,
-                unselectedLabelColor: ColorConsts.kBodyTextColor,
-                indicatorSize: TabBarIndicatorSize.label),
+            tabBarProperties: tabBarProperties,
             views: [
               Consumer<BookingP>(builder: (context, BookingP booking, child) {
                 return ListView.builder(
@@ -128,7 +126,7 @@ class PhotoshootScreen extends StatelessWidget {
                         return noRequestFound(2);
                       }
                       return getHeading(
-                          booking.completedBookings.length, 'Past Requests');
+                          booking.completedBookings.length, ' Past Requests');
                     }
                     return RequestCard(
                       booking: booking.completedBookings[index - 1],
@@ -170,7 +168,7 @@ class PhotoshootScreen extends StatelessWidget {
                         return noRequestFound(3);
                       }
                       return getHeading(booking.cancelledBookings.length,
-                          'Cancelled Requests');
+                          ' Cancelled Requests');
                     }
                     return RequestCard(
                       booking: booking.cancelledBookings[index - 1],

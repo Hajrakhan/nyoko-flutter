@@ -1,7 +1,9 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -23,37 +25,41 @@ class ProfileScreen extends StatelessWidget {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     Provider.of<Portfolio_P>(context, listen: false).getPortfolioBe();
     return Scaffold(
-      //
-
       body: Container(
+        padding: const EdgeInsets.only(
+            left: AlignmentConstants.horizontalPadding,
+            right: AlignmentConstants.horizontalPadding,
+            top: AlignmentConstants.topPadding),
         color: ColorConsts.kBackgroundColor,
         child: ContainedTabBarView(
           tabs: [
-            const Tab(
-              text: 'Profile',
+            SizedBox(
+              width: isVefiedPhotographer
+                  ? MediaQuery.of(context).size.width * 0.29
+                  : MediaQuery.of(context).size.width * 0.44,
+              child: const Tab(
+                text: 'Profile',
+              ),
             ),
-            const Tab(
-              text: 'Edit Profile',
+            SizedBox(
+              width: isVefiedPhotographer
+                  ? MediaQuery.of(context).size.width * 0.29
+                  : MediaQuery.of(context).size.width * 0.44,
+              child: const Tab(
+                text: 'Edit Profile',
+              ),
             ),
             if (isVefiedPhotographer)
-              const Tab(
-                text: 'Portfolio',
-              ),
-          ],
-          tabBarProperties: TabBarProperties(
-              height: 50,
-              margin: const EdgeInsets.only(
-                  bottom: 30, top: 20, left: 20, right: 20),
-              background: Container(
-                decoration: const BoxDecoration(
-                  color: ColorConsts.kInputFieldColor,
-                  borderRadius: BorderRadius.all(Radius.circular(10)),
+              SizedBox(
+                width: isVefiedPhotographer
+                    ? MediaQuery.of(context).size.width * 0.30
+                    : MediaQuery.of(context).size.width * 0.45,
+                child: const Tab(
+                  text: 'Portfolio',
                 ),
               ),
-              indicatorColor: ColorConsts.kHeadingsAndLogosColor,
-              labelColor: ColorConsts.kHeadingsAndLogosColor,
-              unselectedLabelColor: Colors.white,
-              indicatorSize: TabBarIndicatorSize.label),
+          ],
+          tabBarProperties: tabBarProperties,
           views: [
             ProfileShow(profile: profile),
             EditProfile(profile: profile),

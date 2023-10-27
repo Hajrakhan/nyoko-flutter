@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -64,7 +65,10 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.only(
+              top: AlignmentConstants.topPadding,
+              left: AlignmentConstants.horizontalPadding,
+              right: AlignmentConstants.horizontalPadding),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,7 +77,7 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
               const SizedBox(height: 20),
               Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                      EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                   decoration: BoxDecoration(
                     color: ColorConsts.kCommonContainerColor,
                     borderRadius: BorderRadius.circular(10),

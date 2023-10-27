@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 
@@ -15,6 +16,8 @@ Widget inputFeildCommon({
   required bool obscureText,
   required Function(String) validator,
 }) {
+  print(errorText);
+
   return TextFormField(
     initialValue: initialValue,
     controller: controller,
@@ -31,18 +34,24 @@ Widget inputFeildCommon({
     textInputAction: TextInputAction.next,
     style: kInputFieldTextStyle,
     decoration: InputDecoration(
+      contentPadding: EdgeInsets.symmetric(
+          horizontal: 0, vertical: errorText == null ? 20 : 14),
+      prefix: const Padding(padding: EdgeInsets.only(left: 20.0)),
+      isDense: true,
+      // contentPadding: const EdgeInsets.only(left: 20, top: 15, bottom: 15),
+
       //background color of the text field
-      fillColor: ColorConsts.kInputFieldColor,
+      fillColor: ColorConsts.kCardsColor,
       //max length of the text field
       counterStyle: const TextStyle(
         color: ColorConsts.kHeadingsAndLogosColor,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w400,
-        fontSize: 14,
+        fontSize: 15,
       ),
       filled: true,
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
           color: ColorConsts.kInputFieldColor,
         ),
@@ -50,14 +59,14 @@ Widget inputFeildCommon({
       hintText: hintText,
       errorText: errorText,
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
           color: Colors.red,
         ),
       ),
       hintStyle: kInputFieldTextStyle,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
           color: ColorConsts.kInputFieldColor,
         ),

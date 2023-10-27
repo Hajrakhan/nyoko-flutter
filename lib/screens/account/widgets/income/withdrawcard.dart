@@ -6,7 +6,6 @@ Widget withdrawCard(BuildContext context, int? amount) {
   return Container(
     width: MediaQuery.of(context).size.width,
     margin: const EdgeInsets.only(top: 20),
-    padding: const EdgeInsets.all(15),
     decoration: BoxDecoration(
       color: Colors.black,
       borderRadius: BorderRadius.circular(15),

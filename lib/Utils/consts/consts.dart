@@ -46,7 +46,7 @@ const TextStyle kBodyTextStyle = TextStyle(
 //input field placeholder text style
 const TextStyle kInputFieldTextStyle = TextStyle(
   fontFamily: kFontFamily,
-  fontSize: 16,
+  fontSize: 15,
   fontWeight: FontWeight.w400,
   color: ColorConsts.kHeadingsAndLogosColor,
 );

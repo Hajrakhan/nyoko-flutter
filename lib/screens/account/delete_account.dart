@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -27,68 +28,74 @@ class _DeleteAccountState extends State<DeleteAccount> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       body: SingleChildScrollView(
-          child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20),
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        decoration: BoxDecoration(
-          color: ColorConsts.kCommonContainerColor,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              headingCommon('Deactivate Account'),
-              const SizedBox(
-                height: 20,
-              ),
-              const Text(
-                'All good things must come to an end and we’re sad to see you leave, but we’re thankful that you were here. Please enter your email address to confirm that you want to deactivate your account.',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: ColorConsts.kCardsColor,
-                  fontFamily: kFontFamily,
-                  fontWeight: FontWeight.w500,
+          child: Padding(
+        padding: const EdgeInsets.only(
+            top: AlignmentConstants.topPadding,
+            left: AlignmentConstants.horizontalPadding,
+            right: AlignmentConstants.horizontalPadding),
+        child: Container(
+          padding: EdgeInsets.all(AlignmentConstants.paddingInsideCards),
+          decoration: BoxDecoration(
+            color: ColorConsts.kCardsColor,
+            borderRadius:
+                BorderRadius.circular(AlignmentConstants.borderRadius),
+          ),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                headingCommon('Deactivate Account'),
+                const SizedBox(
+                  height: 20,
                 ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              inputFeildSettings(
-                  hintText: 'Current Email',
-                  controller: _emailController,
-                  inputType: TextInputType.emailAddress,
-                  obscureText: false,
-                  validator: Validators.validateEmail),
-              const SizedBox(
-                height: 20,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  cancelBtnCommon(
-                    text: 'Cancel',
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
+                const Text(
+                  'All good things must come to an end and we’re sad to see you leave, but we’re thankful that you were here. Please enter your email address to confirm that you want to deactivate your account.',
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: ColorConsts.kBodyTextColor,
+                    fontFamily: kFontFamily,
+                    fontWeight: FontWeight.w500,
                   ),
-                  submitBtnCommon(
-                    text: 'Delete',
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        // Provider.of<ProfileP>(context, listen: false)
-                        //     .deleteAccount(_emailController.text);
-                      }
-                    },
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-            ],
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                inputFeildSettings(
+                    hintText: 'Current Email',
+                    controller: _emailController,
+                    inputType: TextInputType.emailAddress,
+                    obscureText: false,
+                    validator: Validators.validateEmail),
+                const SizedBox(
+                  height: 20,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    cancelBtnCommon(
+                      text: 'Cancel',
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                    ),
+                    submitBtnCommon(
+                      text: 'Delete',
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          // Provider.of<ProfileP>(context, listen: false)
+                          //     .deleteAccount(_emailController.text);
+                        }
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+              ],
+            ),
           ),
         ),
       )),

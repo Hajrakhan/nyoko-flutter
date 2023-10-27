@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/announcementp.dart';
@@ -31,6 +32,12 @@ class NotificationsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tabWidth = [
+      MediaQuery.of(context).size.width * 0.28,
+      MediaQuery.of(context).size.width * 0.39,
+      MediaQuery.of(context).size.width * 0.21,
+    ];
+
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
 
@@ -52,37 +59,46 @@ class NotificationsScreen extends StatelessWidget {
                 tabs: [
                   Consumer<ChatProvider>(
                     builder: (context, ChatProvider notif, child) {
-                      return getTab(
-                        'Messages',
-                        notif.chats.isNotEmpty
-                            ? notif.chats
-                                    .map(
-                                        (e) => e.message?.seen == false ? 1 : 0)
-                                    .reduce(
-                                        (value, element) => value + element) >
-                                0
-                            : false,
-                        '${notif.chats.isNotEmpty ? notif.chats.map((e) => e.message?.seen == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
+                      return Container(
+                        width: tabWidth[0],
+                        child: getTab(
+                          'Messages',
+                          notif.chats.isNotEmpty
+                              ? notif.chats
+                                      .map((e) =>
+                                          e.message?.seen == false ? 1 : 0)
+                                      .reduce(
+                                          (value, element) => value + element) >
+                                  0
+                              : false,
+                          '${notif.chats.isNotEmpty ? notif.chats.map((e) => e.message?.seen == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
+                        ),
                       );
                     },
                   ),
                   Consumer<NotificationProvider>(
                     builder: (context, NotificationProvider notif, child) {
-                      return getTab(
-                        'Notifications',
-                        notif.notifications.isNotEmpty
-                            ? notif.notifications
-                                    .map((e) => e.read == false ? 1 : 0)
-                                    .reduce(
-                                        (value, element) => value + element) >
-                                0
-                            : false,
-                        '${notif.notifications.isNotEmpty ? notif.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
+                      return SizedBox(
+                        width: tabWidth[1],
+                        child: getTab(
+                          'Notifications',
+                          notif.notifications.isNotEmpty
+                              ? notif.notifications
+                                      .map((e) => e.read == false ? 1 : 0)
+                                      .reduce(
+                                          (value, element) => value + element) >
+                                  0
+                              : false,
+                          '${notif.notifications.isNotEmpty ? notif.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
+                        ),
                       );
                     },
                   ),
-                  const Tab(
-                    text: 'New',
+                  SizedBox(
+                    width: tabWidth[2],
+                    child: const Tab(
+                      text: 'New',
+                    ),
                   ),
                 ],
                 onChange: (index) {
@@ -91,31 +107,7 @@ class NotificationsScreen extends StatelessWidget {
                         .getChats();
                   }
                 },
-                tabBarProperties: TabBarProperties(
-                    height: 50,
-                    padding: EdgeInsets.zero,
-                    margin: const EdgeInsets.only(
-                        bottom: AlignmentConstants.spaceBetweenCards),
-                    background: Container(
-                      decoration: const BoxDecoration(
-                        color: ColorConsts.kCardsColor,
-                        borderRadius: BorderRadius.all(
-                            Radius.circular(AlignmentConstants.borderRadius)),
-                      ),
-                    ),
-                    indicatorColor: ColorConsts.kHeadingsAndLogosColor,
-                    indicatorPadding: const EdgeInsets.symmetric(
-                        horizontal: AlignmentConstants.indicatorPadding),
-                    labelColor: ColorConsts.kHeadingsAndLogosColor,
-                    unselectedLabelColor: ColorConsts.kBodyTextColor,
-                    labelStyle: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    unselectedLabelStyle: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    )),
+                tabBarProperties: tabBarProperties,
                 views: [
                   //a simple message screen
                   Container(

@@ -43,6 +43,7 @@ import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/chat/chats.dart';
+import 'package:nyoko/screens/chat/messaging.dart';
 import 'package:nyoko/screens/checklist.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
@@ -328,6 +329,21 @@ class MyApp extends StatelessWidget {
               GoRoute(
                   path: LoginScreen.routeName,
                   builder: (_, __) => const LoginScreen()),
+              GoRoute(
+                  path: MessagingScreen.routeName,
+                  builder: (_, __) {
+                    if (__.pathParameters['id'] != null) {
+                      return MessagingScreen(
+                        id: int.parse(__.pathParameters['id']!),
+                        chatId: int.parse(__.pathParameters['chatId']!),
+                        name: null,
+                        avatar: null,
+                      );
+                    } else {
+                      return NotificationsScreen();
+                    }
+                  }),
+
               GoRoute(
                   path: SettingsScreen.routeName,
                   builder: (_, __) => SettingsScreen(

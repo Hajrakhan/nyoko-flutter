@@ -107,9 +107,28 @@ class _ViewPackageState extends State<ViewPackage> {
                                         context: context,
                                         builder: (BuildContext context) =>
                                             CupertinoAlertDialog(
-                                              title: const Text('Delete'),
+                                              title: const Padding(
+                                                padding:
+                                                    EdgeInsets.only(bottom: 10),
+                                                child: Text(
+                                                  'Delete',
+                                                  style: TextStyle(
+                                                      fontFamily: kFontFamily,
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                          FontWeight.bold),
+                                                ),
+                                              ),
                                               content: const Text(
-                                                  'Are you sure you want to delete this package?'),
+                                                'Are you sure you want to delete this package?',
+                                                style: TextStyle(
+                                                    fontSize: 14,
+                                                    fontFamily: kFontFamily,
+                                                    color: ColorConsts
+                                                        .kBodyTextColor,
+                                                    fontWeight:
+                                                        FontWeight.w400),
+                                              ),
                                               actions: [
                                                 CupertinoDialogAction(
                                                   child: const Text(
@@ -124,7 +143,8 @@ class _ViewPackageState extends State<ViewPackage> {
                                                 CupertinoDialogAction(
                                                   child: const Text('Delete',
                                                       style: TextStyle(
-                                                          color: Colors.white)),
+                                                          color: ColorConsts
+                                                              .kCancelButtonColor)),
                                                   onPressed: () {
                                                     Provider.of<PackageProvider>(
                                                             context,

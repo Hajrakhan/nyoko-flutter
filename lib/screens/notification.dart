@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/notification.dart';
@@ -48,13 +49,13 @@ class _NotificationTileState extends State<NotificationTile> {
         }
       },
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-        padding: const EdgeInsets.all(10),
+        margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
+        padding: EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: widget.notification.read == true
               ? Colors.black
               : ColorConsts.kCardsColor,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(7),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -32,9 +32,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(
-                height: 20,
-              ),
               //Search Photographer bu username Heading
               Text(
                 'Search Photographer by username',
@@ -43,96 +40,96 @@ class _ExploreScreenState extends State<ExploreScreen> {
               const SizedBox(
                 height: 20,
               ),
-              Container(
-                child: TypeAheadField(
-                  suggestionsBoxDecoration: SuggestionsBoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: ColorConsts.kCardsColor,
-                  ),
-                  minCharsForSuggestions: 3,
-                  hideOnEmpty: true,
-                  scrollController: ScrollController(),
-                  textFieldConfiguration: TextFieldConfiguration(
-                    decoration: InputDecoration(
-                      hintText: 'Search Photographer',
-                      fillColor: ColorConsts.kInputFieldColor,
-                      filled: true,
-                      hintStyle: Theme.of(context).textTheme.bodyLarge,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+              TypeAheadField(
+                suggestionsBoxDecoration: SuggestionsBoxDecoration(
+                  borderRadius:
+                      BorderRadius.circular(AlignmentConstants.borderRadius),
+                  color: ColorConsts.kCardsColor,
+                ),
+                minCharsForSuggestions: 3,
+                hideOnEmpty: true,
+                scrollController: ScrollController(),
+                textFieldConfiguration: TextFieldConfiguration(
+                  decoration: InputDecoration(
+                    hintText: 'Search Photographer',
+                    fillColor: ColorConsts.kInputFieldColor,
+                    filled: true,
+                    hintStyle: Theme.of(context).textTheme.bodyLarge,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  suggestionsCallback: (pattern) async {
-                    return await Provider.of<SearchP>(context, listen: false)
-                        .getPhotographerByUsername(pattern);
-                  },
-                  itemBuilder: (context, suggestion) {
-                    return Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: ColorConsts.kCardsColor,
-                        border: Border.all(color: ColorConsts.kCardsColor),
-                      ),
-                      padding: const EdgeInsets.all(10),
-                      margin: const EdgeInsets.symmetric(vertical: 3),
-                      child: ListTile(
-                        leading: CircleAvatar(
-                          backgroundImage: suggestion.profilePhoto != null
-                              ? NetworkImage(suggestion.profilePhoto!)
-                              : Image.asset('assets/spinner.gif')
-                                  as ImageProvider,
-                          radius: 30,
-                        ),
-                        trailing: IconButton(
-                          onPressed: () {
-                            PersistentNavBarNavigator.pushNewScreen(
-                              context,
-                              screen: PhotographerProfile(
-                                id: suggestion.id ?? 0,
-                              ),
-                            );
-                          },
-                          icon: const Icon(
-                            Icons.arrow_forward_ios,
-                            color: ColorConsts.kHeadingsAndLogosColor,
-                          ),
-                        ),
-                        title: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${suggestion.firstName} ${suggestion.lastName}',
-                              style: const TextStyle(
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                                letterSpacing: 1,
-                              ),
-                            ),
-                            Text(
-                              suggestion.username ?? '',
-                              style: const TextStyle(
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                                fontWeight: FontWeight.w300,
-                                fontSize: 14,
-                                letterSpacing: 1,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                  onSuggestionSelected: (suggestion) {
-                    PersistentNavBarNavigator.pushNewScreen(
-                      context,
-                      screen: PhotographerProfile(
-                        id: suggestion.id ?? 0,
-                      ),
-                    );
-                  },
                 ),
+                suggestionsCallback: (pattern) async {
+                  return await Provider.of<SearchP>(context, listen: false)
+                      .getPhotographerByUsername(pattern);
+                },
+                itemBuilder: (context, suggestion) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
+                      color: ColorConsts.kCardsColor,
+                      border: Border.all(color: ColorConsts.kCardsColor),
+                    ),
+                    padding: const EdgeInsets.all(10),
+                    margin: const EdgeInsets.symmetric(vertical: 3),
+                    child: ListTile(
+                      leading: CircleAvatar(
+                        backgroundImage: suggestion.profilePhoto != null
+                            ? NetworkImage(suggestion.profilePhoto!)
+                            : Image.asset('assets/spinner.gif')
+                                as ImageProvider,
+                        radius: 30,
+                      ),
+                      trailing: IconButton(
+                        onPressed: () {
+                          PersistentNavBarNavigator.pushNewScreen(
+                            context,
+                            screen: PhotographerProfile(
+                              id: suggestion.id ?? 0,
+                            ),
+                          );
+                        },
+                        icon: const Icon(
+                          Icons.arrow_forward_ios,
+                          color: ColorConsts.kHeadingsAndLogosColor,
+                        ),
+                      ),
+                      title: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${suggestion.firstName} ${suggestion.lastName}',
+                            style: const TextStyle(
+                              color: ColorConsts.kHeadingsAndLogosColor,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                          Text(
+                            suggestion.username ?? '',
+                            style: const TextStyle(
+                              color: ColorConsts.kHeadingsAndLogosColor,
+                              fontWeight: FontWeight.w300,
+                              fontSize: 14,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+                onSuggestionSelected: (suggestion) {
+                  PersistentNavBarNavigator.pushNewScreen(
+                    context,
+                    screen: PhotographerProfile(
+                      id: suggestion.id ?? 0,
+                    ),
+                  );
+                },
               ),
 
               const SizedBox(

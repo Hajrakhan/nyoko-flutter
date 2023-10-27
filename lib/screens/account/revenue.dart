@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -34,7 +35,10 @@ class _RevenueScreenState extends State<RevenueScreen> {
     return Scaffold(
       body: SingleChildScrollView(
         child: Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.only(
+              top: AlignmentConstants.topPadding,
+              left: AlignmentConstants.horizontalPadding,
+              right: AlignmentConstants.horizontalPadding),
           child: Column(
             children: [
               FutureBuilder<List<Transaction>>(
@@ -42,7 +46,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.done &&
                       snapshot.hasData &&
-                      snapshot.data!.length > 0) {
+                      snapshot.data!.isNotEmpty) {
                     int totalAmount = snapshot.data!
                         .map((e) => double.tryParse(e.amount) ?? 0.0)
                         .reduce((value, element) => value + element)
@@ -60,7 +64,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                       child: Container(
                         width: MediaQuery.of(context).size.width,
                         margin: const EdgeInsets.only(top: 20),
-                        padding: const EdgeInsets.all(15),
+                        // padding: const EdgeInsets.all(15),
                         decoration: BoxDecoration(
                           color: Colors.black,
                           borderRadius: BorderRadius.circular(15),
@@ -101,7 +105,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
               // table for transactions
               Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    const EdgeInsets.symmetric(horizontal: 0, vertical: 10),
                 decoration: BoxDecoration(
                   color: ColorConsts.kCardsColor,
                   borderRadius: BorderRadius.circular(10),

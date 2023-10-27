@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 
@@ -7,12 +8,12 @@ Widget pkgCoverButton(BuildContext context, Function() onTap) {
     onTap: onTap,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      height: 150,
+      height: AlignmentConstants.packageImageHeight,
       margin: const EdgeInsets.symmetric(vertical: 10),
       width: double.infinity,
       decoration: BoxDecoration(
         color: ColorConsts.kCardsColor,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         //dash border
         border: Border.all(
             color: ColorConsts.kCardsColor, width: 2, style: BorderStyle.solid),
@@ -23,23 +24,29 @@ Widget pkgCoverButton(BuildContext context, Function() onTap) {
         children: [
           Icon(
             Icons.add_box_outlined,
-            color: ColorConsts.kBodyTextColor,
-            size: 45,
+            color: ColorConsts.kAcceptButtonColor,
+            size: AlignmentConstants.plusIconSize,
+          ),
+          SizedBox(
+            height: 10,
           ),
           Text(
-            'Add Cover',
+            'Add Cover Image',
             style: TextStyle(
-              color: ColorConsts.kBodyTextColor,
-              fontSize: 16,
+              color: ColorConsts.kHeadingsAndLogosColor,
+              fontSize: 15,
               fontFamily: kFontFamily,
             ),
           ),
+          SizedBox(
+            height: 7,
+          ),
           Text(
-            'Upload a cover image that  best describes your package',
+            'This will be displayed on your profile',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: ColorConsts.kBodyTextColor,
-              fontSize: 12,
+              fontSize: 14,
               fontFamily: kFontFamily,
             ),
           ),

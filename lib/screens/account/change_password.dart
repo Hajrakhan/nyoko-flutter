@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -32,9 +33,12 @@ class _ChangePasswordState extends State<ChangePassword> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
+      body: Padding(
+        padding: const EdgeInsets.only(
+            top: AlignmentConstants.topPadding,
+            left: AlignmentConstants.horizontalPadding,
+            right: AlignmentConstants.horizontalPadding),
+        child: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,11 +46,11 @@ class _ChangePasswordState extends State<ChangePassword> {
               headingCommon('Change Password'),
               const SizedBox(height: 20),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                padding: EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                 decoration: BoxDecoration(
                   color: ColorConsts.kCommonContainerColor,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius:
+                      BorderRadius.circular(AlignmentConstants.borderRadius),
                 ),
                 child: Column(
                   children: [

@@ -29,7 +29,7 @@ Widget createpkgButton(BuildContext context, Function() onPressedbtn) {
             child: Icon(
               Icons.add_box_outlined,
               color: ColorConsts.kAcceptButtonColor,
-              size: 25,
+              size: AlignmentConstants.plusIconSize,
             ),
           ),
           Padding(
