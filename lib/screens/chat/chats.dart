@@ -45,7 +45,7 @@ class NotificationsScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            TopBar(title: 'Chats'),
+            TopBar(title: 'Inbox'),
             Expanded(
               flex: 9,
               child: ContainedTabBarView(
@@ -98,7 +98,7 @@ class NotificationsScreen extends StatelessWidget {
                         bottom: AlignmentConstants.spaceBetweenCards),
                     background: Container(
                       decoration: const BoxDecoration(
-                        color: ColorConsts.kInputFieldColor,
+                        color: ColorConsts.kCardsColor,
                         borderRadius: BorderRadius.all(
                             Radius.circular(AlignmentConstants.borderRadius)),
                       ),
@@ -269,106 +269,24 @@ class NotificationsScreen extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 6),
-                                    margin: const EdgeInsets.symmetric(
-                                        horizontal: 20),
-                                    alignment: Alignment.centerRight,
-                                    //glass effect
-                                    decoration: BoxDecoration(
-                                      color: ColorConsts.kAcceptButtonColor,
-                                      borderRadius: BorderRadius.circular(10),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.green.withOpacity(0.2),
-                                        ),
-                                      ],
-                                    ),
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        Provider.of<NotificationProvider>(
-                                                context,
-                                                listen: false)
-                                            .markAllAsRead();
-                                      },
-                                      child: const Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.check_circle,
-                                            size: 20,
-                                            color: ColorConsts
-                                                .kHeadingsAndLogosColor,
-                                          ),
-                                          SizedBox(
-                                            width: 5,
-                                          ),
-                                          Text(
-                                            'Read all',
-                                            style: TextStyle(
-                                              color: ColorConsts.kTextColor,
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                                  getButton(() {
+                                    Provider.of<NotificationProvider>(context,
+                                            listen: false)
+                                        .markAllAsRead();
+                                  }, 'Read all', ColorConsts.kAcceptButtonColor,
+                                      Icons.check_circle),
 
+                                  getButton(() {
+                                    Provider.of<NotificationProvider>(context,
+                                            listen: false)
+                                        .deleteNotifications();
+                                  },
+                                      'Delete all',
+                                      ColorConsts.kCancelButtonColor,
+                                      Icons.delete),
                                   //delete all icon same as mark all as read
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 7, horizontal: 5),
-                                    margin: const EdgeInsets.symmetric(
-                                        horizontal: 20),
-                                    alignment: Alignment.centerRight,
-                                    decoration: BoxDecoration(
-                                      color: ColorConsts.kCancelButtonColor,
-                                      borderRadius: BorderRadius.circular(10),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.red.withOpacity(0.2),
-                                        ),
-                                      ],
-                                    ),
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        Provider.of<NotificationProvider>(
-                                                context,
-                                                listen: false)
-                                            .deleteNotifications();
-                                      },
-                                      child: const Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.delete,
-                                            size: 20,
-                                            color: ColorConsts
-                                                .kHeadingsAndLogosColor,
-                                          ),
-                                          SizedBox(
-                                            width: 5,
-                                          ),
-                                          Text(
-                                            'Delete all',
-                                            style: TextStyle(
-                                              color: ColorConsts.kTextColor,
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
                                 ],
                               ),
-                            const SizedBox(
-                              height: 10,
-                            ),
                             //notification list
                             Consumer<NotificationProvider>(
                               builder: (context,
@@ -453,7 +371,7 @@ class NotificationsScreen extends StatelessWidget {
   Widget getTab(title, bool showBadge, String text) => Tab(
         child: badges.Badge(
           position: badges.BadgePosition.topEnd(
-              top: text.length > 1 ? -15 : -18, end: -22),
+              top: text.length > 1 ? -11 : -14, end: -14),
           showBadge: showBadge,
           badgeContent: Text(
             text,
@@ -466,6 +384,7 @@ class NotificationsScreen extends StatelessWidget {
           child: Text(title),
         ),
       );
+
   Widget nothingFound(String message) => Container(
         padding: const EdgeInsets.only(
           top: 20,
@@ -493,6 +412,47 @@ class NotificationsScreen extends StatelessWidget {
               ),
               const SizedBox(
                 height: 10,
+              ),
+            ],
+          ),
+        ),
+      );
+
+  Widget getButton(onTap, String? text, Color color, IconData icon) =>
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        margin: const EdgeInsets.only(top: 10),
+        alignment: Alignment.centerRight,
+        //glass effect
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.green.withOpacity(0.2),
+            ),
+          ],
+        ),
+        child: GestureDetector(
+          onTap: onTap,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 20,
+                color: ColorConsts.kHeadingsAndLogosColor,
+              ),
+              const SizedBox(
+                width: 5,
+              ),
+              Text(
+                text!,
+                style: const TextStyle(
+                  color: ColorConsts.kTextColor,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ],
           ),
