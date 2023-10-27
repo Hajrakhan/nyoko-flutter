@@ -8,6 +8,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:lecle_downloads_path_provider/lecle_downloads_path_provider.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/bookings.dart';
@@ -270,8 +271,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
       body: SingleChildScrollView(
           child: (pageData != null)
               ? Container(
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  margin: const EdgeInsets.only(
+                      left: AlignmentConstants.horizontalPadding,
+                      right: AlignmentConstants.horizontalPadding,
+                      top: AlignmentConstants.topPadding),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -370,7 +373,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           ),
                           child: isPhotographer
                               ? Text(
-                                  '\t\t'
                                   '${actionGuidesPhotographer.firstWhere((element) => element['status'] == pageData!.bookingStatus?.name)['description']}',
                                   style: const TextStyle(
                                     fontFamily: kFontFamily,
@@ -379,7 +381,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                     fontWeight: FontWeight.w400,
                                   ))
                               : Text(
-                                  '\t\t'
                                   '${actionGuidesUser.firstWhere((element) => element['status'] == pageData!.bookingStatus?.name)['description']}',
                                   style: const TextStyle(
                                     fontFamily: kFontFamily,
@@ -566,7 +567,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
 
   Container bookingCard(double avrage, int totalReviews, bool isPhotographer) {
     return Container(
-      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
       ),
@@ -793,6 +793,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
               ),
             ),
           ),
+          SizedBox(
+            height: 30,
+          )
         ],
       ),
     );
