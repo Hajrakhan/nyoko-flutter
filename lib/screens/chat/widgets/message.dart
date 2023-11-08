@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 
 class MessageTile extends StatelessWidget {
   final String message;
@@ -24,19 +23,19 @@ class MessageTile extends StatelessWidget {
       enableHapticFeedback: true,
       actions: <Widget>[
         CupertinoContextMenuAction(
-          child: Text('Copy'),
+          child: const Text('Copy'),
           onPressed: () {
             // Implement copy functionality here
             Navigator.pop(context);
           },
         ),
         CupertinoContextMenuAction(
-          child: Text('Delete'),
           onPressed: () {
             // Implement delete functionality here
             Navigator.pop(context);
           },
           isDestructiveAction: true,
+          child: const Text('Delete'),
         ),
       ],
       child: Container(
@@ -99,7 +98,7 @@ class MessageTile extends StatelessWidget {
                   Row(
                     children: [
                       Icon(
-                        Icons.done_all,
+                        isRead ? Icons.done_all : Icons.done,
                         color: Colors.grey[400],
                         size: 12,
                       ),

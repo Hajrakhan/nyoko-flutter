@@ -4,15 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class ChangeUsername extends StatefulWidget {
@@ -31,14 +27,14 @@ class _ChangeUsernameState extends State<ChangeUsername> {
   bool showPassword = false;
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
-    bool isLoading = false;
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Change Username'),
+        centerTitle: false,
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(
-              top: AlignmentConstants.topPadding,
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding),
           child: Column(
@@ -48,7 +44,8 @@ class _ChangeUsernameState extends State<ChangeUsername> {
               headingCommon('Update Username'),
               const SizedBox(height: 20),
               Container(
-                padding: EdgeInsets.all(AlignmentConstants.paddingInsideCards),
+                padding:
+                    const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                 decoration: BoxDecoration(
                   color: ColorConsts.kCommonContainerColor,
                   borderRadius:
@@ -63,7 +60,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                         if (snapshot.hasData) {
                           return Text(
                             'Current Username: ${snapshot.data!.username}',
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: ColorConsts.kBodyTextColor,
                               fontSize: 16,
                             ),

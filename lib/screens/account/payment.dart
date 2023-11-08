@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/add_creditcard.dart';
 import 'package:nyoko/screens/account/widgets/paypal_connect.dart';
-import 'package:nyoko/widgets/topbar.dart';
-import 'package:provider/provider.dart';
 
 class PaymentsScreen extends StatefulWidget {
   static const routeName = 'add_payment';
@@ -19,9 +16,11 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Add Payment Method'),
+        centerTitle: false,
+      ),
       body: Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
         child: SingleChildScrollView(

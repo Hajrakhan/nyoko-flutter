@@ -3,22 +3,18 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/signup.dart';
-import 'package:nyoko/screens/becomePhotographer.dart';
-import 'package:nyoko/screens/calander/calander.dart';
+import 'package:nyoko/screens/becomeaph/onboarding.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
-import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
 import 'package:nyoko/screens/settings/bookmarkeduser.dart';
 import 'package:nyoko/screens/settings/widgets/settingTile.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
@@ -74,7 +70,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       .ableToRequest;
                               if (ableToRequest) {
                                 PersistentNavBarNavigator.pushNewScreen(context,
-                                    screen: const BecomePhotographerScreen(),
+                                    screen: const OnboardasPhotographer(),
                                     withNavBar: true);
                               } else {
                                 Provider.of<ProfileP>(context, listen: false)
@@ -95,14 +91,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   color: Colors.white,
                                 ),
                                 onTap: () {
-                                  setState(() {
-                                    isSwitching = true;
-                                  });
                                   Provider.of<ProfileP>(context, listen: false)
-                                      .switchProfile()
-                                      .then((value) => {
-                                            RestartWidget.restartApp(context),
-                                          });
+                                      .switchProfile();
+                                  RestartWidget.restartApp(context);
                                 },
                               )
                             : const SizedBox()

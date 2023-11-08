@@ -20,8 +20,15 @@ class BookingP with ChangeNotifier {
 
   List<BookingModel> get pendingBookings {
     //sort pending bookings bookingStatus.name == "Pending"
-    _pendingBookings
-        .sort((a, b) => a.bookingStatus!.name.compareTo(b.bookingStatus!.name));
+    _pendingBookings.sort((a, b) {
+      if (a.bookingStatus!.name == "Pending") {
+        return -1; // a comes before b
+      } else if (b.bookingStatus!.name == "Pending") {
+        return 1; // b comes before a
+      } else {
+        return a.bookingStatus!.name.compareTo(b.bookingStatus!.name);
+      }
+    });
     return [..._pendingBookings];
   }
 
@@ -206,7 +213,7 @@ class BookingP with ChangeNotifier {
   }
 
   Future<void> getBookingByIdBe(id) async {
-    await Bookings().getBookingById(id)!.then((value) => {
+    await Bookings().getBookingById(id).then((value) => {
           booking = value,
         });
 

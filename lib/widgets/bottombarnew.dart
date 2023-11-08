@@ -1,8 +1,6 @@
-import 'package:badges/badges.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
+import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -31,7 +29,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
       PersistentTabController(initialIndex: 0);
   List<Widget> _buildScreens() {
     return [
-      HomeScreen(),
+      const HomeScreen(),
       const PhotoshootScreen(),
       const ExploreScreen(),
       NotificationsScreen(),
@@ -62,52 +60,47 @@ class _BottomBarNewState extends State<BottomBarNew> {
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.home),
-        activeColorPrimary: ColorConsts.kHighlightColor,
-        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
         title: ("Home"),
-        activeColorSecondary: ColorConsts.kHighlightColor,
-        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.camera),
-        activeColorPrimary: ColorConsts.kHighlightColor,
-        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
         title: ("Bookings"),
-        activeColorSecondary: ColorConsts.kHighlightColor,
-        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.search),
-        activeColorPrimary: ColorConsts.kHighlightColor,
-        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
         title: ("Explore"),
-        activeColorSecondary: ColorConsts.kHighlightColor,
-        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: Badge(
-            showBadge: notificationcount > 0,
-            badgeContent: Text(
-              notificationcount.toString(),
-            ),
-            child: const Icon(CupertinoIcons.chat_bubble)),
-        activeColorPrimary: ColorConsts.kHighlightColor,
-        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        icon: const Icon(CupertinoIcons.chat_bubble),
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
         title: ("Chat"),
-        activeColorSecondary: ColorConsts.kHighlightColor,
-        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.settings),
-        activeColorPrimary: ColorConsts.kHighlightColor,
-        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
         title: ("Settings"),
-        activeColorSecondary: ColorConsts.kHighlightColor,
-        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
       ),
     ];
   }
@@ -118,52 +111,47 @@ class _BottomBarNewState extends State<BottomBarNew> {
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.chart_bar_square),
-        activeColorPrimary: ColorConsts.kHighlightColor,
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         title: ("Dashboard"),
-        activeColorSecondary: ColorConsts.kHighlightColor,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.square_stack_3d_up_fill),
-        activeColorPrimary: ColorConsts.kHighlightColor,
-        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
         title: ("Packages"),
-        activeColorSecondary: ColorConsts.kHighlightColor,
-        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.camera),
-        activeColorPrimary: ColorConsts.kHighlightColor,
-        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
         title: ("Bookings"),
-        activeColorSecondary: ColorConsts.kHighlightColor,
-        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: Badge(
-            showBadge: notificationcount > 0,
-            badgeContent: Text(
-              notificationcount.toString(),
-            ),
-            child: const Icon(CupertinoIcons.chat_bubble)),
-        activeColorPrimary: ColorConsts.kHighlightColor,
-        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        icon: const Icon(CupertinoIcons.chat_bubble),
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
         title: ("Chat"),
-        activeColorSecondary: ColorConsts.kHighlightColor,
-        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: const Icon(CupertinoIcons.settings),
-        activeColorPrimary: ColorConsts.kHighlightColor,
-        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
         title: ("Settings"),
-        activeColorSecondary: ColorConsts.kHighlightColor,
-        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
       ),
     ];
   }
@@ -205,46 +193,57 @@ class _BottomBarNewState extends State<BottomBarNew> {
         .where((element) => element.read == false)
         .toList()
         .length;
-    return GestureDetector(
-        onTap: () {
-          FocusScope.of(context).unfocus();
-        },
-        child: PersistentTabView(
-          context,
-          controller: _controller,
-          screens: isPhotographer
-              ? _buildScreensPhotographer()
-              : isloggedIn
-                  ? _buildScreens()
-                  : _buildScreens(),
-          items: isPhotographer
-              ? _navBarsItemsPhotographer(notificationcount)
-              : isloggedIn
-                  ? _navBarsItems(notificationcount)
-                  : _navBarsItems(notificationcount),
-          confineInSafeArea: true,
-          backgroundColor: ColorConsts.kCardsColor,
-          handleAndroidBackButtonPress: true,
-          resizeToAvoidBottomInset: false,
-          stateManagement: true,
-          hideNavigationBarWhenKeyboardShows: true,
-          decoration: const NavBarDecoration(
-            colorBehindNavBar: ColorConsts.kCardsColor,
-          ), //if keyboard is open if open set margin to 0 else set margin to 50
-          bottomScreenMargin:
-              MediaQuery.of(context).viewInsets.bottom > 0 ? 5.0 : 50.0,
-          popAllScreensOnTapOfSelectedTab: true,
-          popActionScreens: PopActionScreensType.all,
-          itemAnimationProperties: const ItemAnimationProperties(
-            duration: Duration(milliseconds: 200),
-            curve: Curves.ease,
-          ),
-          screenTransitionAnimation: const ScreenTransitionAnimation(
-            animateTabTransition: true,
-            curve: Curves.ease,
-            duration: Duration(milliseconds: 200),
-          ),
-          navBarStyle: NavBarStyle.style3,
-        ));
+    return Scaffold(
+      restorationId: 'bottombarnew',
+      body: GestureDetector(
+          onTap: () {
+            FocusScope.of(context).unfocus();
+          },
+          child: PersistentTabView(
+            context,
+            controller: _controller,
+            screens: isPhotographer
+                ? _buildScreensPhotographer()
+                : isloggedIn
+                    ? _buildScreens()
+                    : _buildScreens(),
+            items: isPhotographer
+                ? _navBarsItemsPhotographer(notificationcount)
+                : isloggedIn
+                    ? _navBarsItems(notificationcount)
+                    : _navBarsItems(notificationcount),
+            confineInSafeArea: true,
+            backgroundColor: ColorConsts.kBackgroundColor,
+            handleAndroidBackButtonPress: true,
+            resizeToAvoidBottomInset: false,
+            stateManagement: true,
+            hideNavigationBarWhenKeyboardShows: true,
+            decoration: const NavBarDecoration(
+              colorBehindNavBar: ColorConsts.kBackgroundColor,
+              border: Border(
+                top: BorderSide(
+                  color: ColorConsts.kCardsColor,
+                  width: 1,
+                ),
+              ),
+            ), //if keyboard is open if open set margin to 0 else set margin to 50
+            bottomScreenMargin:
+                MediaQuery.of(context).viewInsets.bottom > 0 ? 5.0 : 50.0,
+            popAllScreensOnTapOfSelectedTab: true,
+            popActionScreens: PopActionScreensType.all,
+            itemAnimationProperties: const ItemAnimationProperties(
+              duration: Duration(milliseconds: 200),
+              curve: Curves.ease,
+            ),
+
+            screenTransitionAnimation: const ScreenTransitionAnimation(
+              animateTabTransition: true,
+              curve: Curves.ease,
+              duration: Duration(milliseconds: 200),
+            ),
+
+            navBarStyle: NavBarStyle.style3,
+          )),
+    );
   }
 }

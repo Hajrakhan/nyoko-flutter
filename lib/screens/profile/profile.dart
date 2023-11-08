@@ -2,7 +2,6 @@ import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
@@ -10,9 +9,9 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/profile/widgets/edit.dart';
 import 'package:nyoko/screens/profile/widgets/portfolio.dart';
 import 'package:nyoko/screens/profile/widgets/profile.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
+// ignore: must_be_immutable
 class ProfileScreen extends StatelessWidget {
   static const routeName = 'profile';
   ProfileScreen({super.key});
@@ -25,11 +24,15 @@ class ProfileScreen extends StatelessWidget {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     Provider.of<Portfolio_P>(context, listen: false).getPortfolioBe();
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Profile'),
+        centerTitle: false,
+      ),
       body: Container(
         padding: const EdgeInsets.only(
-            left: AlignmentConstants.horizontalPadding,
-            right: AlignmentConstants.horizontalPadding,
-            top: AlignmentConstants.topPadding),
+          left: AlignmentConstants.horizontalPadding,
+          right: AlignmentConstants.horizontalPadding,
+        ),
         color: ColorConsts.kBackgroundColor,
         child: ContainedTabBarView(
           tabs: [
@@ -65,7 +68,7 @@ class ProfileScreen extends StatelessWidget {
             EditProfile(profile: profile),
             if (isVefiedPhotographer) const PotfolioWidget(),
           ],
-          tabBarViewProperties: TabBarViewProperties(),
+          tabBarViewProperties: const TabBarViewProperties(),
         ),
       ),
     );

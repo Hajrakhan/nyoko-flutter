@@ -3,12 +3,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
-import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
-import 'package:provider/provider.dart';
 
 class NotificationProvider with ChangeNotifier {
   List<NotificationModel> _notifications = [];
@@ -33,18 +32,23 @@ class NotificationProvider with ChangeNotifier {
 
   //mark all notifications as read
   Future<void> markAllAsRead() async {
+    //if there are no notifications or no unread notifications pass it
+    if (_notifications.isEmpty) return;
+    if (_notifications.every((element) => element.read == true)) return;
     for (var i = 0; i < _notifications.length; i++) {
       _notifications[i].read = true;
 
       notifyListeners();
-      final response = await Notifications().markAllAsRead();
     }
+
+    await Notifications().markAllAsRead();
   }
 
   //delete notifications
   Future<void> deleteNotifications() async {
+    if (_notifications.isEmpty) return;
     _notifications = [];
-    final response = await Notifications().deleteNotifications();
+    await Notifications().deleteNotifications();
 
     notifyListeners();
   }

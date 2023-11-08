@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget chatTile(
@@ -15,12 +14,10 @@ Widget chatTile(
   return ListTile(
     onTap: () => onTap(),
     selected: isSeen ? false : true,
-
     selectedTileColor: ColorConsts.kCardsColor.withOpacity(0.2),
     contentPadding: const EdgeInsets.symmetric(
         vertical: AlignmentConstants.spaceBetweenCards, horizontal: 0),
     leading: image == '' || image == 'null'
-
         ? const CircleAvatar(
             radius: 30,
             backgroundColor: ColorConsts.kCardsColor,
@@ -74,9 +71,10 @@ Widget chatTile(
         ),
         Text(
           time,
-          style: const TextStyle(
+          style: TextStyle(
             color: ColorConsts.kBodyTextColor,
             fontSize: 14,
+            fontWeight: isSeen ? FontWeight.normal : FontWeight.bold,
           ),
         ),
       ],
@@ -84,9 +82,10 @@ Widget chatTile(
     subtitle: Text(subtitle,
         maxLines: 2,
         softWrap: true,
-        style: const TextStyle(
+        style: TextStyle(
           color: ColorConsts.kBodyTextColor,
           fontSize: 14,
+          fontWeight: isSeen ? FontWeight.normal : FontWeight.bold,
         ),
         overflow: TextOverflow.ellipsis),
   );

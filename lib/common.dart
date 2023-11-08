@@ -1,12 +1,9 @@
-import 'dart:io';
-
-import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
-import 'package:nyoko/models/notification.dart';
-import 'package:nyoko/Utils/api.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/models/notification.dart';
 
 //refresh the token
 Future<int> refreshToken() async {
@@ -109,6 +106,38 @@ String monthName(int month) {
   }
 }
 
+//month name short
+String monthNameShort(int month) {
+  switch (month) {
+    case 1:
+      return 'Jan';
+    case 2:
+      return 'Feb';
+    case 3:
+      return 'Mar';
+    case 4:
+      return 'Apr';
+    case 5:
+      return 'May';
+    case 6:
+      return 'Jun';
+    case 7:
+      return 'Jul';
+    case 8:
+      return 'Aug';
+    case 9:
+      return 'Sept';
+    case 10:
+      return 'Oct';
+    case 11:
+      return 'Nov';
+    case 12:
+      return 'Dec';
+    default:
+      return 'Jan';
+  }
+}
+
 //time ago
 String timeAgo(DateTime? date) {
   final difference = DateTime.now().difference(date!);
@@ -171,3 +200,5 @@ Future<XFile> testCompressAndGetFile(XFile file, String targetPath) async {
 
   return result!;
 }
+
+//get month 

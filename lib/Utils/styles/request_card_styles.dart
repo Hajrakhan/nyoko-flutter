@@ -5,10 +5,8 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import '../consts/consts.dart';
 
 class RequestCardStyles {
-  static TextStyle bookingStatusStyle() => const TextStyle(
-      color: ColorConsts.kBackgroundColor,
-      fontFamily: kFontFamily,
-      fontSize: 12);
+  static TextStyle bookingStatusStyle(Color color) =>
+      TextStyle(color: color, fontFamily: kFontFamily, fontSize: 12);
   static TextStyle photographerNameStyle() => const TextStyle(
       color: ColorConsts.kHeadingsAndLogosColor,
       fontFamily: kFontFamily,

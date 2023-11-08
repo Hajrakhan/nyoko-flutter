@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/common.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/account/widgets/income/topgrid.dart';
 import 'package:nyoko/screens/account/widgets/income/withdrawcard.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -29,14 +27,14 @@ class _RevenueScreenState extends State<RevenueScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
-
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Revenue'),
+        centerTitle: false,
+      ),
       body: SingleChildScrollView(
         child: Container(
           padding: const EdgeInsets.only(
-              top: AlignmentConstants.topPadding,
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding),
           child: Column(
@@ -277,7 +275,8 @@ class _RevenueScreenState extends State<RevenueScreen> {
                           height: 250,
                           width: MediaQuery.of(context).size.width,
                           padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Center(child: CircularProgressIndicator()));
+                          child:
+                              const Center(child: CircularProgressIndicator()));
                     }),
               ),
             ],

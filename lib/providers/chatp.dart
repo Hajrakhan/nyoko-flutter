@@ -96,6 +96,16 @@ class ChatProvider with ChangeNotifier {
     }
   }
 
+  Future<void> seen(int id) async {
+    try {
+      _messages = messages;
+      await chatController.markChatAsRead(id);
+      notifyListeners();
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   Future<void> sendMessage(Message message) async {
     try {
       await chatController.sendMessage(message).then((value) => {

@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:nyoko/models/chat.dart';
 import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/models/chat.dart';
 import 'package:web_socket_channel/io.dart';
 
 class ChatController {
@@ -30,7 +30,7 @@ class ChatController {
       } else {
         throw Exception('Failed to load chats');
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -56,7 +56,7 @@ class ChatController {
       } else {
         throw Exception('Failed to create chat');
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -72,7 +72,7 @@ class ChatController {
       } else {
         throw Exception('Failed to send message');
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -85,7 +85,7 @@ class ChatController {
       channel = response;
       print(channel.stream);
       return response;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -95,11 +95,25 @@ class ChatController {
     try {
       final response = await WebSocketWrapper.close(channel);
       return response;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
 
+  //mark chat as read
+  Future<void> markChatAsRead(int id) async {
+    try {
+      final response = await ApiWrapper.post('/chat/seen/',
+          body: {'read': true, 'chat_id': id}, isauthenticated: true);
+      if (response.statusCode == 200) {
+        return;
+      } else {
+        throw Exception('Failed to mark chat as read');
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
   // //create chat
   // static Future<ChatModel> createChat(int id) async {
   //   final response = await ApiWrapper.post('/chat/', body: {'id': id});

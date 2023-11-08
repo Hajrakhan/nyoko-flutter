@@ -1,11 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:intl/intl.dart';
-import 'package:nyoko/common.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/models/currency.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -15,7 +12,6 @@ import 'package:nyoko/screens/bookings/booking.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
-import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/chat/messaging.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/reviews/review.dart';
@@ -24,7 +20,6 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:time_range_picker/time_range_picker.dart';
 
 import '../../Utils/consts/color_consts.dart';
 
@@ -82,7 +77,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: Colors.transparent,
-        elevation: 0,
+        elevation: 20,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new),
           onPressed: () {
@@ -963,7 +958,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               color: ColorConsts.kHeadingsAndLogosColor,
                               borderRadius: BorderRadius.circular(25),
                             ),
-                            child: Center(
+                            child: const Center(
                               child: Text(
                                 'Show all reviews',
                                 style: TextStyle(

@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/chat.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -45,10 +42,11 @@ class _MessagingScreenState extends State<MessagingScreen> {
     super.initState();
     Provider.of<ChatProvider>(context, listen: false)
         .connectToChat(widget.chatId);
+    Provider.of<ChatProvider>(context, listen: false).seen(widget.chatId);
   }
 
   Future<void> _fetchUserData() async {
-    await UserData().getUserData(widget.id!)!.then((value) {
+    await UserData().getUserData(widget.id!).then((value) {
       setState(() {
         final data = UserModel.fromJson(value);
         widget.name = '${data.firstName} ${data.lastName}';

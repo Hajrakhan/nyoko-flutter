@@ -1,23 +1,16 @@
-import 'dart:math';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/backend/auth.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
-import 'package:nyoko/screens/homescreen.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class SignupInvitationCodeScreen extends StatefulWidget {
   final String? email;
   final String? password;
-  const SignupInvitationCodeScreen({Key? key, this.email, this.password});
+  const SignupInvitationCodeScreen({super.key, this.email, this.password});
 
   @override
   State<SignupInvitationCodeScreen> createState() =>
@@ -43,7 +36,9 @@ class _SignupInvitationCodeScreenState
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
-    _otpControllers.forEach((controller) => controller.dispose());
+    for (var controller in _otpControllers) {
+      controller.dispose();
+    }
     _focusNode1.dispose();
     _focusNode2.dispose();
     _focusNode3.dispose();
@@ -56,120 +51,153 @@ class _SignupInvitationCodeScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Enter Invitation Code'),
-      ),
-      body: Column(
-        children: [
-          SizedBox(
-            height: 20,
-          ),
-          Text('Please enter the invitation code below if you have one.'),
-          SizedBox(
-            height: 20,
-          ),
-          // otp inputs
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: List.generate(
-              6,
-              (index) => SizedBox(
-                width: 50,
-                child: TextField(
-                  controller: _otpControllers[index],
-                  keyboardType: TextInputType.number,
-                  maxLength: 1,
-                  textAlign: TextAlign.center,
-                  decoration: InputDecoration(
-                    focusColor: ColorConsts.kHeadingsAndLogosColor,
-                    fillColor: ColorConsts.kHeadingsAndLogosColor,
-                    counterText: '',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide(
-                        color: Colors.white, // Change the color to white
-                      ),
+      appBar: AppBar(),
+      body: Container(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(
+              height: 35,
+            ),
+            const Text(
+              'Your invite code',
+              style: TextStyle(
+                fontSize: 25,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+            const Text(
+              'To get started. enter the 6-digit invite code sent to your email address.',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                fontFamily: 'lato',
+                color: ColorConsts.kBodyTextColor,
+              ),
+            ),
+            const SizedBox(
+              height: 40,
+            ),
+            // otp inputs
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: List.generate(
+                6,
+                (index) => SizedBox(
+                  width: 60,
+                  height: 80,
+                  child: TextField(
+                    controller: _otpControllers[index],
+                    keyboardType: TextInputType.number,
+                    maxLength: 1,
+                    cursorHeight: 60,
+                    style: const TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w600,
+                      color: ColorConsts.kTextColor,
                     ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide(
-                        color: Colors.white, // Change the color to white
+                    //do not allow user to enter characters
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                    ],
+                    textAlign: TextAlign.center,
+
+                    decoration: const InputDecoration(
+                      focusColor: ColorConsts.kCardsColor,
+                      fillColor: ColorConsts.kCardsColor,
+                      counterText: '',
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(12),
+                        ),
                       ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide(
-                        color: ColorConsts.kHeadingsAndLogosColor,
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(12),
+                        ),
                       ),
+                      filled: true,
                     ),
-                  ),
-                  onChanged: (value) {
-                    if (value.length == 1) {
-                      switch (index) {
-                        case 0:
-                          FocusScope.of(context).requestFocus(_focusNode2);
-                          break;
-                        case 1:
-                          FocusScope.of(context).requestFocus(_focusNode3);
-                          break;
-                        case 2:
-                          FocusScope.of(context).requestFocus(_focusNode4);
-                          break;
-                        case 3:
-                          FocusScope.of(context).requestFocus(_focusNode5);
-                          break;
-                        case 4:
-                          FocusScope.of(context).requestFocus(_focusNode6);
-                          break;
-                        case 5:
-                          _focusNode6.unfocus();
-                          break;
+                    onChanged: (value) {
+                      if (value.length == 1) {
+                        switch (index) {
+                          case 0:
+                            FocusScope.of(context).requestFocus(_focusNode2);
+                            break;
+                          case 1:
+                            //if backspace is pressed
+
+                            FocusScope.of(context).requestFocus(_focusNode3);
+                            break;
+                          case 2:
+                            FocusScope.of(context).requestFocus(_focusNode4);
+                            break;
+                          case 3:
+                            FocusScope.of(context).requestFocus(_focusNode5);
+                            break;
+                          case 4:
+                            FocusScope.of(context).requestFocus(_focusNode6);
+                            break;
+                          case 5:
+                            _focusNode6.unfocus();
+                            break;
+                        }
                       }
-                    }
-                  },
-                  focusNode: _getFocusNode(index),
+                    },
+                    focusNode: _getFocusNode(index),
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-          // resend otp button
-
-          // verify button
-          Container(
-            width: MediaQuery.of(context).size.width * 0.9,
-            child: buttonCustom(
-              title: 'Next',
-              onPressed: () {
-                EasyLoading.show(status: 'Verifying Invitation Code');
-                Provider.of<Authentication>(context, listen: false)
-                    .verifyInvite(
-                  _otpControllers
-                      .map((controller) => controller.text)
-                      .toList()
-                      .join(),
-                )
-                    .then((value) {
-                  if (value == 200) {
-                    EasyLoading.dismiss();
-                    Navigator.of(context).pushReplacement(
-                      MaterialPageRoute(
-                        builder: (context) => SignUpScreen(),
-                      ),
-                    );
-                  } else {
-                    EasyLoading.dismiss();
-                    EasyLoading.showError(
-                        'Invalid Invitation Code. Please try again.');
-                  }
-                });
-                EasyLoading.dismiss();
-              },
+            const SizedBox(
+              height: 40,
             ),
-          ),
-        ],
+            // resend otp button
+
+            // verify button
+            SizedBox(
+              width: MediaQuery.of(context).size.width * 0.9,
+              child: buttonCustom(
+                title: 'Next',
+                onPressed: () {
+                  EasyLoading.show(status: 'Verifying Invitation Code');
+                  Provider.of<Authentication>(context, listen: false)
+                      .verifyInvite(
+                    _otpControllers
+                        .map((controller) => controller.text)
+                        .toList()
+                        .join(),
+                  )
+                      .then((value) {
+                    if (value == 200) {
+                      EasyLoading.dismiss();
+                      Navigator.of(context).pushReplacement(
+                        MaterialPageRoute(
+                          builder: (context) => const SignUpScreen(),
+                        ),
+                      );
+                    } else {
+                      EasyLoading.dismiss();
+                      EasyLoading.showError(
+                          'Invalid Invitation Code. Please try again.');
+                    }
+                  });
+                  EasyLoading.dismiss();
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,16 +1,12 @@
-
 import 'package:badges/badges.dart' as badges;
-
-import 'dart:ffi';
-
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/announcementp.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/notification_p.dart';
@@ -29,6 +25,8 @@ class NotificationsScreen extends StatelessWidget {
   static const routeName = 'notifications';
   NotificationsScreen({super.key});
   final RefreshController _chatRefreshController =
+      RefreshController(initialRefresh: false);
+  final RefreshController _notificationRefreshController =
       RefreshController(initialRefresh: false);
 
   @override
@@ -59,7 +57,7 @@ class NotificationsScreen extends StatelessWidget {
                 tabs: [
                   Consumer<ChatProvider>(
                     builder: (context, ChatProvider notif, child) {
-                      return Container(
+                      return SizedBox(
                         width: tabWidth[0],
                         child: getTab(
                           'Messages',
@@ -208,20 +206,7 @@ class NotificationsScreen extends StatelessWidget {
                                     timeAgo(chat.chats[index].message?.created),
                                 subtitle:
                                     chat.chats[index].message?.message ?? '',
-                                isSeen:
-                                    chat.chats[index].message?.message != null
-                                        ? chat.chats[index].message?.userId
-                                                        ?.username ==
-                                                    chat
-                                                        .chats[index]
-                                                        .chat
-                                                        ?.photographerId!
-                                                        .username &&
-                                                isPhotographer
-                                            ? chat.chats[index].message?.seen ??
-                                                false
-                                            : true
-                                        : false,
+                                isSeen: chat.chats[index].message?.seen ?? true,
                                 onTap: () {
                                   PersistentNavBarNavigator.pushNewScreen(
                                     context,
@@ -290,14 +275,26 @@ class NotificationsScreen extends StatelessWidget {
                                 } else {
                                   return Expanded(
                                     flex: 1,
-                                    child: ListView.builder(
-                                      itemCount:
-                                          notification.notifications.length,
-                                      itemBuilder: (context, index) {
-                                        return NotificationTile(
-                                            notification: notification
-                                                .notifications[index]);
+                                    child: SmartRefresher(
+                                      controller:
+                                          _notificationRefreshController,
+                                      onRefresh: () async {
+                                        await Provider.of<NotificationProvider>(
+                                                context,
+                                                listen: false)
+                                            .getNotifications();
+                                        _notificationRefreshController
+                                            .refreshCompleted();
                                       },
+                                      child: ListView.builder(
+                                        itemCount:
+                                            notification.notifications.length,
+                                        itemBuilder: (context, index) {
+                                          return NotificationTile(
+                                              notification: notification
+                                                  .notifications[index]);
+                                        },
+                                      ),
                                     ),
                                   );
                                 }

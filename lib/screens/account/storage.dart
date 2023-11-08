@@ -1,11 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/storage_connect_button.dart';
 import 'package:nyoko/screens/account/widgets/storage_connected.dart';
-import 'package:nyoko/widgets/topbar.dart';
-import 'package:provider/provider.dart';
 
 class StorageScreen extends StatefulWidget {
   static const routeName = 'storage';
@@ -19,9 +14,11 @@ class _StorageScreenState extends State<StorageScreen> {
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Storage'),
+        centerTitle: false,
+      ),
       body: SingleChildScrollView(
           child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),

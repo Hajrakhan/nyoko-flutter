@@ -40,12 +40,12 @@ Widget inputCustom({
 
     decoration: InputDecoration(
       //background color of the text field
-      fillColor: ColorConsts.kInputFieldColor,
+      fillColor: ColorConsts.kCardsColor,
       filled: true,
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(
-          color: ColorConsts.kInputFieldColor,
+          color: ColorConsts.kCardsColor,
         ),
       ),
       suffix: trailingIcon,
@@ -74,9 +74,9 @@ Widget inputCustom({
         height: 1.2,
       ),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(7),
         borderSide: const BorderSide(
-          color: ColorConsts.kInputFieldColor,
+          color: ColorConsts.kCardsColor,
         ),
       ),
     ),

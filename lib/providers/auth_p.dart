@@ -55,4 +55,19 @@ class Authentication with ChangeNotifier {
   Future<int> verifyInvite(String invite) async {
     return await Auth.verifyInvite(invite);
   }
+
+  //try auto login
+  Future<bool> tryAutoLogin() async {
+    if (await Auth.verifyToken() == 200) {
+      return true;
+    } else {
+      //refresh token
+      int response = await Auth.refreshToken();
+      if (response == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+  }
 }

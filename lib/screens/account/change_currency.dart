@@ -2,14 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class ChangeCurrency extends StatefulWidget {
@@ -23,7 +21,7 @@ class ChangeCurrency extends StatefulWidget {
 class _ChangeCurrencyState extends State<ChangeCurrency> {
   String? selectedValue = "USD";
   final _dropdownFormKey = GlobalKey<FormState>();
-  bool _isLoading = false;
+  final bool _isLoading = false;
   @override
   void initState() {
     // TODO: implement initState
@@ -35,15 +33,19 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
         });
   }
 
+  @override
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
 
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Change Currency'),
+        centerTitle: false,
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(
-              top: AlignmentConstants.topPadding,
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding),
           child: Column(
@@ -53,7 +55,8 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
               headingCommon('Change Currency'),
               const SizedBox(height: 20),
               Container(
-                padding: EdgeInsets.all(AlignmentConstants.paddingInsideCards),
+                padding:
+                    const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                 decoration: BoxDecoration(
                   color: ColorConsts.kCommonContainerColor,
                   borderRadius:

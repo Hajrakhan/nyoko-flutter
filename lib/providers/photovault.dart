@@ -91,7 +91,7 @@ class PhotoVaultP with ChangeNotifier {
   }
 
   //make a new deliverable
-  Future makeDeliverable(int bookingId) async {
+  Future<int> makeDeliverable(int bookingId) async {
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     int status = await photovaultBackend.makeDeliveryFolder(bookingId);
     return status;

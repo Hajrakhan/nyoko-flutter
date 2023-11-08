@@ -1,17 +1,14 @@
 import 'package:badges/badges.dart';
+import 'package:badges/badges.dart' as badges;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/request_card_styles.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/bookings.dart';
-import 'package:nyoko/screens/photoshootDetails.dart';
 import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:badges/badges.dart' as badges;
 
 // ignore: must_be_immutable
 class RequestCard extends StatefulWidget {
@@ -52,24 +49,62 @@ class _RequestCardState extends State<RequestCard> {
   Widget build(BuildContext context) {
     int wordIndex = 0;
     return badges.Badge(
-      badgeStyle: BadgeStyle(
+      badgeStyle: const BadgeStyle(
         padding: EdgeInsets.all(5),
         shape: BadgeShape.square,
-        badgeColor:
-            ((widget.status == 'Confirmed' || widget.status == 'Delivered')
-                ? ColorConsts.kAcceptButtonColor
-                : widget.status == 'Pending'
-                    ? ColorConsts.kPendingButtonColor
-                    : ColorConsts.kCancelButtonColor),
+
+        badgeColor: Colors.transparent,
+
         // borderGradient: BadgeGradient.linear(
         // colors: [kSecondaryButtonColor, kSecondaryButtonColor]),
-        borderRadius: const BorderRadius.all(
-            Radius.circular(AlignmentConstants.borderRadius)),
+        borderRadius:
+            BorderRadius.all(Radius.circular(AlignmentConstants.borderRadius)),
       ),
-      position: BadgePosition.topEnd(top: 30, end: 20),
-      badgeContent: Text(
-        widget.status!,
-        style: RequestCardStyles.bookingStatusStyle(),
+      position: BadgePosition.topEnd(top: 25, end: 15),
+      badgeContent: Row(
+        children: [
+          if (widget.status == 'Pending')
+            const Icon(
+              Icons.schedule,
+              weight: 0.2,
+              color: ColorConsts.kPendingButtonColor,
+              size: 12,
+            ),
+          if (widget.status == 'Confirmed' ||
+              widget.status == 'Completed' ||
+              widget.status == 'Delivered')
+            const Icon(
+              Icons.check_circle_outline,
+              weight: 0.2,
+              color: ColorConsts.kAcceptButtonColor,
+              size: 12,
+            ),
+          if (widget.status == 'Cancelled' ||
+              widget.status == 'Rejected' ||
+              widget.status == 'Withdrawn')
+            const Icon(
+              Icons.history_rounded,
+              weight: 0.2,
+              color: ColorConsts.kCancelButtonColor,
+              size: 12,
+            ),
+          const SizedBox(
+            width: 2,
+          ),
+          Text(
+            //capitalize the status
+            widget.status!.toUpperCase(),
+            style: RequestCardStyles.bookingStatusStyle(
+              widget.status == 'Pending'
+                  ? ColorConsts.kPendingButtonColor
+                  : widget.status == 'Confirmed' ||
+                          widget.status == 'Completed' ||
+                          widget.status == 'Delivered'
+                      ? ColorConsts.kAcceptButtonColor
+                      : ColorConsts.kCancelButtonColor,
+            ),
+          ),
+        ],
       ),
       child: Container(
         width: double.infinity,
@@ -139,13 +174,13 @@ class _RequestCardState extends State<RequestCard> {
                         padding: const EdgeInsets.only(left: 4),
                         child: Text(
                             widget.name.isNotEmpty
-                                ? '${widget.name.split(' ').map((name) {
+                                ? widget.name.split(' ').map((name) {
                                     if (name != '') {
                                       return name.capitalize();
                                     } else {
                                       return ' ';
                                     }
-                                  }).join('')}'
+                                  }).join('')
                                 : widget.name,
                             style: RequestCardStyles.photographerNameStyle()),
                       ),
@@ -157,11 +192,14 @@ class _RequestCardState extends State<RequestCard> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           const Icon(
-                            Icons.location_on,
+                            Icons.location_on_outlined,
                             color: ColorConsts.kCancelButtonColor,
                             size: 16,
                           ),
-                          Container(
+                          const SizedBox(
+                            width: 7,
+                          ),
+                          SizedBox(
                             height: 35,
                             width: MediaQuery.of(context).size.width * 0.5,
                             child: Column(
@@ -173,10 +211,10 @@ class _RequestCardState extends State<RequestCard> {
                                           if (wordIndex == 2) {
                                             if (e.length > 2) {
                                               wordIndex = wordIndex + 1;
-                                              return '\n${e} ';
+                                              return '\n$e ';
                                             } else {
                                               wordIndex = wordIndex + 1;
-                                              return ' ${e}\n';
+                                              return ' $e\n';
                                             }
                                           } else if (e.length > 3) {
                                             wordIndex = wordIndex + 1;
@@ -279,14 +317,13 @@ class _RequestCardState extends State<RequestCard> {
                   ),
                   onPressed: () {
                     // move to photovault
-                    Navigator.push(
+                    Navigator.pushNamed(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => PhotoshootDetailsScreen(
-                          bookingId: (widget.key as ValueKey).value,
-                          booking: widget.booking,
-                        ),
-                      ),
+                      '/photoshoot-details/${widget.booking!.id}',
+                      arguments: {
+                        'bookingId': (widget.key as ValueKey).value,
+                        'booking': widget.booking,
+                      },
                     );
                   },
                   child: Padding(

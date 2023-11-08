@@ -2,21 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/login.dart';
 import 'package:nyoko/providers/auth_p.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
 import 'package:nyoko/screens/auth/invitation.dart';
-import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
-import 'package:nyoko/screens/auth/widgets/checkbox.dart';
-import 'package:nyoko/screens/auth/widgets/error.dart';
-import 'package:nyoko/screens/auth/widgets/heading.dart';
 import 'package:nyoko/screens/auth/widgets/input_feild.dart';
 import 'package:nyoko/screens/auth/widgets/link.dart';
 import 'package:nyoko/screens/auth/widgets/text.dart';
-import 'package:nyoko/widgets/topbar.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
@@ -38,6 +32,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool showPass = false;
   String error = '';
 
+  bool errorVisible = false;
   @override
   void dispose() {
     emailController.dispose();
@@ -52,9 +47,8 @@ class _LoginScreenState extends State<LoginScreen> {
         onTap: () {
           FocusScope.of(context).unfocus();
         },
-        child: SingleChildScrollView(
+        child: Center(
           child: Container(
-            height: MediaQuery.of(context).size.height,
             width: MediaQuery.of(context).size.width,
             //background image
 
@@ -66,16 +60,38 @@ class _LoginScreenState extends State<LoginScreen> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const SizedBox(
-                      height: 150,
-                    ),
                     const Text(
                       'NYOKO',
                       style: TextStyle(
                         fontSize: 50,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: ColorConsts.kHeadingsAndLogosColor,
                       ),
+                    ),
+                    const SizedBox(
+                      height: 50,
+                    ),
+                    errorVisible
+                        ? const InfoWidget(
+                            content: 'Invalid email or password',
+                            type: 'error',
+                          )
+                        : const SizedBox.shrink(),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        textCustom(title: 'Recieved an invite? '),
+                        linkCustom(
+                            title: 'Sign up here',
+                            onTap: () {
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: const SignupInvitationCodeScreen(),
+                                  withNavBar: true);
+                            }),
+                      ],
                     ),
                     const SizedBox(
                       height: 10,
@@ -113,7 +129,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         keyboardType: TextInputType.visiblePassword,
                         validator: Validators.passwordValidation),
                     const SizedBox(
-                      height: 20,
+                      height: 43,
                     ),
                     buttonCustom(
                       title: 'Sign In',
@@ -137,8 +153,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                       },
                                     if (value == 401)
                                       {
-                                        EasyLoading.showError(
-                                            'Invalid email or password'),
+                                        EasyLoading.dismiss(),
+                                        setState(() {
+                                          errorVisible = true;
+                                        }),
                                       },
                                     if (value == 500)
                                       {
@@ -149,23 +167,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
                     const SizedBox(
-                      height: 20,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        textCustom(title: 'New member? '),
-                        linkCustom(
-                            title: 'Sign Up',
-                            onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const SignupInvitationCodeScreen(),
-                                  withNavBar: true);
-                            }),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 20,
+                      height: 48,
                     ),
                     linkCustom(
                       title: 'Forgot Password?',

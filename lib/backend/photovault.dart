@@ -1,8 +1,9 @@
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/deliverable%20.dart';
 import 'package:nyoko/models/dropboxFile.dart';
-import 'package:nyoko/Utils/api.dart';
 
 class PhotovaultBackend {
   //make dilivery folder
@@ -12,7 +13,7 @@ class PhotovaultBackend {
       final response = await ApiWrapper.post('/files/make-new-dilivry-folder/',
           body: {'booking_id': bookingId}, isauthenticated: true);
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -38,7 +39,7 @@ class PhotovaultBackend {
       } else {
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -67,7 +68,7 @@ class PhotovaultBackend {
       } else {
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -83,7 +84,7 @@ class PhotovaultBackend {
           isauthenticated: true);
       debugPrint(response.statusCode.toString());
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -103,7 +104,7 @@ class PhotovaultBackend {
       } else {
         return '';
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
