@@ -487,7 +487,9 @@ class MyApp extends StatelessWidget {
                 ],
               ),
             ]),
-        builder: EasyLoading.init(),
+        builder: EasyLoading.init(
+          builder: (context, child) => child!,
+        ),
       ),
     );
   }

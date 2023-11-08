@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/request_card_styles.dart';
 import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/screens/photoshootDetails.dart';
 import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -317,13 +318,14 @@ class _RequestCardState extends State<RequestCard> {
                   ),
                   onPressed: () {
                     // move to photovault
-                    Navigator.pushNamed(
+                    Navigator.push(
                       context,
-                      '/photoshoot-details/${widget.booking!.id}',
-                      arguments: {
-                        'bookingId': (widget.key as ValueKey).value,
-                        'booking': widget.booking,
-                      },
+                      MaterialPageRoute(
+                        builder: (context) => PhotoshootDetailsScreen(
+                          bookingId: (widget.key as ValueKey).value,
+                          booking: widget.booking,
+                        ),
+                      ),
                     );
                   },
                   child: Padding(
