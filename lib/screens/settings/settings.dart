@@ -56,13 +56,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   vertical: AlignmentConstants.topPadding),
               child: SingleChildScrollView(
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    const Text(
+                      'YOUR PROFILE',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 40,
+                    ),
                     widget.isLogedIn! && widget.isAbleToRequest!
                         ? settingTile(
                             title: 'Become a Photographer',
                             icon: const Icon(
                               Icons.camera_alt_outlined,
-                              color: Colors.white,
+                              color: ColorConsts.kBodyTextColor,
                             ),
                             onTap: () {
                               var ableToRequest =
@@ -85,10 +100,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     widget.isLogedIn!
                         ? widget.isAbleToRequest == false
                             ? settingTile(
-                                title: 'Switch Account',
+                                title: 'Switch account',
                                 icon: const Icon(
-                                  Icons.group_outlined,
-                                  color: Colors.white,
+                                  Icons.toggle_on_outlined,
+                                  color: ColorConsts.kBodyTextColor,
                                 ),
                                 onTap: () {
                                   Provider.of<ProfileP>(context, listen: false)
@@ -100,15 +115,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         : const SizedBox(),
                     if (widget.isLogedIn!)
                       const Divider(
-                        color: Colors.white,
-                        thickness: 1,
+                        color: ColorConsts.kBodyTextColor,
+                        thickness: 0.5,
                       ),
                     widget.isLogedIn!
                         ? settingTile(
                             title: 'Profile',
                             icon: const Icon(
                               Icons.person_outline,
-                              color: Colors.white,
+                              color: ColorConsts.kBodyTextColor,
                             ),
                             onTap: () {
                               PersistentNavBarNavigator.pushNewScreen(
@@ -124,7 +139,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             title: 'Login',
                             icon: const Icon(
                               Icons.login_outlined,
-                              color: Colors.white,
+                              color: ColorConsts.kBodyTextColor,
                             ),
                             onTap: () {
                               PersistentNavBarNavigator.pushNewScreen(context,
@@ -132,11 +147,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   withNavBar: true);
                             },
                           ),
+                    //divider
+                    const Divider(
+                      color: ColorConsts.kBodyTextColor,
+                      thickness: 0.5,
+                    ),
                     widget.isLogedIn!
                         ? settingTile(
                             title: 'Account',
-                            icon:
-                                const Icon(Icons.settings, color: Colors.white),
+                            icon: const Icon(Icons.settings_outlined,
+                                color: ColorConsts.kBodyTextColor),
                             onTap: () {
                               PersistentNavBarNavigator.pushNewScreen(context,
                                   screen: const AccountScreen(),
@@ -147,7 +167,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             title: 'Sign Up',
                             icon: const Icon(
                               Icons.app_registration_outlined,
-                              color: Colors.white,
+                              color: ColorConsts.kBodyTextColor,
                             ),
                             onTap: () {
                               PersistentNavBarNavigator.pushNewScreen(context,
@@ -155,12 +175,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   withNavBar: true);
                             },
                           ),
+
+                    //divider
+                    const Divider(
+                      color: ColorConsts.kBodyTextColor,
+                      thickness: 0.5,
+                    ),
                     widget.isLogedIn! && !widget.isPhotographer!
                         ? settingTile(
                             title: 'Saved Photographers',
                             icon: const Icon(
-                              Icons.bookmark_added_outlined,
-                              color: Colors.white,
+                              Icons.favorite_border_outlined,
+                              color: ColorConsts.kBodyTextColor,
                             ),
                             onTap: () {
                               PersistentNavBarNavigator.pushNewScreen(context,
@@ -170,47 +196,55 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           )
                         : const SizedBox(),
                     //is loged in and is photographer show settings tile for Calendar
-
-                    const Divider(
-                      color: Colors.white,
-                      thickness: 1,
-                    ),
+                    if (widget.isLogedIn! && !widget.isPhotographer!)
+                      const Divider(
+                        color: ColorConsts.kBodyTextColor,
+                        thickness: 0.5,
+                      ),
                     settingTile(
                       title: 'Feedback',
                       icon: const Icon(Icons.feedback_outlined,
-                          color: Colors.white),
+                          color: ColorConsts.kBodyTextColor),
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: const FeedBackScreen(), withNavBar: true);
                       },
                     ),
+                    const Divider(
+                      color: ColorConsts.kBodyTextColor,
+                      thickness: 0.5,
+                    ),
                     settingTile(
                       title: 'Contact',
-                      icon:
-                          const Icon(Icons.phone_outlined, color: Colors.white),
+                      icon: const Icon(Icons.phone_outlined,
+                          color: ColorConsts.kBodyTextColor),
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: const ContactUs(), withNavBar: true);
                       },
                     ),
+                    const Divider(
+                      color: ColorConsts.kBodyTextColor,
+                      thickness: 0.5,
+                    ),
                     settingTile(
                       title: 'Invite Others',
-                      icon:
-                          const Icon(Icons.share_outlined, color: Colors.white),
+                      icon: const Icon(Icons.share_outlined,
+                          color: ColorConsts.kBodyTextColor),
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: const InviteScreen(), withNavBar: true);
                       },
                     ),
                     const Divider(
-                      color: Colors.white,
-                      thickness: 1,
+                      color: ColorConsts.kBodyTextColor,
+                      thickness: 0.5,
                     ),
                     widget.isLogedIn!
                         ? settingTile(
                             title: 'Logout',
                             icon: const Icon(Icons.logout_outlined,
-                                color: Colors.white),
+                                color: ColorConsts.kBodyTextColor),
                             onTap: () {
                               Provider.of<Authentication>(context,
                                       listen: false)

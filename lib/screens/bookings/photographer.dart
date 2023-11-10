@@ -91,8 +91,11 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            imageSliderPP(widget.id, context, photographerFUllProfile),
-            const SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 23),
+              child: imageSliderPP(widget.id, context, photographerFUllProfile),
+            ),
+            const SizedBox(height: 40),
             //row  with profile picture and name
             FutureBuilder(
                 future: photographerFUllProfile,
@@ -102,10 +105,17 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         const SizedBox(width: 20),
-                        CircleAvatar(
-                          radius: 50,
-                          backgroundImage: CachedNetworkImageProvider(
-                            '${snapshot.data?.profilePhoto}',
+                        Container(
+                          height: 100,
+                          width: 100,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12),
+                            image: DecorationImage(
+                              image: CachedNetworkImageProvider(
+                                '${snapshot.data?.profilePhoto}',
+                              ),
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 20),
@@ -116,9 +126,10 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                             Text(
                               '${snapshot.data?.firstName} ${snapshot.data?.lastName}',
                               style: const TextStyle(
-                                fontSize: 20,
+                                fontSize: 22,
                                 fontFamily: kFontFamily,
                                 fontWeight: FontWeight.w600,
+                                letterSpacing: 1.2,
                               ),
                             ),
                             const SizedBox(height: 10),
@@ -126,12 +137,14 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               children: [
                                 const Icon(
                                   Icons.location_on_outlined,
+                                  size: 16,
                                   color: ColorConsts.kHeadingsAndLogosColor,
                                 ),
+                                const SizedBox(width: 12),
                                 Text(
                                   '${snapshot.data?.homeLocation}',
                                   style: const TextStyle(
-                                    fontSize: 15,
+                                    fontSize: 16,
                                     fontFamily: kFontFamily,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -142,8 +155,9 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                             Row(
                               children: [
                                 const Icon(
-                                  Icons.star,
-                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  Icons.star_outline,
+                                  size: 16,
+                                  color: ColorConsts.kPendingButtonColor,
                                 ),
                                 const SizedBox(width: 5),
                                 FutureBuilder(
@@ -166,6 +180,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                         '0.0 (0 reviews)',
                                         style: TextStyle(
                                           fontSize: 15,
+                                          color: ColorConsts.kBodyTextColor,
                                           fontFamily: kFontFamily,
                                           fontWeight: FontWeight.w600,
                                         ),
@@ -188,8 +203,13 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             const SizedBox(width: 20),
-                            const CircleAvatar(
-                              radius: 50,
+                            Container(
+                              height: 100,
+                              width: 100,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: ColorConsts.kCardsColor,
+                              ),
                             ),
                             const SizedBox(width: 20),
                             Column(
@@ -204,7 +224,13 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                 const SizedBox(height: 10),
                                 Container(
                                   width: 200,
-                                  height: 20,
+                                  height: 14,
+                                  color: ColorConsts.kCardsColor,
+                                ),
+                                const SizedBox(height: 10),
+                                Container(
+                                  width: 200,
+                                  height: 14,
                                   color: ColorConsts.kCardsColor,
                                 ),
                               ],
@@ -216,6 +242,20 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                   }
                 }),
 
+            const SizedBox(height: 20),
+            //about heading all Caps with kBoddyTextColor font size of 16
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Text(
+                'About'.toUpperCase(),
+                style: const TextStyle(
+                  fontSize: 16,
+                  color: ColorConsts.kBodyTextColor,
+                  fontFamily: kFontFamily,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+            ),
             const SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -230,7 +270,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         lessStyle: const TextStyle(
                           fontSize: 15,
                           fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
+                          color: ColorConsts.kHeadingsAndLogosColor,
+                          fontWeight: FontWeight.w400,
                         ),
                         moreStyle: const TextStyle(
                           fontSize: 15,
@@ -261,6 +302,60 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                   }),
             ),
             const SizedBox(height: 20),
+            Container(
+              width: MediaQuery.of(context).size.width,
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: TextButton(
+                onPressed: () {},
+                style: ButtonStyle(
+                  backgroundColor: MaterialStateProperty.all(
+                      ColorConsts.kHeadingsAndLogosColor),
+                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                  ),
+                  padding: MaterialStateProperty.all(
+                    const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
+                  ),
+                ),
+                child: const Text(
+                  'Request a Booking',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            //Rich text this "Got an inquiry for the photographer before you book? Send a message instead."
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: RichText(
+                text: const TextSpan(
+                  text: 'Got an inquiry for the photographer before you book?',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontFamily: kFontFamily,
+                    fontWeight: FontWeight.w400,
+                    color: ColorConsts.kBodyTextColor,
+                  ),
+                  children: [
+                    TextSpan(
+                      text: ' Send a message instead.',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontFamily: 'Lato, sans-serif',
+                        fontWeight: FontWeight.w600,
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
             Provider.of<ProfileP>(context, listen: false).isMe(widget.id)
                 ? GestureDetector(
                     onTap: () {

@@ -1,18 +1,11 @@
-import 'package:custom_date_range_picker/custom_date_range_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
-import 'package:intl/intl.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/common.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/providers/packagesp.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searcheduserhr.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
 import 'package:nyoko/widgets/search_bar.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -104,9 +97,8 @@ class _SearcedScreenState extends State<SearcedScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context, listen: false).isVerifiedPhotographer();
     return Scaffold(
+      appBar: AppBar(),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),

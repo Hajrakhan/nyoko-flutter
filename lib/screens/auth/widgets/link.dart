@@ -15,7 +15,6 @@ Widget linkCustom({
         fontFamily: kFontFamily,
         letterSpacing: 1,
         height: 1.2,
-        decoration: TextDecoration.underline,
         overflow: TextOverflow.ellipsis,
       ),
     ),

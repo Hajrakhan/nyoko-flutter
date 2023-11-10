@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 
 Widget settingTile(
     {required String title, required Widget icon, required Function() onTap}) {
@@ -16,7 +17,8 @@ Widget settingTile(
     ),
     trailing: const Icon(
       Icons.arrow_forward_ios,
-      color: Colors.white,
+      size: 16,
+      color: ColorConsts.kBodyTextColor,
     ),
   );
 }

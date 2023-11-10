@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/profile/profile.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
-import 'package:pie_chart/pie_chart.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ChecklistScreen extends StatefulWidget {
   static const routeName = 'checklist';
@@ -23,20 +21,42 @@ class ChecklistScreen extends StatefulWidget {
 class _ChecklistScreenState extends State<ChecklistScreen> {
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      // appBar: AppBar(title: TopBar(title: "NYOKO", logedIn: true)),
+      appBar: AppBar(),
       body: Consumer<UserP>(builder: (context, UserP user, child) {
         return FutureBuilder(
             future: user.getChecklist(),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
-                return Center(
-                    child: SpinKitDoubleBounce(
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                  size: 50.0,
-                ));
+                return Shimmer.fromColors(
+                  baseColor: ColorConsts.kCardsColor, // Light grey
+                  highlightColor: ColorConsts.kBodyTextColor, // Light black
+                  child: Container(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        const SizedBox(height: 50),
+                        // Placeholder Container for PieChart
+                        Container(
+                          height: 150, // Adjust the height as needed
+                          width: double.infinity,
+                          color: Colors.grey[300], // Light grey
+                        ),
+                        const SizedBox(height: 50),
+                        // Placeholder Container for Text
+                        Container(
+                          height: 20, // Adjust the height as needed
+                          width: double.infinity,
+                          color: Colors.grey[300], // Light grey
+                        ),
+                        const SizedBox(height: 43),
+                        // Rest of your shimmer loading sections...
+                      ],
+                    ),
+                  ),
+                );
               }
               if (snapshot.hasError) {
                 throw Exception(snapshot.error);
@@ -47,216 +67,182 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    //checklist
-                    Container(
-                        child: const Row(
-                      children: [
-                        Text(
-                          'Checklist',
-                          style: TextStyle(
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                              fontFamily: kFontFamily,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 20),
-                        ),
-                      ],
-                    )),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 50),
                     //pie chart
-                    PieChart(
-                      totalValue: 100,
-                      dataMap: {
-                        'Inomplete': snapshot.data?.profileCompletionPercentage
-                                .toDouble() ??
-                            0,
-                        'Completed': snapshot.data?.profileCompletionPercentage
-                                .toDouble() ??
-                            0 - 100,
-                      },
-                      animationDuration: const Duration(milliseconds: 800),
-                      chartLegendSpacing: 32,
-                      chartRadius: MediaQuery.of(context).size.width / 3.2,
-                      colorList: const [
-                        Colors.red,
-                        Colors.green,
-                      ],
-                      initialAngleInDegree: 0,
-                      chartType: ChartType.ring,
-                      ringStrokeWidth: 32,
-                      centerText:
-                          snapshot.data?.profileCompletionPercentage.toString(),
-                      legendOptions: const LegendOptions(
-                        showLegendsInRow: false,
-                        legendPosition: LegendPosition.right,
-                        showLegends: true,
-                        legendShape: BoxShape.circle,
-                        legendTextStyle: TextStyle(
-                          fontWeight: FontWeight.bold,
+                    Container(
+                      height: 126, // Adjust the height as needed
+
+                      decoration: const BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage('assets/charts/checklist_20.png'),
+                          fit: BoxFit.fitHeight,
                         ),
                       ),
-                      chartValuesOptions: const ChartValuesOptions(
-                        showChartValueBackground: true,
-                        showChartValues: true,
-                        showChartValuesInPercentage: false,
-                        showChartValuesOutside: false,
+                    ),
+                    const SizedBox(height: 10),
+                    const SizedBox(
+                      width: 243,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5),
+                            child: Text(
+                              '0',
+                              style: TextStyle(
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 12),
+                            ),
+                          ),
+                          Text(
+                            'Complete',
+                            style: TextStyle(
+                                color: ColorConsts.kBodyTextColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12),
+                          ),
+                          Text(
+                            '100',
+                            style: TextStyle(
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w400,
+                                fontSize: 12),
+                          ),
+                        ],
                       ),
                     ),
                     const SizedBox(height: 50),
-                    const Text(
-                      'Profile Completion Steps',
-                      style: TextStyle(
-                          color: ColorConsts.kHeadingsAndLogosColor,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 20),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20),
+                      child: Text(
+                        'Complete these steps to publish your profile',
+                        style: TextStyle(
+                            color: ColorConsts.kBodyTextColor,
+                            fontFamily: kFontFamily,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15),
+                      ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 43),
 
                     GestureDetector(
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: ProfileScreen(), withNavBar: true);
                       },
-                      child: Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                            color: ColorConsts.kCardsColor,
-                            borderRadius: BorderRadius.circular(6)),
-                        child: Row(
-                          children: [
-                            const SizedBox(
-                              width: 20,
-                            ),
-                            snapshot.data?.profileCompleted == true
-                                ? const Icon(
-                                    Icons.check_circle_outline,
-                                    color: Colors.green,
-                                    size: 30,
-                                  )
-                                : const Icon(
-                                    Icons.circle_outlined,
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                    size: 30,
-                                  ),
-                            const SizedBox(width: 5),
-                            const Text(
-                              'Profile Updated',
-                              style: TextStyle(
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                  fontFamily: kFontFamily,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 20),
-                            ),
-                          ],
-                        ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const SizedBox(
+                            width: 20,
+                          ),
+                          snapshot.data?.profileCompleted == true
+                              ? SvgPicture.asset(
+                                  'assets/icons/checkbox.svg',
+                                  height: 25,
+                                  width: 27,
+                                )
+                              : SvgPicture.asset(
+                                  'assets/icons/checkbox_unchecked.svg',
+                                  height: 25,
+                                  width: 27,
+                                ),
+                          const SizedBox(width: 16),
+                          const Text(
+                            'Update profile',
+                            style: TextStyle(
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w500,
+                                fontSize: 16),
+                          ),
+                        ],
                       ),
                     ),
                     const SizedBox(
-                      height: 10,
+                      height: 38,
                     ),
 
-                    const Icon(
-                      Icons.arrow_downward,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      size: 20,
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
                     GestureDetector(
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: ProfileScreen(), withNavBar: true);
                       },
-                      child: Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                            color: ColorConsts.kCardsColor,
-                            borderRadius: BorderRadius.circular(6)),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            const SizedBox(
-                              width: 20,
-                            ),
-                            snapshot.data?.portfolio == true
-                                ? const Icon(
-                                    Icons.check_circle_outline,
-                                    color: Colors.green,
-                                    size: 30,
-                                  )
-                                : const Icon(
-                                    Icons.circle_outlined,
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                    size: 30,
-                                  ),
-                            const SizedBox(
-                              width: 5,
-                            ),
-                            const Text(
-                              'Portfolio Uploaded',
-                              style: TextStyle(
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                  fontFamily: kFontFamily,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 20),
-                            ),
-                          ],
-                        ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const SizedBox(
+                            width: 20,
+                          ),
+                          snapshot.data?.portfolio == true
+                              ? SvgPicture.asset(
+                                  'assets/icons/checkbox.svg',
+                                  height: 25,
+                                  width: 27,
+                                )
+                              : SvgPicture.asset(
+                                  'assets/icons/checkbox_unchecked.svg',
+                                  height: 25,
+                                  width: 27,
+                                ),
+                          const SizedBox(
+                            width: 16,
+                          ),
+                          const Text(
+                            'Upload photo on Portfolio',
+                            style: TextStyle(
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w500,
+                                fontSize: 16),
+                          ),
+                        ],
                       ),
                     ),
                     //downward arrow
                     const SizedBox(
-                      height: 10,
+                      height: 38,
                     ),
-                    const Icon(
-                      Icons.arrow_downward,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      size: 20,
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
+
                     GestureDetector(
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: const CreatePkgWidget(), withNavBar: true);
                       },
-                      child: Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                            color: ColorConsts.kCardsColor,
-                            borderRadius: BorderRadius.circular(6)),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            const SizedBox(
-                              width: 20,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const SizedBox(
+                            width: 20,
+                          ),
+                          snapshot.data?.bookingItem == true
+                              ? SvgPicture.asset(
+                                  'assets/icons/checkbox.svg',
+                                  height: 25,
+                                  width: 27,
+                                )
+                              : SvgPicture.asset(
+                                  'assets/icons/checkbox_unchecked.svg',
+                                  height: 25,
+                                  width: 27,
+                                ),
+                          const SizedBox(
+                            width: 16,
+                          ),
+                          const Text(
+                            'Add at least 1 Package',
+                            style: TextStyle(
+                              color: ColorConsts.kHeadingsAndLogosColor,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 16,
                             ),
-                            snapshot.data?.bookingItem == true
-                                ? const Icon(
-                                    Icons.check_circle_outline,
-                                    color: Colors.green,
-                                    size: 30,
-                                  )
-                                : const Icon(
-                                    Icons.circle_outlined,
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                    size: 30,
-                                  ),
-                            const SizedBox(
-                              width: 5,
-                            ),
-                            const Text(
-                              'At least 1 package Uploaded',
-                              style: TextStyle(
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                  fontFamily: kFontFamily,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 20),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ],

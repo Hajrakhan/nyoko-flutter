@@ -1,22 +1,13 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/models/availibility.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/bookings.dart';
-import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/calander/availibility.dart';
-import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/widgets/photoshoots/request_card.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:scrollable_clean_calendar/controllers/clean_calendar_controller.dart';
-import 'package:scrollable_clean_calendar/models/day_values_model.dart';
-import 'package:scrollable_clean_calendar/scrollable_clean_calendar.dart';
-import 'package:scrollable_clean_calendar/utils/enums.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CalanderScreen extends StatefulWidget {
@@ -37,13 +28,14 @@ class _CalanderScreenState extends State<CalanderScreen> {
   CalendarFormat _calendarFormat = CalendarFormat.month;
   @override
   Widget build(BuildContext context) {
-    final CleanCalendarController _calendarController = CleanCalendarController(
+    final CleanCalendarController calendarController = CleanCalendarController(
         maxDate: DateTime.now().add(const Duration(days: 365)),
         minDate: DateTime.now(),
         rangeMode: selectionMode,
         onDayTapped: (day) {},
         onRangeSelected: (minDate, maxDate) {});
     return Scaffold(
+      appBar: AppBar(),
       body: Container(
         child: SingleChildScrollView(
           child: Column(
@@ -109,7 +101,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                         width: 1,
                       ),
                     ),
-                    cellMargin: EdgeInsets.all(2),
+                    cellMargin: const EdgeInsets.all(2),
                     defaultDecoration: BoxDecoration(
                       color: ColorConsts.kCardsColor,
                       borderRadius: BorderRadius.circular(8),
@@ -181,7 +173,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                         color: ColorConsts.kCardsColor,
                         position:
                             //hundered from the position of the tap
-                            RelativeRect.fromLTRB(100, 100, 0, 0),
+                            const RelativeRect.fromLTRB(100, 100, 0, 0),
                         items: [
                           PopupMenuItem(
                             child: TextButton(
@@ -193,7 +185,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                                     ),
                                     withNavBar: true);
                               },
-                              child: Text(
+                              child: const Text(
                                 "Set Availability",
                                 style: TextStyle(
                                   color: Colors.white,
@@ -205,7 +197,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                           PopupMenuItem(
                             child: TextButton(
                               onPressed: () {},
-                              child: Text(
+                              child: const Text(
                                 "Show Availability",
                                 style: TextStyle(
                                   color: Colors.white,
@@ -234,7 +226,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
               const SizedBox(height: 30),
               Text(
                 "Events ${_rangeStart.day}/${_rangeStart.month}/${_rangeStart.year} - ${_rangeEnd.day}/${_rangeEnd.month}/${_rangeEnd.year}",
-                style: TextStyle(
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -268,15 +260,15 @@ class _CalanderScreenState extends State<CalanderScreen> {
                               color: ColorConsts.kCardsColor,
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: Column(
+                            child: const Column(
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.hourglass_empty,
                                   color: Colors.white,
                                   size: 50,
                                 ),
-                                const SizedBox(height: 10),
-                                const Text(
+                                SizedBox(height: 10),
+                                Text(
                                   "No Bookings Found",
                                   style: TextStyle(
                                     color: Colors.white,
@@ -284,8 +276,8 @@ class _CalanderScreenState extends State<CalanderScreen> {
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                const SizedBox(height: 10),
-                                const Text(
+                                SizedBox(height: 10),
+                                Text(
                                   "You have no bookings on this day",
                                   style: TextStyle(
                                     color: Colors.white,

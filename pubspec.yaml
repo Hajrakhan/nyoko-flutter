@@ -80,4 +80,5 @@ flutter:
   assets:
     - assets/
     - assets/icons/
+    - assets/charts/
     - .env

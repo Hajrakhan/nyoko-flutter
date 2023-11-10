@@ -1,8 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -18,7 +17,7 @@ Widget imageSliderPP(
             animateToClosest: false,
             viewportFraction: 1.0,
             autoPlay: true,
-            height: 300,
+            height: 330,
             autoPlayInterval: const Duration(seconds: 4),
             autoPlayAnimationDuration: const Duration(milliseconds: 300),
             autoPlayCurve: Curves.fastOutSlowIn,
@@ -123,9 +122,12 @@ Widget imageSliderPP(
         child: Shimmer.fromColors(
           baseColor: Colors.grey,
           highlightColor: Colors.black,
-          child: const Icon(
-            Icons.image,
-            size: 50,
+          child: Container(
+            height: 300,
+            decoration: const BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+              color: Colors.grey,
+            ),
           ),
         ),
       );

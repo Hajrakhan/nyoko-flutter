@@ -89,17 +89,18 @@ class _SignupInvitationCodeScreenState
                 6,
                 (index) => SizedBox(
                   width: 60,
-                  height: 80,
+                  height: 70,
                   child: TextField(
                     controller: _otpControllers[index],
                     keyboardType: TextInputType.number,
                     maxLength: 1,
-                    cursorHeight: 60,
+                    cursorHeight: 50,
                     style: const TextStyle(
                       fontSize: 30,
                       fontWeight: FontWeight.w600,
                       color: ColorConsts.kTextColor,
                     ),
+                    cursorColor: ColorConsts.kTextColor,
                     //do not allow user to enter characters
                     inputFormatters: [
                       FilteringTextInputFormatter.digitsOnly,

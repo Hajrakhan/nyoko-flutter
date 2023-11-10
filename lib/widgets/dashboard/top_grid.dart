@@ -1,18 +1,14 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/dashboard_styles.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/leaderboard.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/checklist.dart';
 import 'package:nyoko/screens/leaderboard/leaderboard.dart';
 import 'package:nyoko/screens/packages.dart';
-import 'package:nyoko/screens/rank.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -67,7 +63,7 @@ Widget topGridDesktop() {
                               ),
                               snapshot.data == 100
                                   ? SvgPicture.asset(
-                                      roundedTickIcon,
+                                      'assets/icons/dashboard_checklist.svg',
                                       height: 32,
                                       color: Colors.green,
                                     )
@@ -158,10 +154,9 @@ Widget topGridDesktop() {
                               const SizedBox(
                                 height: 20,
                               ),
-                              const Icon(
-                                Icons.leaderboard,
-                                color: ColorConsts.kCancelButtonColor,
-                                size: 32,
+                              SvgPicture.asset(
+                                'assets/icons/dashboard_rank.svg',
+                                height: 32,
                               ),
                               const SizedBox(
                                 height: 20,
@@ -239,10 +234,9 @@ Widget topGridDesktop() {
                       const SizedBox(
                         height: 20,
                       ),
-                      const Icon(
-                        CupertinoIcons.square_stack_3d_up_fill,
-                        color: ColorConsts.kRankColor,
-                        size: 32,
+                      SvgPicture.asset(
+                        'assets/icons/dashboard_box.svg',
+                        height: 32,
                       ),
                       const SizedBox(
                         height: 20,

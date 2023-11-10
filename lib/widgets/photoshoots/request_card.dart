@@ -80,11 +80,16 @@ class _RequestCardState extends State<RequestCard> {
               color: ColorConsts.kAcceptButtonColor,
               size: 12,
             ),
-          if (widget.status == 'Cancelled' ||
-              widget.status == 'Rejected' ||
-              widget.status == 'Withdrawn')
+          if (widget.status == 'Withdrawn')
             const Icon(
               Icons.history_rounded,
+              weight: 0.2,
+              color: ColorConsts.kCancelButtonColor,
+              size: 12,
+            ),
+          if (widget.status == 'Cancelled' || widget.status == 'Rejected')
+            const Icon(
+              Icons.cancel_outlined,
               weight: 0.2,
               color: ColorConsts.kCancelButtonColor,
               size: 12,

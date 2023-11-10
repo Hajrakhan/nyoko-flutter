@@ -1,18 +1,15 @@
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:provider/provider.dart';
-import 'package:shimmer/shimmer.dart';
 
 class UploadManagerScreen extends StatefulWidget {
   final int bookingId;
-  UploadManagerScreen({super.key, required this.bookingId});
+  const UploadManagerScreen({super.key, required this.bookingId});
 
   @override
   State<UploadManagerScreen> createState() => _UploadManagerScreenState();
@@ -101,6 +98,8 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                 ),
                 child: TextButton(
                   onPressed: () {
+                    EasyLoading.show(status: 'Adding Files to Upload');
+
                     ImagePicker()
                         .pickMultiImage(imageQuality: 50)
                         .then((value) => {
@@ -110,7 +109,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                                 {
                                   //add the files to the job
                                   uploadProvider.addFilesToJob(
-                                      widget.bookingId, value!)
+                                      widget.bookingId, value)
                                 }
                               else
                                 {
@@ -118,9 +117,10 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                                   uploadProvider.createJob(widget.bookingId),
                                   //add the files to the job
                                   uploadProvider.addFilesToJob(
-                                      widget.bookingId, value!)
-                                }
+                                      widget.bookingId, value)
+                                },
                             });
+                    EasyLoading.dismiss();
                   },
                   child: const Text('Add File to Upload',
                       style: TextStyle(
@@ -141,6 +141,8 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
               ),
               child: TextButton(
                 onPressed: () {
+                  EasyLoading.show(status: 'Adding Files to Upload');
+
                   ImagePicker()
                       .pickMultiImage(imageQuality: 50)
                       .then((value) => {
@@ -150,7 +152,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                               {
                                 //add the files to the job
                                 uploadProvider.addFilesToJob(
-                                    widget.bookingId, value!)
+                                    widget.bookingId, value)
                               }
                             else
                               {
@@ -158,9 +160,10 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                                 uploadProvider.createJob(widget.bookingId),
                                 //add the files to the job
                                 uploadProvider.addFilesToJob(
-                                    widget.bookingId, value!)
+                                    widget.bookingId, value)
                               }
                           });
+                  EasyLoading.dismiss();
                 },
                 child: const Text('Add File to Upload',
                     style: TextStyle(
@@ -284,7 +287,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                                       : 1,
                               backgroundColor:
                                   ColorConsts.kHeadingsAndLogosColor,
-                              valueColor: AlwaysStoppedAnimation<Color>(
+                              valueColor: const AlwaysStoppedAnimation<Color>(
                                   ColorConsts.kCardsColor),
                             ),
                           ],
@@ -376,7 +379,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
 
   Widget _buildUploadedPhotosTab(FileUploadProvider uploadProvider) {
     return Container(
-        padding: EdgeInsets.all(20),
+        padding: const EdgeInsets.all(20),
         child: Column(children: [
           if (uploadProvider.jobs
                   .any((element) => element.bookingId == widget.bookingId) &&
@@ -437,7 +440,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                             ),
 
                             //progress bar
-                            LinearProgressIndicator(
+                            const LinearProgressIndicator(
                               value: 1,
                               backgroundColor:
                                   ColorConsts.kHeadingsAndLogosColor,
@@ -446,7 +449,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                             ),
                           ],
                         ),
-                        subtitle: Text('Uploaded',
+                        subtitle: const Text('Uploaded',
                             style: TextStyle(
                               color: ColorConsts.kCardsColor,
                               fontWeight: FontWeight.normal,
@@ -470,8 +473,8 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                 border: Border.all(color: ColorConsts.kCardsColor),
                 borderRadius: BorderRadius.circular(6),
               ),
-              child: Center(
-                child: const Text(
+              child: const Center(
+                child: Text(
                   'No Files Uploaded Yet',
                   style: TextStyle(
                     color: ColorConsts.kHeadingsAndLogosColor,

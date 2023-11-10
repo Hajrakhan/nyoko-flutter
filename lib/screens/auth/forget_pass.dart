@@ -3,8 +3,6 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/models/forgotpass.dart';
 import 'package:nyoko/providers/auth_p.dart';
-import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/auth/reset_pass.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
@@ -12,7 +10,6 @@ import 'package:nyoko/screens/auth/widgets/error.dart';
 import 'package:nyoko/screens/auth/widgets/heading.dart';
 import 'package:nyoko/screens/auth/widgets/input_feild.dart';
 import 'package:nyoko/screens/auth/widgets/text.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class ForgotPassScreen extends StatefulWidget {
@@ -56,8 +53,6 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       body: GestureDetector(
         onTap: () {
@@ -99,7 +94,7 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                     title: 'Forgot Password',
                   ),
                   const SizedBox(
-                    height: 10,
+                    height: 20,
                   ),
                   textCustom(
                     maxLines: 2,
@@ -111,7 +106,7 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                       ? errorCustom(title: error, context: context)
                       : const SizedBox(),
                   const SizedBox(
-                    height: 20,
+                    height: 40,
                   ),
                   isemailerr
                       ? inputCustom(
@@ -128,7 +123,7 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                           keyboardType: TextInputType.emailAddress,
                           validator: Validators.validateEmail),
                   const SizedBox(
-                    height: 20,
+                    height: 40,
                   ),
                   loading
                       ? Center(

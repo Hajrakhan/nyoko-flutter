@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/notification_p.dart';
@@ -27,6 +27,7 @@ class BottomBarNew extends StatefulWidget {
 class _BottomBarNewState extends State<BottomBarNew> {
   final PersistentTabController _controller =
       PersistentTabController(initialIndex: 0);
+  int _selectedIndex = 0;
   List<Widget> _buildScreens() {
     return [
       const HomeScreen(),
@@ -44,8 +45,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
   List<Widget> _buildScreensPhotographer() {
     return [
       const DashboardScreen(),
-      const PackagesScreen(),
       const PhotoshootScreen(),
+      const PackagesScreen(),
       NotificationsScreen(),
       SettingsScreen(
           isPhotographer:
@@ -59,46 +60,210 @@ class _BottomBarNewState extends State<BottomBarNew> {
     return [
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.home),
+        icon: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              'assets/icons/home.svg',
+              height: 26,
+              fit: BoxFit.fitWidth,
+              allowDrawingOutsideViewBox: true,
+              colorFilter: ColorFilter.mode(
+                  _selectedIndex == 0
+                      ? ColorConsts.kHeadingsAndLogosColor
+                      : ColorConsts.otherGrey,
+                  BlendMode.srcATop),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "Home",
+              style: TextStyle(
+                color: _selectedIndex == 0
+                    ? ColorConsts.kHeadingsAndLogosColor
+                    : ColorConsts.otherGrey,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            )
+          ],
+        ),
+        activeColorPrimary: ColorConsts.kBodyTextColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
+        activeColorSecondary: ColorConsts.kBodyTextColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
+      ),
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              'assets/icons/photoshoot.svg',
+              height: 26,
+              fit: BoxFit.fitWidth,
+              allowDrawingOutsideViewBox: true,
+              colorFilter: ColorFilter.mode(
+                  _selectedIndex == 1
+                      ? ColorConsts.kHeadingsAndLogosColor
+                      : ColorConsts.otherGrey,
+                  BlendMode.srcATop),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "Bookings",
+              style: TextStyle(
+                color: _selectedIndex == 1
+                    ? ColorConsts.kHeadingsAndLogosColor
+                    : ColorConsts.otherGrey,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            )
+          ],
+        ),
         activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorPrimary: ColorConsts.otherGrey,
-        title: ("Home"),
         activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.camera),
+        icon: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              'assets/icons/explore.svg',
+              height: 26,
+              fit: BoxFit.fitWidth,
+              allowDrawingOutsideViewBox: true,
+              colorFilter: ColorFilter.mode(
+                  _selectedIndex == 2
+                      ? ColorConsts.kHeadingsAndLogosColor
+                      : ColorConsts.otherGrey,
+                  BlendMode.srcATop),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "Explore",
+              style: TextStyle(
+                color: _selectedIndex == 2
+                    ? ColorConsts.kHeadingsAndLogosColor
+                    : ColorConsts.otherGrey,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            )
+          ],
+        ),
         activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorPrimary: ColorConsts.otherGrey,
-        title: ("Bookings"),
         activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.search),
+        icon: Stack(
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  'assets/icons/inbox.svg',
+                  height: 26,
+                  fit: BoxFit.fitWidth,
+                  allowDrawingOutsideViewBox: true,
+                  colorFilter: ColorFilter.mode(
+                      _selectedIndex == 3
+                          ? ColorConsts.kHeadingsAndLogosColor
+                          : ColorConsts.otherGrey,
+                      BlendMode.srcATop),
+                ),
+                const SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  "Inbox",
+                  style: TextStyle(
+                    color: _selectedIndex == 3
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                )
+              ],
+            ),
+            Positioned(
+              top: 0,
+              right: 0,
+              child: notificationcount > 0
+                  ? Container(
+                      padding: const EdgeInsets.all(1),
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      constraints: const BoxConstraints(
+                        minWidth: 12,
+                        minHeight: 12,
+                      ),
+                      child: Text(
+                        '$notificationcount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 8,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  : const SizedBox(),
+            )
+          ],
+        ),
         activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorPrimary: ColorConsts.otherGrey,
-        title: ("Explore"),
         activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.chat_bubble),
+        icon: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              'assets/icons/profile.svg',
+              height: 26,
+              fit: BoxFit.fitWidth,
+              allowDrawingOutsideViewBox: true,
+              colorFilter: ColorFilter.mode(
+                  _selectedIndex == 4
+                      ? ColorConsts.kHeadingsAndLogosColor
+                      : ColorConsts.otherGrey,
+                  BlendMode.srcATop),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "Profile",
+              style: TextStyle(
+                color: _selectedIndex == 4
+                    ? ColorConsts.kHeadingsAndLogosColor
+                    : ColorConsts.otherGrey,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            )
+          ],
+        ),
         activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorPrimary: ColorConsts.otherGrey,
-        title: ("Chat"),
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      ),
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: const Icon(CupertinoIcons.settings),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        title: ("Settings"),
         activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorSecondary: ColorConsts.otherGrey,
       ),
@@ -110,46 +275,185 @@ class _BottomBarNewState extends State<BottomBarNew> {
     return [
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.chart_bar_square),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        icon: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              'assets/icons/dashboard.svg',
+              height: 26,
+              fit: BoxFit.fitWidth,
+              allowDrawingOutsideViewBox: true,
+              colorFilter: ColorFilter.mode(
+                  _selectedIndex == 0
+                      ? ColorConsts.kHeadingsAndLogosColor
+                      : ColorConsts.otherGrey,
+                  BlendMode.srcATop),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "Home",
+              style: TextStyle(
+                color: _selectedIndex == 0
+                    ? ColorConsts.kHeadingsAndLogosColor
+                    : ColorConsts.otherGrey,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            )
+          ],
+        ),
+        activeColorPrimary: ColorConsts.kBodyTextColor,
         inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        title: ("Dashboard"),
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kBodyTextColor,
         inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.square_stack_3d_up_fill),
+        icon: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              'assets/icons/photoshoot.svg',
+              height: 26,
+              fit: BoxFit.fitWidth,
+              allowDrawingOutsideViewBox: true,
+              colorFilter: ColorFilter.mode(
+                  _selectedIndex == 1
+                      ? ColorConsts.kHeadingsAndLogosColor
+                      : ColorConsts.otherGrey,
+                  BlendMode.srcATop),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "Bookings",
+              style: TextStyle(
+                color: _selectedIndex == 1
+                    ? ColorConsts.kHeadingsAndLogosColor
+                    : ColorConsts.otherGrey,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            )
+          ],
+        ),
         activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorPrimary: ColorConsts.otherGrey,
-        title: ("Packages"),
         activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.camera),
+        icon: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              'assets/icons/packages.svg',
+              height: 26,
+              fit: BoxFit.fitWidth,
+              allowDrawingOutsideViewBox: true,
+              colorFilter: ColorFilter.mode(
+                  _selectedIndex == 2
+                      ? ColorConsts.kHeadingsAndLogosColor
+                      : ColorConsts.otherGrey,
+                  BlendMode.srcATop),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "Packages",
+              style: TextStyle(
+                color: _selectedIndex == 2
+                    ? ColorConsts.kHeadingsAndLogosColor
+                    : ColorConsts.otherGrey,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            )
+          ],
+        ),
         activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorPrimary: ColorConsts.otherGrey,
-        title: ("Bookings"),
         activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.chat_bubble),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        icon: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Stack(
+              children: [
+                SvgPicture.asset(
+                  'assets/icons/inbox.svg',
+                  height: 26,
+                  fit: BoxFit.fitWidth,
+                  allowDrawingOutsideViewBox: true,
+                  colorFilter: ColorFilter.mode(
+                      _selectedIndex == 3
+                          ? ColorConsts.kHeadingsAndLogosColor
+                          : ColorConsts.otherGrey,
+                      BlendMode.srcATop),
+                ),
+              ],
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "Inbox",
+              style: TextStyle(
+                color: _selectedIndex == 3
+                    ? ColorConsts.kHeadingsAndLogosColor
+                    : ColorConsts.otherGrey,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            )
+          ],
+        ),
+        activeColorPrimary: ColorConsts.kBodyTextColor,
         inactiveColorPrimary: ColorConsts.otherGrey,
-        title: ("Chat"),
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        activeColorSecondary: ColorConsts.kBodyTextColor,
         inactiveColorSecondary: ColorConsts.otherGrey,
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: const Icon(CupertinoIcons.settings),
+        icon: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              'assets/icons/profile.svg',
+              height: 26,
+              fit: BoxFit.fitWidth,
+              allowDrawingOutsideViewBox: true,
+              colorFilter: ColorFilter.mode(
+                  _selectedIndex == 4
+                      ? ColorConsts.kHeadingsAndLogosColor
+                      : ColorConsts.otherGrey,
+                  BlendMode.srcATop),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "Profile",
+              style: TextStyle(
+                  color: _selectedIndex == 4
+                      ? ColorConsts.kHeadingsAndLogosColor
+                      : ColorConsts.otherGrey,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  fontFamily: 'Lato'),
+            )
+          ],
+        ),
         activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorPrimary: ColorConsts.otherGrey,
-        title: ("Settings"),
         activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorSecondary: ColorConsts.otherGrey,
       ),
@@ -202,6 +506,12 @@ class _BottomBarNewState extends State<BottomBarNew> {
           child: PersistentTabView(
             context,
             controller: _controller,
+            onItemSelected: (index) {
+              setState(() {
+                _controller.index = index;
+                _selectedIndex = index;
+              });
+            },
             screens: isPhotographer
                 ? _buildScreensPhotographer()
                 : isloggedIn
@@ -217,13 +527,15 @@ class _BottomBarNewState extends State<BottomBarNew> {
             handleAndroidBackButtonPress: true,
             resizeToAvoidBottomInset: false,
             stateManagement: true,
-            hideNavigationBarWhenKeyboardShows: true,
+            hideNavigationBar: //hide if keyboard is open
+                MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,
+            hideNavigationBarWhenKeyboardShows: false,
             decoration: const NavBarDecoration(
               colorBehindNavBar: ColorConsts.kBackgroundColor,
               border: Border(
                 top: BorderSide(
                   color: ColorConsts.kCardsColor,
-                  width: 1,
+                  width: 0.8,
                 ),
               ),
             ), //if keyboard is open if open set margin to 0 else set margin to 50
@@ -235,6 +547,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
               duration: Duration(milliseconds: 200),
               curve: Curves.ease,
             ),
+            navBarHeight: 70,
 
             screenTransitionAnimation: const ScreenTransitionAnimation(
               animateTabTransition: true,
