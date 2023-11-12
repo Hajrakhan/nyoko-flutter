@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -105,10 +106,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   Icons.toggle_on_outlined,
                                   color: ColorConsts.kBodyTextColor,
                                 ),
-                                onTap: () {
-                                  Provider.of<ProfileP>(context, listen: false)
-                                      .switchProfile();
-                                  RestartWidget.restartApp(context);
+                                onTap: () async {
+                                  // EasyLoading.show(
+                                  //     status: 'Switching account...');
+                                  // Provider.of<ProfileP>(context, listen: false)
+                                  //     .switchProfile();
+                                  // RestartWidget.restartApp(context);
+                                  // EasyLoading.dismiss();
+                                  EasyLoading.show(
+                                      status: 'Switching account...');
+                                  await Provider.of<ProfileP>(context,
+                                          listen: false)
+                                      .switchProfile()
+                                      .then((value) => {
+                                            RestartWidget.restartApp(context),
+                                          });
+
+                                  EasyLoading.dismiss();
                                 },
                               )
                             : const SizedBox()

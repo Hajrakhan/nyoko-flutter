@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
 class RestartWidget extends StatefulWidget {
-  const RestartWidget({super.key, required this.child});
+  const RestartWidget({Key? key, required this.child}) : super(key: key);
 
   final Widget child;
 
   static void restartApp(BuildContext context) {
-    context.findAncestorStateOfType<_RestartWidgetState>()?.restartApp();
+    final _RestartWidgetState? state =
+        context.findAncestorStateOfType<_RestartWidgetState>();
+    state?.restartApp();
   }
 
   @override
@@ -24,9 +26,10 @@ class _RestartWidgetState extends State<RestartWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return KeyedSubtree(
-      key: key,
-      child: widget.child,
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      key: key, // Use the key to rebuild the entire app
+      home: widget.child,
     );
   }
 }
