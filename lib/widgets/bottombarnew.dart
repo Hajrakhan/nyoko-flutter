@@ -529,7 +529,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
             stateManagement: true,
             hideNavigationBar: //hide if keyboard is open
                 MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,
-            hideNavigationBarWhenKeyboardShows: false,
+            hideNavigationBarWhenKeyboardShows: true,
             decoration: const NavBarDecoration(
               colorBehindNavBar: ColorConsts.kBackgroundColor,
               border: Border(

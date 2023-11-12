@@ -69,16 +69,35 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                   children: [
                     const SizedBox(height: 50),
                     //pie chart
-                    Container(
-                      height: 126, // Adjust the height as needed
-
-                      decoration: const BoxDecoration(
-                        image: DecorationImage(
-                          image: AssetImage('assets/charts/checklist_20.png'),
-                          fit: BoxFit.fitHeight,
+                    if (snapshot.connectionState == ConnectionState.done)
+                      Container(
+                        height: 126, // Adjust the height as needed
+                        decoration: BoxDecoration(
+                          image: DecorationImage(
+                            image: snapshot.data!.profileCompletionPercentage ==
+                                    0
+                                ? const AssetImage(
+                                    'assets/charts/checklist_20.png')
+                                : snapshot.data!.profileCompletionPercentage ==
+                                        50
+                                    ? const AssetImage(
+                                        'assets/charts/checklist_55.png')
+                                    : snapshot.data!
+                                                .profileCompletionPercentage ==
+                                            75
+                                        ? const AssetImage(
+                                            'assets/charts/checklist_75.png')
+                                        : snapshot.data!
+                                                    .profileCompletionPercentage ==
+                                                100
+                                            ? const AssetImage(
+                                                'assets/charts/checklist_75.png')
+                                            : const AssetImage(
+                                                'assets/charts/checklist_20.png'),
+                            fit: BoxFit.fitHeight,
+                          ),
                         ),
                       ),
-                    ),
                     const SizedBox(height: 10),
                     const SizedBox(
                       width: 243,

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/common.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:readmore/readmore.dart';
 
@@ -8,11 +8,11 @@ import '../../../Utils/consts/color_consts.dart';
 
 Widget reviewCard(Review review) {
   return Container(
-    margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-    padding: const EdgeInsets.all(10),
+    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 36),
+    margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 25),
     decoration: BoxDecoration(
-      color: ColorConsts.kCardsColor,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: ColorConsts.kCardsColor, width: 1),
     ),
     clipBehavior: Clip.antiAlias,
     constraints: const BoxConstraints(minHeight: 100),
@@ -25,7 +25,7 @@ Widget reviewCard(Review review) {
             Row(
               children: [
                 CircleAvatar(
-                  radius: 20,
+                  radius: 35,
                   backgroundImage: NetworkImage(review.userId!.profilePhoto ??
                       'https://www.pngitem.com/pimgs/m/146-1468479_my-profile-icon-blank-profile-picture-circle-hd.png'),
                 ),
@@ -37,18 +37,23 @@ Widget reviewCard(Review review) {
                     Text(
                       '${review.userId!.firstName} ${review.userId!.lastName}',
                       style: const TextStyle(
-                          fontSize: 16,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w800,
-                          color: ColorConsts.kTextColor),
+                        fontSize: 18,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w600,
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 5,
                     ),
                     Text(
                       dateConverter(review.created!),
                       style: const TextStyle(
-                          fontSize: 16,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w400,
-                          color: ColorConsts.kTextColor),
+                        fontSize: 12,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w400,
+                        color: ColorConsts.darkGrey,
+                      ),
                     ),
                   ],
                 ),
@@ -57,8 +62,8 @@ Widget reviewCard(Review review) {
             Row(
               children: [
                 const Icon(
-                  Icons.star,
-                  color: Colors.yellow,
+                  Icons.star_outline,
+                  color: ColorConsts.kPendingButtonColor,
                 ),
                 const SizedBox(
                   width: 5,
@@ -66,16 +71,17 @@ Widget reviewCard(Review review) {
                 Text(
                   review.rating.toString(),
                   style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: ColorConsts.kTextColor),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: ColorConsts.kBodyTextColor,
+                  ),
                 ),
               ],
             ),
           ],
         ),
         const SizedBox(
-          height: 10,
+          height: 26,
         ),
         ReadMoreText(
           review.review!,
@@ -85,10 +91,11 @@ Widget reviewCard(Review review) {
           trimCollapsedText: 'Show more',
           trimExpandedText: 'Show less',
           style: const TextStyle(
-              fontSize: 16,
-              fontFamily: kFontFamily,
-              fontWeight: FontWeight.w400,
-              color: ColorConsts.kTextColor),
+            fontSize: 14,
+            fontFamily: kFontFamily,
+            fontWeight: FontWeight.w400,
+            color: ColorConsts.kBodyTextColor,
+          ),
         ),
       ],
     ),

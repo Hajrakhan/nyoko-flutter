@@ -10,11 +10,10 @@ import 'package:shimmer/shimmer.dart';
 Widget packagesSlider(BuildContext context, List<BookingItem> bookingItem) {
   return CarouselSlider(
     options: CarouselOptions(
-      aspectRatio: 9 / 16,
+      height: 500,
       viewportFraction: 0.9,
       enableInfiniteScroll: false,
       animateToClosest: false,
-      height: 320.0,
       autoPlay: false,
       autoPlayInterval: const Duration(seconds: 15),
       autoPlayAnimationDuration: const Duration(milliseconds: 800),
@@ -32,6 +31,7 @@ Widget packagesSlider(BuildContext context, List<BookingItem> bookingItem) {
             price: i.price ?? '',
             category: i.catagoryId!.name ?? '',
             location: i.bookingLocations![0].address ?? '',
+            about: i.description ?? '',
             onPressed: () => {
               //show bottom sheet for package details
               showModalBottomSheet(
@@ -63,6 +63,7 @@ Widget packageCardProfile({
   required String category,
   required String price,
   required String image,
+  required String about,
   required String location,
   required Function() onPressed,
 }) {
@@ -70,9 +71,13 @@ Widget packageCardProfile({
     onTap: onPressed,
     child: Container(
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-      decoration: BoxDecoration(
-        color: ColorConsts.kCommonContainerColor,
-        borderRadius: BorderRadius.circular(20),
+      decoration: const BoxDecoration(
+        border: Border.fromBorderSide(
+          BorderSide(
+            color: ColorConsts.kCardsColor,
+            width: 1,
+          ),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,12 +85,8 @@ Widget packageCardProfile({
           CachedNetworkImage(
             imageUrl: image,
             imageBuilder: (context, imageProvider) => Container(
-              height: 150,
+              height: 270,
               decoration: BoxDecoration(
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(20),
-                  topRight: Radius.circular(20),
-                ),
                 image: DecorationImage(
                   image: imageProvider,
                   fit: BoxFit.cover,
@@ -109,77 +110,54 @@ Widget packageCardProfile({
           ),
           const SizedBox(height: 10),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Text(
-              title,
-              style: const TextStyle(
-                color: ColorConsts.kHeadingsAndLogosColor,
-                fontSize: 24,
-                fontWeight: FontWeight.w600,
-                fontFamily: kFontFamily,
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  category,
+                  title,
                   style: const TextStyle(
-                      color: ColorConsts.kBodyTextColor,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      fontFamily: kFontFamily,
-                      letterSpacing: 1.2),
-                  overflow: TextOverflow.ellipsis,
+                    color: ColorConsts.kBodyTextColor,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: kFontFamily,
+                  ),
                 ),
                 Text(
                   price,
                   style: const TextStyle(
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: kFontFamily,
-                      letterSpacing: 1.2),
-                ),
-              ],
-            ),
-          ),
-          //Divider
-          const Divider(
-            color: ColorConsts.kCardsColor,
-            thickness: 1,
-          ),
-          const SizedBox(height: 10),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                const Icon(
-                  Icons.location_on_outlined,
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                ),
-                const SizedBox(width: 10),
-                Flexible(
-                  fit: FlexFit.loose,
-                  child: Text(
-                    location,
-                    style: const TextStyle(
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: kFontFamily,
-                        letterSpacing: 1.2),
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: kFontFamily,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 10),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Divider(
+              color: ColorConsts.kCardsColor,
+              thickness: 1,
+            ),
+          ),
+          const SizedBox(height: 16),
+          //details text 3 line with ellipsis
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              about,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: ColorConsts.kBodyTextColor,
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                fontFamily: kFontFamily,
+              ),
+            ),
+          ),
         ],
       ),
     ),

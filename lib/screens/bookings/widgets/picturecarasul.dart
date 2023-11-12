@@ -123,7 +123,7 @@ Widget imageSliderPP(
           baseColor: Colors.grey,
           highlightColor: Colors.black,
           child: Container(
-            height: 300,
+            height: 310,
             decoration: const BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(10)),
               color: Colors.grey,

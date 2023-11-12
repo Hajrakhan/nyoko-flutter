@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 
 class TimeRangePickCustom extends StatefulWidget {
   final DateTime selectedDate;
@@ -35,7 +34,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
     var start = widget.selectedDate;
     //if the selected date is today, start from the next hour
     if (start.day == now.day) {
-      start.add(const Duration(hours: 1));
+      start = start.add(const Duration(hours: 1));
     } else {
       //if the selected date is not today, start from 12am to 11pm
       //reset the time to 12 am
@@ -44,7 +43,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
     //only show the chips to the midnight of the selected date
     final end = DateTime(start.year, start.month, start.day, 23, 59);
 
-    final allTimes = List.generate(end.difference(start).inHours,
+    final allTimes = List.generate(end.difference(start).inHours + 1,
         (index) => start.add(Duration(hours: index)));
 
     // Filter out busy times and times in the past.
@@ -116,15 +115,15 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                         onPressed: () {
                           Navigator.pop(context);
                         },
-                        child: Text('Cancel',
-                            style: TextStyle(color: Colors.white)),
                         style: ButtonStyle(
                           backgroundColor: MaterialStateProperty.all(
                             Colors.black,
                           ),
                         ),
+                        child: const Text('Cancel',
+                            style: TextStyle(color: Colors.white)),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 16,
                       ),
                       TextButton(
@@ -134,13 +133,13 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                                 Navigator.pop(context);
                               }
                             : null,
-                        child: const Text('Done',
-                            style: TextStyle(color: Colors.black)),
                         style: ButtonStyle(
                           backgroundColor: MaterialStateProperty.all(
                             ColorConsts.kHeadingsAndLogosColor,
                           ),
                         ),
+                        child: const Text('Done',
+                            style: TextStyle(color: Colors.black)),
                       ),
                     ],
                   ),
@@ -225,7 +224,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
         padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
         child: Text(
           label,
-          style: TextStyle(color: ColorConsts.kBodyTextColor),
+          style: const TextStyle(color: ColorConsts.kBodyTextColor),
         ),
       ),
     );
