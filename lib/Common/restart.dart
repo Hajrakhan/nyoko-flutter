@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
 class RestartWidget extends StatefulWidget {
-  const RestartWidget({super.key, required this.child});
+  const RestartWidget({Key? key, required this.child}) : super(key: key);
 
   final Widget child;
 
-  static void restartApp(BuildContext context) {
-    context.findAncestorStateOfType<_RestartWidgetState>()?.restartApp();
+  static void restartApp(BuildContext context, Widget newRoute) {
+    final state = context.findAncestorStateOfType<_RestartWidgetState>();
+    if (state != null) {
+      state.restartApp(newRoute);
+    }
   }
 
   @override
@@ -16,9 +19,13 @@ class RestartWidget extends StatefulWidget {
 class _RestartWidgetState extends State<RestartWidget> {
   Key key = UniqueKey();
 
-  void restartApp() {
+  void restartApp(Widget newRoute) {
     setState(() {
       key = UniqueKey();
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (context) => newRoute),
+        (route) => false,
+      );
     });
   }
 

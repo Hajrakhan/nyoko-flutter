@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:nyoko/Common/restart.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/models/login.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -145,24 +145,21 @@ class _LoginScreenState extends State<LoginScreen> {
 
                           Provider.of<Authentication>(context, listen: false)
                               .login(loginModel)
-                              .then((value) => {
-                                    if (value == 200)
-                                      {
-                                        EasyLoading.dismiss(),
-                                        RestartWidget.restartApp(context),
-                                      },
-                                    if (value == 401)
-                                      {
-                                        EasyLoading.dismiss(),
-                                        setState(() {
-                                          errorVisible = true;
-                                        }),
-                                      },
-                                    if (value == 500)
-                                      {
-                                        EasyLoading.showError('Server error'),
-                                      },
-                                  });
+                              .then((value) {
+                            if (value == 200) {
+                              EasyLoading.dismiss();
+                              GoRouter.of(context).push('/');
+                            }
+                            if (value == 401) {
+                              EasyLoading.dismiss();
+                              setState(() {
+                                errorVisible = true;
+                              });
+                            }
+                            if (value == 500) {
+                              EasyLoading.showError('Server error');
+                            }
+                          });
                         }
                       },
                     ),

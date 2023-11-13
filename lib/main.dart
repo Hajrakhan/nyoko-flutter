@@ -128,14 +128,14 @@ Future<void> main() async {
       // We recommend adjusting this value in production.
       options.tracesSampleRate = 1.0;
     },
-    appRunner: () => runApp(const RestartWidget(child: MyApp())),
+    appRunner: () => runApp(RestartWidget(child: MyApp())),
   );
 }
 
 // ignore: must_be_immutable
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-  static final GoRouter routes = GoRouter(
+  MyApp({super.key});
+  final GoRouter routes = GoRouter(
       initialLocation: '/splash',
       onException:
           (BuildContext context, GoRouterState state, dynamic exception) {
