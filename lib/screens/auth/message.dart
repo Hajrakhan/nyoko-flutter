@@ -39,20 +39,20 @@ class MessageScreen extends StatelessWidget {
               const SizedBox(
                 height: 20,
               ),
-              buttonCustom(
-                title: args.button,
-                onPressed: () {
-                  //push named and clear stack
-                  // Navigator.of(context).pushNamedAndRemoveUntil(
-                  //     args.route, (Route<dynamic> route) => false);
-                  PersistentNavBarNavigator.pushNewScreen(
-                    context,
-                    screen: args.route,
-                    withNavBar: true,
-                    pageTransitionAnimation: PageTransitionAnimation.cupertino,
-                  );
-                },
-              ),
+              // buttonCustom(
+              //   title: args.button,
+              //   onPressed: () {
+              //     //push named and clear stack
+              //     // Navigator.of(context).pushNamedAndRemoveUntil(
+              //     //     args.route, (Route<dynamic> route) => false);
+              //     PersistentNavBarNavigator.pushNewScreen(
+              //       context,
+              //       screen: args.route,
+              //       withNavBar: true,
+              //       pageTransitionAnimation: PageTransitionAnimation.cupertino,
+              //     );
+              //   },
+              // ),
             ],
           ),
         ),
@@ -65,24 +65,21 @@ class ScreenArguments {
   final String title;
   final String message;
   final String button;
-  final Widget route;
 
-  ScreenArguments(
-      {required this.title,
-      required this.message,
-      required this.button,
-      required this.route});
+  ScreenArguments({
+    required this.title,
+    required this.message,
+    required this.button,
+  });
 
   ScreenArguments.fromJson(Map<String, dynamic> json)
       : title = json['title'],
         message = json['message'],
-        button = json['button'],
-        route = json['route'];
+        button = json['button'];
 
   Map<String, dynamic> toJson() => {
         'title': title,
         'message': message,
         'button': button,
-        'route': route,
       };
 }
