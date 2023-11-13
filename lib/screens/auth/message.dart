@@ -65,21 +65,24 @@ class ScreenArguments {
   final String title;
   final String message;
   final String button;
+  final Widget? route;
 
-  ScreenArguments({
-    required this.title,
-    required this.message,
-    required this.button,
-  });
+  ScreenArguments(
+      {required this.title,
+      required this.message,
+      required this.button,
+      this.route});
 
   ScreenArguments.fromJson(Map<String, dynamic> json)
       : title = json['title'],
         message = json['message'],
-        button = json['button'];
+        button = json['button'],
+        route = json['route'];
 
   Map<String, dynamic> toJson() => {
         'title': title,
         'message': message,
         'button': button,
+        'route': route,
       };
 }
