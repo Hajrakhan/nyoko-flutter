@@ -35,6 +35,7 @@ import 'package:nyoko/screens/account/revenue.dart';
 import 'package:nyoko/screens/account/storage.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
 import 'package:nyoko/screens/auth/login.dart';
+import 'package:nyoko/screens/auth/reset_pass.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/becomeaph/becomePhotographer.dart';
 import 'package:nyoko/screens/becomeaph/onboarding.dart';
@@ -191,7 +192,9 @@ class MyApp extends StatelessWidget {
                 builder: (_, __) => const SignUpScreen()),
             GoRoute(
                 path: ForgotPassScreen.routeName,
-                builder: (_, __) => const ForgotPassScreen()),
+                builder: (_, __) {
+                  return ForgotPassScreen();
+                }),
             // ignore: equal_keys_in_map
             GoRoute(
                 path: SettingsScreen.routeName,
@@ -303,6 +306,11 @@ class MyApp extends StatelessWidget {
             GoRoute(
                 path: BecomePhotographerScreen.routeName,
                 builder: (_, __) => const BecomePhotographerScreen()),
+            GoRoute(
+                path: ResetPassScreen.routeName,
+                builder: (_, __) => ResetPassScreen(
+                      code: __.pathParameters['code']!,
+                    )),
             GoRoute(
                 path: CalanderScreen.routeName,
                 builder: (_, __) => const CalanderScreen()),

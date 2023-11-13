@@ -16,8 +16,9 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class ResetPassScreen extends StatefulWidget {
-  static const routeName = '/forgotpass';
-  const ResetPassScreen({super.key});
+  static const routeName = 'resetpass/:code';
+  String code;
+  ResetPassScreen({super.key, required this.code});
 
   @override
   State<ResetPassScreen> createState() => _ResetPassScreenState();
@@ -37,6 +38,14 @@ class _ResetPassScreenState extends State<ResetPassScreen> {
   String error = '';
 
   @override
+  void initState() {
+    // TODO: implement initState
+    codeController.text = widget.code;
+
+    super.initState();
+  }
+
+  @override
   void dispose() {
     codeController.dispose();
     super.dispose();
@@ -44,6 +53,7 @@ class _ResetPassScreenState extends State<ResetPassScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print(widget.code);
     EasyLoading.dismiss();
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
