@@ -64,6 +64,7 @@ import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/screens/splash.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:workmanager/workmanager.dart';
@@ -118,7 +119,16 @@ Future<void> main() async {
   // await FlutterDownloader.registerCallback(downloadCallback);
   tz.initializeTimeZones();
   await dotenv.load(fileName: '.env');
-  runApp(const RestartWidget(child: MyApp()));
+  await SentryFlutter.init(
+    (options) {
+      options.dsn =
+          'https://c780748584d67e194713c67eb3151474@o4504820317224960.ingest.sentry.io/4506215563264000';
+      // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
+      // We recommend adjusting this value in production.
+      options.tracesSampleRate = 1.0;
+    },
+    appRunner: () => runApp(const RestartWidget(child: MyApp())),
+  );
 }
 
 // ignore: must_be_immutable
