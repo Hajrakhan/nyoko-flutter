@@ -16,6 +16,7 @@ import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
 import 'package:nyoko/screens/settings/bookmarkeduser.dart';
 import 'package:nyoko/screens/settings/widgets/settingTile.dart';
+import 'package:nyoko/screens/splash.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
@@ -92,7 +93,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 Provider.of<ProfileP>(context, listen: false)
                                     .switchProfile()
                                     .then((value) => {
-                                          RestartWidget.restartApp(context),
+                                          RestartWidget.restartApp(
+                                              context, const SplashScreen()),
                                         });
                               }
                             },
@@ -119,7 +121,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                           listen: false)
                                       .switchProfile()
                                       .then((value) => {
-                                            RestartWidget.restartApp(context),
+                                            RestartWidget.restartApp(
+                                                context, const SplashScreen()),
                                           });
 
                                   EasyLoading.dismiss();
@@ -264,7 +267,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       listen: false)
                                   .logout()
                                   .then((value) => {
-                                        RestartWidget.restartApp(context),
+                                        Navigator.of(
+                                                context)
+                                            .pushAndRemoveUntil(
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const SplashScreen()),
+                                                (Route<dynamic> route) =>
+                                                    false),
                                       });
                             },
                           )

@@ -1,20 +1,15 @@
-import 'dart:math';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/backend/auth.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/homescreen.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
   final String? email;
   final String? password;
-  const OtpVerificationScreen({Key? key, this.email, this.password});
+  const OtpVerificationScreen({super.key, this.email, this.password});
 
   @override
   State<OtpVerificationScreen> createState() => _OtpVerificationScreenState();
@@ -38,7 +33,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
-    _otpControllers.forEach((controller) => controller.dispose());
+    for (var controller in _otpControllers) {
+      controller.dispose();
+    }
     _focusNode1.dispose();
     _focusNode2.dispose();
     _focusNode3.dispose();
@@ -52,15 +49,15 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('OTP Verification Screen'),
+        title: const Text('OTP Verification Screen'),
       ),
       body: Column(
         children: [
-          SizedBox(
+          const SizedBox(
             height: 20,
           ),
-          Text('Please enter the OTP sent to your email'),
-          SizedBox(
+          const Text('Please enter the OTP sent to your email'),
+          const SizedBox(
             height: 20,
           ),
           // otp inputs
@@ -81,19 +78,19 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     counterText: '',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide(
+                      borderSide: const BorderSide(
                         color: Colors.white, // Change the color to white
                       ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide(
+                      borderSide: const BorderSide(
                         color: Colors.white, // Change the color to white
                       ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide(
+                      borderSide: const BorderSide(
                         color: ColorConsts.kHeadingsAndLogosColor,
                       ),
                     ),
@@ -127,7 +124,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
               ),
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: 20,
           ),
           // resend otp button
@@ -137,7 +134,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     if (value.statusCode == 200)
                       {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
+                          const SnackBar(
                             content: Text('OTP sent'),
                           ),
                         )
@@ -152,13 +149,13 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                       }
                   });
             },
-            child: Text('Resend OTP'),
+            child: const Text('Resend OTP'),
           ),
-          SizedBox(
+          const SizedBox(
             height: 20,
           ),
           // verify button
-          Container(
+          SizedBox(
             width: MediaQuery.of(context).size.width * 0.9,
             child: buttonCustom(
               title: 'Verify',
@@ -180,7 +177,8 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                                 if (value == 200)
                                   {
                                     EasyLoading.dismiss(),
-                                    RestartWidget.restartApp(context),
+                                    RestartWidget.restartApp(
+                                        context, const HomeScreen()),
                                   }
                                 else
                                   {
@@ -189,7 +187,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                                       'Login failed',
                                     ),
                                     ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
+                                      const SnackBar(
                                         content: Text('Login failed'),
                                       ),
                                     )
@@ -199,7 +197,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                       else
                         {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
+                            const SnackBar(
                               content: Text('OTP verification failed'),
                             ),
                           )
