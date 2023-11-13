@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/forgotpass.dart';
@@ -196,9 +197,10 @@ class _ResetPassScreenState extends State<ResetPassScreen> {
                                                 setState(() {
                                                   loading = false;
                                                 }),
-                                                RestartWidget.restartApp(
-                                                    context,
-                                                    const LoginScreen()),
+                                                // RestartWidget.restartApp(
+                                                //     context,
+                                                //     const LoginScreen()),
+                                                GoRouter.of(context).push('/'),
                                               }
                                             else
                                               {

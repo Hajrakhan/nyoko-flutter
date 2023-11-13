@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -92,10 +93,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               } else {
                                 Provider.of<ProfileP>(context, listen: false)
                                     .switchProfile()
-                                    .then((value) => {
-                                          RestartWidget.restartApp(
-                                              context, const SplashScreen()),
-                                        });
+                                    .then((value) =>
+                                        {GoRouter.of(context).push('/')});
                               }
                             },
                           )
@@ -121,8 +120,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                           listen: false)
                                       .switchProfile()
                                       .then((value) => {
-                                            RestartWidget.restartApp(
-                                                context, const SplashScreen()),
+                                            GoRouter.of(context).push('/'),
                                           });
 
                                   EasyLoading.dismiss();
@@ -266,16 +264,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               Provider.of<Authentication>(context,
                                       listen: false)
                                   .logout()
-                                  .then((value) => {
-                                        Navigator.of(
-                                                context)
-                                            .pushAndRemoveUntil(
-                                                MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        const SplashScreen()),
-                                                (Route<dynamic> route) =>
-                                                    false),
-                                      });
+                                  .then((value) =>
+                                      {GoRouter.of(context).push('/')});
                             },
                           )
                         : const SizedBox(),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/backend/auth.dart';
@@ -177,8 +178,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                                 if (value == 200)
                                   {
                                     EasyLoading.dismiss(),
-                                    RestartWidget.restartApp(
-                                        context, const HomeScreen()),
+                                    // RestartWidget.restartApp(
+                                    //     context, const HomeScreen()),
+                                    GoRouter.of(context).push('/')
                                   }
                                 else
                                   {
