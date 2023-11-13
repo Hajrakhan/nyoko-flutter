@@ -161,14 +161,13 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                                                     builder: (context) =>
                                                         MessageScreen(
                                                           args: ScreenArguments(
-                                                              title:
-                                                                  'Password reset link sent',
-                                                              message:
-                                                                  'Please check your email for a link to reset your password. If it doesn’t appear within a few minutes, check your spam folder.',
-                                                              button:
-                                                                  'Change Password',
-                                                              route:
-                                                                  const ResetPassScreen()),
+                                                            title:
+                                                                'Password reset link sent',
+                                                            message:
+                                                                'Please check your email for a link to reset your password. If it doesn’t appear within a few minutes, check your spam folder.',
+                                                            button:
+                                                                'Change Password',
+                                                          ),
                                                         )));
                                           }),
                                         }
