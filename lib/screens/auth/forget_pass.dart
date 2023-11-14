@@ -150,7 +150,8 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                             Provider.of<Authentication>(context, listen: false)
                                 .forgotPassword(forgotPassModel)
                                 .then((value) => {
-                                      if (value == 204)
+                                      //status codde changed from 204 to 200
+                                      if (value == 200)
                                         {
                                           EasyLoading.dismiss(),
                                           setState(() {
