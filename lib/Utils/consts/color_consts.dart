@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 class ColorConsts {
   static const Color kCardsColor = Color(0xff1f1f1f);
   static const Color kBodyTextColor = Color(0xffB3B4B3);
-  static const Color kPrimaryButtonColor = Color(0xffD5D3D3);
+  static const Color kPrimaryButtonColor = Color(0xffD5D3D4);
   static const Color otherGrey = Color(0xff5b5a5f);
   static const Color darkGrey = Color(0xff818181);
   static const Color other = Color(0xff2D2D2D);
+  static const Color blackColor = Color(0xff2F2F2F);
+
 //Text colors
   static const Color kTextColor = Color(0xFFFFFFFF);
   static const Color kSecondaryButtonColor = Color.fromRGBO(213, 211, 211, 1);
