@@ -67,12 +67,10 @@ Widget inputCustom({
         ),
       ),
       hintStyle: const TextStyle(
-        fontSize: 16,
+        fontSize: 15,
         fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
-        letterSpacing: 1,
         color: ColorConsts.kHeadingsAndLogosColor,
-        height: 1.2,
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(7),
