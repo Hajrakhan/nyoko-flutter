@@ -21,43 +21,37 @@ Widget searchBar(
     onFieldSubmitted: inSubmit,
     onChanged: onChanged,
     style: const TextStyle(
-      fontSize: 18,
+      fontSize: 15,
       fontWeight: FontWeight.w600,
       fontFamily: kFontFamily,
-      letterSpacing: 1,
       color: ColorConsts.kHeadingsAndLogosColor,
-      height: 1.2,
     ),
     decoration: InputDecoration(
-      fillColor: ColorConsts.kInputFieldColor,
+      fillColor: ColorConsts.kCardsColor,
       filled: true,
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-        borderSide: const BorderSide(
-          color: ColorConsts.kInputFieldColor,
-        ),
       ),
       hintText: 'Search',
+      contentPadding: const EdgeInsets.symmetric(vertical: 10),
       hintStyle: const TextStyle(
-        fontSize: 18,
+        fontSize: 15,
         fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
-        letterSpacing: 1,
         color: ColorConsts.kHeadingsAndLogosColor,
-        height: 1.2,
       ),
       prefixIcon: const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10),
+        padding: EdgeInsets.only(
+          left: 10,
+        ),
         child: Icon(
+          size: 16,
           Icons.search,
-          color: ColorConsts.kHeadingsAndLogosColor,
+          color: ColorConsts.kBodyTextColor,
         ),
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-        borderSide: const BorderSide(
-          color: ColorConsts.kInputFieldColor,
-        ),
       ),
     ),
   );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searcheduserhr.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
@@ -231,43 +232,51 @@ class _SearcedScreenState extends State<SearcedScreen> {
                       } else {
                         return SizedBox(
                           width: MediaQuery.of(context).size.width * 0.6,
-                          child: Text(
-                            '${Provider.of<SearchP>(context).searched.length} Photographers found in ${widget.search}',
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleMedium!
-                                .copyWith(
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                    fontWeight: FontWeight.bold),
+                          child: Row(
+                            children: [
+                              Text(
+                                '(${Provider.of<SearchP>(context).searched.length})',
+                                style: const TextStyle(
+                                    fontSize: 12,
+                                    fontFamily: kFontFamily,
+                                    color: ColorConsts.kHeadingsAndLogosColor),
+                              ),
+                              Text(' Photographers found in ${widget.search}',
+                                  style: const TextStyle(
+                                      fontSize: 12,
+                                      fontFamily: kFontFamily,
+                                      color: ColorConsts.kBodyTextColor)),
+                            ],
                           ),
+                          // ),
                         );
                       }
                     },
                   ),
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            listview = !listview;
-                          });
-                        },
-                        child: Container(
-                          margin: const EdgeInsets.only(right: 10),
-                          height: 40,
-                          width: 40,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            color: ColorConsts.kCardsColor,
-                          ),
-                          child: Icon(
-                            listview ? Icons.grid_view_rounded : Icons.list,
-                            color: ColorConsts.kHeadingsAndLogosColor,
-                          ),
-                        ),
-                      ),
-                    ],
-                  )
+                  // Row(
+                  //   children: [
+                  // GestureDetector(
+                  //   onTap: () {
+                  //     setState(() {
+                  //       listview = !listview;
+                  //     });
+                  //   },
+                  //   child: Container(
+                  //     margin: const EdgeInsets.only(right: 10),
+                  //     height: 40,
+                  //     width: 40,
+                  //     decoration: BoxDecoration(
+                  //       borderRadius: BorderRadius.circular(10),
+                  //       color: ColorConsts.kCardsColor,
+                  //     ),
+                  //     child: Icon(
+                  //       listview ? Icons.grid_view_rounded : Icons.list,
+                  //       color: ColorConsts.kHeadingsAndLogosColor,
+                  //     ),
+                  //   ),
+                  // ),
+                  //   ],
+                  // )
                 ],
               ),
               const SizedBox(
