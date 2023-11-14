@@ -169,9 +169,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     linkCustom(
                       title: 'Forgot Password?',
+                      underlined: true,
                       onTap: () {
-                        PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: const ForgotPassScreen(), withNavBar: true);
+                        PersistentNavBarNavigator.pushNewScreen(
+                          context,
+                          screen: const ForgotPassScreen(),
+                          withNavBar: true,
+                        );
                       },
                     ),
                   ],
