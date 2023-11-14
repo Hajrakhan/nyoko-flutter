@@ -58,12 +58,12 @@ class _SignupInvitationCodeScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(
-              height: 35,
+              height: 10,
             ),
             const Text(
               'Your invite code',
               style: TextStyle(
-                fontSize: 25,
+                fontSize: 22,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -73,7 +73,7 @@ class _SignupInvitationCodeScreenState
             const Text(
               'To get started. enter the 6-digit invite code sent to your email address.',
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 15,
                 fontWeight: FontWeight.w600,
                 fontFamily: 'lato',
                 color: ColorConsts.kBodyTextColor,
@@ -88,8 +88,8 @@ class _SignupInvitationCodeScreenState
               children: List.generate(
                 6,
                 (index) => SizedBox(
-                  width: 60,
-                  height: 70,
+                  width: 48,
+                  height: 59,
                   child: TextField(
                     controller: _otpControllers[index],
                     keyboardType: TextInputType.number,
