@@ -1,20 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 
-Widget linkCustom({
-  required String title,
-  required Function() onTap,
-}) {
+Widget linkCustom(
+    {required String title, required Function() onTap, bool? underlined}) {
   return GestureDetector(
     onTap: onTap,
     child: Text(
       title,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 14,
-        fontWeight: FontWeight.w800,
+        decoration: underlined == true ? TextDecoration.underline : null,
+        fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
-        letterSpacing: 1,
-        height: 1.2,
+        color: ColorConsts.kHeadingsAndLogosColor,
         overflow: TextOverflow.ellipsis,
       ),
     ),

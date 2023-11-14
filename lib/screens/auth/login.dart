@@ -90,7 +90,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               PersistentNavBarNavigator.pushNewScreen(context,
                                   screen: const SignupInvitationCodeScreen(),
                                   withNavBar: true);
-                            }),
+                            },
+                            underlined: true),
                       ],
                     ),
                     const SizedBox(
