@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
@@ -22,10 +23,7 @@ class AccountScreen extends StatelessWidget {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Account Settings'),
-        centerTitle: false,
-      ),
+      appBar: AppBar(),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(
@@ -35,12 +33,26 @@ class AccountScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const SizedBox(
+                height: 20,
+              ),
+              const Text(
+                'YOUR ACCOUNT',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: ColorConsts.kBodyTextColor,
+                ),
+              ),
+              const SizedBox(
+                height: 40,
+              ),
               if (isPhotographer)
                 settingTile(
                     title: 'Revenue',
                     icon: const Icon(
                       Icons.attach_money_outlined,
-                      color: Colors.white,
+                      color: ColorConsts.kBodyTextColor,
                     ),
                     onTap: () {
                       PersistentNavBarNavigator.pushNewScreen(context,
@@ -48,78 +60,79 @@ class AccountScreen extends StatelessWidget {
                     }),
               if (isPhotographer)
                 const Divider(
-                  color: Colors.white,
-                  thickness: 1,
+                  color: ColorConsts.kBodyTextColor,
+                  thickness: 0.3,
                 ),
               settingTile(
                   title: 'Change Email',
                   icon: const Icon(
                     Icons.email_outlined,
-                    color: Colors.white,
+                    color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: const ChangeEmail(), withNavBar: true);
                   }),
               const Divider(
-                color: Colors.white,
-                thickness: 1,
+                color: ColorConsts.kBodyTextColor,
+                thickness: 0.3,
               ),
               settingTile(
                   title: 'Change Password',
                   icon: const Icon(
                     Icons.lock_outlined,
-                    color: Colors.white,
+                    weight: 0.001,
+                    color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: const ChangePassword(), withNavBar: true);
                   }),
               const Divider(
-                color: Colors.white,
-                thickness: 1,
+                color: ColorConsts.kBodyTextColor,
+                thickness: 0.3,
               ),
               settingTile(
                   title: 'Change Username',
                   icon: const Icon(
                     Icons.person_outline,
-                    color: Colors.white,
+                    color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: const ChangeUsername(), withNavBar: true);
                   }),
               const Divider(
-                color: Colors.white,
-                thickness: 1,
+                color: ColorConsts.kBodyTextColor,
+                thickness: 0.3,
               ),
               settingTile(
                   title: 'Change Currency',
                   icon: const Icon(
                     Icons.attach_money_outlined,
-                    color: Colors.white,
+                    color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: const ChangeCurrency(), withNavBar: true);
                   }),
               const Divider(
-                color: Colors.white,
-                thickness: 1,
+                color: ColorConsts.kBodyTextColor,
+                thickness: 0.3,
               ),
               settingTile(
                   title: 'Deactivate Account',
                   icon: const Icon(
                     Icons.delete_outline,
-                    color: Colors.white,
+                    color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: const DeleteAccount(), withNavBar: true);
                   }),
               const Divider(
-                color: Colors.white,
-                thickness: 1,
+                color: ColorConsts.kBodyTextColor,
+                thickness: 0.3,
               ),
             ],
           ),

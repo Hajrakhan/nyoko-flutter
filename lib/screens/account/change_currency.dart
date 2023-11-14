@@ -39,10 +39,7 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Change Currency'),
-        centerTitle: false,
-      ),
+      appBar: AppBar(),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(
@@ -58,7 +55,7 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                 padding:
                     const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                 decoration: BoxDecoration(
-                  color: ColorConsts.kCommonContainerColor,
+                  color: ColorConsts.kCardsColor,
                   borderRadius:
                       BorderRadius.circular(AlignmentConstants.borderRadius),
                 ),

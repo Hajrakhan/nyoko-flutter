@@ -8,6 +8,7 @@ import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/auth/message.dart';
+import 'package:nyoko/screens/bookings/map.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/widgets/infowidget.dart';
@@ -55,6 +56,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
     photographerFUllProfile = Future.value(widget.photographerFUllProfile);
     startDateTime = startDateTime;
     endDateTime = endDateTime;
+    location = widget.location ?? 'Select Location';
     super.initState();
   }
 
@@ -636,12 +638,28 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                               color: ColorConsts.kCancelButtonColor,
                             ),
                             const SizedBox(width: 5),
-                            Text(
-                              widget.location ?? 'Select Location',
-                              style: const TextStyle(
-                                fontSize: 16,
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                                fontWeight: FontWeight.w400,
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => MapScreen(
+                                                onLocationSelected: (value) {
+                                                  setState(() {
+                                                    widget.location = value;
+                                                  });
+                                                },
+                                              )));
+                                },
+                                child: Text(
+                                  widget.location ?? 'Select Location',
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
                               ),
                             ),
                           ],

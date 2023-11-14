@@ -7,7 +7,6 @@ import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
-import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:provider/provider.dart';
 
 class ChangeEmail extends StatefulWidget {
@@ -43,13 +42,12 @@ class _ChangeEmailState extends State<ChangeEmail> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              headingCommon('Add new email address'),
               const SizedBox(height: 20),
               Container(
                 padding:
                     const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                 decoration: BoxDecoration(
-                  color: ColorConsts.kCommonContainerColor,
+                  color: ColorConsts.kCardsColor,
                   borderRadius:
                       BorderRadius.circular(AlignmentConstants.borderRadius),
                 ),
