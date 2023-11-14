@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -17,7 +15,6 @@ import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
 import 'package:nyoko/screens/settings/bookmarkeduser.dart';
 import 'package:nyoko/screens/settings/widgets/settingTile.dart';
-import 'package:nyoko/screens/splash.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
@@ -114,16 +111,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   //     .switchProfile();
                                   // RestartWidget.restartApp(context);
                                   // EasyLoading.dismiss();
-                                  EasyLoading.show(
-                                      status: 'Switching account...');
+                                  GoRouter.of(context).push('/');
                                   await Provider.of<ProfileP>(context,
                                           listen: false)
                                       .switchProfile()
-                                      .then((value) => {
-                                            GoRouter.of(context).push('/'),
-                                          });
-
-                                  EasyLoading.dismiss();
+                                      .then((value) => {});
                                 },
                               )
                             : const SizedBox()

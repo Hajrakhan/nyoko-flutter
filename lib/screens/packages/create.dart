@@ -1,20 +1,17 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:delayed_widget/delayed_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
@@ -23,10 +20,8 @@ import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages.dart';
-import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:nyoko/screens/packages/widgets/cover.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -60,7 +55,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   Future<FindAutocompletePredictionsResponse> predictions =
       Future.value(const FindAutocompletePredictionsResponse([]));
 
-  ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController();
   Future<List<BookingCatagory>> _catagories = Future.value([]);
   bool _locationLoading = false;
   var _selectedImagePath;
@@ -101,6 +96,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(),
       body: Form(
         key: _formKey,
         child: ListView.builder(
@@ -554,7 +550,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                             ],
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: AlignmentConstants.bottomPadding,
                         )
                       ],

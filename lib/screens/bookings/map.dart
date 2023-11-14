@@ -1,19 +1,19 @@
 import 'dart:async' show Completer, Future;
 
+import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart'
     show Placemark, placemarkFromCoordinates;
 import 'package:geolocator/geolocator.dart'
     show Geolocator, LocationAccuracy, LocationPermission, Position;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/widgets/search_bar.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+
+typedef OnLocationSelected = void Function(String location);
 
 class MapScreen extends StatefulWidget {
-  const MapScreen({Key? key}) : super(key: key);
+  final OnLocationSelected? onLocationSelected;
+  const MapScreen({Key? key, this.onLocationSelected}) : super(key: key);
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -73,141 +73,186 @@ class _MapScreenState extends State<MapScreen> {
     //if i have location permission
     //then show my location
     //else show the default location
-    var height = MediaQuery.of(context).size.height * 0.4;
-    var width = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(),
       body: SafeArea(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              height: MediaQuery.of(context).size.height * 0.08,
-              width: double.infinity,
-              child: Row(
-                children: [
-                  Expanded(
-                      child: searchBar(
-                    context,
-                    controller: _searchController,
-                    onChanged: (value) {
-                      setState(() {});
-                    },
-                    inSubmit: (value) {
-                      setState(() {});
-                    },
-                  )),
-                ],
-              ),
-            ),
             //map
-            Container(
-              height: MediaQuery.of(context).size.height * 0.70,
-              width: MediaQuery.of(context).size.width,
-              color: ColorConsts.kCardsColor,
-              child: Stack(
-                children: <Widget>[
-                  GoogleMap(
-                    mapType: MapType.terrain,
-                    liteModeEnabled: false,
-                    initialCameraPosition: CameraPosition(
-                      target: _myLocation,
-                      zoom: 15,
-                    ),
-                    mapToolbarEnabled: false,
-                    myLocationEnabled: true,
-                    myLocationButtonEnabled: false,
-                    buildingsEnabled: false,
-                    scrollGesturesEnabled: true,
-                    zoomControlsEnabled: false,
-                    zoomGesturesEnabled: true,
-                    cameraTargetBounds: CameraTargetBounds.unbounded,
-                    onCameraMove: (position) {
-                      // Make center of the map as the picked location
-                      setState(() {
-                        _myLocation = _searchController.text.isNotEmpty
-                            ? LatLng(
-                                position.target.latitude,
-                                position.target.longitude,
-                              )
-                            : _myLocation;
-                      });
-                    },
-                    onCameraIdle: () async {
-                      // Get the current camera position
-                      final GoogleMapController controller =
-                          await _controller.future;
+            Stack(children: [
+              Container(
+                height: MediaQuery.of(context).size.width,
+                width: MediaQuery.of(context).size.width,
+                color: ColorConsts.kCardsColor,
+                child: Stack(
+                  children: <Widget>[
+                    GoogleMap(
+                      mapType: MapType.normal,
+                      liteModeEnabled: false,
+                      initialCameraPosition: CameraPosition(
+                        target: _myLocation,
+                        zoom: 15,
+                      ),
+                      mapToolbarEnabled: false,
+                      myLocationEnabled: true,
+                      myLocationButtonEnabled: false,
+                      buildingsEnabled: false,
+                      scrollGesturesEnabled: true,
+                      zoomControlsEnabled: false,
+                      zoomGesturesEnabled: true,
+                      cameraTargetBounds: CameraTargetBounds.unbounded,
+                      onCameraMove: (position) {
+                        // Make center of the map as the picked location
+                        setState(() {
+                          _myLocation = _searchController.text.isNotEmpty
+                              ? LatLng(
+                                  position.target.latitude,
+                                  position.target.longitude,
+                                )
+                              : _myLocation;
+                        });
+                      },
+                      onCameraIdle: () async {
+                        // Get the current camera position
+                        final GoogleMapController controller =
+                            await _controller.future;
 
-                      final LatLng latLng = await controller.getLatLng(
-                        ScreenCoordinate(
-                          x: (MediaQuery.of(context).size.width * 0.5).floor(),
-                          y: ((MediaQuery.of(context).size.height) * 0.70 / 2)
-                              .floor(),
-                        ),
-                      );
-
-                      // Get the location address
-                      final List<Placemark> placemarks =
-                          await placemarkFromCoordinates(
-                              latLng.latitude, latLng.longitude);
-                      setState(() {
-                        _searchController.text = placemarks.first != null
-                            ? '${placemarks.first.subLocality},${placemarks.first.locality},${placemarks.first.country}'
-                            : '';
-                      });
-                    },
-                    onMapCreated: (GoogleMapController controller) {
-                      setState(() {
-                        controller.moveCamera(
-                          CameraUpdate.newCameraPosition(
-                            CameraPosition(
-                              target: _myLocation,
-                              zoom: 15,
-                            ),
+                        final LatLng latLng = await controller.getLatLng(
+                          ScreenCoordinate(
+                            x: (MediaQuery.of(context).size.width * 0.5)
+                                .floor(),
+                            y: ((MediaQuery.of(context).size.height) * 0.70 / 2)
+                                .floor(),
                           ),
                         );
-                      });
 
-                      _controller.complete(controller);
-                    },
-                  ),
+                        // Get the location address
+                        final List<Placemark> placemarks =
+                            await placemarkFromCoordinates(
+                                latLng.latitude, latLng.longitude);
+                        setState(() {
+                          _searchController.text = placemarks.first != null
+                              ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
+                              : '';
+                        });
+                      },
+                      onMapCreated: (GoogleMapController controller) {
+                        setState(() {
+                          controller.moveCamera(
+                            CameraUpdate.newCameraPosition(
+                              CameraPosition(
+                                target: _myLocation,
+                                zoom: 15,
+                              ),
+                            ),
+                          );
+                        });
 
-                  //pick icon in center
-                  Positioned(
-                    top: MediaQuery.of(context).size.height * 0.70 / 2 - 25,
-                    left: MediaQuery.of(context).size.width * 0.5 - 25,
-                    child: Container(
-                      height: 50,
-                      width: 50,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(50),
-                      ),
-                      child: const Icon(
-                        Icons.location_on,
-                        color: ColorConsts.kCardsColor,
+                        _controller.complete(controller);
+                      },
+                    ),
+
+                    //pick icon in center
+                    Positioned(
+                      top: MediaQuery.of(context).size.width * 0.5 - 25,
+                      left: MediaQuery.of(context).size.width * 0.5 - 25,
+                      child: Container(
+                        height: 50,
+                        width: 50,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(50),
+                          //little shadow
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.3),
+                              spreadRadius: 0.5,
+                              blurRadius: 10,
+                              offset: const Offset(
+                                  0, 25), // changes position of shadow
+                            ),
+                          ],
+                        ),
+                        child: const Icon(
+                          Icons.location_on,
+                          size: 50,
+                          color: ColorConsts.kCancelButtonColor,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
+              ),
+            ]),
+            const SizedBox(
+              height: 10,
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10),
+              child: Text(
+                "SELECTED LOCATION",
+                style: TextStyle(
+                  fontSize: 12,
+                  color: ColorConsts.kBodyTextColor,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
-            SizedBox(
-              height: MediaQuery.of(context).size.height * 0.05,
-            )
+            const SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: SizedBox(
+                height: 70,
+                width: double.infinity,
+                child: Row(
+                  children: [
+                    Expanded(
+                        child: searchBar(
+                      context,
+                      controller: _searchController,
+                      onChanged: (value) {
+                        setState(() {});
+                      },
+                      inSubmit: (value) {
+                        setState(() {});
+                      },
+                    )),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            //Confirm button
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: SizedBox(
+                height: 50,
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    widget.onLocationSelected!(_searchController.text);
+                    Navigator.of(context).pop();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: ColorConsts.kHeadingsAndLogosColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: const Text(
+                    'Select Location',
+                    style: TextStyle(
+                      color: ColorConsts.kBackgroundColor,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          PersistentNavBarNavigator.pushNewScreen(
-            context,
-            screen: SearcedScreen(_searchController.text),
-            withNavBar: true,
-            pageTransitionAnimation: PageTransitionAnimation.cupertino,
-          );
-        },
-        label: const Text('Pick'),
-        icon: const Icon(Icons.check),
-        backgroundColor: ColorConsts.kCardsColor,
       ),
     );
   }

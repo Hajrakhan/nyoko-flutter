@@ -2,12 +2,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/chat.dart';
-import 'package:nyoko/backend/locations.dart';
 import 'package:nyoko/models/chat.dart';
-import 'package:nyoko/models/invite.dart';
-import 'package:nyoko/models/location.dart';
-import 'package:nyoko/models/searched.dart';
-import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:web_socket_channel/io.dart';
 
 void main() {
@@ -19,6 +14,7 @@ void main() {
     expect(responseLogin, 200);
   });
   group('Chat APIs', () {
+    // ignore: prefer_typing_uninitialized_variables
     var chatId;
     test('verify get chats', () async {
       final response = await ChatController.getChats();

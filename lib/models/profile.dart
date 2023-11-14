@@ -3,6 +3,7 @@ import 'dart:convert';
 var now = DateTime.now();
 
 class ProfileModel {
+  int? id;
   String? username;
   String firstName;
   String lastName;
@@ -20,6 +21,7 @@ class ProfileModel {
   String about;
 
   ProfileModel({
+    this.id,
     this.username,
     required this.firstName,
     required this.lastName,
@@ -43,6 +45,7 @@ class ProfileModel {
   String toJson() => json.encode(toMap());
 
   factory ProfileModel.fromMap(Map<String, dynamic> json) => ProfileModel(
+        id: json["id"],
         username: json["username"],
         firstName: json["first_name"],
         lastName: json["last_name"],

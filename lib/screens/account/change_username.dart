@@ -8,7 +8,6 @@ import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
-import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:provider/provider.dart';
 
 class ChangeUsername extends StatefulWidget {
@@ -41,13 +40,12 @@ class _ChangeUsernameState extends State<ChangeUsername> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              headingCommon('Update Username'),
               const SizedBox(height: 20),
               Container(
                 padding:
                     const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                 decoration: BoxDecoration(
-                  color: ColorConsts.kCommonContainerColor,
+                  color: ColorConsts.kCardsColor,
                   borderRadius:
                       BorderRadius.circular(AlignmentConstants.borderRadius),
                 ),

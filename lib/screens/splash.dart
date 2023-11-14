@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:provider/provider.dart';
-import 'package:shimmer/shimmer.dart';
 
 class SplashScreen extends StatefulWidget {
   static const String routeName = 'splash';
@@ -47,21 +46,11 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: Shimmer.fromColors(
-          baseColor: Colors.grey.shade300,
-          highlightColor: Colors.black.withOpacity(0.5),
-          child: const Text(
-            'NYOKO',
-            style: TextStyle(
-              fontSize: 70,
-              fontFamily: 'Pacifico',
-              fontWeight: FontWeight.w800,
-              shadows: [
-                Shadow(
-                  color: Colors.black,
-                  offset: Offset(0, 0),
-                ),
-              ],
+        child: Container(
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage('assets/splash.gif'),
+              fit: BoxFit.fitWidth,
             ),
           ),
         ),

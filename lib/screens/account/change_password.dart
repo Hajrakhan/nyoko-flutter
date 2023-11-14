@@ -7,7 +7,6 @@ import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
-import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:provider/provider.dart';
 
 class ChangePassword extends StatefulWidget {
@@ -42,13 +41,12 @@ class _ChangePasswordState extends State<ChangePassword> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              headingCommon('Change Password'),
               const SizedBox(height: 20),
               Container(
                 padding:
                     const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
                 decoration: BoxDecoration(
-                  color: ColorConsts.kCommonContainerColor,
+                  color: ColorConsts.kCardsColor,
                   borderRadius:
                       BorderRadius.circular(AlignmentConstants.borderRadius),
                 ),

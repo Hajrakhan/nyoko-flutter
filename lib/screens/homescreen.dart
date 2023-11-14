@@ -4,13 +4,10 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/bookings/map.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/widgets/search_bar.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
@@ -131,23 +128,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                   controller.text.isEmpty) {
                                 return const SizedBox();
                               }
-
-                              return GestureDetector(
-                                onTap: () {
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                      context,
-                                      screen: const MapScreen(),
-                                      withNavBar: false,
-                                      pageTransitionAnimation:
-                                          PageTransitionAnimation.cupertino);
-                                },
-                                child: const ListTile(
-                                  trailing: Icon(Icons.map,
-                                      color: ColorConsts.kTextColor),
-                                  title: Text('Select on map'),
-                                ),
-                              );
                             }
+                            return null;
                           },
                         );
                       } else {

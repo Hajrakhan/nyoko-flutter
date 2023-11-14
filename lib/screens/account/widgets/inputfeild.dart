@@ -29,9 +29,21 @@ Widget inputFeildSettings({
     textInputAction: TextInputAction.next,
     style: kInputFieldTextStyle,
     decoration: InputDecoration(
+      contentPadding: EdgeInsets.symmetric(
+          horizontal: 0, vertical: errorText == null ? 20 : 14),
+      prefix: const Padding(padding: EdgeInsets.only(left: 20.0)),
+      isDense: true,
+      // contentPadding: const EdgeInsets.only(left: 20, top: 15, bottom: 15),
+
       //background color of the text field
-      fillColor: ColorConsts.kInputFieldColor,
-      suffixIcon: suffixIcon,
+      fillColor: ColorConsts.kBackgroundColor,
+      //max length of the text field
+      counterStyle: const TextStyle(
+        color: ColorConsts.kHeadingsAndLogosColor,
+        fontFamily: kFontFamily,
+        fontWeight: FontWeight.w400,
+        fontSize: 15,
+      ),
       filled: true,
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
