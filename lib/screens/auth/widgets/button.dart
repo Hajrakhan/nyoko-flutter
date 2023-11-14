@@ -9,7 +9,7 @@ Widget buttonCustom({
 }) {
   return SizedBox(
     width: double.infinity,
-    height: 50,
+    height: 46,
     child: ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
@@ -21,9 +21,9 @@ Widget buttonCustom({
       child: Text(
         title,
         style: const TextStyle(
-          fontSize: 16,
-          color: ColorConsts.kCardsColor,
-          fontWeight: FontWeight.w600,
+          fontSize: 15,
+          color: ColorConsts.blackColor,
+          fontWeight: FontWeight.w800,
           fontFamily: kFontFamily,
         ),
       ),
