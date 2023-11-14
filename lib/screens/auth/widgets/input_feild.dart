@@ -39,6 +39,7 @@ Widget inputCustom({
     ),
 
     decoration: InputDecoration(
+      contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
       //background color of the text field
       fillColor: ColorConsts.kCardsColor,
       filled: true,
