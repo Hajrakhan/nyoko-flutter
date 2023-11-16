@@ -17,7 +17,7 @@ Widget inputFeildCommon({
   required Function(String) validator,
 }) {
   print(errorText);
-
+  print(initialValue);
   return TextFormField(
     initialValue: initialValue,
     controller: controller,
@@ -44,7 +44,7 @@ Widget inputFeildCommon({
       fillColor: ColorConsts.kCardsColor,
       //max length of the text field
       counterStyle: const TextStyle(
-        color: ColorConsts.kHeadingsAndLogosColor,
+        color: ColorConsts.kBodyTextColor,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w400,
         fontSize: 15,

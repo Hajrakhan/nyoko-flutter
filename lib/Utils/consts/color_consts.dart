@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ColorConsts {
-  static const Color kCardsColor = Color(0xff1f1f1f);
+  static const Color kCardsColor = Color(0xff201f1f);
   static const Color kBodyTextColor = Color(0xffB3B4B3);
   static const Color kPrimaryButtonColor = Color(0xffD5D3D4);
   static const Color otherGrey = Color(0xff5b5a5f);

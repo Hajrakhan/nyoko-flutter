@@ -45,11 +45,10 @@ const TextStyle kBodyTextStyle = TextStyle(
 );
 //input field placeholder text style
 const TextStyle kInputFieldTextStyle = TextStyle(
-  fontFamily: kFontFamily,
-  fontSize: 15,
-  fontWeight: FontWeight.w400,
-  color: ColorConsts.kHeadingsAndLogosColor,
-);
+    fontFamily: kFontFamily,
+    fontSize: 15,
+    fontWeight: FontWeight.w400,
+    color: ColorConsts.kBodyTextColor);
 // Bottom Navigation Bar Icons
 const String homeIcon = 'assets/icons/home.svg';
 const String photoshootIcon = 'assets/icons/photoshoot.svg';

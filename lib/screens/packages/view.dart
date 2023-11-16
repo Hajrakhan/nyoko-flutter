@@ -19,6 +19,7 @@ import 'package:nyoko/screens/packages/edit.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
+import 'package:scrollable_clean_calendar/utils/extensions.dart';
 
 import '../../Utils/consts/color_consts.dart';
 
@@ -88,7 +89,9 @@ class _ViewPackageState extends State<ViewPackage> {
                             children: [
                               Expanded(
                                 child: Text(
-                                    widget.package.bookingItem?.name ?? "",
+                                    '${widget.package.bookingItem?.name}'
+                                            .capitalize() ??
+                                        "",
                                     style: PackageViewStyles
                                         .packageHeadingStyle()),
                               ),

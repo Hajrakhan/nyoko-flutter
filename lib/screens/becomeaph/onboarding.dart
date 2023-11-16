@@ -70,101 +70,104 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
           ),
         ],
       ),
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          headingCommon('Become a Photographer'),
-          const SizedBox(height: 27),
-          SizedBox(
-            height: 205,
-            child: CarouselSlider(
-              options: CarouselOptions(
-                height: 205,
-                pauseAutoPlayOnManualNavigate: true,
-                viewportFraction: 1,
-                onPageChanged: (index, reason) {
-                  changeIndex(index);
-                },
-              ),
-              items: [
-                Image.asset(
-                  'assets/onboard1.png',
-                  fit: BoxFit.cover,
+      body: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            headingCommon('Become a Photographer'),
+            const SizedBox(height: 27),
+            SizedBox(
+              height: 205,
+              child: CarouselSlider(
+                options: CarouselOptions(
+                  height: 205,
+                  pauseAutoPlayOnManualNavigate: true,
+                  viewportFraction: 1,
+                  onPageChanged: (index, reason) {
+                    changeIndex(index);
+                  },
                 ),
-                Image.asset(
-                  'assets/onboard2.png',
-                  fit: BoxFit.cover,
-                ),
-                Image.asset(
-                  'assets/onboard3.png',
-                  fit: BoxFit.cover,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 27),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: AnimatedTextKit(
-              animatedTexts: [
-                TyperAnimatedText(
-                  data[currentIndex]['title'],
-                  textStyle: const TextStyle(
-                    color: ColorConsts.kHeadingsAndLogosColor,
-                    fontSize: 24,
-                    fontFamily: "latoregular",
-                    fontWeight: FontWeight.w700,
-                    height: 1.5,
-                    letterSpacing: 1,
+                items: [
+                  Image.asset(
+                    'assets/onboard1.png',
+                    fit: BoxFit.cover,
                   ),
-                ),
-              ],
-              totalRepeatCount: 1,
-              pause: const Duration(milliseconds: 600),
-              displayFullTextOnTap: true,
-              stopPauseOnTap: true,
+                  Image.asset(
+                    'assets/onboard2.png',
+                    fit: BoxFit.cover,
+                  ),
+                  Image.asset(
+                    'assets/onboard3.png',
+                    fit: BoxFit.cover,
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 27),
-          Container(
-            height: 180,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Center(
+            const SizedBox(height: 27),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: AnimatedTextKit(
                 animatedTexts: [
                   TyperAnimatedText(
-                    data[currentIndex]['description'],
+                    data[currentIndex]['title'],
                     textStyle: const TextStyle(
-                      color: ColorConsts.kBodyTextColor,
-                      fontSize: 16,
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                      fontSize: 24,
                       fontFamily: "latoregular",
-                      fontWeight: FontWeight.w400,
+                      fontWeight: FontWeight.w700,
                       height: 1.5,
                       letterSpacing: 1,
                     ),
-                    speed: const Duration(milliseconds: 1),
                   ),
                 ],
                 totalRepeatCount: 1,
-                pause: const Duration(milliseconds: 1),
+                pause: const Duration(milliseconds: 600),
                 displayFullTextOnTap: true,
                 stopPauseOnTap: true,
               ),
             ),
-          ),
-          const SizedBox(height: 70),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: buttonCustom(
-              title: "Let’s start",
-              onPressed: () {
-                PersistentNavBarNavigator.pushNewScreen(context,
-                    screen: const BecomePhotographerScreen(), withNavBar: true);
-              },
+            const SizedBox(height: 27),
+            Container(
+              height: 180,
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Center(
+                child: AnimatedTextKit(
+                  animatedTexts: [
+                    TyperAnimatedText(
+                      data[currentIndex]['description'],
+                      textStyle: const TextStyle(
+                        color: ColorConsts.kBodyTextColor,
+                        fontSize: 16,
+                        fontFamily: "latoregular",
+                        fontWeight: FontWeight.w400,
+                        height: 1.5,
+                        letterSpacing: 1,
+                      ),
+                      speed: const Duration(milliseconds: 1),
+                    ),
+                  ],
+                  totalRepeatCount: 1,
+                  pause: const Duration(milliseconds: 1),
+                  displayFullTextOnTap: true,
+                  stopPauseOnTap: true,
+                ),
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 70),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: buttonCustom(
+                title: "Let’s start",
+                onPressed: () {
+                  PersistentNavBarNavigator.pushNewScreen(context,
+                      screen: const BecomePhotographerScreen(),
+                      withNavBar: true);
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

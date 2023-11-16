@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget packageCard({
@@ -66,7 +67,7 @@ Widget packageCard({
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Text(
-                    title,
+                    title.capitalize(),
                     style: const TextStyle(
                       color: ColorConsts.kHeadingsAndLogosColor,
                       fontSize: 15,

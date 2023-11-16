@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 
 Widget submitButton({
   required String text,
@@ -13,6 +14,7 @@ Widget submitButton({
       ),
       backgroundColor: Colors.black,
       shape: RoundedRectangleBorder(
+        side: BorderSide(color: ColorConsts.kBodyTextColor),
         borderRadius: BorderRadius.circular(25),
       ),
     ),

@@ -61,12 +61,12 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
           ),
         ],
       ),
-      body: Container(
-        child: Onboarding(
-          startPageIndex: currentIndex,
-          pages: [
-            PageModel(
-              widget: Column(
+      body: Onboarding(
+        startPageIndex: currentIndex,
+        pages: [
+          PageModel(
+            widget: SingleChildScrollView(
+              child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -160,11 +160,16 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       },
                     ),
                   ),
+                  SizedBox(
+                    height: 30,
+                  )
                 ],
               ),
             ),
-            PageModel(
-              widget: Column(
+          ),
+          PageModel(
+            widget: SingleChildScrollView(
+              child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -294,119 +299,98 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 ],
               ),
             ),
-            PageModel(
-              widget: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  headingCommon('Share your portfolio'),
-                  const SizedBox(height: 27),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Center(
-                      child: Text(
-                        'Lastly, ensure that your portfolio is submitted for review and evaluation.',
-                        style: TextStyle(
-                          color: ColorConsts.kBodyTextColor,
-                          fontSize: 16,
-                          fontFamily: "latoregular",
-                          fontWeight: FontWeight.w400,
-                          height: 1.8,
-                          letterSpacing: 1,
-                        ),
+          ),
+          PageModel(
+            widget: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                headingCommon('Share your portfolio'),
+                const SizedBox(height: 27),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Center(
+                    child: Text(
+                      'Lastly, ensure that your portfolio is submitted for review and evaluation.',
+                      style: TextStyle(
+                        color: ColorConsts.kBodyTextColor,
+                        fontSize: 16,
+                        fontFamily: "latoregular",
+                        fontWeight: FontWeight.w400,
+                        height: 1.8,
+                        letterSpacing: 1,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 27),
-                  if (portfolio != '')
-                    Stack(
-                      children: [
-                        Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 20),
-                          height: 250,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            image: DecorationImage(
-                              image: FileImage(File(portfolio)),
-                              fit: BoxFit.fitWidth,
-                            ),
+                ),
+                const SizedBox(height: 27),
+                if (portfolio != '')
+                  Stack(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
+                        height: 250,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          image: DecorationImage(
+                            image: FileImage(File(portfolio)),
+                            fit: BoxFit.fitWidth,
                           ),
-                        ),
-                        //a cros icon on top right corner
-                        Positioned(
-                          top: 5,
-                          right: 20,
-                          child: IconButton(
-                            style: ButtonStyle(
-                              backgroundColor: MaterialStateProperty.all(
-                                  ColorConsts.kBackgroundColor),
-                              shape: MaterialStateProperty.all<
-                                  RoundedRectangleBorder>(
-                                RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(50),
-                                ),
-                              ),
-                            ),
-                            icon: const Icon(
-                              Icons.close,
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                portfolio = '';
-                              });
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                  if (portfolio == '')
-                    Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 20),
-                      height: 250,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        //dashed border
-                        border: Border.all(
-                          color: ColorConsts.kBodyTextColor,
-                          width: 1.5,
-                          style: BorderStyle.values[1],
                         ),
                       ),
-                      child: Center(
+                      //a cros icon on top right corner
+                      Positioned(
+                        top: 5,
+                        right: 20,
                         child: IconButton(
+                          style: ButtonStyle(
+                            backgroundColor: MaterialStateProperty.all(
+                                ColorConsts.kBackgroundColor),
+                            shape: MaterialStateProperty.all<
+                                RoundedRectangleBorder>(
+                              RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(50),
+                              ),
+                            ),
+                          ),
                           icon: const Icon(
-                            Icons.add_circle_outline,
-                            size: 34,
-                            weight: 0.1,
-                            grade: 0,
-                            color: ColorConsts.kBodyTextColor,
+                            Icons.close,
+                            color: ColorConsts.kHeadingsAndLogosColor,
                           ),
                           onPressed: () {
-                            ImagePicker()
-                                .pickImage(source: ImageSource.gallery)
-                                .then((value) {
-                              if (value != null) {
-                                setState(() {
-                                  portfolio = value.path;
-                                });
-                              }
+                            setState(() {
+                              portfolio = '';
                             });
                           },
                         ),
                       ),
+                    ],
+                  ),
+                if (portfolio == '')
+                  Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 20),
+                    height: 250,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      //dashed border
+                      border: Border.all(
+                        color: ColorConsts.kBodyTextColor,
+                        width: 1.5,
+                        style: BorderStyle.values[1],
+                      ),
                     ),
-                  const SizedBox(height: 48),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: buttonCustom(
-                      title: portfolio == ''
-                          ? 'Add Portfolio'
-                          : 'Submit Application',
-                      onPressed: () async {
-                        if (portfolio == '') {
+                    child: Center(
+                      child: IconButton(
+                        icon: const Icon(
+                          Icons.add_circle_outline,
+                          size: 34,
+                          weight: 0.1,
+                          grade: 0,
+                          color: ColorConsts.kBodyTextColor,
+                        ),
+                        onPressed: () {
                           ImagePicker()
                               .pickImage(source: ImageSource.gallery)
                               .then((value) {
@@ -416,89 +400,109 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               });
                             }
                           });
-                        } else {
-                          EasyLoading.show(status: 'Submitting Application...');
-                          int status = await Provider.of<ProfileP>(context,
-                                  listen: false)
-                              .becomePhotographer(
-                            nationalId,
-                            policeClearance,
-                            portfolio,
-                          );
-                          if (status == 201) {
-                            EasyLoading.showSuccess('Application Submitted');
+                        },
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 48),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: buttonCustom(
+                    title: portfolio == ''
+                        ? 'Add Portfolio'
+                        : 'Submit Application',
+                    onPressed: () async {
+                      if (portfolio == '') {
+                        ImagePicker()
+                            .pickImage(source: ImageSource.gallery)
+                            .then((value) {
+                          if (value != null) {
                             setState(() {
-                              currentIndex = 3;
+                              portfolio = value.path;
                             });
-                          } else {
-                            EasyLoading.showError(
-                                'Error Submitting Application');
                           }
-                          EasyLoading.dismiss();
+                        });
+                      } else {
+                        EasyLoading.show(status: 'Submitting Application...');
+                        int status =
+                            await Provider.of<ProfileP>(context, listen: false)
+                                .becomePhotographer(
+                          nationalId,
+                          policeClearance,
+                          portfolio,
+                        );
+                        if (status == 201) {
+                          EasyLoading.showSuccess('Application Submitted');
+                          setState(() {
+                            currentIndex = 3;
+                          });
+                        } else {
+                          EasyLoading.showError('Error Submitting Application');
                         }
-                      },
-                    ),
+                        EasyLoading.dismiss();
+                      }
+                    },
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-            PageModel(
-              widget: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  headingCommon('We are reviewing your ID'),
-                  const SizedBox(height: 27),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Center(
-                      child: Text(
-                        'Thanks for completing this important step. We will get back to you within 24 hours. ',
-                        style: TextStyle(
-                          color: ColorConsts.kBodyTextColor,
-                          fontSize: 16,
-                          fontFamily: "latoregular",
-                          fontWeight: FontWeight.w400,
-                          height: 1.8,
-                          letterSpacing: 1,
-                        ),
+          ),
+          PageModel(
+            widget: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                headingCommon('We are reviewing your ID'),
+                const SizedBox(height: 27),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Center(
+                    child: Text(
+                      'Thanks for completing this important step. We will get back to you within 24 hours. ',
+                      style: TextStyle(
+                        color: ColorConsts.kBodyTextColor,
+                        fontSize: 16,
+                        fontFamily: "latoregular",
+                        fontWeight: FontWeight.w400,
+                        height: 1.8,
+                        letterSpacing: 1,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 18),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Center(
-                      child: Text(
-                        'In the meantime, you can pick up where you left off. ',
-                        style: TextStyle(
-                          color: ColorConsts.kBodyTextColor,
-                          fontSize: 16,
-                          fontFamily: "latoregular",
-                          fontWeight: FontWeight.w400,
-                          height: 1.8,
-                          letterSpacing: 1,
-                        ),
+                ),
+                const SizedBox(height: 18),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Center(
+                    child: Text(
+                      'In the meantime, you can pick up where you left off. ',
+                      style: TextStyle(
+                        color: ColorConsts.kBodyTextColor,
+                        fontSize: 16,
+                        fontFamily: "latoregular",
+                        fontWeight: FontWeight.w400,
+                        height: 1.8,
+                        letterSpacing: 1,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 48),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: buttonCustom(
-                      title: 'Done',
-                      onPressed: () async {
-                        //pop two screens
-                        Navigator.pop(context);
-                        Navigator.pop(context);
-                      },
-                    ),
+                ),
+                const SizedBox(height: 48),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: buttonCustom(
+                    title: 'Done',
+                    onPressed: () async {
+                      //pop two screens
+                      Navigator.pop(context);
+                      Navigator.pop(context);
+                    },
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

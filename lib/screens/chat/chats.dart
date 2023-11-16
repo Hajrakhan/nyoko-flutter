@@ -360,16 +360,23 @@ class NotificationsScreen extends StatelessWidget {
   Widget getTab(title, bool showBadge, String text) => Tab(
         child: badges.Badge(
           position: badges.BadgePosition.topEnd(
-              top: text.length > 1 ? -11 : -14, end: -14),
+              top: text.length > 1 ? -11 : -13, end: -14),
           showBadge: showBadge,
           badgeContent: Text(
             text,
             style: TextStyle(
-                color: Colors.white, fontSize: (text.length > 1) ? 10 : 12),
+                color: ColorConsts.kCancelButtonColor,
+                fontWeight: FontWeight.w500,
+                fontSize: (text.length > 1) ? 10 : 12),
           ),
           badgeStyle: badges.BadgeStyle(
-              padding: EdgeInsets.all(text.length > 1 ? 4 : 5),
-              badgeColor: ColorConsts.kCancelButtonColor),
+            padding: EdgeInsets.all(text.length > 1 ? 4 : 5),
+            badgeColor: ColorConsts.kCancelButtonColor
+                .withOpacity(0.2), // Adjust the opacity as needed
+            borderRadius: BorderRadius.circular(4),
+            borderSide: const BorderSide(
+                color: ColorConsts.kCancelButtonColor, width: 1),
+          ),
           child: Text(title),
         ),
       );
@@ -414,7 +421,7 @@ class NotificationsScreen extends StatelessWidget {
         alignment: Alignment.centerRight,
         //glass effect
         decoration: BoxDecoration(
-          color: color,
+          color: ColorConsts.kBackgroundColor,
           borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
           boxShadow: [
             BoxShadow(
@@ -427,18 +434,17 @@ class NotificationsScreen extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                icon,
-                size: 20,
-                color: ColorConsts.kHeadingsAndLogosColor,
-              ),
+              Icon(icon,
+                  size: 20,
+                  // color: const Color.fromARGB(255, 56, 2, 2),
+                  color: color),
               const SizedBox(
                 width: 5,
               ),
               Text(
                 text!,
-                style: const TextStyle(
-                  color: ColorConsts.kTextColor,
+                style: TextStyle(
+                  color: color,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),

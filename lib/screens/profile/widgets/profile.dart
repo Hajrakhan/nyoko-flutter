@@ -1,10 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart' as pkg;
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/profile.dart';
+import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/search.dart';
@@ -19,14 +21,21 @@ import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
-class ProfileShow extends StatelessWidget {
+class ProfileShow extends StatefulWidget {
   final Future<ProfileModel> profile;
-  const ProfileShow({super.key, required this.profile});
+  ProfileShow({super.key, required this.profile});
+
+  @override
+  State<ProfileShow> createState() => _ProfileShowState();
+}
+
+class _ProfileShowState extends State<ProfileShow> {
+  int _currentPage = 0;
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
         child: FutureBuilder<ProfileModel>(
-            future: profile,
+            future: widget.profile,
             builder: (context, snapshot) {
               if (snapshot.hasData) {
                 Future<pkg.PhotographerFullProfile> photographerFullProfile =
@@ -39,24 +48,112 @@ class ProfileShow extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // bgAndPP(
-                    //   bgImage: snapshot.data!.coverImage ?? '',
-                    //   ppImage: snapshot.data!.profileImage ?? '',
-                    // ),
+                    if (Provider.of<ProfileP>(context).isVerifiedPhotographer())
+                      Consumer<Portfolio_P>(
+                          builder: (context, Portfolio_P value, child) {
+                        return value.getPortfolio.length >= 1
+                            ? Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  SizedBox(
+                                    height: 200,
+                                    child: PageView.builder(
+                                      itemCount: value.getPortfolio.length,
+                                      onPageChanged: (index) {
+                                        setState(() {
+                                          _currentPage = index - 1;
+                                        });
+                                      },
+                                      itemBuilder: (context, index) {
+                                        return Container(
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(10.0),
+                                            image: DecorationImage(
+                                              image: CachedNetworkImageProvider(
+                                                  // imageUrls![index]!,
+                                                  value
+                                                      .getPortfolio[
+                                                          _currentPage]
+                                                      .file),
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  Positioned(
+                                    left: 0,
+                                    child: IconButton(
+                                      icon: const Icon(
+                                        Icons.arrow_back_ios,
+                                        size: 18,
+                                        color:
+                                            ColorConsts.kHeadingsAndLogosColor,
+                                      ),
+                                      onPressed: () {
+                                        if (_currentPage > 0) {
+                                          setState(() {
+                                            _currentPage--;
+                                          });
+                                        }
+                                      },
+                                    ),
+                                  ),
+                                  Positioned(
+                                    right: 0,
+                                    child: IconButton(
+                                      icon: const Icon(
+                                        Icons.arrow_forward_ios,
+                                        size: 18,
+                                        color:
+                                            ColorConsts.kHeadingsAndLogosColor,
+                                      ),
+                                      onPressed: () {
+                                        if (_currentPage <
+                                            value.getPortfolio.length - 1) {
+                                          setState(() {
+                                            _currentPage++;
+                                          });
+                                        }
+                                      },
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : Container(
+                                height: 200,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(
+                                      AlignmentConstants.borderRadius),
+                                  image: DecorationImage(
+                                    image: CachedNetworkImageProvider(
+                                      '${snapshot.data?.coverImage}',
+                                    ),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              );
+                      }),
+
                     //row  with profile picture and name
                     const SizedBox(height: 20),
-                    Container(
-                      height: 200,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        image: DecorationImage(
-                          image: CachedNetworkImageProvider(
-                            '${snapshot.data?.coverImage}',
+                    if (!Provider.of<ProfileP>(context)
+                        .isVerifiedPhotographer())
+                      Container(
+                        height: 200,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                              AlignmentConstants.borderRadius),
+                          image: DecorationImage(
+                            image: CachedNetworkImageProvider(
+                              '${snapshot.data?.coverImage}',
+                            ),
+                            fit: BoxFit.cover,
                           ),
-                          fit: BoxFit.cover,
                         ),
                       ),
-                    ),
                     const SizedBox(height: 20),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -65,7 +162,7 @@ class ProfileShow extends StatelessWidget {
                           height: 100,
                           width: 100,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(50),
                             image: DecorationImage(
                               image: CachedNetworkImageProvider(
                                 '${snapshot.data?.profileImage}',
@@ -111,7 +208,7 @@ class ProfileShow extends StatelessWidget {
                             Row(
                               children: [
                                 const Icon(
-                                  Icons.star_outline,
+                                  Icons.star_outlined,
                                   size: 16,
                                   color: ColorConsts.kPendingButtonColor,
                                 ),

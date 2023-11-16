@@ -200,10 +200,10 @@ class _RequestCardState extends State<RequestCard> {
                           const Icon(
                             Icons.location_on_outlined,
                             color: ColorConsts.kCancelButtonColor,
-                            size: 16,
+                            size: 14,
                           ),
                           const SizedBox(
-                            width: 7,
+                            width: 4,
                           ),
                           SizedBox(
                             height: 35,

@@ -5,6 +5,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -23,6 +24,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
+import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -63,32 +65,32 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     {
       'status': 'Withdrawn',
       'description':
-          'Your booking has been withdrawn by you, Photographer will be notified',
+          'Your booking has been withdrawn by you, Photographer will be notified.',
     },
     {
       'status': 'Delivered',
       'description':
-          'Your photoshoot has been delivered, please check the deliverables section for your photos',
+          'Your photoshoot has been delivered, please check the deliverables section for your photos.',
     },
     {
       'status': 'Cancelled',
       'description':
-          'Your photoshoot has been cancelled, please contact the photographer for more information',
+          'Your photoshoot has been cancelled, please contact the photographer for more information.',
     },
     {
       'status': 'Rejected',
       'description':
-          'Your have rejected the booking, please contact the photographer for more information',
+          'Your have rejected the booking, please contact the photographer for more information.',
     },
     {
       'status': 'Expired',
       'description':
-          'Your booking offer has been expired because of no response from photographer, please contact the photographer for more information',
+          'Your booking offer has been expired because of no response from photographer, please contact the photographer for more information.',
     },
     {
       'status': 'Completed',
       'description':
-          'Your booking has been accepted ,please rate the photographer and provide a review for the photoshoot',
+          'Your booking has been accepted ,please rate the photographer and provide a review for the photoshoot.',
     }
   ];
 
@@ -97,42 +99,42 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     {
       'status': 'Pending',
       'description':
-          'Your booking is pending, please confirm the booking to start the photoshoot',
+          'Your booking is pending, please confirm the booking to start the photoshoot.',
     },
     {
       'status': 'Confirmed',
       'description':
-          'Congratulations, your booking has been confirmed, please arrive at the location on time',
+          'Congratulations, your booking has been confirmed, please arrive at the location on time.',
     },
     {
       'status': 'Withdrawn',
       'description':
-          'Your booking has been withdrawn by the client, please contact the client for more information',
+          'Your booking has been withdrawn by the client, please contact the client for more information.',
     },
     {
       'status': 'Delivered',
       'description':
-          'Your photoshoot has been delivered, please wait for the client to rate and review your photoshoot',
+          'Your photoshoot has been delivered, please wait for the client to rate and review your photoshoot.',
     },
     {
       'status': 'Cancelled',
       'description':
-          'Your photoshoot has been cancelled by you, You can no longer continue with the photoshoot',
+          'Your photoshoot has been cancelled by you, You can no longer continue with the photoshoot.',
     },
     {
       'status': 'Rejected',
       'description':
-          'Your have rejected the booking, you no longer can continue with the photoshoot',
+          'Your have rejected the booking, you no longer can continue with the photoshoot.',
     },
     {
       'status': 'Expired',
       'description':
-          'Your booking offer has been expired because of no response from client, please contact the client for more information',
+          'Your booking offer has been expired because of no response from client, please contact the client for more information.',
     },
     {
       'status': 'Completed',
       'description':
-          'Your booking has been accepted ,please rate the client and provide a review for the photoshoot',
+          'Your booking has been accepted ,please rate the client and provide a review for the photoshoot.',
     },
   ];
 
@@ -140,41 +142,41 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     {
       'status': 'Pending',
       'description':
-          'Your booking is pending please wait for the photographer to confirm your booking',
+          'Your booking is pending please wait for the photographer to confirm your booking.',
     },
     {
       'status': 'Confirmed',
       'description':
-          'Your booking is confirmed please wait for the photographer to deliver your photoshoot',
+          'Your booking is confirmed please wait for the photographer to deliver your photoshoot.',
     },
     {
       'status': 'Withdrawn',
       'description':
-          'Your booking has been withdrawn by you, Photographer will be notified',
+          'Your booking has been withdrawn by you, Photographer will be notified.',
     },
     {
       'status': 'Delivered',
-      'description': 'Your booking is Delivered please confirm the photoshoot',
+      'description': 'Your booking is Delivered please confirm the photoshoot.',
     },
     {
       'status': 'Cancelled',
       'description':
-          'Your photoshoot has been cancelled, please contact the photographer for more information',
+          'Your photoshoot has been cancelled, please contact the photographer for more information.',
     },
     {
       'status': 'Rejected',
       'description':
-          'Your booking is rejected please try again with another photographer',
+          'Your booking is rejected please try again with another photographer.',
     },
     {
       'status': 'Expired',
       'description':
-          'Your booking offer has been expired because of no response from photographer, please contact the photographer for more information',
+          'Your booking offer has been expired because of no response from photographer, please contact the photographer for more information.',
     },
     {
       'status': 'Completed',
       'description':
-          'Your booking is completed you can download the photoshoot from the download button',
+          'Your booking is completed you can download the photoshoot from the download button.',
     }
   ];
 
@@ -182,37 +184,37 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   List statusGuidesPhotographer = [
     {
       'status': 'Pending',
-      'description': 'Your booking is pending!',
+      'description': 'Your booking is pending.',
     },
     {
       'status': 'Confirmed',
       'description':
-          'your booking has been confirmed, please arrive at the location on time',
+          'your booking has been confirmed, please arrive at the location on time.',
     },
     {
       'status': 'Withdrawn',
-      'description': 'Your booking has been withdrawn by the client',
+      'description': 'Your booking has been withdrawn by the client.',
     },
     {
       'status': 'Delivered',
-      'description': 'Your photoshoot has been delivered',
+      'description': 'Your photoshoot has been delivered.',
     },
     {
       'status': 'Cancelled',
-      'description': 'Your photoshoot has been cancelled by you',
+      'description': 'Your photoshoot has been cancelled by you.',
     },
     {
       'status': 'Rejected',
-      'description': 'Your have rejected the booking',
+      'description': 'Your have rejected the booking.',
     },
     {
       'status': 'Expired',
       'description':
-          'Your booking offer has been expired because of no response from client, please contact the client for more information',
+          'Your booking offer has been expired because of no response from client, please contact the client for more information.',
     },
     {
       'status': 'Completed',
-      'description': 'Your booking has been accepted ',
+      'description': 'Your booking has been accepted',
     },
   ];
 
@@ -314,7 +316,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         children: [
                           const Icon(
                             Icons.location_on_outlined,
-                            color: ColorConsts.kHeadingsAndLogosColor,
+                            size: 20,
+                            color: ColorConsts.kCancelButtonColor,
                           ),
                           const SizedBox(width: 10),
                           Text(
@@ -492,7 +495,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         if (isPhotographer)
                           SizedBox(
                               width: MediaQuery.of(context).size.width,
-                              child: photographerCRDCmp()),
+                              child: photographerCRDCmp(
+                                  pageData!.bookingStatus?.name)),
                       const SizedBox(height: 10),
                       if (pageData!.bookingStatus?.name == 'Delivered' ||
                           pageData!.bookingStatus?.name == 'Completed')
@@ -737,7 +741,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       const SizedBox(height: 10),
                       Text(
                         //time
-                        '${pageData!.startDate.hour}:${pageData!.startDate.minute}',
+                        CommonFunctions.formatTime(pageData!.startDate.hour,
+                            pageData!.startDate.minute),
                         style: const TextStyle(
                           fontFamily: kFontFamily,
                           color: ColorConsts.kHeadingsAndLogosColor,
@@ -768,7 +773,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       const SizedBox(height: 10),
                       Text(
                         //duration
-                        '${pageData!.startDate.difference(pageData!.endDate).inHours * -1} hours',
+                        '${(pageData!.startDate.difference(pageData!.endDate).inHours * -1)} ${pageData!.startDate.difference(pageData!.endDate).inHours * -1 == 1 ? 'hour' : 'hours'}',
                         style: const TextStyle(
                           fontFamily: kFontFamily,
                           color: ColorConsts.kHeadingsAndLogosColor,
@@ -803,7 +808,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 return Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: ColorConsts.kCardsColor,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   padding: const EdgeInsets.all(10),
@@ -813,7 +817,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     children: [
                       //ask user to review the photoshoot
                       const Text(
-                        'Review the photoshoot',
+                        'RATE & REVIEW THE CLIENT',
                         style: TextStyle(
                           fontFamily: kFontFamily,
                           fontSize: 16,
@@ -844,29 +848,34 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         },
                       ),
                       const SizedBox(height: 10),
-                      Form(
-                        key: _formKey,
-                        child: TextFormField(
-                          controller: _reviewController,
-                          cursorColor: ColorConsts.kHeadingsAndLogosColor,
-                          validator: Validators.reviewValidation,
-                          decoration: InputDecoration(
-                            hintText: 'Write your review here',
-                            hintStyle: const TextStyle(
-                              fontFamily: kFontFamily,
-                              fontSize: 16,
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                              borderSide: const BorderSide(
-                                color: ColorConsts.kHeadingsAndLogosColor,
+                      Container(
+                        decoration: const BoxDecoration(
+                            color: ColorConsts.kCardsColor,
+                            borderRadius: BorderRadius.all(Radius.circular(7))),
+                        child: Form(
+                          key: _formKey,
+                          child: TextFormField(
+                            controller: _reviewController,
+                            cursorColor: ColorConsts.kHeadingsAndLogosColor,
+                            validator: Validators.reviewValidation,
+                            decoration: InputDecoration(
+                              hintText: 'Write a review',
+                              hintStyle: const TextStyle(
+                                fontFamily: kFontFamily,
+                                fontSize: 16,
+                                color: ColorConsts.kBodyTextColor,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10),
+                                borderSide: const BorderSide(
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                ),
                               ),
                             ),
+                            maxLines: 5,
+                            minLines: 3,
                           ),
-                          maxLines: 5,
-                          minLines: 3,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -1187,28 +1196,28 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           const SizedBox(height: 27),
           isPhotographer
               ? Text(
-                  '${statusGuidesPhotographer.firstWhere((element) => element['status'] == pageData!.bookingStatus?.name)['description']}',
+                  '${statusGuidesPhotographer.firstWhere((element) => element['status'] == pageData!.bookingStatus?.name)['description']}'
+                      .capitalize(),
                   style: const TextStyle(
                     fontFamily: kFontFamily,
                     color: ColorConsts.kHeadingsAndLogosColor,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
                   ),
                 )
               : Text(
-                  '${statusGuidesUser.firstWhere((element) => element['status'] == pageData!.bookingStatus?.name)['description']}',
+                  '${statusGuidesUser.firstWhere((element) => element['status'] == pageData!.bookingStatus?.name)['description']}'
+                      .capitalize(),
                   style: const TextStyle(
                     fontFamily: kFontFamily,
-                    fontSize: 16,
+                    fontSize: 14,
                     color: ColorConsts.kHeadingsAndLogosColor,
-                    fontWeight: FontWeight.w400,
                   ))
         ],
       ),
     );
   }
 
-  Consumer<PhotoVaultP> photographerCRDCmp() {
+  Consumer<PhotoVaultP> photographerCRDCmp(String? bookingStatus) {
     return Consumer<PhotoVaultP>(
       builder: (context, PhotoVaultP photovault, child) {
         if (photovault.isloading) {
@@ -1313,15 +1322,20 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         color: ColorConsts.kHighlightColor,
                       ),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.file_upload_outlined,
-                            color: ColorConsts.kHighlightColor, size: 30),
-                        SizedBox(width: 10),
-                        Text('Upload Photos',
-                            style: TextStyle(
+                        bookingStatus != 'Delivered'
+                            ? const Icon(Icons.file_upload_outlined,
+                                color: ColorConsts.kHighlightColor, size: 30)
+                            : SizedBox(),
+                        const SizedBox(width: 10),
+                        Text(
+                            bookingStatus != 'Delivered'
+                                ? 'Upload Photos12'
+                                : 'View Photos',
+                            style: const TextStyle(
                               fontFamily: kFontFamily,
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -1521,15 +1535,14 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 ),
                 child: const Column(
                   children: [
-                    Icon(Icons.upload_file,
-                        color: ColorConsts.kHeadingsAndLogosColor, size: 30),
                     SizedBox(height: 10),
-                    Text('Upload Photos',
+                    Text('View Photos',
                         style: TextStyle(
                           fontFamily: kFontFamily,
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         )),
+                    SizedBox(height: 10),
                   ],
                 ),
               ),

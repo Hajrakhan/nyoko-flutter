@@ -43,7 +43,7 @@ Widget inputFeild({
     ),
     decoration: InputDecoration(
       //background color of the text field
-      fillColor: ColorConsts.kInputFieldColor,
+      fillColor: ColorConsts.kCardsColor,
       counterStyle: const TextStyle(
         color: ColorConsts.kHeadingsAndLogosColor,
         fontFamily: kFontFamily,

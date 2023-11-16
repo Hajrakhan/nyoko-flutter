@@ -51,9 +51,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
         : Scaffold(
             body: Container(
               color: ColorConsts.kBackgroundColor,
-              padding: const EdgeInsets.symmetric(
-                  horizontal: AlignmentConstants.horizontalPadding,
-                  vertical: AlignmentConstants.topPadding),
+              padding: const EdgeInsets.only(
+                  left: AlignmentConstants.horizontalPadding,
+                  right: AlignmentConstants.horizontalPadding,
+                  top: AlignmentConstants.topPadding),
               child: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,7 +123,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         : const SizedBox(),
                     if (widget.isLogedIn!)
                       const Divider(
-                        color: ColorConsts.kBodyTextColor,
+                        color: ColorConsts.kCardsColor,
                         thickness: 0.5,
                       ),
                     widget.isLogedIn!
@@ -156,7 +157,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                     //divider
                     const Divider(
-                      color: ColorConsts.kBodyTextColor,
+                      color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
                     widget.isLogedIn!
@@ -185,7 +186,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                     //divider
                     const Divider(
-                      color: ColorConsts.kBodyTextColor,
+                      color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
                     widget.isLogedIn! && !widget.isPhotographer!
@@ -205,7 +206,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     //is loged in and is photographer show settings tile for Calendar
                     if (widget.isLogedIn! && !widget.isPhotographer!)
                       const Divider(
-                        color: ColorConsts.kBodyTextColor,
+                        color: ColorConsts.kCardsColor,
                         thickness: 0.5,
                       ),
                     settingTile(
@@ -218,7 +219,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       },
                     ),
                     const Divider(
-                      color: ColorConsts.kBodyTextColor,
+                      color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
                     settingTile(
@@ -231,7 +232,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       },
                     ),
                     const Divider(
-                      color: ColorConsts.kBodyTextColor,
+                      color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
                     settingTile(
@@ -244,7 +245,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       },
                     ),
                     const Divider(
-                      color: ColorConsts.kBodyTextColor,
+                      color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
                     widget.isLogedIn!

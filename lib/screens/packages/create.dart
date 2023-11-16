@@ -229,7 +229,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                             'Select Category',
                                             style: TextStyle(
                                               fontSize: 15,
-                                              color: Colors.white,
+                                              color: ColorConsts.kBodyTextColor,
                                               fontWeight: FontWeight.w600,
                                             ),
                                           ),
@@ -448,11 +448,42 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                 children: _locations.reversed
                                     .map(
                                       (e) => Chip(
+                                        padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 3,
+                                            bottom: 12,
+                                            top: 5),
+                                        backgroundColor:
+                                            ColorConsts.kBackgroundColor,
                                         shape: RoundedRectangleBorder(
+                                          side: const BorderSide(
+                                              color: ColorConsts
+                                                  .kHeadingsAndLogosColor),
                                           borderRadius: BorderRadius.circular(
                                               AlignmentConstants.borderRadius),
                                         ),
-                                        label: Text('${e.address}'),
+                                        label: Padding(
+                                          padding: EdgeInsets.only(top: 10),
+                                          child: Text(
+                                            '${e.address}',
+                                            style: const TextStyle(
+                                                color: ColorConsts
+                                                    .kHeadingsAndLogosColor,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w600),
+                                          ),
+                                        ),
+                                        deleteIcon: const Padding(
+                                          padding: EdgeInsets.only(
+                                            bottom: 30,
+                                          ),
+                                          child: Icon(
+                                            Icons.cancel_outlined,
+                                            size: 16,
+                                            color: ColorConsts
+                                                .kHeadingsAndLogosColor,
+                                          ),
+                                        ),
                                         onDeleted: () {
                                           setState(() {
                                             _locations.remove(e);

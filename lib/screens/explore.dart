@@ -45,9 +45,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(
-                  height: 20,
-                ),
                 TypeAheadField(
                   suggestionsBoxDecoration: SuggestionsBoxDecoration(
                     borderRadius:

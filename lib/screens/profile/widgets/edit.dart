@@ -171,7 +171,6 @@ class _EditProfileState extends State<EditProfile> {
                   ),
                   Container(
                     decoration: BoxDecoration(
-                      color: ColorConsts.kCardsColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Form(
