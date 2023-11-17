@@ -49,110 +49,103 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              headingCommon('Change Currency'),
-              const SizedBox(height: 20),
-              Container(
-                padding:
-                    const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
-                decoration: BoxDecoration(
-                  color: ColorConsts.kCardsColor,
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                ),
-                child: Column(
-                  children: [
-                    Consumer<ProfileP>(
-                      builder: (context, ProfileP profileP, child) {
-                        return FutureBuilder(
-                          future: profileP.getCurrency(),
-                          builder: (context, snapshot) {
-                            List<DropdownMenuItem<String>>? dropdownItems = [];
-                            if (snapshot.hasData) {
-                              List<CurrencyModel> currencies =
-                                  snapshot.data as List<CurrencyModel>;
-                              for (var element in currencies) {
-                                dropdownItems.add(
-                                  DropdownMenuItem(
-                                    value: element.code,
-                                    child: Text(element.code),
-                                  ),
-                                );
-                              }
+              const SizedBox(height: 30),
+              const Text(
+                'Add new currency',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+              ),
+              Column(
+                children: [
+                  const SizedBox(height: 40),
+                  Consumer<ProfileP>(
+                    builder: (context, ProfileP profileP, child) {
+                      return FutureBuilder(
+                        future: profileP.getCurrency(),
+                        builder: (context, snapshot) {
+                          List<DropdownMenuItem<String>>? dropdownItems = [];
+                          if (snapshot.hasData) {
+                            List<CurrencyModel> currencies =
+                                snapshot.data as List<CurrencyModel>;
+                            for (var element in currencies) {
+                              dropdownItems.add(
+                                DropdownMenuItem(
+                                  value: element.code,
+                                  child: Text(element.code),
+                                ),
+                              );
                             }
-                            if (snapshot.hasData) {
-                              return DropdownButtonFormField(
-                                  icon: const Icon(
-                                    Icons.arrow_drop_down,
-                                    color: Colors.white,
+                          }
+                          if (snapshot.hasData) {
+                            return DropdownButtonFormField(
+                                icon: const Icon(
+                                  Icons.arrow_drop_down,
+                                  color: Colors.white,
+                                ),
+                                decoration: InputDecoration(
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: const BorderSide(
+                                        color: Colors.black, width: 2),
+                                    borderRadius: BorderRadius.circular(20),
                                   ),
-                                  decoration: InputDecoration(
-                                    enabledBorder: OutlineInputBorder(
-                                      borderSide: const BorderSide(
-                                          color: Colors.black, width: 2),
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    border: OutlineInputBorder(
-                                      borderSide: const BorderSide(
-                                          color: Colors.black, width: 2),
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    filled: true,
-                                    fillColor: Colors.black38,
+                                  border: OutlineInputBorder(
+                                    borderSide: const BorderSide(
+                                        color: Colors.black, width: 2),
+                                    borderRadius: BorderRadius.circular(20),
                                   ),
-                                  validator: (value) => value == null
-                                      ? "Select a Currency"
-                                      : null,
-                                  dropdownColor: Colors.black,
-                                  value: selectedValue,
-                                  onChanged: (String? newValue) {
-                                    setState(() {
-                                      selectedValue = newValue!;
-                                    });
-                                  },
-                                  items: dropdownItems);
-                            }
-                            return const Center(
-                              child: CircularProgressIndicator(),
-                            );
-                          },
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        cancelBtnCommon(
-                            text: 'Cancel',
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            }),
-                        submitBtnCommon(
-                            text: 'Update',
-                            onPressed: () {
-                              if (selectedValue != null) {
-                                EasyLoading.show(status: 'loading...');
+                                  filled: true,
+                                  fillColor: Colors.black38,
+                                ),
+                                validator: (value) =>
+                                    value == null ? "Select a Currency" : null,
+                                dropdownColor: Colors.black,
+                                value: selectedValue,
+                                onChanged: (String? newValue) {
+                                  setState(() {
+                                    selectedValue = newValue!;
+                                  });
+                                },
+                                items: dropdownItems);
+                          }
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      cancelBtnCommon(
+                          text: 'Cancel',
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          }),
+                      submitBtnCommon(
+                          text: 'Update',
+                          onPressed: () {
+                            if (selectedValue != null) {
+                              EasyLoading.show(status: 'loading...');
 
-                                Provider.of<ProfileP>(context, listen: false)
-                                    .updateCurrency(selectedValue!)
-                                    .then((value) {
-                                  if (value == 200) {
-                                    Provider.of<PackageProvider>(context,
-                                            listen: false)
-                                        .setcurrentCurrency(selectedValue!);
-                                    EasyLoading.showSuccess('Currency Updated');
-                                  } else {
-                                    EasyLoading.showError(
-                                        'Something went wrong');
-                                  }
-                                  EasyLoading.dismiss();
-                                });
-                              }
-                            }),
-                      ],
-                    ),
-                  ],
-                ),
+                              Provider.of<ProfileP>(context, listen: false)
+                                  .updateCurrency(selectedValue!)
+                                  .then((value) {
+                                if (value == 200) {
+                                  Provider.of<PackageProvider>(context,
+                                          listen: false)
+                                      .setcurrentCurrency(selectedValue!);
+                                  EasyLoading.showSuccess('Currency Updated');
+                                } else {
+                                  EasyLoading.showError('Something went wrong');
+                                }
+                                EasyLoading.dismiss();
+                              });
+                            }
+                          }),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),

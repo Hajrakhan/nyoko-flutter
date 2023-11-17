@@ -43,9 +43,12 @@ class _HomeScreenState extends State<HomeScreen> {
       //get current location
       final currentLocation = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.low);
+      print('current location is ' + currentLocation.toString());
       //get address from current location
       final address = await GeocodingPlatform.instance.placemarkFromCoordinates(
           currentLocation.latitude, currentLocation.longitude);
+      print('address is ' + address.toString());
+
       //return address
       return '${address.first.locality}, ${address.first.country}';
       // return 'Doha, Qatar';
