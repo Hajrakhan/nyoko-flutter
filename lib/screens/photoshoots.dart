@@ -2,16 +2,12 @@ import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/Utils/styles/dashboard_styles.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/widgets/photoshoots/not_found.dart';
 import 'package:nyoko/widgets/photoshoots/request_card.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -27,11 +23,10 @@ class PhotoshootScreen extends StatelessWidget {
       MediaQuery.of(context).size.width * 0.30,
     ];
 
-    final RefreshController _chatRefreshController =
+    final RefreshController chatRefreshController =
         RefreshController(initialRefresh: false);
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
-    bool isLoggedin = Provider.of<Authentication>(context).isAuth;
     Provider.of<BookingP>(context, listen: false).getBookingsBe();
     return Scaffold(
       body: Container(
@@ -40,10 +35,10 @@ class PhotoshootScreen extends StatelessWidget {
             left: AlignmentConstants.horizontalPadding,
             right: AlignmentConstants.horizontalPadding),
         child: SmartRefresher(
-          controller: _chatRefreshController,
+          controller: chatRefreshController,
           onRefresh: () async {
             await Provider.of<BookingP>(context, listen: false).getBookingsBe();
-            _chatRefreshController.refreshCompleted();
+            chatRefreshController.refreshCompleted();
           },
           child: ContainedTabBarView(
             tabs: [
@@ -212,7 +207,7 @@ class PhotoshootScreen extends StatelessWidget {
             vertical: AlignmentConstants.spaceBetweenCards),
         child: Row(
           children: [
-            Text('(${length})',
+            Text('($length)',
                 style: DashboardStyles.pendingRequestsCountStyle()),
             Text(
                 title

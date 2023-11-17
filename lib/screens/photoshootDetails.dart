@@ -30,6 +30,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 //ReceivePort _port = ReceivePort();
 
+// ignore: must_be_immutable
 class PhotoshootDetailsScreen extends StatefulWidget {
   static const routeName = 'photoshoot-details/:id';
   final int bookingId;

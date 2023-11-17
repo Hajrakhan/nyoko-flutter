@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/search.dart';
+import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/widgets/search_bar.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 class HomeScreen extends StatefulWidget {
   static const routeName = 'home';
@@ -21,19 +25,45 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int currentIndex = 0;
+  bool serviceEnabled = false;
   TextEditingController controller = TextEditingController();
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
-  Future<FindAutocompletePredictionsResponse> predictions =
-      // ignore: prefer_const_constructors
-      Future.value(FindAutocompletePredictionsResponse([]));
+
+//location service enabled or not
+  Future<String> _getLocationInfo() async {
+    var status = await Permission.location.status;
+    if (status.isDenied) {
+      await Permission.location.request();
+    }
+    serviceEnabled = await Permission.location.serviceStatus.isEnabled;
+    if (!serviceEnabled) {
+      //show a popup to enable location
+      return '';
+    }
+    if (serviceEnabled) {
+      //get current location
+      final currentLocation = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.low);
+      //get address from current location
+      final address = await GeocodingPlatform.instance.placemarkFromCoordinates(
+          currentLocation.latitude, currentLocation.longitude);
+      //return address
+      return '${address.first.locality}, ${address.first.country}';
+      // return 'Doha, Qatar';
+    } else {
+      return '';
+    }
+  }
+
   @override
   void initState() {
+    //if you didnt allowed the Location permission then ask for it
     super.initState();
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // clear the searched list
     //if role is photographer then navigate to photographer home screen
     bool ispr = Provider.of<ProfileP>(context, listen: false).isPhotographer();
     if (ispr) {
@@ -56,104 +86,251 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: ColorConsts.kBackgroundColor,
       body: InkWell(
         onTap: () => FocusScope.of(context).unfocus(),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-              horizontal: AlignmentConstants.horizontalPadding,
-              vertical: AlignmentConstants.topPadding),
-          child: SingleChildScrollView(
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  searchBar(context,
-                      controller: controller,
-                      inSubmit: (value) => {
-                            PersistentNavBarNavigator.pushNewScreen(context,
-                                screen: SearcedScreen(value),
-                                withNavBar: true,
-                                pageTransitionAnimation:
-                                    PageTransitionAnimation.cupertino)
-                          },
-                      onChanged: (value) => {
-                            if (value.isNotEmpty)
-                              {
-                                setState(() {
-                                  predictions =
-                                      places.findAutocompletePredictions(value);
-                                })
-                              },
-                            if (value.isEmpty)
-                              {
-                                setState(() {
-                                  predictions = Future.value(
-                                      const FindAutocompletePredictionsResponse(
-                                          []));
-                                })
-                              }
-                          }),
-                  FutureBuilder(
-                    builder: (context, snapshot) {
-                      if (snapshot.hasData) {
-                        final predictionsUpdated =
-                            snapshot.data!.predictions.take(3).toList();
-                        return ListView.builder(
-                          shrinkWrap: true,
-                          itemCount: predictionsUpdated.length + 1,
-                          itemBuilder: (context, index) {
-                            if (index < predictionsUpdated.length) {
-                              return GestureDetector(
-                                onTap: () {
-                                  controller.text =
-                                      predictionsUpdated[index].fullText;
-                                  setState(() {
-                                    predictions = Future.value(
-                                      const FindAutocompletePredictionsResponse(
-                                          []),
-                                    );
-                                  });
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                      context,
-                                      screen: SearcedScreen(
-                                          predictionsUpdated[index].fullText),
-                                      withNavBar: true,
-                                      pageTransitionAnimation:
-                                          PageTransitionAnimation.cupertino);
-                                },
-                                child: ListTile(
-                                  title:
-                                      Text(predictionsUpdated[index].fullText),
-                                ),
-                              );
-                            } else {
-                              if (predictionsUpdated.isEmpty ||
-                                  controller.text.isEmpty) {
-                                return const SizedBox();
-                              }
-                            }
-                            return null;
-                          },
-                        );
-                      } else {
-                        return const SizedBox();
-                      }
-                    },
-                    future: predictions,
-                  ),
-                  const SizedBox(
-                    height: 30,
-                  ),
-                  const Text(
-                    'Find a professional  photographer in Qatar',
-                    style: TextStyle(
-                      color: ColorConsts.kTextColor,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w500,
-                      fontFamily: kFontFamily,
-                      letterSpacing: 1.2,
+        child: FutureBuilder(
+          future: _getLocationInfo(),
+          builder: (context, snapshot) {
+            //show shimmer if location is not fetched
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Shimmer.fromColors(
+                baseColor: ColorConsts.kBackgroundColor,
+                highlightColor: ColorConsts.kCardsColor,
+                child: Column(
+                  children: [
+                    const SizedBox(
+                      height: 50,
+                      width: double.infinity,
                     ),
-                    textAlign: TextAlign.center,
-                  ),
-                ]),
-          ),
+                    //search bar like skeleton
+                    Container(
+                      height: 70,
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: AlignmentConstants.horizontalPadding,
+                      ),
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: ColorConsts.kCardsColor,
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }
+            controller.text = snapshot.data ?? '';
+            return Container(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AlignmentConstants.horizontalPadding,
+                  vertical: AlignmentConstants.topPadding),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    searchBar(
+                      context,
+                      controller: controller,
+                      hintText: 'Search Location',
+                      inSubmit: (value) => {
+                        controller.text = value,
+                        PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: SearcedScreen(value),
+                            withNavBar: true,
+                            pageTransitionAnimation:
+                                PageTransitionAnimation.cupertino)
+                      },
+                    ),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    if (snapshot.data != null)
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Photographers in ${controller.text}',
+                            style: const TextStyle(
+                              color: ColorConsts.kTextColor,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: kFontFamily,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                          FutureBuilder(
+                            future: Provider.of<SearchP>(context, listen: false)
+                                .getPhotographersonSearch(controller.text),
+                            builder: (context, snapshot) {
+                              if (snapshot.connectionState ==
+                                  ConnectionState.waiting) {
+                                return Shimmer.fromColors(
+                                  baseColor: ColorConsts.kBackgroundColor,
+                                  highlightColor: ColorConsts.kCardsColor,
+                                  child: Column(
+                                    children: [
+                                      //search bar like skeleton
+                                      Container(
+                                        height: 70,
+                                        margin: const EdgeInsets.symmetric(
+                                          horizontal: AlignmentConstants
+                                              .horizontalPadding,
+                                        ),
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          color: ColorConsts.kCardsColor,
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 20,
+                                      ),
+                                      Container(
+                                        height: 200,
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          color: ColorConsts.kCardsColor,
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 20,
+                                      ),
+                                      Container(
+                                        height: 200,
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          color: ColorConsts.kCardsColor,
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 20,
+                                      ),
+                                      Container(
+                                        height: 200,
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          color: ColorConsts.kCardsColor,
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }
+
+                              return Consumer<SearchP>(
+                                builder: (context, SearchP searched, child) {
+                                  if (searched.inyourAO.isEmpty) {
+                                    return Container(
+                                      height: 200,
+                                      margin: const EdgeInsets.symmetric(
+                                        vertical: AlignmentConstants.topPadding,
+                                      ),
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        color: ColorConsts.kCardsColor,
+                                        borderRadius: BorderRadius.circular(
+                                            AlignmentConstants.borderRadius),
+                                      ),
+                                      child: const Center(
+                                        child: Text(
+                                          'We could not find any photographers in your area',
+                                          style: TextStyle(
+                                            color: ColorConsts.kBodyTextColor,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w500,
+                                            fontFamily: kFontFamily,
+                                            letterSpacing: 1.2,
+                                          ),
+                                          textAlign: TextAlign.center,
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                  return Column(
+                                    children: [
+                                      searched.loading
+                                          ? Shimmer.fromColors(
+                                              baseColor: Colors.black,
+                                              highlightColor: Colors.grey,
+                                              child: Column(
+                                                children: [
+                                                  Container(
+                                                    margin: const EdgeInsets
+                                                        .symmetric(
+                                                        vertical: 10),
+                                                    height: 250,
+                                                    width: double.infinity,
+                                                    decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(10),
+                                                        color: ColorConsts
+                                                            .kCardsColor),
+                                                  ),
+                                                  const SizedBox(
+                                                    height: 10,
+                                                  ),
+                                                  Container(
+                                                    margin: const EdgeInsets
+                                                        .symmetric(
+                                                        vertical: 10),
+                                                    height: 250,
+                                                    width: double.infinity,
+                                                    decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(10),
+                                                        color: ColorConsts
+                                                            .kCardsColor),
+                                                  ),
+                                                ],
+                                              ))
+                                          : ListView.builder(
+                                              shrinkWrap: true,
+                                              physics:
+                                                  const NeverScrollableScrollPhysics(),
+                                              itemCount:
+                                                  searched.inyourAO.length,
+                                              itemBuilder: (context, index) {
+                                                return SearchedUser(
+                                                  searched:
+                                                      searched.inyourAO[index],
+                                                  selectedsDate: DateTime.now(),
+                                                  selectedeDate: DateTime.now(),
+                                                  location: controller.text,
+                                                );
+                                              },
+                                            ),
+                                    ],
+                                  );
+                                },
+                              );
+                            },
+                          )
+                        ],
+                      ),
+                    if (snapshot.data == null)
+                      const Text(
+                        'Find a professional  photographer in Qatar',
+                        style: TextStyle(
+                          color: ColorConsts.kTextColor,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w500,
+                          fontFamily: kFontFamily,
+                          letterSpacing: 1.2,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                  ],
+                ),
+              ),
+            );
+          },
         ),
       ),
     );

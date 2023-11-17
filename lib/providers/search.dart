@@ -7,23 +7,30 @@ import 'package:nyoko/models/user.dart';
 class SearchP with ChangeNotifier {
   bool _loading = false;
   List<SearchedUserModel> _searched = [];
+  List<SearchedUserModel> _inyourAO = [];
   List<SearchedUserModel> get searched => _searched;
+  List<SearchedUserModel> get inyourAO => _inyourAO;
   bool get loading => _loading;
 
   //filter searched photographers
   //filter by category
   void filterByCatagory(int id) {
     _searched = _searched
-        .where((element) =>
-            element.bookingItems!
-                .where((element) => element.catagoryId == id)
-                .toList().isNotEmpty)
+        .where((element) => element.bookingItems!
+            .where((element) => element.catagoryId == id)
+            .toList()
+            .isNotEmpty)
         .toList();
     notifyListeners();
   }
 
   void setSearched(List<SearchedUserModel> searched) {
     _searched = searched;
+    notifyListeners();
+  }
+
+  void setInyourAO(List<SearchedUserModel> inyourAO) {
+    _inyourAO = inyourAO;
     notifyListeners();
   }
 
@@ -43,7 +50,18 @@ class SearchP with ChangeNotifier {
     _loading = true;
     await SearchData()
         .searchUser(search, date: DateTime.now().toString())
-        .then((value) => {_loading = false, setSearched(value)});
+        .then((value) => {
+              _loading = false,
+              setSearched(value),
+            });
+  }
+
+  Future<void> getInyourAO(String search,
+      {String? cid, String? gender, String? minPrice, String? maxPrice}) async {
+    _loading = true;
+    await SearchData()
+        .searchUser(search, date: DateTime.now().toString())
+        .then((value) => {_loading = false, setInyourAO(value)});
   }
 
   //get searched photographers bu username retern usermodel list

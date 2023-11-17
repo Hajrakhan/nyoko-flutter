@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -6,6 +8,7 @@ import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ExploreScreen extends StatefulWidget {
   static const routeName = 'explore';
@@ -16,25 +19,30 @@ class ExploreScreen extends StatefulWidget {
 }
 
 class _ExploreScreenState extends State<ExploreScreen> {
-  String _currentImage =
-      'https://source.unsplash.com/random/800x600?city,night';
+  late String _currentImage;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentImage = 'assets/explore/${Random().nextInt(20) + 1}.png';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: GestureDetector(
         //on scroll up, change the image
-        onVerticalDragUpdate: (details) {
-          if (details.delta.dy < -5) {
-            setState(() {
-              _currentImage =
-                  'https://source.unsplash.com/random/800x600?qatar';
-            });
-          }
+        onVerticalDragEnd: (details) {
+          //get all teh files in the assets/explore folder which are lik 1.png to 20.png
+          //then change the image to a random one
+          setState(() {
+            _currentImage = 'assets/explore/${Random().nextInt(19) + 1}.png';
+          });
         },
         child: Container(
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: NetworkImage(_currentImage),
+              image: AssetImage(_currentImage),
               fit: BoxFit.cover,
             ),
           ),
@@ -74,6 +82,27 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   suggestionsCallback: (pattern) async {
                     return await Provider.of<SearchP>(context, listen: false)
                         .getPhotographerByUsername(pattern);
+                  },
+                  loadingBuilder: (context) {
+                    return Center(
+                      child: SizedBox(
+                        height: 100,
+                        width: 100,
+                        child: Shimmer.fromColors(
+                          baseColor: ColorConsts.kHeadingsAndLogosColor,
+                          highlightColor: ColorConsts.kCardsColor,
+                          child: const Center(
+                            child: Text(
+                              'Loading...',
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
                   },
                   itemBuilder: (context, suggestion) {
                     return Container(

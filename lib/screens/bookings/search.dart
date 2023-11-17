@@ -26,7 +26,6 @@ class _SearcedScreenState extends State<SearcedScreen> {
   Future<FindAutocompletePredictionsResponse> predictions =
       Future.value(const FindAutocompletePredictionsResponse([]));
   final FocusNode _focusNode = FocusNode();
-  final LayerLink _layerLink = LayerLink();
   //start and end date for filter
   DateTime? start = DateTime.now().add(const Duration(hours: 1));
   DateTime? end = DateTime.now().add(const Duration(hours: 1));
@@ -47,47 +46,11 @@ class _SearcedScreenState extends State<SearcedScreen> {
     });
     _focusNode.addListener(() {
       if (_focusNode.hasFocus) {
-        _overlayEntry = _createOverlay();
-
         overlayState.insert(_overlayEntry!);
       } else {
         _overlayEntry!.remove();
       }
     });
-  }
-
-  OverlayEntry _createOverlay() {
-    RenderBox renderBox = context.findRenderObject() as RenderBox;
-
-    var size = renderBox.size;
-    return OverlayEntry(
-        builder: (context) => Positioned(
-              width: size.width,
-              child: CompositedTransformFollower(
-                link: _layerLink,
-                showWhenUnlinked: false,
-                offset: Offset(0.0, size.height + 5.0),
-                child: const Material(
-                  elevation: 5.0,
-                  child: Column(
-                    children: [
-                      ListTile(
-                        title: Text('India'),
-                      ),
-                      ListTile(
-                        title: Text('Australia'),
-                      ),
-                      ListTile(
-                        title: Text('USA'),
-                      ),
-                      ListTile(
-                        title: Text('Canada'),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ));
   }
 
   @override
@@ -99,114 +62,78 @@ class _SearcedScreenState extends State<SearcedScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              const SizedBox(
-                height: 20,
-              ),
-              //STicky search bar
-              searchBar(
-                context,
-                controller: controller,
-                onChanged: (value) => {},
-                inSubmit: (value) {
-                  Provider.of<SearchP>(context, listen: false)
-                      .getPhotographersonSearch(value);
-                  widget.search = value;
-                },
-              ),
-              //overlay for the search bar
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                //STicky search bar
+                Row(
+                  children: [
+                    //back button
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: Container(
+                        height: 60,
+                        margin: const EdgeInsets.only(right: 10),
+                        child: const Icon(
+                          Icons.arrow_back_ios_rounded,
+                          size: 40,
+                          color: ColorConsts.kHeadingsAndLogosColor,
+                        ),
+                      ),
+                    ),
 
-              // const SizedBox(
-              //   height: 20,
-              // ),
-              // Row(
-              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              //   children: [
-              //     GestureDetector(
-              //       onTap: () {
-              //         showDatePicker(
-              //             context: context,
-              //             initialDate: DateTime.now(),
-              //             firstDate: DateTime.now(),
-              //             lastDate: DateTime.now().add(
-              //               const Duration(days: 365),
-              //             )).then((value) {
-              //           if (value != null) {
-              //             setState(() {
-              //               start = value;
-              //             });
-              //             showDialog(
-              //               context: context,
-              //               builder: (context) {
-              //                 return AlertDialog(
-              //                   backgroundColor:ColorConsts.kCardsColor,
-              //                   title: const Text('Select Date'),
-              //                   content: SizedBox(
-              //                     height: 200,
-              //                     child: TimeRangePickCustom(
-              //                       selectedDate: DateTime.now(),
-              //                       busyHours: [],
-              //                       onDateRangeSelected: (startNew, endNew) {
-              //                         setState(() {
-              //                           start = startNew;
-              //                           end = endNew;
-              //                         });
-              //                       },
-              //                     ),
-              //                   ),
-              //                   actions: [
-              //                     TextButton(
-              //                       onPressed: () {
-              //                         Navigator.pop(context);
-              //                       },
-              //                       child: const Text(
-              //                         'Confirm',
-              //                         style: TextStyle(
-              //                           color:ColorConsts.kCardsColor,
-              //                         ),
-              //                       ),
-              //                     ),
-              //                   ],
-              //                 );
-              //               },
-              //             );
-              //           }
-              //         });
+                    Expanded(
+                      child: searchBar(
+                        context,
+                        controller: controller,
+                        hintText: controller.text,
+                        inSubmit: (value) {
+                          Provider.of<SearchP>(context, listen: false)
+                              .getPhotographersonSearch(value);
+                          widget.search = value;
+                        },
+                      ),
+                    ),
+                  ],
+                ),
 
-              //         //  range picker
-              //       },
-              //       child: Text(
-              //         'From  ${dateTimeConverterWhole(start!)} to ${dateTimeConverterWhole(end!, timeOnly: true)}',
-              //         style: TextStyle(
-              //             color:ColorConsts.kHeadingsAndLogosColor.withOpacity(0.5),
-              //             fontSize: 14,
-              //             fontWeight: FontWeight.bold),
-              //       ),
-              //     ),
-              //   ],
-              // ),
-              const SizedBox(
-                height: 20,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Consumer<SearchP>(
-                    builder: (context, SearchP searchP, child) {
-                      if (searchP.loading && searchP.searched.isEmpty) {
-                        return Shimmer.fromColors(
-                          baseColor: Colors.grey[300]!,
-                          highlightColor: Colors.grey[100]!,
-                          child: SizedBox(
+                const SizedBox(
+                  height: 20,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Consumer<SearchP>(
+                      builder: (context, SearchP searchP, child) {
+                        if (searchP.loading && searchP.searched.isEmpty) {
+                          return Shimmer.fromColors(
+                            baseColor: Colors.grey[300]!,
+                            highlightColor: Colors.grey[100]!,
+                            child: SizedBox(
+                              width: MediaQuery.of(context).size.width * 0.6,
+                              child: Text(
+                                'Loading...',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleLarge!
+                                    .copyWith(
+                                        color:
+                                            ColorConsts.kHeadingsAndLogosColor,
+                                        fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                          );
+                        } else if (searchP.searched.isEmpty) {
+                          return SizedBox(
                             width: MediaQuery.of(context).size.width * 0.6,
                             child: Text(
-                              'Loading...',
+                              'No Photographers found in ${widget.search}',
                               style: Theme.of(context)
                                   .textTheme
                                   .titleLarge!
@@ -214,132 +141,113 @@ class _SearcedScreenState extends State<SearcedScreen> {
                                       color: ColorConsts.kHeadingsAndLogosColor,
                                       fontWeight: FontWeight.bold),
                             ),
+                          );
+                        } else {
+                          return SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.6,
+                            child: Text(
+                              '${Provider.of<SearchP>(context).searched.length} Photographers found in ${widget.search}',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium!
+                                  .copyWith(
+                                      color: ColorConsts.kHeadingsAndLogosColor,
+                                      fontWeight: FontWeight.bold),
+                            ),
+                          );
+                        }
+                      },
+                    ),
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              listview = !listview;
+                            });
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.only(right: 10),
+                            height: 40,
+                            width: 40,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: ColorConsts.kCardsColor,
+                            ),
+                            child: Icon(
+                              listview ? Icons.grid_view_rounded : Icons.list,
+                              color: ColorConsts.kHeadingsAndLogosColor,
+                            ),
                           ),
-                        );
-                      } else if (searchP.searched.isEmpty) {
-                        return SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.6,
-                          child: Text(
-                            'No Photographers found in ${widget.search}',
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleLarge!
-                                .copyWith(
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                    fontWeight: FontWeight.bold),
-                          ),
-                        );
-                      } else {
-                        return SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.6,
-                          child: Row(
+                        ),
+                      ],
+                    )
+                  ],
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                Consumer<SearchP>(
+                  builder: (context, SearchP searchP, child) {
+                    if (searchP.loading && searchP.searched.isEmpty) {
+                      return Shimmer.fromColors(
+                          baseColor: Colors.black,
+                          highlightColor: Colors.grey,
+                          child: Column(
                             children: [
-                              Text(
-                                '(${Provider.of<SearchP>(context).searched.length})',
-                                style: const TextStyle(
-                                    fontSize: 12,
-                                    fontFamily: kFontFamily,
-                                    color: ColorConsts.kHeadingsAndLogosColor),
+                              Container(
+                                margin:
+                                    const EdgeInsets.symmetric(vertical: 10),
+                                height: 250,
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    color: ColorConsts.kCardsColor),
                               ),
-                              Text(' Photographers found in ${widget.search}',
-                                  style: const TextStyle(
-                                      fontSize: 12,
-                                      fontFamily: kFontFamily,
-                                      color: ColorConsts.kBodyTextColor)),
+                              const SizedBox(
+                                height: 10,
+                              ),
+                              Container(
+                                margin:
+                                    const EdgeInsets.symmetric(vertical: 10),
+                                height: 250,
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    color: ColorConsts.kCardsColor),
+                              ),
                             ],
-                          ),
-                          // ),
-                        );
-                      }
-                    },
-                  ),
-                  // Row(
-                  //   children: [
-                  // GestureDetector(
-                  //   onTap: () {
-                  //     setState(() {
-                  //       listview = !listview;
-                  //     });
-                  //   },
-                  //   child: Container(
-                  //     margin: const EdgeInsets.only(right: 10),
-                  //     height: 40,
-                  //     width: 40,
-                  //     decoration: BoxDecoration(
-                  //       borderRadius: BorderRadius.circular(10),
-                  //       color: ColorConsts.kCardsColor,
-                  //     ),
-                  //     child: Icon(
-                  //       listview ? Icons.grid_view_rounded : Icons.list,
-                  //       color: ColorConsts.kHeadingsAndLogosColor,
-                  //     ),
-                  //   ),
-                  // ),
-                  //   ],
-                  // )
-                ],
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              Consumer<SearchP>(
-                builder: (context, SearchP searchP, child) {
-                  if (searchP.loading && searchP.searched.isEmpty) {
-                    return Shimmer.fromColors(
-                        baseColor: Colors.black,
-                        highlightColor: Colors.grey,
-                        child: Column(
-                          children: [
-                            Container(
-                              margin: const EdgeInsets.symmetric(vertical: 10),
-                              height: 250,
-                              width: double.infinity,
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10),
-                                  color: ColorConsts.kCardsColor),
-                            ),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            Container(
-                              margin: const EdgeInsets.symmetric(vertical: 10),
-                              height: 250,
-                              width: double.infinity,
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10),
-                                  color: ColorConsts.kCardsColor),
-                            ),
-                          ],
-                        ));
-                  } else if (searchP.searched.isEmpty) {
-                    return const Center(
-                      child: Text('No Photographers found'),
-                    );
-                  } else {
-                    return ListView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: searchP.searched.length,
-                        itemBuilder: (context, index) {
-                          if (listview) {
-                            return SearchedUserHorizontal(
+                          ));
+                    } else if (searchP.searched.isEmpty) {
+                      return const Center(
+                        child: Text('No Photographers found'),
+                      );
+                    } else {
+                      return ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: searchP.searched.length,
+                          itemBuilder: (context, index) {
+                            if (listview) {
+                              return SearchedUserHorizontal(
+                                searched: searchP.searched[index],
+                                selectedsDate: start!,
+                                selectedeDate: end!,
+                                location: widget.search,
+                              );
+                            }
+                            return SearchedUser(
                               searched: searchP.searched[index],
                               selectedsDate: start!,
                               selectedeDate: end!,
                               location: widget.search,
                             );
-                          }
-                          return SearchedUser(
-                            searched: searchP.searched[index],
-                            selectedsDate: start!,
-                            selectedeDate: end!,
-                            location: widget.search,
-                          );
-                        });
-                  }
-                },
-              ),
-            ],
+                          });
+                    }
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
