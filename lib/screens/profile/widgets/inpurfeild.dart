@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 
@@ -52,7 +53,7 @@ Widget inputFeild({
       ),
       filled: true,
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
           color: ColorConsts.kInputFieldColor,
         ),
@@ -60,7 +61,7 @@ Widget inputFeild({
       hintText: hintText,
       errorText: errorText,
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
           color: Colors.red,
         ),
@@ -74,7 +75,7 @@ Widget inputFeild({
         height: 1.2,
       ),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
           color: ColorConsts.kInputFieldColor,
         ),

@@ -327,23 +327,29 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                               //A feild to search for a location
                               //hide the feild is locationids is not empty
                               _locationIds.isEmpty
-                                  ? inputFeildCommon(
-                                      hintText: 'Location',
-                                      controller: _locationController,
-                                      inputType: TextInputType.text,
-                                      obscureText: false,
-                                      enabled: _locationLoading ? false : true,
-                                      onChanged: (value) {
-                                        setState(() {
-                                          predictions = places
-                                              .findAutocompletePredictions(
-                                            value,
-                                          );
-                                        });
-                                      },
-                                      validator: Validators.locationValidation)
+                                  ? Padding(
+                                      padding:
+                                          const EdgeInsets.only(bottom: 20),
+                                      child: inputFeildCommon(
+                                          hintText: 'Location',
+                                          controller: _locationController,
+                                          inputType: TextInputType.text,
+                                          obscureText: false,
+                                          enabled:
+                                              _locationLoading ? false : true,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              predictions = places
+                                                  .findAutocompletePredictions(
+                                                value,
+                                              );
+                                            });
+                                          },
+                                          validator:
+                                              Validators.locationValidation),
+                                    )
                                   : const SizedBox(),
-                              const SizedBox(height: 20),
+
                               //show pridicted locations in overlay
                               FutureBuilder(
                                 future: predictions,
@@ -428,6 +434,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                                 _locations.add(value);
                                                 _locationIds.add(value.id!);
                                               });
+
                                               EasyLoading.showSuccess(
                                                   'Location added');
 
@@ -448,11 +455,6 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                 children: _locations.reversed
                                     .map(
                                       (e) => Chip(
-                                        padding: const EdgeInsets.only(
-                                            left: 20,
-                                            right: 3,
-                                            bottom: 12,
-                                            top: 5),
                                         backgroundColor:
                                             ColorConsts.kBackgroundColor,
                                         shape: RoundedRectangleBorder(
@@ -462,27 +464,19 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                           borderRadius: BorderRadius.circular(
                                               AlignmentConstants.borderRadius),
                                         ),
-                                        label: Padding(
-                                          padding: EdgeInsets.only(top: 10),
-                                          child: Text(
-                                            '${e.address}',
-                                            style: const TextStyle(
-                                                color: ColorConsts
-                                                    .kHeadingsAndLogosColor,
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.w600),
-                                          ),
+                                        label: Text(
+                                          '${e.address}',
+                                          style: const TextStyle(
+                                              color: ColorConsts
+                                                  .kHeadingsAndLogosColor,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w600),
                                         ),
-                                        deleteIcon: const Padding(
-                                          padding: EdgeInsets.only(
-                                            bottom: 30,
-                                          ),
-                                          child: Icon(
-                                            Icons.cancel_outlined,
-                                            size: 16,
-                                            color: ColorConsts
-                                                .kHeadingsAndLogosColor,
-                                          ),
+                                        deleteIcon: const Icon(
+                                          Icons.cancel_outlined,
+                                          size: 16,
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor,
                                         ),
                                         onDeleted: () {
                                           setState(() {

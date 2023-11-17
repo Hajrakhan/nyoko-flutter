@@ -29,30 +29,28 @@ class _ChangeEmailState extends State<ChangeEmail> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isLoading = false;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Change Email'),
-        centerTitle: false,
-      ),
+      appBar: AppBar(),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 20),
-              Container(
-                padding:
-                    const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
-                decoration: BoxDecoration(
-                  color: ColorConsts.kCardsColor,
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
+          child: Container(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 20),
+                const Text(
+                  'Add new email address',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
                 ),
-                child: Column(
+                Column(
                   children: [
+                    // ignore: prefer_const_constructors
+                    SizedBox(
+                      height: 40,
+                    ),
                     inputFeildSettings(
                         hintText: 'Current Password',
                         controller: _emailController,
@@ -73,21 +71,21 @@ class _ChangeEmailState extends State<ChangeEmail> {
                           },
                         ),
                         validator: Validators.passwordValidation),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 20),
                     inputFeildSettings(
                         hintText: 'New Email',
                         controller: _newEmailController,
                         inputType: TextInputType.emailAddress,
                         obscureText: false,
                         validator: Validators.validateEmail),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 20),
                     inputFeildSettings(
                         hintText: 'Repeat Email',
                         controller: _repatEmailController,
                         inputType: TextInputType.emailAddress,
                         obscureText: false,
                         validator: Validators.validateEmail),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 20),
                     const SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -174,8 +172,8 @@ class _ChangeEmailState extends State<ChangeEmail> {
                     )
                   ],
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

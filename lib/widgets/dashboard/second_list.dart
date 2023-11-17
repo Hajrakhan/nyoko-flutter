@@ -34,58 +34,54 @@ Widget listDashboardDesktop(BuildContext context) {
               ],
             ),
           ),
-          content: Container(
-            padding: EdgeInsets.only(left: 10, right: 10),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Photoshoots',
-                        style: DashboardStyles.statisticBodyStyle()),
-                    Text(
-                      Provider.of<BookingP>(context)
-                          .completedBookings
-                          .length
-                          .toString(),
-                      style: DashboardStyles.statisticValueStyle(),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Rating', style: DashboardStyles.statisticBodyStyle()),
-                    Text(
-                      '0',
-                      style: DashboardStyles.statisticValueStyle(),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Revenue',
-                        style: DashboardStyles.statisticBodyStyle()),
-                    Text(
-                      '0',
-                      style: DashboardStyles.statisticValueStyle(),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-              ],
-            ),
+          content: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Photoshoots',
+                      style: DashboardStyles.statisticBodyStyle()),
+                  Text(
+                    Provider.of<BookingP>(context)
+                        .completedBookings
+                        .length
+                        .toString(),
+                    style: DashboardStyles.statisticValueStyle(),
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Rating', style: DashboardStyles.statisticBodyStyle()),
+                  Text(
+                    '0',
+                    style: DashboardStyles.statisticValueStyle(),
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Revenue', style: DashboardStyles.statisticBodyStyle()),
+                  Text(
+                    '0',
+                    style: DashboardStyles.statisticValueStyle(),
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+            ],
           ),
         )
       ],

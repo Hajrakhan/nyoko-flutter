@@ -30,13 +30,13 @@ Widget inputFeildSettings({
     style: kInputFieldTextStyle,
     decoration: InputDecoration(
       contentPadding: EdgeInsets.symmetric(
-          horizontal: 0, vertical: errorText == null ? 20 : 14),
+          horizontal: 0, vertical: errorText == null ? 15 : 14),
       prefix: const Padding(padding: EdgeInsets.only(left: 20.0)),
       isDense: true,
       // contentPadding: const EdgeInsets.only(left: 20, top: 15, bottom: 15),
 
       //background color of the text field
-      fillColor: ColorConsts.kBackgroundColor,
+      fillColor: ColorConsts.kCardsColor,
       //max length of the text field
       counterStyle: const TextStyle(
         color: ColorConsts.kHeadingsAndLogosColor,

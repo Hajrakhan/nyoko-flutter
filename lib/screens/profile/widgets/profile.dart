@@ -48,6 +48,9 @@ class _ProfileShowState extends State<ProfileShow> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    SizedBox(
+                      height: 20,
+                    ),
                     if (Provider.of<ProfileP>(context).isVerifiedPhotographer())
                       Consumer<Portfolio_P>(
                           builder: (context, Portfolio_P value, child) {
@@ -56,7 +59,7 @@ class _ProfileShowState extends State<ProfileShow> {
                                 alignment: Alignment.center,
                                 children: [
                                   SizedBox(
-                                    height: 200,
+                                    height: 310,
                                     child: PageView.builder(
                                       itemCount: value.getPortfolio.length,
                                       onPageChanged: (index) {
@@ -68,7 +71,7 @@ class _ProfileShowState extends State<ProfileShow> {
                                         return Container(
                                           decoration: BoxDecoration(
                                             borderRadius:
-                                                BorderRadius.circular(10.0),
+                                                BorderRadius.circular(7.0),
                                             image: DecorationImage(
                                               image: CachedNetworkImageProvider(
                                                   // imageUrls![index]!,
@@ -138,7 +141,7 @@ class _ProfileShowState extends State<ProfileShow> {
                       }),
 
                     //row  with profile picture and name
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 10),
                     if (!Provider.of<ProfileP>(context)
                         .isVerifiedPhotographer())
                       Container(

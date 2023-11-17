@@ -60,7 +60,7 @@ class AccountScreen extends StatelessWidget {
                     }),
               if (isPhotographer)
                 const Divider(
-                  color: ColorConsts.kBodyTextColor,
+                  color: ColorConsts.kCardsColor,
                   thickness: 0.3,
                 ),
               settingTile(
@@ -74,7 +74,7 @@ class AccountScreen extends StatelessWidget {
                         screen: const ChangeEmail(), withNavBar: true);
                   }),
               const Divider(
-                color: ColorConsts.kBodyTextColor,
+                color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
               settingTile(
@@ -89,7 +89,7 @@ class AccountScreen extends StatelessWidget {
                         screen: const ChangePassword(), withNavBar: true);
                   }),
               const Divider(
-                color: ColorConsts.kBodyTextColor,
+                color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
               settingTile(
@@ -103,7 +103,7 @@ class AccountScreen extends StatelessWidget {
                         screen: const ChangeUsername(), withNavBar: true);
                   }),
               const Divider(
-                color: ColorConsts.kBodyTextColor,
+                color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
               settingTile(
@@ -117,7 +117,7 @@ class AccountScreen extends StatelessWidget {
                         screen: const ChangeCurrency(), withNavBar: true);
                   }),
               const Divider(
-                color: ColorConsts.kBodyTextColor,
+                color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
               settingTile(
@@ -131,7 +131,7 @@ class AccountScreen extends StatelessWidget {
                         screen: const DeleteAccount(), withNavBar: true);
                   }),
               const Divider(
-                color: ColorConsts.kBodyTextColor,
+                color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
             ],

@@ -214,7 +214,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     },
     {
       'status': 'Completed',
-      'description': 'Your booking has been accepted',
+      'description':
+          'Your booking is complete, please rate and review the client.',
     },
   ];
 
@@ -368,7 +369,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         children: [
                           // a little icon and text card for payment method
                           Container(
-                            padding: const EdgeInsets.all(8),
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
                             child: Row(
                               children: [
                                 Icon(Icons.payments_outlined,
@@ -396,17 +397,27 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       ),
                       const SizedBox(height: 27),
 
-                      const SizedBox(height: 10),
                       //show a box with the current status of the booking and what to do next
                       statusCard(isPhotographer),
+                      const SizedBox(height: 27),
 
-                      const SizedBox(height: 10),
+                      if (pageData!.bookingStatus?.name == 'Completed')
+                        if (isPhotographer)
+                          SizedBox(
+                              width: MediaQuery.of(context).size.width,
+                              child: photographerCRDCmp(
+                                  pageData!.bookingStatus?.name)),
+                      if (pageData!.bookingStatus?.name == 'Completed')
+                        if (!isPhotographer)
+                          userDiliverdCompleted(isPhotographer),
+                      const SizedBox(height: 27),
                       if (pageData!.bookingStatus?.name == 'Completed')
                         reviewSection('Completed', isPhotographer),
                       const SizedBox(height: 10),
                       //if booking is withdrawn or cancelled dont show the deliverables
-                      if (pageData!.bookingStatus?.name != 'Withdrawn' &&
-                          pageData!.bookingStatus?.name != 'Cancelled')
+                      if ((pageData!.bookingStatus?.name != 'Withdrawn' &&
+                              pageData!.bookingStatus?.name != 'Cancelled') &&
+                          pageData!.bookingStatus?.name != 'Completed')
                         smallHeading('ACTIONS'),
                       if (pageData!.bookingStatus?.name != 'Withdrawn' &&
                           pageData!.bookingStatus?.name != 'Cancelled')
@@ -420,7 +431,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                 Expanded(
                                   child: actionButton(
                                       title: 'Accept',
-                                      icon: Icons.check_circle_outline,
+                                      icon: Icon(Icons.check_circle_outline,
+                                          color:
+                                              ColorConsts.kAcceptButtonColor),
                                       color: ColorConsts.kAcceptButtonColor,
                                       onPressed: () async {
                                         EasyLoading.show(
@@ -450,7 +463,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                 Expanded(
                                   child: actionButton(
                                       title: 'Cancel',
-                                      icon: Icons.cancel_outlined,
+                                      icon: Icon(Icons.cancel_outlined,
+                                          color:
+                                              ColorConsts.kCancelButtonColor),
                                       color: ColorConsts.kCancelButtonColor,
                                       onPressed: () {
                                         setState(() {
@@ -474,7 +489,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               children: [
                                 actionButton(
                                     title: 'Withdraw Booking Request',
-                                    icon: Icons.cancel,
+                                    icon: Icon(
+                                      Icons.cancel,
+                                      color: ColorConsts.kPrimaryButtonColor,
+                                    ),
                                     color: ColorConsts.kPrimaryButtonColor,
                                     onPressed: () {
                                       setState(() {
@@ -490,7 +508,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             ),
                           ),
                       if (pageData!.bookingStatus?.name == 'Delivered' ||
-                          pageData!.bookingStatus?.name == 'Completed' ||
                           pageData!.bookingStatus?.name == 'Confirmed')
                         if (isPhotographer)
                           SizedBox(
@@ -498,8 +515,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               child: photographerCRDCmp(
                                   pageData!.bookingStatus?.name)),
                       const SizedBox(height: 10),
-                      if (pageData!.bookingStatus?.name == 'Delivered' ||
-                          pageData!.bookingStatus?.name == 'Completed')
+                      if (pageData!.bookingStatus?.name == 'Delivered')
                         if (!isPhotographer)
                           userDiliverdCompleted(isPhotographer),
 
@@ -512,7 +528,12 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                 Expanded(
                                   child: actionButton(
                                       title: 'Deliver',
-                                      icon: Icons.chevron_right_outlined,
+                                      icon: SvgPicture.asset(
+                                        'assets/icons/deliver.svg',
+                                        height: 20,
+                                        fit: BoxFit.fitWidth,
+                                        allowDrawingOutsideViewBox: true,
+                                      ),
                                       color: Colors.green.withOpacity(0.8),
                                       onPressed: () {
                                         EasyLoading.show(
@@ -592,8 +613,12 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       if (!isPhotographer &&
                           pageData!.bookingStatus?.name == 'Confirmed')
                         const SizedBox(
-                          height: 15,
+                          height: 30,
                         ),
+
+                      const SizedBox(
+                        height: 30,
+                      ),
                     ],
                   ),
                 )
@@ -651,6 +676,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               style: TextStyle(
                                 fontFamily: kFontFamily,
                                 fontSize: 18,
+                                height: 1.2,
                                 color: ColorConsts.kBodyTextColor,
                                 fontWeight: FontWeight.w400,
                               ),
@@ -662,6 +688,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               style: const TextStyle(
                                 fontFamily: kFontFamily,
                                 fontSize: 18,
+                                height: 1.2,
                                 color: ColorConsts.kHeadingsAndLogosColor,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -670,6 +697,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           style: const TextStyle(
                             fontFamily: kFontFamily,
                             fontSize: 18,
+                            height: 1.2,
                             color: ColorConsts.kHeadingsAndLogosColor,
                             fontWeight: FontWeight.w600,
                           ),
@@ -697,7 +725,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(6),
-                    color: ColorConsts.other,
+                    color: ColorConsts.kCardsColor,
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -728,7 +756,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(6),
-                    color: ColorConsts.other,
+                    color: ColorConsts.kCardsColor,
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -760,7 +788,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(6),
-                    color: ColorConsts.other,
+                    color: ColorConsts.kCardsColor,
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -810,21 +838,18 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  padding: const EdgeInsets.all(10),
+                  margin: EdgeInsets.only(top: 10),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       //ask user to review the photoshoot
-                      const Text(
+
+                      smallHeading(
                         'RATE & REVIEW THE CLIENT',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 20),
                       RatingBar.builder(
                         initialRating: 0,
                         minRating: 1,
@@ -832,13 +857,15 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         allowHalfRating: true,
                         itemCount: 5,
                         itemSize: 30,
-                        unratedColor:
-                            ColorConsts.kBodyTextColor.withOpacity(0.3),
+                        unratedColor: const Color(0xffFF9500),
                         itemPadding:
                             const EdgeInsets.symmetric(horizontal: 4.0),
-                        itemBuilder: (context, _) => const Icon(
-                          Icons.star,
-                          color: Colors.amber,
+                        itemBuilder: (context, index) => Icon(
+                          index < ratingSelected
+                              ? Icons
+                                  .star_rounded // Use filled star for rated items
+                              : Icons.star_border_rounded,
+                          color: const Color(0xffFF9500),
                         ),
                         onRatingUpdate: (rating) {
                           setState(() {
@@ -847,7 +874,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           });
                         },
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 20),
                       Container(
                         decoration: const BoxDecoration(
                             color: ColorConsts.kCardsColor,
@@ -878,7 +905,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 30),
                       buttonCustom(
                         title: 'Submit',
                         onPressed: () {
@@ -1315,7 +1342,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   child: Container(
                     width: MediaQuery.of(context).size.width,
                     padding: const EdgeInsets.all(10),
-                    margin: const EdgeInsets.only(right: 10),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
@@ -1327,13 +1353,19 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         bookingStatus != 'Delivered'
-                            ? const Icon(Icons.file_upload_outlined,
-                                color: ColorConsts.kHighlightColor, size: 30)
+                            ? SvgPicture.asset(
+                                'assets/icons/upload.svg',
+                                height: 20,
+                                fit: BoxFit.fitWidth,
+                                allowDrawingOutsideViewBox: true,
+                              )
                             : SizedBox(),
                         const SizedBox(width: 10),
                         Text(
                             bookingStatus != 'Delivered'
-                                ? 'Upload Photos12'
+                                ? bookingStatus == 'Completed'
+                                    ? 'Edit Photos'
+                                    : 'Upload Photos'
                                 : 'View Photos',
                             style: const TextStyle(
                               fontFamily: kFontFamily,
@@ -1351,84 +1383,89 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       .first
                       .downloadable ==
                   true)
-                IconButton(
-                  icon: const Icon(Icons.download,
-                      color: ColorConsts.kHeadingsAndLogosColor, size: 30),
-                  onPressed: () async {
-                    var dio = Dio();
-                    var downloadLink = photovault.deliverables
-                        .where(
-                            (element) => element.booking.id == widget.bookingId)
-                        .first
-                        .downloadLink;
-                    launchUrl(Uri.parse(downloadLink!));
-                    //filename as booking id and current date wit extension of .zip
-                    var fileName =
-                        '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
-                    //get external storage directory
-                    var dir = await getTemporaryDirectory();
-                    debugPrint(dir.path);
-                    //create path to save file
-                    var filePath = '${dir.path}/$fileName';
-                    final notificationPush = FlutterLocalNotificationsPlugin();
-                    //ask for storage permission if not granted already
-                    if (await Permission.storage.request().isGranted) {
-                      //download file
-                      debugPrint(downloadLink);
-                      await dio.download(downloadLink, filePath,
-                          onReceiveProgress: (rec, total) {
-                        //show local notification
-                        final int progress = ((rec / total) * 100).toInt();
+                bookingStatus == 'Completed'
+                    ? SizedBox()
+                    : IconButton(
+                        icon: const Icon(Icons.download,
+                            color: ColorConsts.kHeadingsAndLogosColor,
+                            size: 30),
+                        onPressed: () async {
+                          var dio = Dio();
+                          var downloadLink = photovault.deliverables
+                              .where((element) =>
+                                  element.booking.id == widget.bookingId)
+                              .first
+                              .downloadLink;
+                          launchUrl(Uri.parse(downloadLink!));
+                          //filename as booking id and current date wit extension of .zip
+                          var fileName =
+                              '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
+                          //get external storage directory
+                          var dir = await getTemporaryDirectory();
+                          debugPrint(dir.path);
+                          //create path to save file
+                          var filePath = '${dir.path}/$fileName';
+                          final notificationPush =
+                              FlutterLocalNotificationsPlugin();
+                          //ask for storage permission if not granted already
+                          if (await Permission.storage.request().isGranted) {
+                            //download file
+                            debugPrint(downloadLink);
+                            await dio.download(downloadLink, filePath,
+                                onReceiveProgress: (rec, total) {
+                              //show local notification
+                              final int progress =
+                                  ((rec / total) * 100).toInt();
 
-                        notificationPush.show(
-                          0,
-                          'Downloading file',
-                          'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                          NotificationDetails(
-                            android: AndroidNotificationDetails(
-                              'channel id',
-                              'channel NAME',
-                              priority: Priority.high,
-                              importance: Importance.min,
-                              ongoing: true,
-                              //show progress bar
-                              showProgress: true,
-                              progress: progress,
-                              maxProgress: 100,
-                            ),
-                          ),
-                        );
-                        if (progress == 100) {
-                          //dismiss notification when download is complete
-                          notificationPush.cancel(0);
-                          //send notification to user for download complete
-                          notificationPush.show(
-                            0,
-                            'Download complete',
-                            'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                            NotificationDetails(
-                              android: AndroidNotificationDetails(
-                                'channel id',
-                                'channel NAME',
-                                priority: Priority.high,
-                                importance: Importance.max,
-                                ongoing: false,
-                                //show progress bar
-                                showProgress: false,
-                                progress: progress,
-                                maxProgress: 100,
-                              ),
-                            ),
-                          );
-                        }
-                      });
-                      //move file to downloads folder
-                    } else {
-                      //if permission is not granted
-                      print('Permission not granted');
-                    }
-                  },
-                ),
+                              notificationPush.show(
+                                0,
+                                'Downloading file',
+                                'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
+                                NotificationDetails(
+                                  android: AndroidNotificationDetails(
+                                    'channel id',
+                                    'channel NAME',
+                                    priority: Priority.high,
+                                    importance: Importance.min,
+                                    ongoing: true,
+                                    //show progress bar
+                                    showProgress: true,
+                                    progress: progress,
+                                    maxProgress: 100,
+                                  ),
+                                ),
+                              );
+                              if (progress == 100) {
+                                //dismiss notification when download is complete
+                                notificationPush.cancel(0);
+                                //send notification to user for download complete
+                                notificationPush.show(
+                                  0,
+                                  'Download complete',
+                                  'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
+                                  NotificationDetails(
+                                    android: AndroidNotificationDetails(
+                                      'channel id',
+                                      'channel NAME',
+                                      priority: Priority.high,
+                                      importance: Importance.max,
+                                      ongoing: false,
+                                      //show progress bar
+                                      showProgress: false,
+                                      progress: progress,
+                                      maxProgress: 100,
+                                    ),
+                                  ),
+                                );
+                              }
+                            });
+                            //move file to downloads folder
+                          } else {
+                            //if permission is not granted
+                            print('Permission not granted');
+                          }
+                        },
+                      ),
             ],
           ),
         );
@@ -1508,41 +1545,100 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
         return Row(
           children: [
             GestureDetector(
-              onTap: () {
-                var deliverables = photovault.deliverables;
-                if (deliverables.isEmpty) {
-                  return;
+              onTap: () async {
+                var dio = Dio();
+                var downloadLink = photovault.deliverables
+                    .where((element) => element.booking.id == widget.bookingId)
+                    .first
+                    .downloadLink;
+                launchUrl(Uri.parse(downloadLink!));
+                //filename as booking id and current date wit extension of .zip
+                var fileName =
+                    '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
+                //get external storage directory
+                var dir = await getTemporaryDirectory();
+                debugPrint(dir.path);
+                //create path to save file
+                var filePath = '${dir.path}/$fileName';
+                final notificationPush = FlutterLocalNotificationsPlugin();
+                //ask for storage permission if not granted already
+                if (await Permission.storage.request().isGranted) {
+                  //download file
+                  debugPrint(downloadLink);
+                  await dio.download(downloadLink, filePath,
+                      onReceiveProgress: (rec, total) {
+                    //show local notification
+                    final int progress = ((rec / total) * 100).toInt();
+
+                    notificationPush.show(
+                      0,
+                      'Downloading file',
+                      'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
+                      NotificationDetails(
+                        android: AndroidNotificationDetails(
+                          'channel id',
+                          'channel NAME',
+                          priority: Priority.high,
+                          importance: Importance.min,
+                          ongoing: true,
+                          //show progress bar
+                          showProgress: true,
+                          progress: progress,
+                          maxProgress: 100,
+                        ),
+                      ),
+                    );
+                    if (progress == 100) {
+                      //dismiss notification when download is complete
+                      notificationPush.cancel(0);
+                      //send notification to user for download complete
+                      notificationPush.show(
+                        0,
+                        'Download complete',
+                        'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
+                        NotificationDetails(
+                          android: AndroidNotificationDetails(
+                            'channel id',
+                            'channel NAME',
+                            priority: Priority.high,
+                            importance: Importance.max,
+                            ongoing: false,
+                            //show progress bar
+                            showProgress: false,
+                            progress: progress,
+                            maxProgress: 100,
+                          ),
+                        ),
+                      );
+                    }
+                  });
+                  //move file to downloads folder
+                } else {
+                  //if permission is not granted
+                  print('Permission not granted');
                 }
-                PersistentNavBarNavigator.pushNewScreen(
-                  context,
-                  screen: FilesScreen(
-                    folderName: deliverables
-                            .where((element) =>
-                                element.booking.id == widget.booking!.id)
-                            .first
-                            .folder ??
-                        '',
-                  ),
-                  withNavBar: true,
-                );
               },
               child: Container(
                 padding: const EdgeInsets.all(10),
                 margin: const EdgeInsets.only(right: 10),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: ColorConsts.kCardsColor,
-                ),
-                child: const Column(
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                    border: Border.all(
+                        color: ColorConsts.kHighlightColor, width: 0.9)),
+                child: const Row(
                   children: [
-                    SizedBox(height: 10),
+                    Icon(Icons.visibility,
+                        color: ColorConsts.kHighlightColor, size: 15),
+                    SizedBox(
+                      width: 10,
+                    ),
                     Text('View Photos',
                         style: TextStyle(
                           fontFamily: kFontFamily,
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         )),
-                    SizedBox(height: 10),
                   ],
                 ),
               ),
@@ -1552,83 +1648,47 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     .first
                     .downloadable ==
                 true)
-              IconButton(
-                icon: const Icon(Icons.download,
-                    color: ColorConsts.kHeadingsAndLogosColor, size: 30),
-                onPressed: () async {
-                  var dio = Dio();
-                  var downloadLink = photovault.deliverables
-                      .where(
-                          (element) => element.booking.id == widget.bookingId)
-                      .first
-                      .downloadLink;
-                  launchUrl(Uri.parse(downloadLink!));
-                  //filename as booking id and current date wit extension of .zip
-                  var fileName =
-                      '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
-                  //get external storage directory
-                  var dir = await getTemporaryDirectory();
-                  debugPrint(dir.path);
-                  //create path to save file
-                  var filePath = '${dir.path}/$fileName';
-                  final notificationPush = FlutterLocalNotificationsPlugin();
-                  //ask for storage permission if not granted already
-                  if (await Permission.storage.request().isGranted) {
-                    //download file
-                    debugPrint(downloadLink);
-                    await dio.download(downloadLink, filePath,
-                        onReceiveProgress: (rec, total) {
-                      //show local notification
-                      final int progress = ((rec / total) * 100).toInt();
-
-                      notificationPush.show(
-                        0,
-                        'Downloading file',
-                        'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                        NotificationDetails(
-                          android: AndroidNotificationDetails(
-                            'channel id',
-                            'channel NAME',
-                            priority: Priority.high,
-                            importance: Importance.min,
-                            ongoing: true,
-                            //show progress bar
-                            showProgress: true,
-                            progress: progress,
-                            maxProgress: 100,
-                          ),
-                        ),
-                      );
-                      if (progress == 100) {
-                        //dismiss notification when download is complete
-                        notificationPush.cancel(0);
-                        //send notification to user for download complete
-                        notificationPush.show(
-                          0,
-                          'Download complete',
-                          'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                          NotificationDetails(
-                            android: AndroidNotificationDetails(
-                              'channel id',
-                              'channel NAME',
-                              priority: Priority.high,
-                              importance: Importance.max,
-                              ongoing: false,
-                              //show progress bar
-                              showProgress: false,
-                              progress: progress,
-                              maxProgress: 100,
-                            ),
-                          ),
-                        );
-                      }
-                    });
-                    //move file to downloads folder
-                  } else {
-                    //if permission is not granted
-                    print('Permission not granted');
+              GestureDetector(
+                onTap: () {
+                  var deliverables = photovault.deliverables;
+                  if (deliverables.isEmpty) {
+                    return;
                   }
+                  PersistentNavBarNavigator.pushNewScreen(
+                    context,
+                    screen: FilesScreen(
+                      folderName: deliverables
+                              .where((element) =>
+                                  element.booking.id == widget.booking!.id)
+                              .first
+                              .folder ??
+                          '',
+                    ),
+                    withNavBar: true,
+                  );
                 },
+                child: Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
+                      border: Border.all(color: Color(0xff34C759), width: 0.9)),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.download,
+                          color: ColorConsts.kHeadingsAndLogosColor, size: 15),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      Text('Download',
+                          style: TextStyle(
+                            fontFamily: kFontFamily,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          )),
+                    ],
+                  ),
+                ),
               ),
           ],
         );
@@ -1638,7 +1698,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
 
   Widget actionButton(
       {required String title,
-      required IconData icon,
+      required Widget icon,
       required Color color,
       bool disabled = false,
       required Function onPressed}) {
@@ -1646,7 +1706,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
       onPressed: () {
         onPressed();
       },
-      icon: Icon(icon, color: color),
+      icon: icon,
       label: Text(title,
           style: const TextStyle(
             fontFamily: kFontFamily,

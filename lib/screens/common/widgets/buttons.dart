@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 
 Widget submitBtnCommon({
   required String text,
@@ -9,10 +10,10 @@ Widget submitBtnCommon({
     onPressed: onPressed,
     style: ElevatedButton.styleFrom(
       padding: const EdgeInsets.symmetric(
-        vertical: 16,
-        horizontal: 32,
+        vertical: 15,
+        horizontal: 52,
       ),
-      backgroundColor: Colors.black,
+      backgroundColor: ColorConsts.kPrimaryButtonColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
       ),
@@ -20,9 +21,9 @@ Widget submitBtnCommon({
     child: Text(
       text,
       style: const TextStyle(
-        color: Colors.white,
-        fontSize: 16,
-      ),
+          color: ColorConsts.kBackgroundColor,
+          fontSize: 16,
+          fontWeight: FontWeight.w700),
     ),
   );
 }
@@ -36,19 +37,19 @@ Widget cancelBtnCommon({
     onPressed: onPressed,
     style: ElevatedButton.styleFrom(
       padding: const EdgeInsets.symmetric(
-        vertical: 16,
-        horizontal: 32,
+        vertical: 15,
+        horizontal: 52,
       ),
       backgroundColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-        side: const BorderSide(color: Colors.white),
+        side: const BorderSide(color: ColorConsts.kBodyTextColor),
       ),
     ),
     child: Text(
       text,
       style: const TextStyle(
-        color: Colors.white,
+        color: ColorConsts.kBodyTextColor,
         fontSize: 16,
       ),
     ),

@@ -63,16 +63,18 @@ class _BottomBarNewState extends State<BottomBarNew> {
         icon: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(
-              'assets/icons/home.svg',
-              height: 26,
-              fit: BoxFit.fitWidth,
-              allowDrawingOutsideViewBox: true,
-              colorFilter: ColorFilter.mode(
-                  _selectedIndex == 0
-                      ? ColorConsts.kHeadingsAndLogosColor
-                      : ColorConsts.otherGrey,
-                  BlendMode.srcATop),
+            Container(
+              child: SvgPicture.asset(
+                'assets/icons/home.svg',
+                height: 26,
+                fit: BoxFit.fitWidth,
+                allowDrawingOutsideViewBox: true,
+                colorFilter: ColorFilter.mode(
+                    _selectedIndex == 0
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    BlendMode.srcATop),
+              ),
             ),
             const SizedBox(
               height: 5,
@@ -99,16 +101,18 @@ class _BottomBarNewState extends State<BottomBarNew> {
         icon: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(
-              'assets/icons/photoshoot.svg',
-              height: 26,
-              fit: BoxFit.fitWidth,
-              allowDrawingOutsideViewBox: true,
-              colorFilter: ColorFilter.mode(
-                  _selectedIndex == 1
-                      ? ColorConsts.kHeadingsAndLogosColor
-                      : ColorConsts.otherGrey,
-                  BlendMode.srcATop),
+            Container(
+              child: SvgPicture.asset(
+                'assets/icons/photoshoot.svg',
+                height: 26,
+                fit: BoxFit.fitWidth,
+                allowDrawingOutsideViewBox: true,
+                colorFilter: ColorFilter.mode(
+                    _selectedIndex == 1
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    BlendMode.srcATop),
+              ),
             ),
             const SizedBox(
               height: 5,

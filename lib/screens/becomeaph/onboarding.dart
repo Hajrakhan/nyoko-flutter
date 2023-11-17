@@ -52,6 +52,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
 
   @override
   Widget build(BuildContext context) {
+    print(data[currentIndex]['title']);
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -85,6 +86,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                   pauseAutoPlayOnManualNavigate: true,
                   viewportFraction: 1,
                   onPageChanged: (index, reason) {
+                    print(index);
                     changeIndex(index);
                   },
                 ),
@@ -104,10 +106,11 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                 ],
               ),
             ),
-            const SizedBox(height: 27),
+            const SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: AnimatedTextKit(
+                key: ValueKey<int>(currentIndex),
                 animatedTexts: [
                   TyperAnimatedText(
                     data[currentIndex]['title'],
@@ -133,6 +136,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Center(
                 child: AnimatedTextKit(
+                  key: ValueKey<int>(currentIndex),
                   animatedTexts: [
                     TyperAnimatedText(
                       data[currentIndex]['description'],
@@ -148,7 +152,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                     ),
                   ],
                   totalRepeatCount: 1,
-                  pause: const Duration(milliseconds: 1),
+                  pause: const Duration(milliseconds: 600),
                   displayFullTextOnTap: true,
                   stopPauseOnTap: true,
                 ),
@@ -166,6 +170,9 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                 },
               ),
             ),
+            SizedBox(
+              height: 30,
+            )
           ],
         ),
       ),

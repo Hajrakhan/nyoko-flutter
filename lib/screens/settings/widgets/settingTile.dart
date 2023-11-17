@@ -10,7 +10,7 @@ Widget settingTile(
     title: Text(
       title,
       style: const TextStyle(
-          color: Colors.white,
+          color: ColorConsts.kHeadingsAndLogosColor,
           fontSize: 18,
           fontFamily: 'Jost',
           fontWeight: FontWeight.w400),

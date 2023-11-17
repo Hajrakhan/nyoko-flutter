@@ -140,29 +140,43 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
               child: Column(
                 children: [
                   const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                    padding: EdgeInsets.only(right: 8, top: 8, bottom: 8),
+
+                    // padding: EdgeInsets.symmetric(horizontal: 15, vertical: 8),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Text(
-                          'Rank',
-                          style: TextStyle(
-                            color: ColorConsts.kBodyTextColor,
-                            fontWeight: FontWeight.bold,
+                        Expanded(
+                          flex: 1,
+                          child: Text(
+                            'RANK',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: ColorConsts.kBodyTextColor,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
-                        Text(
-                          'Name',
-                          style: TextStyle(
-                            color: ColorConsts.kBodyTextColor,
-                            fontWeight: FontWeight.bold,
+                        Expanded(
+                          flex: 2,
+                          child: Text(
+                            textAlign: TextAlign.center,
+                            'NAME',
+                            style: TextStyle(
+                              color: ColorConsts.kBodyTextColor,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
-                        Text(
-                          'Revenue',
-                          style: TextStyle(
-                            color: ColorConsts.kBodyTextColor,
-                            fontWeight: FontWeight.bold,
+                        Expanded(
+                          flex: 1,
+                          child: Text(
+                            textAlign: TextAlign.center,
+                            'REVENUE',
+                            style: TextStyle(
+                              color: ColorConsts.kBodyTextColor,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ],
@@ -191,9 +205,12 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                           itemCount: leaderboard.leaderboard.data.length,
                           itemBuilder: (context, index) {
                             return Container(
-                                margin: const EdgeInsets.only(bottom: 8),
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 15, vertical: 8),
+                                margin:
+                                    const EdgeInsets.only(bottom: 8, right: 5),
+                                // padding: const EdgeInsets.symmetric(
+                                //     horizontal: 15, vertical: 8),
+                                padding:
+                                    const EdgeInsets.only(top: 8, bottom: 8),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(100),
                                   color: index == 0
@@ -217,32 +234,41 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                                       width: 1),
                                 ),
                                 child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  // mainAxisAlignment:
+                                  // MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      '${index + 1}',
-                                      style: const TextStyle(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        fontWeight: FontWeight.w400,
-                                        fontSize: 12,
+                                    Expanded(
+                                      flex: 1,
+                                      child: Text(
+                                        '${index + 1}',
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor,
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 12,
+                                        ),
                                       ),
                                     ),
-                                    Text(
-                                      '${leaderboard.leaderboard.data[index].photographer.firstName.trim()} ${leaderboard.leaderboard.data[index].photographer.lastName.trim()}',
-                                      textAlign: TextAlign.end,
-                                      style: const TextStyle(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        fontWeight: FontWeight.w700,
+                                    Expanded(
+                                      flex: 2,
+                                      child: Text(
+                                        textAlign: TextAlign.center,
+                                        '${leaderboard.leaderboard.data[index].photographer.firstName.trim()} ${leaderboard.leaderboard.data[index].photographer.lastName.trim()}',
+                                        style: const TextStyle(
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor,
+                                          fontWeight: FontWeight.w700,
+                                        ),
                                       ),
                                     ),
-                                    Center(
+                                    Expanded(
+                                      flex: 1,
                                       child: Text(
                                         //currency
+                                        textAlign: TextAlign.end,
+
                                         '${leaderboard.leaderboard.currency} ${leaderboard.leaderboard.data[index].amount.toStringAsFixed(0)}',
-                                        textAlign: TextAlign.center,
                                         style: const TextStyle(
                                           color: ColorConsts
                                               .kHeadingsAndLogosColor,

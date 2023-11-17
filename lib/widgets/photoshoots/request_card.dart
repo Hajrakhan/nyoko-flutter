@@ -2,6 +2,7 @@ import 'package:badges/badges.dart';
 import 'package:badges/badges.dart' as badges;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -61,7 +62,7 @@ class _RequestCardState extends State<RequestCard> {
         borderRadius:
             BorderRadius.all(Radius.circular(AlignmentConstants.borderRadius)),
       ),
-      position: BadgePosition.topEnd(top: 25, end: 15),
+      position: BadgePosition.topEnd(top: 28, end: 15),
       badgeContent: Row(
         children: [
           if (widget.status == 'Pending')
@@ -176,7 +177,7 @@ class _RequestCardState extends State<RequestCard> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
+                      Container(
                         padding: const EdgeInsets.only(left: 4),
                         child: Text(
                             widget.name.isNotEmpty
@@ -197,11 +198,27 @@ class _RequestCardState extends State<RequestCard> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          const Icon(
-                            Icons.location_on_outlined,
-                            color: ColorConsts.kCancelButtonColor,
-                            size: 14,
+                          Column(
+                            children: [
+                              SizedBox(
+                                height: 2,
+                              ),
+                              Image.asset(
+                                'assets/icons/location.png',
+                                height: 12,
+                              ),
+                            ],
                           ),
+
+                          // SvgPicture.asset(
+                          //   height: 26,
+                          // ),
+
+                          // Icon(
+                          //   Icons.location_on_rounded,
+                          //   color: ColorConsts.kCancelButtonColor,
+                          //   size: 14,
+                          // ),
                           const SizedBox(
                             width: 4,
                           ),

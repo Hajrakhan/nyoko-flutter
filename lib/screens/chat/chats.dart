@@ -360,7 +360,8 @@ class NotificationsScreen extends StatelessWidget {
   Widget getTab(title, bool showBadge, String text) => Tab(
         child: badges.Badge(
           position: badges.BadgePosition.topEnd(
-              top: text.length > 1 ? -11 : -13, end: -14),
+              top: text.length > 1 ? -11 : -13,
+              end: text.length > 1 ? -18 : -16),
           showBadge: showBadge,
           badgeContent: Text(
             text,
