@@ -7,7 +7,6 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -46,11 +45,9 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   final _locationController = TextEditingController();
   var _selectedCategory;
   final _formKey = GlobalKey<FormState>();
-  final bool _location = false;
   final List<int> _locationIds = [];
   final List<LocationsModel> _locations = [];
   //user currency code
-  String _currency = 'USD';
   final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
   Future<FindAutocompletePredictionsResponse> predictions =
       Future.value(const FindAutocompletePredictionsResponse([]));
@@ -59,7 +56,6 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   Future<List<BookingCatagory>> _catagories = Future.value([]);
   bool _locationLoading = false;
   var _selectedImagePath;
-  bool _isLoading = false;
   int longerThenExpected = 5;
   String currentLocation = '';
   @override
@@ -77,8 +73,6 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   @override
   void initState() {
     super.initState();
-    LocalStorage storage = LocalStorage('nyoko');
-    _currency = storage.getItem('currency');
     _catagories =
         Provider.of<PackageProvider>(context, listen: false).getAllCatagories();
   }
@@ -87,8 +81,6 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     //update currency
-    LocalStorage storage = LocalStorage('nyoko');
-    _currency = storage.getItem('currency');
     //get current location
   }
   //on come back from the next screen
@@ -474,7 +466,12 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                             'Please enter a location');
                                         return;
                                       }
-
+                                      //if there is no cover image
+                                      if (_selectedImagePath == null) {
+                                        EasyLoading.showError(
+                                            'Please select a cover image');
+                                        return;
+                                      }
                                       _durationController.text.isEmpty
                                           ? _durationController.text = '60'
                                           : _durationController.text;
@@ -503,9 +500,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                           Navigator.of(context).pop();
                                         }
                                         if (value == 400) {
-                                          setState(() {
-                                            _isLoading = false;
-                                          });
+                                          setState(() {});
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                             const SnackBar(
@@ -515,9 +510,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                           );
                                         }
                                         if (value == 403) {
-                                          setState(() {
-                                            _isLoading = false;
-                                          });
+                                          setState(() {});
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                             const SnackBar(
@@ -526,9 +519,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                           );
                                         }
                                         if (value == 500) {
-                                          setState(() {
-                                            _isLoading = false;
-                                          });
+                                          setState(() {});
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                             const SnackBar(
@@ -538,9 +529,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                         }
                                         //too many requests
                                         if (value == 429) {
-                                          setState(() {
-                                            _isLoading = false;
-                                          });
+                                          setState(() {});
                                           EasyLoading.showError(
                                               'You Exceeded the limit of 4 packages on your account');
                                         }
