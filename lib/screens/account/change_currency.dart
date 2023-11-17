@@ -84,16 +84,19 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                                 decoration: InputDecoration(
                                   enabledBorder: OutlineInputBorder(
                                     borderSide: const BorderSide(
-                                        color: Colors.black, width: 2),
-                                    borderRadius: BorderRadius.circular(20),
+                                        color: ColorConsts.kCardsColor,
+                                        width: 2),
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
                                   ),
+                                  contentPadding: const EdgeInsets.symmetric(
+                                      vertical: 10, horizontal: 20),
                                   border: OutlineInputBorder(
-                                    borderSide: const BorderSide(
-                                        color: Colors.black, width: 2),
-                                    borderRadius: BorderRadius.circular(20),
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
                                   ),
                                   filled: true,
-                                  fillColor: Colors.black38,
+                                  fillColor: ColorConsts.kCardsColor,
                                 ),
                                 validator: (value) =>
                                     value == null ? "Select a Currency" : null,
