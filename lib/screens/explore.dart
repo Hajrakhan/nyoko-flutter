@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -16,25 +18,30 @@ class ExploreScreen extends StatefulWidget {
 }
 
 class _ExploreScreenState extends State<ExploreScreen> {
-  String _currentImage =
-      'https://source.unsplash.com/random/800x600?city,night';
+  late String _currentImage;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentImage = 'assets/explore/${Random().nextInt(20) + 1}.png';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: GestureDetector(
         //on scroll up, change the image
-        onVerticalDragUpdate: (details) {
-          if (details.delta.dy < -5) {
-            setState(() {
-              _currentImage =
-                  'https://source.unsplash.com/random/800x600?qatar';
-            });
-          }
+        onVerticalDragEnd: (details) {
+          //get all teh files in the assets/explore folder which are lik 1.png to 20.png
+          //then change the image to a random one
+          setState(() {
+            _currentImage = 'assets/explore/${Random().nextInt(19) + 1}.png';
+          });
         },
         child: Container(
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: NetworkImage(_currentImage),
+              image: AssetImage(_currentImage),
               fit: BoxFit.cover,
             ),
           ),
