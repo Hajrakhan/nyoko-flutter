@@ -21,6 +21,7 @@ Widget inputFeild({
     initialValue: initialValue,
     controller: controller,
     maxLines: maxLines,
+    textCapitalization: TextCapitalization.sentences,
     minLines: minLines ?? 1,
     maxLength: maxLength,
     obscureText: obscureText,

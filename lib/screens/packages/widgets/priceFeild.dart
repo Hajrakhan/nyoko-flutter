@@ -27,6 +27,7 @@ Widget priceFeildPkg({
     maxLength: maxLength,
     maxLines: maxLines,
     obscureText: obscureText,
+    textCapitalization: TextCapitalization.sentences,
     enabled: enabled,
     keyboardType: inputType,
     validator: (value) => validator(value!),

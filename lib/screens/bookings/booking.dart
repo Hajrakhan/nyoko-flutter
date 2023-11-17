@@ -371,6 +371,7 @@ class _BookingScreenState extends State<BookingScreen> {
                       //Text box for Description
                       TextFormField(
                         controller: _discController,
+                        textCapitalization: TextCapitalization.sentences,
                         style: const TextStyle(
                           color: ColorConsts.kHeadingsAndLogosColor,
                           fontFamily: kFontFamily,

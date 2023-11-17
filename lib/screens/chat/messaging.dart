@@ -226,6 +226,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     Expanded(
                       flex: 1,
                       child: TextFormField(
+                          textCapitalization: TextCapitalization.sentences,
                           controller: _messageController,
                           readOnly: isLoading,
                           autofocus: false,

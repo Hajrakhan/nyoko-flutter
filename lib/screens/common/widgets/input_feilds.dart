@@ -16,13 +16,12 @@ Widget inputFeildCommon({
   required bool obscureText,
   required Function(String) validator,
 }) {
-  print(errorText);
-  print(initialValue);
   return TextFormField(
     initialValue: initialValue,
     controller: controller,
     maxLines: maxLines,
     maxLength: maxLength,
+    textCapitalization: TextCapitalization.sentences,
     obscureText: obscureText,
     enabled: enabled,
     onChanged: onChanged,
@@ -53,7 +52,7 @@ Widget inputFeildCommon({
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
-          color: ColorConsts.kInputFieldColor,
+          color: ColorConsts.kCardsColor,
         ),
       ),
       hintText: hintText,

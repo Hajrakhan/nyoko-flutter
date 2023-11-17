@@ -155,6 +155,7 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                 ),
                 TextFormField(
                   maxLines: 5,
+                  textCapitalization: TextCapitalization.sentences,
                   scrollPadding: EdgeInsets.only(
                       bottom: MediaQuery.of(context).viewInsets.bottom),
                   decoration: InputDecoration(

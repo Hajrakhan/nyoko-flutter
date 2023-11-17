@@ -47,7 +47,7 @@ const TextStyle kBodyTextStyle = TextStyle(
 const TextStyle kInputFieldTextStyle = TextStyle(
     fontFamily: kFontFamily,
     fontSize: 15,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w600,
     color: ColorConsts.kHeadingsAndLogosColor);
 // Bottom Navigation Bar Icons
 const String homeIcon = 'assets/icons/home.svg';
