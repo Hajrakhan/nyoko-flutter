@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/packagesp.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/packages/view.dart';
@@ -26,7 +24,7 @@ class PackagesScreen extends StatefulWidget {
 class _PackagesScreenState extends State<PackagesScreen> {
   int currentIndex = 0;
   String currency = 'USD';
-  RefreshController _refreshController =
+  final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
   @override
   void didChangeDependencies() {
@@ -64,8 +62,6 @@ class _PackagesScreenState extends State<PackagesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.only(

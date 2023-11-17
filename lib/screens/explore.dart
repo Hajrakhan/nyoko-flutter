@@ -8,6 +8,7 @@ import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ExploreScreen extends StatefulWidget {
   static const routeName = 'explore';
@@ -84,6 +85,27 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   suggestionsCallback: (pattern) async {
                     return await Provider.of<SearchP>(context, listen: false)
                         .getPhotographerByUsername(pattern);
+                  },
+                  loadingBuilder: (context) {
+                    return Center(
+                      child: SizedBox(
+                        height: 100,
+                        width: 100,
+                        child: Shimmer.fromColors(
+                          baseColor: ColorConsts.kHeadingsAndLogosColor,
+                          highlightColor: ColorConsts.kCardsColor,
+                          child: const Center(
+                            child: Text(
+                              'Loading...',
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
                   },
                   itemBuilder: (context, suggestion) {
                     return Container(

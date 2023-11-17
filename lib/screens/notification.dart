@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/models/notification.dart';
-import 'package:nyoko/common.dart';
 import 'package:badges/badges.dart' as badges;
+import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/common.dart';
+import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -50,7 +48,7 @@ class _NotificationTileState extends State<NotificationTile> {
       },
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
-        padding: EdgeInsets.all(10),
+        padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: widget.notification.read == true
               ? Colors.black

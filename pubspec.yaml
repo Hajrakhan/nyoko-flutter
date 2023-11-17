@@ -50,7 +50,7 @@ dependencies:
   time_range_picker: ^2.2.0
   flutter_map: ^5.0.0
   flutter_polyline_points: ^2.0.0
-  geocoding: ^2.1.0
+  geocoding: ^2.1.1
   google_fonts: ^6.1.0
   zooper_flutter_encoding_utf16: ^0.0.1
   flutter_markdown: ^0.6.14

@@ -25,7 +25,6 @@ class _MapScreenState extends State<MapScreen> {
 
   //input field controller
   final TextEditingController _searchController = TextEditingController();
-  final bool _mapLoading = true;
   bool serviceEnabled = false;
   //my location
   LatLng _myLocation = const LatLng(25.270192, 51.528550);
@@ -133,6 +132,7 @@ class _MapScreenState extends State<MapScreen> {
                             await placemarkFromCoordinates(
                                 latLng.latitude, latLng.longitude);
                         setState(() {
+                          // ignore: unnecessary_null_comparison
                           _searchController.text = placemarks.first != null
                               ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
                               : '';
@@ -210,10 +210,8 @@ class _MapScreenState extends State<MapScreen> {
                     Expanded(
                         child: searchBar(
                       context,
+                      hintText: 'Search Location',
                       controller: _searchController,
-                      onChanged: (value) {
-                        setState(() {});
-                      },
                       inSubmit: (value) {
                         setState(() {});
                       },
