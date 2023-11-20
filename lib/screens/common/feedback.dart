@@ -123,7 +123,9 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        cancelBtnCommon(text: 'Cancel', onPressed: (() => {})),
+                        cancelBtnCommon(
+                            text: 'Cancel',
+                            onPressed: (() => {Navigator.of(context).pop()})),
                         is_loading
                             ? submitBtnCommon(
                                 text: 'Submitting', onPressed: () => {})

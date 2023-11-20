@@ -71,7 +71,9 @@ class _InviteScreenState extends State<InviteScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      cancelBtnCommon(text: 'Cancel', onPressed: (() => {})),
+                      cancelBtnCommon(
+                          text: 'Cancel',
+                          onPressed: (() => {Navigator.of(context).pop()})),
                       isLoading
                           ? submitBtnCommon(
                               text: 'Submitting..', onPressed: (() => {}))

@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searcheduserhr.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -62,7 +63,9 @@ class _SearcedScreenState extends State<SearcedScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: AppBar(leading: ackButton,),
+      appBar: AppBar(
+        leading: backButton(context),
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: SafeArea(

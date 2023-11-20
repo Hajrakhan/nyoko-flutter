@@ -235,6 +235,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         vertical: AlignmentConstants.topPadding,
                                       ),
                                       width: double.infinity,
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 20),
                                       decoration: BoxDecoration(
                                         color: ColorConsts.kCardsColor,
                                         borderRadius: BorderRadius.circular(

@@ -100,7 +100,6 @@ class _ChangeEmailState extends State<ChangeEmail> {
                       submitBtnCommon(
                           text: 'Submit',
                           onPressed: () {
-                            EasyLoading.show(status: 'Changing email...');
                             if (_emailController.text.isNotEmpty &&
                                 _newEmailController.text.isNotEmpty &&
                                 _repatEmailController.text.isNotEmpty) {
@@ -116,13 +115,48 @@ class _ChangeEmailState extends State<ChangeEmail> {
                                     .then((value) {
                                   if (value == 204) {
                                     EasyLoading.dismiss();
-                                    EasyLoading.showSuccess(
-                                        'Email changed successfully');
+                                    showGeneralDialog(
+                                        context: context,
+                                        pageBuilder: (context, animation,
+                                            secondaryAnimation) {
+                                          return AlertDialog(
+                                            backgroundColor:
+                                                ColorConsts.kCardsColor,
+                                            elevation: 20,
+                                            title: const Text('Sucess'),
+                                            content: const Text(
+                                                'Email updated successfully.'),
+                                            actions: [
+                                              TextButton(
+                                                  onPressed: () {
+                                                    Navigator.of(context).pop();
+                                                  },
+                                                  child: const Text('Ok'))
+                                            ],
+                                          );
+                                        });
                                   } else {
                                     EasyLoading.dismiss();
-
-                                    EasyLoading.showError(
-                                        'Error changing email');
+                                    showGeneralDialog(
+                                        context: context,
+                                        pageBuilder: (context, animation,
+                                            secondaryAnimation) {
+                                          return AlertDialog(
+                                            backgroundColor:
+                                                ColorConsts.kCardsColor,
+                                            elevation: 20,
+                                            title: const Text('Error'),
+                                            content: const Text(
+                                                'Error changing email.'),
+                                            actions: [
+                                              TextButton(
+                                                  onPressed: () {
+                                                    Navigator.of(context).pop();
+                                                  },
+                                                  child: const Text('Ok'))
+                                            ],
+                                          );
+                                        });
                                   }
                                 });
                               } else {

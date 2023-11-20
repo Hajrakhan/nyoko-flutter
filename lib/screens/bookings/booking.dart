@@ -11,6 +11,7 @@ import 'package:nyoko/providers/photographer.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/photoshoots.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -46,6 +47,9 @@ class _BookingScreenState extends State<BookingScreen> {
     Future<String> currency = Provider.of<UserP>(context).getCurrency();
 
     return Scaffold(
+      appBar: AppBar(
+        leading: backButton(context),
+      ),
       body: isLoading
           ? const Center(
               child: CircularProgressIndicator(

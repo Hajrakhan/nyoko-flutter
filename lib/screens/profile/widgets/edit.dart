@@ -376,9 +376,9 @@ class _EditProfileState extends State<EditProfile> {
                                       AlignmentConstants.borderRadius),
                                 ),
                               ),
-                              child: Text(
+                              child: const Text(
                                 'Submit',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 15,
                                   color: ColorConsts.blackColor,
                                   fontWeight: FontWeight.w800,
@@ -387,8 +387,8 @@ class _EditProfileState extends State<EditProfile> {
                               ),
                             ),
                           ),
-                          SizedBox(
-                            height: 30,
+                          const SizedBox(
+                            height: 50,
                           )
                         ],
                       ),

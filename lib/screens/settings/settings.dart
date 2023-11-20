@@ -8,6 +8,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/becomeaph/onboarding.dart';
+import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
@@ -209,6 +210,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         color: ColorConsts.kCardsColor,
                         thickness: 0.5,
                       ),
+
+                    // settingTile(
+                    //   title: 'Calender',
+                    //   icon: const Icon(Icons.feedback_outlined,
+                    //       color: ColorConsts.kBodyTextColor),
+                    //   onTap: () {
+                    //     PersistentNavBarNavigator.pushNewScreen(context,
+                    //         screen: const CalanderScreen(), withNavBar: true);
+                    //   },
+                    // ),
                     settingTile(
                       title: 'Feedback',
                       icon: const Icon(Icons.feedback_outlined,
