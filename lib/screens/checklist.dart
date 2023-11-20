@@ -94,7 +94,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                                                       .profileCompletionPercentage ==
                                                   100
                                               ? const AssetImage(
-                                                  'assets/charts/checklist_75.png')
+                                                  'assets/charts/checklist_100.png')
                                               : const AssetImage(
                                                   'assets/charts/checklist_20.png'),
                               fit: BoxFit.fitHeight,
@@ -268,7 +268,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                           ],
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 30,
                       )
                     ],

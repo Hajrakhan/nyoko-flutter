@@ -158,42 +158,46 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                     ),
                                   ),
                                 ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      dateTimeConverterWhole(
-                                          snapshot.data![0].created),
-                                      style: const TextStyle(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        fontFamily: kFontFamily,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        dateTimeConverterWhole(
+                                            snapshot.data![0].created),
+                                        style: const TextStyle(
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          fontFamily: kFontFamily,
+                                        ),
                                       ),
-                                    ),
-                                    const Text(
-                                      'Cash',
-                                      style: TextStyle(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        fontFamily: kFontFamily,
+                                      const Text(
+                                        'Cash',
+                                        style: TextStyle(
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          fontFamily: kFontFamily,
+                                        ),
                                       ),
-                                    ),
-                                    Text(
-                                      snapshot.data![0].amount,
-                                      style: const TextStyle(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        fontFamily: kFontFamily,
+                                      Text(
+                                        snapshot.data![0].amount,
+                                        style: const TextStyle(
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          fontFamily: kFontFamily,
+                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               );
                             },

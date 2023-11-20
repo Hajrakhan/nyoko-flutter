@@ -101,7 +101,7 @@ Widget searchBar(
       return Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-          color: ColorConsts.kCardsColor,
+          color: ColorConsts.kCardsColor.withOpacity(0.5),
           border: Border.all(color: ColorConsts.kCardsColor),
         ),
         padding: const EdgeInsets.all(10),

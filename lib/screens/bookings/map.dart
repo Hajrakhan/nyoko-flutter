@@ -200,6 +200,7 @@ class _MapScreenState extends State<MapScreen> {
               ),
             ),
             const SizedBox(height: 10),
+            Text(_searchController.text),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: SizedBox(
@@ -210,7 +211,9 @@ class _MapScreenState extends State<MapScreen> {
                     Expanded(
                         child: searchBar(
                       context,
-                      hintText: 'Search Location',
+                      hintText: _searchController.text.isNotEmpty
+                          ? _searchController.text
+                          : 'Search Location',
                       controller: _searchController,
                       inSubmit: (value) {
                         setState(() {});
