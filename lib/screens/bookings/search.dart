@@ -62,6 +62,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // appBar: AppBar(leading: ackButton,),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: SafeArea(
@@ -73,20 +74,6 @@ class _SearcedScreenState extends State<SearcedScreen> {
                 Row(
                   children: [
                     //back button
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.of(context).pop();
-                      },
-                      child: Container(
-                        height: 60,
-                        margin: const EdgeInsets.only(right: 10),
-                        child: const Icon(
-                          Icons.arrow_back_ios_rounded,
-                          size: 40,
-                          color: ColorConsts.kHeadingsAndLogosColor,
-                        ),
-                      ),
-                    ),
 
                     Expanded(
                       child: searchBar(
