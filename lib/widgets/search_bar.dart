@@ -27,6 +27,8 @@ Widget searchBar(
     debounceDuration: const Duration(milliseconds: 500),
     textFieldConfiguration: TextFieldConfiguration(
       decoration: InputDecoration(
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
         fillColor: ColorConsts.kInputFieldColor,
         filled: true,
         focusedBorder: OutlineInputBorder(
@@ -36,20 +38,10 @@ Widget searchBar(
           ),
         ),
         hintText: hintText,
-        hintStyle: const TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-          fontFamily: kFontFamily,
-          letterSpacing: 1,
+        hintStyle: Theme.of(context).textTheme.bodyLarge,
+        prefixIcon: const Icon(
+          Icons.search,
           color: ColorConsts.kHeadingsAndLogosColor,
-          height: 1.2,
-        ),
-        prefixIcon: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10),
-          child: Icon(
-            Icons.search,
-            color: ColorConsts.kHeadingsAndLogosColor,
-          ),
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),

@@ -27,7 +27,9 @@ Widget packagesSlider(BuildContext context, List<BookingItem> bookingItem) {
         builder: (BuildContext context) {
           return packageCardProfile(
             image: i.coverImage ?? '',
-            title: i.name ?? '',
+            title: i.name!.length > 20
+                ? '${i.name!.substring(0, 20)}...'
+                : i.name ?? '',
             price: i.price ?? '',
             category: i.catagoryId!.name ?? '',
             location: i.bookingLocations![0].address ?? '',
