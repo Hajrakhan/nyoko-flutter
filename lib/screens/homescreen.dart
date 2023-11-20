@@ -47,8 +47,8 @@ class _HomeScreenState extends State<HomeScreen> {
       final address = await GeocodingPlatform.instance.placemarkFromCoordinates(
           currentLocation.latitude, currentLocation.longitude);
       //return address
-      //return '${address.first.locality}, ${address.first.country}';
-      return 'Doha, Qatar';
+      return '${address.first.locality}, ${address.first.country}';
+      //return 'Doha, Qatar';
     } else {
       return '';
     }
