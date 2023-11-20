@@ -190,8 +190,8 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                         return Row(
                           children: [
                             const Icon(
-                              Icons.star,
-                              color: ColorConsts.kHeadingsAndLogosColor,
+                              Icons.star_rounded,
+                              color: ColorConsts.kPendingButtonColor,
                             ),
                             const SizedBox(width: 5),
                             Text(

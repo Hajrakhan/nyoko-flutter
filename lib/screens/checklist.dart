@@ -268,7 +268,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                           ],
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 30,
                       )
                     ],

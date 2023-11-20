@@ -65,7 +65,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   textFieldConfiguration: TextFieldConfiguration(
                     decoration: InputDecoration(
                       hintText: 'Search Photographer',
-                      fillColor: ColorConsts.kCardsColor,
+                      fillColor: ColorConsts.kCardsColor.withOpacity(0.5),
                       prefixIcon: const Icon(
                         Icons.search,
                         color: ColorConsts.kHeadingsAndLogosColor,

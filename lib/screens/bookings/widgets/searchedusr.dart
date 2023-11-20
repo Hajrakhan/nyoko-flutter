@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/searchedUser.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/userP.dart';
@@ -125,16 +124,17 @@ class _SearchedUserState extends State<SearchedUser> {
                                     ))
                                 : widget.searched.isBookmarked!
                                     ? const Icon(
-                                        Icons.bookmark,
+                                        Icons.favorite,
                                         size: 30,
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
+                                        weight: 0.1,
+                                        color: ColorConsts.kCardsColor,
                                       )
                                     : const Icon(
-                                        Icons.bookmark_border,
-                                        size: 30,
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
+                                        Icons.favorite_border,
+                                        size: 27,
+                                        weight: 0.1,
+                                        grade: 0.1,
+                                        color: ColorConsts.kBodyTextColor,
                                       )),
                       ),
                     ],
@@ -154,8 +154,8 @@ class _SearchedUserState extends State<SearchedUser> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(42),
                       border: Border.all(
-                        color: Colors.white,
-                        width: 2,
+                        color: ColorConsts.kCardsColor,
+                        width: 1,
                       ),
                       image: DecorationImage(
                         image: widget.searched.photographer!.profilePhoto !=
@@ -188,7 +188,7 @@ class _SearchedUserState extends State<SearchedUser> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 4,
                   ),
                   Row(
@@ -197,7 +197,7 @@ class _SearchedUserState extends State<SearchedUser> {
                         CommonFunctions.formatPrice(
                             '${widget.searched.minPrice}'),
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: ColorConsts.kBodyTextColor,
                           fontSize: 12.6,
                           fontWeight: FontWeight.w500,
                         ),
@@ -210,7 +210,7 @@ class _SearchedUserState extends State<SearchedUser> {
             //bottom right corner for rating
             Positioned(
               bottom: 20,
-              right: 1,
+              right: 10,
               child: Row(
                 children: [
                   Text(

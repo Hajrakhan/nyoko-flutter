@@ -51,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
       //return address
       return '${address.first.locality}, ${address.first.country}';
-      // return 'Doha, Qatar';
+      //return 'Doha, Qatar';
     } else {
       return '';
     }
@@ -122,9 +122,10 @@ class _HomeScreenState extends State<HomeScreen> {
             }
             controller.text = snapshot.data ?? '';
             return Container(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: AlignmentConstants.horizontalPadding,
-                  vertical: AlignmentConstants.topPadding),
+              padding: const EdgeInsets.only(
+                  left: AlignmentConstants.horizontalPadding,
+                  right: AlignmentConstants.horizontalPadding,
+                  top: AlignmentConstants.topPadding),
               child: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           FutureBuilder(
                             future: Provider.of<SearchP>(context, listen: false)
-                                .getPhotographersonSearch(controller.text),
+                                .getInyourAO(controller.text),
                             builder: (context, snapshot) {
                               if (snapshot.connectionState ==
                                   ConnectionState.waiting) {
@@ -255,6 +256,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     );
                                   }
                                   return Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
                                       searched.loading
                                           ? Shimmer.fromColors(
@@ -295,6 +297,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                               ))
                                           : ListView.builder(
                                               shrinkWrap: true,
+                                              clipBehavior: Clip.none,
+                                              padding: const EdgeInsets.only(
+                                                  bottom: 20, top: 20),
                                               physics:
                                                   const NeverScrollableScrollPhysics(),
                                               itemCount:
