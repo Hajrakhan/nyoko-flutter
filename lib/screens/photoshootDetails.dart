@@ -432,7 +432,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                 Expanded(
                                   child: actionButton(
                                       title: 'Accept',
-                                      icon: Icon(Icons.check_circle_outline,
+                                      icon: const Icon(
+                                          Icons.check_circle_outline,
                                           color:
                                               ColorConsts.kAcceptButtonColor),
                                       color: ColorConsts.kAcceptButtonColor,
@@ -464,7 +465,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                 Expanded(
                                   child: actionButton(
                                       title: 'Cancel',
-                                      icon: Icon(Icons.cancel_outlined,
+                                      icon: const Icon(Icons.cancel_outlined,
                                           color:
                                               ColorConsts.kCancelButtonColor),
                                       color: ColorConsts.kCancelButtonColor,
@@ -490,7 +491,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               children: [
                                 actionButton(
                                     title: 'Withdraw Booking Request',
-                                    icon: Icon(
+                                    icon: const Icon(
                                       Icons.cancel,
                                       color: ColorConsts.kPrimaryButtonColor,
                                     ),
@@ -839,7 +840,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  margin: EdgeInsets.only(top: 10),
+                  margin: const EdgeInsets.only(top: 10),
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -895,10 +896,24 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                 color: ColorConsts.kBodyTextColor,
                                 fontWeight: FontWeight.w600,
                               ),
+                              fillColor: ColorConsts.kCardsColor,
+                              filled: true,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide: const BorderSide(
-                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  color: ColorConsts.kCardsColor,
+                                ),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10),
+                                borderSide: const BorderSide(
+                                  color: ColorConsts.kCardsColor,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10),
+                                borderSide: const BorderSide(
+                                  color: ColorConsts.kCardsColor,
                                 ),
                               ),
                             ),
@@ -1361,7 +1376,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                 fit: BoxFit.fitWidth,
                                 allowDrawingOutsideViewBox: true,
                               )
-                            : SizedBox(),
+                            : const SizedBox(),
                         const SizedBox(width: 10),
                         Text(
                             bookingStatus != 'Delivered'
@@ -1386,7 +1401,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       .downloadable ==
                   true)
                 bookingStatus == 'Completed'
-                    ? SizedBox()
+                    ? const SizedBox()
                     : IconButton(
                         icon: const Icon(Icons.download,
                             color: ColorConsts.kHeadingsAndLogosColor,
@@ -1546,102 +1561,106 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
         }
         return Row(
           children: [
-            GestureDetector(
-              onTap: () async {
-                var dio = Dio();
-                var downloadLink = photovault.deliverables
-                    .where((element) => element.booking.id == widget.bookingId)
-                    .first
-                    .downloadLink;
-                launchUrl(Uri.parse(downloadLink!));
-                //filename as booking id and current date wit extension of .zip
-                var fileName =
-                    '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
-                //get external storage directory
-                var dir = await getTemporaryDirectory();
-                debugPrint(dir.path);
-                //create path to save file
-                var filePath = '${dir.path}/$fileName';
-                final notificationPush = FlutterLocalNotificationsPlugin();
-                //ask for storage permission if not granted already
-                if (await Permission.storage.request().isGranted) {
-                  //download file
-                  debugPrint(downloadLink);
-                  await dio.download(downloadLink, filePath,
-                      onReceiveProgress: (rec, total) {
-                    //show local notification
-                    final int progress = ((rec / total) * 100).toInt();
+            Expanded(
+              child: GestureDetector(
+                onTap: () async {
+                  var dio = Dio();
+                  var downloadLink = photovault.deliverables
+                      .where(
+                          (element) => element.booking.id == widget.bookingId)
+                      .first
+                      .downloadLink;
+                  launchUrl(Uri.parse(downloadLink!));
+                  //filename as booking id and current date wit extension of .zip
+                  var fileName =
+                      '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
+                  //get external storage directory
+                  var dir = await getTemporaryDirectory();
+                  debugPrint(dir.path);
+                  //create path to save file
+                  var filePath = '${dir.path}/$fileName';
+                  final notificationPush = FlutterLocalNotificationsPlugin();
+                  //ask for storage permission if not granted already
+                  if (await Permission.storage.request().isGranted) {
+                    //download file
+                    debugPrint(downloadLink);
+                    await dio.download(downloadLink, filePath,
+                        onReceiveProgress: (rec, total) {
+                      //show local notification
+                      final int progress = ((rec / total) * 100).toInt();
 
-                    notificationPush.show(
-                      0,
-                      'Downloading file',
-                      'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                      NotificationDetails(
-                        android: AndroidNotificationDetails(
-                          'channel id',
-                          'channel NAME',
-                          priority: Priority.high,
-                          importance: Importance.min,
-                          ongoing: true,
-                          //show progress bar
-                          showProgress: true,
-                          progress: progress,
-                          maxProgress: 100,
-                        ),
-                      ),
-                    );
-                    if (progress == 100) {
-                      //dismiss notification when download is complete
-                      notificationPush.cancel(0);
-                      //send notification to user for download complete
                       notificationPush.show(
                         0,
-                        'Download complete',
+                        'Downloading file',
                         'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
                         NotificationDetails(
                           android: AndroidNotificationDetails(
                             'channel id',
                             'channel NAME',
                             priority: Priority.high,
-                            importance: Importance.max,
-                            ongoing: false,
+                            importance: Importance.min,
+                            ongoing: true,
                             //show progress bar
-                            showProgress: false,
+                            showProgress: true,
                             progress: progress,
                             maxProgress: 100,
                           ),
                         ),
                       );
-                    }
-                  });
-                  //move file to downloads folder
-                } else {
-                  //if permission is not granted
-                  print('Permission not granted');
-                }
-              },
-              child: Container(
-                padding: const EdgeInsets.all(10),
-                margin: const EdgeInsets.only(right: 10),
-                decoration: BoxDecoration(
-                    borderRadius:
-                        BorderRadius.circular(AlignmentConstants.borderRadius),
-                    border: Border.all(
-                        color: ColorConsts.kHighlightColor, width: 0.9)),
-                child: const Row(
-                  children: [
-                    Icon(Icons.visibility,
-                        color: ColorConsts.kHighlightColor, size: 15),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    Text('View Photos',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        )),
-                  ],
+                      if (progress == 100) {
+                        //dismiss notification when download is complete
+                        notificationPush.cancel(0);
+                        //send notification to user for download complete
+                        notificationPush.show(
+                          0,
+                          'Download complete',
+                          'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
+                          NotificationDetails(
+                            android: AndroidNotificationDetails(
+                              'channel id',
+                              'channel NAME',
+                              priority: Priority.high,
+                              importance: Importance.max,
+                              ongoing: false,
+                              //show progress bar
+                              showProgress: false,
+                              progress: progress,
+                              maxProgress: 100,
+                            ),
+                          ),
+                        );
+                      }
+                    });
+                    //move file to downloads folder
+                  } else {
+                    //if permission is not granted
+                    print('Permission not granted');
+                  }
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(10),
+                  margin: const EdgeInsets.only(right: 10),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
+                      border: Border.all(
+                          color: ColorConsts.kHighlightColor, width: 0.9)),
+                  child: const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.visibility,
+                          color: ColorConsts.kHighlightColor, size: 15),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      Text('View Photos',
+                          style: TextStyle(
+                            fontFamily: kFontFamily,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          )),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -1650,45 +1669,49 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     .first
                     .downloadable ==
                 true)
-              GestureDetector(
-                onTap: () {
-                  var deliverables = photovault.deliverables;
-                  if (deliverables.isEmpty) {
-                    return;
-                  }
-                  PersistentNavBarNavigator.pushNewScreen(
-                    context,
-                    screen: FilesScreen(
-                      folderName: deliverables
-                              .where((element) =>
-                                  element.booking.id == widget.booking!.id)
-                              .first
-                              .folder ??
-                          '',
-                    ),
-                    withNavBar: true,
-                  );
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                          AlignmentConstants.borderRadius),
-                      border: Border.all(color: Color(0xff34C759), width: 0.9)),
-                  child: const Row(
-                    children: [
-                      Icon(Icons.download,
-                          color: ColorConsts.kHeadingsAndLogosColor, size: 15),
-                      SizedBox(
-                        width: 10,
+              Expanded(
+                child: GestureDetector(
+                  onTap: () {
+                    var deliverables = photovault.deliverables;
+                    if (deliverables.isEmpty) {
+                      return;
+                    }
+                    PersistentNavBarNavigator.pushNewScreen(
+                      context,
+                      screen: FilesScreen(
+                        folderName: deliverables
+                                .where((element) =>
+                                    element.booking.id == widget.booking!.id)
+                                .first
+                                .folder ??
+                            '',
                       ),
-                      Text('Download',
-                          style: TextStyle(
-                            fontFamily: kFontFamily,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          )),
-                    ],
+                      withNavBar: true,
+                    );
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius),
+                        border: Border.all(
+                            color: const Color(0xff34C759), width: 0.9)),
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.download,
+                            color: Color(0xff34C759), size: 15),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Text('Download',
+                            style: TextStyle(
+                              fontFamily: kFontFamily,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            )),
+                      ],
+                    ),
                   ),
                 ),
               ),

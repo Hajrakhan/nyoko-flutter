@@ -527,10 +527,11 @@ class _BottomBarNewState extends State<BottomBarNew> {
                     ? _navBarsItems(notificationcount)
                     : _navBarsItems(notificationcount),
             confineInSafeArea: true,
-            backgroundColor: ColorConsts.kBackgroundColor,
+            backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
             handleAndroidBackButtonPress: true,
             resizeToAvoidBottomInset: false,
             stateManagement: true,
+
             hideNavigationBar: //hide if keyboard is open
                 MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,
             hideNavigationBarWhenKeyboardShows: true,
