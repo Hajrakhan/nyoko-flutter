@@ -883,6 +883,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         child: Form(
                           key: _formKey,
                           child: TextFormField(
+                            textCapitalization: TextCapitalization.sentences,
                             controller: _reviewController,
                             cursorColor: ColorConsts.kHeadingsAndLogosColor,
                             validator: Validators.reviewValidation,
