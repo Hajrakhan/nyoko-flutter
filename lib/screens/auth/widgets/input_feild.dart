@@ -16,6 +16,8 @@ Widget inputCustom({
   return TextFormField(
     key: Key(hint),
     controller: controller,
+    textCapitalization: TextCapitalization.sentences,
+
     obscureText: obscureText,
     keyboardType: keyboardType,
     validator: validator,

@@ -38,6 +38,7 @@ class _VerifyAcoountScreenState extends State<VerifyAcoountScreen> {
               autovalidateMode: AutovalidateMode.onUserInteraction,
               child: TextFormField(
                 controller: _otpController,
+                textCapitalization: TextCapitalization.sentences,
                 keyboardAppearance: Brightness.dark,
                 keyboardType: TextInputType.text,
                 validator: (value) {

@@ -698,6 +698,8 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                           key: _formKey,
                           child: TextFormField(
                             controller: _descriptionController,
+    textCapitalization: TextCapitalization.sentences,
+
                             maxLines: 5,
                             validator: (value) {
                               if (value!.isEmpty) {

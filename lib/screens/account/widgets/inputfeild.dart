@@ -22,6 +22,7 @@ Widget inputFeildSettings({
     obscureText: obscureText,
     enabled: enabled,
     keyboardType: inputType,
+    textCapitalization: TextCapitalization.sentences,
     validator: (value) => validator(value!),
     autofocus: false,
     enableSuggestions: true,

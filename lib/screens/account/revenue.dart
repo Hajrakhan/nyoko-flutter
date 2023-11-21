@@ -6,6 +6,7 @@ import 'package:nyoko/common.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/income/withdrawcard.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -29,8 +30,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Revenue'),
-        centerTitle: false,
+        leading: backButton(context),
       ),
       body: SingleChildScrollView(
         child: Container(
@@ -148,8 +148,8 @@ class _RevenueScreenState extends State<RevenueScreen> {
                             itemCount: snapshot.data!.length,
                             itemBuilder: (context, index) {
                               return Container(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 10),
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 10, horizontal: 10),
                                 decoration: const BoxDecoration(
                                   border: Border(
                                     bottom: BorderSide(

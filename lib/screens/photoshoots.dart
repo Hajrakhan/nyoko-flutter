@@ -83,10 +83,11 @@ class PhotoshootScreen extends StatelessWidget {
                         name: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.firstName}  ${booking.pendingBookings[index - 1].user?.lastName}'
                             : '${booking.pendingBookings[index - 1].photographer?.firstName}  ${booking.pendingBookings[index - 1].photographer?.lastName}',
-                        location: booking
-                                .pendingBookings[index - 1].location!.isEmpty
+                        location: booking.pendingBookings[index - 1]
+                                    .bookingLocation ==
+                                ''
                             ? 'No location'
-                            : '${booking.pendingBookings[index - 1].location![0].address}',
+                            : '${booking.pendingBookings[index - 1].bookingLocation}',
                         avatar: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.profilePhoto}'
                             : '${booking.pendingBookings[index - 1].photographer?.profilePhoto}',
@@ -129,10 +130,11 @@ class PhotoshootScreen extends StatelessWidget {
                       name: isPhotographer
                           ? '${booking.completedBookings[index - 1].user?.firstName}  ${booking.completedBookings[index - 1].user?.lastName}'
                           : '${booking.completedBookings[index - 1].photographer?.firstName}  ${booking.completedBookings[index - 1].photographer?.lastName}',
-                      location: booking
-                              .completedBookings[index - 1].location!.isEmpty
+                      location: booking.completedBookings[index - 1]
+                                  .bookingLocation ==
+                              ''
                           ? 'No location'
-                          : '${booking.completedBookings[index - 1].location![0].address}',
+                          : '${booking.completedBookings[index - 1].bookingLocation}',
                       avatar: isPhotographer
                           ? '${booking.completedBookings[index - 1].user?.profilePhoto}'
                           : '${booking.completedBookings[index - 1].photographer?.profilePhoto}',
@@ -171,10 +173,11 @@ class PhotoshootScreen extends StatelessWidget {
                       name: isPhotographer
                           ? '${booking.cancelledBookings[index - 1].user?.firstName}  ${booking.cancelledBookings[index - 1].user?.lastName}'
                           : '${booking.cancelledBookings[index - 1].photographer?.firstName}  ${booking.cancelledBookings[index - 1].photographer?.lastName}',
-                      location: booking
-                              .cancelledBookings[index - 1].location!.isEmpty
+                      location: booking.cancelledBookings[index - 1]
+                                  .bookingLocation ==
+                              ''
                           ? 'No location'
-                          : '${booking.cancelledBookings[index - 1].location![0].address}',
+                          : '${booking.cancelledBookings[index - 1].bookingLocation}',
                       avatar: isPhotographer
                           ? '${booking.cancelledBookings[index - 1].user?.profilePhoto}'
                           : '${booking.cancelledBookings[index - 1].photographer?.profilePhoto}',

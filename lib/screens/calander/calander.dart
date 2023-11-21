@@ -296,7 +296,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                           child: RequestCard(
                             name:
                                 '${booking.user?.firstName}  ${booking.user?.lastName}',
-                            location: booking.location![0].address ?? '',
+                            location: booking.bookingLocation ?? '',
                             time:
                                 '${booking.startDate.hour} : ${booking.startDate.minute} - ${booking.endDate.hour} : ${booking.endDate.minute}',
                             totalPrices: booking.priceindigit.toString(),

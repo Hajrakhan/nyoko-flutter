@@ -14,6 +14,7 @@ import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/screens/settings/settings.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -40,107 +41,106 @@ class _InviteScreenState extends State<InviteScreen> {
     var isPhotographerbar =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
+      appBar: AppBar(
+        leading: backButton(context),
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(
-              top: AlignmentConstants.topPadding,
+              top: 20,
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              headingCommon('Spread the word'),
-              const SizedBox(height: 20),
-              Container(
-                padding:
-                    const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
-                decoration: BoxDecoration(
-                  color: ColorConsts.kCommonContainerColor,
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                ),
-                child: Column(
-                  children: [
-                    inputFeildCommon(
-                        hintText: 'Email',
-                        controller: _emailController,
-                        inputType: TextInputType.emailAddress,
-                        obscureText: false,
-                        validator: Validators.validateEmail),
-                    const SizedBox(height: 10),
-                    const SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        cancelBtnCommon(text: 'Cancel', onPressed: (() => {})),
-                        isLoading
-                            ? submitBtnCommon(
-                                text: 'Submitting..', onPressed: (() => {}))
-                            : submitBtnCommon(
-                                text: 'Submit',
-                                onPressed: () {
-                                  EasyLoading.show(status: 'Inviting...');
-                                  isLoading = true;
-                                  if (_emailController.text.isNotEmpty) {
-                                    Provider.of<Common_P>(context,
-                                            listen: false)
-                                        .sendInvite(InviteModel(
-                                            email: _emailController.text))
-                                        .then((value) => {
-                                              if (value == 201)
-                                                {
-                                                  EasyLoading.dismiss(),
-                                                  Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder:
-                                                              (context) =>
-                                                                  MessageScreen(
-                                                                    args:
-                                                                        ScreenArguments(
-                                                                      title:
-                                                                          'Invitation sent',
-                                                                      message:
-                                                                          'Invitation sent successfully',
-                                                                      button:
-                                                                          'Back',
-                                                                      route: SettingsScreen(
-                                                                          isPhotographer: Provider.of<ProfileP>(context)
-                                                                              .isVerifiedPhotographer(),
-                                                                          isAbleToRequest: Provider.of<ProfileP>(context)
-                                                                              .ableToRequest,
-                                                                          isLogedIn:
-                                                                              Provider.of<Authentication>(context).isAuth),
-                                                                    ),
-                                                                  )))
-                                                }
-                                              else
-                                                {
-                                                  EasyLoading.dismiss(),
-                                                  Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              MessageScreen(
-                                                                args: ScreenArguments(
+              const Text(
+                'Spread the word',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 30),
+              Column(
+                children: [
+                  inputFeildCommon(
+                      hintText: 'Email Address',
+                      controller: _emailController,
+                      inputType: TextInputType.emailAddress,
+                      obscureText: false,
+                      validator: Validators.validateEmail),
+                  const SizedBox(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      cancelBtnCommon(
+                          text: 'Cancel',
+                          onPressed: (() => {Navigator.of(context).pop()})),
+                      isLoading
+                          ? submitBtnCommon(
+                              text: 'Submitting..', onPressed: (() => {}))
+                          : submitBtnCommon(
+                              text: 'Submit',
+                              onPressed: () {
+                                EasyLoading.show(status: 'Inviting...');
+                                isLoading = true;
+                                if (_emailController.text.isNotEmpty) {
+                                  Provider.of<Common_P>(context, listen: false)
+                                      .sendInvite(InviteModel(
+                                          email: _emailController.text))
+                                      .then((value) => {
+                                            if (value == 201)
+                                              {
+                                                EasyLoading.dismiss(),
+                                                Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                        builder:
+                                                            (context) =>
+                                                                MessageScreen(
+                                                                  args:
+                                                                      ScreenArguments(
                                                                     title:
-                                                                        'Invitation failed',
+                                                                        'Invitation sent',
                                                                     message:
-                                                                        'Invitation failed, please try again',
+                                                                        'Invitation sent successfully',
                                                                     button:
-                                                                        'Try again',
-                                                                    route:
-                                                                        const InviteScreen()),
-                                                              )))
-                                                }
-                                            });
-                                  }
-                                }),
-                      ],
-                    )
-                  ],
-                ),
+                                                                        'Back',
+                                                                    route: SettingsScreen(
+                                                                        isPhotographer:
+                                                                            Provider.of<ProfileP>(context)
+                                                                                .isVerifiedPhotographer(),
+                                                                        isAbleToRequest:
+                                                                            Provider.of<ProfileP>(context)
+                                                                                .ableToRequest,
+                                                                        isLogedIn:
+                                                                            Provider.of<Authentication>(context).isAuth),
+                                                                  ),
+                                                                )))
+                                              }
+                                            else
+                                              {
+                                                EasyLoading.dismiss(),
+                                                Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                        builder: (context) =>
+                                                            MessageScreen(
+                                                              args: ScreenArguments(
+                                                                  title:
+                                                                      'Invitation failed',
+                                                                  message:
+                                                                      'Invitation failed, please try again',
+                                                                  button:
+                                                                      'Try again',
+                                                                  route:
+                                                                      const InviteScreen()),
+                                                            )))
+                                              }
+                                          });
+                                }
+                              }),
+                    ],
+                  )
+                ],
               ),
             ],
           ),
