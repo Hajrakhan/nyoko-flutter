@@ -427,7 +427,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                             }
                           });
                         } else {
-                          EasyLoading.show(status: 'Submitting Application...');
                           int status = await Provider.of<ProfileP>(context,
                                   listen: false)
                               .becomePhotographer(
@@ -436,7 +435,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                             portfolio,
                           );
                           if (status == 201) {
-                            EasyLoading.showSuccess('Application Submitted');
                             setState(() {
                               currentIndex = 3;
                             });

@@ -9,6 +9,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class ChangeUsername extends StatefulWidget {
@@ -25,6 +26,8 @@ class _ChangeUsernameState extends State<ChangeUsername> {
       TextEditingController();
   int currentIndex = 0;
   bool showPassword = false;
+  String? error;
+  bool? isError;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -49,7 +52,15 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                 children: [
                   //show old username
                   const SizedBox(height: 20),
-
+                  error != null
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: error!,
+                            type: isError == true ? 'error' : 'success',
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                   FutureBuilder(
                     future: Provider.of<ProfileP>(context).getProfile(),
                     builder: (context, snapshot) {
@@ -115,50 +126,47 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                           onPressed: () {
                             //validate the form
                             if (_usernameController.text.isEmpty) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Please enter your username',
-                                  ),
-                                ),
-                              );
-                              return;
+                              setState(() {
+                                isError = true;
+                                error = 'Please enter your username';
+                              });
+                            } else if (_repeatUsernameController.text.isEmpty) {
+                              setState(() {
+                                isError = true;
+                                error = 'Please enter your password';
+                              });
+                            } else {
+                              EasyLoading.show(status: 'Loading...');
+                              Provider.of<ProfileP>(context, listen: false)
+                                  .updateUsername(
+                                    _usernameController.text,
+                                    _repeatUsernameController.text,
+                                  )
+                                  .then((value) => {
+                                        //value is dy namic with {status: int, message: String}
+                                        if (value['status'] == 200)
+                                          {
+                                            EasyLoading.dismiss(),
+                                            setState(() {
+                                              isError = false;
+                                              error =
+                                                  'Username updated successfully';
+                                            })
+                                          }
+                                        else
+                                          {
+                                            EasyLoading.dismiss(),
+                                            //json decode the value['message'] and get the error message
+
+                                            setState(() {
+                                              isError = true;
+                                              error = json.decode(
+                                                  value['message']
+                                                      .toString())['error'];
+                                            })
+                                          },
+                                      });
                             }
-                            if (_repeatUsernameController.text.isEmpty) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Please enter your password',
-                                  ),
-                                ),
-                              );
-                              return;
-                            }
-                            EasyLoading.show(status: 'Loading...');
-                            Provider.of<ProfileP>(context, listen: false)
-                                .updateUsername(
-                                  _usernameController.text,
-                                  _repeatUsernameController.text,
-                                )
-                                .then((value) => {
-                                      //value is dy namic with {status: int, message: String}
-                                      if (value['status'] == 200)
-                                        {
-                                          EasyLoading.dismiss(),
-                                          EasyLoading.showSuccess(
-                                              'Username changed successfully'),
-                                          Navigator.of(context).pop(),
-                                        }
-                                      else
-                                        {
-                                          EasyLoading.dismiss(),
-                                          //json decode the value['message'] and get the error message
-                                          EasyLoading.showError(
-                                            json.decode(value['message']
-                                                .toString())['error'],
-                                          ),
-                                        },
-                                    });
                           }),
                     ],
                   )

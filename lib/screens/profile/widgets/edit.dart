@@ -14,6 +14,7 @@ import 'package:nyoko/screens/profile/widgets/heading.dart';
 import 'package:nyoko/screens/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/screens/profile/widgets/profilepic.dart';
 import 'package:nyoko/screens/profile/widgets/submit.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class EditProfile extends StatefulWidget {
@@ -44,6 +45,8 @@ class _EditProfileState extends State<EditProfile> {
   TextEditingController cameraController = TextEditingController();
 
   DateTime? selectedDate;
+  String? error;
+  bool? isError;
 
   @override
   void initState() {
@@ -98,6 +101,15 @@ class _EditProfileState extends State<EditProfile> {
                   const SizedBox(
                     height: 30,
                   ),
+                  error != null
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: error!,
+                            type: isError == true ? 'error' : 'success',
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -337,33 +349,11 @@ class _EditProfileState extends State<EditProfile> {
                                             if (value == 200)
                                               {
                                                 //alert
-                                                showDialog(
-                                                  context: context,
-                                                  builder: (context) =>
-                                                      const AlertDialog(
-                                                    backgroundColor:
-                                                        ColorConsts.kCardsColor,
-                                                    icon: Icon(
-                                                      Icons.check_circle,
-                                                      color: Colors.green,
-                                                    ),
-                                                    title: Text(
-                                                      'Success',
-                                                      style: TextStyle(
-                                                        color: Colors.green,
-                                                      ),
-                                                    ),
-                                                    content: Center(
-                                                      heightFactor: 1.5,
-                                                      child: Text(
-                                                        'Profile updated successfully',
-                                                        style: TextStyle(
-                                                          color: Colors.green,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
+                                                setState(() {
+                                                  isError = false;
+                                                  error =
+                                                      'Profile Updated Successfully';
+                                                })
                                               }
                                           });
                                 }

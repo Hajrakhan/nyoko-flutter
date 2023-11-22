@@ -5,6 +5,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class SignupInvitationCodeScreen extends StatefulWidget {
@@ -31,7 +32,8 @@ class _SignupInvitationCodeScreenState
   final FocusNode _focusNode4 = FocusNode();
   final FocusNode _focusNode5 = FocusNode();
   final FocusNode _focusNode6 = FocusNode();
-
+  String? error;
+  bool? isError;
   @override
   void dispose() {
     _emailController.dispose();
@@ -70,6 +72,15 @@ class _SignupInvitationCodeScreenState
             const SizedBox(
               height: 20,
             ),
+            error != null
+                ? Container(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: InfoWidget(
+                      content: error!,
+                      type: isError == true ? 'error' : 'success',
+                    ),
+                  )
+                : const SizedBox.shrink(),
             const Text(
               'To get started. enter the 6-digit invite code sent to your email address.',
               style: TextStyle(
@@ -171,6 +182,8 @@ class _SignupInvitationCodeScreenState
               child: buttonCustom(
                 title: 'Next',
                 onPressed: () {
+                  isError = null;
+                  error = null;
                   EasyLoading.show(status: 'Verifying Invitation Code');
                   Provider.of<Authentication>(context, listen: false)
                       .verifyInvite(
@@ -189,8 +202,10 @@ class _SignupInvitationCodeScreenState
                       );
                     } else {
                       EasyLoading.dismiss();
-                      EasyLoading.showError(
-                          'Invalid Invitation Code. Please try again.');
+                      setState(() {
+                        isError = true;
+                        error = 'Invalid invitation code';
+                      });
                     }
                   });
                   EasyLoading.dismiss();

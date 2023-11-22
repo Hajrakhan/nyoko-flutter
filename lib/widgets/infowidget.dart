@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class InfoWidget extends StatefulWidget {
-  final String content;
+  final String? content;
   final String type;
 
   const InfoWidget({Key? key, required this.content, required this.type})
@@ -70,7 +70,7 @@ class _InfoWidgetState extends State<InfoWidget> {
             ),
             Flexible(
               child: Text(
-                widget.content,
+                widget.content!,
                 style: const TextStyle(
                   fontFamily: 'lato',
                   fontSize: 15,

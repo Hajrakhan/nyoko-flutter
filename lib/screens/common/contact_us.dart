@@ -14,6 +14,7 @@ import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -36,6 +37,8 @@ class _ContactUsState extends State<ContactUs> {
   bool isCritical = false;
   final _formKey = GlobalKey<FormState>();
   bool is_loading = false;
+  String? error;
+  bool? isError;
   @override
   void dispose() {
     _emailController.dispose();
@@ -73,6 +76,15 @@ class _ContactUsState extends State<ContactUs> {
                 key: _formKey,
                 child: Column(
                   children: [
+                    error != null
+                        ? Container(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: InfoWidget(
+                              content: error!,
+                              type: isError == true ? 'error' : 'success',
+                            ),
+                          )
+                        : const SizedBox.shrink(),
                     inputFeildCommon(
                         hintText: 'Email',
                         controller: _emailController,
@@ -133,21 +145,17 @@ class _ContactUsState extends State<ContactUs> {
                             : submitBtnCommon(
                                 text: 'Submit',
                                 onPressed: () {
-                                  // if (_emailController.text.isEmpty ||
-                                  //     _fnameController.text.isEmpty ||
-                                  //     _lnameController.text.isEmpty ||
-                                  //     _questionController.text.isEmpty ||
-                                  //     _detailsController.text.isEmpty) {
-                                  //   ScaffoldMessenger.of(context).showSnackBar(
-                                  //     const SnackBar(
-                                  //       backgroundColor:ColorConsts.kHeadingsAndLogosColor,
-                                  //       content: Text(
-                                  //           'Please fill all the fields',
-                                  //           style:
-                                  //               TextStyle(color:Colors.black)),
-                                  //     ),
-                                  //   );
-                                  // }
+                                  if (_emailController.text.isEmpty ||
+                                      _fnameController.text.isEmpty ||
+                                      _lnameController.text.isEmpty ||
+                                      _questionController.text.isEmpty ||
+                                      _detailsController.text.isEmpty) {
+                                    setState(() {
+                                      isError = true;
+                                      error =
+                                          'Please fill out all required fields';
+                                    });
+                                  }
                                   if (_formKey.currentState!.validate()) {
                                     EasyLoading.show(status: 'Submitting...');
                                     ContactUsModel contactUsModel =
