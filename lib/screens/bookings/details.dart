@@ -698,8 +698,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                           key: _formKey,
                           child: TextFormField(
                             controller: _descriptionController,
-    textCapitalization: TextCapitalization.sentences,
-
+                            textCapitalization: TextCapitalization.sentences,
                             maxLines: 5,
                             validator: (value) {
                               if (value!.isEmpty) {
@@ -831,7 +830,6 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                     ),
                   );
                   if (status == 201) {
-                    EasyLoading.showSuccess('Booking request sent');
                     Navigator.push(
                         context,
                         MaterialPageRoute(

@@ -6,9 +6,12 @@
   <component name="ChangeListManager">
     <list default="true" id="bb40ca8d-b8e6-460c-83f3-3c88603b3e7c" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.flutter-plugins-dependencies" beforeDir="false" afterPath="$PROJECT_DIR$/.flutter-plugins-dependencies" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/libraries/Dart_SDK.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Dart_SDK.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/bookings/details.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/bookings/details.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/packages/create.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/packages/create.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/photoshootDetails.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/photoshootDetails.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/photovault/upload.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/photovault/upload.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/profile/widgets/portfolio.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/profile/widgets/portfolio.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,6 +43,7 @@
     "RunOnceActivity.cidr.known.project.marker": "true",
     "cidr.known.project.marker": "true",
     "dart.analysis.tool.window.visible": "false",
+    "io.flutter.reload.alreadyRun": "true",
     "last_opened_file_path": "/Users/apple/Documents/FlutterDev/projects/nyoko-flutter-main/nyoko-flutter",
     "show.migrate.to.gradle.popup": "false"
   }

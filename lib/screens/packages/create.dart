@@ -21,6 +21,7 @@ import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/widgets/cover.dart';
 import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -58,6 +59,8 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   var _selectedImagePath;
   int longerThenExpected = 5;
   String currentLocation = '';
+  String? error;
+  bool? isError;
   @override
   void dispose() {
     _titleController.dispose();
@@ -111,6 +114,20 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const SizedBox(height: 20),
+                              error != null
+                                  ? Container(
+                                      padding:
+                                          const EdgeInsets.only(bottom: 10),
+                                      child: InfoWidget(
+                                        content: error!,
+                                        type: isError == true
+                                            ? 'error'
+                                            : 'success',
+                                      ),
+                                    )
+                                  : const SizedBox.shrink(),
+                              const SizedBox(height: 20),
+
                               _selectedImagePath == null
                                   ? pkgCoverButton(
                                       context,
@@ -426,11 +443,13 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                                 _locations.add(value);
                                                 _locationIds.add(value.id!);
                                               });
-
-                                              EasyLoading.showSuccess(
-                                                  'Location added');
-
                                               EasyLoading.dismiss();
+
+                                              setState(() {
+                                                isError = false;
+                                                error =
+                                                    'Location added successfully';
+                                              });
                                             });
                                           },
                                         );

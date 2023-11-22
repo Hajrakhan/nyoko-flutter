@@ -20,6 +20,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/photovault/files.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -50,7 +51,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   late BookingModel? pageData;
 
   int ratingSelected = 0;
-
+  String? error;
+  bool? isError;
   //list of action guides for user side status
   List actionGuidesUser = [
     {
@@ -294,6 +296,15 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      error != null
+                          ? Container(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: InfoWidget(
+                                content: error!,
+                                type: isError == true ? 'error' : 'success',
+                              ),
+                            )
+                          : const SizedBox.shrink(),
                       //booking details card
                       bookingCard(
                         averageRating,
@@ -554,9 +565,12 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                                               {
                                                                 EasyLoading
                                                                     .dismiss(),
-                                                                EasyLoading
-                                                                    .showError(
-                                                                        'Failed to update status. Upload your deliverables first')
+                                                                setState(() {
+                                                                  isError =
+                                                                      true;
+                                                                  error =
+                                                                      'Please upload images before marking the job as done';
+                                                                })
                                                               }
                                                             else
                                                               {
