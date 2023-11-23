@@ -48,7 +48,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   final TextEditingController _reviewController = TextEditingController();
   //form key for review form
   //local copy the page data that can be updated
-  late BookingModel? pageData;
+  BookingModel? pageData;
 
   int ratingSelected = 0;
   String? error;
@@ -229,10 +229,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     super.initState();
 
     if (widget.booking == null) {
+      EasyLoading.show(status: 'Loading...');
+
       _fetchBookingData(widget.bookingId);
-      if (pageData == null) {
-        EasyLoading.show(status: 'Loading...');
-      }
+      if (pageData == null) {}
     } else {
       pageData = widget.booking!;
     }

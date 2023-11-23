@@ -13,6 +13,7 @@ import 'package:nyoko/screens/profile/widgets/p_add_btn.dart';
 import 'package:nyoko/screens/profile/widgets/p_upload_btn.dart';
 import 'package:nyoko/screens/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/screens/profile/widgets/upload_manger_element.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:provider/provider.dart';
 
 class UploadManagerScreen extends StatefulWidget {
@@ -38,9 +39,12 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
     final uploadProvider = Provider.of<FileUploadProvider>(context);
 
     return Scaffold(
+      appBar: AppBar(
+        leading: backButton(context),
+      ),
       body: Container(
         padding: const EdgeInsets.only(
-          top: AlignmentConstants.topPadding,
+          top: 20,
           left: AlignmentConstants.horizontalPadding,
           right: AlignmentConstants.horizontalPadding,
         ),

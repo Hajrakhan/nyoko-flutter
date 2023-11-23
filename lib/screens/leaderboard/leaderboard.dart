@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/leaderboard.dart';
 import 'package:provider/provider.dart';
@@ -212,7 +213,8 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                                 padding:
                                     const EdgeInsets.only(top: 8, bottom: 8),
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(100),
+                                  borderRadius: BorderRadius.circular(
+                                      AlignmentConstants.borderRadius),
                                   color: index == 0
                                       ? ColorConsts.kAcceptButtonColor
                                           .withOpacity(0.22)
@@ -264,16 +266,20 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                                     ),
                                     Expanded(
                                       flex: 1,
-                                      child: Text(
-                                        //currency
-                                        textAlign: TextAlign.end,
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 8),
+                                        child: Text(
+                                          //currency
+                                          textAlign: TextAlign.end,
 
-                                        '${leaderboard.leaderboard.currency} ${leaderboard.leaderboard.data[index].amount.toStringAsFixed(0)}',
-                                        style: const TextStyle(
-                                          color: ColorConsts
-                                              .kHeadingsAndLogosColor,
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 12,
+                                          '${leaderboard.leaderboard.currency} ${leaderboard.leaderboard.data[index].amount.toStringAsFixed(0)}',
+                                          style: const TextStyle(
+                                            color: ColorConsts
+                                                .kHeadingsAndLogosColor,
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 12,
+                                          ),
                                         ),
                                       ),
                                     ),
