@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/Shimmer/package_card.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/packagesp.dart';
@@ -29,10 +30,6 @@ class _PackagesScreenState extends State<PackagesScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    Provider.of<PackageProvider>(
-      context,
-      listen: false,
-    ).getPackages();
   }
 
   @override
@@ -48,10 +45,6 @@ class _PackagesScreenState extends State<PackagesScreen> {
   @override
   void didUpdateWidget(covariant PackagesScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    Provider.of<PackageProvider>(
-      context,
-      listen: false,
-    ).getPackages();
   }
 
   @override
@@ -71,7 +64,22 @@ class _PackagesScreenState extends State<PackagesScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            TopBar(title: 'Packages'),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                //back button
+                IconButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  icon: const Icon(
+                    Icons.arrow_back_ios,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  ),
+                ),
+                TopBar(title: 'Packages'),
+              ],
+            ),
             Expanded(
               flex: 9,
               child: SmartRefresher(
@@ -95,22 +103,9 @@ class _PackagesScreenState extends State<PackagesScreen> {
                           margin: const EdgeInsets.only(bottom: 20),
                           child: Column(
                             children: [
-                              Container(
-                                margin: const EdgeInsets.symmetric(
-                                    vertical:
-                                        AlignmentConstants.spaceBetweenCards),
-                                height: 200,
-                                width: double.infinity,
-                                color: Colors.white,
-                              ),
-                              Container(
-                                margin: const EdgeInsets.symmetric(
-                                    vertical:
-                                        AlignmentConstants.spaceBetweenCards),
-                                height: 200,
-                                width: double.infinity,
-                                color: Colors.white,
-                              ),
+                              shimmerPackageCard(context),
+                              shimmerPackageCard(context),
+                              shimmerPackageCard(context),
                             ],
                           ),
                         ),
@@ -145,14 +140,10 @@ class _PackagesScreenState extends State<PackagesScreen> {
                                   ),
                                   child: Column(
                                     children: [
-                                      Container(
-                                        height: 200,
-                                        width: double.infinity,
-                                        color: Colors.white,
-                                      ),
                                       const SizedBox(
                                         height: 10,
                                       ),
+                                      shimmerPackageCard(context),
                                       Container(
                                         height: 200,
                                         width: double.infinity,

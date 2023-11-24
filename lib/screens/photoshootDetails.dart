@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/events.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/common.dart';
@@ -254,6 +255,12 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    addEventToCalendar(
+      'Test Event',
+      'Test Event Description',
+      pageData!.startDate,
+      pageData!.endDate,
+    );
     Provider.of<PhotoVaultP>(context, listen: false).getDeliverables();
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
@@ -455,6 +462,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                             pageData!.bookingStatus?.name =
                                                 'Confirmed';
                                           });
+                                          //add the event to the calendar
                                         } else {
                                           EasyLoading.showError(
                                               'Failed to update status');
@@ -1564,78 +1572,22 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
             Expanded(
               child: GestureDetector(
                 onTap: () async {
-                  var dio = Dio();
-                  var downloadLink = photovault.deliverables
-                      .where(
-                          (element) => element.booking.id == widget.bookingId)
-                      .first
-                      .downloadLink;
-                  launchUrl(Uri.parse(downloadLink!));
-                  //filename as booking id and current date wit extension of .zip
-                  var fileName =
-                      '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
-                  //get external storage directory
-                  var dir = await getTemporaryDirectory();
-                  debugPrint(dir.path);
-                  //create path to save file
-                  var filePath = '${dir.path}/$fileName';
-                  final notificationPush = FlutterLocalNotificationsPlugin();
-                  //ask for storage permission if not granted already
-                  if (await Permission.storage.request().isGranted) {
-                    //download file
-                    debugPrint(downloadLink);
-                    await dio.download(downloadLink, filePath,
-                        onReceiveProgress: (rec, total) {
-                      //show local notification
-                      final int progress = ((rec / total) * 100).toInt();
-
-                      notificationPush.show(
-                        0,
-                        'Downloading file',
-                        'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                        NotificationDetails(
-                          android: AndroidNotificationDetails(
-                            'channel id',
-                            'channel NAME',
-                            priority: Priority.high,
-                            importance: Importance.min,
-                            ongoing: true,
-                            //show progress bar
-                            showProgress: true,
-                            progress: progress,
-                            maxProgress: 100,
-                          ),
-                        ),
-                      );
-                      if (progress == 100) {
-                        //dismiss notification when download is complete
-                        notificationPush.cancel(0);
-                        //send notification to user for download complete
-                        notificationPush.show(
-                          0,
-                          'Download complete',
-                          'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                          NotificationDetails(
-                            android: AndroidNotificationDetails(
-                              'channel id',
-                              'channel NAME',
-                              priority: Priority.high,
-                              importance: Importance.max,
-                              ongoing: false,
-                              //show progress bar
-                              showProgress: false,
-                              progress: progress,
-                              maxProgress: 100,
-                            ),
-                          ),
-                        );
-                      }
-                    });
-                    //move file to downloads folder
-                  } else {
-                    //if permission is not granted
-                    print('Permission not granted');
+                  var deliverables = photovault.deliverables;
+                  if (deliverables.isEmpty) {
+                    return;
                   }
+                  PersistentNavBarNavigator.pushNewScreen(
+                    context,
+                    screen: FilesScreen(
+                      folderName: deliverables
+                              .where((element) =>
+                                  element.booking.id == widget.booking!.id)
+                              .first
+                              .folder ??
+                          '',
+                    ),
+                    withNavBar: true,
+                  );
                 },
                 child: Container(
                   padding: const EdgeInsets.all(10),
@@ -1671,23 +1623,79 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                 true)
               Expanded(
                 child: GestureDetector(
-                  onTap: () {
-                    var deliverables = photovault.deliverables;
-                    if (deliverables.isEmpty) {
-                      return;
+                  onTap: () async {
+                    var dio = Dio();
+                    var downloadLink = photovault.deliverables
+                        .where(
+                            (element) => element.booking.id == widget.bookingId)
+                        .first
+                        .downloadLink;
+                    launchUrl(Uri.parse(downloadLink!));
+                    //filename as booking id and current date wit extension of .zip
+                    var fileName =
+                        '${widget.bookingId.toString()}_${DateTime.now().toString()}.zip';
+                    //get external storage directory
+                    var dir = await getTemporaryDirectory();
+                    debugPrint(dir.path);
+                    //create path to save file
+                    var filePath = '${dir.path}/$fileName';
+                    final notificationPush = FlutterLocalNotificationsPlugin();
+                    //ask for storage permission if not granted already
+                    if (await Permission.storage.request().isGranted) {
+                      //download file
+                      debugPrint(downloadLink);
+                      await dio.download(downloadLink, filePath,
+                          onReceiveProgress: (rec, total) {
+                        //show local notification
+                        final int progress = ((rec / total) * 100).toInt();
+
+                        notificationPush.show(
+                          0,
+                          'Downloading file',
+                          'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
+                          NotificationDetails(
+                            android: AndroidNotificationDetails(
+                              'channel id',
+                              'channel NAME',
+                              priority: Priority.high,
+                              importance: Importance.min,
+                              ongoing: true,
+                              //show progress bar
+                              showProgress: true,
+                              progress: progress,
+                              maxProgress: 100,
+                            ),
+                          ),
+                        );
+                        if (progress == 100) {
+                          //dismiss notification when download is complete
+                          notificationPush.cancel(0);
+                          //send notification to user for download complete
+                          notificationPush.show(
+                            0,
+                            'Download complete',
+                            'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
+                            NotificationDetails(
+                              android: AndroidNotificationDetails(
+                                'channel id',
+                                'channel NAME',
+                                priority: Priority.high,
+                                importance: Importance.max,
+                                ongoing: false,
+                                //show progress bar
+                                showProgress: false,
+                                progress: progress,
+                                maxProgress: 100,
+                              ),
+                            ),
+                          );
+                        }
+                      });
+                      //move file to downloads folder
+                    } else {
+                      //if permission is not granted
+                      print('Permission not granted');
                     }
-                    PersistentNavBarNavigator.pushNewScreen(
-                      context,
-                      screen: FilesScreen(
-                        folderName: deliverables
-                                .where((element) =>
-                                    element.booking.id == widget.booking!.id)
-                                .first
-                                .folder ??
-                            '',
-                      ),
-                      withNavBar: true,
-                    );
                   },
                   child: Container(
                     padding: const EdgeInsets.all(10),

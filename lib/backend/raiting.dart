@@ -16,7 +16,7 @@ class BookingReviwsData {
         reviews.add(review);
       }
       return reviews;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -34,7 +34,7 @@ class BookingReviwsData {
       }
       debugPrint(reviews.toString());
       return reviews;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -46,7 +46,7 @@ class BookingReviwsData {
           isauthenticated: true, body: review.toMap());
       debugPrint(response.body);
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }

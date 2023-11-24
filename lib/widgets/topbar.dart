@@ -9,8 +9,7 @@ Widget TopBar({
   return Expanded(
     flex: 1,
     child: Container(
-      height: 20,
-      margin: EdgeInsets.symmetric(
+      margin: const EdgeInsets.symmetric(
         vertical: AlignmentConstants.spaceBetweenCards,
       ),
       // ignore: prefer_const_constructors
