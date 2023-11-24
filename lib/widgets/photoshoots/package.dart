@@ -17,8 +17,8 @@ Widget packageCard({
   return GestureDetector(
     onTap: onPressed,
     child: Container(
-      margin:
-          EdgeInsets.symmetric(vertical: AlignmentConstants.spaceBetweenCards),
+      margin: const EdgeInsets.symmetric(
+          vertical: AlignmentConstants.spaceBetweenCards),
       decoration: BoxDecoration(
           color: ColorConsts.kCardsColor,
           borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius)),
@@ -47,7 +47,7 @@ Widget packageCard({
                   baseColor: Colors.black,
                   highlightColor: Colors.grey,
                   child: const SizedBox(
-                    height: 150,
+                    height: 200,
                     child: Icon(
                       Icons.image,
                       size: 50,

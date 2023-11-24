@@ -1,5 +1,6 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/Shimmer/booking_card.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
@@ -64,6 +65,15 @@ class PhotoshootScreen extends StatelessWidget {
             tabBarProperties: tabBarProperties,
             views: [
               Consumer<BookingP>(builder: (context, BookingP booking, child) {
+                if (booking.isLoading) {
+                  return ListView.builder(
+                    itemCount: 3,
+                    padding: EdgeInsets.zero,
+                    itemBuilder: (context, index) {
+                      return shimmerBookingCard(context);
+                    },
+                  );
+                }
                 return ListView.builder(
                   itemCount: booking.pendingBookings.length + 1,
                   padding: EdgeInsets.zero,
@@ -113,6 +123,15 @@ class PhotoshootScreen extends StatelessWidget {
                 );
               }),
               Consumer<BookingP>(builder: (context, BookingP booking, child) {
+                if (booking.isLoading) {
+                  return ListView.builder(
+                    itemCount: 3,
+                    padding: EdgeInsets.zero,
+                    itemBuilder: (context, index) {
+                      return shimmerBookingCard(context);
+                    },
+                  );
+                }
                 return ListView.builder(
                   itemCount: booking.completedBookings.length + 1,
                   padding: EdgeInsets.zero,
@@ -156,6 +175,15 @@ class PhotoshootScreen extends StatelessWidget {
                 );
               }),
               Consumer<BookingP>(builder: (context, BookingP booking, child) {
+                if (booking.isLoading) {
+                  return ListView.builder(
+                    itemCount: 3,
+                    padding: EdgeInsets.zero,
+                    itemBuilder: (context, index) {
+                      return shimmerBookingCard(context);
+                    },
+                  );
+                }
                 return ListView.builder(
                   padding: EdgeInsets.zero,
                   itemCount: booking.cancelledBookings.length + 1,

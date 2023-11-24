@@ -5,6 +5,7 @@ import 'package:nyoko/models/bookings.dart';
 class BookingP with ChangeNotifier {
   List<BookingModel> _bookings = [];
   BookingModel? booking;
+  bool isLoading = false;
 
   //pending bookings
   List<BookingModel> _pendingBookings = [];
@@ -205,10 +206,11 @@ class BookingP with ChangeNotifier {
 
   //get bookings from backend
   Future<void> getBookingsBe() async {
+    isLoading = true;
     await Bookings().getBookings().then((value) => {
           bookings = value,
         });
-
+    isLoading = false;
     notifyListeners();
   }
 

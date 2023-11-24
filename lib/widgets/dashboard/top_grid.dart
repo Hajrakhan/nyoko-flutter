@@ -13,7 +13,8 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
-Widget topGridDesktop() {
+Widget topGridDesktop(BuildContext context) {
+  Provider.of<PackageProvider>(context, listen: false).getPackages();
   return Container(
     padding: const EdgeInsets.symmetric(
         vertical: AlignmentConstants.spaceBetweenCards),

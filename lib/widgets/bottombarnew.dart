@@ -5,11 +5,11 @@ import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
+import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/screens/explore.dart';
 import 'package:nyoko/screens/homescreen.dart';
-import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/screens/settings/settings.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -46,7 +46,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
     return [
       const DashboardScreen(),
       const PhotoshootScreen(),
-      const PackagesScreen(),
+      const CalanderScreen(),
       NotificationsScreen(),
       SettingsScreen(
           isPhotographer:
@@ -355,7 +355,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgPicture.asset(
-              'assets/icons/packages.svg',
+              'assets/icons/calender.svg',
               height: 26,
               fit: BoxFit.fitWidth,
               allowDrawingOutsideViewBox: true,
@@ -369,7 +369,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
               height: 5,
             ),
             Text(
-              "Packages",
+              "Calender",
               style: TextStyle(
                 color: _selectedIndex == 2
                     ? ColorConsts.kHeadingsAndLogosColor

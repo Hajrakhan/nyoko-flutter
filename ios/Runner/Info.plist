@@ -65,5 +65,7 @@
 	<string>Nyoko will use your location in background</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Nyoko is going to use your location for this action</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Add your photoshoot to calender </string>
 </dict>
 </plist>
