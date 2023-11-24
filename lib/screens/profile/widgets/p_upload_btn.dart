@@ -1,5 +1,6 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -20,23 +21,18 @@ Widget UploadPhotosButton(BuildContext context, Function() onPressedbtn) {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(100),
-                    border: Border.all(
-                        width: 1, color: ColorConsts.kBodyTextColor)),
-                child: const Icon(
-                  Icons.add_rounded,
-                  color: ColorConsts.kBodyTextColor,
-                  size: 30,
-                ),
+              SvgPicture.asset(
+                'assets/icons/add.svg',
+                height: 26,
+                fit: BoxFit.fitWidth,
+                allowDrawingOutsideViewBox: true,
               ),
               const SizedBox(height: 10),
               const Text(
                 'Upload photos',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: ColorConsts.kBodyTextColor,
+                  color: ColorConsts.kHeadingsAndLogosColor,
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   fontFamily: kFontFamily,

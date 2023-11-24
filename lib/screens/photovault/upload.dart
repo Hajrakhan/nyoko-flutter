@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/screens/profile/widgets/p_add_btn.dart';
@@ -27,7 +29,9 @@ class UploadManagerScreen extends StatefulWidget {
 class _UploadManagerScreenState extends State<UploadManagerScreen>
     with SingleTickerProviderStateMixin {
   TabController? _tabController;
-
+  bool? viewOnePhoto;
+  XFile? file;
+  bool? blur = false;
   @override
   void initState() {
     super.initState();
@@ -79,7 +83,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
 
   Widget _buildPhotosToUploadTab(FileUploadProvider uploadProvider) {
     return SingleChildScrollView(
-      child: Column(
+      child: Stack(
         children: [
           GridView.builder(
             shrinkWrap: true,
@@ -92,7 +96,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                         .length +
                     1
                 : 1,
-            padding: EdgeInsets.only(top: 33),
+            padding: const EdgeInsets.only(top: 33),
             gridDelegate: //auto increase the main axis count
                 const SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: 300,
@@ -116,7 +120,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                                     {
                                       //add the files to the job
                                       uploadProvider.addFilesToJob(
-                                          widget.bookingId, value)
+                                          widget.bookingId, value),
                                     }
                                   else
                                     {
@@ -138,14 +142,13 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
 
               // Display the first list
               return UploadManagerPhotoElement(
-                url: uploadProvider.jobs
-                    .firstWhere(
-                        (element) => element.bookingId == widget.bookingId)
-                    .pendingFiles[index - 1]
-                    .path,
-                loading: true,
-                onTap: () {},
-              );
+                  url: uploadProvider.jobs
+                      .firstWhere(
+                          (element) => element.bookingId == widget.bookingId)
+                      .pendingFiles[index - 1]
+                      .path,
+                  loading: true,
+                  files: []);
             },
           ),
         ],
@@ -220,7 +223,10 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                       .uploadedFiles[index - 1]
                       .path,
                   loading: false,
-                  onTap: () {});
+                  files: uploadProvider.jobs
+                      .firstWhere(
+                          (element) => element.bookingId == widget.bookingId)
+                      .uploadedFiles);
             },
           ),
         ],
@@ -228,11 +234,161 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
     );
   }
 
-  Widget viewPhoto() {
-    return Container(
-      width: 100,
-      height: 100,
-      color: Colors.amber,
+  Widget UploadManagerPhotoElement(
+      {String? url, bool? loading, List<XFile>? files, XFile? file}) {
+    return GestureDetector(
+      onTap: () {
+        if (loading == false) {
+          showDialog(
+              barrierColor: Colors.black.withOpacity(0.6),
+              context: context,
+              builder: (context) {
+                int? _currentIndex = 0;
+
+                return StatefulBuilder(builder: (context, setState) {
+                  return Stack(
+                    children: [
+                      AlertDialog(
+                        insetPadding: const EdgeInsets.only(
+                            left: 21, right: 21, bottom: 120, top: 25),
+                        contentPadding: const EdgeInsets.all(0),
+                        content: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Positioned(
+                              child: Image.file(
+                                File(files![_currentIndex!].path),
+                                fit: BoxFit.fill,
+                                height: 350,
+                                width: MediaQuery.of(context).size.width * 0.95,
+                              ),
+                            ),
+                            // Positioned(
+                            //   top: 10,
+                            //   right: 10,
+                            //   child: IconButton(
+                            //     icon: Icon(
+                            //       Icons.close,
+                            //       color: Colors.white,
+                            //     ),
+                            //     onPressed: () {
+                            //       setState(() {
+                            //         Navigator.pop(context);
+                            //       });
+                            //     },
+                            //   ),
+                            // ),
+                            Positioned(
+                              left: 0,
+                              child: IconButton(
+                                icon: const Icon(
+                                  Icons.arrow_back_ios,
+                                  size: 20,
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    _currentIndex =
+                                        ((_currentIndex! - 1) % files.length);
+                                  });
+                                },
+                              ),
+                            ),
+                            Positioned(
+                              right: 0,
+                              child: IconButton(
+                                icon: const Icon(
+                                  Icons.arrow_forward_ios,
+                                  size: 20,
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    _currentIndex =
+                                        ((_currentIndex! + 1) % files!.length);
+                                  });
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                });
+              });
+        }
+      },
+      child: Stack(
+        children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            child: ImageFiltered(
+              imageFilter: loading == true
+                  ? ImageFilter.blur(sigmaX: 5.0, sigmaY: 5.0)
+                  : ImageFilter.blur(sigmaX: 0.0, sigmaY: 0.0),
+              child: Container(
+                decoration: BoxDecoration(color: Colors.white.withOpacity(0.0)),
+                child: Image.file(
+                  File(url!),
+                  fit: BoxFit.fill,
+                  height: 164,
+                ),
+              ),
+            ),
+          ),
+          loading == true
+              ? Positioned(
+                  left: 9,
+                  right: 9,
+                  bottom: 10,
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: ColorConsts.kBackgroundColor,
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 5,
+                    ),
+                  ),
+                )
+              : const SizedBox(),
+          loading == true
+              ? Positioned(
+                  left: 9,
+                  right: 9,
+                  bottom: 27,
+                  child: Container(
+                    child: const Text(
+                      '533kb/2mb',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: 10,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w600,
+                          color: ColorConsts.kBackgroundColor),
+                    ),
+                  ),
+                )
+              : const SizedBox(),
+          loading == true
+              ? Positioned(
+                  left: 9,
+                  right: 80,
+                  bottom: 10,
+                  child: Container(
+                    decoration: BoxDecoration(
+                        color: ColorConsts.kBodyTextColor,
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius),
+                        border: Border.all(color: ColorConsts.kBodyTextColor)),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 4,
+                    ),
+                  ))
+              : const SizedBox()
+        ],
+      ),
     );
   }
 }

@@ -1282,35 +1282,26 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           return Shimmer.fromColors(
             baseColor: Colors.grey.withOpacity(0.5),
             highlightColor: Colors.grey.withOpacity(0.3),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  margin: const EdgeInsets.only(right: 10),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: ColorConsts.kCardsColor,
-                  ),
-                  child: const Column(
-                    children: [
-                      Icon(Icons.upload_file,
-                          color: ColorConsts.kHeadingsAndLogosColor, size: 30),
-                      SizedBox(height: 10),
-                      Text('Upload Photos',
-                          style: TextStyle(
-                            fontFamily: kFontFamily,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          )),
-                    ],
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.download,
+            child: Container(
+              width: MediaQuery.of(context).size.width,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: ColorConsts.kCardsColor,
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.upload_file,
                       color: ColorConsts.kHeadingsAndLogosColor, size: 30),
-                  onPressed: () {},
-                ),
-              ],
+                  SizedBox(height: 10),
+                  Text('Upload Photos',
+                      style: TextStyle(
+                        fontFamily: kFontFamily,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      )),
+                ],
+              ),
             ),
           );
         }
