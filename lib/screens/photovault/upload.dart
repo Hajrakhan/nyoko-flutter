@@ -223,6 +223,10 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                       .uploadedFiles[index - 1]
                       .path,
                   loading: false,
+                  file: uploadProvider.jobs
+                      .firstWhere(
+                          (element) => element.bookingId == widget.bookingId)
+                      .uploadedFiles[index - 1],
                   files: uploadProvider.jobs
                       .firstWhere(
                           (element) => element.bookingId == widget.bookingId)
@@ -243,74 +247,78 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
               barrierColor: Colors.black.withOpacity(0.6),
               context: context,
               builder: (context) {
-                int? _currentIndex = 0;
-
+                int? _currentIndex =
+                    files!.indexWhere((element) => element.name == file!.name);
                 return StatefulBuilder(builder: (context, setState) {
                   return Stack(
                     children: [
-                      AlertDialog(
-                        insetPadding: const EdgeInsets.only(
-                            left: 21, right: 21, bottom: 120, top: 25),
-                        contentPadding: const EdgeInsets.all(0),
-                        content: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            Positioned(
-                              child: Image.file(
-                                File(files![_currentIndex!].path),
-                                fit: BoxFit.fill,
-                                height: 350,
-                                width: MediaQuery.of(context).size.width * 0.95,
-                              ),
-                            ),
-                            // Positioned(
-                            //   top: 10,
-                            //   right: 10,
-                            //   child: IconButton(
-                            //     icon: Icon(
-                            //       Icons.close,
-                            //       color: Colors.white,
-                            //     ),
-                            //     onPressed: () {
-                            //       setState(() {
-                            //         Navigator.pop(context);
-                            //       });
-                            //     },
-                            //   ),
-                            // ),
-                            Positioned(
-                              left: 0,
-                              child: IconButton(
-                                icon: const Icon(
-                                  Icons.arrow_back_ios,
-                                  size: 20,
-                                  color: ColorConsts.kHeadingsAndLogosColor,
+                      BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 5.0, sigmaY: 5.0),
+                        child: AlertDialog(
+                          insetPadding: const EdgeInsets.only(
+                              left: 21, right: 21, bottom: 120, top: 25),
+                          contentPadding: const EdgeInsets.all(0),
+                          content: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Positioned(
+                                child: Image.file(
+                                  File(files![_currentIndex!].path),
+                                  fit: BoxFit.fill,
+                                  height: 350,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.95,
                                 ),
-                                onPressed: () {
-                                  setState(() {
-                                    _currentIndex =
-                                        ((_currentIndex! - 1) % files.length);
-                                  });
-                                },
                               ),
-                            ),
-                            Positioned(
-                              right: 0,
-                              child: IconButton(
-                                icon: const Icon(
-                                  Icons.arrow_forward_ios,
-                                  size: 20,
-                                  color: ColorConsts.kHeadingsAndLogosColor,
+                              // Positioned(
+                              //   top: 10,
+                              //   right: 10,
+                              //   child: IconButton(
+                              //     icon: Icon(
+                              //       Icons.close,
+                              //       color: Colors.white,
+                              //     ),
+                              //     onPressed: () {
+                              //       setState(() {
+                              //         Navigator.pop(context);
+                              //       });
+                              //     },
+                              //   ),
+                              // ),
+                              Positioned(
+                                left: 0,
+                                child: IconButton(
+                                  icon: const Icon(
+                                    Icons.arrow_back_ios,
+                                    size: 20,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _currentIndex =
+                                          ((_currentIndex! - 1) % files.length);
+                                    });
+                                  },
                                 ),
-                                onPressed: () {
-                                  setState(() {
-                                    _currentIndex =
-                                        ((_currentIndex! + 1) % files!.length);
-                                  });
-                                },
                               ),
-                            ),
-                          ],
+                              Positioned(
+                                right: 0,
+                                child: IconButton(
+                                  icon: const Icon(
+                                    Icons.arrow_forward_ios,
+                                    size: 20,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _currentIndex = ((_currentIndex! + 1) %
+                                          files!.length);
+                                    });
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ],

@@ -1,3 +1,7 @@
+import 'dart:io';
+import 'dart:ui';
+
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -41,6 +45,7 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: value.getPortfolio.length + 1,
+                padding: EdgeInsets.only(top: 10),
                 gridDelegate: //auto increase the main axis count
                     const SliverGridDelegateWithMaxCrossAxisExtent(
                   maxCrossAxisExtent: 300,
@@ -110,51 +115,91 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                   return GestureDetector(
                     onTap: () {
                       //show image in full screen using hero animation in a dialog
+
                       showDialog(
+                          barrierColor: Colors.black.withOpacity(0.6),
                           context: context,
-                          barrierColor: Colors.black54,
-                          builder: (BuildContext context) {
-                            return Dialog(
-                              elevation: 50,
-                              backgroundColor: Colors.transparent,
-                              child: Stack(
+                          builder: (context) {
+                            int? _currentIndex = value.getPortfolio.indexWhere(
+                                (element) =>
+                                    element.id ==
+                                    value.getPortfolio[index - 1].id);
+
+                            return StatefulBuilder(
+                                builder: (context, setState) {
+                              return Stack(
                                 children: [
-                                  CarouselSlider(
-                                    options: CarouselOptions(
-                                      animateToClosest: false,
-                                      viewportFraction: 1.0,
-                                      autoPlay: false,
-                                      enlargeCenterPage: true,
-                                      scrollDirection: Axis.horizontal,
-                                    ),
-                                    items: value.getPortfolio
-                                        .map((e) => Hero(
-                                              tag: e.id.toString(),
-                                              child: Image.network(
-                                                value.getPortfolio[index - 1]
-                                                    .file,
-                                                fit: BoxFit.cover,
+                                  BackdropFilter(
+                                    filter: ImageFilter.blur(
+                                        sigmaX: 5.0, sigmaY: 5.0),
+                                    child: AlertDialog(
+                                      insetPadding: const EdgeInsets.only(
+                                          left: 21,
+                                          right: 21,
+                                          bottom: 120,
+                                          top: 10),
+                                      contentPadding: const EdgeInsets.all(0),
+                                      content: Stack(
+                                        alignment: Alignment.center,
+                                        children: [
+                                          Positioned(
+                                            child: CachedNetworkImage(
+                                              imageUrl: value
+                                                  .getPortfolio![_currentIndex!]
+                                                  .file,
+                                              fit: BoxFit.fill,
+                                              height: 400,
+                                              width: MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.95,
+                                            ),
+                                          ),
+                                          Positioned(
+                                            left: 0,
+                                            child: IconButton(
+                                              icon: const Icon(
+                                                Icons.arrow_back_ios,
+                                                size: 20,
+                                                color: ColorConsts
+                                                    .kHeadingsAndLogosColor,
                                               ),
-                                            ))
-                                        .toList(),
-                                  ),
-                                  Positioned(
-                                    top: 2,
-                                    right: 10,
-                                    // bottom: 10,
-                                    child: IconButton(
-                                      onPressed: () {
-                                        Navigator.pop(context);
-                                      },
-                                      icon: const Icon(
-                                        Icons.close,
-                                        color: ColorConsts.kTextColor,
+                                              onPressed: () {
+                                                setState(() {
+                                                  _currentIndex =
+                                                      ((_currentIndex! - 1) %
+                                                          value.getPortfolio
+                                                              .length);
+                                                });
+                                              },
+                                            ),
+                                          ),
+                                          Positioned(
+                                            right: 0,
+                                            child: IconButton(
+                                              icon: const Icon(
+                                                Icons.arrow_forward_ios,
+                                                size: 20,
+                                                color: ColorConsts
+                                                    .kHeadingsAndLogosColor,
+                                              ),
+                                              onPressed: () {
+                                                setState(() {
+                                                  _currentIndex =
+                                                      ((_currentIndex! + 1) %
+                                                          value.getPortfolio
+                                                              .length);
+                                                });
+                                              },
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),
                                 ],
-                              ),
-                            );
+                              );
+                            });
                           });
                     },
                     child: PortfolioElement(
