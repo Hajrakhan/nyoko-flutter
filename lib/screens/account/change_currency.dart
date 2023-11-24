@@ -8,6 +8,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class ChangeCurrency extends StatefulWidget {
@@ -22,6 +23,9 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
   String? selectedValue = "USD";
   final _dropdownFormKey = GlobalKey<FormState>();
   final bool _isLoading = false;
+  String? error;
+  bool? isError;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -57,6 +61,15 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
               Column(
                 children: [
                   const SizedBox(height: 40),
+                  error != null
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: error!,
+                            type: isError == true ? 'error' : 'success',
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                   Consumer<ProfileP>(
                     builder: (context, ProfileP profileP, child) {
                       return FutureBuilder(
@@ -134,15 +147,19 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                               Provider.of<ProfileP>(context, listen: false)
                                   .updateCurrency(selectedValue!)
                                   .then((value) {
-                                if (value == 200) {
-                                  Provider.of<PackageProvider>(context,
-                                          listen: false)
-                                      .setcurrentCurrency(selectedValue!);
-                                  EasyLoading.showSuccess('Currency Updated');
-                                } else {
-                                  EasyLoading.showError('Something went wrong');
-                                }
                                 EasyLoading.dismiss();
+
+                                if (value == 200) {
+                                  setState(() {
+                                    isError = false;
+                                    error = 'Currency Updated Successfully';
+                                  });
+                                } else {
+                                  setState(() {
+                                    isError = false;
+                                    error = 'Something went wrong';
+                                  });
+                                }
                               });
                             }
                           }),

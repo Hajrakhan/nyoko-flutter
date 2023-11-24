@@ -21,6 +21,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/photovault/files.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -48,10 +49,11 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   final TextEditingController _reviewController = TextEditingController();
   //form key for review form
   //local copy the page data that can be updated
-  late BookingModel? pageData;
+  BookingModel? pageData;
 
   int ratingSelected = 0;
-
+  String? error;
+  bool? isError;
   //list of action guides for user side status
   List actionGuidesUser = [
     {
@@ -228,10 +230,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     super.initState();
 
     if (widget.booking == null) {
+      EasyLoading.show(status: 'Loading...');
+
       _fetchBookingData(widget.bookingId);
-      if (pageData == null) {
-        EasyLoading.show(status: 'Loading...');
-      }
+      if (pageData == null) {}
     } else {
       pageData = widget.booking!;
     }
@@ -301,6 +303,15 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      error != null
+                          ? Container(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: InfoWidget(
+                                content: error!,
+                                type: isError == true ? 'error' : 'success',
+                              ),
+                            )
+                          : const SizedBox.shrink(),
                       //booking details card
                       bookingCard(
                         averageRating,
@@ -562,9 +573,12 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                                               {
                                                                 EasyLoading
                                                                     .dismiss(),
-                                                                EasyLoading
-                                                                    .showError(
-                                                                        'Failed to update status. Upload your deliverables first')
+                                                                setState(() {
+                                                                  isError =
+                                                                      true;
+                                                                  error =
+                                                                      'Please upload images before marking the job as done';
+                                                                })
                                                               }
                                                             else
                                                               {
@@ -1276,35 +1290,26 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           return Shimmer.fromColors(
             baseColor: Colors.grey.withOpacity(0.5),
             highlightColor: Colors.grey.withOpacity(0.3),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  margin: const EdgeInsets.only(right: 10),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: ColorConsts.kCardsColor,
-                  ),
-                  child: const Column(
-                    children: [
-                      Icon(Icons.upload_file,
-                          color: ColorConsts.kHeadingsAndLogosColor, size: 30),
-                      SizedBox(height: 10),
-                      Text('Upload Photos',
-                          style: TextStyle(
-                            fontFamily: kFontFamily,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          )),
-                    ],
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.download,
+            child: Container(
+              width: MediaQuery.of(context).size.width,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: ColorConsts.kCardsColor,
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.upload_file,
                       color: ColorConsts.kHeadingsAndLogosColor, size: 30),
-                  onPressed: () {},
-                ),
-              ],
+                  SizedBox(height: 10),
+                  Text('Upload Photos',
+                      style: TextStyle(
+                        fontFamily: kFontFamily,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      )),
+                ],
+              ),
             ),
           );
         }

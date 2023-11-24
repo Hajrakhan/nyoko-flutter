@@ -17,6 +17,7 @@ import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -36,7 +37,8 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
   bool isPhotographer = false;
   var is_loading = false;
   final _formKey = GlobalKey<FormState>();
-
+  String? error;
+  bool? isError;
   @override
   void dispose() {
     _fnameController.dispose();
@@ -81,6 +83,15 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                 key: _formKey,
                 child: Column(
                   children: [
+                    error != null
+                        ? Container(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: InfoWidget(
+                              content: error!,
+                              type: isError == true ? 'error' : 'success',
+                            ),
+                          )
+                        : const SizedBox.shrink(),
                     inputFeildCommon(
                         hintText: 'First Name',
                         controller: _fnameController,
@@ -132,80 +143,78 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                             : submitBtnCommon(
                                 text: 'Submit',
                                 onPressed: () {
-                                  // EasyLoading.show(status: 'Submitting...');
-                                  // if (_fnameController.text.isEmpty ||
-                                  //     _lnameController.text.isEmpty ||
-                                  //     _questionController.text.isEmpty ||
-                                  //     _detailsController.text.isEmpty) {
-                                  //   ScaffoldMessenger.of(context)
-                                  //       .showSnackBar(
-                                  //     const SnackBar(
-                                  //       backgroundColor:ColorConsts.kHeadingsAndLogosColor,
-                                  //       content: Text(
-                                  //           'Please fill all the fields',
-                                  //           style: TextStyle(
-                                  //               color:Colors.black)),
-                                  //     ),
-                                  //   );
-                                  // } else {
-                                  if (_formKey.currentState!.validate()) {
-                                    FeedbackModel feedbackModel = FeedbackModel(
-                                      name:
-                                          '${_fnameController.text} ${_lnameController.text}',
-                                      subject: _questionController.text,
-                                      message: _detailsController.text,
-                                      email: 'test@gmail.com',
-                                    );
-                                    Provider.of<Common_P>(context,
-                                            listen: false)
-                                        .sendFeedback(feedbackModel)
-                                        .then((value) => {
-                                              if (value == 201)
-                                                {
-                                                  EasyLoading.dismiss(),
-                                                  Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder:
-                                                              (context) =>
-                                                                  MessageScreen(
-                                                                    args:
-                                                                        ScreenArguments(
-                                                                      title:
-                                                                          'Thank you',
-                                                                      message:
-                                                                          'Your message has been sent successfully our team will review it and get back to you as soon as possible',
-                                                                      button:
-                                                                          'Back',
-                                                                      route: SettingsScreen(
-                                                                          isPhotographer: Provider.of<ProfileP>(context)
-                                                                              .isVerifiedPhotographer(),
-                                                                          isAbleToRequest: Provider.of<ProfileP>(context)
-                                                                              .ableToRequest,
-                                                                          isLogedIn:
-                                                                              Provider.of<Authentication>(context).isAuth),
-                                                                    ),
-                                                                  )))
-                                                }
-                                              else
-                                                {
-                                                  EasyLoading.dismiss(),
-                                                  ScaffoldMessenger.of(context)
-                                                      .showSnackBar(
-                                                    SnackBar(
-                                                      backgroundColor: ColorConsts
-                                                          .kHeadingsAndLogosColor,
-                                                      content: Text(
-                                                          'Something went wrong please try again $value',
-                                                          style:
-                                                              const TextStyle(
-                                                                  color: Colors
-                                                                      .black)),
-                                                    ),
-                                                  )
-                                                }
-                                            });
-                                    // }
+                                  if (_fnameController.text.isEmpty ||
+                                      _lnameController.text.isEmpty ||
+                                      _questionController.text.isEmpty ||
+                                      _detailsController.text.isEmpty) {
+                                    setState(() {
+                                      isError = true;
+                                      error =
+                                          'Please fill out all required fields';
+                                    });
+                                  } else {
+                                    EasyLoading.show(status: 'Submitting...');
+
+                                    if (_formKey.currentState!.validate()) {
+                                      FeedbackModel feedbackModel =
+                                          FeedbackModel(
+                                        name:
+                                            '${_fnameController.text} ${_lnameController.text}',
+                                        subject: _questionController.text,
+                                        message: _detailsController.text,
+                                        email: 'test@gmail.com',
+                                      );
+                                      Provider.of<Common_P>(context,
+                                              listen: false)
+                                          .sendFeedback(feedbackModel)
+                                          .then((value) => {
+                                                if (value == 201)
+                                                  {
+                                                    EasyLoading.dismiss(),
+                                                    Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                            builder: (context) =>
+                                                                MessageScreen(
+                                                                  args:
+                                                                      ScreenArguments(
+                                                                    title:
+                                                                        'Thank you',
+                                                                    message:
+                                                                        'Your message has been sent successfully our team will review it and get back to you as soon as possible',
+                                                                    button:
+                                                                        'Back',
+                                                                    route: SettingsScreen(
+                                                                        isPhotographer:
+                                                                            Provider.of<ProfileP>(context)
+                                                                                .isVerifiedPhotographer(),
+                                                                        isAbleToRequest:
+                                                                            Provider.of<ProfileP>(context)
+                                                                                .ableToRequest,
+                                                                        isLogedIn:
+                                                                            Provider.of<Authentication>(context).isAuth),
+                                                                  ),
+                                                                )))
+                                                  }
+                                                else
+                                                  {
+                                                    EasyLoading.dismiss(),
+                                                    ScaffoldMessenger.of(
+                                                            context)
+                                                        .showSnackBar(
+                                                      const SnackBar(
+                                                        backgroundColor: ColorConsts
+                                                            .kHeadingsAndLogosColor,
+                                                        content: Text(
+                                                            'Something went wrong',
+                                                            style: TextStyle(
+                                                                color: Colors
+                                                                    .black)),
+                                                      ),
+                                                    )
+                                                  }
+                                              });
+                                    }
                                   }
                                 }),
                       ],

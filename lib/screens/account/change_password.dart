@@ -8,6 +8,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class ChangePassword extends StatefulWidget {
@@ -26,6 +27,8 @@ class _ChangePasswordState extends State<ChangePassword> {
   int currentIndex = 0;
   bool showPassword = false;
   bool isLoading = false;
+  String? error;
+  bool? isError;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -49,6 +52,15 @@ class _ChangePasswordState extends State<ChangePassword> {
                   const SizedBox(
                     height: 40,
                   ),
+                  error != null
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: error!,
+                            type: isError == true ? 'error' : 'success',
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                   inputFeildSettings(
                       hintText: 'Old Password',
                       controller: _oldPasswordController,
@@ -101,61 +113,64 @@ class _ChangePasswordState extends State<ChangePassword> {
                           : submitBtnCommon(
                               text: 'Submit',
                               onPressed: () {
-                                if (_newPasswordController.text !=
-                                    _confirmPasswordController.text) {
-                                  ScaffoldMessenger.of(context)
-                                      .showSnackBar(const SnackBar(
-                                    content: Text(
-                                        'New password and confirm password does not match'),
-                                  ));
-                                  return;
-                                }
-                                if (_newPasswordController.text.length < 6) {
-                                  ScaffoldMessenger.of(context)
-                                      .showSnackBar(const SnackBar(
-                                    content: Text(
-                                        'Password must be at least 6 characters'),
-                                  ));
-                                  return;
-                                }
-
-                                UpdatePasswordModel updatePasswordModel =
-                                    UpdatePasswordModel(
-                                        currentPassword:
-                                            _oldPasswordController.text,
-                                        newPassword:
-                                            _newPasswordController.text,
-                                        reNewPassword:
-                                            _confirmPasswordController.text);
-                                EasyLoading.show(
-                                    status: 'Changing Password...');
-                                Provider.of<ProfileP>(context, listen: false)
-                                    .setPassword(updatePasswordModel)
-                                    .then((value) {
-                                  if (value == 204) {
-                                    EasyLoading.dismiss();
-                                    EasyLoading.showSuccess(
-                                        'Password changed successfully');
-                                    ScaffoldMessenger.of(context)
-                                        .showSnackBar(const SnackBar(
-                                      backgroundColor: Colors.green,
-                                      content: Text(
-                                          'Password changed successfully',
-                                          style:
-                                              TextStyle(color: Colors.white)),
-                                    ));
-                                    Navigator.of(context).pop();
+                                error = null;
+                                if (_newPasswordController.text.isNotEmpty &&
+                                    _confirmPasswordController
+                                        .text.isNotEmpty) {
+                                  if (_newPasswordController.text !=
+                                      _confirmPasswordController.text) {
+                                    setState(() {
+                                      error = 'Passwords do not match';
+                                      isError = true;
+                                    });
+                                  } else if (_newPasswordController
+                                          .text.length <
+                                      6) {
+                                    setState(() {
+                                      error =
+                                          'Password must be at least 6 characters';
+                                      isError = true;
+                                    });
                                   } else {
-                                    EasyLoading.dismiss();
-                                    EasyLoading.showError(
-                                        'Something went wrong, please try again');
-                                    ScaffoldMessenger.of(context)
-                                        .showSnackBar(const SnackBar(
-                                      content: Text(
-                                          'Something went wrong, please try again'),
-                                    ));
+                                    UpdatePasswordModel updatePasswordModel =
+                                        UpdatePasswordModel(
+                                            currentPassword:
+                                                _oldPasswordController.text,
+                                            newPassword:
+                                                _newPasswordController.text,
+                                            reNewPassword:
+                                                _confirmPasswordController
+                                                    .text);
+                                    EasyLoading.show(
+                                        status: 'Changing Password...');
+                                    Provider.of<ProfileP>(context,
+                                            listen: false)
+                                        .setPassword(updatePasswordModel)
+                                        .then((value) {
+                                      if (value == 204) {
+                                        EasyLoading.dismiss();
+                                        setState(() {
+                                          isError = false;
+
+                                          error =
+                                              'Password updated successfully';
+                                        });
+                                      } else {
+                                        EasyLoading.dismiss();
+                                        setState(() {
+                                          error =
+                                              'Something went wrong, please try again';
+                                          isError = true;
+                                        });
+                                      }
+                                    });
                                   }
-                                });
+                                } else {
+                                  setState(() {
+                                    error = 'Please fill all the fields';
+                                    isError = true;
+                                  });
+                                }
                               }),
                     ],
                   )

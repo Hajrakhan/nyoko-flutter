@@ -7,6 +7,7 @@ import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class ChangeEmail extends StatefulWidget {
@@ -23,6 +24,9 @@ class _ChangeEmailState extends State<ChangeEmail> {
   final TextEditingController _repatEmailController = TextEditingController();
   int currentIndex = 0;
   bool showPassword = false;
+  String? error;
+  bool? isError;
+
   @override
   Widget build(BuildContext context) {
     bool isPhotographer =
@@ -51,8 +55,17 @@ class _ChangeEmailState extends State<ChangeEmail> {
                 children: [
                   // ignore: prefer_const_constructors
                   SizedBox(
-                    height: 40,
+                    height: 30,
                   ),
+                  error != null
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: error!,
+                            type: isError == true ? 'error' : 'success',
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                   inputFeildSettings(
                       hintText: 'Current Password',
                       controller: _emailController,
@@ -100,6 +113,7 @@ class _ChangeEmailState extends State<ChangeEmail> {
                       submitBtnCommon(
                           text: 'Submit',
                           onPressed: () {
+                            error = null;
                             if (_emailController.text.isNotEmpty &&
                                 _newEmailController.text.isNotEmpty &&
                                 _repatEmailController.text.isNotEmpty) {
@@ -115,92 +129,34 @@ class _ChangeEmailState extends State<ChangeEmail> {
                                     .then((value) {
                                   if (value == 204) {
                                     EasyLoading.dismiss();
-                                    showGeneralDialog(
-                                        context: context,
-                                        pageBuilder: (context, animation,
-                                            secondaryAnimation) {
-                                          return AlertDialog(
-                                            backgroundColor:
-                                                ColorConsts.kCardsColor,
-                                            elevation: 20,
-                                            title: const Text('Sucess'),
-                                            content: const Text(
-                                                'Email updated successfully.'),
-                                            actions: [
-                                              TextButton(
-                                                  onPressed: () {
-                                                    Navigator.of(context).pop();
-                                                  },
-                                                  child: const Text('Ok'))
-                                            ],
-                                          );
-                                        });
+                                    setState(() {
+                                      isError = false;
+
+                                      error = 'Email updated successfully';
+                                    });
                                   } else {
                                     EasyLoading.dismiss();
-                                    showGeneralDialog(
-                                        context: context,
-                                        pageBuilder: (context, animation,
-                                            secondaryAnimation) {
-                                          return AlertDialog(
-                                            backgroundColor:
-                                                ColorConsts.kCardsColor,
-                                            elevation: 20,
-                                            title: const Text('Error'),
-                                            content: const Text(
-                                                'Error changing email.'),
-                                            actions: [
-                                              TextButton(
-                                                  onPressed: () {
-                                                    Navigator.of(context).pop();
-                                                  },
-                                                  child: const Text('Ok'))
-                                            ],
-                                          );
-                                        });
+                                    setState(() {
+                                      error = 'Error updating email';
+                                      isError = true;
+                                    });
                                   }
                                 });
                               } else {
                                 isLoading = false;
-                                showGeneralDialog(
-                                    context: context,
-                                    pageBuilder: (context, animation,
-                                        secondaryAnimation) {
-                                      return AlertDialog(
-                                        backgroundColor:
-                                            ColorConsts.kCardsColor,
-                                        elevation: 20,
-                                        title: const Text('Error'),
-                                        content: const Text(
-                                            'Please enter same email in both fields'),
-                                        actions: [
-                                          TextButton(
-                                              onPressed: () {
-                                                Navigator.of(context).pop();
-                                              },
-                                              child: const Text('Ok'))
-                                        ],
-                                      );
-                                    });
+
+                                setState(() {
+                                  error =
+                                      'Please enter same email in both fields';
+                                  isError = true;
+                                });
                               }
                             } else {
                               isLoading = false;
-                              showGeneralDialog(
-                                  context: context,
-                                  pageBuilder:
-                                      (context, animation, secondaryAnimation) {
-                                    return AlertDialog(
-                                      title: const Text('Error'),
-                                      content: const Text(
-                                          'Please fill all the fields'),
-                                      actions: [
-                                        TextButton(
-                                            onPressed: () {
-                                              Navigator.of(context).pop();
-                                            },
-                                            child: const Text('Ok'))
-                                      ],
-                                    );
-                                  });
+                              setState(() {
+                                error = 'Please fill all the fields';
+                                isError = true;
+                              });
                             }
                           }),
                     ],

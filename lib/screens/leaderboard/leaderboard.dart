@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/leaderboard.dart';
 import 'package:provider/provider.dart';
@@ -116,6 +117,43 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                               ),
                             ),
                           ),
+
+                        )
+                      : ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: leaderboard.leaderboard.data.length,
+                          itemBuilder: (context, index) {
+                            return Container(
+                                margin:
+                                    const EdgeInsets.only(bottom: 8, right: 5),
+                                // padding: const EdgeInsets.symmetric(
+                                //     horizontal: 15, vertical: 8),
+                                padding:
+                                    const EdgeInsets.only(top: 8, bottom: 8),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(
+                                      AlignmentConstants.borderRadius),
+                                  color: index == 0
+                                      ? ColorConsts.kAcceptButtonColor
+                                          .withOpacity(0.22)
+                                      : index == 1
+                                          ? ColorConsts.kPendingButtonColor
+                                              .withOpacity(0.22)
+                                          : index == 2
+                                              ? ColorConsts.kExtraColor
+                                                  .withOpacity(0.22)
+                                              : Colors.transparent,
+                                  border: Border.all(
+                                      color: index == 0
+                                          ? ColorConsts.kAcceptButtonColor
+                                          : index == 1
+                                              ? ColorConsts.kPendingButtonColor
+                                              : index == 2
+                                                  ? ColorConsts.kExtraColor
+                                                  : ColorConsts.kBodyTextColor,
+                                      width: 1),
+
                           Expanded(
                             flex: 2,
                             child: Text(
@@ -154,6 +192,7 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                                 style: TextStyle(
                                   color: ColorConsts.kBodyTextColor,
                                   fontWeight: FontWeight.bold,
+
                                 ),
                               ),
                             ),
@@ -223,13 +262,21 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                                           ),
                                         ),
                                       ),
-                                      Expanded(
-                                        flex: 1,
+
+                                    ),
+                                    Expanded(
+                                      flex: 1,
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 8),
+
                                         child: Text(
                                           //currency
                                           textAlign: TextAlign.end,
 
-                                          '${leaderboard.leaderboard?.currency} ${leaderboard.leaderboard?.data[index].amount.toStringAsFixed(0)}',
+
+                                          '${leaderboard.leaderboard.currency} ${leaderboard.leaderboard.data[index].amount.toStringAsFixed(0)}',
+
                                           style: const TextStyle(
                                             color: ColorConsts
                                                 .kHeadingsAndLogosColor,

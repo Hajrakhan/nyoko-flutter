@@ -15,6 +15,7 @@ import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -30,6 +31,8 @@ class _InviteScreenState extends State<InviteScreen> {
   final TextEditingController _emailController = TextEditingController();
   bool isPhotographer = false;
   bool isLoading = false;
+  String? error;
+  bool? isError;
   @override
   void dispose() {
     _emailController.dispose();
@@ -61,6 +64,15 @@ class _InviteScreenState extends State<InviteScreen> {
               const SizedBox(height: 30),
               Column(
                 children: [
+                  error != null
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: error!,
+                            type: isError == true ? 'error' : 'success',
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                   inputFeildCommon(
                       hintText: 'Email Address',
                       controller: _emailController,
@@ -80,9 +92,9 @@ class _InviteScreenState extends State<InviteScreen> {
                           : submitBtnCommon(
                               text: 'Submit',
                               onPressed: () {
-                                EasyLoading.show(status: 'Inviting...');
-                                isLoading = true;
                                 if (_emailController.text.isNotEmpty) {
+                                  EasyLoading.show(status: 'Inviting...');
+
                                   Provider.of<Common_P>(context, listen: false)
                                       .sendInvite(InviteModel(
                                           email: _emailController.text))
@@ -136,6 +148,12 @@ class _InviteScreenState extends State<InviteScreen> {
                                                             )))
                                               }
                                           });
+                                } else {
+                                  setState(() {
+                                    isError = true;
+                                    error =
+                                        'Please fill out all required fields';
+                                  });
                                 }
                               }),
                     ],
