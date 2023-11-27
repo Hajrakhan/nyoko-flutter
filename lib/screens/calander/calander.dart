@@ -28,6 +28,11 @@ class _CalanderScreenState extends State<CalanderScreen> {
   @override
   void didChangeDependencies() {
     //reset all the settings
+    setState(() {
+      _date = DateTime.now();
+      _rangeStart = DateTime.now();
+      _rangeEnd = DateTime.now();
+    });
     super.didChangeDependencies();
   }
 
@@ -318,16 +323,27 @@ class _CalanderScreenState extends State<CalanderScreen> {
                   builder: (context, BookingP bookingP, child) {
                     List<BookingModel> bookings = bookingP.pendingBookings;
 
-                    //get the bookings between the selected dates
-                    bookings = bookings.where((booking) {
-                      return booking.startDate.isAfter(_rangeStart.subtract(
-                            const Duration(days: 1),
-                          )) &&
-                          booking.startDate.isBefore(_rangeEnd.add(
-                            const Duration(days: 1),
-                          ));
-                    }).toList();
-
+                    //if current day is selected show all the bookings
+                    if (_rangeStart.day == _rangeEnd.day &&
+                        _date.day == _rangeStart.day) {
+                      bookings = bookingP.pendingBookings;
+                    } else {
+                      if (_rangeStart.day == _rangeEnd.day) {
+                        bookings = bookingP.pendingBookings
+                            .where((booking) =>
+                                booking.startDate.day == _rangeStart.day)
+                            .toList();
+                      } else if (_rangeStart.day != _rangeEnd.day) {
+                        bookings = bookingP.pendingBookings
+                            .where((booking) =>
+                                booking.startDate.day >= _rangeStart.day &&
+                                booking.startDate.day <= _rangeEnd.day)
+                            .toList();
+                      } else {
+                        bookings = [];
+                      }
+                    }
+                    bookings.sort((a, b) => a.startDate.compareTo(b.startDate));
                     return Column(
                       children: [
                         if (bookings.isEmpty)

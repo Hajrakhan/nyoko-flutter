@@ -1,9 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/common.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/providers/bookings.dart';
@@ -12,7 +11,6 @@ import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
