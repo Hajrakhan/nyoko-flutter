@@ -367,45 +367,75 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                 barrierColor: Colors.black
                                                     .withOpacity(0.9),
                                                 builder: (context) {
+                                                  //make the startDateTime and endDateTime to be the same day and on 12:00 am
+                                                  startDateTime = DateTime(
+                                                      startDateTime.year,
+                                                      startDateTime.month,
+                                                      startDateTime.day,
+                                                      0,
+                                                      00);
+                                                  endDateTime = DateTime(
+                                                      startDateTime.year,
+                                                      startDateTime.month,
+                                                      startDateTime.day,
+                                                      0,
+                                                      00);
                                                   List<BusyHours> busyHours =
                                                       [];
+
                                                   if (snapshot.hasData) {
                                                     busyHours = snapshot
                                                             .data!.busyHours ??
                                                         [];
                                                   }
-                                                  // tahke startDateTIme and endDateTIme and pass it to the widget and make it every hour busy for today and save to a DateTime List
 
                                                   List<DateTime> busyHoursList =
                                                       [];
+
                                                   for (var i = 0;
                                                       i < busyHours.length;
                                                       i++) {
-                                                    // if start date is today, then do not show the hours that have passed
-                                                    if (startDateTime.day ==
+                                                    DateTime
+                                                        currentStartDateTime =
+                                                        busyHours[i]
+                                                            .startDateTime;
+                                                    DateTime
+                                                        currentEndDateTime =
+                                                        busyHours[i]
+                                                            .endDateTime;
+
+                                                    // Check if the start date is today
+                                                    if (currentStartDateTime
+                                                            .day ==
                                                         DateTime.now().day) {
-                                                      if (busyHours[i]
-                                                              .startDateTime
-                                                              .hour <
-                                                          DateTime.now().hour) {
-                                                        continue;
+                                                      // Check if the current hour has passed
+                                                      if (currentStartDateTime
+                                                          .isBefore(
+                                                              DateTime.now())) {
+                                                        continue; // Skip hours that have passed
                                                       }
                                                     }
-                                                    busyHoursList.add(DateTime(
-                                                        startDateTime.year,
-                                                        startDateTime.month,
-                                                        startDateTime.day,
-                                                        busyHours[i]
-                                                            .startDateTime
-                                                            .hour,
-                                                        00));
+
+                                                    // Add each hour between startDateTime and endDateTime to busyHoursList
+                                                    DateTime currentHour =
+                                                        currentStartDateTime;
+                                                    while (currentHour.isBefore(
+                                                        currentEndDateTime)) {
+                                                      busyHoursList
+                                                          .add(currentHour);
+                                                      currentHour = currentHour
+                                                          .add(const Duration(
+                                                              hours: 1));
+                                                    }
                                                   }
-                                                  var a = 0;
+                                                  //for in between hours and only chose the current day selected
+                                                  busyHoursList = busyHoursList
+                                                      .where((element) =>
+                                                          element.day ==
+                                                          startDateTime.day)
+                                                      .toList();
                                                   return TimeRangePickCustom(
-                                                    busyHours: const [
-                                                      //if start date is today, then do not show the hours that have passed
-                                                      //get busy hours from the photographer profile
-                                                    ],
+                                                    busyHours: busyHoursList,
                                                     selectedDate: startDateTime,
                                                     onDateRangeSelected:
                                                         (start, end) {
