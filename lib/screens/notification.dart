@@ -4,10 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
-import 'package:nyoko/screens/chat/chats.dart';
-import 'package:nyoko/screens/common/contact_us.dart';
-import 'package:nyoko/screens/photoshoots.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class NotificationTile extends StatefulWidget {
   final NotificationModel notification;

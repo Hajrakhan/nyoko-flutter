@@ -50,4 +50,22 @@ class BookingReviwsData {
       throw Exception(e);
     }
   }
+
+  //reply to review
+  static Future<int> replyToReview(
+      int reviewId, String reply, int photographerRating) async {
+    try {
+      final response = await ApiWrapper.post('/review/reply',
+          isauthenticated: true,
+          body: {
+            'review_id': reviewId,
+            'reply': reply,
+            'photographer_rating': photographerRating
+          });
+
+      return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
 }
