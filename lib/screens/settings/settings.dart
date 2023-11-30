@@ -221,24 +221,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     //         screen: const CalanderScreen(), withNavBar: true);
                     //   },
                     // ),
-                    settingTile(
-                      title: 'Packages',
-                      icon: SvgPicture.asset(
-                        'assets/icons/packages.svg',
-                        color: ColorConsts.kBodyTextColor,
-                        theme: const SvgTheme(
-                          currentColor: ColorConsts.kBodyTextColor,
+                    if (widget.isLogedIn! && widget.isPhotographer!)
+                      settingTile(
+                        title: 'Packages',
+                        icon: SvgPicture.asset(
+                          'assets/icons/packages.svg',
+                          color: ColorConsts.kBodyTextColor,
+                          theme: const SvgTheme(
+                            currentColor: ColorConsts.kBodyTextColor,
+                          ),
                         ),
+                        onTap: () {
+                          PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: const PackagesScreen(), withNavBar: true);
+                        },
                       ),
-                      onTap: () {
-                        PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: const PackagesScreen(), withNavBar: true);
-                      },
-                    ),
-                    const Divider(
-                      color: ColorConsts.kCardsColor,
-                      thickness: 0.5,
-                    ),
+                    if (widget.isLogedIn! && widget.isPhotographer!)
+                      const Divider(
+                        color: ColorConsts.kCardsColor,
+                        thickness: 0.5,
+                      ),
                     settingTile(
                       title: 'Feedback',
                       icon: const Icon(Icons.feedback_outlined,
