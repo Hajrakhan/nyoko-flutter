@@ -221,7 +221,7 @@ class _RequestCardState extends State<RequestCard> {
                             width: 4,
                           ),
                           SizedBox(
-                            height: 35,
+                            height: 40,
                             width: MediaQuery.of(context).size.width * 0.5,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
