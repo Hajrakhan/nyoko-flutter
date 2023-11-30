@@ -29,6 +29,9 @@ class NotificationsScreen extends StatelessWidget {
   final RefreshController _notificationRefreshController =
       RefreshController(initialRefresh: false);
 
+  final RefreshController _announcementRefreshController =
+      RefreshController(initialRefresh: false);
+
   @override
   Widget build(BuildContext context) {
     final tabWidth = [
@@ -233,74 +236,87 @@ class NotificationsScreen extends StatelessWidget {
                       },
                     ),
                   ),
-
+                  //notification
                   Container(
                     alignment: Alignment.topCenter,
                     child: Consumer<NotificationProvider>(
                       builder:
                           (context, NotificationProvider notification, child) {
-                        return Column(
-                          children: [
-                            if (notification.notifications.isNotEmpty)
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  getButton(() {
-                                    Provider.of<NotificationProvider>(context,
-                                            listen: false)
-                                        .markAllAsRead();
-                                  }, 'Read all', ColorConsts.kAcceptButtonColor,
-                                      Icons.check_circle),
+                        return SmartRefresher(
+                          controller: _notificationRefreshController,
+                          onRefresh: () async {
+                            await Provider.of<NotificationProvider>(context,
+                                    listen: false)
+                                .getNotifications();
+                            _notificationRefreshController.refreshCompleted();
+                          },
+                          child: Column(
+                            children: [
+                              if (notification.notifications.isNotEmpty)
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    getButton(() {
+                                      Provider.of<NotificationProvider>(context,
+                                              listen: false)
+                                          .markAllAsRead();
+                                    },
+                                        'Read all',
+                                        ColorConsts.kAcceptButtonColor,
+                                        Icons.check_circle),
 
-                                  getButton(() {
-                                    Provider.of<NotificationProvider>(context,
-                                            listen: false)
-                                        .deleteNotifications();
-                                  },
-                                      'Delete all',
-                                      ColorConsts.kCancelButtonColor,
-                                      Icons.delete),
-                                  //delete all icon same as mark all as read
-                                ],
-                              ),
-                            //notification list
-                            Consumer<NotificationProvider>(
-                              builder: (context,
-                                  NotificationProvider notification, child) {
-                                if (notification.notifications.isEmpty) {
-                                  return nothingFound(
-                                    'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
-                                  );
-                                } else {
-                                  return Expanded(
-                                    flex: 1,
-                                    child: SmartRefresher(
-                                      controller:
-                                          _notificationRefreshController,
-                                      onRefresh: () async {
-                                        await Provider.of<NotificationProvider>(
-                                                context,
-                                                listen: false)
-                                            .getNotifications();
-                                        _notificationRefreshController
-                                            .refreshCompleted();
-                                      },
-                                      child: ListView.builder(
-                                        itemCount:
-                                            notification.notifications.length,
-                                        itemBuilder: (context, index) {
-                                          return NotificationTile(
-                                              notification: notification
-                                                  .notifications[index]);
+                                    getButton(() {
+                                      Provider.of<NotificationProvider>(context,
+                                              listen: false)
+                                          .deleteNotifications();
+                                    },
+                                        'Delete all',
+                                        ColorConsts.kCancelButtonColor,
+                                        Icons.delete),
+                                    //delete all icon same as mark all as read
+                                  ],
+                                ),
+                              //notification list
+                              Consumer<NotificationProvider>(
+                                builder: (context,
+                                    NotificationProvider notification, child) {
+                                  if (notification.notifications.isEmpty) {
+                                    return nothingFound(
+                                      'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
+                                    );
+                                  } else {
+                                    return Expanded(
+                                      flex: 1,
+                                      child: SmartRefresher(
+                                        controller:
+                                            _notificationRefreshController,
+                                        onRefresh: () async {
+                                          await Provider.of<
+                                                      NotificationProvider>(
+                                                  context,
+                                                  listen: false)
+                                              .getNotifications();
+                                          _notificationRefreshController
+                                              .refreshCompleted();
                                         },
+                                        child: ListView.builder(
+                                          padding: EdgeInsets.zero,
+                                          itemCount:
+                                              notification.notifications.length,
+                                          itemBuilder: (context, index) {
+                                            return NotificationTile(
+                                                notification: notification
+                                                    .notifications[index]);
+                                          },
+                                        ),
                                       ),
-                                    ),
-                                  );
-                                }
-                              },
-                            ),
-                          ],
+                                    );
+                                  }
+                                },
+                              ),
+                            ],
+                          ),
                         );
                       },
                     ),
@@ -323,26 +339,37 @@ class NotificationsScreen extends StatelessWidget {
                               color: ColorConsts.kHeadingsAndLogosColor,
                             ));
                           }
-                          return ListView.builder(
-                            itemCount: announcement.announcements.length,
-                            itemBuilder: (context, index) {
-                              return announcementCard(
-                                  time: timeAgo(announcement
-                                      .announcements[index].created),
-                                  date:
-                                      '${announcement.announcements[index].created!.day}/${announcement.announcements[index].created!.month}/${announcement.announcements[index].created!.year}',
-                                  title:
-                                      '${announcement.announcements[index].title}',
-                                  description:
-                                      '${announcement.announcements[index].description}',
-                                  id: '${announcement.announcements[index].id}',
-                                  image:
-                                      '${announcement.announcements[index].featuredImage}',
-                                  url: announcement.announcements[index].url,
-                                  location: 'Doha, Qatar',
-                                  category: 'Announcement',
-                                  context: context);
+                          return SmartRefresher(
+                            controller: _announcementRefreshController,
+                            onRefresh: () async {
+                              await Provider.of<AnoouncementP>(context,
+                                      listen: false)
+                                  .fetchAnnouncements(limit: 10, offset: 0);
+
+                              _announcementRefreshController.refreshCompleted();
                             },
+                            child: ListView.builder(
+                              itemCount: announcement.announcements.length,
+                              itemBuilder: (context, index) {
+                                return announcementCard(
+                                    time: timeAgo(announcement
+                                        .announcements[index].created),
+                                    date:
+                                        '${announcement.announcements[index].created!.day}/${announcement.announcements[index].created!.month}/${announcement.announcements[index].created!.year}',
+                                    title:
+                                        '${announcement.announcements[index].title}',
+                                    description:
+                                        '${announcement.announcements[index].description}',
+                                    id:
+                                        '${announcement.announcements[index].id}',
+                                    image:
+                                        '${announcement.announcements[index].featuredImage}',
+                                    url: announcement.announcements[index].url,
+                                    location: 'Doha, Qatar',
+                                    category: 'Announcement',
+                                    context: context);
+                              },
+                            ),
                           );
                         },
                       ),
