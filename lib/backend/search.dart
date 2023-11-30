@@ -23,7 +23,7 @@ class SearchData {
       } else {
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -42,7 +42,7 @@ class SearchData {
       } else {
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -61,7 +61,7 @@ class SearchData {
       } else {
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -84,7 +84,7 @@ class SearchData {
       } else {
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -107,7 +107,7 @@ class SearchData {
         print(response.statusCode);
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -122,13 +122,14 @@ class SearchData {
           await ApiWrapper.get('/user/photographer/$id/?format=json');
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
+        //remove busy_hours
         PhotographerFullProfile profile = PhotographerFullProfile.fromMap(data);
         return profile;
       } else {
         return PhotographerFullProfile();
       }
-    } catch (e, s) {
-      throw Exception(e);
+    } catch (e) {
+      rethrow;
     }
   }
 }

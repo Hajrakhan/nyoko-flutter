@@ -330,87 +330,151 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                           color: ColorConsts.kBodyTextColor,
                         ),
                         Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 10, bottom: 10),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text("TIME",
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: ColorConsts.kBodyTextColor,
-                                          fontWeight: FontWeight.w600,
-                                        )),
-                                    Icon(
-                                      Icons.access_time,
-                                      size: 11,
-                                      color: ColorConsts.kBodyTextColor,
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 10),
-                                GestureDetector(
-                                  onTap: (() => {
-                                        showDialog(
-                                          useSafeArea: true,
-                                          context: context,
-                                          barrierColor:
-                                              Colors.black.withOpacity(0.9),
-                                          builder: (context) {
-                                            return TimeRangePickCustom(
-                                              busyHours: [
-                                                //if start date is today, then do not show the hours that have passed
-                                                if (startDateTime.day ==
-                                                    DateTime.now().day)
-                                                  ...List.generate(
-                                                      DateTime.now().hour,
-                                                      (index) {
-                                                    return DateTime(
-                                                        startDateTime.year,
-                                                        startDateTime.month,
-                                                        startDateTime.day,
-                                                        index + 1,
-                                                        00);
-                                                  }),
-                                              ],
-                                              selectedDate: startDateTime,
-                                              onDateRangeSelected:
-                                                  (start, end) {
-                                                setState(() {
+                          child: FutureBuilder(
+                              future: photographerFUllProfile,
+                              builder: (context, snapshot) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(
+                                      top: 10, bottom: 10),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text("TIME",
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                color:
+                                                    ColorConsts.kBodyTextColor,
+                                                fontWeight: FontWeight.w600,
+                                              )),
+                                          Icon(
+                                            Icons.access_time,
+                                            size: 11,
+                                            color: ColorConsts.kBodyTextColor,
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 10),
+                                      GestureDetector(
+                                        onTap: (() => {
+                                              showDialog(
+                                                useSafeArea: true,
+                                                context: context,
+                                                barrierColor: Colors.black
+                                                    .withOpacity(0.9),
+                                                builder: (context) {
+                                                  //make the startDateTime and endDateTime to be the same day and on 12:00 am
                                                   startDateTime = DateTime(
                                                       startDateTime.year,
                                                       startDateTime.month,
                                                       startDateTime.day,
-                                                      start.hour - 1,
+                                                      0,
                                                       00);
                                                   endDateTime = DateTime(
                                                       startDateTime.year,
                                                       startDateTime.month,
                                                       startDateTime.day,
-                                                      end.hour - 1,
+                                                      0,
                                                       00);
-                                                });
-                                              },
-                                            );
-                                          },
-                                        ),
-                                      }),
-                                  child: Text(
-                                      '${dateTimeConverterWhole(startDateTime, timeOnly: true, round: true)} - ${dateTimeConverterWhole(endDateTime, timeOnly: true, round: true)}',
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        fontWeight: FontWeight.w600,
-                                      )),
-                                ),
-                              ],
-                            ),
-                          ),
+                                                  List<BusyHours> busyHours =
+                                                      [];
+
+                                                  if (snapshot.hasData) {
+                                                    busyHours = snapshot
+                                                            .data!.busyHours ??
+                                                        [];
+                                                  }
+
+                                                  List<DateTime> busyHoursList =
+                                                      [];
+
+                                                  for (var i = 0;
+                                                      i < busyHours.length;
+                                                      i++) {
+                                                    DateTime
+                                                        currentStartDateTime =
+                                                        busyHours[i]
+                                                            .startDateTime;
+                                                    DateTime
+                                                        currentEndDateTime =
+                                                        busyHours[i]
+                                                            .endDateTime;
+
+                                                    // Check if the start date is today
+                                                    if (currentStartDateTime
+                                                            .day ==
+                                                        DateTime.now().day) {
+                                                      // Check if the current hour has passed
+                                                      if (currentStartDateTime
+                                                          .isBefore(
+                                                              DateTime.now())) {
+                                                        continue; // Skip hours that have passed
+                                                      }
+                                                    }
+
+                                                    // Add each hour between startDateTime and endDateTime to busyHoursList
+                                                    DateTime currentHour =
+                                                        currentStartDateTime;
+                                                    while (currentHour.isBefore(
+                                                        currentEndDateTime)) {
+                                                      busyHoursList
+                                                          .add(currentHour);
+                                                      currentHour = currentHour
+                                                          .add(const Duration(
+                                                              hours: 1));
+                                                    }
+                                                  }
+                                                  //for in between hours and only chose the current day selected
+                                                  busyHoursList = busyHoursList
+                                                      .where((element) =>
+                                                          element.day ==
+                                                          startDateTime.day)
+                                                      .toList();
+                                                  return TimeRangePickCustom(
+                                                    busyHours: busyHoursList,
+                                                    selectedDate: startDateTime,
+                                                    onDateRangeSelected:
+                                                        (start, end) {
+                                                      setState(() {
+                                                        startDateTime =
+                                                            DateTime(
+                                                                startDateTime
+                                                                    .year,
+                                                                startDateTime
+                                                                    .month,
+                                                                startDateTime
+                                                                    .day,
+                                                                start.hour - 1,
+                                                                00);
+                                                        endDateTime = DateTime(
+                                                            startDateTime.year,
+                                                            startDateTime.month,
+                                                            startDateTime.day,
+                                                            end.hour - 1,
+                                                            00);
+                                                      });
+                                                    },
+                                                  );
+                                                },
+                                              ),
+                                            }),
+                                        child: Text(
+                                            '${dateTimeConverterWhole(startDateTime, timeOnly: true, round: true)} - ${dateTimeConverterWhole(endDateTime, timeOnly: true, round: true)}',
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                              color: ColorConsts
+                                                  .kHeadingsAndLogosColor,
+                                              fontWeight: FontWeight.w600,
+                                            )),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }),
                         ),
                       ],
                     ),

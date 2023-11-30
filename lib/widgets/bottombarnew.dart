@@ -503,65 +503,63 @@ class _BottomBarNewState extends State<BottomBarNew> {
         .length;
     return Scaffold(
       restorationId: 'bottombarnew',
-      body: GestureDetector(
-          onTap: () {
-            FocusScope.of(context).unfocus();
-          },
-          child: PersistentTabView(
-            context,
-            controller: _controller,
-            onItemSelected: (index) {
-              setState(() {
-                _controller.index = index;
-                _selectedIndex = index;
-              });
-            },
-            screens: isPhotographer
-                ? _buildScreensPhotographer()
-                : isloggedIn
-                    ? _buildScreens()
-                    : _buildScreens(),
-            items: isPhotographer
-                ? _navBarsItemsPhotographer(notificationcount)
-                : isloggedIn
-                    ? _navBarsItems(notificationcount)
-                    : _navBarsItems(notificationcount),
-            confineInSafeArea: true,
-            backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
-            handleAndroidBackButtonPress: true,
-            resizeToAvoidBottomInset: false,
-            stateManagement: true,
+      body: PersistentTabView(
+        context,
+        controller: _controller,
+        padding: const NavBarPadding.all(0),
+        margin: const EdgeInsets.all(0),
+        bottomScreenMargin: 70,
+        onItemSelected: (index) {
+          setState(() {
+            _controller.index = index;
+            _selectedIndex = index;
+          });
+        },
+        screens: isPhotographer
+            ? _buildScreensPhotographer()
+            : isloggedIn
+                ? _buildScreens()
+                : _buildScreens(),
+        items: isPhotographer
+            ? _navBarsItemsPhotographer(notificationcount)
+            : isloggedIn
+                ? _navBarsItems(notificationcount)
+                : _navBarsItems(notificationcount),
+        confineInSafeArea: true,
+        backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
+        handleAndroidBackButtonPress: true,
+        resizeToAvoidBottomInset: false,
+        stateManagement: false,
 
-            hideNavigationBar: //hide if keyboard is open
-                MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,
-            hideNavigationBarWhenKeyboardShows: true,
-            decoration: const NavBarDecoration(
-              colorBehindNavBar: ColorConsts.kBackgroundColor,
-              border: Border(
-                top: BorderSide(
-                  color: ColorConsts.kCardsColor,
-                  width: 0.8,
-                ),
-              ),
-            ), //if keyboard is open if open set margin to 0 else set margin to 50
-            bottomScreenMargin:
-                MediaQuery.of(context).viewInsets.bottom > 0 ? 5.0 : 50.0,
-            popAllScreensOnTapOfSelectedTab: true,
-            popActionScreens: PopActionScreensType.all,
-            itemAnimationProperties: const ItemAnimationProperties(
-              duration: Duration(milliseconds: 200),
-              curve: Curves.ease,
+        hideNavigationBar: //hide if keyboard is open
+            MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,
+        hideNavigationBarWhenKeyboardShows: true,
+        decoration: const NavBarDecoration(
+          colorBehindNavBar: ColorConsts.kBackgroundColor,
+          border: Border(
+            top: BorderSide(
+              color: ColorConsts.kCardsColor,
+              width: 0.8,
             ),
-            navBarHeight: 70,
+          ),
+        ), //if keyboard is open if open set margin to 0 else set margin to 50
 
-            screenTransitionAnimation: const ScreenTransitionAnimation(
-              animateTabTransition: true,
-              curve: Curves.ease,
-              duration: Duration(milliseconds: 200),
-            ),
+        popAllScreensOnTapOfSelectedTab: true,
+        popActionScreens: PopActionScreensType.all,
+        itemAnimationProperties: const ItemAnimationProperties(
+          duration: Duration(milliseconds: 200),
+          curve: Curves.ease,
+        ),
+        navBarHeight: 70,
 
-            navBarStyle: NavBarStyle.style3,
-          )),
+        screenTransitionAnimation: const ScreenTransitionAnimation(
+          animateTabTransition: true,
+          curve: Curves.ease,
+          duration: Duration(milliseconds: 200),
+        ),
+
+        navBarStyle: NavBarStyle.style3,
+      ),
     );
   }
 }

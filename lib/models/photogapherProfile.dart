@@ -120,6 +120,7 @@ class PhotographerFullProfile {
     this.reviews,
     this.totalReviews,
     this.totalRating,
+    this.busyHours,
   });
 
   int? id;
@@ -146,49 +147,58 @@ class PhotographerFullProfile {
   List<Review>? reviews;
   int? totalReviews;
   double? totalRating;
+  List<BusyHours>? busyHours;
 
   factory PhotographerFullProfile.fromJson(String str) =>
       PhotographerFullProfile.fromMap(json.decode(str));
 
   String toJson() => json.encode(toMap());
 
-  factory PhotographerFullProfile.fromMap(Map<String, dynamic> json) =>
+  factory PhotographerFullProfile.fromMap(
+          Map<String, dynamic> json) =>
       PhotographerFullProfile(
-        id: json["id"],
-        username: json["username"],
-        firstName: json["first_name"],
-        lastName: json["last_name"],
-        email: json["email"],
-        phone: json["phone"],
-        currency: json["currency"],
-        languages: json["languages"],
-        homeLocation: json["home_location"],
-        gender: json["gender"],
-        profilePhoto: json["profile_photo"],
-        coverPhoto: json["cover_photo"],
-        dateBirth: json["date_birth"] == null
-            ? null
-            : DateTime.parse(json["date_birth"]),
-        availability: json["availability"],
-        published: json["published"],
-        camera: json["camera"],
-        warning: json["warning"],
-        about: json["about"],
-        dataVerified: json["data_verified"],
-        bookingItems: json["booking_items"] == null
-            ? []
-            : List<BookingItem>.from(
-                json["booking_items"]!.map((x) => BookingItem.fromMap(x))),
-        portfolioImages: json["portfolio_images"] == null
-            ? []
-            : List<PortfolioImage>.from(json["portfolio_images"]!
-                .map((x) => PortfolioImage.fromMap(x))),
-        reviews: json["reviews"] == null
-            ? []
-            : List<Review>.from(json["reviews"]!.map((x) => Review.fromMap(x))),
-        totalReviews: json["total_reviews"],
-        totalRating: json["total_rating"]?.toDouble(),
-      );
+          id: json["id"],
+          username: json["username"],
+          firstName: json["first_name"],
+          lastName: json["last_name"],
+          email: json["email"],
+          phone: json["phone"],
+          currency: json["currency"],
+          languages: json["languages"],
+          homeLocation: json["home_location"],
+          gender: json["gender"],
+          profilePhoto: json["profile_photo"],
+          coverPhoto: json["cover_photo"],
+          dateBirth:
+              json["date_birth"] ==
+                      null
+                  ? null
+                  : DateTime.parse(json["date_birth"]),
+          availability: json["availability"],
+          published: json["published"],
+          camera: json["camera"],
+          warning: json["warning"],
+          about: json["about"],
+          dataVerified: json["data_verified"],
+          bookingItems: json["booking_items"] ==
+                  null
+              ? []
+              : List<BookingItem>.from(
+                  json["booking_items"]!.map((x) => BookingItem.fromMap(x))),
+          portfolioImages: json["portfolio_images"] == null
+              ? []
+              : List<PortfolioImage>.from(json["portfolio_images"]!
+                  .map((x) => PortfolioImage.fromMap(x))),
+          reviews: json["reviews"] == null
+              ? []
+              : List<Review>.from(
+                  json["reviews"]!.map((x) => Review.fromMap(x))),
+          totalReviews: json["total_reviews"],
+          totalRating: json["total_rating"]?.toDouble(),
+          busyHours: json["busy_hours"] == null
+              ? []
+              : List<BusyHours>.from(
+                  json["busy_hours"]!.map((x) => BusyHours.fromMap(x))));
 
   Map<String, dynamic> toMap() => {
         "id": id,
@@ -487,5 +497,33 @@ class PortfolioImage {
         "details": details,
         "featured": featured,
         "tags": tags,
+      };
+}
+
+class BusyHours {
+  int bookingId;
+  DateTime startDateTime;
+  DateTime endDateTime;
+
+  BusyHours({
+    required this.bookingId,
+    required this.startDateTime,
+    required this.endDateTime,
+  });
+
+  factory BusyHours.fromJson(String str) => BusyHours.fromMap(json.decode(str));
+
+  String toJson() => json.encode(toMap());
+
+  factory BusyHours.fromMap(Map<String, dynamic> json) => BusyHours(
+        bookingId: json["booking_id"],
+        startDateTime: DateTime.parse(json["start_date"]),
+        endDateTime: DateTime.parse(json["end_date"]),
+      );
+
+  Map<String, dynamic> toMap() => {
+        "booking_id": bookingId,
+        "start_date": startDateTime.toIso8601String(),
+        "end_date": endDateTime.toIso8601String(),
       };
 }

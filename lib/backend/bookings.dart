@@ -1,10 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/rendering.dart';
+import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/Utils/api.dart';
-import 'package:nyoko/models/searched.dart';
 
 class Bookings {
   //call the getBookings api on init
@@ -31,7 +30,7 @@ class Bookings {
       } else {
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -56,7 +55,7 @@ class Bookings {
       } else {
         return null;
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -68,7 +67,7 @@ class Bookings {
           body: booking.toMap(), isauthenticated: true);
       debugPrint(utf8.decode(response.bodyBytes));
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       debugPrint(e.toString());
       throw Exception(e);
     }
@@ -85,7 +84,7 @@ class Bookings {
       } else {
         return BookingCatagory.fromMap({});
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -111,7 +110,7 @@ class Bookings {
         // If the request is unsuccessful, return an empty list
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -142,7 +141,7 @@ class Bookings {
         //return an empty list
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -187,7 +186,7 @@ class Bookings {
       } else {
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -202,7 +201,7 @@ class Bookings {
       debugPrint(utf8.decode(response.bodyBytes));
       // Return the status code
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -219,7 +218,7 @@ class Bookings {
       // Decode the response body to a string
       debugPrint(response.reasonPhrase);
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -235,7 +234,7 @@ class Bookings {
       debugPrint(response.reasonPhrase);
 
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -247,7 +246,7 @@ class Bookings {
           body: {'id': id, 'status': status}, isauthenticated: true);
       debugPrint(utf8.decode(response.bodyBytes));
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -272,7 +271,7 @@ class Bookings {
       } else {
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -290,7 +289,7 @@ class Bookings {
           isauthenticated: true);
       debugPrint(utf8.decode(response.bodyBytes));
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }

@@ -66,6 +66,11 @@ class ReviewsProvider with ChangeNotifier {
     return status;
   }
 
+  Future<int> replyReview(int id, String reply, int rating) async {
+    int status = await BookingReviwsData.replyToReview(id, reply, rating);
+    return status;
+  }
+
   //booking reviews
   Future<List<Review>> fetchReviewsByBookingId(int id) async {
     List<Review> reviews = [];

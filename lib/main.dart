@@ -196,7 +196,7 @@ class MyApp extends StatelessWidget {
             GoRoute(
                 path: ForgotPassScreen.routeName,
                 builder: (_, __) {
-                  return ForgotPassScreen();
+                  return const ForgotPassScreen();
                 }),
             // ignore: equal_keys_in_map
             GoRoute(
