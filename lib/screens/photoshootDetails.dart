@@ -474,6 +474,14 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                                 'Confirmed';
                                           });
                                           //add the event to the calendar
+                                        } else if (status == 406) {
+                                          EasyLoading.dismiss();
+
+                                          setState(() {
+                                            isError = true;
+                                            error =
+                                                'You have already confirmed a booking at this time and slot';
+                                          });
                                         } else {
                                           EasyLoading.showError(
                                               'Failed to update status');
