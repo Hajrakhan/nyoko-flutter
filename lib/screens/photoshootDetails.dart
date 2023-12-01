@@ -243,6 +243,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   Future<void> _fetchBookingData(int bookingId) async {
     await Bookings().getBookingById(bookingId).then((value) {
       setState(() {
+        widget.booking = value;
         pageData = value;
         EasyLoading.dismiss();
       });
@@ -468,6 +469,14 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                                 'Confirmed';
                                           });
                                           //add the event to the calendar
+                                        } else if (status == 406) {
+                                          EasyLoading.dismiss();
+
+                                          setState(() {
+                                            isError = true;
+                                            error =
+                                                'You have already confirmed a booking at this time and slot';
+                                          });
                                         } else {
                                           EasyLoading.showError(
                                               'Failed to update status');
@@ -504,11 +513,13 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               children: [
                                 actionButton(
                                     title: 'Withdraw Booking Request',
-                                    icon: const Icon(
-                                      Icons.cancel,
-                                      color: ColorConsts.kPrimaryButtonColor,
+                                    icon: SvgPicture.asset(
+                                      withdrawIcon,
+                                      height: 20,
+                                      width: 20,
+                                      color: ColorConsts.kCancelButtonColor,
                                     ),
-                                    color: ColorConsts.kPrimaryButtonColor,
+                                    color: ColorConsts.kCancelButtonColor,
                                     onPressed: () {
                                       setState(() {
                                         pageData!.bookingStatus?.name =
@@ -1027,6 +1038,13 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     if (deliverables.isEmpty) {
                       return;
                     }
+                    print(widget.booking);
+                    String a = deliverables
+                        .where((element) =>
+                            element.booking.id == widget.booking!.id)
+                        .first
+                        .folder!;
+                    print(a);
                     PersistentNavBarNavigator.pushNewScreen(
                       context,
                       screen: FilesScreen(

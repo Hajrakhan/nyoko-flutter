@@ -155,7 +155,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
             ),
             const SizedBox(height: 50),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 50),
+              padding: EdgeInsets.symmetric(horizontal: 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -448,13 +448,13 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                                     .month,
                                                                 startDateTime
                                                                     .day,
-                                                                start.hour - 1,
+                                                                start.hour,
                                                                 00);
                                                         endDateTime = DateTime(
                                                             startDateTime.year,
                                                             startDateTime.month,
                                                             startDateTime.day,
-                                                            end.hour - 1,
+                                                            end.hour,
                                                             00);
                                                       });
                                                     },
@@ -849,6 +849,27 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
               child: TextButton(
                 onPressed: () async {
                   //check if the time is not less than 1 hour
+                  print('start time is' +
+                      startDateTime.day.toString() +
+                      '-' +
+                      startDateTime.month.toString() +
+                      '-' +
+                      startDateTime.year.toString() +
+                      ' ' +
+                      startDateTime.hour.toString() +
+                      ': ' +
+                      startDateTime.minute.toString());
+                  print('end time is' +
+                      endDateTime.day.toString() +
+                      '-' +
+                      endDateTime.month.toString() +
+                      '-' +
+                      endDateTime.year.toString() +
+                      ' ' +
+                      endDateTime.hour.toString() +
+                      ': ' +
+                      endDateTime.minute.toString());
+
                   int diff = startDateTime.difference(endDateTime).inHours * -1;
                   if (diff < 2) {
                     setState(() {
