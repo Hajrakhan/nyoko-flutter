@@ -252,69 +252,46 @@ class NotificationsScreen extends StatelessWidget {
                           },
                           child: Column(
                             children: [
-                              if (notification.notifications.isNotEmpty)
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    getButton(() {
-                                      Provider.of<NotificationProvider>(context,
-                                              listen: false)
-                                          .markAllAsRead();
-                                    },
-                                        'Read all',
-                                        ColorConsts.kAcceptButtonColor,
-                                        Icons.check_circle),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  getButton(() {
+                                    Provider.of<NotificationProvider>(context,
+                                            listen: false)
+                                        .markAllAsRead();
+                                  }, 'Read all', ColorConsts.kAcceptButtonColor,
+                                      Icons.check_circle),
 
-                                    getButton(() {
-                                      Provider.of<NotificationProvider>(context,
-                                              listen: false)
-                                          .deleteNotifications();
-                                    },
-                                        'Delete all',
-                                        ColorConsts.kCancelButtonColor,
-                                        Icons.delete),
-                                    //delete all icon same as mark all as read
-                                  ],
-                                ),
-                              //notification list
-                              Consumer<NotificationProvider>(
-                                builder: (context,
-                                    NotificationProvider notification, child) {
-                                  if (notification.notifications.isEmpty) {
-                                    return nothingFound(
-                                      'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
-                                    );
-                                  } else {
-                                    return Expanded(
-                                      flex: 1,
-                                      child: SmartRefresher(
-                                        controller:
-                                            _notificationRefreshController,
-                                        onRefresh: () async {
-                                          await Provider.of<
-                                                      NotificationProvider>(
-                                                  context,
-                                                  listen: false)
-                                              .getNotifications();
-                                          _notificationRefreshController
-                                              .refreshCompleted();
-                                        },
-                                        child: ListView.builder(
-                                          padding: EdgeInsets.zero,
-                                          itemCount:
-                                              notification.notifications.length,
-                                          itemBuilder: (context, index) {
-                                            return NotificationTile(
-                                                notification: notification
-                                                    .notifications[index]);
-                                          },
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                },
+                                  getButton(() {
+                                    Provider.of<NotificationProvider>(context,
+                                            listen: false)
+                                        .deleteNotifications();
+                                  },
+                                      'Delete all',
+                                      ColorConsts.kCancelButtonColor,
+                                      Icons.delete),
+                                  //delete all icon same as mark all as read
+                                ],
                               ),
+                              if (notification.notifications.isNotEmpty)
+                                Expanded(
+                                  flex: 1,
+                                  child: ListView.builder(
+                                    padding: EdgeInsets.zero,
+                                    itemCount:
+                                        notification.notifications.length,
+                                    itemBuilder: (context, index) {
+                                      return NotificationTile(
+                                          notification: notification
+                                              .notifications[index]);
+                                    },
+                                  ),
+                                ),
+                              if (notification.notifications.isEmpty)
+                                nothingFound(
+                                  'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
+                                )
                             ],
                           ),
                         );

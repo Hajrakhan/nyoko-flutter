@@ -76,7 +76,10 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            headingCommon('Become a Photographer'),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: headingCommon('Become a Photographer'),
+            ),
             const SizedBox(height: 27),
             SizedBox(
               height: 205,

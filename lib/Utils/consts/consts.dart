@@ -53,6 +53,8 @@ const TextStyle kInputFieldTextStyle = TextStyle(
 const String homeIcon = 'assets/icons/home.svg';
 const String photoshootIcon = 'assets/icons/photoshoot.svg';
 const String inboxIcon = 'assets/icons/inbox.svg';
+const String withdrawIcon = 'assets/icons/withdraw.svg';
+
 const String helpIcon = 'assets/icons/help.svg';
 const String profileIcon = 'assets/icons/profile.svg';
 const String settingsIcon = 'assets/icons/settings.svg';

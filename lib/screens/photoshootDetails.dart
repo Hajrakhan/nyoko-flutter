@@ -512,11 +512,13 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               children: [
                                 actionButton(
                                     title: 'Withdraw Booking Request',
-                                    icon: const Icon(
-                                      Icons.cancel,
-                                      color: ColorConsts.kPrimaryButtonColor,
+                                    icon: SvgPicture.asset(
+                                      withdrawIcon,
+                                      height: 20,
+                                      width: 20,
+                                      color: ColorConsts.kCancelButtonColor,
                                     ),
-                                    color: ColorConsts.kPrimaryButtonColor,
+                                    color: ColorConsts.kCancelButtonColor,
                                     onPressed: () {
                                       setState(() {
                                         pageData!.bookingStatus?.name =
