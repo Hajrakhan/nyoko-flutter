@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/homescreen.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
   final String? email;
@@ -29,6 +30,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   final FocusNode _focusNode4 = FocusNode();
   final FocusNode _focusNode5 = FocusNode();
   final FocusNode _focusNode6 = FocusNode();
+  String? error;
+  bool? isError;
+  final _formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
@@ -57,70 +61,83 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
           const SizedBox(
             height: 20,
           ),
+
+          error != null
+              ? Container(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: InfoWidget(
+                    content: error!,
+                    type: isError == true ? 'error' : 'success',
+                  ),
+                )
+              : const SizedBox.shrink(),
           const Text('Please enter the OTP sent to your email'),
           const SizedBox(
             height: 20,
           ),
           // otp inputs
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: List.generate(
-              6,
-              (index) => SizedBox(
-                width: 50,
-                child: TextField(
-                  controller: _otpControllers[index],
-                  keyboardType: TextInputType.number,
-                  maxLength: 1,
-                  textAlign: TextAlign.center,
-                  decoration: InputDecoration(
-                    focusColor: ColorConsts.kHeadingsAndLogosColor,
-                    fillColor: ColorConsts.kHeadingsAndLogosColor,
-                    counterText: '',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(
-                        color: Colors.white, // Change the color to white
+          Form(
+            key: _formKey,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: List.generate(
+                6,
+                (index) => SizedBox(
+                  width: 50,
+                  child: TextField(
+                    controller: _otpControllers[index],
+                    keyboardType: TextInputType.number,
+                    maxLength: 1,
+                    textAlign: TextAlign.center,
+                    decoration: InputDecoration(
+                      focusColor: ColorConsts.kHeadingsAndLogosColor,
+                      fillColor: ColorConsts.kHeadingsAndLogosColor,
+                      counterText: '',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: const BorderSide(
+                          color: Colors.white, // Change the color to white
+                        ),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: const BorderSide(
+                          color: Colors.white, // Change the color to white
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: const BorderSide(
+                          color: ColorConsts.kHeadingsAndLogosColor,
+                        ),
                       ),
                     ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(
-                        color: Colors.white, // Change the color to white
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                      ),
-                    ),
-                  ),
-                  onChanged: (value) {
-                    if (value.length == 1) {
-                      switch (index) {
-                        case 0:
-                          FocusScope.of(context).requestFocus(_focusNode2);
-                          break;
-                        case 1:
-                          FocusScope.of(context).requestFocus(_focusNode3);
-                          break;
-                        case 2:
-                          FocusScope.of(context).requestFocus(_focusNode4);
-                          break;
-                        case 3:
-                          FocusScope.of(context).requestFocus(_focusNode5);
-                          break;
-                        case 4:
-                          FocusScope.of(context).requestFocus(_focusNode6);
-                          break;
-                        case 5:
-                          _focusNode6.unfocus();
-                          break;
+                    onChanged: (value) {
+                      if (value.length == 1) {
+                        switch (index) {
+                          case 0:
+                            FocusScope.of(context).requestFocus(_focusNode2);
+                            break;
+                          case 1:
+                            FocusScope.of(context).requestFocus(_focusNode3);
+                            break;
+                          case 2:
+                            FocusScope.of(context).requestFocus(_focusNode4);
+                            break;
+                          case 3:
+                            FocusScope.of(context).requestFocus(_focusNode5);
+                            break;
+                          case 4:
+                            FocusScope.of(context).requestFocus(_focusNode6);
+                            break;
+                          case 5:
+                            _focusNode6.unfocus();
+                            break;
+                        }
                       }
-                    }
-                  },
-                  focusNode: _getFocusNode(index),
+                    },
+                    focusNode: _getFocusNode(index),
+                  ),
                 ),
               ),
             ),
@@ -134,19 +151,19 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
               Auth.resendActivation(widget.email!).then((value) => {
                     if (value.statusCode == 200)
                       {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('OTP sent'),
-                          ),
-                        )
+                        setState(() {
+                          isError = false;
+
+                          error = 'OTP sent';
+                        })
                       }
                     else
                       {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(value.body),
-                          ),
-                        )
+                        setState(() {
+                          isError = true;
+
+                          error = value.body;
+                        })
                       }
                   });
             },
@@ -163,48 +180,61 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
               onPressed: () {
                 EasyLoading.show(status: 'Verifying...');
                 // handle verify button press
-                Auth.verifyEmail(
-                  //email and otp
-                  widget.email!,
-                  _otpControllers.map((controller) => controller.text).join(),
-                ).then((value) => {
-                      if (value == 200)
-                        {
-                          EasyLoading.show(status: 'Logging in...'),
-                          Auth.login(
-                            widget.email!,
-                            widget.password!,
-                          ).then((value) => {
-                                if (value == 200)
-                                  {
-                                    EasyLoading.dismiss(),
-                                    // RestartWidget.restartApp(
-                                    //     context, const HomeScreen()),
-                                    GoRouter.of(context).push('/')
-                                  }
-                                else
-                                  {
-                                    EasyLoading.dismiss(),
-                                    EasyLoading.showError(
-                                      'Login failed',
-                                    ),
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
-                                        content: Text('Login failed'),
+                if (_otpControllers
+                    .every((element) => element.text.isNotEmpty)) {
+                  Auth.verifyEmail(
+                    //email and otp
+                    widget.email!,
+                    _otpControllers.map((controller) => controller.text).join(),
+                  ).then((value) => {
+                        if (value == 200)
+                          {
+                            EasyLoading.show(status: 'Logging in...'),
+                            Auth.login(
+                              widget.email!,
+                              widget.password!,
+                            ).then((value) => {
+                                  if (value == 200)
+                                    {
+                                      EasyLoading.dismiss(),
+                                      // RestartWidget.restartApp(
+                                      //     context, const HomeScreen()),
+                                      GoRouter.of(context).push('/')
+                                    }
+                                  else
+                                    {
+                                      EasyLoading.dismiss(),
+                                      EasyLoading.showError(
+                                        'Login failed',
                                       ),
-                                    )
-                                  }
-                              })
-                        }
-                      else
-                        {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('OTP verification failed'),
-                            ),
-                          )
-                        }
-                    });
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        const SnackBar(
+                                          content: Text('Login failed'),
+                                        ),
+                                      )
+                                    }
+                                })
+                          }
+                        else
+                          {
+                            EasyLoading.dismiss(),
+                            setState(() {
+                              isError = true;
+
+                              error = 'OTP verification failed';
+                            })
+                          }
+                      });
+                } else {
+                  EasyLoading.dismiss();
+
+                  setState(() {
+                    isError = true;
+
+                    error = 'OTP Required';
+                  });
+                }
               },
             ),
           ),

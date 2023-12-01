@@ -9,7 +9,7 @@ import '../../../Utils/consts/color_consts.dart';
 Widget reviewCard(Review review) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 36),
-    margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 25),
+    margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(8),
       border: Border.all(color: ColorConsts.kCardsColor, width: 1),
@@ -36,6 +36,7 @@ Widget reviewCard(Review review) {
                   children: [
                     Text(
                       '${review.userId!.firstName} ${review.userId!.lastName}',
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 18,
                         fontFamily: kFontFamily,

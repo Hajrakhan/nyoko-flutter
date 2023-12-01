@@ -99,18 +99,19 @@ class _SignupInvitationCodeScreenState
               children: List.generate(
                 6,
                 (index) => SizedBox(
-                  width: 48,
+                  width: 50,
                   height: 59,
                   child: TextField(
                     controller: _otpControllers[index],
                     keyboardType: TextInputType.number,
                     maxLength: 1,
-                    cursorHeight: 50,
+                    cursorHeight: 30,
                     style: const TextStyle(
                       fontSize: 30,
                       fontWeight: FontWeight.w600,
                       color: ColorConsts.kTextColor,
                     ),
+
                     cursorColor: ColorConsts.kTextColor,
                     //do not allow user to enter characters
                     inputFormatters: [
@@ -119,6 +120,8 @@ class _SignupInvitationCodeScreenState
                     textAlign: TextAlign.center,
 
                     decoration: const InputDecoration(
+                      contentPadding:
+                          EdgeInsets.symmetric(vertical: 10, horizontal: 5),
                       focusColor: ColorConsts.kCardsColor,
                       fillColor: ColorConsts.kCardsColor,
                       counterText: '',
