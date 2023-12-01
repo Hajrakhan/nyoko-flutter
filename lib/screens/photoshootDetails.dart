@@ -243,6 +243,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   Future<void> _fetchBookingData(int bookingId) async {
     await Bookings().getBookingById(bookingId).then((value) {
       setState(() {
+        widget.booking = value;
         pageData = value;
         EasyLoading.dismiss();
       });
@@ -1037,6 +1038,13 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     if (deliverables.isEmpty) {
                       return;
                     }
+                    print(widget.booking);
+                    String a = deliverables
+                        .where((element) =>
+                            element.booking.id == widget.booking!.id)
+                        .first
+                        .folder!;
+                    print(a);
                     PersistentNavBarNavigator.pushNewScreen(
                       context,
                       screen: FilesScreen(

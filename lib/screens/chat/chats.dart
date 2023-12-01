@@ -115,10 +115,17 @@ class NotificationsScreen extends StatelessWidget {
                     alignment: Alignment.topCenter,
                     child: Consumer<ChatProvider>(
                       builder: (context, ChatProvider chat, child) {
-                        if (chat.chats.isEmpty) {
-                          if (chat.chats.isNotEmpty) {
-                            if (chat.chatIsLoading) {
-                              return Shimmer.fromColors(
+                        return SmartRefresher(
+                          controller: _chatRefreshController,
+                          onRefresh: () async {
+                            await Provider.of<ChatProvider>(context,
+                                    listen: false)
+                                .getChats();
+                            _chatRefreshController.refreshCompleted();
+                          },
+                          child: Column(children: [
+                            if (chat.chatIsLoading)
+                              Shimmer.fromColors(
                                 baseColor: Colors.grey[300]!,
                                 highlightColor: Colors.grey[100]!,
                                 child: ListView.builder(
@@ -180,58 +187,55 @@ class NotificationsScreen extends StatelessWidget {
                                     );
                                   },
                                 ),
-                              );
-                            }
-                          } else {
-                            return nothingFound('No Messages yet');
-                          }
-                        }
-                        return SmartRefresher(
-                          controller: _chatRefreshController,
-                          onRefresh: () async {
-                            await Provider.of<ChatProvider>(context,
-                                    listen: false)
-                                .getChats();
-                            _chatRefreshController.refreshCompleted();
-                          },
-                          child: ListView.builder(
-                            itemCount: chat.chats.length,
-                            padding: EdgeInsets.zero,
-                            itemBuilder: (context, index) {
-                              return chatTile(
-                                image: isPhotographer
-                                    ? '${chat.chats[index].chat?.userId?.profilePhoto}'
-                                    : '${chat.chats[index].chat?.photographerId?.profilePhoto}',
-                                title: isPhotographer
-                                    ? '${chat.chats[index].chat?.userId?.firstName} ${chat.chats[index].chat?.userId?.lastName}'
-                                    : '${chat.chats[index].chat?.photographerId?.firstName} ${chat.chats[index].chat?.photographerId?.lastName}',
-                                time:
-                                    timeAgo(chat.chats[index].message?.created),
-                                subtitle:
-                                    chat.chats[index].message?.message ?? '',
-                                isSeen: chat.chats[index].message?.seen ?? true,
-                                onTap: () {
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                    context,
-                                    screen: MessagingScreen(
-                                      chatId: chat.chats[index].chat!.id,
-                                      id: isPhotographer
-                                          ? chat.chats[index].chat!.userId!.id
-                                          : chat.chats[index].chat!
-                                              .photographerId!.id,
-                                      name: isPhotographer
-                                          ? '${chat.chats[index].chat!.userId!.firstName} ${chat.chats[index].chat!.userId!.lastName}'
-                                          : '${chat.chats[index].chat!.photographerId!.firstName} ${chat.chats[index].chat!.photographerId!.lastName}',
-                                      avatar: isPhotographer
-                                          ? '${chat.chats[index].chat!.userId!.profilePhoto}'
-                                          : '${chat.chats[index].chat!.photographerId!.profilePhoto}',
-                                    ),
-                                    withNavBar: false,
-                                  );
-                                },
-                              );
-                            },
-                          ),
+                              ),
+                            if (chat.chats.isEmpty)
+                              nothingFound('No Messages yet'),
+                            if (chat.chats.isNotEmpty)
+                              Expanded(
+                                flex: 1,
+                                child: ListView.builder(
+                                  itemCount: chat.chats.length,
+                                  padding: EdgeInsets.zero,
+                                  itemBuilder: (context, index) {
+                                    return chatTile(
+                                      image: isPhotographer
+                                          ? '${chat.chats[index].chat?.userId?.profilePhoto}'
+                                          : '${chat.chats[index].chat?.photographerId?.profilePhoto}',
+                                      title: isPhotographer
+                                          ? '${chat.chats[index].chat?.userId?.firstName} ${chat.chats[index].chat?.userId?.lastName}'
+                                          : '${chat.chats[index].chat?.photographerId?.firstName} ${chat.chats[index].chat?.photographerId?.lastName}',
+                                      time: timeAgo(
+                                          chat.chats[index].message?.created),
+                                      subtitle:
+                                          chat.chats[index].message?.message ??
+                                              '',
+                                      isSeen: chat.chats[index].message?.seen ??
+                                          true,
+                                      onTap: () {
+                                        PersistentNavBarNavigator.pushNewScreen(
+                                          context,
+                                          screen: MessagingScreen(
+                                            chatId: chat.chats[index].chat!.id,
+                                            id: isPhotographer
+                                                ? chat.chats[index].chat!
+                                                    .userId!.id
+                                                : chat.chats[index].chat!
+                                                    .photographerId!.id,
+                                            name: isPhotographer
+                                                ? '${chat.chats[index].chat!.userId!.firstName} ${chat.chats[index].chat!.userId!.lastName}'
+                                                : '${chat.chats[index].chat!.photographerId!.firstName} ${chat.chats[index].chat!.photographerId!.lastName}',
+                                            avatar: isPhotographer
+                                                ? '${chat.chats[index].chat!.userId!.profilePhoto}'
+                                                : '${chat.chats[index].chat!.photographerId!.profilePhoto}',
+                                          ),
+                                          withNavBar: false,
+                                        );
+                                      },
+                                    );
+                                  },
+                                ),
+                              )
+                          ]),
                         );
                       },
                     ),
