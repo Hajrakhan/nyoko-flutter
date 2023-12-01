@@ -20,6 +20,11 @@ class ReviewsProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  //refresh reviews
+  void refreshReviews() {
+    notifyListeners();
+  }
+
   void removeReview(int id) {
     _reviews.removeWhere((element) => element.id == id);
     notifyListeners();
@@ -63,6 +68,11 @@ class ReviewsProvider with ChangeNotifier {
               status = value,
             }
         });
+    return status;
+  }
+
+  Future<int> replyReview(int id, String reply, int rating) async {
+    int status = await BookingReviwsData.replyToReview(id, reply, rating);
     return status;
   }
 

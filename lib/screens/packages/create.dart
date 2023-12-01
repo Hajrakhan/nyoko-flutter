@@ -21,6 +21,7 @@ import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/widgets/cover.dart';
 import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -58,6 +59,8 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   var _selectedImagePath;
   int longerThenExpected = 5;
   String currentLocation = '';
+  String? error;
+  bool? isError;
   @override
   void dispose() {
     _titleController.dispose();
@@ -111,6 +114,20 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const SizedBox(height: 20),
+                              error != null
+                                  ? Container(
+                                      padding:
+                                          const EdgeInsets.only(bottom: 10),
+                                      child: InfoWidget(
+                                        content: error!,
+                                        type: isError == true
+                                            ? 'error'
+                                            : 'success',
+                                      ),
+                                    )
+                                  : const SizedBox.shrink(),
+                              const SizedBox(height: 20),
+
                               _selectedImagePath == null
                                   ? pkgCoverButton(
                                       context,
@@ -221,7 +238,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                             'Select Category',
                                             style: TextStyle(
                                               fontSize: 15,
-                                              color: Colors.white,
+                                              color: ColorConsts.kBodyTextColor,
                                               fontWeight: FontWeight.w600,
                                             ),
                                           ),
@@ -319,23 +336,29 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                               //A feild to search for a location
                               //hide the feild is locationids is not empty
                               _locationIds.isEmpty
-                                  ? inputFeildCommon(
-                                      hintText: 'Location',
-                                      controller: _locationController,
-                                      inputType: TextInputType.text,
-                                      obscureText: false,
-                                      enabled: _locationLoading ? false : true,
-                                      onChanged: (value) {
-                                        setState(() {
-                                          predictions = places
-                                              .findAutocompletePredictions(
-                                            value,
-                                          );
-                                        });
-                                      },
-                                      validator: Validators.locationValidation)
+                                  ? Padding(
+                                      padding:
+                                          const EdgeInsets.only(bottom: 20),
+                                      child: inputFeildCommon(
+                                          hintText: 'Location',
+                                          controller: _locationController,
+                                          inputType: TextInputType.text,
+                                          obscureText: false,
+                                          enabled:
+                                              _locationLoading ? false : true,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              predictions = places
+                                                  .findAutocompletePredictions(
+                                                value,
+                                              );
+                                            });
+                                          },
+                                          validator:
+                                              Validators.locationValidation),
+                                    )
                                   : const SizedBox(),
-                              const SizedBox(height: 20),
+
                               //show pridicted locations in overlay
                               FutureBuilder(
                                 future: predictions,
@@ -420,10 +443,13 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                                 _locations.add(value);
                                                 _locationIds.add(value.id!);
                                               });
-                                              EasyLoading.showSuccess(
-                                                  'Location added');
-
                                               EasyLoading.dismiss();
+
+                                              setState(() {
+                                                isError = false;
+                                                error =
+                                                    'Location added successfully';
+                                              });
                                             });
                                           },
                                         );
@@ -440,11 +466,29 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                 children: _locations.reversed
                                     .map(
                                       (e) => Chip(
+                                        backgroundColor:
+                                            ColorConsts.kBackgroundColor,
                                         shape: RoundedRectangleBorder(
+                                          side: const BorderSide(
+                                              color: ColorConsts
+                                                  .kHeadingsAndLogosColor),
                                           borderRadius: BorderRadius.circular(
                                               AlignmentConstants.borderRadius),
                                         ),
-                                        label: Text('${e.address}'),
+                                        label: Text(
+                                          '${e.address}',
+                                          style: const TextStyle(
+                                              color: ColorConsts
+                                                  .kHeadingsAndLogosColor,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w600),
+                                        ),
+                                        deleteIcon: const Icon(
+                                          Icons.cancel_outlined,
+                                          size: 16,
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor,
+                                        ),
                                         onDeleted: () {
                                           setState(() {
                                             _locations.remove(e);

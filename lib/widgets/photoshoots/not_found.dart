@@ -31,27 +31,22 @@ Widget noRequestFound(int index) {
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Icon(
-          Icons.sentiment_dissatisfied,
-          color: ColorConsts.kHeadingsAndLogosColor,
-          size: 50,
-        ),
-        SizedBox(
+        const SizedBox(
           height: 10,
         ),
-        Text('No request found!',
+        const Text('No request found!',
             style: TextStyle(
                 color: ColorConsts.kHeadingsAndLogosColor,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w600,
                 fontSize: 18)),
-        SizedBox(
+        const SizedBox(
           height: 10,
         ),
-        Text('${text}',
+        Text(text,
             textAlign: TextAlign.center,
-            style: TextStyle(
-                color: ColorConsts.kCardsColor,
+            style: const TextStyle(
+                color: ColorConsts.kBodyTextColor,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w400,
                 fontSize: 14)),

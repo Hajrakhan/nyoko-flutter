@@ -16,7 +16,7 @@ class BookingReviwsData {
         reviews.add(review);
       }
       return reviews;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -34,7 +34,7 @@ class BookingReviwsData {
       }
       debugPrint(reviews.toString());
       return reviews;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -46,7 +46,25 @@ class BookingReviwsData {
           isauthenticated: true, body: review.toMap());
       debugPrint(response.body);
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  //reply to review
+  static Future<int> replyToReview(
+      int reviewId, String reply, int photographerRating) async {
+    try {
+      final response = await ApiWrapper.post('/review/reply',
+          isauthenticated: true,
+          body: {
+            'review_id': reviewId,
+            'reply': reply,
+            'photographer_rating': photographerRating
+          });
+
+      return response.statusCode;
+    } catch (e) {
       throw Exception(e);
     }
   }

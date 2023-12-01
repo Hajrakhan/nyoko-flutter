@@ -53,9 +53,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(
-                  height: 20,
-                ),
                 TypeAheadField(
                   suggestionsBoxDecoration: SuggestionsBoxDecoration(
                     borderRadius:
@@ -68,7 +65,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   textFieldConfiguration: TextFieldConfiguration(
                     decoration: InputDecoration(
                       hintText: 'Search Photographer',
-                      fillColor: ColorConsts.kCardsColor,
+                      fillColor: ColorConsts.kCardsColor.withOpacity(0.5),
                       prefixIcon: const Icon(
                         Icons.search,
                         color: ColorConsts.kHeadingsAndLogosColor,

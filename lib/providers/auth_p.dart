@@ -48,6 +48,7 @@ class Authentication with ChangeNotifier {
 
   //forgot password
   Future<int> forgotPassword(ForgotPassModel fpassm) async {
+    print(fpassm);
     return await Auth.forgotPassword(fpassm.email);
   }
 

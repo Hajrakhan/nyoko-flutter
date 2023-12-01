@@ -5,11 +5,11 @@ import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
+import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/screens/explore.dart';
 import 'package:nyoko/screens/homescreen.dart';
-import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/screens/settings/settings.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -46,7 +46,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
     return [
       const DashboardScreen(),
       const PhotoshootScreen(),
-      const PackagesScreen(),
+      const CalanderScreen(),
       NotificationsScreen(),
       SettingsScreen(
           isPhotographer:
@@ -63,16 +63,18 @@ class _BottomBarNewState extends State<BottomBarNew> {
         icon: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(
-              'assets/icons/home.svg',
-              height: 26,
-              fit: BoxFit.fitWidth,
-              allowDrawingOutsideViewBox: true,
-              colorFilter: ColorFilter.mode(
-                  _selectedIndex == 0
-                      ? ColorConsts.kHeadingsAndLogosColor
-                      : ColorConsts.otherGrey,
-                  BlendMode.srcATop),
+            Container(
+              child: SvgPicture.asset(
+                'assets/icons/home.svg',
+                height: 26,
+                fit: BoxFit.fitWidth,
+                allowDrawingOutsideViewBox: true,
+                colorFilter: ColorFilter.mode(
+                    _selectedIndex == 0
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    BlendMode.srcATop),
+              ),
             ),
             const SizedBox(
               height: 5,
@@ -99,16 +101,18 @@ class _BottomBarNewState extends State<BottomBarNew> {
         icon: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(
-              'assets/icons/photoshoot.svg',
-              height: 26,
-              fit: BoxFit.fitWidth,
-              allowDrawingOutsideViewBox: true,
-              colorFilter: ColorFilter.mode(
-                  _selectedIndex == 1
-                      ? ColorConsts.kHeadingsAndLogosColor
-                      : ColorConsts.otherGrey,
-                  BlendMode.srcATop),
+            Container(
+              child: SvgPicture.asset(
+                'assets/icons/photoshoot.svg',
+                height: 26,
+                fit: BoxFit.fitWidth,
+                allowDrawingOutsideViewBox: true,
+                colorFilter: ColorFilter.mode(
+                    _selectedIndex == 1
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    BlendMode.srcATop),
+              ),
             ),
             const SizedBox(
               height: 5,
@@ -351,7 +355,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgPicture.asset(
-              'assets/icons/packages.svg',
+              'assets/icons/calender.svg',
               height: 26,
               fit: BoxFit.fitWidth,
               allowDrawingOutsideViewBox: true,
@@ -365,7 +369,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
               height: 5,
             ),
             Text(
-              "Packages",
+              "Calender",
               style: TextStyle(
                 color: _selectedIndex == 2
                     ? ColorConsts.kHeadingsAndLogosColor
@@ -499,64 +503,63 @@ class _BottomBarNewState extends State<BottomBarNew> {
         .length;
     return Scaffold(
       restorationId: 'bottombarnew',
-      body: GestureDetector(
-          onTap: () {
-            FocusScope.of(context).unfocus();
-          },
-          child: PersistentTabView(
-            context,
-            controller: _controller,
-            onItemSelected: (index) {
-              setState(() {
-                _controller.index = index;
-                _selectedIndex = index;
-              });
-            },
-            screens: isPhotographer
-                ? _buildScreensPhotographer()
-                : isloggedIn
-                    ? _buildScreens()
-                    : _buildScreens(),
-            items: isPhotographer
-                ? _navBarsItemsPhotographer(notificationcount)
-                : isloggedIn
-                    ? _navBarsItems(notificationcount)
-                    : _navBarsItems(notificationcount),
-            confineInSafeArea: true,
-            backgroundColor: ColorConsts.kBackgroundColor,
-            handleAndroidBackButtonPress: true,
-            resizeToAvoidBottomInset: false,
-            stateManagement: true,
-            hideNavigationBar: //hide if keyboard is open
-                MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,
-            hideNavigationBarWhenKeyboardShows: true,
-            decoration: const NavBarDecoration(
-              colorBehindNavBar: ColorConsts.kBackgroundColor,
-              border: Border(
-                top: BorderSide(
-                  color: ColorConsts.kCardsColor,
-                  width: 0.8,
-                ),
-              ),
-            ), //if keyboard is open if open set margin to 0 else set margin to 50
-            bottomScreenMargin:
-                MediaQuery.of(context).viewInsets.bottom > 0 ? 5.0 : 50.0,
-            popAllScreensOnTapOfSelectedTab: true,
-            popActionScreens: PopActionScreensType.all,
-            itemAnimationProperties: const ItemAnimationProperties(
-              duration: Duration(milliseconds: 200),
-              curve: Curves.ease,
-            ),
-            navBarHeight: 70,
+      body: PersistentTabView(
+        context,
+        controller: _controller,
+        padding: const NavBarPadding.all(0),
+        margin: const EdgeInsets.all(0),
+        bottomScreenMargin: 70,
+        onItemSelected: (index) {
+          setState(() {
+            _controller.index = index;
+            _selectedIndex = index;
+          });
+        },
+        screens: isPhotographer
+            ? _buildScreensPhotographer()
+            : isloggedIn
+                ? _buildScreens()
+                : _buildScreens(),
+        items: isPhotographer
+            ? _navBarsItemsPhotographer(notificationcount)
+            : isloggedIn
+                ? _navBarsItems(notificationcount)
+                : _navBarsItems(notificationcount),
+        confineInSafeArea: true,
+        backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
+        handleAndroidBackButtonPress: true,
+        resizeToAvoidBottomInset: false,
+        stateManagement: false,
 
-            screenTransitionAnimation: const ScreenTransitionAnimation(
-              animateTabTransition: true,
-              curve: Curves.ease,
-              duration: Duration(milliseconds: 200),
+        hideNavigationBar: //hide if keyboard is open
+            MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,
+        hideNavigationBarWhenKeyboardShows: true,
+        decoration: const NavBarDecoration(
+          colorBehindNavBar: ColorConsts.kBackgroundColor,
+          border: Border(
+            top: BorderSide(
+              color: ColorConsts.kCardsColor,
+              width: 0.8,
             ),
+          ),
+        ), //if keyboard is open if open set margin to 0 else set margin to 50
 
-            navBarStyle: NavBarStyle.style3,
-          )),
+        popAllScreensOnTapOfSelectedTab: true,
+        popActionScreens: PopActionScreensType.all,
+        itemAnimationProperties: const ItemAnimationProperties(
+          duration: Duration(milliseconds: 200),
+          curve: Curves.ease,
+        ),
+        navBarHeight: 70,
+
+        screenTransitionAnimation: const ScreenTransitionAnimation(
+          animateTabTransition: true,
+          curve: Curves.ease,
+          duration: Duration(milliseconds: 200),
+        ),
+
+        navBarStyle: NavBarStyle.style3,
+      ),
     );
   }
 }

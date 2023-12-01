@@ -1,46 +1,47 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget withdrawCard(BuildContext context, int? amount) {
   return Container(
-    width: MediaQuery.of(context).size.width,
-    margin: const EdgeInsets.only(top: 20),
+    padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 40),
     decoration: BoxDecoration(
-      color: Colors.black,
-      borderRadius: BorderRadius.circular(15),
-      //kCardsColor border
-    ),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+        border: Border.all(color: ColorConsts.kCardsColor),
+        color: ColorConsts.kCardsColor),
+    width: MediaQuery.of(context).size.width,
+    margin: const EdgeInsets.only(top: 30),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Revenue Generated: \$${amount.toString()}',
-          style: const TextStyle(
-            color: ColorConsts.kHeadingsAndLogosColor,
-            fontSize: 28,
-            fontWeight: FontWeight.w600,
-            fontFamily: kFontFamily,
+        Center(
+          child: Text(
+            '\$ ${amount.toString()}',
+            style: const TextStyle(
+              color: ColorConsts.kHeadingsAndLogosColor,
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1,
+              fontFamily: kFontFamily,
+            ),
           ),
         ),
-        SizedBox(
-          height: 10,
+        const SizedBox(
+          height: 14,
         ),
-
-        Text(
+        const Text(
           "This is how much you've earned through your photoshoots.",
+          textAlign: TextAlign.center,
           style: TextStyle(
-            color: ColorConsts.kHeadingsAndLogosColor,
-            fontSize: 16,
+            color: ColorConsts.kBodyTextColor,
+            fontSize: 12,
+            letterSpacing: 0.17,
             fontWeight: FontWeight.w600,
             fontFamily: kFontFamily,
           ),
         ),
-        SizedBox(
-          height: 30,
-        ),
-        //full width rounded corner white button
       ],
     ),
   );

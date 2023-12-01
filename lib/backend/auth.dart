@@ -128,7 +128,7 @@ class Auth {
   static Future<int> forgotPassword(String email) async {
     try {
       final response = await ApiWrapper.post(
-        '/auth/users/reset_password/',
+        '/user/password_reset/',
         body: {
           'email': email,
         },

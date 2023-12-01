@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget packageCard({
@@ -16,8 +17,8 @@ Widget packageCard({
   return GestureDetector(
     onTap: onPressed,
     child: Container(
-      margin:
-          EdgeInsets.symmetric(vertical: AlignmentConstants.spaceBetweenCards),
+      margin: const EdgeInsets.symmetric(
+          vertical: AlignmentConstants.spaceBetweenCards),
       decoration: BoxDecoration(
           color: ColorConsts.kCardsColor,
           borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius)),
@@ -46,7 +47,7 @@ Widget packageCard({
                   baseColor: Colors.black,
                   highlightColor: Colors.grey,
                   child: const SizedBox(
-                    height: 150,
+                    height: 200,
                     child: Icon(
                       Icons.image,
                       size: 50,
@@ -66,7 +67,7 @@ Widget packageCard({
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Text(
-                    title,
+                    title.capitalize(),
                     style: const TextStyle(
                       color: ColorConsts.kHeadingsAndLogosColor,
                       fontSize: 15,

@@ -20,7 +20,6 @@ class TimeRangePickCustom extends StatefulWidget {
 class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   DateTime? _start;
   DateTime? _end;
-  bool jumpOverBusy = false;
   bool _isInRange(DateTime time) {
     if (_start == null || _end == null) {
       return true;
@@ -56,11 +55,27 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   }
 
   bool _isBusy(DateTime time) {
-    return widget.busyHours.any((busyTime) {
-      final start = busyTime;
-      final end = busyTime.add(const Duration(hours: 1));
-      return time.isAfter(start) && time.isBefore(end);
-    });
+    for (var bt in widget.busyHours) {
+      if (bt.hour == time.hour) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  bool _isJumpingOveraBusyHour(DateTime start, DateTime end) {
+    if (start.hour > end.hour) {
+      var temp = start;
+      start = end;
+      end = temp;
+      //clear temp
+    }
+    for (var bt in widget.busyHours) {
+      if (bt.hour > start.hour && bt.hour < end.hour) {
+        return true;
+      }
+    }
+    return false;
   }
 
   @override
@@ -129,6 +144,13 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                       TextButton(
                         onPressed: _start != null && _end != null
                             ? () {
+                                //if tim.hour is less than _start.hour, swap them
+                                if (_start!.hour > _end!.hour) {
+                                  var temp = _start;
+                                  _start = _end;
+                                  _end = temp;
+                                  //clear temp
+                                }
                                 widget.onDateRangeSelected(_start!, _end!);
                                 Navigator.pop(context);
                               }
@@ -166,7 +188,6 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
         : _isBusy(time)
             ? Colors.red
             : ColorConsts.kCardsColor;
-    final Color textColor = isSelected ? Colors.black : Colors.white;
     return ElevatedButton(
       onPressed: isInRange
           ? () {
@@ -174,39 +195,32 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                 if (_isBusy(time)) {
                   return;
                 }
-                if (_start == null && _end == null && !_isBusy(time)) {
+                if (_start == null) {
                   _start = time;
-                } else if (_start != null && _end == null && !_isBusy(time)) {
-                  //if there is any busy time between the start and end time, then do not set the end time
-                  for (var bt in widget.busyHours) {
-                    if (bt.isAfter(_start!) && bt.isBefore(time)) {
-                      jumpOverBusy = true;
-                      _start = time;
-                      return;
-                    }
-                  }
-                  if (time.isAfter(_start!)) {
-                    for (var bt in widget.busyHours) {
-                      if (bt.isAfter(_start!) && bt.isBefore(time)) {
-                        jumpOverBusy = true;
-                        _start = time;
-                        return;
-                      }
-                    }
-                    _end = time;
-                  } else {
-                    _end = _start;
-                    _start = time;
-                  }
-                } else {
-                  // Both _start and _end are already set, so we clear _end
-                  if (_start != time) {
+                  return;
+                }
+                if (_start != null) {
+                  //if tim.hour is less than _start.hour, swap them
+
+                  if (_isJumpingOveraBusyHour(_start!, time)) {
                     _start = time;
                     _end = null;
+                    return;
                   }
+                }
+                if (_end == null) {
+                  _end = time;
+                  return;
                 }
               });
               if (_start != null && _end != null) {
+                //if tim.hour is less than _start.hour, swap them
+                if (_start!.hour > _end!.hour) {
+                  var temp = _start;
+                  _start = _end;
+                  _end = temp;
+                  //clear temp
+                }
                 widget.onDateRangeSelected(_start!, _end!);
                 Navigator.pop(context);
               }

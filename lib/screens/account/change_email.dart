@@ -7,6 +7,7 @@ import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class ChangeEmail extends StatefulWidget {
@@ -23,16 +24,16 @@ class _ChangeEmailState extends State<ChangeEmail> {
   final TextEditingController _repatEmailController = TextEditingController();
   int currentIndex = 0;
   bool showPassword = false;
+  String? error;
+  bool? isError;
+
   @override
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isLoading = false;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Change Email'),
-        centerTitle: false,
-      ),
+      appBar: AppBar(),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(
@@ -43,137 +44,124 @@ class _ChangeEmailState extends State<ChangeEmail> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              Container(
-                padding:
-                    const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
-                decoration: BoxDecoration(
-                  color: ColorConsts.kCardsColor,
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                ),
-                child: Column(
-                  children: [
-                    inputFeildSettings(
-                        hintText: 'Current Password',
-                        controller: _emailController,
-                        inputType: TextInputType.visiblePassword,
-                        obscureText: !showPassword,
-                        maxLines: 1,
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            showPassword
-                                ? Icons.visibility
-                                : Icons.visibility_off,
-                            color: ColorConsts.kHeadingsAndLogosColor,
+              const Text(
+                'Add new email address',
+                style: TextStyle(
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w600),
+              ),
+              Column(
+                children: [
+                  // ignore: prefer_const_constructors
+                  SizedBox(
+                    height: 30,
+                  ),
+                  error != null
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: error!,
+                            type: isError == true ? 'error' : 'success',
                           ),
-                          onPressed: () {
-                            setState(() {
-                              showPassword = !showPassword;
-                            });
-                          },
+                        )
+                      : const SizedBox.shrink(),
+                  inputFeildSettings(
+                      hintText: 'Current Password',
+                      controller: _emailController,
+                      inputType: TextInputType.visiblePassword,
+                      obscureText: !showPassword,
+                      maxLines: 1,
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          showPassword
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                          color: ColorConsts.kHeadingsAndLogosColor,
                         ),
-                        validator: Validators.passwordValidation),
-                    const SizedBox(height: 10),
-                    inputFeildSettings(
-                        hintText: 'New Email',
-                        controller: _newEmailController,
-                        inputType: TextInputType.emailAddress,
-                        obscureText: false,
-                        validator: Validators.validateEmail),
-                    const SizedBox(height: 10),
-                    inputFeildSettings(
-                        hintText: 'Repeat Email',
-                        controller: _repatEmailController,
-                        inputType: TextInputType.emailAddress,
-                        obscureText: false,
-                        validator: Validators.validateEmail),
-                    const SizedBox(height: 10),
-                    const SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        cancelBtnCommon(
-                            text: 'Cancel',
-                            onPressed: (() => {
-                                  Navigator.of(context).pop(),
-                                })),
-                        submitBtnCommon(
-                            text: 'Submit',
-                            onPressed: () {
-                              EasyLoading.show(status: 'Changing email...');
-                              if (_emailController.text.isNotEmpty &&
-                                  _newEmailController.text.isNotEmpty &&
-                                  _repatEmailController.text.isNotEmpty) {
-                                if (_newEmailController.text ==
-                                    _repatEmailController.text) {
-                                  UpdateEmailModel updateEmailModel =
-                                      UpdateEmailModel(
-                                          newEmail: _newEmailController.text,
-                                          currentPassword:
-                                              _emailController.text);
-                                  EasyLoading.show(status: 'Changing email');
-                                  Provider.of<ProfileP>(context, listen: false)
-                                      .setEmail(updateEmailModel)
-                                      .then((value) {
-                                    if (value == 204) {
-                                      EasyLoading.dismiss();
-                                      EasyLoading.showSuccess(
-                                          'Email changed successfully');
-                                    } else {
-                                      EasyLoading.dismiss();
+                        onPressed: () {
+                          setState(() {
+                            showPassword = !showPassword;
+                          });
+                        },
+                      ),
+                      validator: Validators.passwordValidation),
+                  const SizedBox(height: 20),
+                  inputFeildSettings(
+                      hintText: 'New Email',
+                      controller: _newEmailController,
+                      inputType: TextInputType.emailAddress,
+                      obscureText: false,
+                      validator: Validators.validateEmail),
+                  const SizedBox(height: 20),
+                  inputFeildSettings(
+                      hintText: 'Repeat Email',
+                      controller: _repatEmailController,
+                      inputType: TextInputType.emailAddress,
+                      obscureText: false,
+                      validator: Validators.validateEmail),
+                  const SizedBox(height: 20),
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      cancelBtnCommon(
+                          text: 'Cancel',
+                          onPressed: (() => {
+                                Navigator.of(context).pop(),
+                              })),
+                      submitBtnCommon(
+                          text: 'Submit',
+                          onPressed: () {
+                            error = null;
+                            if (_emailController.text.isNotEmpty &&
+                                _newEmailController.text.isNotEmpty &&
+                                _repatEmailController.text.isNotEmpty) {
+                              if (_newEmailController.text ==
+                                  _repatEmailController.text) {
+                                UpdateEmailModel updateEmailModel =
+                                    UpdateEmailModel(
+                                        newEmail: _newEmailController.text,
+                                        currentPassword: _emailController.text);
+                                EasyLoading.show(status: 'Changing email');
+                                Provider.of<ProfileP>(context, listen: false)
+                                    .setEmail(updateEmailModel)
+                                    .then((value) {
+                                  if (value == 204) {
+                                    EasyLoading.dismiss();
+                                    setState(() {
+                                      isError = false;
 
-                                      EasyLoading.showError(
-                                          'Error changing email');
-                                    }
-                                  });
-                                } else {
-                                  isLoading = false;
-                                  showGeneralDialog(
-                                      context: context,
-                                      pageBuilder: (context, animation,
-                                          secondaryAnimation) {
-                                        return AlertDialog(
-                                          backgroundColor:
-                                              ColorConsts.kCardsColor,
-                                          elevation: 20,
-                                          title: const Text('Error'),
-                                          content: const Text(
-                                              'Please enter same email in both fields'),
-                                          actions: [
-                                            TextButton(
-                                                onPressed: () {
-                                                  Navigator.of(context).pop();
-                                                },
-                                                child: const Text('Ok'))
-                                          ],
-                                        );
-                                      });
-                                }
+                                      error = 'Email updated successfully';
+                                    });
+                                  } else {
+                                    EasyLoading.dismiss();
+                                    setState(() {
+                                      error = 'Error updating email';
+                                      isError = true;
+                                    });
+                                  }
+                                });
                               } else {
                                 isLoading = false;
-                                showGeneralDialog(
-                                    context: context,
-                                    pageBuilder: (context, animation,
-                                        secondaryAnimation) {
-                                      return AlertDialog(
-                                        title: const Text('Error'),
-                                        content: const Text(
-                                            'Please fill all the fields'),
-                                        actions: [
-                                          TextButton(
-                                              onPressed: () {
-                                                Navigator.of(context).pop();
-                                              },
-                                              child: const Text('Ok'))
-                                        ],
-                                      );
-                                    });
+
+                                setState(() {
+                                  error =
+                                      'Please enter same email in both fields';
+                                  isError = true;
+                                });
                               }
-                            }),
-                      ],
-                    )
-                  ],
-                ),
+                            } else {
+                              isLoading = false;
+                              setState(() {
+                                error = 'Please fill all the fields';
+                                isError = true;
+                              });
+                            }
+                          }),
+                    ],
+                  )
+                ],
               ),
             ],
           ),

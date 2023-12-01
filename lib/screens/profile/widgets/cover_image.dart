@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget coverPic({required String url}) {
@@ -15,7 +16,8 @@ Widget coverPic({required String url}) {
           repeat: ImageRepeat.noRepeat,
         ),
         //rounded corners
-        borderRadius: const BorderRadius.all(Radius.circular(10)),
+        borderRadius: const BorderRadius.all(
+            Radius.circular(AlignmentConstants.borderRadius)),
       ),
     ),
     placeholder: (context, url) => Center(
@@ -25,8 +27,9 @@ Widget coverPic({required String url}) {
         child: Container(
           height: 150,
           width: double.infinity,
-          decoration: const BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(10)),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.all(
+                Radius.circular(AlignmentConstants.borderRadius)),
             color: Colors.white,
           ),
         ),

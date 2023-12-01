@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/profile/widgets/cover_image.dart';
 import 'package:nyoko/screens/profile/widgets/heading.dart';
 import 'package:nyoko/screens/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/screens/profile/widgets/profilepic.dart';
 import 'package:nyoko/screens/profile/widgets/submit.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class EditProfile extends StatefulWidget {
@@ -42,6 +45,8 @@ class _EditProfileState extends State<EditProfile> {
   TextEditingController cameraController = TextEditingController();
 
   DateTime? selectedDate;
+  String? error;
+  bool? isError;
 
   @override
   void initState() {
@@ -96,6 +101,15 @@ class _EditProfileState extends State<EditProfile> {
                   const SizedBox(
                     height: 30,
                   ),
+                  error != null
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: error!,
+                            type: isError == true ? 'error' : 'success',
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -171,7 +185,6 @@ class _EditProfileState extends State<EditProfile> {
                   ),
                   Container(
                     decoration: BoxDecoration(
-                      color: ColorConsts.kCardsColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Form(
@@ -311,68 +324,62 @@ class _EditProfileState extends State<EditProfile> {
                           const SizedBox(
                             height: 20,
                           ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              submitButton(
-                                  text: 'Submit',
-                                  onPressed: () {
-                                    ProfileModel profileModel = ProfileModel(
-                                      firstName: firstName.text,
-                                      lastName: lastName.text,
-                                      gender: gender.text,
-                                      homeLocation: homeAdress.text,
-                                      dateBirth: selectedDate ??
-                                          DateTime.now().subtract(
-                                              const Duration(days: 18 * 365)),
-                                      phone: phoneController.text,
-                                      languages: languageController.text,
-                                      about: bioController.text,
-                                      camera: cameraController.text,
-                                    );
-                                    if (_formKey.currentState!.validate()) {
-                                      Provider.of<ProfileP>(context,
-                                              listen: false)
-                                          .updateProfile(profileModel)
-                                          .then((value) => {
-                                                if (value == 200)
-                                                  {
-                                                    //alert
-                                                    showDialog(
-                                                      context: context,
-                                                      builder: (context) =>
-                                                          const AlertDialog(
-                                                        backgroundColor:
-                                                            ColorConsts
-                                                                .kCardsColor,
-                                                        icon: Icon(
-                                                          Icons.check_circle,
-                                                          color: Colors.green,
-                                                        ),
-                                                        title: Text(
-                                                          'Success',
-                                                          style: TextStyle(
-                                                            color: Colors.green,
-                                                          ),
-                                                        ),
-                                                        content: Center(
-                                                          heightFactor: 1.5,
-                                                          child: Text(
-                                                            'Profile updated successfully',
-                                                            style: TextStyle(
-                                                              color:
-                                                                  Colors.green,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  }
-                                              });
-                                    }
-                                  }),
-                            ],
+                          Container(
+                            width: double.infinity,
+                            height: 46,
+                            child: ElevatedButton(
+                              onPressed: () {
+                                ProfileModel profileModel = ProfileModel(
+                                  firstName: firstName.text,
+                                  lastName: lastName.text,
+                                  gender: gender.text,
+                                  homeLocation: homeAdress.text,
+                                  dateBirth: selectedDate ??
+                                      DateTime.now().subtract(
+                                          const Duration(days: 18 * 365)),
+                                  phone: phoneController.text,
+                                  languages: languageController.text,
+                                  about: bioController.text,
+                                  camera: cameraController.text,
+                                );
+                                if (_formKey.currentState!.validate()) {
+                                  Provider.of<ProfileP>(context, listen: false)
+                                      .updateProfile(profileModel)
+                                      .then((value) => {
+                                            if (value == 200)
+                                              {
+                                                //alert
+                                                setState(() {
+                                                  isError = false;
+                                                  error =
+                                                      'Profile Updated Successfully';
+                                                })
+                                              }
+                                          });
+                                }
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor:
+                                    ColorConsts.kPrimaryButtonColor,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(
+                                      AlignmentConstants.borderRadius),
+                                ),
+                              ),
+                              child: const Text(
+                                'Submit',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  color: ColorConsts.blackColor,
+                                  fontWeight: FontWeight.w800,
+                                  fontFamily: kFontFamily,
+                                ),
+                              ),
+                            ),
                           ),
+                          const SizedBox(
+                            height: 50,
+                          )
                         ],
                       ),
                     ),

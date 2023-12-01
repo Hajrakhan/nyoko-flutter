@@ -10,6 +10,7 @@ import 'package:nyoko/screens/account/change_username.dart';
 import 'package:nyoko/screens/account/delete_account.dart';
 import 'package:nyoko/screens/account/revenue.dart';
 import 'package:nyoko/screens/settings/widgets/settingTile.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
@@ -23,7 +24,9 @@ class AccountScreen extends StatelessWidget {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        leading: backButton((context)),
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(
@@ -60,7 +63,7 @@ class AccountScreen extends StatelessWidget {
                     }),
               if (isPhotographer)
                 const Divider(
-                  color: ColorConsts.kBodyTextColor,
+                  color: ColorConsts.kCardsColor,
                   thickness: 0.3,
                 ),
               settingTile(
@@ -74,7 +77,7 @@ class AccountScreen extends StatelessWidget {
                         screen: const ChangeEmail(), withNavBar: true);
                   }),
               const Divider(
-                color: ColorConsts.kBodyTextColor,
+                color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
               settingTile(
@@ -89,7 +92,7 @@ class AccountScreen extends StatelessWidget {
                         screen: const ChangePassword(), withNavBar: true);
                   }),
               const Divider(
-                color: ColorConsts.kBodyTextColor,
+                color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
               settingTile(
@@ -103,7 +106,7 @@ class AccountScreen extends StatelessWidget {
                         screen: const ChangeUsername(), withNavBar: true);
                   }),
               const Divider(
-                color: ColorConsts.kBodyTextColor,
+                color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
               settingTile(
@@ -117,7 +120,7 @@ class AccountScreen extends StatelessWidget {
                         screen: const ChangeCurrency(), withNavBar: true);
                   }),
               const Divider(
-                color: ColorConsts.kBodyTextColor,
+                color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
               settingTile(
@@ -131,7 +134,7 @@ class AccountScreen extends StatelessWidget {
                         screen: const DeleteAccount(), withNavBar: true);
                   }),
               const Divider(
-                color: ColorConsts.kBodyTextColor,
+                color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
             ],

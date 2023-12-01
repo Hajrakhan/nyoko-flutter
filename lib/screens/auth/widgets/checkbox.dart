@@ -29,9 +29,7 @@ Widget checkboxCustom({
           ),
         ),
       ),
-      textCustom(
-        title: text,
-      ),
+      textCustom(title: text, fontSize: 12),
     ],
   );
 }

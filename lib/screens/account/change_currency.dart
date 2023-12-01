@@ -8,6 +8,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class ChangeCurrency extends StatefulWidget {
@@ -22,6 +23,9 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
   String? selectedValue = "USD";
   final _dropdownFormKey = GlobalKey<FormState>();
   final bool _isLoading = false;
+  String? error;
+  bool? isError;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -49,110 +53,119 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              headingCommon('Change Currency'),
-              const SizedBox(height: 20),
-              Container(
-                padding:
-                    const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
-                decoration: BoxDecoration(
-                  color: ColorConsts.kCardsColor,
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                ),
-                child: Column(
-                  children: [
-                    Consumer<ProfileP>(
-                      builder: (context, ProfileP profileP, child) {
-                        return FutureBuilder(
-                          future: profileP.getCurrency(),
-                          builder: (context, snapshot) {
-                            List<DropdownMenuItem<String>>? dropdownItems = [];
-                            if (snapshot.hasData) {
-                              List<CurrencyModel> currencies =
-                                  snapshot.data as List<CurrencyModel>;
-                              for (var element in currencies) {
-                                dropdownItems.add(
-                                  DropdownMenuItem(
-                                    value: element.code,
-                                    child: Text(element.code),
-                                  ),
-                                );
-                              }
+              const SizedBox(height: 30),
+              const Text(
+                'Add new currency',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+              ),
+              Column(
+                children: [
+                  const SizedBox(height: 40),
+                  error != null
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: error!,
+                            type: isError == true ? 'error' : 'success',
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                  Consumer<ProfileP>(
+                    builder: (context, ProfileP profileP, child) {
+                      return FutureBuilder(
+                        future: profileP.getCurrency(),
+                        builder: (context, snapshot) {
+                          List<DropdownMenuItem<String>>? dropdownItems = [];
+                          if (snapshot.hasData) {
+                            List<CurrencyModel> currencies =
+                                snapshot.data as List<CurrencyModel>;
+                            for (var element in currencies) {
+                              dropdownItems.add(
+                                DropdownMenuItem(
+                                  value: element.code,
+                                  child: Text(element.code),
+                                ),
+                              );
                             }
-                            if (snapshot.hasData) {
-                              return DropdownButtonFormField(
-                                  icon: const Icon(
-                                    Icons.arrow_drop_down,
-                                    color: Colors.white,
+                          }
+                          if (snapshot.hasData) {
+                            return DropdownButtonFormField(
+                                icon: const Icon(
+                                  Icons.arrow_drop_down,
+                                  color: Colors.white,
+                                ),
+                                decoration: InputDecoration(
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: const BorderSide(
+                                        color: ColorConsts.kCardsColor,
+                                        width: 2),
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
                                   ),
-                                  decoration: InputDecoration(
-                                    enabledBorder: OutlineInputBorder(
-                                      borderSide: const BorderSide(
-                                          color: Colors.black, width: 2),
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    border: OutlineInputBorder(
-                                      borderSide: const BorderSide(
-                                          color: Colors.black, width: 2),
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    filled: true,
-                                    fillColor: Colors.black38,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                      vertical: 10, horizontal: 20),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
                                   ),
-                                  validator: (value) => value == null
-                                      ? "Select a Currency"
-                                      : null,
-                                  dropdownColor: Colors.black,
-                                  value: selectedValue,
-                                  onChanged: (String? newValue) {
-                                    setState(() {
-                                      selectedValue = newValue!;
-                                    });
-                                  },
-                                  items: dropdownItems);
-                            }
-                            return const Center(
-                              child: CircularProgressIndicator(),
-                            );
-                          },
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        cancelBtnCommon(
-                            text: 'Cancel',
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            }),
-                        submitBtnCommon(
-                            text: 'Update',
-                            onPressed: () {
-                              if (selectedValue != null) {
-                                EasyLoading.show(status: 'loading...');
+                                  filled: true,
+                                  fillColor: ColorConsts.kCardsColor,
+                                ),
+                                validator: (value) =>
+                                    value == null ? "Select a Currency" : null,
+                                dropdownColor: Colors.black,
+                                value: selectedValue,
+                                onChanged: (String? newValue) {
+                                  setState(() {
+                                    selectedValue = newValue!;
+                                  });
+                                },
+                                items: dropdownItems);
+                          }
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      cancelBtnCommon(
+                          text: 'Cancel',
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          }),
+                      submitBtnCommon(
+                          text: 'Update',
+                          onPressed: () {
+                            if (selectedValue != null) {
+                              EasyLoading.show(status: 'loading...');
 
-                                Provider.of<ProfileP>(context, listen: false)
-                                    .updateCurrency(selectedValue!)
-                                    .then((value) {
-                                  if (value == 200) {
-                                    Provider.of<PackageProvider>(context,
-                                            listen: false)
-                                        .setcurrentCurrency(selectedValue!);
-                                    EasyLoading.showSuccess('Currency Updated');
-                                  } else {
-                                    EasyLoading.showError(
-                                        'Something went wrong');
-                                  }
-                                  EasyLoading.dismiss();
-                                });
-                              }
-                            }),
-                      ],
-                    ),
-                  ],
-                ),
+                              Provider.of<ProfileP>(context, listen: false)
+                                  .updateCurrency(selectedValue!)
+                                  .then((value) {
+                                EasyLoading.dismiss();
+
+                                if (value == 200) {
+                                  setState(() {
+                                    isError = false;
+                                    error = 'Currency Updated Successfully';
+                                  });
+                                } else {
+                                  setState(() {
+                                    isError = false;
+                                    error = 'Something went wrong';
+                                  });
+                                }
+                              });
+                            }
+                          }),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),

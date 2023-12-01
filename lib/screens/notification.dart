@@ -1,11 +1,9 @@
 import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
-import 'package:nyoko/screens/chat/chats.dart';
-import 'package:nyoko/screens/photoshoots.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class NotificationTile extends StatefulWidget {
   final NotificationModel notification;
@@ -33,17 +31,11 @@ class _NotificationTileState extends State<NotificationTile> {
         setState(() {
           widget.notification.read = true;
         });
-        //if widget.notification.type == 'new_chat' go to chat screen or typ is included in bookingScreenType go to booking screen
-        if (widget.notification.type == 'new_chat') {
-          PersistentNavBarNavigator.pushNewScreen(context,
-              screen: NotificationsScreen(), withNavBar: true);
-        }
-        if (bookingScreenType.contains(widget.notification.type)) {
-          PersistentNavBarNavigator.pushNewScreen(context,
-              screen: const PhotoshootScreen(), withNavBar: true);
-        } else {
-          PersistentNavBarNavigator.pushNewScreen(context,
-              screen: NotificationsScreen(), withNavBar: true);
+
+        String url =
+            widget.notification.url!.replaceFirst('https://api.nyoko.com', "");
+        if (url != null || url != '') {
+          context.push(url);
         }
       },
       child: Container(
@@ -103,7 +95,7 @@ class _NotificationTileState extends State<NotificationTile> {
                   const SizedBox(height: 5),
                   Text(
                     widget.notification.description ?? '',
-                    maxLines: readMore ? 10 : 3,
+                    maxLines: 4,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.white,

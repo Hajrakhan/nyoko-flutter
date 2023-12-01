@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -11,6 +12,7 @@ import 'package:nyoko/screens/becomeaph/onboarding.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
+import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
 import 'package:nyoko/screens/settings/bookmarkeduser.dart';
@@ -51,9 +53,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
         : Scaffold(
             body: Container(
               color: ColorConsts.kBackgroundColor,
-              padding: const EdgeInsets.symmetric(
-                  horizontal: AlignmentConstants.horizontalPadding,
-                  vertical: AlignmentConstants.topPadding),
+              padding: const EdgeInsets.only(
+                  left: AlignmentConstants.horizontalPadding,
+                  right: AlignmentConstants.horizontalPadding,
+                  top: AlignmentConstants.topPadding),
               child: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,7 +125,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         : const SizedBox(),
                     if (widget.isLogedIn!)
                       const Divider(
-                        color: ColorConsts.kBodyTextColor,
+                        color: ColorConsts.kCardsColor,
                         thickness: 0.5,
                       ),
                     widget.isLogedIn!
@@ -156,7 +159,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                     //divider
                     const Divider(
-                      color: ColorConsts.kBodyTextColor,
+                      color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
                     widget.isLogedIn!
@@ -185,7 +188,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                     //divider
                     const Divider(
-                      color: ColorConsts.kBodyTextColor,
+                      color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
                     widget.isLogedIn! && !widget.isPhotographer!
@@ -205,7 +208,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     //is loged in and is photographer show settings tile for Calendar
                     if (widget.isLogedIn! && !widget.isPhotographer!)
                       const Divider(
-                        color: ColorConsts.kBodyTextColor,
+                        color: ColorConsts.kCardsColor,
+                        thickness: 0.5,
+                      ),
+
+                    // settingTile(
+                    //   title: 'Calender',
+                    //   icon: const Icon(Icons.feedback_outlined,
+                    //       color: ColorConsts.kBodyTextColor),
+                    //   onTap: () {
+                    //     PersistentNavBarNavigator.pushNewScreen(context,
+                    //         screen: const CalanderScreen(), withNavBar: true);
+                    //   },
+                    // ),
+                    if (widget.isLogedIn! && widget.isPhotographer!)
+                      settingTile(
+                        title: 'Packages',
+                        icon: SvgPicture.asset(
+                          'assets/icons/packages.svg',
+                          color: ColorConsts.kBodyTextColor,
+                          theme: const SvgTheme(
+                            currentColor: ColorConsts.kBodyTextColor,
+                          ),
+                        ),
+                        onTap: () {
+                          PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: const PackagesScreen(), withNavBar: true);
+                        },
+                      ),
+                    if (widget.isLogedIn! && widget.isPhotographer!)
+                      const Divider(
+                        color: ColorConsts.kCardsColor,
                         thickness: 0.5,
                       ),
                     settingTile(
@@ -218,7 +251,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       },
                     ),
                     const Divider(
-                      color: ColorConsts.kBodyTextColor,
+                      color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
                     settingTile(
@@ -231,7 +264,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       },
                     ),
                     const Divider(
-                      color: ColorConsts.kBodyTextColor,
+                      color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
                     settingTile(
@@ -244,7 +277,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       },
                     ),
                     const Divider(
-                      color: ColorConsts.kBodyTextColor,
+                      color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
                     widget.isLogedIn!

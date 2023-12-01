@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/auth/widgets/heading.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
@@ -14,28 +16,23 @@ class MessageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(leading: backButton(context)),
       body: Container(
-        height: MediaQuery.of(context).size.height,
         width: MediaQuery.of(context).size.width,
         //background image
 
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: const EdgeInsets.only(
+            left: 20, right: 20, top: AlignmentConstants.topPadding - 50),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              const SizedBox(
-                height: 60,
-              ),
-              const SizedBox(
-                height: 50,
-              ),
               headingCustom(title: args.title),
               const SizedBox(
                 height: 20,
               ),
-              textCustom(title: args.message, maxLines: 5),
+              textCustom(title: args.message, maxLines: 8),
               const SizedBox(
                 height: 20,
               ),

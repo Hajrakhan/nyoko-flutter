@@ -8,6 +8,8 @@ import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class ChangeUsername extends StatefulWidget {
@@ -24,12 +26,13 @@ class _ChangeUsernameState extends State<ChangeUsername> {
       TextEditingController();
   int currentIndex = 0;
   bool showPassword = false;
+  String? error;
+  bool? isError;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Change Username'),
-        centerTitle: false,
+        leading: backButton(context),
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -41,101 +44,98 @@ class _ChangeUsernameState extends State<ChangeUsername> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              Container(
-                padding:
-                    const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
-                decoration: BoxDecoration(
-                  color: ColorConsts.kCardsColor,
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                ),
-                child: Column(
-                  children: [
-                    //show old username
-                    FutureBuilder(
-                      future: Provider.of<ProfileP>(context).getProfile(),
-                      builder: (context, snapshot) {
-                        if (snapshot.hasData) {
-                          return Text(
-                            'Current Username: ${snapshot.data!.username}',
-                            style: const TextStyle(
-                              color: ColorConsts.kBodyTextColor,
-                              fontSize: 16,
-                            ),
-                          );
-                        } else {
-                          return const Text(
-                            'Current Username: ',
-                            style: TextStyle(
-                              color: ColorConsts.kBodyTextColor,
-                              fontSize: 16,
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                    const SizedBox(height: 10),
-
-                    inputFeildSettings(
-                        hintText: 'New Username',
-                        controller: _usernameController,
-                        inputType: TextInputType.emailAddress,
-                        obscureText: false,
-                        validator: Validators.validateEmail),
-                    const SizedBox(height: 10),
-                    inputFeildSettings(
-                        hintText: 'Verify  Password',
-                        controller: _repeatUsernameController,
-                        inputType: TextInputType.visiblePassword,
-                        obscureText: !showPassword,
-                        maxLines: 1,
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            showPassword
-                                ? Icons.visibility
-                                : Icons.visibility_off,
-                            color: ColorConsts.kHeadingsAndLogosColor,
+              const Text(
+                'Add new username',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+              ),
+              Column(
+                children: [
+                  //show old username
+                  const SizedBox(height: 20),
+                  error != null
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: error!,
+                            type: isError == true ? 'error' : 'success',
                           ),
-                          onPressed: () {
-                            setState(() {
-                              showPassword = !showPassword;
-                            });
-                          },
+                        )
+                      : const SizedBox.shrink(),
+                  FutureBuilder(
+                    future: Provider.of<ProfileP>(context).getProfile(),
+                    builder: (context, snapshot) {
+                      if (snapshot.hasData) {
+                        return Text(
+                          'Current Username: ${snapshot.data!.username}',
+                          style: const TextStyle(
+                            color: ColorConsts.kBodyTextColor,
+                            fontSize: 16,
+                          ),
+                        );
+                      } else {
+                        return const Text(
+                          'Current Username: ',
+                          style: TextStyle(
+                            color: ColorConsts.kBodyTextColor,
+                            fontSize: 16,
+                          ),
+                        );
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 20),
+
+                  inputFeildSettings(
+                      hintText: 'New Username',
+                      controller: _usernameController,
+                      inputType: TextInputType.emailAddress,
+                      obscureText: false,
+                      validator: Validators.validateEmail),
+                  const SizedBox(height: 20),
+                  inputFeildSettings(
+                      hintText: 'Verify  Password',
+                      controller: _repeatUsernameController,
+                      inputType: TextInputType.visiblePassword,
+                      obscureText: !showPassword,
+                      maxLines: 1,
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          showPassword
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                          color: ColorConsts.kHeadingsAndLogosColor,
                         ),
-                        validator: Validators.passwordValidation),
-                    const SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        cancelBtnCommon(
-                            text: 'Cancel',
-                            onPressed: (() => {
-                                  Navigator.of(context).pop(),
-                                })),
-                        submitBtnCommon(
-                            text: 'Submit',
-                            onPressed: () {
-                              //validate the form
-                              if (_usernameController.text.isEmpty) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text(
-                                      'Please enter your username',
-                                    ),
-                                  ),
-                                );
-                                return;
-                              }
-                              if (_repeatUsernameController.text.isEmpty) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text(
-                                      'Please enter your password',
-                                    ),
-                                  ),
-                                );
-                                return;
-                              }
+                        onPressed: () {
+                          setState(() {
+                            showPassword = !showPassword;
+                          });
+                        },
+                      ),
+                      validator: Validators.passwordValidation),
+                  const SizedBox(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      cancelBtnCommon(
+                          text: 'Cancel',
+                          onPressed: (() => {
+                                Navigator.of(context).pop(),
+                              })),
+                      submitBtnCommon(
+                          text: 'Submit',
+                          onPressed: () {
+                            //validate the form
+                            if (_usernameController.text.isEmpty) {
+                              setState(() {
+                                isError = true;
+                                error = 'Please enter your username';
+                              });
+                            } else if (_repeatUsernameController.text.isEmpty) {
+                              setState(() {
+                                isError = true;
+                                error = 'Please enter your password';
+                              });
+                            } else {
                               EasyLoading.show(status: 'Loading...');
                               Provider.of<ProfileP>(context, listen: false)
                                   .updateUsername(
@@ -147,25 +147,30 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                                         if (value['status'] == 200)
                                           {
                                             EasyLoading.dismiss(),
-                                            EasyLoading.showSuccess(
-                                                'Username changed successfully'),
-                                            Navigator.of(context).pop(),
+                                            setState(() {
+                                              isError = false;
+                                              error =
+                                                  'Username updated successfully';
+                                            })
                                           }
                                         else
                                           {
                                             EasyLoading.dismiss(),
                                             //json decode the value['message'] and get the error message
-                                            EasyLoading.showError(
-                                              json.decode(value['message']
-                                                  .toString())['error'],
-                                            ),
+
+                                            setState(() {
+                                              isError = true;
+                                              error = json.decode(
+                                                  value['message']
+                                                      .toString())['error'];
+                                            })
                                           },
                                       });
-                            }),
-                      ],
-                    )
-                  ],
-                ),
+                            }
+                          }),
+                    ],
+                  )
+                ],
               ),
             ],
           ),

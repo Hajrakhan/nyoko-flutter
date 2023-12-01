@@ -1,3 +1,7 @@
+import 'dart:io';
+import 'dart:ui';
+
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -8,6 +12,7 @@ import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/screens/profile/widgets/p_add_btn.dart';
 import 'package:nyoko/screens/profile/widgets/portfolio_element.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class PotfolioWidget extends StatefulWidget {
@@ -18,133 +23,194 @@ class PotfolioWidget extends StatefulWidget {
 }
 
 class _PotfolioWidgetState extends State<PotfolioWidget> {
+  String? error;
+  bool? isError;
   @override
   Widget build(BuildContext context) {
     return Consumer<Portfolio_P>(
       builder: (context, Portfolio_P value, child) {
         return SingleChildScrollView(
-          child: GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: value.getPortfolio.length + 1,
-            gridDelegate: //auto increase the main axis count
-                const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 300,
-              childAspectRatio: 1 / 1,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 20,
-            ),
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                //if the porttfolio is more then 10 do not show the add button
-                if (value.getPortfolio.length >= 10) {
-                  return Container(
-                    height: 200,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: ColorConsts.kCardsColor,
-                      borderRadius: BorderRadius.circular(
-                          AlignmentConstants.borderRadius),
-                      //dash border
-                      border: Border.all(
-                          color: ColorConsts.kCardsColor,
-                          width: 2,
-                          style: BorderStyle.solid),
-                    ),
-                    child: const Center(
-                      child: Text(
-                        'You can upload only 10 photos on your portfolio.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: ColorConsts.kBodyTextColor,
-                          fontSize: 12,
-                          fontFamily: kFontFamily,
-                        ),
+          child: Column(
+            children: [
+              error != null
+                  ? Container(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: InfoWidget(
+                        content: error!,
+                        type: isError == true ? 'error' : 'success',
                       ),
+                    )
+                  : const SizedBox.shrink(),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: value.getPortfolio.length + 1,
+                padding: EdgeInsets.only(top: 10),
+                gridDelegate: //auto increase the main axis count
+                    const SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 300,
+                  childAspectRatio: 1 / 1,
+                  crossAxisSpacing: 20,
+                  mainAxisSpacing: 20,
+                ),
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    //if the porttfolio is more then 10 do not show the add button
+                    if (value.getPortfolio.length >= 10) {
+                      return Container(
+                        height: 200,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: ColorConsts.kCardsColor,
+                          borderRadius: BorderRadius.circular(
+                              AlignmentConstants.borderRadius),
+                          //dash border
+                          border: Border.all(
+                              color: ColorConsts.kCardsColor,
+                              width: 2,
+                              style: BorderStyle.solid),
+                        ),
+                        child: const Center(
+                          child: Text(
+                            'You can upload only 10 photos on your portfolio.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: ColorConsts.kBodyTextColor,
+                              fontSize: 12,
+                              fontFamily: kFontFamily,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    return PortfolioButton(
+                      context,
+                      (() => {
+                            ImagePicker()
+                                .pickMultiImage(
+                                    maxHeight: 1000,
+                                    maxWidth: 1000,
+                                    imageQuality: 100)
+                                .then((value) {
+                              if (value.isNotEmpty) {
+                                EasyLoading.show(status: 'Uploading...');
+                                for (var i = 0; i < value.length; i++) {
+                                  Provider.of<Portfolio_P>(context,
+                                          listen: false)
+                                      .addPortfolioBe(value[i])
+                                      .then((value) => {
+                                            EasyLoading.dismiss(),
+                                            setState(() {
+                                              isError = false;
+                                              error =
+                                                  'Photos updated successfully';
+                                            }),
+                                          });
+                                }
+                              }
+                            })
+                          }),
+                    );
+                  }
+                  return GestureDetector(
+                    onTap: () {
+                      //show image in full screen using hero animation in a dialog
+
+                      showDialog(
+                          barrierColor: Colors.black.withOpacity(0.6),
+                          context: context,
+                          builder: (context) {
+                            int? _currentIndex = value.getPortfolio.indexWhere(
+                                (element) =>
+                                    element.id ==
+                                    value.getPortfolio[index - 1].id);
+
+                            return StatefulBuilder(
+                                builder: (context, setState) {
+                              return Stack(
+                                children: [
+                                  BackdropFilter(
+                                    filter: ImageFilter.blur(
+                                        sigmaX: 5.0, sigmaY: 5.0),
+                                    child: AlertDialog(
+                                      insetPadding: const EdgeInsets.only(
+                                          left: 21,
+                                          right: 21,
+                                          bottom: 120,
+                                          top: 10),
+                                      contentPadding: const EdgeInsets.all(0),
+                                      content: Stack(
+                                        alignment: Alignment.center,
+                                        children: [
+                                          Positioned(
+                                            child: CachedNetworkImage(
+                                              imageUrl: value
+                                                  .getPortfolio![_currentIndex!]
+                                                  .file,
+                                              fit: BoxFit.fill,
+                                              height: 400,
+                                              width: MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.95,
+                                            ),
+                                          ),
+                                          Positioned(
+                                            left: 0,
+                                            child: IconButton(
+                                              icon: const Icon(
+                                                Icons.arrow_back_ios,
+                                                size: 20,
+                                                color: ColorConsts
+                                                    .kHeadingsAndLogosColor,
+                                              ),
+                                              onPressed: () {
+                                                setState(() {
+                                                  _currentIndex =
+                                                      ((_currentIndex! - 1) %
+                                                          value.getPortfolio
+                                                              .length);
+                                                });
+                                              },
+                                            ),
+                                          ),
+                                          Positioned(
+                                            right: 0,
+                                            child: IconButton(
+                                              icon: const Icon(
+                                                Icons.arrow_forward_ios,
+                                                size: 20,
+                                                color: ColorConsts
+                                                    .kHeadingsAndLogosColor,
+                                              ),
+                                              onPressed: () {
+                                                setState(() {
+                                                  _currentIndex =
+                                                      ((_currentIndex! + 1) %
+                                                          value.getPortfolio
+                                                              .length);
+                                                });
+                                              },
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            });
+                          });
+                    },
+                    child: PortfolioElement(
+                      url: value.getPortfolio[index - 1].file,
+                      thumbnail: value.getPortfolio[index - 1].thumbnail ?? '',
+                      id: value.getPortfolio[index - 1].id.toString(),
                     ),
                   );
-                }
-                return PortfolioButton(
-                  context,
-                  (() => {
-                        ImagePicker()
-                            .pickMultiImage(
-                                maxHeight: 1000,
-                                maxWidth: 1000,
-                                imageQuality: 100)
-                            .then((value) {
-                          if (value.isNotEmpty) {
-                            EasyLoading.show(status: 'Uploading...');
-                            for (var i = 0; i < value.length; i++) {
-                              Provider.of<Portfolio_P>(context, listen: false)
-                                  .addPortfolioBe(value[i])
-                                  .then((value) => {
-                                        setState(() {
-                                          EasyLoading.showSuccess('Uploaded');
-                                        }),
-                                      });
-                            }
-                          }
-                        })
-                      }),
-                );
-              }
-              return GestureDetector(
-                onTap: () {
-                  //show image in full screen using hero animation in a dialog
-                  showDialog(
-                      context: context,
-                      barrierColor: Colors.black54,
-                      builder: (BuildContext context) {
-                        return Dialog(
-                          elevation: 50,
-                          backgroundColor: Colors.transparent,
-                          child: Stack(
-                            children: [
-                              CarouselSlider(
-                                options: CarouselOptions(
-                                  animateToClosest: false,
-                                  viewportFraction: 1.0,
-                                  autoPlay: false,
-                                  enlargeCenterPage: true,
-                                  scrollDirection: Axis.horizontal,
-                                ),
-                                items: value.getPortfolio
-                                    .map((e) => Hero(
-                                          tag: e.id.toString(),
-                                          child: Image.network(
-                                            value.getPortfolio[index - 1].file,
-                                            fit: BoxFit.cover,
-                                          ),
-                                        ))
-                                    .toList(),
-                              ),
-                              Positioned(
-                                top: 2,
-                                right: 10,
-                                // bottom: 10,
-                                child: IconButton(
-                                  onPressed: () {
-                                    Navigator.pop(context);
-                                  },
-                                  icon: const Icon(
-                                    Icons.close,
-                                    color: ColorConsts.kTextColor,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      });
                 },
-                child: PortfolioElement(
-                  url: value.getPortfolio[index - 1].file,
-                  thumbnail: value.getPortfolio[index - 1].thumbnail ?? '',
-                  id: value.getPortfolio[index - 1].id.toString(),
-                ),
-              );
-            },
+              ),
+            ],
           ),
         );
       },

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/topten.dart';
 import 'package:nyoko/models/transection.dart';
@@ -9,8 +10,7 @@ class TransactionsBe {
       final response = await ApiWrapper.get('/payment/topten/');
       var data = json.decode(utf8.decode(response.bodyBytes));
       return TopTenModel.fromMap(data as Map<String, dynamic>);
-    } catch (e, s) {
-      print(s);
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -24,10 +24,9 @@ class TransactionsBe {
       List<Transaction> transactions = data
           .map((e) => Transaction.fromMap(e as Map<String, dynamic>))
           .toList();
-      transactions.sort((a, b) => b.id!.compareTo(a.id!));
+      transactions.sort((a, b) => b.id.compareTo(a.id));
       return transactions;
-    } catch (e, s) {
-      print(s);
+    } catch (e) {
       throw Exception(e);
     }
   }

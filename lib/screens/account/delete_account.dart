@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 
 class DeleteAccount extends StatefulWidget {
   static const routeName = 'delete_account';
@@ -22,78 +23,73 @@ class _DeleteAccountState extends State<DeleteAccount> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Deactivate Account'),
-        centerTitle: false,
-      ),
+      appBar: AppBar(leading: backButton(context)),
       body: SingleChildScrollView(
           child: Padding(
         padding: const EdgeInsets.only(
             left: AlignmentConstants.horizontalPadding,
             right: AlignmentConstants.horizontalPadding),
-        child: Container(
-          padding: const EdgeInsets.all(AlignmentConstants.paddingInsideCards),
-          decoration: BoxDecoration(
-            color: ColorConsts.kCardsColor,
-            borderRadius:
-                BorderRadius.circular(AlignmentConstants.borderRadius),
-          ),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                headingCommon('Deactivate Account'),
-                const SizedBox(
-                  height: 20,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(
+                height: 20,
+              ),
+              const Text(
+                'Deactivate account',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              const Text(
+                'All good things must come to an end and we’re sad to see you leave, but we’re thankful that you were here. Please enter your email address to confirm that you want to deactivate your account.',
+                style: TextStyle(
+                  fontSize: 16,
+                  color: ColorConsts.kBodyTextColor,
+                  fontFamily: kFontFamily,
+                  fontWeight: FontWeight.w500,
                 ),
-                const Text(
-                  'All good things must come to an end and we’re sad to see you leave, but we’re thankful that you were here. Please enter your email address to confirm that you want to deactivate your account.',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: ColorConsts.kBodyTextColor,
-                    fontFamily: kFontFamily,
-                    fontWeight: FontWeight.w500,
+              ),
+              const SizedBox(
+                height: 30,
+              ),
+              inputFeildSettings(
+                  hintText: 'Current Email',
+                  controller: _emailController,
+                  inputType: TextInputType.emailAddress,
+                  obscureText: false,
+                  validator: Validators.validateEmail),
+              const SizedBox(
+                height: 30,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  cancelBtnCommon(
+                    text: 'Cancel',
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
                   ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                inputFeildSettings(
-                    hintText: 'Current Email',
-                    controller: _emailController,
-                    inputType: TextInputType.emailAddress,
-                    obscureText: false,
-                    validator: Validators.validateEmail),
-                const SizedBox(
-                  height: 20,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    cancelBtnCommon(
-                      text: 'Cancel',
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                      },
-                    ),
-                    submitBtnCommon(
-                      text: 'Delete',
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          // Provider.of<ProfileP>(context, listen: false)
-                          //     .deleteAccount(_emailController.text);
-                        }
-                      },
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-              ],
-            ),
+                  submitBtnCommon(
+                    text: 'Delete',
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                        // Provider.of<ProfileP>(context, listen: false)
+                        //     .deleteAccount(_emailController.text);
+                      }
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+            ],
           ),
         ),
       )),

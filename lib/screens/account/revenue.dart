@@ -6,6 +6,7 @@ import 'package:nyoko/common.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/income/withdrawcard.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -29,8 +30,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Revenue'),
-        centerTitle: false,
+        leading: backButton(context),
       ),
       body: SingleChildScrollView(
         child: Container(
@@ -38,7 +38,19 @@ class _RevenueScreenState extends State<RevenueScreen> {
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const SizedBox(
+                height: 20,
+              ),
+              const Text(
+                'Revenue',
+                style: TextStyle(
+                    fontFamily: kFontFamily,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w600),
+              ),
               FutureBuilder<List<Transaction>>(
                 future: Provider.of<ProfileP>(context).getTransactions(),
                 builder: (context, snapshot) {
@@ -99,11 +111,11 @@ class _RevenueScreenState extends State<RevenueScreen> {
                 },
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 22),
               // table for transactions
               Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 0, vertical: 10),
+                    EdgeInsets.only(left: 10, right: 10, bottom: 20, top: 12),
                 decoration: BoxDecoration(
                   color: ColorConsts.kCardsColor,
                   borderRadius: BorderRadius.circular(10),
@@ -143,55 +155,67 @@ class _RevenueScreenState extends State<RevenueScreen> {
                         }
                         if (snapshot.hasData) {
                           return ListView.builder(
+                            padding: EdgeInsets.zero,
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: snapshot.data!.length,
                             itemBuilder: (context, index) {
-                              return Container(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 10),
-                                decoration: const BoxDecoration(
-                                  border: Border(
-                                    bottom: BorderSide(
-                                      color: ColorConsts.kCardsColor,
-                                      width: 1,
-                                    ),
+                              if (index == 0) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 12, left: 9),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(flex: 3, child: heading('Date')),
+                                      Expanded(flex: 3, child: heading('Time')),
+                                      Expanded(flex: 3, child: heading('Mode')),
+                                      Expanded(
+                                          flex: 2, child: heading('Amount')),
+                                    ],
                                   ),
+                                );
+                              }
+                              return Container(
+                                margin: const EdgeInsets.symmetric(vertical: 5),
+                                padding: const EdgeInsets.only(
+                                    top: 8, left: 9, bottom: 8),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(
+                                      AlignmentConstants.borderRadius),
+                                  border:
+                                      Border.all(color: ColorConsts.otherGrey),
                                 ),
                                 child: Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      dateTimeConverterWhole(
-                                          snapshot.data![0].created),
-                                      style: const TextStyle(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        fontFamily: kFontFamily,
+                                    Expanded(
+                                      flex: 3,
+                                      child: bodyText(
+                                        dateConverterdMMMYY(
+                                            snapshot.data![0].created),
                                       ),
                                     ),
-                                    const Text(
-                                      'Cash',
-                                      style: TextStyle(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        fontFamily: kFontFamily,
+                                    Expanded(
+                                      flex: 3,
+                                      child: bodyText(
+                                        dateTimeConverterWhole(
+                                          snapshot.data![0].created,
+                                          timeOnly: true,
+                                        ),
                                       ),
                                     ),
-                                    Text(
-                                      snapshot.data![0].amount,
-                                      style: const TextStyle(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        fontFamily: kFontFamily,
+                                    Expanded(
+                                      flex: 3,
+                                      child: bodyText(
+                                        'Cash',
                                       ),
+                                    ),
+                                    Expanded(
+                                      flex: 2,
+                                      child: bodyText(snapshot.data![0].amount,
+                                          isPrice: true),
                                     ),
                                   ],
                                 ),
@@ -285,4 +309,24 @@ class _RevenueScreenState extends State<RevenueScreen> {
       ),
     );
   }
+
+  Widget heading(heading) => Text(
+        heading,
+        style: const TextStyle(
+          color: ColorConsts.kBodyTextColor,
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          fontFamily: kFontFamily,
+        ),
+      );
+
+  Widget bodyText(heading, {bool? isPrice}) => Text(
+        heading,
+        style: TextStyle(
+          color: ColorConsts.kHeadingsAndLogosColor,
+          fontSize: 12,
+          fontWeight: isPrice == true ? FontWeight.w600 : FontWeight.w400,
+          fontFamily: kFontFamily,
+        ),
+      );
 }

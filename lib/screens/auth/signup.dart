@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/models/signup.dart';
@@ -99,9 +100,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                   Row(
                     children: [
-                      textCustom(title: 'Already a member?'),
+                      textCustom(title: 'Already a member? ', fontSize: 12),
                       linkCustom(
-                          title: 'Log In',
+                          title: 'Sign in',
+                          fontSize: 12,
+                          underlined: true,
                           onTap: () {
                             PersistentNavBarNavigator.pushNewScreen(context,
                                 screen: const LoginScreen());
@@ -145,7 +148,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   const Text(
                     'Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Username cannot be less than 8 and greater than 20 characters.',
                     style: TextStyle(
-                      color: Colors.grey,
+                      color: ColorConsts.kBodyTextColor,
                       fontSize: 12,
                     ),
                   ),
@@ -183,7 +186,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   const Text(
                     "Note: Password should consist of at least 8 characters, including at least one lower case, one upper case, one numeric digit one special character.",
                     style: TextStyle(
-                      color: Colors.grey,
+                      color: ColorConsts.kBodyTextColor,
                       fontSize: 12,
                     ),
                   ),
@@ -203,6 +206,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       linkCustom(
                         title: 'Privacy Policy',
+                        fontSize: 12,
                         onTap: () {},
                       ),
                     ],

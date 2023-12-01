@@ -1,5 +1,6 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/Shimmer/booking_card.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
@@ -64,6 +65,15 @@ class PhotoshootScreen extends StatelessWidget {
             tabBarProperties: tabBarProperties,
             views: [
               Consumer<BookingP>(builder: (context, BookingP booking, child) {
+                if (booking.isLoading) {
+                  return ListView.builder(
+                    itemCount: 3,
+                    padding: EdgeInsets.zero,
+                    itemBuilder: (context, index) {
+                      return shimmerBookingCard(context);
+                    },
+                  );
+                }
                 return ListView.builder(
                   itemCount: booking.pendingBookings.length + 1,
                   padding: EdgeInsets.zero,
@@ -83,10 +93,11 @@ class PhotoshootScreen extends StatelessWidget {
                         name: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.firstName}  ${booking.pendingBookings[index - 1].user?.lastName}'
                             : '${booking.pendingBookings[index - 1].photographer?.firstName}  ${booking.pendingBookings[index - 1].photographer?.lastName}',
-                        location: booking
-                                .pendingBookings[index - 1].location!.isEmpty
+                        location: booking.pendingBookings[index - 1]
+                                    .bookingLocation ==
+                                ''
                             ? 'No location'
-                            : '${booking.pendingBookings[index - 1].location![0].address}',
+                            : '${booking.pendingBookings[index - 1].bookingLocation}',
                         avatar: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.profilePhoto}'
                             : '${booking.pendingBookings[index - 1].photographer?.profilePhoto}',
@@ -112,6 +123,15 @@ class PhotoshootScreen extends StatelessWidget {
                 );
               }),
               Consumer<BookingP>(builder: (context, BookingP booking, child) {
+                if (booking.isLoading) {
+                  return ListView.builder(
+                    itemCount: 3,
+                    padding: EdgeInsets.zero,
+                    itemBuilder: (context, index) {
+                      return shimmerBookingCard(context);
+                    },
+                  );
+                }
                 return ListView.builder(
                   itemCount: booking.completedBookings.length + 1,
                   padding: EdgeInsets.zero,
@@ -129,10 +149,11 @@ class PhotoshootScreen extends StatelessWidget {
                       name: isPhotographer
                           ? '${booking.completedBookings[index - 1].user?.firstName}  ${booking.completedBookings[index - 1].user?.lastName}'
                           : '${booking.completedBookings[index - 1].photographer?.firstName}  ${booking.completedBookings[index - 1].photographer?.lastName}',
-                      location: booking
-                              .completedBookings[index - 1].location!.isEmpty
+                      location: booking.completedBookings[index - 1]
+                                  .bookingLocation ==
+                              ''
                           ? 'No location'
-                          : '${booking.completedBookings[index - 1].location![0].address}',
+                          : '${booking.completedBookings[index - 1].bookingLocation}',
                       avatar: isPhotographer
                           ? '${booking.completedBookings[index - 1].user?.profilePhoto}'
                           : '${booking.completedBookings[index - 1].photographer?.profilePhoto}',
@@ -154,6 +175,15 @@ class PhotoshootScreen extends StatelessWidget {
                 );
               }),
               Consumer<BookingP>(builder: (context, BookingP booking, child) {
+                if (booking.isLoading) {
+                  return ListView.builder(
+                    itemCount: 3,
+                    padding: EdgeInsets.zero,
+                    itemBuilder: (context, index) {
+                      return shimmerBookingCard(context);
+                    },
+                  );
+                }
                 return ListView.builder(
                   padding: EdgeInsets.zero,
                   itemCount: booking.cancelledBookings.length + 1,
@@ -171,10 +201,11 @@ class PhotoshootScreen extends StatelessWidget {
                       name: isPhotographer
                           ? '${booking.cancelledBookings[index - 1].user?.firstName}  ${booking.cancelledBookings[index - 1].user?.lastName}'
                           : '${booking.cancelledBookings[index - 1].photographer?.firstName}  ${booking.cancelledBookings[index - 1].photographer?.lastName}',
-                      location: booking
-                              .cancelledBookings[index - 1].location!.isEmpty
+                      location: booking.cancelledBookings[index - 1]
+                                  .bookingLocation ==
+                              ''
                           ? 'No location'
-                          : '${booking.cancelledBookings[index - 1].location![0].address}',
+                          : '${booking.cancelledBookings[index - 1].bookingLocation}',
                       avatar: isPhotographer
                           ? '${booking.cancelledBookings[index - 1].user?.profilePhoto}'
                           : '${booking.cancelledBookings[index - 1].photographer?.profilePhoto}',

@@ -37,8 +37,8 @@ class PackageProvider with ChangeNotifier {
   Future<void> getPackages() async {
     getIsLoading = true;
     packages = await Bookings().getMyPackages();
-    notifyListeners();
     getIsLoading = false;
+    notifyListeners();
   }
 
   //get all catagories

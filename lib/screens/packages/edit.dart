@@ -25,6 +25,7 @@ import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:nyoko/screens/packages/widgets/cover.dart';
 import 'package:provider/provider.dart';
+import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
 
 class EditPkgWidget extends StatefulWidget {
@@ -64,11 +65,13 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
             .toString()
             .replaceAll(RegExp('[^0-9.]'), ''))
         .toString();
-    _titleController.text = widget.pkg.bookingItem?.name ?? '';
+    _titleController.text =
+        '${widget.pkg.bookingItem?.name}'.capitalize() ?? '';
     _priceController.text = localprice ?? '';
     _durationController.text = widget.pkg.bookingItem?.time.toString() ?? '';
     _photoController.text = widget.pkg.bookingItem?.photos ?? '';
-    _descriptionController.text = widget.pkg.bookingItem?.description ?? '';
+    _descriptionController.text =
+        '${widget.pkg.bookingItem?.description}'.capitalize() ?? '';
     _selectedImagePath = widget.pkg.bookingItem?.coverImage;
     _catagories =
         Provider.of<PackageProvider>(context, listen: false).getAllCatagories();
@@ -210,7 +213,6 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                           ? widget.pkg.bookingItem?.catagoryId
                                           : _selectedCategory.id),
                                   orElse: () => snapshot.data!.first);
-                              print(_selectedCategory);
                               return Container(
                                 width: double.infinity,
                                 padding: const EdgeInsets.only(

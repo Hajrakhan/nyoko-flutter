@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 
@@ -20,6 +21,7 @@ Widget inputFeild({
     initialValue: initialValue,
     controller: controller,
     maxLines: maxLines,
+    textCapitalization: TextCapitalization.sentences,
     minLines: minLines ?? 1,
     maxLength: maxLength,
     obscureText: obscureText,
@@ -43,7 +45,7 @@ Widget inputFeild({
     ),
     decoration: InputDecoration(
       //background color of the text field
-      fillColor: ColorConsts.kInputFieldColor,
+      fillColor: ColorConsts.kCardsColor,
       counterStyle: const TextStyle(
         color: ColorConsts.kHeadingsAndLogosColor,
         fontFamily: kFontFamily,
@@ -52,7 +54,7 @@ Widget inputFeild({
       ),
       filled: true,
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
           color: ColorConsts.kInputFieldColor,
         ),
@@ -60,7 +62,7 @@ Widget inputFeild({
       hintText: hintText,
       errorText: errorText,
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
           color: Colors.red,
         ),
@@ -74,7 +76,7 @@ Widget inputFeild({
         height: 1.2,
       ),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
           color: ColorConsts.kInputFieldColor,
         ),

@@ -7,10 +7,9 @@ Widget headingCustom({
   return Text(
     title,
     style: const TextStyle(
-      fontSize: 26,
-      fontWeight: FontWeight.w700,
+      fontSize: 22,
+      fontWeight: FontWeight.w600,
       fontFamily: kFontFamily,
-      letterSpacing: 1.3,
       height: 1.2,
     ),
   );

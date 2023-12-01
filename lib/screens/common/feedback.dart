@@ -16,6 +16,8 @@ import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/screens/settings/settings.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
@@ -35,7 +37,8 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
   bool isPhotographer = false;
   var is_loading = false;
   final _formKey = GlobalKey<FormState>();
-
+  String? error;
+  bool? isError;
   @override
   void dispose() {
     _fnameController.dispose();
@@ -63,10 +66,11 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
 
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(leading: backButton(context)),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(
-              top: AlignmentConstants.topPadding,
+              top: 30,
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding),
           child: Column(
@@ -74,150 +78,150 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               headingCommon('Share Feedback'),
-              const SizedBox(height: 20),
-              Container(
-                  padding:
-                      EdgeInsets.all(AlignmentConstants.paddingInsideCards),
-                  decoration: BoxDecoration(
-                    color: ColorConsts.kCommonContainerColor,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      children: [
-                        inputFeildCommon(
-                            hintText: 'First Name',
-                            controller: _fnameController,
-                            inputType: TextInputType.name,
-                            obscureText: false,
-                            validator: Validators.validateFirstName),
-                        const SizedBox(height: 10),
-                        inputFeildCommon(
-                            hintText: 'Last Name',
-                            controller: _lnameController,
-                            inputType: TextInputType.name,
-                            obscureText: false,
-                            validator: Validators.validateLastName),
-                        const SizedBox(height: 10),
-                        inputFeildCommon(
-                            hintText: 'What is your question about?',
-                            controller: _questionController,
-                            inputType: TextInputType.text,
-                            obscureText: false,
-                            validator: Validators.questionValidation),
-                        const SizedBox(height: 10),
-                        inputFeildCommon(
-                            hintText: 'Explain your question in detail',
-                            controller: _detailsController,
-                            inputType: TextInputType.text,
-                            obscureText: false,
-                            maxLines: 5,
-                            validator: Validators.detailValidation),
-                        const SizedBox(height: 10),
-                        checkboxCommon(
-                          text: 'Are you a Photographer?',
-                          value: isPhotographer,
-                          onChanged: (value) {
-                            setState(() {
-                              isPhotographer = value!;
-                            });
-                          },
-                        ),
-                        const SizedBox(height: 10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            cancelBtnCommon(
-                                text: 'Cancel', onPressed: (() => {})),
-                            is_loading
-                                ? submitBtnCommon(
-                                    text: 'Submitting', onPressed: () => {})
-                                : submitBtnCommon(
-                                    text: 'Submit',
-                                    onPressed: () {
-                                      // EasyLoading.show(status: 'Submitting...');
-                                      // if (_fnameController.text.isEmpty ||
-                                      //     _lnameController.text.isEmpty ||
-                                      //     _questionController.text.isEmpty ||
-                                      //     _detailsController.text.isEmpty) {
-                                      //   ScaffoldMessenger.of(context)
-                                      //       .showSnackBar(
-                                      //     const SnackBar(
-                                      //       backgroundColor:ColorConsts.kHeadingsAndLogosColor,
-                                      //       content: Text(
-                                      //           'Please fill all the fields',
-                                      //           style: TextStyle(
-                                      //               color:Colors.black)),
-                                      //     ),
-                                      //   );
-                                      // } else {
-                                      if (_formKey.currentState!.validate()) {
-                                        FeedbackModel feedbackModel =
-                                            FeedbackModel(
-                                          name:
-                                              '${_fnameController.text} ${_lnameController.text}',
-                                          subject: _questionController.text,
-                                          message: _detailsController.text,
-                                          email: 'test@gmail.com',
-                                        );
-                                        Provider.of<Common_P>(context,
-                                                listen: false)
-                                            .sendFeedback(feedbackModel)
-                                            .then((value) => {
-                                                  if (value == 201)
-                                                    {
-                                                      EasyLoading.dismiss(),
-                                                      Navigator.push(
-                                                          context,
-                                                          MaterialPageRoute(
-                                                              builder: (context) =>
-                                                                  MessageScreen(
-                                                                    args:
-                                                                        ScreenArguments(
-                                                                      title:
-                                                                          'Thank you',
-                                                                      message:
-                                                                          'Your message has been sent successfully our team will review it and get back to you as soon as possible',
-                                                                      button:
-                                                                          'Back',
-                                                                      route: SettingsScreen(
-                                                                          isPhotographer: Provider.of<ProfileP>(context)
-                                                                              .isVerifiedPhotographer(),
-                                                                          isAbleToRequest: Provider.of<ProfileP>(context)
-                                                                              .ableToRequest,
-                                                                          isLogedIn:
-                                                                              Provider.of<Authentication>(context).isAuth),
-                                                                    ),
-                                                                  )))
-                                                    }
-                                                  else
-                                                    {
-                                                      EasyLoading.dismiss(),
-                                                      ScaffoldMessenger.of(
-                                                              context)
-                                                          .showSnackBar(
-                                                        SnackBar(
-                                                          backgroundColor:
-                                                              ColorConsts
-                                                                  .kHeadingsAndLogosColor,
-                                                          content: Text(
-                                                              'Something went wrong please try again $value',
-                                                              style: const TextStyle(
-                                                                  color: Colors
-                                                                      .black)),
-                                                        ),
-                                                      )
-                                                    }
-                                                });
-                                        // }
-                                      }
-                                    }),
-                          ],
-                        )
-                      ],
+              const SizedBox(height: 30),
+              Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    error != null
+                        ? Container(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: InfoWidget(
+                              content: error!,
+                              type: isError == true ? 'error' : 'success',
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                    inputFeildCommon(
+                        hintText: 'First Name',
+                        controller: _fnameController,
+                        inputType: TextInputType.name,
+                        obscureText: false,
+                        validator: Validators.validateFirstName),
+                    const SizedBox(height: 20),
+                    inputFeildCommon(
+                        hintText: 'Last Name',
+                        controller: _lnameController,
+                        inputType: TextInputType.name,
+                        obscureText: false,
+                        validator: Validators.validateLastName),
+                    const SizedBox(height: 20),
+                    inputFeildCommon(
+                        hintText: 'What is your question about?',
+                        controller: _questionController,
+                        inputType: TextInputType.text,
+                        obscureText: false,
+                        validator: Validators.questionValidation),
+                    const SizedBox(height: 20),
+                    inputFeildCommon(
+                        hintText: 'Explain your question in detail',
+                        controller: _detailsController,
+                        inputType: TextInputType.text,
+                        obscureText: false,
+                        maxLines: 5,
+                        validator: Validators.detailValidation),
+                    const SizedBox(height: 20),
+                    checkboxCommon(
+                      text: 'Are you a Photographer?',
+                      value: isPhotographer,
+                      onChanged: (value) {
+                        setState(() {
+                          isPhotographer = value!;
+                        });
+                      },
                     ),
-                  )),
+                    const SizedBox(height: 30),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        cancelBtnCommon(
+                            text: 'Cancel',
+                            onPressed: (() => {Navigator.of(context).pop()})),
+                        is_loading
+                            ? submitBtnCommon(
+                                text: 'Submitting', onPressed: () => {})
+                            : submitBtnCommon(
+                                text: 'Submit',
+                                onPressed: () {
+                                  if (_fnameController.text.isEmpty ||
+                                      _lnameController.text.isEmpty ||
+                                      _questionController.text.isEmpty ||
+                                      _detailsController.text.isEmpty) {
+                                    setState(() {
+                                      isError = true;
+                                      error =
+                                          'Please fill out all required fields';
+                                    });
+                                  } else {
+                                    EasyLoading.show(status: 'Submitting...');
+
+                                    if (_formKey.currentState!.validate()) {
+                                      FeedbackModel feedbackModel =
+                                          FeedbackModel(
+                                        name:
+                                            '${_fnameController.text} ${_lnameController.text}',
+                                        subject: _questionController.text,
+                                        message: _detailsController.text,
+                                        email: 'test@gmail.com',
+                                      );
+                                      Provider.of<Common_P>(context,
+                                              listen: false)
+                                          .sendFeedback(feedbackModel)
+                                          .then((value) => {
+                                                if (value == 201)
+                                                  {
+                                                    EasyLoading.dismiss(),
+                                                    Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                            builder: (context) =>
+                                                                MessageScreen(
+                                                                  args:
+                                                                      ScreenArguments(
+                                                                    title:
+                                                                        'Thank you',
+                                                                    message:
+                                                                        'Your message has been sent successfully our team will review it and get back to you as soon as possible',
+                                                                    button:
+                                                                        'Back',
+                                                                    route: SettingsScreen(
+                                                                        isPhotographer:
+                                                                            Provider.of<ProfileP>(context)
+                                                                                .isVerifiedPhotographer(),
+                                                                        isAbleToRequest:
+                                                                            Provider.of<ProfileP>(context)
+                                                                                .ableToRequest,
+                                                                        isLogedIn:
+                                                                            Provider.of<Authentication>(context).isAuth),
+                                                                  ),
+                                                                )))
+                                                  }
+                                                else
+                                                  {
+                                                    EasyLoading.dismiss(),
+                                                    ScaffoldMessenger.of(
+                                                            context)
+                                                        .showSnackBar(
+                                                      const SnackBar(
+                                                        backgroundColor: ColorConsts
+                                                            .kHeadingsAndLogosColor,
+                                                        content: Text(
+                                                            'Something went wrong',
+                                                            style: TextStyle(
+                                                                color: Colors
+                                                                    .black)),
+                                                      ),
+                                                    )
+                                                  }
+                                              });
+                                    }
+                                  }
+                                }),
+                      ],
+                    )
+                  ],
+                ),
+              ),
             ],
           ),
         ),

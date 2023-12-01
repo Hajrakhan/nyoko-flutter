@@ -29,6 +29,9 @@ class NotificationsScreen extends StatelessWidget {
   final RefreshController _notificationRefreshController =
       RefreshController(initialRefresh: false);
 
+  final RefreshController _announcementRefreshController =
+      RefreshController(initialRefresh: false);
+
   @override
   Widget build(BuildContext context) {
     final tabWidth = [
@@ -112,10 +115,17 @@ class NotificationsScreen extends StatelessWidget {
                     alignment: Alignment.topCenter,
                     child: Consumer<ChatProvider>(
                       builder: (context, ChatProvider chat, child) {
-                        if (chat.chats.isEmpty) {
-                          if (chat.chats.isNotEmpty) {
-                            if (chat.chatIsLoading) {
-                              return Shimmer.fromColors(
+                        return SmartRefresher(
+                          controller: _chatRefreshController,
+                          onRefresh: () async {
+                            await Provider.of<ChatProvider>(context,
+                                    listen: false)
+                                .getChats();
+                            _chatRefreshController.refreshCompleted();
+                          },
+                          child: Column(children: [
+                            if (chat.chatIsLoading)
+                              Shimmer.fromColors(
                                 baseColor: Colors.grey[300]!,
                                 highlightColor: Colors.grey[100]!,
                                 child: ListView.builder(
@@ -177,71 +187,75 @@ class NotificationsScreen extends StatelessWidget {
                                     );
                                   },
                                 ),
-                              );
-                            }
-                          } else {
-                            return nothingFound('No Messages yet');
-                          }
-                        }
-                        return SmartRefresher(
-                          controller: _chatRefreshController,
-                          onRefresh: () async {
-                            await Provider.of<ChatProvider>(context,
-                                    listen: false)
-                                .getChats();
-                            _chatRefreshController.refreshCompleted();
-                          },
-                          child: ListView.builder(
-                            itemCount: chat.chats.length,
-                            padding: EdgeInsets.zero,
-                            itemBuilder: (context, index) {
-                              return chatTile(
-                                image: isPhotographer
-                                    ? '${chat.chats[index].chat?.userId?.profilePhoto}'
-                                    : '${chat.chats[index].chat?.photographerId?.profilePhoto}',
-                                title: isPhotographer
-                                    ? '${chat.chats[index].chat?.userId?.firstName} ${chat.chats[index].chat?.userId?.lastName}'
-                                    : '${chat.chats[index].chat?.photographerId?.firstName} ${chat.chats[index].chat?.photographerId?.lastName}',
-                                time:
-                                    timeAgo(chat.chats[index].message?.created),
-                                subtitle:
-                                    chat.chats[index].message?.message ?? '',
-                                isSeen: chat.chats[index].message?.seen ?? true,
-                                onTap: () {
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                    context,
-                                    screen: MessagingScreen(
-                                      chatId: chat.chats[index].chat!.id,
-                                      id: isPhotographer
-                                          ? chat.chats[index].chat!.userId!.id
-                                          : chat.chats[index].chat!
-                                              .photographerId!.id,
-                                      name: isPhotographer
-                                          ? '${chat.chats[index].chat!.userId!.firstName} ${chat.chats[index].chat!.userId!.lastName}'
-                                          : '${chat.chats[index].chat!.photographerId!.firstName} ${chat.chats[index].chat!.photographerId!.lastName}',
-                                      avatar: isPhotographer
-                                          ? '${chat.chats[index].chat!.userId!.profilePhoto}'
-                                          : '${chat.chats[index].chat!.photographerId!.profilePhoto}',
-                                    ),
-                                    withNavBar: false,
-                                  );
-                                },
-                              );
-                            },
-                          ),
+                              ),
+                            if (chat.chats.isEmpty)
+                              nothingFound('No Messages yet'),
+                            if (chat.chats.isNotEmpty)
+                              Expanded(
+                                flex: 1,
+                                child: ListView.builder(
+                                  itemCount: chat.chats.length,
+                                  padding: EdgeInsets.zero,
+                                  itemBuilder: (context, index) {
+                                    return chatTile(
+                                      image: isPhotographer
+                                          ? '${chat.chats[index].chat?.userId?.profilePhoto}'
+                                          : '${chat.chats[index].chat?.photographerId?.profilePhoto}',
+                                      title: isPhotographer
+                                          ? '${chat.chats[index].chat?.userId?.firstName} ${chat.chats[index].chat?.userId?.lastName}'
+                                          : '${chat.chats[index].chat?.photographerId?.firstName} ${chat.chats[index].chat?.photographerId?.lastName}',
+                                      time: timeAgo(
+                                          chat.chats[index].message?.created),
+                                      subtitle:
+                                          chat.chats[index].message?.message ??
+                                              '',
+                                      isSeen: chat.chats[index].message?.seen ??
+                                          true,
+                                      onTap: () {
+                                        PersistentNavBarNavigator.pushNewScreen(
+                                          context,
+                                          screen: MessagingScreen(
+                                            chatId: chat.chats[index].chat!.id,
+                                            id: isPhotographer
+                                                ? chat.chats[index].chat!
+                                                    .userId!.id
+                                                : chat.chats[index].chat!
+                                                    .photographerId!.id,
+                                            name: isPhotographer
+                                                ? '${chat.chats[index].chat!.userId!.firstName} ${chat.chats[index].chat!.userId!.lastName}'
+                                                : '${chat.chats[index].chat!.photographerId!.firstName} ${chat.chats[index].chat!.photographerId!.lastName}',
+                                            avatar: isPhotographer
+                                                ? '${chat.chats[index].chat!.userId!.profilePhoto}'
+                                                : '${chat.chats[index].chat!.photographerId!.profilePhoto}',
+                                          ),
+                                          withNavBar: false,
+                                        );
+                                      },
+                                    );
+                                  },
+                                ),
+                              )
+                          ]),
                         );
                       },
                     ),
                   ),
-
+                  //notification
                   Container(
                     alignment: Alignment.topCenter,
                     child: Consumer<NotificationProvider>(
                       builder:
                           (context, NotificationProvider notification, child) {
-                        return Column(
-                          children: [
-                            if (notification.notifications.isNotEmpty)
+                        return SmartRefresher(
+                          controller: _notificationRefreshController,
+                          onRefresh: () async {
+                            await Provider.of<NotificationProvider>(context,
+                                    listen: false)
+                                .getNotifications();
+                            _notificationRefreshController.refreshCompleted();
+                          },
+                          child: Column(
+                            children: [
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -264,43 +278,26 @@ class NotificationsScreen extends StatelessWidget {
                                   //delete all icon same as mark all as read
                                 ],
                               ),
-                            //notification list
-                            Consumer<NotificationProvider>(
-                              builder: (context,
-                                  NotificationProvider notification, child) {
-                                if (notification.notifications.isEmpty) {
-                                  return nothingFound(
-                                    'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
-                                  );
-                                } else {
-                                  return Expanded(
-                                    flex: 1,
-                                    child: SmartRefresher(
-                                      controller:
-                                          _notificationRefreshController,
-                                      onRefresh: () async {
-                                        await Provider.of<NotificationProvider>(
-                                                context,
-                                                listen: false)
-                                            .getNotifications();
-                                        _notificationRefreshController
-                                            .refreshCompleted();
-                                      },
-                                      child: ListView.builder(
-                                        itemCount:
-                                            notification.notifications.length,
-                                        itemBuilder: (context, index) {
-                                          return NotificationTile(
-                                              notification: notification
-                                                  .notifications[index]);
-                                        },
-                                      ),
-                                    ),
-                                  );
-                                }
-                              },
-                            ),
-                          ],
+                              if (notification.notifications.isNotEmpty)
+                                Expanded(
+                                  flex: 1,
+                                  child: ListView.builder(
+                                    padding: EdgeInsets.zero,
+                                    itemCount:
+                                        notification.notifications.length,
+                                    itemBuilder: (context, index) {
+                                      return NotificationTile(
+                                          notification: notification
+                                              .notifications[index]);
+                                    },
+                                  ),
+                                ),
+                              if (notification.notifications.isEmpty)
+                                nothingFound(
+                                  'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
+                                )
+                            ],
+                          ),
                         );
                       },
                     ),
@@ -323,26 +320,37 @@ class NotificationsScreen extends StatelessWidget {
                               color: ColorConsts.kHeadingsAndLogosColor,
                             ));
                           }
-                          return ListView.builder(
-                            itemCount: announcement.announcements.length,
-                            itemBuilder: (context, index) {
-                              return announcementCard(
-                                  time: timeAgo(announcement
-                                      .announcements[index].created),
-                                  date:
-                                      '${announcement.announcements[index].created!.day}/${announcement.announcements[index].created!.month}/${announcement.announcements[index].created!.year}',
-                                  title:
-                                      '${announcement.announcements[index].title}',
-                                  description:
-                                      '${announcement.announcements[index].description}',
-                                  id: '${announcement.announcements[index].id}',
-                                  image:
-                                      '${announcement.announcements[index].featuredImage}',
-                                  url: announcement.announcements[index].url,
-                                  location: 'Doha, Qatar',
-                                  category: 'Announcement',
-                                  context: context);
+                          return SmartRefresher(
+                            controller: _announcementRefreshController,
+                            onRefresh: () async {
+                              await Provider.of<AnoouncementP>(context,
+                                      listen: false)
+                                  .fetchAnnouncements(limit: 10, offset: 0);
+
+                              _announcementRefreshController.refreshCompleted();
                             },
+                            child: ListView.builder(
+                              itemCount: announcement.announcements.length,
+                              itemBuilder: (context, index) {
+                                return announcementCard(
+                                    time: timeAgo(announcement
+                                        .announcements[index].created),
+                                    date:
+                                        '${announcement.announcements[index].created!.day}/${announcement.announcements[index].created!.month}/${announcement.announcements[index].created!.year}',
+                                    title:
+                                        '${announcement.announcements[index].title}',
+                                    description:
+                                        '${announcement.announcements[index].description}',
+                                    id:
+                                        '${announcement.announcements[index].id}',
+                                    image:
+                                        '${announcement.announcements[index].featuredImage}',
+                                    url: announcement.announcements[index].url,
+                                    location: 'Doha, Qatar',
+                                    category: 'Announcement',
+                                    context: context);
+                              },
+                            ),
                           );
                         },
                       ),
@@ -360,16 +368,24 @@ class NotificationsScreen extends StatelessWidget {
   Widget getTab(title, bool showBadge, String text) => Tab(
         child: badges.Badge(
           position: badges.BadgePosition.topEnd(
-              top: text.length > 1 ? -11 : -14, end: -14),
+              top: text.length > 1 ? -11 : -13,
+              end: text.length > 1 ? -18 : -16),
           showBadge: showBadge,
           badgeContent: Text(
             text,
             style: TextStyle(
-                color: Colors.white, fontSize: (text.length > 1) ? 10 : 12),
+                color: ColorConsts.kCancelButtonColor,
+                fontWeight: FontWeight.w500,
+                fontSize: (text.length > 1) ? 10 : 12),
           ),
           badgeStyle: badges.BadgeStyle(
-              padding: EdgeInsets.all(text.length > 1 ? 4 : 5),
-              badgeColor: ColorConsts.kCancelButtonColor),
+            padding: EdgeInsets.all(text.length > 1 ? 4 : 5),
+            badgeColor: ColorConsts.kCancelButtonColor
+                .withOpacity(0.2), // Adjust the opacity as needed
+            borderRadius: BorderRadius.circular(4),
+            borderSide: const BorderSide(
+                color: ColorConsts.kCancelButtonColor, width: 1),
+          ),
           child: Text(title),
         ),
       );
@@ -414,7 +430,7 @@ class NotificationsScreen extends StatelessWidget {
         alignment: Alignment.centerRight,
         //glass effect
         decoration: BoxDecoration(
-          color: color,
+          color: ColorConsts.kBackgroundColor,
           borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
           boxShadow: [
             BoxShadow(
@@ -427,18 +443,17 @@ class NotificationsScreen extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                icon,
-                size: 20,
-                color: ColorConsts.kHeadingsAndLogosColor,
-              ),
+              Icon(icon,
+                  size: 20,
+                  // color: const Color.fromARGB(255, 56, 2, 2),
+                  color: color),
               const SizedBox(
                 width: 5,
               ),
               Text(
                 text!,
-                style: const TextStyle(
-                  color: ColorConsts.kTextColor,
+                style: TextStyle(
+                  color: color,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),

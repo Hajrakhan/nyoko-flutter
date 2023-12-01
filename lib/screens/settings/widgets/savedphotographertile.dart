@@ -18,7 +18,7 @@ Widget SaveUserTile(BookmarkedUserModel user, BuildContext context) {
       );
     },
     child: Container(
-      margin: const EdgeInsets.symmetric(vertical: 5),
+      margin: const EdgeInsets.symmetric(vertical: 10),
       decoration: BoxDecoration(
         color: Colors.black,
         borderRadius: BorderRadius.circular(10),

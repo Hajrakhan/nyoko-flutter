@@ -3,14 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/dashboard_styles.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/bookings.dart';
+import 'package:nyoko/providers/leaderboard.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 Widget listDashboardDesktop(BuildContext context) {
   return Container(
-    margin:
-        EdgeInsets.symmetric(vertical: AlignmentConstants.spaceBetweenCards),
+    margin: const EdgeInsets.symmetric(
+        vertical: AlignmentConstants.spaceBetweenCards),
     child: Accordion(
       paddingListHorizontal: 0,
       paddingListBottom: 0,
@@ -34,58 +35,69 @@ Widget listDashboardDesktop(BuildContext context) {
               ],
             ),
           ),
-          content: Container(
-            padding: EdgeInsets.only(left: 10, right: 10),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Photoshoots',
-                        style: DashboardStyles.statisticBodyStyle()),
-                    Text(
-                      Provider.of<BookingP>(context)
-                          .completedBookings
-                          .length
-                          .toString(),
-                      style: DashboardStyles.statisticValueStyle(),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Rating', style: DashboardStyles.statisticBodyStyle()),
-                    Text(
-                      '0',
-                      style: DashboardStyles.statisticValueStyle(),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Revenue',
-                        style: DashboardStyles.statisticBodyStyle()),
-                    Text(
-                      '0',
-                      style: DashboardStyles.statisticValueStyle(),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-              ],
-            ),
+          content: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Photoshoots',
+                      style: DashboardStyles.statisticBodyStyle()),
+                  Text(
+                    Provider.of<BookingP>(context)
+                        .completedBookings
+                        .length
+                        .toString(),
+                    style: DashboardStyles.statisticValueStyle(),
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Rating', style: DashboardStyles.statisticBodyStyle()),
+                  Text(
+                    '0',
+                    style: DashboardStyles.statisticValueStyle(),
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Revenue', style: DashboardStyles.statisticBodyStyle()),
+                  Consumer<LeaderboardProvider>(
+                    builder: (context, LeaderboardProvider value, child) {
+                      if (value.leaderboard == null) {
+                        return Shimmer.fromColors(
+                          baseColor: ColorConsts.kPendingButtonColor,
+                          highlightColor:
+                              ColorConsts.kPendingButtonColor.withOpacity(0.5),
+                          child: Text(
+                            "0",
+                            style: DashboardStyles.statisticValueStyle(),
+                          ),
+                        );
+                      }
+                      return Text(
+                        '${value.leaderboard?.currency} ${value.leaderboard?.amount.round() ?? 0}',
+                        style: DashboardStyles.statisticValueStyle(),
+                      );
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+            ],
           ),
         )
       ],

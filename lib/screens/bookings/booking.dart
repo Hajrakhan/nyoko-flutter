@@ -1,9 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/common.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/providers/bookings.dart';
@@ -11,7 +10,7 @@ import 'package:nyoko/providers/photographer.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/photoshoots.dart';
-import 'package:nyoko/widgets/topbar.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -46,6 +45,9 @@ class _BookingScreenState extends State<BookingScreen> {
     Future<String> currency = Provider.of<UserP>(context).getCurrency();
 
     return Scaffold(
+      appBar: AppBar(
+        leading: backButton(context),
+      ),
       body: isLoading
           ? const Center(
               child: CircularProgressIndicator(
@@ -371,6 +373,7 @@ class _BookingScreenState extends State<BookingScreen> {
                       //Text box for Description
                       TextFormField(
                         controller: _discController,
+                        textCapitalization: TextCapitalization.sentences,
                         style: const TextStyle(
                           color: ColorConsts.kHeadingsAndLogosColor,
                           fontFamily: kFontFamily,
