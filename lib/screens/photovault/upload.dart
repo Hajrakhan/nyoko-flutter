@@ -240,162 +240,166 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
 
   Widget UploadManagerPhotoElement(
       {String? url, bool? loading, List<XFile>? files, XFile? file}) {
-    return GestureDetector(
-      onTap: () {
-        if (loading == false) {
-          showDialog(
-              barrierColor: Colors.black.withOpacity(0.6),
-              context: context,
-              builder: (context) {
-                int? _currentIndex =
-                    files!.indexWhere((element) => element.name == file!.name);
-                return StatefulBuilder(builder: (context, setState) {
-                  return Stack(
-                    children: [
-                      BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 5.0, sigmaY: 5.0),
-                        child: AlertDialog(
-                          insetPadding: const EdgeInsets.only(
-                              left: 21, right: 21, bottom: 120, top: 25),
-                          contentPadding: const EdgeInsets.all(0),
-                          content: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              Positioned(
-                                child: Image.file(
-                                  File(files![_currentIndex!].path),
-                                  fit: BoxFit.fill,
-                                  height: 350,
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.95,
-                                ),
-                              ),
-                              // Positioned(
-                              //   top: 10,
-                              //   right: 10,
-                              //   child: IconButton(
-                              //     icon: Icon(
-                              //       Icons.close,
-                              //       color: Colors.white,
-                              //     ),
-                              //     onPressed: () {
-                              //       setState(() {
-                              //         Navigator.pop(context);
-                              //       });
-                              //     },
-                              //   ),
-                              // ),
-                              Positioned(
-                                left: 0,
-                                child: IconButton(
-                                  icon: const Icon(
-                                    Icons.arrow_back_ios,
-                                    size: 20,
-                                    color: ColorConsts.kHeadingsAndLogosColor,
+    return Container(
+      child: GestureDetector(
+        onTap: () {
+          if (loading == false) {
+            showDialog(
+                barrierColor: Colors.black.withOpacity(0.6),
+                context: context,
+                builder: (context) {
+                  int? _currentIndex = files!
+                      .indexWhere((element) => element.name == file!.name);
+                  return StatefulBuilder(builder: (context, setState) {
+                    return Stack(
+                      children: [
+                        BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 5.0, sigmaY: 5.0),
+                          child: AlertDialog(
+                            insetPadding: const EdgeInsets.only(
+                                left: 21, right: 21, bottom: 120, top: 25),
+                            contentPadding: const EdgeInsets.all(0),
+                            content: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                Positioned(
+                                  child: Image.file(
+                                    File(files![_currentIndex!].path),
+                                    fit: BoxFit.fitHeight,
+                                    height: 350,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.95,
                                   ),
-                                  onPressed: () {
-                                    setState(() {
-                                      _currentIndex =
-                                          ((_currentIndex! - 1) % files.length);
-                                    });
-                                  },
                                 ),
-                              ),
-                              Positioned(
-                                right: 0,
-                                child: IconButton(
-                                  icon: const Icon(
-                                    Icons.arrow_forward_ios,
-                                    size: 20,
-                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                // Positioned(
+                                //   top: 10,
+                                //   right: 10,
+                                //   child: IconButton(
+                                //     icon: Icon(
+                                //       Icons.close,
+                                //       color: Colors.white,
+                                //     ),
+                                //     onPressed: () {
+                                //       setState(() {
+                                //         Navigator.pop(context);
+                                //       });
+                                //     },
+                                //   ),
+                                // ),
+                                Positioned(
+                                  left: 0,
+                                  child: IconButton(
+                                    icon: const Icon(
+                                      Icons.arrow_back_ios,
+                                      size: 20,
+                                      color: ColorConsts.kHeadingsAndLogosColor,
+                                    ),
+                                    onPressed: () {
+                                      setState(() {
+                                        _currentIndex = ((_currentIndex! - 1) %
+                                            files.length);
+                                      });
+                                    },
                                   ),
-                                  onPressed: () {
-                                    setState(() {
-                                      _currentIndex = ((_currentIndex! + 1) %
-                                          files!.length);
-                                    });
-                                  },
                                 ),
-                              ),
-                            ],
+                                Positioned(
+                                  right: 0,
+                                  child: IconButton(
+                                    icon: const Icon(
+                                      Icons.arrow_forward_ios,
+                                      size: 20,
+                                      color: ColorConsts.kHeadingsAndLogosColor,
+                                    ),
+                                    onPressed: () {
+                                      setState(() {
+                                        _currentIndex = ((_currentIndex! + 1) %
+                                            files!.length);
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  );
+                      ],
+                    );
+                  });
                 });
-              });
-        }
-      },
-      child: Stack(
-        children: [
-          Positioned(
-            left: 0,
-            right: 0,
-            child: ImageFiltered(
-              imageFilter: loading == true
-                  ? ImageFilter.blur(sigmaX: 5.0, sigmaY: 5.0)
-                  : ImageFilter.blur(sigmaX: 0.0, sigmaY: 0.0),
-              child: Container(
-                decoration: BoxDecoration(color: Colors.white.withOpacity(0.0)),
-                child: Image.file(
-                  File(url!),
-                  fit: BoxFit.fill,
-                  height: 164,
+          }
+        },
+        child: Stack(
+          children: [
+            Positioned(
+              left: 0,
+              right: 0,
+              child: ImageFiltered(
+                imageFilter: loading == true
+                    ? ImageFilter.blur(sigmaX: 5.0, sigmaY: 5.0)
+                    : ImageFilter.blur(sigmaX: 0.0, sigmaY: 0.0),
+                child: Container(
+                  decoration:
+                      BoxDecoration(color: Colors.white.withOpacity(0.0)),
+                  child: Image.file(
+                    File(url!),
+                    fit: BoxFit.fitHeight,
+                    height: 164,
+                  ),
                 ),
               ),
             ),
-          ),
-          loading == true
-              ? Positioned(
-                  left: 9,
-                  right: 9,
-                  bottom: 10,
-                  child: Container(
-                    decoration: const BoxDecoration(
-                      color: ColorConsts.kBackgroundColor,
+            loading == true
+                ? Positioned(
+                    left: 9,
+                    right: 9,
+                    bottom: 10,
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        color: ColorConsts.kBackgroundColor,
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 5,
+                      ),
                     ),
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 5,
+                  )
+                : const SizedBox(),
+            loading == true
+                ? Positioned(
+                    left: 9,
+                    right: 9,
+                    bottom: 27,
+                    child: Container(
+                      child: const Text(
+                        '533kb/2mb',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            fontSize: 10,
+                            fontFamily: kFontFamily,
+                            fontWeight: FontWeight.w600,
+                            color: ColorConsts.kBackgroundColor),
+                      ),
                     ),
-                  ),
-                )
-              : const SizedBox(),
-          loading == true
-              ? Positioned(
-                  left: 9,
-                  right: 9,
-                  bottom: 27,
-                  child: Container(
-                    child: const Text(
-                      '533kb/2mb',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontSize: 10,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
-                          color: ColorConsts.kBackgroundColor),
-                    ),
-                  ),
-                )
-              : const SizedBox(),
-          loading == true
-              ? Positioned(
-                  left: 9,
-                  right: 80,
-                  bottom: 10,
-                  child: Container(
-                    decoration: BoxDecoration(
-                        color: ColorConsts.kBodyTextColor,
-                        borderRadius: BorderRadius.circular(
-                            AlignmentConstants.borderRadius),
-                        border: Border.all(color: ColorConsts.kBodyTextColor)),
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 4,
-                    ),
-                  ))
-              : const SizedBox()
-        ],
+                  )
+                : const SizedBox(),
+            loading == true
+                ? Positioned(
+                    left: 9,
+                    right: 80,
+                    bottom: 10,
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: ColorConsts.kBodyTextColor,
+                          borderRadius: BorderRadius.circular(
+                              AlignmentConstants.borderRadius),
+                          border:
+                              Border.all(color: ColorConsts.kBodyTextColor)),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 4,
+                      ),
+                    ))
+                : const SizedBox()
+          ],
+        ),
       ),
     );
   }
