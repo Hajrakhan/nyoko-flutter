@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AndroidLayouts">
+    <shared>
+      <config />
+    </shared>
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="NONE" />
   </component>
@@ -7,12 +12,8 @@
     <list default="true" id="bb40ca8d-b8e6-460c-83f3-3c88603b3e7c" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.flutter-plugins-dependencies" beforeDir="false" afterPath="$PROJECT_DIR$/.flutter-plugins-dependencies" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/libraries/Dart_SDK.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Dart_SDK.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/app/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/android/app/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/backend/raiting.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/backend/raiting.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/main.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/main.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/providers/reviewsp.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/providers/reviewsp.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/photoshootDetails.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/photoshootDetails.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/widgets/bottombarnew.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/widgets/bottombarnew.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/android/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android/app/src/main/AndroidManifest.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,7 +46,7 @@
     "cidr.known.project.marker": "true",
     "dart.analysis.tool.window.visible": "false",
     "io.flutter.reload.alreadyRun": "true",
-    "last_opened_file_path": "/Users/saifullahsaeed/Desktop/job/nyoko-flutter",
+    "last_opened_file_path": "/Users/apple/Documents/FlutterDev/projects/nyoko-flutter-main/nyoko-flutter",
     "show.migrate.to.gradle.popup": "false"
   }
 }]]></component>
