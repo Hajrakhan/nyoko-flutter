@@ -27,7 +27,7 @@ class NotificationsScreen extends StatelessWidget {
   final RefreshController _chatRefreshController =
       RefreshController(initialRefresh: false);
   final RefreshController _notificationRefreshController =
-      RefreshController(initialRefresh: false);
+      RefreshController(initialRefresh: true);
 
   final RefreshController _announcementRefreshController =
       RefreshController(initialRefresh: false);

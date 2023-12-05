@@ -514,7 +514,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                 actionButton(
                                     title: 'Withdraw Booking Request',
                                     icon: SvgPicture.asset(
-                                      withdrawIcon,
+                                      'assets/icons/withdraw.svg',
                                       height: 20,
                                       width: 20,
                                       color: ColorConsts.kCancelButtonColor,
@@ -1430,7 +1430,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
         return FutureBuilder(
           future: reviewsp.fetchReviewsByBookingId(widget.bookingId),
           builder: (context, snapshot) {
-            bool isError = false;
             if (isPhotographer && !snapshot.hasData) {
               //If you are photographer and there is no review then show a button to ask user to review
               return Container();
@@ -1588,27 +1587,28 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         isPhotographer ? 'CLIENT REVIEW' : 'YOUR REVIEW ',
                       ),
                       reviewCard(snapshot.data![0]),
-                      Builder(
-                        builder: (context) {
-                          Review reply = snapshot.data![0];
-                          //replace review with reply and rating with photographer rating
-                          reply.userId = reply.photographerId;
-                          reply.review = reply.reviewReply;
-                          reply.rating = reply.photographerRating;
+                      if (snapshot.data![0].reviewReply != null)
+                        Builder(
+                          builder: (context) {
+                            Review reply = snapshot.data![0];
+                            //replace review with reply and rating with photographer rating
+                            reply.userId = reply.photographerId;
+                            reply.review = reply.reviewReply;
+                            reply.rating = reply.photographerRating;
 
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              smallHeading(
-                                isPhotographer
-                                    ? 'YOUR REVIEW'
-                                    : 'PHOTOGRAPHER REVIEW',
-                              ),
-                              reviewCard(reply),
-                            ],
-                          );
-                        },
-                      )
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                smallHeading(
+                                  isPhotographer
+                                      ? 'YOUR REVIEW'
+                                      : 'PHOTOGRAPHER REVIEW',
+                                ),
+                                reviewCard(reply),
+                              ],
+                            );
+                          },
+                        )
                     ],
                   );
                 }
@@ -1624,27 +1624,28 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       isPhotographer ? 'CLIENT REVIEW' : 'YOUR REVIEW ',
                     ),
                     reviewCard(snapshot.data![0]),
-                    Builder(
-                      builder: (context) {
-                        Review reply = snapshot.data![0];
-                        //replace review with reply and rating with photographer rating
-                        reply.userId = reply.photographerId;
-                        reply.review = reply.reviewReply;
-                        reply.rating = reply.photographerRating;
+                    if (snapshot.data![0].reviewReply != null)
+                      Builder(
+                        builder: (context) {
+                          Review reply = snapshot.data![0];
+                          //replace review with reply and rating with photographer rating
+                          reply.userId = reply.photographerId;
+                          reply.review = reply.reviewReply;
+                          reply.rating = reply.photographerRating;
 
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            smallHeading(
-                              isPhotographer
-                                  ? 'YOUR REPLY'
-                                  : 'PHOTOGRAPHER REVIEW',
-                            ),
-                            reviewCard(reply),
-                          ],
-                        );
-                      },
-                    )
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              smallHeading(
+                                isPhotographer
+                                    ? 'YOUR REPLY'
+                                    : 'PHOTOGRAPHER REVIEW',
+                              ),
+                              reviewCard(reply),
+                            ],
+                          );
+                        },
+                      )
                   ],
                 );
               }
@@ -1772,18 +1773,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             .then((value) {
                           if (value == 201) {
                             //show a snackbar
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Review added successfully',
-                                  style: TextStyle(
-                                    fontFamily: kFontFamily,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            );
+
                             reviewsp.refreshReviews();
 
                             setState(() {
@@ -1795,18 +1785,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           } else {
                             EasyLoading.dismiss();
                             //show a snackbar
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Failed to add review',
-                                  style: TextStyle(
-                                    fontFamily: kFontFamily,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            );
                           }
                         });
                       },

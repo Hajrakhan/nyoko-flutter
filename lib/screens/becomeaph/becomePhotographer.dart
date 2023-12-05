@@ -72,7 +72,10 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  headingCommon('Add your ID card'),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: headingCommon('Add your ID card'),
+                  ),
                   const SizedBox(height: 27),
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
@@ -162,7 +165,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       },
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 30,
                   )
                 ],
@@ -175,7 +178,10 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  headingCommon('Add your Police Certificate'),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: headingCommon('Add your Police Certificate'),
+                  ),
                   const SizedBox(height: 27),
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
@@ -298,7 +304,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       },
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 30,
                   )
                 ],
@@ -311,7 +317,10 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  headingCommon('Share your portfolio'),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: headingCommon('Share your portfolio'),
+                  ),
                   const SizedBox(height: 27),
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
@@ -449,7 +458,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       },
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 30,
                   )
                 ],
@@ -509,7 +518,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       },
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 30,
                   )
                 ],
