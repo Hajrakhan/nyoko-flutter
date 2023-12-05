@@ -14,7 +14,8 @@ import 'package:provider/provider.dart';
 // ignore: must_be_immutable
 class ProfileScreen extends StatelessWidget {
   static const routeName = 'profile';
-  ProfileScreen({super.key});
+  Function()? onPressed;
+  ProfileScreen({super.key, this.onPressed});
   int currentIndex = 4;
   @override
   Widget build(BuildContext context) {
@@ -27,6 +28,16 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Profile'),
         centerTitle: false,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: Padding(
+            padding: const EdgeInsets.only(left: 10),
+            child: IconButton(
+                icon: const Icon(Icons.arrow_back_ios),
+                onPressed: onPressed ??
+                    () {
+                      Navigator.of(context).pop();
+                    })),
       ),
       body: Container(
         padding: const EdgeInsets.only(

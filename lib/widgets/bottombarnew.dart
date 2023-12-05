@@ -17,7 +17,8 @@ import 'package:provider/provider.dart';
 
 class BottomBarNew extends StatefulWidget {
   static const routeName = 'bottombarnew';
-  const BottomBarNew({super.key});
+  int? selectedIndex;
+  BottomBarNew({super.key, this.selectedIndex});
 
   @override
   // ignore: library_private_types_in_public_api
@@ -25,9 +26,8 @@ class BottomBarNew extends StatefulWidget {
 }
 
 class _BottomBarNewState extends State<BottomBarNew> {
-  final PersistentTabController _controller =
-      PersistentTabController(initialIndex: 0);
-  int _selectedIndex = 0;
+  late PersistentTabController _controller;
+
   List<Widget> _buildScreens() {
     return [
       const HomeScreen(),
@@ -70,7 +70,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
                 fit: BoxFit.fitWidth,
                 allowDrawingOutsideViewBox: true,
                 colorFilter: ColorFilter.mode(
-                    _selectedIndex == 0
+                    widget.selectedIndex == 0
                         ? ColorConsts.kHeadingsAndLogosColor
                         : ColorConsts.otherGrey,
                     BlendMode.srcATop),
@@ -82,7 +82,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
             Text(
               "Home",
               style: TextStyle(
-                color: _selectedIndex == 0
+                color: widget.selectedIndex == 0
                     ? ColorConsts.kHeadingsAndLogosColor
                     : ColorConsts.otherGrey,
                 fontSize: 12,
@@ -108,7 +108,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
                 fit: BoxFit.fitWidth,
                 allowDrawingOutsideViewBox: true,
                 colorFilter: ColorFilter.mode(
-                    _selectedIndex == 1
+                    widget.selectedIndex == 1
                         ? ColorConsts.kHeadingsAndLogosColor
                         : ColorConsts.otherGrey,
                     BlendMode.srcATop),
@@ -120,7 +120,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
             Text(
               "Bookings",
               style: TextStyle(
-                color: _selectedIndex == 1
+                color: widget.selectedIndex == 1
                     ? ColorConsts.kHeadingsAndLogosColor
                     : ColorConsts.otherGrey,
                 fontSize: 12,
@@ -145,7 +145,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
               fit: BoxFit.fitWidth,
               allowDrawingOutsideViewBox: true,
               colorFilter: ColorFilter.mode(
-                  _selectedIndex == 2
+                  widget.selectedIndex == 2
                       ? ColorConsts.kHeadingsAndLogosColor
                       : ColorConsts.otherGrey,
                   BlendMode.srcATop),
@@ -156,7 +156,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
             Text(
               "Explore",
               style: TextStyle(
-                color: _selectedIndex == 2
+                color: widget.selectedIndex == 2
                     ? ColorConsts.kHeadingsAndLogosColor
                     : ColorConsts.otherGrey,
                 fontSize: 12,
@@ -183,7 +183,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
                   fit: BoxFit.fitWidth,
                   allowDrawingOutsideViewBox: true,
                   colorFilter: ColorFilter.mode(
-                      _selectedIndex == 3
+                      widget.selectedIndex == 3
                           ? ColorConsts.kHeadingsAndLogosColor
                           : ColorConsts.otherGrey,
                       BlendMode.srcATop),
@@ -194,7 +194,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
                 Text(
                   "Inbox",
                   style: TextStyle(
-                    color: _selectedIndex == 3
+                    color: widget.selectedIndex == 3
                         ? ColorConsts.kHeadingsAndLogosColor
                         : ColorConsts.otherGrey,
                     fontSize: 12,
@@ -246,7 +246,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
               fit: BoxFit.fitWidth,
               allowDrawingOutsideViewBox: true,
               colorFilter: ColorFilter.mode(
-                  _selectedIndex == 4
+                  widget.selectedIndex == 4
                       ? ColorConsts.kHeadingsAndLogosColor
                       : ColorConsts.otherGrey,
                   BlendMode.srcATop),
@@ -257,7 +257,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
             Text(
               "Profile",
               style: TextStyle(
-                color: _selectedIndex == 4
+                color: widget.selectedIndex == 4
                     ? ColorConsts.kHeadingsAndLogosColor
                     : ColorConsts.otherGrey,
                 fontSize: 12,
@@ -288,7 +288,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
               fit: BoxFit.fitWidth,
               allowDrawingOutsideViewBox: true,
               colorFilter: ColorFilter.mode(
-                  _selectedIndex == 0
+                  widget.selectedIndex == 0
                       ? ColorConsts.kHeadingsAndLogosColor
                       : ColorConsts.otherGrey,
                   BlendMode.srcATop),
@@ -299,7 +299,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
             Text(
               "Home",
               style: TextStyle(
-                color: _selectedIndex == 0
+                color: widget.selectedIndex == 0
                     ? ColorConsts.kHeadingsAndLogosColor
                     : ColorConsts.otherGrey,
                 fontSize: 12,
@@ -324,7 +324,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
               fit: BoxFit.fitWidth,
               allowDrawingOutsideViewBox: true,
               colorFilter: ColorFilter.mode(
-                  _selectedIndex == 1
+                  widget.selectedIndex == 1
                       ? ColorConsts.kHeadingsAndLogosColor
                       : ColorConsts.otherGrey,
                   BlendMode.srcATop),
@@ -335,7 +335,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
             Text(
               "Bookings",
               style: TextStyle(
-                color: _selectedIndex == 1
+                color: widget.selectedIndex == 1
                     ? ColorConsts.kHeadingsAndLogosColor
                     : ColorConsts.otherGrey,
                 fontSize: 12,
@@ -360,7 +360,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
               fit: BoxFit.fitWidth,
               allowDrawingOutsideViewBox: true,
               colorFilter: ColorFilter.mode(
-                  _selectedIndex == 2
+                  widget.selectedIndex == 2
                       ? ColorConsts.kHeadingsAndLogosColor
                       : ColorConsts.otherGrey,
                   BlendMode.srcATop),
@@ -371,7 +371,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
             Text(
               "Calender",
               style: TextStyle(
-                color: _selectedIndex == 2
+                color: widget.selectedIndex == 2
                     ? ColorConsts.kHeadingsAndLogosColor
                     : ColorConsts.otherGrey,
                 fontSize: 12,
@@ -398,7 +398,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
                   fit: BoxFit.fitWidth,
                   allowDrawingOutsideViewBox: true,
                   colorFilter: ColorFilter.mode(
-                      _selectedIndex == 3
+                      widget.selectedIndex == 3
                           ? ColorConsts.kHeadingsAndLogosColor
                           : ColorConsts.otherGrey,
                       BlendMode.srcATop),
@@ -411,7 +411,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
             Text(
               "Inbox",
               style: TextStyle(
-                color: _selectedIndex == 3
+                color: widget.selectedIndex == 3
                     ? ColorConsts.kHeadingsAndLogosColor
                     : ColorConsts.otherGrey,
                 fontSize: 12,
@@ -436,7 +436,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
               fit: BoxFit.fitWidth,
               allowDrawingOutsideViewBox: true,
               colorFilter: ColorFilter.mode(
-                  _selectedIndex == 4
+                  widget.selectedIndex == 4
                       ? ColorConsts.kHeadingsAndLogosColor
                       : ColorConsts.otherGrey,
                   BlendMode.srcATop),
@@ -447,7 +447,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
             Text(
               "Profile",
               style: TextStyle(
-                  color: _selectedIndex == 4
+                  color: widget.selectedIndex == 4
                       ? ColorConsts.kHeadingsAndLogosColor
                       : ColorConsts.otherGrey,
                   fontSize: 12,
@@ -466,6 +466,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
 
   @override
   void initState() {
+    _controller = PersistentTabController(initialIndex: widget.selectedIndex!);
     super.initState();
     Provider.of<Authentication>(context, listen: false)
         .verifyToken()
@@ -512,7 +513,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
         onItemSelected: (index) {
           setState(() {
             _controller.index = index;
-            _selectedIndex = index;
+            widget.selectedIndex = index;
           });
         },
         screens: isPhotographer

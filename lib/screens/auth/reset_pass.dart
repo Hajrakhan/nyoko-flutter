@@ -16,7 +16,8 @@ import 'package:provider/provider.dart';
 class ResetPassScreen extends StatefulWidget {
   static const routeName = 'resetpass/:code';
   String code;
-  ResetPassScreen({super.key, required this.code});
+  Function()? onPressed;
+  ResetPassScreen({super.key, required this.code, this.onPressed});
 
   @override
   State<ResetPassScreen> createState() => _ResetPassScreenState();
@@ -81,9 +82,7 @@ class _ResetPassScreenState extends State<ResetPassScreen> {
                       children: [
                         //add a back button
                         IconButton(
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                          },
+                          onPressed: widget.onPressed,
                           icon: const Icon(
                             Icons.arrow_back_ios,
                             color: Colors.white,

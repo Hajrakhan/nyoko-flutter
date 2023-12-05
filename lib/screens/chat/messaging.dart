@@ -20,8 +20,14 @@ class MessagingScreen extends StatefulWidget {
   String? name;
   final int? id;
   String? avatar;
+  Function()? onPressed;
   MessagingScreen(
-      {super.key, required this.chatId, this.name, this.avatar, this.id});
+      {super.key,
+      required this.chatId,
+      this.name,
+      this.avatar,
+      this.id,
+      this.onPressed});
 
   @override
   State<MessagingScreen> createState() => _MessagingScreenState();
@@ -73,11 +79,12 @@ class _MessagingScreenState extends State<MessagingScreen> {
           backgroundColor: Colors.black,
           leading: IconButton(
             icon: const Icon(Icons.arrow_back_ios),
-            onPressed: () {
-              Provider.of<ChatProvider>(context, listen: false)
-                  .disconnectFromChat();
-              Navigator.of(context).pop();
-            },
+            onPressed: widget.onPressed ??
+                () {
+                  Provider.of<ChatProvider>(context, listen: false)
+                      .disconnectFromChat();
+                  Navigator.of(context).pop();
+                },
           ),
           excludeHeaderSemantics: true,
           title:
