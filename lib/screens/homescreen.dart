@@ -32,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<String> _getLocationInfo() async {
     var status = await Permission.location.status;
     if (status.isDenied) {
-      await Permission.location.request();
+      await Permission.locationWhenInUse.request();
     }
     serviceEnabled = await Permission.location.serviceStatus.isEnabled;
     if (!serviceEnabled) {
@@ -43,11 +43,9 @@ class _HomeScreenState extends State<HomeScreen> {
       //get current location
       final currentLocation = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.low);
-      print('current location is $currentLocation');
       //get address from current location
       final address = await GeocodingPlatform.instance.placemarkFromCoordinates(
           currentLocation.latitude, currentLocation.longitude);
-      print('address is $address');
 
       //return address
       return '${address.first.locality}, ${address.first.country}';
