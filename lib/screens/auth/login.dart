@@ -173,7 +173,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(
                           context,
-                          screen: const ForgotPassScreen(),
+                          screen: ForgotPassScreen(),
                           withNavBar: true,
                         );
                       },

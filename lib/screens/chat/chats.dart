@@ -286,6 +286,11 @@ class NotificationsScreen extends StatelessWidget {
                                     itemCount:
                                         notification.notifications.length,
                                     itemBuilder: (context, index) {
+                                      print(notification
+                                          .notifications[index].forRole);
+
+                                      print(
+                                          notification.notifications[index].id);
                                       return NotificationTile(
                                           notification: notification
                                               .notifications[index]);

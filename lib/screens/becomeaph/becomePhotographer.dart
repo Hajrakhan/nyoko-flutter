@@ -14,7 +14,8 @@ import 'package:provider/provider.dart';
 
 class BecomePhotographerScreen extends StatefulWidget {
   static const String routeName = 'become-photographer';
-  const BecomePhotographerScreen({super.key});
+  final Function()? onPressed;
+  const BecomePhotographerScreen({super.key, this.onPressed});
 
   @override
   State<BecomePhotographerScreen> createState() =>
@@ -36,19 +37,20 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios),
-          onPressed: () {
-            if (currentIndex == 0) {
-              Navigator.pop(context);
-            } else if (currentIndex == 3) {
-              //pop two screens
-              Navigator.pop(context);
-              Navigator.pop(context);
-            } else {
-              setState(() {
-                currentIndex = currentIndex - 1;
-              });
-            }
-          },
+          onPressed: widget.onPressed ??
+              () {
+                if (currentIndex == 0) {
+                  Navigator.pop(context);
+                } else if (currentIndex == 3) {
+                  //pop two screens
+                  Navigator.pop(context);
+                  Navigator.pop(context);
+                } else {
+                  setState(() {
+                    currentIndex = currentIndex - 1;
+                  });
+                }
+              },
         ),
         actions: [
           IconButton(

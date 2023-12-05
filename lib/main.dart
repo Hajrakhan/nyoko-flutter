@@ -154,7 +154,9 @@ class MyApp extends StatelessWidget {
           routes: [
             GoRoute(
               path: BottomBarNew.routeName,
-              builder: (_, __) => const BottomBarNew(),
+              builder: (_, __) => BottomBarNew(
+                selectedIndex: 0,
+              ),
             ),
             GoRoute(
               path: SplashScreen.routeName,
@@ -175,6 +177,9 @@ class MyApp extends StatelessWidget {
                       chatId: int.parse(__.pathParameters['chatId']!),
                       name: null,
                       avatar: null,
+                      onPressed: () {
+                        GoRouter.of(_).push('/');
+                      },
                     );
                   } else {
                     return NotificationsScreen();
@@ -196,7 +201,11 @@ class MyApp extends StatelessWidget {
             GoRoute(
                 path: ForgotPassScreen.routeName,
                 builder: (_, __) {
-                  return const ForgotPassScreen();
+                  return ForgotPassScreen(
+                    onPressed: () {
+                      GoRouter.of(_).push('/');
+                    },
+                  );
                 }),
             // ignore: equal_keys_in_map
             GoRoute(
@@ -210,28 +219,38 @@ class MyApp extends StatelessWidget {
 
             GoRoute(
                 path: ProfileScreen.routeName,
-                builder: (_, __) => ProfileScreen()),
+                builder: (_, __) =>
+                    ProfileScreen(onPressed: () => GoRouter.of(_).push('/'))),
             GoRoute(
                 path: AccountScreen.routeName,
                 builder: (_, __) => const AccountScreen()),
             GoRoute(
                 path: ContactUs.routeName,
-                builder: (_, __) => const ContactUs()),
+                builder: (_, __) => ContactUs(
+                      onPressed: () => GoRouter.of(_).push('/'),
+                    )),
             GoRoute(
                 path: FeedBackScreen.routeName,
                 builder: (_, __) => const FeedBackScreen()),
             GoRoute(
                 path: InviteScreen.routeName,
                 builder: (_, __) => const InviteScreen()),
+
+            //selectedIndex for dashboard is 0
             GoRoute(
                 path: DashboardScreen.routeName,
-                builder: (_, __) => const DashboardScreen()),
+                builder: (_, __) => BottomBarNew(
+                      selectedIndex: 0,
+                    )),
             GoRoute(
                 path: PackagesScreen.routeName,
                 builder: (_, __) => const PackagesScreen()),
+            //index is 2 for photoshoots
             GoRoute(
                 path: PhotoshootScreen.routeName,
-                builder: (_, __) => const PhotoshootScreen()),
+                builder: (_, __) => BottomBarNew(
+                      selectedIndex: 1,
+                    )),
             GoRoute(
                 path: NotificationsScreen.routeName,
                 builder: (_, __) => NotificationsScreen()),
@@ -267,9 +286,10 @@ class MyApp extends StatelessWidget {
                 path: SearcedScreen.routeName,
                 builder: (context, __) => SearcedScreen(
                     ModalRoute.of(context)!.settings.arguments as String)),
+            //explore page is on index 2 in bottom bar
             GoRoute(
                 path: ExploreScreen.routeName,
-                builder: (_, __) => const ExploreScreen()),
+                builder: (_, __) => BottomBarNew(selectedIndex: 2)),
             GoRoute(
                 path: CreatePkgWidget.routeName,
                 builder: (_, __) => const CreatePkgWidget()),
@@ -295,9 +315,9 @@ class MyApp extends StatelessWidget {
                 builder: (context, __) {
                   if (__.pathParameters['id'] != null) {
                     return PhotoshootDetailsScreen(
-                      booking: null,
-                      bookingId: int.parse(__.pathParameters['id']!),
-                    );
+                        booking: null,
+                        bookingId: int.parse(__.pathParameters['id']!),
+                        onPressed: () => GoRouter.of(context).push('/'));
                   } else {
                     return PhotoshootDetailsScreen(
                       booking: null,
@@ -308,12 +328,13 @@ class MyApp extends StatelessWidget {
                 }),
             GoRoute(
                 path: BecomePhotographerScreen.routeName,
-                builder: (_, __) => const BecomePhotographerScreen()),
+                builder: (_, __) => BecomePhotographerScreen(
+                    onPressed: () => GoRouter.of(_).push('/'))),
             GoRoute(
                 path: ResetPassScreen.routeName,
-                builder: (_, __) => ResetPassScreen(
-                      code: __.pathParameters['code']!,
-                    )),
+                builder: (context, __) => ResetPassScreen(
+                    code: __.pathParameters['code']!,
+                    onPressed: () => GoRouter.of(context).push('/'))),
             GoRoute(
                 path: CalanderScreen.routeName,
                 builder: (_, __) => const CalanderScreen()),

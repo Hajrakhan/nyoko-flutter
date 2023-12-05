@@ -22,7 +22,7 @@ Widget buttonCustom({
         title,
         style: const TextStyle(
           fontSize: 15,
-          color: ColorConsts.blackColor,
+          color: Color.fromARGB(255, 35, 3, 3),
           fontWeight: FontWeight.w800,
           fontFamily: kFontFamily,
         ),

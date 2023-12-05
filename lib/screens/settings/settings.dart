@@ -260,7 +260,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: const ContactUs(), withNavBar: true);
+                            screen: ContactUs(), withNavBar: true);
                       },
                     ),
                     const Divider(

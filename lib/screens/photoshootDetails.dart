@@ -5,6 +5,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -37,8 +38,10 @@ class PhotoshootDetailsScreen extends StatefulWidget {
   static const routeName = 'photoshoot-details/:id';
   final int bookingId;
   BookingModel? booking;
+  Function()? onPressed;
 
-  PhotoshootDetailsScreen({super.key, required this.bookingId, this.booking});
+  PhotoshootDetailsScreen(
+      {super.key, required this.bookingId, this.booking, this.onPressed});
 
   @override
   State<PhotoshootDetailsScreen> createState() =>
@@ -230,6 +233,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     super.initState();
 
     if (widget.booking == null) {
+      print('loading');
       EasyLoading.show(status: 'Loading...');
 
       _fetchBookingData(widget.bookingId);
@@ -277,14 +281,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 10),
-          child: IconButton(
-            icon: const Icon(Icons.arrow_back_ios),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          ),
-        ),
+            padding: const EdgeInsets.only(left: 10),
+            child: IconButton(
+                icon: const Icon(Icons.arrow_back_ios),
+                onPressed: widget.onPressed)),
       ),
       body: SingleChildScrollView(
           child: (pageData != null)
