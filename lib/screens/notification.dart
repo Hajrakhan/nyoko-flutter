@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
+import 'package:nyoko/providers/profile_p.dart';
+import 'package:provider/provider.dart';
 
 class NotificationTile extends StatefulWidget {
   final NotificationModel notification;
@@ -26,16 +28,23 @@ class _NotificationTileState extends State<NotificationTile> {
   ];
   @override
   Widget build(BuildContext context) {
+    bool isPhotographer =
+        Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return InkWell(
-      onTap: () {
+      onTap: () async {
         setState(() {
           widget.notification.read = true;
         });
-
         String url =
             widget.notification.url!.replaceFirst('https://api.nyoko.com', "");
-        if (url != null || url != '') {
-          context.push(url);
+        if (url.isNotEmpty) {
+          String role = isPhotographer ? 'photographer' : 'user';
+          if (widget.notification.forRole != role) {
+            await Provider.of<ProfileP>(context, listen: false).switchProfile();
+            GoRouter.of(context).pushReplacement(url);
+          } else {
+            context.pushReplacement(url);
+          }
         }
       },
       child: Container(

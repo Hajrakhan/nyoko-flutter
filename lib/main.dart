@@ -297,6 +297,9 @@ class MyApp extends StatelessWidget {
                     return PhotoshootDetailsScreen(
                       booking: null,
                       bookingId: int.parse(__.pathParameters['id']!),
+                      onPressed: () {
+                        GoRouter.of(context).push('/');
+                      },
                     );
                   } else {
                     return PhotoshootDetailsScreen(

@@ -29,11 +29,13 @@ class Profile {
   static Future<void> switchProfile() async {
     try {
       await ApiWrapper.post('/user/switch/role/', isauthenticated: true);
+      print('storage role is ' + storage.getItem('role'));
       if (storage.getItem('role') == 'photographer') {
         storage.setItem('role', 'user');
       } else {
         storage.setItem('role', 'photographer');
       }
+      print('updated storage role is ' + storage.getItem('role'));
     } catch (e, s) {
       throw Exception(e);
     }
