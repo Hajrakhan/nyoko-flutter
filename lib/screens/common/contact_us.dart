@@ -22,7 +22,8 @@ import '../../Utils/validators.dart';
 
 class ContactUs extends StatefulWidget {
   static const routeName = 'contactUs';
-  const ContactUs({super.key});
+  Function()? onPressed;
+  ContactUs({super.key, this.onPressed});
 
   @override
   State<ContactUs> createState() => _ContactUsState();
@@ -55,7 +56,7 @@ class _ContactUsState extends State<ContactUs> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       appBar: AppBar(
-        leading: backButton(context),
+        leading: backButton(onPressed: widget.onPressed, context),
       ),
       body: SingleChildScrollView(
         child: Padding(

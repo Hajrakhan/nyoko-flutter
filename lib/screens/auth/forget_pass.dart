@@ -14,7 +14,8 @@ import 'package:provider/provider.dart';
 
 class ForgotPassScreen extends StatefulWidget {
   static const routeName = 'forgotpass';
-  const ForgotPassScreen({super.key});
+  Function()? onPressed;
+  ForgotPassScreen({super.key, this.onPressed});
 
   @override
   State<ForgotPassScreen> createState() => _ForgotPassScreenState();
@@ -77,9 +78,10 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                     children: [
                       //add a back button
                       IconButton(
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                        },
+                        onPressed: widget.onPressed ??
+                            () {
+                              Navigator.of(context).pop();
+                            },
                         icon: const Icon(
                           Icons.arrow_back_ios,
                           color: Colors.white,

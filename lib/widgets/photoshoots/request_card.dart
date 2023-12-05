@@ -344,6 +344,9 @@ class _RequestCardState extends State<RequestCard> {
                         builder: (context) => PhotoshootDetailsScreen(
                           bookingId: (widget.key as ValueKey).value,
                           booking: widget.booking,
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
                         ),
                       ),
                     );
