@@ -284,7 +284,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
             padding: const EdgeInsets.only(left: 10),
             child: IconButton(
                 icon: const Icon(Icons.arrow_back_ios),
-                onPressed: widget.onPressed)),
+                onPressed: widget.onPressed ??
+                    () {
+                      Navigator.of(context).pop();
+                    })),
       ),
       body: SingleChildScrollView(
           child: (pageData != null)

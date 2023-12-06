@@ -24,13 +24,6 @@ import 'package:shimmer/shimmer.dart';
 class NotificationsScreen extends StatelessWidget {
   static const routeName = 'notifications';
   NotificationsScreen({super.key});
-  final RefreshController _chatRefreshController =
-      RefreshController(initialRefresh: false);
-  final RefreshController _notificationRefreshController =
-      RefreshController(initialRefresh: false);
-
-  final RefreshController _announcementRefreshController =
-      RefreshController(initialRefresh: false);
 
   @override
   Widget build(BuildContext context) {
@@ -39,10 +32,16 @@ class NotificationsScreen extends StatelessWidget {
       MediaQuery.of(context).size.width * 0.39,
       MediaQuery.of(context).size.width * 0.21,
     ];
+    final RefreshController _chatRefreshController =
+        RefreshController(initialRefresh: false);
+    final RefreshController _notificationRefreshController =
+        RefreshController(initialRefresh: false);
+
+    final RefreshController _announcementRefreshController =
+        RefreshController(initialRefresh: false);
 
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
-
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.only(
@@ -114,129 +113,128 @@ class NotificationsScreen extends StatelessWidget {
                   Container(
                     alignment: Alignment.topCenter,
                     child: Consumer<ChatProvider>(
+                      // ignore: curly_braces_in_flow_control_structures
                       builder: (context, ChatProvider chat, child) {
-                        return SmartRefresher(
-                          controller: _chatRefreshController,
-                          onRefresh: () async {
-                            await Provider.of<ChatProvider>(context,
-                                    listen: false)
-                                .getChats();
-                            _chatRefreshController.refreshCompleted();
-                          },
-                          child: Column(children: [
-                            if (chat.chatIsLoading)
-                              Shimmer.fromColors(
-                                baseColor: Colors.grey[300]!,
-                                highlightColor: Colors.grey[100]!,
-                                child: ListView.builder(
-                                  itemCount: 5,
-                                  padding: EdgeInsets.zero,
-                                  itemBuilder: (context, index) {
-                                    return Container(
-                                      margin: const EdgeInsets.symmetric(
-                                          vertical: AlignmentConstants
-                                              .spaceBetweenCards),
-                                      padding: const EdgeInsets.all(10),
-                                      decoration: BoxDecoration(
-                                        color: ColorConsts.kInputFieldColor,
-                                        borderRadius: BorderRadius.circular(
-                                            AlignmentConstants.borderRadius),
+                        if (chat.chatIsLoading) {
+                          return Shimmer.fromColors(
+                            baseColor: Colors.grey[300]!,
+                            highlightColor: Colors.grey[100]!,
+                            child: ListView.builder(
+                              itemCount: 5,
+                              padding: EdgeInsets.zero,
+                              itemBuilder: (context, index) {
+                                return Container(
+                                  margin: const EdgeInsets.symmetric(
+                                      vertical:
+                                          AlignmentConstants.spaceBetweenCards),
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: ColorConsts.kInputFieldColor,
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: 50,
+                                        height: 50,
+                                        decoration: BoxDecoration(
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor,
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
+                                        ),
                                       ),
-                                      child: Row(
-                                        children: [
-                                          Container(
-                                            width: 50,
-                                            height: 50,
-                                            decoration: BoxDecoration(
+                                      const SizedBox(
+                                        width: 10,
+                                      ),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Container(
+                                              width: double.infinity,
+                                              height: 10,
                                               color: ColorConsts
                                                   .kHeadingsAndLogosColor,
-                                              borderRadius:
-                                                  BorderRadius.circular(
-                                                      AlignmentConstants
-                                                          .borderRadius),
                                             ),
-                                          ),
-                                          const SizedBox(
-                                            width: 10,
-                                          ),
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Container(
-                                                  width: double.infinity,
-                                                  height: 10,
-                                                  color: ColorConsts
-                                                      .kHeadingsAndLogosColor,
-                                                ),
-                                                const SizedBox(
-                                                  height: 10,
-                                                ),
-                                                Container(
-                                                  width: double.infinity,
-                                                  height: 10,
-                                                  color: ColorConsts
-                                                      .kHeadingsAndLogosColor,
-                                                ),
-                                              ],
+                                            const SizedBox(
+                                              height: 10,
                                             ),
-                                          ),
-                                        ],
+                                            Container(
+                                              width: double.infinity,
+                                              height: 10,
+                                              color: ColorConsts
+                                                  .kHeadingsAndLogosColor,
+                                            ),
+                                          ],
+                                        ),
                                       ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+                        }
+
+                        if (chat.chats.isEmpty) {
+                          return nothingFound('No Messages yet');
+                        }
+                        if (chat.chats.isNotEmpty) {
+                          return SmartRefresher(
+                            controller: _chatRefreshController,
+                            onRefresh: () async {
+                              await Provider.of<ChatProvider>(context,
+                                      listen: false)
+                                  .getChats();
+                              _chatRefreshController.refreshCompleted();
+                            },
+                            child: ListView.builder(
+                              itemCount: chat.chats.length,
+                              padding: EdgeInsets.zero,
+                              itemBuilder: (context, index) {
+                                print('chat length is :: ' +
+                                    chat.chats.length.toString());
+                                return chatTile(
+                                  image: isPhotographer
+                                      ? '${chat.chats[index].chat?.userId?.profilePhoto}'
+                                      : '${chat.chats[index].chat?.photographerId?.profilePhoto}',
+                                  title: isPhotographer
+                                      ? '${chat.chats[index].chat?.userId?.firstName} ${chat.chats[index].chat?.userId?.lastName}'
+                                      : '${chat.chats[index].chat?.photographerId?.firstName} ${chat.chats[index].chat?.photographerId?.lastName}',
+                                  time: timeAgo(
+                                      chat.chats[index].message?.created),
+                                  subtitle:
+                                      chat.chats[index].message?.message ?? '',
+                                  isSeen:
+                                      chat.chats[index].message?.seen ?? true,
+                                  onTap: () {
+                                    PersistentNavBarNavigator.pushNewScreen(
+                                      context,
+                                      screen: MessagingScreen(
+                                        chatId: chat.chats[index].chat!.id,
+                                        id: isPhotographer
+                                            ? chat.chats[index].chat!.userId!.id
+                                            : chat.chats[index].chat!
+                                                .photographerId!.id,
+                                        name: isPhotographer
+                                            ? '${chat.chats[index].chat!.userId!.firstName} ${chat.chats[index].chat!.userId!.lastName}'
+                                            : '${chat.chats[index].chat!.photographerId!.firstName} ${chat.chats[index].chat!.photographerId!.lastName}',
+                                        avatar: isPhotographer
+                                            ? '${chat.chats[index].chat!.userId!.profilePhoto}'
+                                            : '${chat.chats[index].chat!.photographerId!.profilePhoto}',
+                                      ),
+                                      withNavBar: false,
                                     );
                                   },
-                                ),
-                              ),
-                            if (chat.chats.isEmpty)
-                              nothingFound('No Messages yet'),
-                            if (chat.chats.isNotEmpty)
-                              Expanded(
-                                flex: 1,
-                                child: ListView.builder(
-                                  itemCount: chat.chats.length,
-                                  padding: EdgeInsets.zero,
-                                  itemBuilder: (context, index) {
-                                    return chatTile(
-                                      image: isPhotographer
-                                          ? '${chat.chats[index].chat?.userId?.profilePhoto}'
-                                          : '${chat.chats[index].chat?.photographerId?.profilePhoto}',
-                                      title: isPhotographer
-                                          ? '${chat.chats[index].chat?.userId?.firstName} ${chat.chats[index].chat?.userId?.lastName}'
-                                          : '${chat.chats[index].chat?.photographerId?.firstName} ${chat.chats[index].chat?.photographerId?.lastName}',
-                                      time: timeAgo(
-                                          chat.chats[index].message?.created),
-                                      subtitle:
-                                          chat.chats[index].message?.message ??
-                                              '',
-                                      isSeen: chat.chats[index].message?.seen ??
-                                          true,
-                                      onTap: () {
-                                        PersistentNavBarNavigator.pushNewScreen(
-                                          context,
-                                          screen: MessagingScreen(
-                                            chatId: chat.chats[index].chat!.id,
-                                            id: isPhotographer
-                                                ? chat.chats[index].chat!
-                                                    .userId!.id
-                                                : chat.chats[index].chat!
-                                                    .photographerId!.id,
-                                            name: isPhotographer
-                                                ? '${chat.chats[index].chat!.userId!.firstName} ${chat.chats[index].chat!.userId!.lastName}'
-                                                : '${chat.chats[index].chat!.photographerId!.firstName} ${chat.chats[index].chat!.photographerId!.lastName}',
-                                            avatar: isPhotographer
-                                                ? '${chat.chats[index].chat!.userId!.profilePhoto}'
-                                                : '${chat.chats[index].chat!.photographerId!.profilePhoto}',
-                                          ),
-                                          withNavBar: false,
-                                        );
-                                      },
-                                    );
-                                  },
-                                ),
-                              )
-                          ]),
-                        );
+                                );
+                              },
+                            ),
+                          );
+                        }
+                        return SizedBox();
                       },
                     ),
                   ),
