@@ -178,7 +178,7 @@ class MyApp extends StatelessWidget {
                       name: null,
                       avatar: null,
                       onPressed: () {
-                        GoRouter.of(_).push('/');
+                        GoRouter.of(_).replace('/bottombarnew');
                       },
                     );
                   } else {
@@ -203,7 +203,7 @@ class MyApp extends StatelessWidget {
                 builder: (_, __) {
                   return ForgotPassScreen(
                     onPressed: () {
-                      GoRouter.of(_).push('/');
+                      GoRouter.of(_).replace('/bottombarnew');
                     },
                   );
                 }),
@@ -219,15 +219,15 @@ class MyApp extends StatelessWidget {
 
             GoRoute(
                 path: ProfileScreen.routeName,
-                builder: (_, __) =>
-                    ProfileScreen(onPressed: () => GoRouter.of(_).push('/'))),
+                builder: (_, __) => ProfileScreen(
+                    onPressed: () => GoRouter.of(_).push('/bottombarnew'))),
             GoRoute(
                 path: AccountScreen.routeName,
                 builder: (_, __) => const AccountScreen()),
             GoRoute(
                 path: ContactUs.routeName,
                 builder: (_, __) => ContactUs(
-                      onPressed: () => GoRouter.of(_).push('/'),
+                      onPressed: () => GoRouter.of(_).push('/bottombarnew'),
                     )),
             GoRoute(
                 path: FeedBackScreen.routeName,
@@ -317,11 +317,15 @@ class MyApp extends StatelessWidget {
                     //same account same notifi
                     //different account notifi
                     //email k through
+                    print((__.pathParameters['dontShowSplash']!));
                     return PhotoshootDetailsScreen(
                         booking: null,
                         bookingId: int.parse(__.pathParameters['id']!),
-                        onPressed: () =>
-                            GoRouter.of(context).push('/dashboard'));
+                        onPressed: (__.pathParameters['dontShowSplash']! == "1")
+                            ? () => Navigator.of(context).pop()
+                            : () {
+                                GoRouter.of(context).push('/bottombarnew');
+                              });
                   } else {
                     return PhotoshootDetailsScreen(
                       booking: null,
@@ -333,12 +337,13 @@ class MyApp extends StatelessWidget {
             GoRoute(
                 path: BecomePhotographerScreen.routeName,
                 builder: (_, __) => BecomePhotographerScreen(
-                    onPressed: () => GoRouter.of(_).push('/'))),
+                    onPressed: () => GoRouter.of(_).push('/bottombarnew'))),
             GoRoute(
                 path: ResetPassScreen.routeName,
                 builder: (context, __) => ResetPassScreen(
                     code: __.pathParameters['code']!,
-                    onPressed: () => GoRouter.of(context).push('/'))),
+                    onPressed: () =>
+                        GoRouter.of(context).push('/bottombarnew'))),
             GoRoute(
                 path: CalanderScreen.routeName,
                 builder: (_, __) => const CalanderScreen()),
