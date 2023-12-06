@@ -177,9 +177,6 @@ class MyApp extends StatelessWidget {
                       chatId: int.parse(__.pathParameters['chatId']!),
                       name: null,
                       avatar: null,
-                      onPressed: () {
-                        GoRouter.of(_).replace('/bottombarnew');
-                      },
                     );
                   } else {
                     return NotificationsScreen();
