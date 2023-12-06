@@ -314,10 +314,14 @@ class MyApp extends StatelessWidget {
                 path: PhotoshootDetailsScreen.routeName,
                 builder: (context, __) {
                   if (__.pathParameters['id'] != null) {
+                    //same account same notifi
+                    //different account notifi
+                    //email k through
                     return PhotoshootDetailsScreen(
                         booking: null,
                         bookingId: int.parse(__.pathParameters['id']!),
-                        onPressed: () => GoRouter.of(context).push('/'));
+                        onPressed: () =>
+                            GoRouter.of(context).push('/dashboard'));
                   } else {
                     return PhotoshootDetailsScreen(
                       booking: null,
