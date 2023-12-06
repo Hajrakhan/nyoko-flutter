@@ -317,15 +317,11 @@ class MyApp extends StatelessWidget {
                     //same account same notifi
                     //different account notifi
                     //email k through
-                    print((__.pathParameters['dontShowSplash']!));
+
                     return PhotoshootDetailsScreen(
                         booking: null,
                         bookingId: int.parse(__.pathParameters['id']!),
-                        onPressed: (__.pathParameters['dontShowSplash']! == "1")
-                            ? () => Navigator.of(context).pop()
-                            : () {
-                                GoRouter.of(context).push('/bottombarnew');
-                              });
+                        onPressed: () => Navigator.of(context).pop());
                   } else {
                     return PhotoshootDetailsScreen(
                       booking: null,
