@@ -1646,7 +1646,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     smallHeading(
                       isPhotographer ? 'CLIENT REVIEW' : 'YOUR REVIEW ',
                     ),
-                    
+
                     reviewCard(snapshot.data![0]),
                     if (snapshot.data![0].reviewReply != null)
                       Builder(
@@ -1655,7 +1655,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           //replace review with reply and rating with photographer rating
                           reply.userId = reply.photographerId;
                           reply.review = reply.reviewReply;
-                          reply.rating = reply.;
+                          reply.rating = reply.photographerRating;
                           //
 
                           return Column(

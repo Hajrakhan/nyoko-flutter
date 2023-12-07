@@ -15,6 +15,11 @@ class ReviewsProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  //refresh reviews
+  void refreshReviews() {
+    notifyListeners();
+  }
+
   void addReview(Review review) {
     _reviews.add(review);
     notifyListeners();
