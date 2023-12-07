@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -289,8 +290,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               Provider.of<Authentication>(context,
                                       listen: false)
                                   .logout()
-                                  .then((value) =>
-                                      {GoRouter.of(context).push('/')});
+                                  .then(
+                                    (value) => {
+                                      RestartWidget.restartApp(context),
+                                      GoRouter.of(context).push('/'),
+                                    },
+                                  );
                             },
                           )
                         : const SizedBox(),

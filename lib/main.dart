@@ -129,13 +129,20 @@ Future<void> main() async {
       // We recommend adjusting this value in production.
       options.tracesSampleRate = 1.0;
     },
-    appRunner: () => runApp(RestartWidget(child: MyApp())),
+    appRunner: () => runApp(const RestartWidget(child: MyApp())),
   );
 }
 
 // ignore: must_be_immutable
-class MyApp extends StatelessWidget {
-  MyApp({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  final GlobalKey _mpKey = GlobalKey();
   final GoRouter routes = GoRouter(
       navigatorKey: Get.key,
       debugLogDiagnostics: true,
@@ -383,6 +390,7 @@ class MyApp extends StatelessWidget {
       )
       ..dismissOnTap = false;
     return MultiProvider(
+      key: _mpKey,
       providers: [
         ChangeNotifierProvider(create: (_) => Authentication()),
         ChangeNotifierProvider(create: (_) => ProfileP()),
