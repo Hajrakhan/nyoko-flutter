@@ -76,54 +76,78 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(
                       height: 40,
                     ),
-                    widget.isLogedIn! && widget.isAbleToRequest!
-                        ? settingTile(
-                            title: 'Become a Photographer',
-                            icon: const Icon(
-                              Icons.camera_alt_outlined,
-                              color: ColorConsts.kBodyTextColor,
-                            ),
-                            onTap: () {
-                              var ableToRequest =
-                                  Provider.of<ProfileP>(context, listen: false)
-                                      .ableToRequest;
-                              if (ableToRequest) {
-                                PersistentNavBarNavigator.pushNewScreen(context,
-                                    screen: const OnboardasPhotographer(),
-                                    withNavBar: true);
-                              } else {
+
+                    Consumer<ProfileP>(
+                        builder: (context, ProfileP profileP, child) {
+                      if (profileP.ableToRequest) {
+                        return settingTile(
+                          title: 'Become a Photographer',
+                          icon: const Icon(
+                            Icons.camera_alt_outlined,
+                            color: ColorConsts.kBodyTextColor,
+                          ),
+                          onTap: () {
+                            var ableToRequest =
                                 Provider.of<ProfileP>(context, listen: false)
-                                    .switchProfile()
-                                    .then((value) =>
-                                        {GoRouter.of(context).push('/')});
-                              }
-                            },
-                          )
-                        : const SizedBox(),
-                    widget.isLogedIn!
-                        ? widget.isAbleToRequest == false
-                            ? settingTile(
-                                title: 'Switch account',
-                                icon: const Icon(
-                                  Icons.toggle_on_outlined,
-                                  color: ColorConsts.kBodyTextColor,
-                                ),
-                                onTap: () async {
-                                  // EasyLoading.show(
-                                  //     status: 'Switching account...');
-                                  // Provider.of<ProfileP>(context, listen: false)
-                                  //     .switchProfile();
-                                  // RestartWidget.restartApp(context);
-                                  // EasyLoading.dismiss();
-                                  GoRouter.of(context).push('/');
-                                  await Provider.of<ProfileP>(context,
-                                          listen: false)
-                                      .switchProfile()
-                                      .then((value) => {});
-                                },
-                              )
-                            : const SizedBox()
-                        : const SizedBox(),
+                                    .ableToRequest;
+                            if (ableToRequest) {
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: const OnboardasPhotographer(),
+                                  withNavBar: true);
+                            } else {
+                              Provider.of<ProfileP>(context, listen: false)
+                                  .switchProfile()
+                                  .then((value) =>
+                                      {GoRouter.of(context).push('/')});
+                            }
+                          },
+                        );
+                      } else {
+                        return settingTile(
+                          title: 'Switch account',
+                          icon: const Icon(
+                            Icons.toggle_on_outlined,
+                            color: ColorConsts.kBodyTextColor,
+                          ),
+                          onTap: () async {
+                            // EasyLoading.show(
+                            //     status: 'Switching account...');
+                            // Provider.of<ProfileP>(context, listen: false)
+                            //     .switchProfile();
+                            // RestartWidget.restartApp(context);
+                            // EasyLoading.dismiss();
+                            GoRouter.of(context).push('/');
+                            await Provider.of<ProfileP>(context, listen: false)
+                                .switchProfile()
+                                .then((value) => {});
+                          },
+                        );
+                      }
+                    }),
+                    // widget.isLogedIn!
+                    //     ? widget.isAbleToRequest == false
+                    //         ? settingTile(
+                    //             title: 'Switch account',
+                    //             icon: const Icon(
+                    //               Icons.toggle_on_outlined,
+                    //               color: ColorConsts.kBodyTextColor,
+                    //             ),
+                    //             onTap: () async {
+                    //               // EasyLoading.show(
+                    //               //     status: 'Switching account...');
+                    //               // Provider.of<ProfileP>(context, listen: false)
+                    //               //     .switchProfile();
+                    //               // RestartWidget.restartApp(context);
+                    //               // EasyLoading.dismiss();
+                    //               GoRouter.of(context).push('/');
+                    //               await Provider.of<ProfileP>(context,
+                    //                       listen: false)
+                    //                   .switchProfile()
+                    //                   .then((value) => {});
+                    //             },
+                    //           )
+                    //         : const SizedBox()
+                    // : const SizedBox(),
                     if (widget.isLogedIn!)
                       const Divider(
                         color: ColorConsts.kCardsColor,

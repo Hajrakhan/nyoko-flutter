@@ -317,8 +317,7 @@ class _ProfileShowState extends State<ProfileShow> {
                                         );
                                       } else if (snapshot
                                           .data!.bookingItems!.isNotEmpty) {
-                                        return packagesSlider(context,
-                                            snapshot.data!.bookingItems!);
+                                        return Text('1');
                                       } else {
                                         return const Column(
                                           mainAxisAlignment:

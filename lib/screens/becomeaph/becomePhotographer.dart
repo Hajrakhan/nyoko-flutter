@@ -1,5 +1,3 @@
-// ignore_for_file: file_names
-
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -67,47 +65,45 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
         startPageIndex: currentIndex,
         pages: [
           PageModel(
-            widget: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    headingCommon('Add your ID card'),
-                    const SizedBox(height: 27),
-                    const Center(
-                      child: Text(
-                        'Ensure your ID card is included for documentation and verification purposes. This helps us check that you are really you.',
-                        style: TextStyle(
-                          color: ColorConsts.kBodyTextColor,
-                          fontSize: 16,
-                          fontFamily: "latoregular",
-                          fontWeight: FontWeight.w400,
-                          height: 1.8,
-                          letterSpacing: 1,
-                        ),
+              widget: SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  headingCommon('Add your ID card'),
+                  const SizedBox(height: 27),
+                  const Center(
+                    child: Text(
+                      'Ensure your ID card is included for documentation and verification purposes. This helps us check that you are really you.',
+                      style: TextStyle(
+                        color: ColorConsts.kBodyTextColor,
+                        fontSize: 16,
+                        fontFamily: "latoregular",
+                        fontWeight: FontWeight.w400,
+                        height: 1.8,
+                        letterSpacing: 1,
                       ),
                     ),
-                    const SizedBox(height: 27),
-                    Stack(
-                      children: [
-                        Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 20),
-                          height: 250,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            image: DecorationImage(
-                              image: nationalId == ''
-                                  ? const AssetImage(
-                                      'assets/idacrd-placeholder.png')
-                                  : FileImage(File(nationalId))
-                                      as ImageProvider,
-                              fit: BoxFit.fitWidth,
-                            ),
+                  ),
+                  const SizedBox(height: 27),
+                  Stack(
+                    children: [
+                      Container(
+                        height: 250,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          image: DecorationImage(
+                            image: nationalId == ''
+                                ? const AssetImage(
+                                    'assets/idacrd-placeholder.png')
+                                : FileImage(File(nationalId)) as ImageProvider,
+                            fit: BoxFit.fitWidth,
                           ),
                         ),
+                      ),
 
                       //a cros icon on top right corner
                       if (nationalId != '')
@@ -139,28 +135,25 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     ],
                   ),
                   const SizedBox(height: 48),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: buttonCustom(
-                      title: nationalId == '' ? 'Add ID' : 'Next',
-                      onPressed: () {
-                        if (nationalId == '') {
-                          ImagePicker()
-                              .pickImage(source: ImageSource.gallery)
-                              .then((value) {
-                            if (value != null) {
-                              setState(() {
-                                nationalId = value.path;
-                              });
-                            }
-                          });
-                        } else {
-                          setState(() {
-                            currentIndex = 1;
-                          });
-                        }
-                      },
-                    ),
+                  buttonCustom(
+                    title: nationalId == '' ? 'Add ID' : 'Next',
+                    onPressed: () {
+                      if (nationalId == '') {
+                        ImagePicker()
+                            .pickImage(source: ImageSource.gallery)
+                            .then((value) {
+                          if (value != null) {
+                            setState(() {
+                              nationalId = value.path;
+                            });
+                          }
+                        });
+                      } else {
+                        setState(() {
+                          currentIndex = 1;
+                        });
+                      }
+                    },
                   ),
                   SizedBox(
                     height: 30,
@@ -168,176 +161,174 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 ],
               ),
             ),
-          ),
+          )),
           PageModel(
             widget: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    headingCommon('Add your Police Certificate'),
-                    const SizedBox(height: 27),
-                    Center(
+                child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20),
+                    child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          headingCommon('Add your Police Certificate'),
+                          const SizedBox(height: 27),
+                          Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(height: 27),
+                                const Center(
+                                  child: Text(
+                                    'Now add your Police Certificate as part of our documentation and verification process. This helps us to accurately confirm your identity.',
+                                    style: TextStyle(
+                                      color: ColorConsts.kBodyTextColor,
+                                      fontSize: 16,
+                                      fontFamily: "latoregular",
+                                      fontWeight: FontWeight.w400,
+                                      height: 1.8,
+                                      letterSpacing: 1,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 27),
+                                if (policeClearance != '')
+                                  Stack(
+                                    children: [
+                                      Container(
+                                        height: 250,
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          image: DecorationImage(
+                                            image: FileImage(
+                                                File(policeClearance)),
+                                            fit: BoxFit.fitWidth,
+                                          ),
+                                        ),
+                                      ),
+                                      //a cros icon on top right corner
+                                      Positioned(
+                                        top: 5,
+                                        right: 20,
+                                        child: IconButton(
+                                          style: ButtonStyle(
+                                            backgroundColor:
+                                                MaterialStateProperty.all(
+                                                    ColorConsts
+                                                        .kBackgroundColor),
+                                            shape: MaterialStateProperty.all<
+                                                RoundedRectangleBorder>(
+                                              RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(50),
+                                              ),
+                                            ),
+                                          ),
+                                          icon: const Icon(
+                                            Icons.close,
+                                            color: ColorConsts
+                                                .kHeadingsAndLogosColor,
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              policeClearance = '';
+                                            });
+                                          },
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                if (policeClearance == '')
+                                  Container(
+                                    height: 250,
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(10),
+                                      //dashed border
+                                      border: Border.all(
+                                        color: ColorConsts.kBodyTextColor,
+                                        width: 1.5,
+                                        style: BorderStyle.values[1],
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: IconButton(
+                                        icon: const Icon(
+                                          Icons.add_circle_outline,
+                                          size: 34,
+                                          weight: 0.1,
+                                          grade: 0,
+                                          color: ColorConsts.kBodyTextColor,
+                                        ),
+                                        onPressed: () {
+                                          ImagePicker()
+                                              .pickImage(
+                                                  source: ImageSource.gallery)
+                                              .then((value) {
+                                            if (value != null) {
+                                              setState(() {
+                                                policeClearance = value.path;
+                                              });
+                                            }
+                                          });
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                const SizedBox(height: 48),
+                                buttonCustom(
+                                  title: policeClearance == ''
+                                      ? 'Add Certificate'
+                                      : 'Next',
+                                  onPressed: () {
+                                    if (policeClearance == '') {
+                                      ImagePicker()
+                                          .pickImage(
+                                              source: ImageSource.gallery)
+                                          .then((value) {
+                                        if (value != null) {
+                                          setState(() {
+                                            policeClearance = value.path;
+                                          });
+                                        }
+                                      });
+                                    } else {
+                                      setState(() {
+                                        currentIndex = 2;
+                                      });
+                                    }
+                                  },
+                                ),
+                                SizedBox(
+                                  height: 30,
+                                )
+                              ],
+                            ),
+                          ),
+                        ]))),
+          ),
+          PageModel(
+              widget: SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: headingCommon('Add your Police Certificate'),
-                  ),
+                  headingCommon('Share your portfolio'),
                   const SizedBox(height: 27),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Center(
-                      child: Text(
-                        'Now add your Police Certificate as part of our documentation and verification process. This helps us to accurately confirm your identity.',
-                        style: TextStyle(
-                          color: ColorConsts.kBodyTextColor,
-                          fontSize: 16,
-                          fontFamily: "latoregular",
-                          fontWeight: FontWeight.w400,
-                          height: 1.8,
-                          letterSpacing: 1,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 27),
-                  if (policeClearance != '')
-                    Stack(
-                      children: [
-                        Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 20),
-                          height: 250,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            image: DecorationImage(
-                              image: FileImage(File(policeClearance)),
-                              fit: BoxFit.fitWidth,
-                            ),
-                          ),
-                        ),
-                        //a cros icon on top right corner
-                        Positioned(
-                          top: 5,
-                          right: 20,
-                          child: IconButton(
-                            style: ButtonStyle(
-                              backgroundColor: MaterialStateProperty.all(
-                                  ColorConsts.kBackgroundColor),
-                              shape: MaterialStateProperty.all<
-                                  RoundedRectangleBorder>(
-                                RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(50),
-                                ),
-                              ),
-                            ),
-                            icon: const Icon(
-                              Icons.close,
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                policeClearance = '';
-                              });
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                  if (policeClearance == '')
-                    Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 20),
-                      height: 250,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        //dashed border
-                        border: Border.all(
-                          color: ColorConsts.kBodyTextColor,
-                          width: 1.5,
-                          style: BorderStyle.values[1],
-                        ),
-                      ),
-                      child: Center(
-                        child: IconButton(
-                          icon: const Icon(
-                            Icons.add_circle_outline,
-                            size: 34,
-                            weight: 0.1,
-                            grade: 0,
-                            color: ColorConsts.kBodyTextColor,
-                          ),
-                          onPressed: () {
-                            ImagePicker()
-                                .pickImage(source: ImageSource.gallery)
-                                .then((value) {
-                              if (value != null) {
-                                setState(() {
-                                  policeClearance = value.path;
-                                });
-                              }
-                            });
-                          },
-                        ),
-                      ),
-                    ),
-                  const SizedBox(height: 48),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: buttonCustom(
-                      title: policeClearance == '' ? 'Add Certificate' : 'Next',
-                      onPressed: () {
-                        if (policeClearance == '') {
-                          ImagePicker()
-                              .pickImage(source: ImageSource.gallery)
-                              .then((value) {
-                            if (value != null) {
-                              setState(() {
-                                policeClearance = value.path;
-                              });
-                            }
-                          });
-                        } else {
-                          setState(() {
-                            currentIndex = 2;
-                          });
-                        }
-                      },
-                    ),
-                  ),
-                  SizedBox(
-                    height: 30,
-                  )
-                ],
-              ),
-            ),
-          ),
-          PageModel(
-            widget: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    headingCommon('Share your portfolio'),
-                    const SizedBox(height: 27),
-                    Center(
-                      child: Text(
-                        'Lastly, ensure that your portfolio is submitted for review and evaluation.',
-                        style: TextStyle(
-                          color: ColorConsts.kBodyTextColor,
-                          fontSize: 16,
-                          fontFamily: "latoregular",
-                          fontWeight: FontWeight.w400,
-                          height: 1.8,
-                          letterSpacing: 1,
-                        ),
+                  Center(
+                    child: Text(
+                      'Lastly, ensure that your portfolio is submitted for review and evaluation.',
+                      style: TextStyle(
+                        color: ColorConsts.kBodyTextColor,
+                        fontSize: 16,
+                        fontFamily: "latoregular",
+                        fontWeight: FontWeight.w400,
+                        height: 1.8,
+                        letterSpacing: 1,
                       ),
                     ),
                   ),
@@ -346,7 +337,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     Stack(
                       children: [
                         Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 20),
                           height: 250,
                           width: double.infinity,
                           decoration: BoxDecoration(
@@ -387,7 +377,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     ),
                   if (portfolio == '')
                     Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 20),
                       height: 250,
                       width: double.infinity,
                       decoration: BoxDecoration(
@@ -423,43 +412,39 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       ),
                     ),
                   const SizedBox(height: 48),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: buttonCustom(
-                      title: portfolio == ''
-                          ? 'Add Portfolio'
-                          : 'Submit Application',
-                      onPressed: () async {
-                        if (portfolio == '') {
-                          ImagePicker()
-                              .pickImage(source: ImageSource.gallery)
-                              .then((value) {
-                            if (value != null) {
-                              setState(() {
-                                portfolio = value.path;
-                              });
-                            }
+                  buttonCustom(
+                    title: portfolio == ''
+                        ? 'Add Portfolio'
+                        : 'Submit Application',
+                    onPressed: () async {
+                      if (portfolio == '') {
+                        ImagePicker()
+                            .pickImage(source: ImageSource.gallery)
+                            .then((value) {
+                          if (value != null) {
+                            setState(() {
+                              portfolio = value.path;
+                            });
+                          }
+                        });
+                      } else {
+                        int status =
+                            await Provider.of<ProfileP>(context, listen: false)
+                                .becomePhotographer(
+                          nationalId,
+                          policeClearance,
+                          portfolio,
+                        );
+                        if (status == 201) {
+                          setState(() {
+                            currentIndex = 3;
                           });
                         } else {
-                          int status = await Provider.of<ProfileP>(context,
-                                  listen: false)
-                              .becomePhotographer(
-                            nationalId,
-                            policeClearance,
-                            portfolio,
-                          );
-                          if (status == 201) {
-                            setState(() {
-                              currentIndex = 3;
-                            });
-                          } else {
-                            EasyLoading.showError(
-                                'Error Submitting Application');
-                          }
-                          EasyLoading.dismiss();
+                          EasyLoading.showError('Error Submitting Application');
                         }
-                      },
-                    ),
+                        EasyLoading.dismiss();
+                      }
+                    },
                   ),
                   SizedBox(
                     height: 30,
@@ -467,7 +452,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 ],
               ),
             ),
-          ),
+          )),
           PageModel(
             widget: SingleChildScrollView(
               child: Padding(

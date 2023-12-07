@@ -33,12 +33,12 @@ class NotificationsScreen extends StatelessWidget {
       MediaQuery.of(context).size.width * 0.21,
     ];
     final RefreshController _chatRefreshController =
-        RefreshController(initialRefresh: false);
+        RefreshController(initialRefresh: true);
     final RefreshController _notificationRefreshController =
-        RefreshController(initialRefresh: false);
+        RefreshController(initialRefresh: true);
 
     final RefreshController _announcementRefreshController =
-        RefreshController(initialRefresh: false);
+        RefreshController(initialRefresh: true);
 
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
