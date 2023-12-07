@@ -1655,7 +1655,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           //replace review with reply and rating with photographer rating
                           reply.userId = reply.photographerId;
                           reply.review = reply.reviewReply;
-                          reply.rating = reply.photographerRatin;
+                          reply.rating = reply.;
                           //
 
                           return Column(
