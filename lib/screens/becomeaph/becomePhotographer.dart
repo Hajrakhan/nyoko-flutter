@@ -1,5 +1,3 @@
-// ignore_for_file: file_names
-
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -93,7 +91,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   Stack(
                     children: [
                       Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 20),
+
                         height: 250,
                         width: double.infinity,
                         decoration: BoxDecoration(
@@ -138,28 +136,25 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     ],
                   ),
                   const SizedBox(height: 48),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: buttonCustom(
-                      title: nationalId == '' ? 'Add ID' : 'Next',
-                      onPressed: () {
-                        if (nationalId == '') {
-                          ImagePicker()
-                              .pickImage(source: ImageSource.gallery)
-                              .then((value) {
-                            if (value != null) {
-                              setState(() {
-                                nationalId = value.path;
-                              });
-                            }
-                          });
-                        } else {
-                          setState(() {
-                            currentIndex = 1;
-                          });
-                        }
-                      },
-                    ),
+                  buttonCustom(
+                    title: nationalId == '' ? 'Add ID' : 'Next',
+                    onPressed: () {
+                      if (nationalId == '') {
+                        ImagePicker()
+                            .pickImage(source: ImageSource.gallery)
+                            .then((value) {
+                          if (value != null) {
+                            setState(() {
+                              nationalId = value.path;
+                            });
+                          }
+                        });
+                      } else {
+                        setState(() {
+                          currentIndex = 1;
+                        });
+                      }
+                    },
                   ),
                   SizedBox(
                     height: 30,
@@ -183,36 +178,28 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 20),
-                                  child: headingCommon(
-                                      'Add your Police Certificate'),
-                                ),
+
                                 const SizedBox(height: 27),
-                                const Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 20),
-                                  child: Center(
-                                    child: Text(
-                                      'Now add your Police Certificate as part of our documentation and verification process. This helps us to accurately confirm your identity.',
-                                      style: TextStyle(
-                                        color: ColorConsts.kBodyTextColor,
-                                        fontSize: 16,
-                                        fontFamily: "latoregular",
-                                        fontWeight: FontWeight.w400,
-                                        height: 1.8,
-                                        letterSpacing: 1,
-                                      ),
+                                const Center(
+                                  child: Text(
+                                    'Now add your Police Certificate as part of our documentation and verification process. This helps us to accurately confirm your identity.',
+                                    style: TextStyle(
+                                      color: ColorConsts.kBodyTextColor,
+                                      fontSize: 16,
+                                      fontFamily: "latoregular",
+                                      fontWeight: FontWeight.w400,
+                                      height: 1.8,
+                                      letterSpacing: 1,
                                     ),
                                   ),
                                 ),
                                 const SizedBox(height: 27),
+
                                 if (policeClearance != '')
                                   Stack(
                                     children: [
                                       Container(
-                                        margin: const EdgeInsets.symmetric(
-                                            horizontal: 20),
+
                                         height: 250,
                                         width: double.infinity,
                                         decoration: BoxDecoration(
@@ -259,8 +246,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                   ),
                                 if (policeClearance == '')
                                   Container(
-                                    margin: const EdgeInsets.symmetric(
-                                        horizontal: 20),
+
                                     height: 250,
                                     width: double.infinity,
                                     decoration: BoxDecoration(
@@ -297,32 +283,30 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                     ),
                                   ),
                                 const SizedBox(height: 48),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 20),
-                                  child: buttonCustom(
-                                    title: policeClearance == ''
-                                        ? 'Add Certificate'
-                                        : 'Next',
-                                    onPressed: () {
-                                      if (policeClearance == '') {
-                                        ImagePicker()
-                                            .pickImage(
-                                                source: ImageSource.gallery)
-                                            .then((value) {
-                                          if (value != null) {
-                                            setState(() {
-                                              policeClearance = value.path;
-                                            });
-                                          }
-                                        });
-                                      } else {
-                                        setState(() {
-                                          currentIndex = 2;
-                                        });
-                                      }
-                                    },
-                                  ),
+
+                                buttonCustom(
+                                  title: policeClearance == ''
+                                      ? 'Add Certificate'
+                                      : 'Next',
+                                  onPressed: () {
+                                    if (policeClearance == '') {
+                                      ImagePicker()
+                                          .pickImage(
+                                              source: ImageSource.gallery)
+                                          .then((value) {
+                                        if (value != null) {
+                                          setState(() {
+                                            policeClearance = value.path;
+                                          });
+                                        }
+                                      });
+                                    } else {
+                                      setState(() {
+                                        currentIndex = 2;
+                                      });
+                                    }
+                                  },
+
                                 ),
                                 SizedBox(
                                   height: 30,
@@ -360,7 +344,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     Stack(
                       children: [
                         Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 20),
                           height: 250,
                           width: double.infinity,
                           decoration: BoxDecoration(
@@ -401,7 +384,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     ),
                   if (portfolio == '')
                     Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 20),
                       height: 250,
                       width: double.infinity,
                       decoration: BoxDecoration(
@@ -437,43 +419,39 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       ),
                     ),
                   const SizedBox(height: 48),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: buttonCustom(
-                      title: portfolio == ''
-                          ? 'Add Portfolio'
-                          : 'Submit Application',
-                      onPressed: () async {
-                        if (portfolio == '') {
-                          ImagePicker()
-                              .pickImage(source: ImageSource.gallery)
-                              .then((value) {
-                            if (value != null) {
-                              setState(() {
-                                portfolio = value.path;
-                              });
-                            }
+                  buttonCustom(
+                    title: portfolio == ''
+                        ? 'Add Portfolio'
+                        : 'Submit Application',
+                    onPressed: () async {
+                      if (portfolio == '') {
+                        ImagePicker()
+                            .pickImage(source: ImageSource.gallery)
+                            .then((value) {
+                          if (value != null) {
+                            setState(() {
+                              portfolio = value.path;
+                            });
+                          }
+                        });
+                      } else {
+                        int status =
+                            await Provider.of<ProfileP>(context, listen: false)
+                                .becomePhotographer(
+                          nationalId,
+                          policeClearance,
+                          portfolio,
+                        );
+                        if (status == 201) {
+                          setState(() {
+                            currentIndex = 3;
                           });
                         } else {
-                          int status = await Provider.of<ProfileP>(context,
-                                  listen: false)
-                              .becomePhotographer(
-                            nationalId,
-                            policeClearance,
-                            portfolio,
-                          );
-                          if (status == 201) {
-                            setState(() {
-                              currentIndex = 3;
-                            });
-                          } else {
-                            EasyLoading.showError(
-                                'Error Submitting Application');
-                          }
-                          EasyLoading.dismiss();
+                          EasyLoading.showError('Error Submitting Application');
                         }
-                      },
-                    ),
+                        EasyLoading.dismiss();
+                      }
+                    },
                   ),
                   SizedBox(
                     height: 30,
