@@ -95,6 +95,13 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                                   color: Colors.white,
                                 ),
                                 decoration: InputDecoration(
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
+                                    borderSide: const BorderSide(
+                                      color: ColorConsts.kInputFieldColor,
+                                    ),
+                                  ),
                                   enabledBorder: OutlineInputBorder(
                                     borderSide: const BorderSide(
                                         color: ColorConsts.kCardsColor,

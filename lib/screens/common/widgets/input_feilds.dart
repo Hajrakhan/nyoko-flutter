@@ -52,9 +52,10 @@ Widget inputFeildCommon({
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
-          color: ColorConsts.kCardsColor,
+          color: ColorConsts.kInputFieldColor,
         ),
       ),
+
       hintText: hintText,
       errorText: errorText,
       errorBorder: OutlineInputBorder(

@@ -1559,7 +1559,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               ratingSelected,
                             )
                                 .then((value) {
-                              if (value == 202) {
+                              if (value == 200) {
                                 //show a snackbar
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
