@@ -298,15 +298,34 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                               GestureDetector(
                                 onTap: () => {
                                   showDatePicker(
-                                    context: context,
-                                    initialDate: DateTime.now(),
-                                    firstDate: DateTime.now(),
-                                    lastDate: DateTime(2050),
+                                      context: context,
+                                      initialDate: DateTime.now(),
+                                      firstDate: DateTime.now(),
+                                      lastDate: DateTime(2050),
+                                      initialEntryMode:
+                                          DatePickerEntryMode.calendar,
+                                      builder: (context, child) {
+                                        return Theme(
+                                          data: Theme.of(context).copyWith(
+                                            colorScheme:
+                                                const ColorScheme.light(
+                                              onSurface: ColorConsts
+                                                  .kBodyTextColor, // body text color
+                                            ),
+                                            textButtonTheme:
+                                                TextButtonThemeData(
+                                              style: TextButton.styleFrom(
+                                                foregroundColor: Colors
+                                                    .blue, // button text color
+                                              ),
+                                            ),
+                                          ),
+                                          child: child!,
+                                        );
+                                      }
 
-                                    initialEntryMode:
-                                        DatePickerEntryMode.calendar,
-                                    //avoid selecting past dates
-                                  ).then((value) {
+                                      //avoid selecting past dates
+                                      ).then((value) {
                                     setState(() {
                                       startDateTime = value!;
                                     });

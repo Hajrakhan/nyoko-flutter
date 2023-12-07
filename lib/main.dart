@@ -316,9 +316,16 @@ class MyApp extends StatelessWidget {
                     //email k through
 
                     return PhotoshootDetailsScreen(
-                        booking: null,
-                        bookingId: int.parse(__.pathParameters['id']!),
-                        onPressed: () => Navigator.of(context).pop());
+                      booking: null,
+                      bookingId: int.parse(__.pathParameters['id']!),
+                      onPressed: __.extra == null
+                          ? () {
+                              GoRouter.of(context).push('/bottombarnew');
+                            }
+                          : () {
+                              context.pop();
+                            },
+                    );
                   } else {
                     return PhotoshootDetailsScreen(
                       booking: null,

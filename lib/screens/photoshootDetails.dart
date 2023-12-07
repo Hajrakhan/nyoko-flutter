@@ -262,6 +262,12 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // final Map<String, dynamic> args =
+    //     ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+
+    // // Check the source
+    // final String source = args['source'];
+    // print('source is $source');
     Provider.of<PhotoVaultP>(context, listen: false).getDeliverables();
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
@@ -339,8 +345,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           ),
                           const SizedBox(width: 10),
                           Text(
-                            pageData!.location?.first.address ??
+                            pageData!.bookingLocation ??
                                 'No location provided by the client',
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 2,
                             style: const TextStyle(
                               fontFamily: kFontFamily,
                               fontSize: 16,
