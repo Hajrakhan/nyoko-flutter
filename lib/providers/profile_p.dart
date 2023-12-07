@@ -8,6 +8,7 @@ import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
+import 'package:nyoko/providers/chatp.dart';
 
 class ProfileP with ChangeNotifier {
   Future<ProfileModel> getProfile() async {

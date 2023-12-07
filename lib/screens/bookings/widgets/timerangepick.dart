@@ -116,8 +116,8 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                 Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
+                    // spacing: 8,
+                    // runSpacing: 8,
                     children: _buildChips(),
                   ),
                 ),

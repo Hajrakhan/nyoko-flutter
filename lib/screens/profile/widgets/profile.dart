@@ -304,10 +304,8 @@ class _ProfileShowState extends State<ProfileShow> {
                                 ? FutureBuilder(
                                     future: photographerFullProfile,
                                     builder: (context, snapshot) {
-                                      if (snapshot.hasData) {
-                                        return packagesSlider(context,
-                                            snapshot.data!.bookingItems!);
-                                      } else {
+                                      if (snapshot.connectionState ==
+                                          ConnectionState.waiting) {
                                         return Shimmer.fromColors(
                                           baseColor: Colors.grey,
                                           highlightColor: Colors.white,
@@ -317,10 +315,33 @@ class _ProfileShowState extends State<ProfileShow> {
                                             color: ColorConsts.kCardsColor,
                                           ),
                                         );
+                                      } else if (snapshot
+                                          .data!.bookingItems!.isNotEmpty) {
+                                        return packagesSlider(context,
+                                            snapshot.data!.bookingItems!);
+                                      } else {
+                                        return const Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            SizedBox(
+                                              height: 20,
+                                            ),
+                                            Text("You don't have any packages.",
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                    color: ColorConsts
+                                                        .kBodyTextColor,
+                                                    fontFamily: 'Poppins',
+                                                    fontWeight: FontWeight.w400,
+                                                    fontSize: 14)),
+                                          ],
+                                        );
                                       }
-                                    },
-                                  )
-                                : const SizedBox(),
+                                    })
+                                : SizedBox(),
                             const SizedBox(
                               height: 20,
                             ),

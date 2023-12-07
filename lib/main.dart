@@ -184,9 +184,6 @@ class _MyAppState extends State<MyApp> {
                       chatId: int.parse(__.pathParameters['chatId']!),
                       name: null,
                       avatar: null,
-                      onPressed: () {
-                        GoRouter.of(_).push('/');
-                      },
                     );
                   } else {
                     return NotificationsScreen();
@@ -210,7 +207,7 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) {
                   return ForgotPassScreen(
                     onPressed: () {
-                      GoRouter.of(_).push('/');
+                      GoRouter.of(_).replace('/bottombarnew');
                     },
                   );
                 }),
@@ -226,15 +223,15 @@ class _MyAppState extends State<MyApp> {
 
             GoRoute(
                 path: ProfileScreen.routeName,
-                builder: (_, __) =>
-                    ProfileScreen(onPressed: () => GoRouter.of(_).push('/'))),
+                builder: (_, __) => ProfileScreen(
+                    onPressed: () => GoRouter.of(_).push('/bottombarnew'))),
             GoRoute(
                 path: AccountScreen.routeName,
                 builder: (_, __) => const AccountScreen()),
             GoRoute(
                 path: ContactUs.routeName,
                 builder: (_, __) => ContactUs(
-                      onPressed: () => GoRouter.of(_).push('/'),
+                      onPressed: () => GoRouter.of(_).push('/bottombarnew'),
                     )),
             GoRoute(
                 path: FeedBackScreen.routeName,
@@ -321,10 +318,21 @@ class _MyAppState extends State<MyApp> {
                 path: PhotoshootDetailsScreen.routeName,
                 builder: (context, __) {
                   if (__.pathParameters['id'] != null) {
+                    //same account same notifi
+                    //different account notifi
+                    //email k through
+
                     return PhotoshootDetailsScreen(
-                        booking: null,
-                        bookingId: int.parse(__.pathParameters['id']!),
-                        onPressed: () => GoRouter.of(context).push('/'));
+                      booking: null,
+                      bookingId: int.parse(__.pathParameters['id']!),
+                      onPressed: __.extra == null
+                          ? () {
+                              GoRouter.of(context).push('/bottombarnew');
+                            }
+                          : () {
+                              context.pop();
+                            },
+                    );
                   } else {
                     return PhotoshootDetailsScreen(
                       booking: null,
@@ -336,12 +344,13 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: BecomePhotographerScreen.routeName,
                 builder: (_, __) => BecomePhotographerScreen(
-                    onPressed: () => GoRouter.of(_).push('/'))),
+                    onPressed: () => GoRouter.of(_).push('/bottombarnew'))),
             GoRoute(
                 path: ResetPassScreen.routeName,
                 builder: (context, __) => ResetPassScreen(
                     code: __.pathParameters['code']!,
-                    onPressed: () => GoRouter.of(context).push('/'))),
+                    onPressed: () =>
+                        GoRouter.of(context).push('/bottombarnew'))),
             GoRoute(
                 path: CalanderScreen.routeName,
                 builder: (_, __) => const CalanderScreen()),

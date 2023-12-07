@@ -262,6 +262,12 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // final Map<String, dynamic> args =
+    //     ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+
+    // // Check the source
+    // final String source = args['source'];
+    // print('source is $source');
     Provider.of<PhotoVaultP>(context, listen: false).getDeliverables();
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
@@ -284,7 +290,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
             padding: const EdgeInsets.only(left: 10),
             child: IconButton(
                 icon: const Icon(Icons.arrow_back_ios),
-                onPressed: widget.onPressed)),
+                onPressed: widget.onPressed ??
+                    () {
+                      Navigator.of(context).pop();
+                    })),
       ),
       body: SingleChildScrollView(
           child: (pageData != null)
@@ -336,8 +345,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           ),
                           const SizedBox(width: 10),
                           Text(
-                            pageData!.location?.first.address ??
+                            pageData!.bookingLocation ??
                                 'No location provided by the client',
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 2,
                             style: const TextStyle(
                               fontFamily: kFontFamily,
                               fontSize: 16,
@@ -1431,161 +1442,173 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           future: reviewsp.fetchReviewsByBookingId(widget.bookingId),
           builder: (context, snapshot) {
             if (isPhotographer && !snapshot.hasData) {
-              //If you are photographer and there is no review then show a button to ask user to review
+              //wait for the user to review show some text
               return Container();
             }
             if (snapshot.hasData) {
               if (snapshot.data!.isNotEmpty) {
                 //if you are photographer wait for the user to review
                 if (isPhotographer && snapshot.data![0].reviewReply == null) {
-                  return Column(
-                    children: [
-                      Container(
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        margin: const EdgeInsets.only(top: 10),
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            //ask user to review the photoshoot
+                  return Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    margin: const EdgeInsets.only(top: 10),
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        //ask user to review the photoshoot
 
-                            smallHeading(
-                              'RATE & REVIEW THE CLIENT',
-                            ),
-                            const SizedBox(height: 20),
-                            RatingBar.builder(
-                              initialRating: 0,
-                              minRating: 1,
-                              direction: Axis.horizontal,
-                              allowHalfRating: true,
-                              itemCount: 5,
-                              itemSize: 30,
-                              unratedColor: const Color(0xffFF9500),
-                              itemPadding:
-                                  const EdgeInsets.symmetric(horizontal: 4.0),
-                              itemBuilder: (context, index) => Icon(
-                                index < ratingSelected
-                                    ? Icons
-                                        .star_rounded // Use filled star for rated items
-                                    : Icons.star_border_rounded,
-                                color: const Color(0xffFF9500),
+                        smallHeading(
+                          'RATE & REVIEW THE CLIENT',
+                        ),
+                        const SizedBox(height: 20),
+                        RatingBar.builder(
+                          initialRating: 0,
+                          minRating: 1,
+                          direction: Axis.horizontal,
+                          allowHalfRating: true,
+                          itemCount: 5,
+                          itemSize: 30,
+                          unratedColor: const Color(0xffFF9500),
+                          itemPadding:
+                              const EdgeInsets.symmetric(horizontal: 4.0),
+                          itemBuilder: (context, index) => Icon(
+                            index < ratingSelected
+                                ? Icons
+                                    .star_rounded // Use filled star for rated items
+                                : Icons.star_border_rounded,
+                            color: const Color(0xffFF9500),
+                          ),
+                          onRatingUpdate: (rating) {
+                            setState(() {
+                              ratingSelected =
+                                  int.parse(rating.toString().split('.').first);
+                            });
+                          },
+                        ),
+                        const SizedBox(height: 20),
+                        Container(
+                          decoration: const BoxDecoration(
+                              color: ColorConsts.kCardsColor,
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(7))),
+                          child: Form(
+                            key: _formKey,
+                            child: TextFormField(
+                              textCapitalization: TextCapitalization.sentences,
+                              controller: _reviewController,
+                              cursorColor: ColorConsts.kHeadingsAndLogosColor,
+                              validator: Validators.reviewValidation,
+                              decoration: InputDecoration(
+                                hintText: 'Write a review',
+                                hintStyle: const TextStyle(
+                                  fontFamily: kFontFamily,
+                                  fontSize: 16,
+                                  color: ColorConsts.kBodyTextColor,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                fillColor: ColorConsts.kCardsColor,
+                                filled: true,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: const BorderSide(
+                                    color: ColorConsts.kCardsColor,
+                                  ),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: const BorderSide(
+                                    color: ColorConsts.kCardsColor,
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: const BorderSide(
+                                    color: ColorConsts.kCardsColor,
+                                  ),
+                                ),
                               ),
-                              onRatingUpdate: (rating) {
-                                setState(() {
-                                  ratingSelected = int.parse(
-                                      rating.toString().split('.').first);
-                                });
-                              },
+                              maxLines: 5,
+                              minLines: 3,
                             ),
-                            const SizedBox(height: 20),
-                            Container(
-                              decoration: const BoxDecoration(
-                                  color: ColorConsts.kCardsColor,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(7))),
-                              child: Form(
-                                key: _formKey,
-                                child: TextFormField(
-                                  textCapitalization:
-                                      TextCapitalization.sentences,
-                                  controller: _reviewController,
-                                  cursorColor:
-                                      ColorConsts.kHeadingsAndLogosColor,
-                                  validator: Validators.reviewValidation,
-                                  decoration: InputDecoration(
-                                    hintText: 'Write a review',
-                                    hintStyle: const TextStyle(
+                          ),
+                        ),
+                        const SizedBox(height: 30),
+                        buttonCustom(
+                          title: 'Submit',
+                          onPressed: () {
+                            //validate the form
+                            _formKey.currentState!.validate();
+                            //submit the review
+                            if (ratingSelected == 0) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Please select a rating',
+                                    style: TextStyle(
                                       fontFamily: kFontFamily,
                                       fontSize: 16,
-                                      color: ColorConsts.kBodyTextColor,
                                       fontWeight: FontWeight.w600,
                                     ),
-                                    fillColor: ColorConsts.kCardsColor,
-                                    filled: true,
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                      borderSide: const BorderSide(
-                                        color: ColorConsts.kCardsColor,
-                                      ),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                      borderSide: const BorderSide(
-                                        color: ColorConsts.kCardsColor,
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                      borderSide: const BorderSide(
-                                        color: ColorConsts.kCardsColor,
+                                  ),
+                                ),
+                              );
+                              return;
+                            }
+
+                            reviewsp
+                                .replyReview(
+                              snapshot.data![0].id!,
+                              _reviewController.text,
+                              ratingSelected,
+                            )
+                                .then((value) {
+                              if (value == 200) {
+                                //show a snackbar
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Review added successfully',
+                                      style: TextStyle(
+                                        fontFamily: kFontFamily,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
                                       ),
                                     ),
                                   ),
-                                  maxLines: 5,
-                                  minLines: 3,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 30),
-                            buttonCustom(
-                              title: 'Submit',
-                              onPressed: () {
-                                //validate the form
-                                _formKey.currentState!.validate();
-                                //submit the review
-                                if (ratingSelected == 0) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text(
-                                        'Please select a rating',
-                                        style: TextStyle(
-                                          fontFamily: kFontFamily,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600,
-                                        ),
+                                );
+                                //clear the form
+                                _reviewController.clear();
+                              } else {
+                                //show a snackbar
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Failed to add review',
+                                      style: TextStyle(
+                                        fontFamily: kFontFamily,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
                                       ),
                                     ),
-                                  );
-                                  return;
-                                }
-                                EasyLoading.show(status: 'Adding review...');
-
-                                reviewsp
-                                    .replyReview(
-                                  snapshot.data![0].id!,
-                                  _reviewController.text,
-                                  ratingSelected,
-                                )
-                                    .then((value) {
-                                  if (value == 200) {
-                                    //clear the form
-                                    _reviewController.clear();
-                                    EasyLoading.dismiss();
-                                    reviewsp.refreshReviews();
-                                  } else {
-                                    EasyLoading.dismiss();
-                                    //show a snackbar
-                                  }
-                                });
-                              },
-                            ),
-                          ],
+                                  ),
+                                );
+                              }
+                            });
+                          },
                         ),
-                      ),
-                    ],
+
+                        //
+                      ],
+                    ),
                   );
                 } else {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      //teext saying which user or photographer has reviewed
-                      smallHeading(
-                        isPhotographer ? 'CLIENT REVIEW' : 'YOUR REVIEW ',
-                      ),
                       reviewCard(snapshot.data![0]),
                       if (snapshot.data![0].reviewReply != null)
                         Builder(
@@ -1623,6 +1646,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     smallHeading(
                       isPhotographer ? 'CLIENT REVIEW' : 'YOUR REVIEW ',
                     ),
+                    
                     reviewCard(snapshot.data![0]),
                     if (snapshot.data![0].reviewReply != null)
                       Builder(
@@ -1631,7 +1655,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           //replace review with reply and rating with photographer rating
                           reply.userId = reply.photographerId;
                           reply.review = reply.reviewReply;
-                          reply.rating = reply.photographerRating;
+                          reply.rating = reply.;
+                          //
 
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1764,7 +1789,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           rating: ratingSelected,
                           review: _reviewController.text,
                         );
-                        EasyLoading.show(status: 'Adding review...');
 
                         reviewsp
                             .sendReview(
@@ -1783,7 +1807,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             //clear the form
                             _reviewController.clear();
                           } else {
-                            EasyLoading.dismiss();
                             //show a snackbar
                           }
                         });

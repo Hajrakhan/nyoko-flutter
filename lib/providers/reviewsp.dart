@@ -20,11 +20,6 @@ class ReviewsProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  //refresh reviews
-  void refreshReviews() {
-    notifyListeners();
-  }
-
   void removeReview(int id) {
     _reviews.removeWhere((element) => element.id == id);
     notifyListeners();
