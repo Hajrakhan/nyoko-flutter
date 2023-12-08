@@ -21,6 +21,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/photovault/files.dart';
+import 'package:nyoko/screens/photovault/upload.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:path_provider/path_provider.dart';
@@ -267,7 +268,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
 
     // // Check the source
     // final String source = args['source'];
-    // print('source is $source');
+    // print('source is $sou rce');
     Provider.of<PhotoVaultP>(context, listen: false).getDeliverables();
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
@@ -344,18 +345,21 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             color: ColorConsts.kCancelButtonColor,
                           ),
                           const SizedBox(width: 10),
-                          Text(
-                            pageData!.bookingLocation ??
-                                'No location provided by the client',
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 2,
-                            style: const TextStyle(
-                              fontFamily: kFontFamily,
-                              fontSize: 16,
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                              fontWeight: FontWeight.w400,
+                          Container(
+                            width: MediaQuery.of(context).size.width * 0.8,
+                            child: Text(
+                              pageData!.bookingLocation ??
+                                  'No location provided by the client',
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 4,
+                              style: const TextStyle(
+                                fontFamily: kFontFamily,
+                                fontSize: 16,
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                                fontWeight: FontWeight.w400,
+                              ),
                             ),
-                          ),
+                          )
                         ],
                       ),
                       const SizedBox(height: 27),
@@ -1056,18 +1060,22 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                         .first
                         .folder!;
                     print(a);
-                    PersistentNavBarNavigator.pushNewScreen(
-                      context,
-                      screen: FilesScreen(
-                        folderName: deliverables
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: UploadManagerScreen(
+                            folderName: deliverables
+                                    .where((element) =>
+                                        element.booking.id ==
+                                        widget.booking!.id)
+                                    .first
+                                    .folder ??
+                                '',
+                            bookingId: int.parse(deliverables
                                 .where((element) =>
                                     element.booking.id == widget.booking!.id)
                                 .first
-                                .folder ??
-                            '',
-                      ),
-                      withNavBar: true,
-                    );
+                                .folder!
+                                .split('/')[1])),
+                        withNavBar: true);
                   },
                   child: Container(
                     width: MediaQuery.of(context).size.width,

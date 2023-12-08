@@ -60,11 +60,11 @@ class _FilesScreenState extends State<FilesScreen> {
                         ? IconButton(
                             focusColor: ColorConsts.kHeadingsAndLogosColor,
                             onPressed: () => {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: UploadManagerScreen(
-                                      bookingId: int.parse(
-                                          widget.folderName.split('/')[1])),
-                                  withNavBar: true)
+                              // PersistentNavBarNavigator.pushNewScreen(context,
+                              //     screen: UploadManagerScreen(
+                              //         bookingId: int.parse(
+                              //             widget.folderName.split('/')[1])),
+                              //     withNavBar: true)
                             },
                             icon: const Icon(Icons.add_a_photo_rounded,
                                 color: ColorConsts.kHeadingsAndLogosColor),
@@ -128,7 +128,9 @@ class _FilesScreenState extends State<FilesScreen> {
                                 ),
                                 itemBuilder: (context, index) {
                                   return FileShowWidget(
-                                      snapshot.data![index].file!, context);
+                                      url: snapshot.data![index].file!,
+                                      context: context,
+                                      isFile: false);
                                 },
                               ),
                             ),

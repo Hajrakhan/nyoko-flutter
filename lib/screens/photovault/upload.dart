@@ -10,17 +10,25 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
+import 'package:nyoko/models/dropboxFile.dart';
+import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/upload.dart';
+import 'package:nyoko/screens/photovault/viewPicture.dart';
+import 'package:nyoko/screens/photovault/widgets/file.dart';
 import 'package:nyoko/screens/profile/widgets/p_add_btn.dart';
 import 'package:nyoko/screens/profile/widgets/p_upload_btn.dart';
 import 'package:nyoko/screens/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/screens/profile/widgets/upload_manger_element.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 class UploadManagerScreen extends StatefulWidget {
   final int bookingId;
-  const UploadManagerScreen({super.key, required this.bookingId});
+  final String folderName;
+  const UploadManagerScreen(
+      {super.key, required this.bookingId, required this.folderName});
 
   @override
   State<UploadManagerScreen> createState() => _UploadManagerScreenState();
@@ -30,12 +38,14 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
     with SingleTickerProviderStateMixin {
   TabController? _tabController;
   bool? viewOnePhoto;
+  bool? isLoading;
   XFile? file;
   bool? blur = false;
+  var files;
+
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
   }
 
   @override
@@ -43,48 +53,76 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
     final uploadProvider = Provider.of<FileUploadProvider>(context);
 
     return Scaffold(
-      appBar: AppBar(
-        leading: backButton(context),
-      ),
-      body: Container(
-        padding: const EdgeInsets.only(
-          top: 20,
-          left: AlignmentConstants.horizontalPadding,
-          right: AlignmentConstants.horizontalPadding,
+        appBar: AppBar(
+          title: Text('Upload Photos'),
+          centerTitle: false,
+          leading: backButton(context),
         ),
-        color: ColorConsts.kBackgroundColor,
-        child: ContainedTabBarView(
-          tabBarProperties: tabBarProperties,
-          tabs: [
-            SizedBox(
-              width: MediaQuery.of(context).size.width * 0.44,
-              child: const Tab(
-                text: 'Upload Photos',
-              ),
+        body: Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              left: AlignmentConstants.horizontalPadding,
+              right: AlignmentConstants.horizontalPadding,
             ),
-            SizedBox(
-              width: MediaQuery.of(context).size.width * 0.44,
-              child: const Tab(
-                text: 'View Photos',
-              ),
-            ),
-          ],
-          views: [
-            // Tab 1: Photos to Upload
-            _buildPhotosToUploadTab(uploadProvider),
-
-            // Tab 2: Uploaded Photos
-            _buildUploadedPhotosTab(uploadProvider),
-          ],
-        ),
-      ),
-    );
+            color: ColorConsts.kBackgroundColor,
+            child: Consumer<PhotoVaultP>(
+                builder: (context, PhotoVaultP photovault, child) {
+              return FutureBuilder(
+                  future: photovault.getFiles(photovault.deliverables
+                      .where((element) => element.folder == widget.folderName)
+                      .first),
+                  builder: (context, snapshot) => snapshot.connectionState ==
+                          ConnectionState.waiting
+                      ? Container(
+                          margin: const EdgeInsets.all(10),
+                          child: Shimmer.fromColors(
+                            baseColor: Colors.black12,
+                            highlightColor: Colors.white,
+                            child: GridView.builder(
+                              itemCount: 8,
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              gridDelegate: //auto increase the main axis count
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                crossAxisSpacing: 10,
+                                mainAxisSpacing: 10,
+                              ),
+                              itemBuilder: (context, index) {
+                                return Container(
+                                  padding: const EdgeInsets.all(10),
+                                  height: 100,
+                                  width: 100,
+                                  color: Colors.grey,
+                                );
+                              },
+                            ),
+                          ),
+                        )
+                      : _buildPhotosToUploadTab(uploadProvider, snapshot.data));
+            })));
   }
 
-  Widget _buildPhotosToUploadTab(FileUploadProvider uploadProvider) {
+  Widget _buildPhotosToUploadTab(FileUploadProvider uploadProvider, snapshot) {
+    int? totalPhotos = snapshot.length +
+        (uploadProvider.jobs.isNotEmpty
+            ? uploadProvider.jobs
+                .firstWhere((element) => element.bookingId == widget.bookingId)
+                .uploadedFiles
+                .length
+            : 0);
+    int? pendingPhotos = uploadProvider.jobs.isNotEmpty
+        ? uploadProvider.jobs
+            .firstWhere((element) => element.bookingId == widget.bookingId)
+            .pendingFiles
+            .length
+        : 0;
+    int? uploaded = totalPhotos! - pendingPhotos;
     return SingleChildScrollView(
-      child: Stack(
+      child: Column(
         children: [
+          Text(
+              '$totalPhotos Images total,$pendingPhotos uploading, $uploaded uploaded'),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -139,7 +177,15 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                       }),
                 );
               }
-
+              return FileShowWidget(
+                  isFile: true,
+                  url: uploadProvider.jobs
+                      .firstWhere(
+                          (element) => element.bookingId == widget.bookingId)
+                      .pendingFiles[index - 1]
+                      .path,
+                  context: context,
+                  loading: true);
               // Display the first list
               return UploadManagerPhotoElement(
                   url: uploadProvider.jobs
@@ -151,27 +197,10 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                   files: []);
             },
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildUploadedPhotosTab(FileUploadProvider uploadProvider) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
           GridView.builder(
-            shrinkWrap: true,
-            padding: const EdgeInsets.only(top: 33),
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: uploadProvider.jobs.length != 0
-                ? uploadProvider.jobs
-                        .firstWhere(
-                            (element) => element.bookingId == widget.bookingId)
-                        .uploadedFiles
-                        .length +
-                    1
-                : 1,
+            itemCount: snapshot?.length,
+            shrinkWrap: true,
             gridDelegate: //auto increase the main axis count
                 const SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: 300,
@@ -180,59 +209,10 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
               mainAxisSpacing: 20,
             ),
             itemBuilder: (context, index) {
-              if (index == 0) {
-                //if the porttfolio is more then 10 do not show the add button
-                return UploadPhotosButton(
-                  context,
-                  (() => {
-                        EasyLoading.show(status: 'Adding Files to Upload'),
-                        ImagePicker()
-                            .pickMultiImage(imageQuality: 50)
-                            .then((value) async => {
-                                  //check if there is a job with the booking id
-                                  if (uploadProvider.jobs.any((element) =>
-                                      element.bookingId == widget.bookingId))
-                                    {
-                                      //add the files to the job
-                                      uploadProvider.addFilesToJob(
-                                          widget.bookingId, value)
-                                    }
-                                  else
-                                    {
-                                      //create a new job
-                                      uploadProvider
-                                          .createJob(widget.bookingId),
-                                      //add the files to the job
-                                      uploadProvider.addFilesToJob(
-                                          widget.bookingId, value)
-                                    },
-
-                                  await uploadProvider
-                                      .uploadFiles(widget.bookingId),
-                                }),
-                        EasyLoading.dismiss(),
-                      }),
-                );
-              }
-
-              // Display the first list
-              return UploadManagerPhotoElement(
-                  url: uploadProvider.jobs
-                      .firstWhere(
-                          (element) => element.bookingId == widget.bookingId)
-                      .uploadedFiles[index - 1]
-                      .path,
-                  loading: false,
-                  file: uploadProvider.jobs
-                      .firstWhere(
-                          (element) => element.bookingId == widget.bookingId)
-                      .uploadedFiles[index - 1],
-                  files: uploadProvider.jobs
-                      .firstWhere(
-                          (element) => element.bookingId == widget.bookingId)
-                      .uploadedFiles);
+              return FileShowWidget(
+                  isFile: false, url: snapshot[index].file!, context: context);
             },
-          ),
+          )
         ],
       ),
     );
@@ -243,90 +223,12 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
     return Container(
       child: GestureDetector(
         onTap: () {
-          if (loading == false) {
-            showDialog(
-                barrierColor: Colors.black.withOpacity(0.6),
-                context: context,
-                builder: (context) {
-                  int? _currentIndex = files!
-                      .indexWhere((element) => element.name == file!.name);
-                  return StatefulBuilder(builder: (context, setState) {
-                    return Stack(
-                      children: [
-                        BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 5.0, sigmaY: 5.0),
-                          child: AlertDialog(
-                            insetPadding: const EdgeInsets.only(
-                                left: 21, right: 21, bottom: 120, top: 25),
-                            contentPadding: const EdgeInsets.all(0),
-                            content: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                Positioned(
-                                  child: Image.file(
-                                    File(files![_currentIndex!].path),
-                                    fit: BoxFit.fitHeight,
-                                    height: 350,
-                                    width: MediaQuery.of(context).size.width *
-                                        0.95,
-                                  ),
-                                ),
-                                // Positioned(
-                                //   top: 10,
-                                //   right: 10,
-                                //   child: IconButton(
-                                //     icon: Icon(
-                                //       Icons.close,
-                                //       color: Colors.white,
-                                //     ),
-                                //     onPressed: () {
-                                //       setState(() {
-                                //         Navigator.pop(context);
-                                //       });
-                                //     },
-                                //   ),
-                                // ),
-                                Positioned(
-                                  left: 0,
-                                  child: IconButton(
-                                    icon: const Icon(
-                                      Icons.arrow_back_ios,
-                                      size: 20,
-                                      color: ColorConsts.kHeadingsAndLogosColor,
-                                    ),
-                                    onPressed: () {
-                                      setState(() {
-                                        _currentIndex = ((_currentIndex! - 1) %
-                                            files.length);
-                                      });
-                                    },
-                                  ),
-                                ),
-                                Positioned(
-                                  right: 0,
-                                  child: IconButton(
-                                    icon: const Icon(
-                                      Icons.arrow_forward_ios,
-                                      size: 20,
-                                      color: ColorConsts.kHeadingsAndLogosColor,
-                                    ),
-                                    onPressed: () {
-                                      setState(() {
-                                        _currentIndex = ((_currentIndex! + 1) %
-                                            files!.length);
-                                      });
-                                    },
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
-                  });
-                });
-          }
+          PersistentNavBarNavigator.pushNewScreen(context,
+              withNavBar: false,
+              screen: ViewPictureScreen(
+                url: file!.path,
+                fromFile: true,
+              ));
         },
         child: Stack(
           children: [
