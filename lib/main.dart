@@ -56,8 +56,6 @@ import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/photoshootDetails.dart';
 import 'package:nyoko/screens/photoshoots.dart';
-import 'package:nyoko/screens/photovault/files.dart';
-import 'package:nyoko/screens/photovault/folders.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
@@ -300,15 +298,7 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: BookMarkedUserScreen.routeName,
                 builder: (_, __) => const BookMarkedUserScreen()),
-            GoRoute(
-                path: FoldersScreen.routeName,
-                builder: (_, __) => const FoldersScreen()),
-            GoRoute(
-                path: FilesScreen.routeName,
-                builder: (context, __) => FilesScreen(
-                      folderName:
-                          ModalRoute.of(context)!.settings.arguments as String,
-                    )),
+
             GoRoute(
                 path: ViewPictureScreen.routeName,
                 builder: (context, __) => ViewPictureScreen(

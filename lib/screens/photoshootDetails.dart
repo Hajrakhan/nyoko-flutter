@@ -5,7 +5,6 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -20,7 +19,6 @@ import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
-import 'package:nyoko/screens/photovault/files.dart';
 import 'package:nyoko/screens/photovault/upload.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/widgets/infowidget.dart';
@@ -345,7 +343,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             color: ColorConsts.kCancelButtonColor,
                           ),
                           const SizedBox(width: 10),
-                          Container(
+                          SizedBox(
                             width: MediaQuery.of(context).size.width * 0.8,
                             child: Text(
                               pageData!.bookingLocation ??
@@ -1291,14 +1289,19 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   }
                   PersistentNavBarNavigator.pushNewScreen(
                     context,
-                    screen: FilesScreen(
-                      folderName: deliverables
-                              .where((element) =>
-                                  element.booking.id == widget.booking!.id)
-                              .first
-                              .folder ??
-                          '',
-                    ),
+                    screen: UploadManagerScreen(
+                        folderName: deliverables
+                                .where((element) =>
+                                    element.booking.id == widget.booking!.id)
+                                .first
+                                .folder ??
+                            '',
+                        bookingId: int.parse(deliverables
+                            .where((element) =>
+                                element.booking.id == widget.booking!.id)
+                            .first
+                            .folder!
+                            .split('/')[1])),
                     withNavBar: true,
                   );
                 },

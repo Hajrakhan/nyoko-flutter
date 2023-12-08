@@ -82,12 +82,18 @@ class PhotoVaultP with ChangeNotifier {
     notifyListeners();
   }
 
+  //add item to _files
+  void addFileToFiles(String value) {
+    _files.add(value);
+    notifyListeners();
+  }
+
   //get files for a deliverable
-  Future<List<DropboxFileModel>> getFiles(DeliverableModel deliverable) async {
+  Future<void> getFiles(int deliverable) async {
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     List<DropboxFileModel> files =
-        await photovaultBackend.getPictures(deliverable.booking.id);
-    return files;
+        await photovaultBackend.getPictures(deliverable);
+    _files = files.map((e) => e.file ?? '').toList();
   }
 
   //make a new deliverable
