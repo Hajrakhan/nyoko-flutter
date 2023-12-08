@@ -7,10 +7,13 @@ class PhotoVaultP with ChangeNotifier {
   List<DeliverableModel> _deliverables = [];
   List<String> _files = [];
   bool _isloading = false;
+  bool _isFileloading = false;
 
   List<DeliverableModel> get deliverables => _deliverables;
   List<String> get files => _files;
   bool get isloading => _isloading;
+  bool get isFilesloading => _isFileloading;
+
   void setDeliverables(List<DeliverableModel> value) {
     _deliverables = value;
     notifyListeners();

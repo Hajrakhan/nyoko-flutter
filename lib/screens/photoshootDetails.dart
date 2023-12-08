@@ -244,6 +244,8 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
   }
 
   Future<void> _fetchBookingData(int bookingId) async {
+    Provider.of<PhotoVaultP>(context, listen: false).getFiles(widget.bookingId);
+
     await Bookings().getBookingById(bookingId).then((value) {
       setState(() {
         widget.booking = value;
