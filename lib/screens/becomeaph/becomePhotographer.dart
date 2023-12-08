@@ -91,6 +91,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   Stack(
                     children: [
                       Container(
+
                         height: 250,
                         width: double.infinity,
                         decoration: BoxDecoration(
@@ -177,6 +178,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+
                                 const SizedBox(height: 27),
                                 const Center(
                                   child: Text(
@@ -192,10 +194,12 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                   ),
                                 ),
                                 const SizedBox(height: 27),
+
                                 if (policeClearance != '')
                                   Stack(
                                     children: [
                                       Container(
+
                                         height: 250,
                                         width: double.infinity,
                                         decoration: BoxDecoration(
@@ -242,6 +246,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                   ),
                                 if (policeClearance == '')
                                   Container(
+
                                     height: 250,
                                     width: double.infinity,
                                     decoration: BoxDecoration(
@@ -278,6 +283,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                     ),
                                   ),
                                 const SizedBox(height: 48),
+
                                 buttonCustom(
                                   title: policeClearance == ''
                                       ? 'Add Certificate'
@@ -300,6 +306,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                       });
                                     }
                                   },
+
                                 ),
                                 SizedBox(
                                   height: 30,
