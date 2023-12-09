@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/Shimmer/package_card.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -23,7 +24,7 @@ import 'package:shimmer/shimmer.dart';
 
 class ProfileShow extends StatefulWidget {
   final Future<ProfileModel> profile;
-  ProfileShow({super.key, required this.profile});
+  const ProfileShow({super.key, required this.profile});
 
   @override
   State<ProfileShow> createState() => _ProfileShowState();
@@ -48,13 +49,13 @@ class _ProfileShowState extends State<ProfileShow> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
+                    const SizedBox(
                       height: 20,
                     ),
                     if (Provider.of<ProfileP>(context).isVerifiedPhotographer())
                       Consumer<Portfolio_P>(
                           builder: (context, Portfolio_P value, child) {
-                        return value.getPortfolio.length >= 1
+                        return value.getPortfolio.isNotEmpty
                             ? Stack(
                                 alignment: Alignment.center,
                                 children: [
@@ -306,18 +307,11 @@ class _ProfileShowState extends State<ProfileShow> {
                                     builder: (context, snapshot) {
                                       if (snapshot.connectionState ==
                                           ConnectionState.waiting) {
-                                        return Shimmer.fromColors(
-                                          baseColor: Colors.grey,
-                                          highlightColor: Colors.white,
-                                          child: Container(
-                                            width: double.infinity,
-                                            height: 20,
-                                            color: ColorConsts.kCardsColor,
-                                          ),
-                                        );
+                                        return shimmerPackageCard(context);
                                       } else if (snapshot
                                           .data!.bookingItems!.isNotEmpty) {
-                                        return Text('1');
+                                        return packagesSlider(context,
+                                            snapshot.data!.bookingItems!);
                                       } else {
                                         return const Column(
                                           mainAxisAlignment:
@@ -340,7 +334,7 @@ class _ProfileShowState extends State<ProfileShow> {
                                         );
                                       }
                                     })
-                                : SizedBox(),
+                                : const SizedBox(),
                             const SizedBox(
                               height: 20,
                             ),
