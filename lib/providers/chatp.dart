@@ -100,6 +100,9 @@ class ChatProvider with ChangeNotifier {
     try {
       _messages = messages;
       await chatController.markChatAsRead(id);
+      chats[_chats.indexWhere((element) => element.chat!.id == id)]
+          .message!
+          .seen = true;
       notifyListeners();
     } catch (e) {
       rethrow;
