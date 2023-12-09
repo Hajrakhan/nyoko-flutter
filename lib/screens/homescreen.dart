@@ -30,27 +30,36 @@ class _HomeScreenState extends State<HomeScreen> {
 
 //location service enabled or not
   Future<String> _getLocationInfo() async {
-    var status = await Permission.location.status;
-    if (status.isDenied) {
-      await Permission.location.request();
-    }
-    serviceEnabled = await Permission.location.serviceStatus.isEnabled;
-    if (!serviceEnabled) {
-      //show a popup to enable location
-      return 'Doha, Qatar';
-    }
-    if (serviceEnabled) {
-      //get current location
-      final currentLocation = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.low);
-      //get address from current location
-      final address = await GeocodingPlatform.instance.placemarkFromCoordinates(
-          currentLocation.latitude, currentLocation.longitude);
+    try {
+      var status = await Permission.location.status;
+      if (status.isDenied) {
+        await Permission.location.request();
+      }
 
-      //return address
-      return '${address.first.locality}, ${address.first.country}';
-      //return 'Doha, Qatar';
-    } else {
+      serviceEnabled = await Permission.location.serviceStatus.isEnabled;
+      if (!serviceEnabled && status.isDenied) {
+        //show a popup to enable location
+        return 'Doha, Qatar';
+      }
+
+      if (serviceEnabled) {
+        final currentLocation = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.low,
+        ).timeout(const Duration(
+            seconds: 30)); // Adjust the timeout duration as needed.
+
+        final address = await GeocodingPlatform.instance
+            .placemarkFromCoordinates(
+                currentLocation.latitude, currentLocation.longitude)
+            .timeout(const Duration(
+                seconds: 10)); // Adjust the timeout duration as needed.
+
+        return '${address.first.locality}, ${address.first.country}';
+      } else {
+        return 'Doha, Qatar';
+      }
+    } catch (e) {
+      // Handle exceptions (e.g., TimeoutException) appropriately
       return 'Doha, Qatar';
     }
   }
