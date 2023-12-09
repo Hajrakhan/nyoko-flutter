@@ -7,10 +7,13 @@ class PhotoVaultP with ChangeNotifier {
   List<DeliverableModel> _deliverables = [];
   List<String> _files = [];
   bool _isloading = false;
+  bool _isFileloading = false;
 
   List<DeliverableModel> get deliverables => _deliverables;
   List<String> get files => _files;
   bool get isloading => _isloading;
+  bool get isFilesloading => _isFileloading;
+
   void setDeliverables(List<DeliverableModel> value) {
     _deliverables = value;
     notifyListeners();
@@ -82,12 +85,18 @@ class PhotoVaultP with ChangeNotifier {
     notifyListeners();
   }
 
+  //add item to _files
+  void addFileToFiles(String value) {
+    _files.add(value);
+    notifyListeners();
+  }
+
   //get files for a deliverable
-  Future<List<DropboxFileModel>> getFiles(DeliverableModel deliverable) async {
+  Future<void> getFiles(int deliverable) async {
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     List<DropboxFileModel> files =
-        await photovaultBackend.getPictures(deliverable.booking.id);
-    return files;
+        await photovaultBackend.getPictures(deliverable);
+    _files = files.map((e) => e.file ?? '').toList();
   }
 
   //make a new deliverable
