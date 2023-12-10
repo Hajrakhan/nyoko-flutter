@@ -1,12 +1,17 @@
 import 'dart:async' show Completer, Future;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:geocoding/geocoding.dart'
     show Placemark, placemarkFromCoordinates;
 import 'package:geolocator/geolocator.dart'
     show Geolocator, LocationAccuracy, LocationPermission, Position;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:google_places_flutter/google_places_flutter.dart';
+import 'package:google_places_flutter/model/prediction.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 
 typedef OnLocationSelected = void Function(String location);
@@ -20,9 +25,8 @@ class MapScreen extends StatefulWidget {
 }
 
 class _MapScreenState extends State<MapScreen> {
-  final Completer<GoogleMapController> _controller =
-      Completer<GoogleMapController>();
-
+  Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
+  GoogleMapController? mapController;
   //input field controller
   final TextEditingController _searchController = TextEditingController();
   bool serviceEnabled = false;
@@ -80,10 +84,24 @@ class _MapScreenState extends State<MapScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              SizedBox(
+                height: 70,
+                width: MediaQuery.of(context).size.width,
+                child: autoCompleteTextField(
+                  context,
+                  hintText: _searchController.text.isNotEmpty
+                      ? _searchController.text
+                      : 'Search Location',
+                  controller: _searchController,
+                  inSubmit: (value) {
+                    setState(() {});
+                  },
+                ),
+              ),
               //map
               Stack(children: [
                 Container(
-                  height: MediaQuery.of(context).size.width,
+                  height: MediaQuery.of(context).size.height * 0.53,
                   width: MediaQuery.of(context).size.width,
                   color: ColorConsts.kCardsColor,
                   child: Stack(
@@ -143,6 +161,7 @@ class _MapScreenState extends State<MapScreen> {
                         },
                         onMapCreated: (GoogleMapController controller) {
                           setState(() {
+                            mapController = controller;
                             controller.moveCamera(
                               CameraUpdate.newCameraPosition(
                                 CameraPosition(
@@ -191,41 +210,20 @@ class _MapScreenState extends State<MapScreen> {
               const SizedBox(
                 height: 10,
               ),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10),
-                child: Text(
-                  "SELECTED LOCATION",
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: ColorConsts.kBodyTextColor,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(_searchController.text),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: SizedBox(
-                  height: 70,
-                  width: double.infinity,
-                  child: Row(
-                    children: [
-                      Expanded(
-                          child: searchBar(
-                        context,
-                        hintText: _searchController.text.isNotEmpty
-                            ? _searchController.text
-                            : 'Search Location',
-                        controller: _searchController,
-                        inSubmit: (value) {
-                          setState(() {});
-                        },
-                      )),
-                    ],
-                  ),
-                ),
-              ),
+              // const Padding(
+              //   padding: EdgeInsets.symmetric(horizontal: 10),
+              //   child: Text(
+              //     "SELECTED LOCATION",
+              //     style: TextStyle(
+              //       fontSize: 12,
+              //       color: ColorConsts.kBodyTextColor,
+              //       fontWeight: FontWeight.w600,
+              //     ),
+              //   ),
+              // ),
+              // const SizedBox(height: 10),
+              // Text(_searchController.text),
+
               const SizedBox(height: 10),
               //Confirm button
               Padding(
@@ -261,4 +259,98 @@ class _MapScreenState extends State<MapScreen> {
       ),
     );
   }
+
+  autoCompleteTextField(BuildContext context,
+          {required TextEditingController controller,
+          required String hintText,
+          required Function(String value) inSubmit}) =>
+      GooglePlaceAutoCompleteTextField(
+        textEditingController: controller,
+        googleAPIKey: dotenv.env['GOOGLE_MAP_API_KEY']!,
+        inputDecoration: InputDecoration(
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+          fillColor: ColorConsts.kInputFieldColor,
+          filled: true,
+          focusedBorder: OutlineInputBorder(
+            borderRadius:
+                BorderRadius.circular(AlignmentConstants.borderRadius),
+            borderSide: const BorderSide(
+              color: ColorConsts.kInputFieldColor,
+            ),
+          ),
+          hintText: hintText,
+          hintStyle: Theme.of(context).textTheme.bodyLarge,
+          prefixIcon: const Icon(
+            Icons.search,
+            color: ColorConsts.kHeadingsAndLogosColor,
+          ),
+          border: OutlineInputBorder(
+            borderRadius:
+                BorderRadius.circular(AlignmentConstants.borderRadius),
+            borderSide: const BorderSide(
+              color: ColorConsts.kInputFieldColor,
+            ),
+          ),
+        ),
+        boxDecoration: BoxDecoration(
+          // color: ColorConsts.kCardsColor,
+          border: Border.all(color: ColorConsts.kBackgroundColor),
+        ),
+        debounceTime: 500, // default 600 ms,
+        isLatLngRequired: true, // if you required coordinates from place detail
+        getPlaceDetailWithLatLng: (Prediction prediction) async {
+          // this method will return latlng with place detail
+          print("placeDetails" + prediction.lng.toString());
+          mapController?.animateCamera(CameraUpdate.newCameraPosition(
+              CameraPosition(
+                  target: LatLng(double.parse(prediction.lat!),
+                      double.parse(prediction.lng!)),
+                  zoom: 17
+                  //17 is new zoom level
+                  )));
+          final List<Placemark> placemarks = await placemarkFromCoordinates(
+              double.parse(prediction.lat!), double.parse(prediction.lng!));
+          setState(() {
+            // ignore: unnecessary_null_comparison
+            _searchController.text = placemarks.first != null
+                ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
+                : '';
+          });
+        }, // this callback is called when isLatLngRequired is true
+        itemClick: (Prediction prediction) {
+          controller.text = prediction.description!;
+          print(prediction.lat);
+          controller.selection = TextSelection.fromPosition(
+              TextPosition(offset: prediction.description!.length));
+        },
+        // if we want to make custom list item builder
+        itemBuilder: (context, index, Prediction prediction) {
+          return Container(
+              decoration: BoxDecoration(
+                color: ColorConsts.kCardsColor.withOpacity(0.8),
+              ),
+              padding: const EdgeInsets.all(0),
+              margin: const EdgeInsets.symmetric(horizontal: 10),
+              child: ListTile(
+                contentPadding: EdgeInsets.all(0),
+                leading: const Icon(
+                  Icons.location_on_outlined,
+                  color: ColorConsts.kCancelButtonColor,
+                ),
+                title: Text(
+                  prediction.description!,
+                  style: const TextStyle(
+                    color: ColorConsts.kBodyTextColor,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: kFontFamily,
+                    letterSpacing: 1,
+                  ),
+                ),
+              ));
+        },
+        // want to show close icon
+        isCrossBtnShown: false,
+      );
 }

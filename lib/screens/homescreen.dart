@@ -30,28 +30,37 @@ class _HomeScreenState extends State<HomeScreen> {
 
 //location service enabled or not
   Future<String> _getLocationInfo() async {
-    var status = await Permission.location.status;
-    if (status.isDenied) {
-      await Permission.locationWhenInUse.request();
-    }
-    serviceEnabled = await Permission.location.serviceStatus.isEnabled;
-    if (!serviceEnabled) {
-      //show a popup to enable location
-      return '';
-    }
-    if (serviceEnabled) {
-      //get current location
-      final currentLocation = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.low);
-      //get address from current location
-      final address = await GeocodingPlatform.instance.placemarkFromCoordinates(
-          currentLocation.latitude, currentLocation.longitude);
+    try {
+      var status = await Permission.location.status;
+      if (status.isDenied) {
+        await Permission.location.request();
+      }
 
-      //return address
-      return '${address.first.locality}, ${address.first.country}';
-      //return 'Doha, Qatar';
-    } else {
-      return '';
+      serviceEnabled = await Permission.location.serviceStatus.isEnabled;
+      if (!serviceEnabled && status.isDenied) {
+        //show a popup to enable location
+        return 'Doha, Qatar';
+      }
+
+      if (serviceEnabled) {
+        final currentLocation = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.low,
+        ).timeout(const Duration(
+            seconds: 30)); // Adjust the timeout duration as needed.
+
+        final address = await GeocodingPlatform.instance
+            .placemarkFromCoordinates(
+                currentLocation.latitude, currentLocation.longitude)
+            .timeout(const Duration(
+                seconds: 10)); // Adjust the timeout duration as needed.
+
+        return '${address.first.locality}, ${address.first.country}';
+      } else {
+        return 'Doha, Qatar';
+      }
+    } catch (e) {
+      // Handle exceptions (e.g., TimeoutException) appropriately
+      return 'Doha, Qatar';
     }
   }
 
@@ -323,16 +332,193 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   if (snapshot.data == null)
-                    const Text(
-                      'Find a professional  photographer in Qatar',
-                      style: TextStyle(
-                        color: ColorConsts.kTextColor,
-                        fontSize: 22,
-                        fontWeight: FontWeight.w500,
-                        fontFamily: kFontFamily,
-                        letterSpacing: 1.2,
-                      ),
-                      textAlign: TextAlign.center,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Photographers in Doha, Qatar',
+                          style: TextStyle(
+                            color: ColorConsts.kTextColor,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                            fontFamily: kFontFamily,
+                            letterSpacing: 1,
+                          ),
+                        ),
+                        FutureBuilder(
+                          future: Provider.of<SearchP>(context, listen: false)
+                              .getInyourAO('Doha, Qatar'),
+                          builder: (context, snapshot) {
+                            if (snapshot.connectionState ==
+                                ConnectionState.waiting) {
+                              return Shimmer.fromColors(
+                                baseColor: ColorConsts.kBackgroundColor,
+                                highlightColor: ColorConsts.kCardsColor,
+                                child: Column(
+                                  children: [
+                                    //search bar like skeleton
+                                    Container(
+                                      height: 70,
+                                      margin: const EdgeInsets.symmetric(
+                                        horizontal: AlignmentConstants
+                                            .horizontalPadding,
+                                      ),
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        color: ColorConsts.kCardsColor,
+                                        borderRadius: BorderRadius.circular(
+                                            AlignmentConstants.borderRadius),
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      height: 20,
+                                    ),
+                                    Container(
+                                      height: 200,
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        color: ColorConsts.kCardsColor,
+                                        borderRadius: BorderRadius.circular(
+                                            AlignmentConstants.borderRadius),
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      height: 20,
+                                    ),
+                                    Container(
+                                      height: 200,
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        color: ColorConsts.kCardsColor,
+                                        borderRadius: BorderRadius.circular(
+                                            AlignmentConstants.borderRadius),
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      height: 20,
+                                    ),
+                                    Container(
+                                      height: 200,
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        color: ColorConsts.kCardsColor,
+                                        borderRadius: BorderRadius.circular(
+                                            AlignmentConstants.borderRadius),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }
+
+                            return Consumer<SearchP>(
+                              builder: (context, SearchP searched, child) {
+                                if (searched.inyourAO.isEmpty) {
+                                  return Container(
+                                    height: 200,
+                                    margin: const EdgeInsets.symmetric(
+                                      vertical: AlignmentConstants.topPadding,
+                                    ),
+                                    width: double.infinity,
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 20),
+                                    decoration: BoxDecoration(
+                                      color: ColorConsts.kCardsColor,
+                                      borderRadius: BorderRadius.circular(
+                                          AlignmentConstants.borderRadius),
+                                    ),
+                                    child: const Column(
+                                      children: [
+                                        Text(
+                                          'We could not find any photographers in your area',
+                                          style: TextStyle(
+                                            color: ColorConsts.kBodyTextColor,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w500,
+                                            fontFamily: kFontFamily,
+                                            letterSpacing: 1.2,
+                                          ),
+                                          textAlign: TextAlign.center,
+                                        ),
+                                        // show from Doha, Qatar
+                                        Text(
+                                          'Showing photographers from Doha, Qatar',
+                                          style: TextStyle(
+                                            color: ColorConsts.kBodyTextColor,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w500,
+                                            fontFamily: kFontFamily,
+                                            letterSpacing: 1.2,
+                                          ),
+                                          textAlign: TextAlign.center,
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                }
+                                return Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    searched.loading
+                                        ? Shimmer.fromColors(
+                                            baseColor: Colors.black,
+                                            highlightColor: Colors.grey,
+                                            child: Column(
+                                              children: [
+                                                Container(
+                                                  margin: const EdgeInsets
+                                                      .symmetric(vertical: 10),
+                                                  height: 250,
+                                                  width: double.infinity,
+                                                  decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              10),
+                                                      color: ColorConsts
+                                                          .kCardsColor),
+                                                ),
+                                                const SizedBox(
+                                                  height: 10,
+                                                ),
+                                                Container(
+                                                  margin: const EdgeInsets
+                                                      .symmetric(vertical: 10),
+                                                  height: 250,
+                                                  width: double.infinity,
+                                                  decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              10),
+                                                      color: ColorConsts
+                                                          .kCardsColor),
+                                                ),
+                                              ],
+                                            ))
+                                        : ListView.builder(
+                                            shrinkWrap: true,
+                                            clipBehavior: Clip.none,
+                                            padding: const EdgeInsets.only(
+                                                bottom: 20, top: 20),
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            itemCount: searched.inyourAO.length,
+                                            itemBuilder: (context, index) {
+                                              return SearchedUser(
+                                                searched:
+                                                    searched.inyourAO[index],
+                                                selectedsDate: DateTime.now(),
+                                                selectedeDate: DateTime.now(),
+                                                location: controller.text,
+                                              );
+                                            },
+                                          ),
+                                  ],
+                                );
+                              },
+                            );
+                          },
+                        )
+                      ],
                     ),
                 ],
               ),

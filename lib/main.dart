@@ -56,8 +56,6 @@ import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/photoshootDetails.dart';
 import 'package:nyoko/screens/photoshoots.dart';
-import 'package:nyoko/screens/photovault/files.dart';
-import 'package:nyoko/screens/photovault/folders.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
@@ -129,13 +127,20 @@ Future<void> main() async {
       // We recommend adjusting this value in production.
       options.tracesSampleRate = 1.0;
     },
-    appRunner: () => runApp(RestartWidget(child: MyApp())),
+    appRunner: () => runApp(const RestartWidget(child: MyApp())),
   );
 }
 
 // ignore: must_be_immutable
-class MyApp extends StatelessWidget {
-  MyApp({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  final GlobalKey _mpKey = GlobalKey();
   final GoRouter routes = GoRouter(
       navigatorKey: Get.key,
       debugLogDiagnostics: true,
@@ -177,9 +182,6 @@ class MyApp extends StatelessWidget {
                       chatId: int.parse(__.pathParameters['chatId']!),
                       name: null,
                       avatar: null,
-                      onPressed: () {
-                        GoRouter.of(_).push('/');
-                      },
                     );
                   } else {
                     return NotificationsScreen();
@@ -203,7 +205,7 @@ class MyApp extends StatelessWidget {
                 builder: (_, __) {
                   return ForgotPassScreen(
                     onPressed: () {
-                      GoRouter.of(_).push('/');
+                      GoRouter.of(_).replace('/bottombarnew');
                     },
                   );
                 }),
@@ -219,15 +221,15 @@ class MyApp extends StatelessWidget {
 
             GoRoute(
                 path: ProfileScreen.routeName,
-                builder: (_, __) =>
-                    ProfileScreen(onPressed: () => GoRouter.of(_).push('/'))),
+                builder: (_, __) => ProfileScreen(
+                    onPressed: () => GoRouter.of(_).push('/bottombarnew'))),
             GoRoute(
                 path: AccountScreen.routeName,
                 builder: (_, __) => const AccountScreen()),
             GoRoute(
                 path: ContactUs.routeName,
                 builder: (_, __) => ContactUs(
-                      onPressed: () => GoRouter.of(_).push('/'),
+                      onPressed: () => GoRouter.of(_).push('/bottombarnew'),
                     )),
             GoRoute(
                 path: FeedBackScreen.routeName,
@@ -296,15 +298,7 @@ class MyApp extends StatelessWidget {
             GoRoute(
                 path: BookMarkedUserScreen.routeName,
                 builder: (_, __) => const BookMarkedUserScreen()),
-            GoRoute(
-                path: FoldersScreen.routeName,
-                builder: (_, __) => const FoldersScreen()),
-            GoRoute(
-                path: FilesScreen.routeName,
-                builder: (context, __) => FilesScreen(
-                      folderName:
-                          ModalRoute.of(context)!.settings.arguments as String,
-                    )),
+
             GoRoute(
                 path: ViewPictureScreen.routeName,
                 builder: (context, __) => ViewPictureScreen(
@@ -314,10 +308,21 @@ class MyApp extends StatelessWidget {
                 path: PhotoshootDetailsScreen.routeName,
                 builder: (context, __) {
                   if (__.pathParameters['id'] != null) {
+                    //same account same notifi
+                    //different account notifi
+                    //email k through
+
                     return PhotoshootDetailsScreen(
-                        booking: null,
-                        bookingId: int.parse(__.pathParameters['id']!),
-                        onPressed: () => GoRouter.of(context).push('/'));
+                      booking: null,
+                      bookingId: int.parse(__.pathParameters['id']!),
+                      onPressed: __.extra == null
+                          ? () {
+                              GoRouter.of(context).push('/bottombarnew');
+                            }
+                          : () {
+                              context.pop();
+                            },
+                    );
                   } else {
                     return PhotoshootDetailsScreen(
                       booking: null,
@@ -329,12 +334,13 @@ class MyApp extends StatelessWidget {
             GoRoute(
                 path: BecomePhotographerScreen.routeName,
                 builder: (_, __) => BecomePhotographerScreen(
-                    onPressed: () => GoRouter.of(_).push('/'))),
+                    onPressed: () => GoRouter.of(_).push('/bottombarnew'))),
             GoRoute(
                 path: ResetPassScreen.routeName,
                 builder: (context, __) => ResetPassScreen(
                     code: __.pathParameters['code']!,
-                    onPressed: () => GoRouter.of(context).push('/'))),
+                    onPressed: () =>
+                        GoRouter.of(context).push('/bottombarnew'))),
             GoRoute(
                 path: CalanderScreen.routeName,
                 builder: (_, __) => const CalanderScreen()),
@@ -374,6 +380,7 @@ class MyApp extends StatelessWidget {
       )
       ..dismissOnTap = false;
     return MultiProvider(
+      key: _mpKey,
       providers: [
         ChangeNotifierProvider(create: (_) => Authentication()),
         ChangeNotifierProvider(create: (_) => ProfileP()),

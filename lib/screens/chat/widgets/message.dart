@@ -97,11 +97,13 @@ class MessageTile extends StatelessWidget {
                   const SizedBox(height: 5),
                   Row(
                     children: [
-                      Icon(
-                        isRead ? Icons.done_all : Icons.done,
-                        color: Colors.grey[400],
-                        size: 12,
-                      ),
+                      !isMe
+                          ? const SizedBox()
+                          : Icon(
+                              isRead ? Icons.done_all : Icons.done,
+                              color: Colors.grey[400],
+                              size: 12,
+                            ),
                       const SizedBox(width: 5),
                       Text(
                         time,

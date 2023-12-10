@@ -5,10 +5,10 @@ class RestartWidget extends StatefulWidget {
 
   final Widget child;
 
-  static void restartApp(BuildContext context, Widget newRoute) {
+  static void restartApp(BuildContext context) {
     final state = context.findAncestorStateOfType<_RestartWidgetState>();
     if (state != null) {
-      state.restartApp(newRoute);
+      state.restartApp();
     }
   }
 
@@ -19,13 +19,9 @@ class RestartWidget extends StatefulWidget {
 class _RestartWidgetState extends State<RestartWidget> {
   Key key = UniqueKey();
 
-  void restartApp(Widget newRoute) {
+  void restartApp() {
     setState(() {
       key = UniqueKey();
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (context) => newRoute),
-        (route) => false,
-      );
     });
   }
 

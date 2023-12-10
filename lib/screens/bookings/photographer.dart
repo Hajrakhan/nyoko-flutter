@@ -599,7 +599,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                             ),
                             child: Center(
                               child: Text(
-                                'Show all ${reviewdata.length} reviews',
+                                'Show all ${snapshot.data!.reviews!.length} reviews',
                                 style: const TextStyle(
                                   fontSize: 16,
                                   color: ColorConsts.kTextColor,

@@ -15,13 +15,13 @@ class ReviewsProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void addReview(Review review) {
-    _reviews.add(review);
+  //refresh reviews
+  void refreshReviews() {
     notifyListeners();
   }
 
-  //refresh reviews
-  void refreshReviews() {
+  void addReview(Review review) {
+    _reviews.add(review);
     notifyListeners();
   }
 
@@ -57,6 +57,27 @@ class ReviewsProvider with ChangeNotifier {
           if (value.isNotEmpty) {reviews = value}
         });
     return reviews;
+  }
+
+  //user above function to get reviews by user id and only return the avrage
+  Future<double> fetchAvrageRating(int id) async {
+    double avrage = 0.0;
+    int count = 0;
+    await BookingReviwsData.getReviewsByUserId(id).then((value) => {
+          if (value.isNotEmpty)
+            {
+              reviews = value,
+              for (var i = 0; i < value.length; i++)
+                {
+                  avrage += double.parse(value[i].rating.toString()),
+                  count += 1,
+                },
+              avrage = avrage / count,
+            }
+        });
+    //round the avrage to 2 decimal places
+    avrage = double.parse(avrage.toStringAsFixed(2));
+    return avrage;
   }
 
   // send review

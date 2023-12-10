@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/settings/widgets/savedphotographertile.dart';
@@ -71,6 +72,44 @@ class _BookMarkedUserScreenState extends State<BookMarkedUserScreen> {
                           return const Center(
                             child: Card(
                               child: Text('Something went wrong'),
+                            ),
+                          );
+                        } else if (snapshot.data!.isEmpty) {
+                          return Container(
+                            margin: const EdgeInsets.symmetric(vertical: 10),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 20),
+                            width: double.infinity,
+                            height: 200,
+                            decoration: BoxDecoration(
+                              color: Colors.black,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: const Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                Text('No photographers found!',
+                                    style: TextStyle(
+                                        color:
+                                            ColorConsts.kHeadingsAndLogosColor,
+                                        fontFamily: 'Poppins',
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 18)),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                Text("You don't have any saved photographers",
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                        color: ColorConsts.kBodyTextColor,
+                                        fontFamily: 'Poppins',
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 14)),
+                              ],
                             ),
                           );
                         } else {

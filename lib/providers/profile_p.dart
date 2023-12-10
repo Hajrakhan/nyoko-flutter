@@ -149,4 +149,11 @@ class ProfileP with ChangeNotifier {
     List<Transaction> transactions = await TransactionsBe.payments();
     return transactions;
   }
+
+  //get my id
+  int getMyId() {
+    LocalStorage storage = LocalStorage('nyoko');
+    int id = storage.getItem('id');
+    return id;
+  }
 }
