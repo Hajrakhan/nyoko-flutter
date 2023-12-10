@@ -50,7 +50,7 @@ class ChatProvider with ChangeNotifier {
   Future<void> getChats() async {
     try {
       chatIsLoading = true;
-      final chats = await ChatController.getChats().then((value) => {
+      await ChatController.getChats().then((value) => {
             chatIsLoading = false,
             if (_chats != value) _chats = value,
           });
