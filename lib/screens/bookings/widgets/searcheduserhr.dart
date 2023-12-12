@@ -68,7 +68,7 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
                   height: 130,
                   margin: const EdgeInsets.only(right: 20),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.only(
+                    borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(8),
                       bottomLeft: Radius.circular(8),
                     ),
@@ -85,7 +85,7 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
                   ),
                   child: Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.only(
+                      borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(8),
                         bottomLeft: Radius.circular(8),
                       ),
@@ -127,11 +127,17 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
                         color: Colors.black.withOpacity(0.5),
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Icon(
-                        Icons.bookmark,
-                        color: Colors.white,
-                        size: 20,
-                      ),
+                      child: widget.searched.isBookmarked == true
+                          ? const Icon(
+                              Icons.bookmark,
+                              color: Colors.white,
+                              size: 20,
+                            )
+                          : const Icon(
+                              Icons.bookmark_border_outlined,
+                              color: Colors.white,
+                              size: 20,
+                            ),
                     ),
                   ),
                 ),
@@ -148,44 +154,42 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
                     children: [
                       Container(
                         height: 20,
-                        child: Expanded(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  '${widget.searched.photographer!.firstName} ${widget.searched.photographer!.lastName}',
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                '${widget.searched.photographer!.firstName} ${widget.searched.photographer!.lastName}',
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              Row(
-                                children: [
-                                  const Icon(
-                                    Icons.star,
-                                    color: Colors.yellow,
-                                    size: 20,
+                            ),
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.star,
+                                  color: Colors.yellow,
+                                  size: 20,
+                                ),
+                                const SizedBox(
+                                  width: 10,
+                                ),
+                                Text(
+                                  //total rating and avrage rating
+                                  '${widget.searched.rating}',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 15,
                                   ),
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                  Text(
-                                    //total rating and avrage rating
-                                    '${widget.searched.rating}',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 15,
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ],
-                          ),
+                                )
+                              ],
+                            ),
+                          ],
                         ),
                       ),
                       const SizedBox(
@@ -208,55 +212,28 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
                       ),
                       Container(
                         height: 20,
-                        child: Expanded(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            mainAxisSize: MainAxisSize.max,
-                            children: [
-                              Expanded(
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    const Icon(
-                                      Icons.location_on,
-                                      color: Colors.white,
-                                      size: 20,
-                                    ),
-                                    Expanded(
-                                      child: Text(
-                                        widget.searched.photographer!
-                                                    .homeLocation ==
-                                                ''
-                                            ? "Not Available"
-                                            : widget.searched.photographer!
-                                                .homeLocation!,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 15,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Expanded(
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    const Text(
-                                      'Min',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 15,
-                                        fontFamily: kFontFamily,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    Text(
-                                      '-${widget.searched.minPrice}',
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            Expanded(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  const Icon(
+                                    Icons.location_on,
+                                    color: Colors.white,
+                                    size: 20,
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      widget.searched.photographer!
+                                                  .homeLocation ==
+                                              ''
+                                          ? "Not Available"
+                                          : widget.searched.photographer!
+                                              .homeLocation!,
+                                      overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 15,
@@ -264,11 +241,37 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
+                            ),
+                            Expanded(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  const Text(
+                                    'Min',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      overflow: TextOverflow.ellipsis,
+                                      fontSize: 12.6,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text(
+                                    '-${widget.searched.minPrice}',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12.6,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],

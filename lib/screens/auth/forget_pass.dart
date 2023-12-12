@@ -12,6 +12,8 @@ import 'package:nyoko/screens/auth/widgets/input_feild.dart';
 import 'package:nyoko/screens/auth/widgets/text.dart';
 import 'package:provider/provider.dart';
 
+import '../../widgets/infowidget.dart';
+
 class ForgotPassScreen extends StatefulWidget {
   static const routeName = 'forgotpass';
   Function()? onPressed;
@@ -64,7 +66,6 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
             height: MediaQuery.of(context).size.height,
             width: MediaQuery.of(context).size.width,
             //background image
-
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: SingleChildScrollView(
               child: Column(
@@ -74,20 +75,15 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                   const SizedBox(
                     height: 50,
                   ),
-                  Row(
-                    children: [
-                      //add a back button
-                      IconButton(
-                        onPressed: widget.onPressed ??
-                            () {
-                              Navigator.of(context).pop();
-                            },
-                        icon: const Icon(
-                          Icons.arrow_back_ios,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
+                  GestureDetector(
+                    onTap: widget.onPressed ??
+                        () {
+                          Navigator.of(context).pop();
+                        },
+                    child: const Icon(
+                      Icons.arrow_back_ios,
+                      color: Colors.white,
+                    ),
                   ),
                   const SizedBox(
                     height: 50,
@@ -104,26 +100,24 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                         'Enter your email address and we will send you a code to reset your password.',
                   ),
                   iserr ? const SizedBox(height: 10) : const SizedBox(),
-                  iserr
-                      ? errorCustom(title: error, context: context)
-                      : const SizedBox(),
+                  iserr == true
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: error!,
+                            type: iserr == true ? 'error' : 'success',
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                   const SizedBox(
                     height: 40,
                   ),
-                  isemailerr
-                      ? inputCustom(
-                          hint: 'Email address',
-                          controller: emailController,
-                          obscureText: false,
-                          keyboardType: TextInputType.emailAddress,
-                          errorText: 'Please enter valid email',
-                          validator: Validators.validateEmail)
-                      : inputCustom(
-                          hint: 'Email address',
-                          controller: emailController,
-                          obscureText: false,
-                          keyboardType: TextInputType.emailAddress,
-                          validator: Validators.validateEmail),
+                  inputCustom(
+                      hint: 'Email address',
+                      controller: emailController,
+                      obscureText: false,
+                      keyboardType: TextInputType.emailAddress,
+                      validator: Validators.validateEmail),
                   const SizedBox(
                     height: 40,
                   ),
@@ -141,6 +135,11 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                           onPressed: () {
                             bool valid = validate();
                             if (!valid) {
+                              setState(() {
+                                loading = false;
+                                iserr = true;
+                                error = 'Please fill all the fields';
+                              });
                               return;
                             }
                             EasyLoading.show(status: 'In progress...');
@@ -152,12 +151,15 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                             Provider.of<Authentication>(context, listen: false)
                                 .forgotPassword(forgotPassModel)
                                 .then((value) => {
+                                      iserr = false,
+                                      EasyLoading.dismiss(),
+
                                       //status codde changed from 204 to 200
                                       if (value == 200)
                                         {
-                                          EasyLoading.dismiss(),
                                           setState(() {
                                             loading = false;
+
                                             Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
@@ -168,16 +170,13 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                                                                 'Password reset link sent',
                                                             message:
                                                                 'Please check your email for a link to reset your password. If it doesn’t appear within a few minutes, check your spam folder.',
-                                                            button:
-                                                                'Change Password',
+                                                            button: null,
                                                           ),
                                                         )));
                                           }),
                                         }
                                       else
                                         {
-                                          EasyLoading.showError(
-                                              'Email not found'),
                                           setState(() {
                                             loading = false;
                                             iserr = true;

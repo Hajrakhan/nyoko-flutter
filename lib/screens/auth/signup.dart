@@ -15,6 +15,7 @@ import 'package:nyoko/screens/auth/widgets/heading.dart';
 import 'package:nyoko/screens/auth/widgets/input_feild.dart';
 import 'package:nyoko/screens/auth/widgets/link.dart';
 import 'package:nyoko/screens/auth/widgets/text.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
@@ -39,7 +40,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool privacy = false;
   bool usernameavailable = true;
   bool emailavailable = true;
-  String error = '';
+  String? error;
+  bool? isError;
   //username availability
   Future<int> usernameAvailability() async {
     final username = usernameController.text;
@@ -111,6 +113,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           }),
                     ],
                   ),
+                  error!.isNotEmpty
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10, top: 20),
+                          child: InfoWidget(
+                            content: error!,
+                            type: isError == true ? 'error' : 'success',
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                   const SizedBox(
                     height: 40,
                   ),
@@ -221,21 +232,29 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           return;
                         }
                         if (!privacy) {
-                          EasyLoading.showError(
-                              'Please accept the privacy policy');
+                          setState(() {
+                            isError = true;
+                            error = 'Please accept the privacy policy';
+                          });
+
                           return;
                         }
                         EasyLoading.show(status: 'Creating account...');
                         usernameAvailability().then((value) {
+                          EasyLoading.dismiss();
                           if (value != 200) {
-                            EasyLoading.showError('Username already exists');
-                            EasyLoading.dismiss();
+                            setState(() {
+                              isError = true;
+                              error = 'Username already exists';
+                            });
                             return;
                           }
                           emailAvailability().then((value) {
                             if (value != 200) {
-                              EasyLoading.showError('Email already exists');
-                              EasyLoading.dismiss();
+                              setState(() {
+                                isError = true;
+                                error = 'Email already exists';
+                              });
                               return;
                             } else {
                               SignupModel signupModel = SignupModel(
@@ -252,9 +271,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                         print(value),
                                         if (value.statusCode == 201)
                                           {
-                                            EasyLoading.showSuccess(
-                                                'Account created successfully'),
-                                            EasyLoading.dismiss(),
+                                            setState(() {
+                                              isError = false;
+                                              error =
+                                                  'Account created successfully';
+                                            }),
                                             PersistentNavBarNavigator
                                                 .pushNewScreen(context,
                                                     screen:
@@ -270,20 +291,24 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                         if (value.statusCode == 400)
                                           {
                                             //make it line this is {"key": "error "} shows like Key: error
+
                                             json
                                                 .decode(value.body)
                                                 .forEach((key, value) => {
-                                                      EasyLoading.showError(
-                                                          '$key: $value'),
-                                                      EasyLoading.dismiss(),
+                                                      setState(() {
+                                                        isError = true;
+                                                        error = '$key: $value';
+                                                      })
                                                     }),
 
                                             EasyLoading.dismiss(),
                                           },
                                         if (value.statusCode == 500)
                                           {
-                                            EasyLoading.showError(
-                                                'Something went wrong'),
+                                            setState(() {
+                                              isError = true;
+                                              error = 'Something went wrong';
+                                            }),
                                             EasyLoading.dismiss(),
                                           },
                                         EasyLoading.dismiss(),

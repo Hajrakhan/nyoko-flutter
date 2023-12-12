@@ -54,7 +54,7 @@ class _InfoWidgetState extends State<InfoWidget> {
       child: Center(
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (widget.type == 'error')
