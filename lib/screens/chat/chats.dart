@@ -23,7 +23,7 @@ import 'package:shimmer/shimmer.dart';
 
 class NotificationsScreen extends StatelessWidget {
   static const routeName = 'notifications';
-  NotificationsScreen({super.key});
+  const NotificationsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -32,12 +32,12 @@ class NotificationsScreen extends StatelessWidget {
       MediaQuery.of(context).size.width * 0.39,
       MediaQuery.of(context).size.width * 0.21,
     ];
-    final RefreshController _chatRefreshController =
+    final RefreshController chatRefreshController =
         RefreshController(initialRefresh: true);
-    final RefreshController _notificationRefreshController =
+    final RefreshController notificationRefreshController =
         RefreshController(initialRefresh: true);
 
-    final RefreshController _announcementRefreshController =
+    final RefreshController announcementRefreshController =
         RefreshController(initialRefresh: true);
 
     bool isPhotographer =
@@ -64,12 +64,27 @@ class NotificationsScreen extends StatelessWidget {
                         child: getTab(
                           'Messages',
                           notif.chats.isNotEmpty
-                              ? notif.chats
-                                      .map((e) =>
-                                          e.message?.seen == false ? 1 : 0)
-                                      .reduce(
-                                          (value, element) => value + element) >
-                                  0
+                              ? isPhotographer
+                                  ? notif.chats
+                                          .map((e) => e.message?.seen ==
+                                                      false &&
+                                                  e.message?.userId!.id !=
+                                                      e.chat?.photographerId!.id
+                                              ? 1
+                                              : 0)
+                                          .reduce((value, element) =>
+                                              value + element) >
+                                      0
+                                  : notif.chats
+                                          .map((e) =>
+                                              e.message?.seen == false &&
+                                                      e.message?.userId!.id !=
+                                                          e.chat?.userId!.id
+                                                  ? 1
+                                                  : 0)
+                                          .reduce((value, element) =>
+                                              value + element) >
+                                      0
                               : false,
                           '${notif.chats.isNotEmpty ? notif.chats.map((e) => e.message?.seen == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
                         ),
@@ -184,19 +199,17 @@ class NotificationsScreen extends StatelessWidget {
                         }
                         if (chat.chats.isNotEmpty) {
                           return SmartRefresher(
-                            controller: _chatRefreshController,
+                            controller: chatRefreshController,
                             onRefresh: () async {
                               await Provider.of<ChatProvider>(context,
                                       listen: false)
                                   .getChats();
-                              _chatRefreshController.refreshCompleted();
+                              chatRefreshController.refreshCompleted();
                             },
                             child: ListView.builder(
                               itemCount: chat.chats.length,
                               padding: EdgeInsets.zero,
                               itemBuilder: (context, index) {
-                                print('chat length is :: ' +
-                                    chat.chats.length.toString());
                                 return chatTile(
                                   image: isPhotographer
                                       ? '${chat.chats[index].chat?.userId?.profilePhoto}'
@@ -208,8 +221,23 @@ class NotificationsScreen extends StatelessWidget {
                                       chat.chats[index].message?.created),
                                   subtitle:
                                       chat.chats[index].message?.message ?? '',
-                                  isSeen:
-                                      chat.chats[index].message?.seen ?? true,
+                                  isSeen: isPhotographer
+                                      ? (chat.chats[index].message?.seen ==
+                                                  false &&
+                                              chat.chats[index].message?.userId!
+                                                      .id !=
+                                                  chat.chats[index].chat
+                                                      ?.photographerId!.id)
+                                          ? false
+                                          : true
+                                      : (chat.chats[index].message?.seen ==
+                                                  false &&
+                                              chat.chats[index].message?.userId!
+                                                      .id !=
+                                                  chat.chats[index].chat
+                                                      ?.userId!.id)
+                                          ? false
+                                          : true,
                                   onTap: () {
                                     PersistentNavBarNavigator.pushNewScreen(
                                       context,
@@ -234,7 +262,7 @@ class NotificationsScreen extends StatelessWidget {
                             ),
                           );
                         }
-                        return SizedBox();
+                        return const SizedBox();
                       },
                     ),
                   ),
@@ -245,12 +273,12 @@ class NotificationsScreen extends StatelessWidget {
                       builder:
                           (context, NotificationProvider notification, child) {
                         return SmartRefresher(
-                          controller: _notificationRefreshController,
+                          controller: notificationRefreshController,
                           onRefresh: () async {
                             await Provider.of<NotificationProvider>(context,
                                     listen: false)
                                 .getNotifications();
-                            _notificationRefreshController.refreshCompleted();
+                            notificationRefreshController.refreshCompleted();
                           },
                           child: Column(
                             children: [
@@ -319,13 +347,13 @@ class NotificationsScreen extends StatelessWidget {
                             ));
                           }
                           return SmartRefresher(
-                            controller: _announcementRefreshController,
+                            controller: announcementRefreshController,
                             onRefresh: () async {
                               await Provider.of<AnoouncementP>(context,
                                       listen: false)
                                   .fetchAnnouncements(limit: 10, offset: 0);
 
-                              _announcementRefreshController.refreshCompleted();
+                              announcementRefreshController.refreshCompleted();
                             },
                             child: ListView.builder(
                               itemCount: announcement.announcements.length,

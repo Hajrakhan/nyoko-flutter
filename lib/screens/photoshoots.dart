@@ -83,8 +83,8 @@ class PhotoshootScreen extends StatelessWidget {
                         return noRequestFound(1);
                       }
 
-                      return getHeading(
-                          booking.pendingBookings.length, ' Pending Requests');
+                      return getHeading(booking.pendingBookings.length,
+                          ' Active Request${booking.pendingBookings.length > 1 ? 's' : ''}');
                     }
                     if (booking.pendingBookings.isNotEmpty) {
                       return RequestCard(

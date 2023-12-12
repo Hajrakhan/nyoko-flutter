@@ -8,7 +8,6 @@ import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
-import 'package:nyoko/providers/chatp.dart';
 
 class ProfileP with ChangeNotifier {
   Future<ProfileModel> getProfile() async {
@@ -149,5 +148,12 @@ class ProfileP with ChangeNotifier {
   Future<List<Transaction>> getTransactions() async {
     List<Transaction> transactions = await TransactionsBe.payments();
     return transactions;
+  }
+
+  //get my id
+  int getMyId() {
+    LocalStorage storage = LocalStorage('nyoko');
+    int id = storage.getItem('id');
+    return id;
   }
 }

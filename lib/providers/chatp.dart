@@ -50,7 +50,7 @@ class ChatProvider with ChangeNotifier {
   Future<void> getChats() async {
     try {
       chatIsLoading = true;
-      final chats = await ChatController.getChats().then((value) => {
+      await ChatController.getChats().then((value) => {
             chatIsLoading = false,
             if (_chats != value) _chats = value,
           });
@@ -100,6 +100,9 @@ class ChatProvider with ChangeNotifier {
     try {
       _messages = messages;
       await chatController.markChatAsRead(id);
+      chats[_chats.indexWhere((element) => element.chat!.id == id)]
+          .message!
+          .seen = true;
       notifyListeners();
     } catch (e) {
       rethrow;

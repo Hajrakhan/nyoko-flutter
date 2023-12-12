@@ -155,7 +155,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
             ),
             const SizedBox(height: 50),
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -868,29 +868,13 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
               child: TextButton(
                 onPressed: () async {
                   //check if the time is not less than 1 hour
-                  print('start time is' +
-                      startDateTime.day.toString() +
-                      '-' +
-                      startDateTime.month.toString() +
-                      '-' +
-                      startDateTime.year.toString() +
-                      ' ' +
-                      startDateTime.hour.toString() +
-                      ': ' +
-                      startDateTime.minute.toString());
-                  print('end time is' +
-                      endDateTime.day.toString() +
-                      '-' +
-                      endDateTime.month.toString() +
-                      '-' +
-                      endDateTime.year.toString() +
-                      ' ' +
-                      endDateTime.hour.toString() +
-                      ': ' +
-                      endDateTime.minute.toString());
+                  print(
+                      'start time is${startDateTime.day}-${startDateTime.month}-${startDateTime.year} ${startDateTime.hour}: ${startDateTime.minute}');
+                  print(
+                      'end time is${endDateTime.day}-${endDateTime.month}-${endDateTime.year} ${endDateTime.hour}: ${endDateTime.minute}');
 
                   int diff = startDateTime.difference(endDateTime).inHours * -1;
-                  if (diff < 2) {
+                  if (diff < 1) {
                     setState(() {
                       invalidDate = true;
                     });

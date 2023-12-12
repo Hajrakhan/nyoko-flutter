@@ -9,6 +9,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/checklist.dart';
 import 'package:nyoko/screens/leaderboard/leaderboard.dart';
 import 'package:nyoko/screens/packages.dart';
+import 'package:nyoko/screens/profile/profile.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -41,9 +42,14 @@ Widget topGridDesktop(BuildContext context) {
                       if (snapshot.hasData) {
                         return GestureDetector(
                           onTap: () {
-                            PersistentNavBarNavigator.pushNewScreen(context,
-                                screen: const ChecklistScreen(),
-                                withNavBar: true);
+                            if (snapshot.data == 100) {
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: ProfileScreen(), withNavBar: true);
+                            } else {
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: const ChecklistScreen(),
+                                  withNavBar: true);
+                            }
                           },
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
