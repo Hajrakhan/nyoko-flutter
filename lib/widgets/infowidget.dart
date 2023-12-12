@@ -31,6 +31,7 @@ class _InfoWidgetState extends State<InfoWidget> {
 
   @override
   Widget build(BuildContext context) {
+    print('is visitbale is' + _isVisible.toString());
     if (!_isVisible) {
       return const SizedBox.shrink();
     }

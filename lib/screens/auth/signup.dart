@@ -113,7 +113,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           }),
                     ],
                   ),
-                  error!.isNotEmpty
+                  error != null
                       ? Container(
                           padding: const EdgeInsets.only(bottom: 10, top: 20),
                           child: InfoWidget(

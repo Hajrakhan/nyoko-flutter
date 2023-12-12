@@ -104,6 +104,7 @@ class _EditProfileState extends State<EditProfile> {
                   error != null
                       ? Container(
                           padding: const EdgeInsets.only(bottom: 10),
+                          color: Colors.red,
                           child: InfoWidget(
                             content: error!,
                             type: isError == true ? 'error' : 'success',
