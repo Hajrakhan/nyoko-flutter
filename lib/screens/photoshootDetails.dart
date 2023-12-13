@@ -1059,9 +1059,11 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             element.booking.id == widget.booking!.id)
                         .first
                         .folder!;
-                    print(a);
+
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: UploadManagerScreen(
+                            showUploadButton:
+                                bookingStatus == 'Delivered' ? false : true,
                             folderName: deliverables
                                     .where((element) =>
                                         element.booking.id ==
@@ -1292,6 +1294,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   PersistentNavBarNavigator.pushNewScreen(
                     context,
                     screen: UploadManagerScreen(
+                        showUploadButton: false,
                         folderName: deliverables
                                 .where((element) =>
                                     element.booking.id == widget.booking!.id)

@@ -538,6 +538,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                               listen: false)
                                           .createBookingItem(bookingItem)
                                           .then((value) {
+                                        EasyLoading.dismiss();
                                         if (value == 201) {
                                           EasyLoading.showSuccess(
                                               'Package created successfully');

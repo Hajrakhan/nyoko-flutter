@@ -275,6 +275,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                               isError = false;
                                               error =
                                                   'Account created successfully';
+                                              isError = null;
                                             }),
                                             PersistentNavBarNavigator
                                                 .pushNewScreen(context,
