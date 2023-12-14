@@ -105,28 +105,28 @@ class _InviteScreenState extends State<InviteScreen> {
                                                 Navigator.push(
                                                     context,
                                                     MaterialPageRoute(
-                                                        builder:
-                                                            (context) =>
-                                                                MessageScreen(
-                                                                  args:
-                                                                      ScreenArguments(
-                                                                    title:
-                                                                        'Invitation sent',
-                                                                    message:
-                                                                        'Invitation sent successfully',
-                                                                    button:
-                                                                        'Back',
-                                                                    route: SettingsScreen(
-                                                                        isPhotographer:
-                                                                            Provider.of<ProfileP>(context)
-                                                                                .isVerifiedPhotographer(),
-                                                                        isAbleToRequest:
-                                                                            Provider.of<ProfileP>(context)
-                                                                                .ableToRequest,
-                                                                        isLogedIn:
-                                                                            Provider.of<Authentication>(context).isAuth),
-                                                                  ),
-                                                                )))
+                                                        builder: (context) =>
+                                                            MessageScreen(
+                                                              args:
+                                                                  ScreenArguments(
+                                                                message2: null,
+                                                                title:
+                                                                    'Invitation sent',
+                                                                message:
+                                                                    'Invitation sent successfully',
+                                                                button: 'Back',
+                                                                route: SettingsScreen(
+                                                                    isPhotographer:
+                                                                        Provider.of<ProfileP>(context)
+                                                                            .isVerifiedPhotographer(),
+                                                                    isAbleToRequest:
+                                                                        Provider.of<ProfileP>(context)
+                                                                            .ableToRequest,
+                                                                    isLogedIn: Provider.of<Authentication>(
+                                                                            context)
+                                                                        .isAuth),
+                                                              ),
+                                                            )))
                                               }
                                             else
                                               {
@@ -137,6 +137,8 @@ class _InviteScreenState extends State<InviteScreen> {
                                                         builder: (context) =>
                                                             MessageScreen(
                                                               args: ScreenArguments(
+                                                                  message2:
+                                                                      null,
                                                                   title:
                                                                       'Invitation failed',
                                                                   message:

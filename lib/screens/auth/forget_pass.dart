@@ -166,6 +166,7 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                                                     builder: (context) =>
                                                         MessageScreen(
                                                           args: ScreenArguments(
+                                                            message2: null,
                                                             title:
                                                                 'Password reset link sent',
                                                             message:
