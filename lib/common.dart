@@ -55,7 +55,7 @@ String dateTimeConverterWhole(DateTime date,
   print(date);
   //if round is true then round the date to the next hour
   if (round) {
-    date = DateTime(date.year, date.month, date.day, date.hour + 1);
+    date = DateTime(date.year, date.month, date.day, date.hour);
   }
 
   //time only format
