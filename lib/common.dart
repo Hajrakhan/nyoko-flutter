@@ -55,7 +55,7 @@ String dateTimeConverterWhole(DateTime date,
   print(date);
   //if round is true then round the date to the next hour
   if (round) {
-    date = DateTime(date.year, date.month, date.day, date.hour + 1);
+    date = DateTime(date.year, date.month, date.day, date.hour);
   }
 
   //time only format
@@ -177,25 +177,23 @@ String priceFormatter(int price) {
 void sendPushNotification(NotificationModel notification) async {
   final notificationPush = FlutterLocalNotificationsPlugin();
   notificationPush.show(
-    notification.id,
-    notification.title,
-    notification.description,
-    const NotificationDetails(
-      android: AndroidNotificationDetails(
-        'channel id',
-        'channel name',
-        largeIcon: DrawableResourceAndroidBitmap('app_icon'),
-        importance: Importance.max,
-        priority: Priority.high,
-        ongoing: false,
-        autoCancel: false,
-        playSound: true,
-        enableVibration: true,
-        icon: 'app_icon',
-        styleInformation: BigTextStyleInformation(''),
+      notification.id,
+      notification.title,
+      notification.description,
+      const NotificationDetails(
+        android: AndroidNotificationDetails('channel id', 'channel name',
+            largeIcon: DrawableResourceAndroidBitmap('app_icon'),
+            importance: Importance.max,
+            priority: Priority.high,
+            ongoing: false,
+            autoCancel: false,
+            playSound: true,
+            enableVibration: true,
+            icon: 'app_icon',
+            styleInformation: BigTextStyleInformation(''),
+            actions: []),
       ),
-    ),
-  );
+      payload: notification.url);
 }
 
 Future<XFile> testCompressAndGetFile(XFile file, String targetPath) async {
@@ -209,4 +207,4 @@ Future<XFile> testCompressAndGetFile(XFile file, String targetPath) async {
   return result!;
 }
 
-//get month 
+//get month

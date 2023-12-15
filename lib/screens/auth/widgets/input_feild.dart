@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 
-Widget inputCustom({
-  required String hint,
-  required TextEditingController controller,
-  required bool obscureText,
-  required TextInputType keyboardType,
-  //optional trailing icon
-  Widget? trailingIcon,
-  required String? Function(String?)? validator,
-  Function()? onEditingComplete,
-  String? errorText,
-}) {
+Widget inputCustom(
+    {required String hint,
+    required TextEditingController controller,
+    required bool obscureText,
+    required TextInputType keyboardType,
+    //optional trailing icon
+    Widget? trailingIcon,
+    required String? Function(String?)? validator,
+    Function()? onEditingComplete,
+    String? errorText,
+    bool? readOnly}) {
   return TextFormField(
     key: Key(hint),
     controller: controller,
@@ -39,7 +39,7 @@ Widget inputCustom({
       color: ColorConsts.kHeadingsAndLogosColor,
       height: 1.2,
     ),
-
+    readOnly: readOnly ?? false,
     decoration: InputDecoration(
       contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
       //background color of the text field

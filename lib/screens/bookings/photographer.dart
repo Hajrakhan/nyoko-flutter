@@ -115,78 +115,80 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           ),
                         ),
                         const SizedBox(width: 20),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${snapshot.data?.firstName} ${snapshot.data?.lastName}',
-                              style: const TextStyle(
-                                fontSize: 22,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 1.2,
+                        Flexible(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${snapshot.data?.firstName} ${snapshot.data?.lastName}',
+                                style: const TextStyle(
+                                  fontSize: 22,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: 1.2,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 10),
-                            Row(
-                              children: [
-                                const Icon(
-                                  Icons.location_on_outlined,
-                                  size: 16,
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                ),
-                                const SizedBox(width: 12),
-                                Text(
-                                  '${snapshot.data?.homeLocation}',
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w600,
+                              const SizedBox(height: 10),
+                              Row(
+                                children: [
+                                  const Icon(
+                                    Icons.location_on_outlined,
+                                    size: 16,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
                                   ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            Row(
-                              children: [
-                                const Icon(
-                                  Icons.star_outline,
-                                  size: 16,
-                                  color: ColorConsts.kPendingButtonColor,
-                                ),
-                                const SizedBox(width: 5),
-                                FutureBuilder(
-                                  future: photographerFUllProfile,
-                                  builder: (context, snapshot) {
-                                    reviewdata =
-                                        '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})';
+                                  const SizedBox(width: 12),
+                                  Text(
+                                    '${snapshot.data?.homeLocation}',
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                children: [
+                                  const Icon(
+                                    Icons.star_outline,
+                                    size: 16,
+                                    color: ColorConsts.kPendingButtonColor,
+                                  ),
+                                  const SizedBox(width: 5),
+                                  FutureBuilder(
+                                    future: photographerFUllProfile,
+                                    builder: (context, snapshot) {
+                                      reviewdata =
+                                          '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})';
 
-                                    if (snapshot.hasData) {
-                                      return Text(
-                                        '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
-                                        style: const TextStyle(
-                                          fontSize: 15,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      );
-                                    } else {
-                                      return const Text(
-                                        '0.0 (0 reviews)',
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          color: ColorConsts.kBodyTextColor,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      );
-                                    }
-                                  },
-                                ),
-                              ],
-                            ),
-                          ],
+                                      if (snapshot.hasData) {
+                                        return Text(
+                                          '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
+                                          style: const TextStyle(
+                                            fontSize: 15,
+                                            fontFamily: kFontFamily,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        );
+                                      } else {
+                                        return const Text(
+                                          '0.0 (0 reviews)',
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            color: ColorConsts.kBodyTextColor,
+                                            fontFamily: kFontFamily,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        );
+                                      }
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     );

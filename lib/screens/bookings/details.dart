@@ -918,16 +918,19 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                     ),
                   );
                   if (status == 201) {
-                    Navigator.push(
+                    Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
                             builder: (context) => MessageScreen(
                                   args: ScreenArguments(
-                                      title: 'Booking Request Sent',
-                                      message:
-                                          'Your booking request has been sent successfully, Photographer will Accept or Reject your request soon if he/she is available on the selected date.Note: Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-                                      button: 'Go To Photoshoots',
-                                      route: const PhotoshootScreen()),
+                                    title: 'Booking Request Sent',
+                                    message:
+                                        'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                                    message2:
+                                        'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                                    button: 'Go To Photoshoots',
+                                    route: const PhotoshootScreen(),
+                                  ),
                                 )));
                   } else {
                     EasyLoading.showError('Booking request failed');

@@ -20,6 +20,7 @@ import 'package:nyoko/screens/profile/widgets/subtitle.dart';
 import 'package:nyoko/screens/reviews/review.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:provider/provider.dart';
+import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ProfileShow extends StatefulWidget {
@@ -176,78 +177,88 @@ class _ProfileShowState extends State<ProfileShow> {
                           ),
                         ),
                         const SizedBox(width: 20),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${snapshot.data?.firstName} ${snapshot.data?.lastName}',
-                              style: const TextStyle(
-                                fontSize: 22,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 1.2,
+                        Flexible(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${snapshot.data?.firstName} ${snapshot.data?.lastName}'
+                                    .capitalize(),
+                                maxLines: 2,
+                                style: const TextStyle(
+                                  fontSize: 22,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: 1.2,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 10),
-                            Row(
-                              children: [
-                                const Icon(
-                                  Icons.location_on_outlined,
-                                  size: 16,
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                ),
-                                const SizedBox(width: 12),
-                                Text(
-                                  '${snapshot.data?.homeLocation}',
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w600,
+                              const SizedBox(height: 10),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(
+                                    Icons.location_on_outlined,
+                                    size: 16,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
                                   ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            Row(
-                              children: [
-                                const Icon(
-                                  Icons.star_outlined,
-                                  size: 16,
-                                  color: ColorConsts.kPendingButtonColor,
-                                ),
-                                const SizedBox(width: 5),
-                                FutureBuilder(
-                                  future: Provider.of<ReviewsProvider>(context,
-                                          listen: false)
-                                      .fetchReviewsCountandAvrage(
-                                          snapshot.data!.id),
-                                  builder: (context, snapshot) {
-                                    if (snapshot.hasData) {
-                                      return Text(
-                                        '${snapshot.data?[0]} (${snapshot.data?[1]})',
-                                        style: const TextStyle(
-                                          fontSize: 15,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      );
-                                    } else {
-                                      return const Text(
-                                        '0.0 (0 reviews)',
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          color: ColorConsts.kBodyTextColor,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      );
-                                    }
-                                  },
-                                ),
-                              ],
-                            ),
-                          ],
+                                  const SizedBox(width: 5),
+                                  SizedBox(
+                                    width: 180,
+                                    child: Text(
+                                      '${snapshot.data?.homeLocation}',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontFamily: kFontFamily,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                children: [
+                                  const Icon(
+                                    Icons.star_outlined,
+                                    size: 16,
+                                    color: ColorConsts.kPendingButtonColor,
+                                  ),
+                                  const SizedBox(width: 5),
+                                  FutureBuilder(
+                                    future: Provider.of<ReviewsProvider>(
+                                            context,
+                                            listen: false)
+                                        .fetchReviewsCountandAvrage(
+                                            snapshot.data!.id),
+                                    builder: (context, snapshot) {
+                                      if (snapshot.hasData) {
+                                        return Text(
+                                          '${snapshot.data?[0]} (${snapshot.data?[1]})',
+                                          style: const TextStyle(
+                                            fontSize: 15,
+                                            fontFamily: kFontFamily,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        );
+                                      } else {
+                                        return const Text(
+                                          '0.0 (0 reviews)',
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            color: ColorConsts.kBodyTextColor,
+                                            fontFamily: kFontFamily,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        );
+                                      }
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),

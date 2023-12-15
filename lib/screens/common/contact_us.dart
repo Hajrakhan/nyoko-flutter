@@ -178,6 +178,7 @@ class _ContactUsState extends State<ContactUs> {
                                                       builder: (context) =>
                                                           MessageScreen(
                                                             args: ScreenArguments(
+                                                                message2: null,
                                                                 title:
                                                                     'Thank you',
                                                                 message:

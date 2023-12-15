@@ -322,27 +322,55 @@ class _CalanderScreenState extends State<CalanderScreen> {
                 Consumer<BookingP>(
                   builder: (context, BookingP bookingP, child) {
                     List<BookingModel> bookings = bookingP.pendingBookings;
+                    bookings = bookings.where((booking) {
+                      DateTime bookingDate = DateTime(booking.startDate.year,
+                          booking.startDate.month, booking.startDate.day);
+
+                      if (booking.id == 246) {
+                        print('start date is ');
+                        print(booking.startDate);
+                        print('end date is ');
+                        print(booking.endDate);
+                        print('raange start is ');
+                        print(_rangeStart);
+                        print('raange end is ');
+                        print(_rangeStart.subtract(Duration(days: 1)));
+                        print(_rangeEnd);
+                        print(bookingDate
+                            .isAfter(_rangeStart.subtract(Duration(days: 1))));
+                        print('nbext is');
+                        print(bookingDate.isAfter(
+                                _rangeStart.subtract(Duration(days: 1))) &&
+                            bookingDate
+                                .isBefore(_rangeEnd.add(Duration(days: 1))));
+                      }
+
+                      return bookingDate.isAfter(
+                              _rangeStart.subtract(Duration(days: 1))) &&
+                          bookingDate
+                              .isBefore(_rangeEnd.add(Duration(days: 1)));
+                    }).toList();
 
                     //if current day is selected show all the bookings
-                    if (_rangeStart.day == _rangeEnd.day &&
-                        _date.day == _rangeStart.day) {
-                      bookings = bookingP.pendingBookings;
-                    } else {
-                      if (_rangeStart.day == _rangeEnd.day) {
-                        bookings = bookingP.pendingBookings
-                            .where((booking) =>
-                                booking.startDate.day == _rangeStart.day)
-                            .toList();
-                      } else if (_rangeStart.day != _rangeEnd.day) {
-                        bookings = bookingP.pendingBookings
-                            .where((booking) =>
-                                booking.startDate.day >= _rangeStart.day &&
-                                booking.startDate.day <= _rangeEnd.day)
-                            .toList();
-                      } else {
-                        bookings = [];
-                      }
-                    }
+                    // if (_rangeStart.day == _rangeEnd.day &&
+                    //     _date.day == _rangeStart.day) {
+                    //   bookings = bookingP.pendingBookings;
+                    // } else {
+                    //   if (_rangeStart.day == _rangeEnd.day) {
+                    //     bookings = bookingP.pendingBookings
+                    //         .where((booking) =>
+                    //             booking.startDate.day == _rangeStart.day)
+                    //         .toList();
+                    //   } else if (_rangeStart.day != _rangeEnd.day) {
+                    //     bookings = bookingP.pendingBookings
+                    //         .where((booking) =>
+                    //             booking.startDate.day >= _rangeStart.day &&
+                    //             booking.startDate.day <= _rangeEnd.day)
+                    //         .toList();
+                    //   } else {
+                    //     bookings = [];
+                    //   }
+                    // }
                     bookings.sort((a, b) => a.startDate.compareTo(b.startDate));
                     return Column(
                       children: [

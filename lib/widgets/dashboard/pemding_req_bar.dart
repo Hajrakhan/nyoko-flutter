@@ -12,7 +12,7 @@ Widget pendinReqBarDesktop(BuildContext context, String count) {
         children: [
           Text('($count)', style: DashboardStyles.pendingRequestsCountStyle()),
           Text(
-              ' Pending Requests'
+              ' Active Requests'
                   .split(' ')
                   .map((word) => word.isNotEmpty ? word.toUpperCase() : word)
                   .join(' '),

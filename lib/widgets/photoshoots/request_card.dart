@@ -170,13 +170,16 @@ class _RequestCardState extends State<RequestCard> {
                   width: 10,
                 ),
                 //name and location
-                Expanded(
+                Flexible(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        padding: const EdgeInsets.only(left: 4),
+                        width: 140,
+                        padding: const EdgeInsets.only(
+                          left: 4,
+                        ),
                         child: Text(
                             widget.name.isNotEmpty
                                 ? widget.name.split(' ').map((name) {
@@ -187,6 +190,8 @@ class _RequestCardState extends State<RequestCard> {
                                     }
                                   }).join('')
                                 : widget.name,
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 2,
                             style: RequestCardStyles.photographerNameStyle()),
                       ),
                       const SizedBox(

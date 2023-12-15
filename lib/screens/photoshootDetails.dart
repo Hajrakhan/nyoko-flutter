@@ -1059,9 +1059,11 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             element.booking.id == widget.booking!.id)
                         .first
                         .folder!;
-                    print(a);
+
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: UploadManagerScreen(
+                            showUploadButton:
+                                bookingStatus == 'Delivered' ? false : true,
                             folderName: deliverables
                                     .where((element) =>
                                         element.booking.id ==
@@ -1292,6 +1294,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                   PersistentNavBarNavigator.pushNewScreen(
                     context,
                     screen: UploadManagerScreen(
+                        showUploadButton: false,
                         folderName: deliverables
                                 .where((element) =>
                                     element.booking.id == widget.booking!.id)
@@ -1504,50 +1507,43 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           },
                         ),
                         const SizedBox(height: 20),
-                        Container(
-                          decoration: const BoxDecoration(
-                              color: ColorConsts.kCardsColor,
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(7))),
-                          child: Form(
-                            key: _formKey,
-                            child: TextFormField(
-                              textCapitalization: TextCapitalization.sentences,
-                              controller: _reviewController,
-                              cursorColor: ColorConsts.kHeadingsAndLogosColor,
-                              validator: Validators.reviewValidation,
-                              decoration: InputDecoration(
-                                hintText: 'Write a review',
-                                hintStyle: const TextStyle(
-                                  fontFamily: kFontFamily,
-                                  fontSize: 16,
-                                  color: ColorConsts.kBodyTextColor,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                fillColor: ColorConsts.kCardsColor,
-                                filled: true,
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: const BorderSide(
-                                    color: ColorConsts.kCardsColor,
+                        Form(
+                          key: _formKey,
+                          child: Column(
+                            children: [
+                              TextFormField(
+                                textCapitalization:
+                                    TextCapitalization.sentences,
+                                controller: _reviewController,
+                                cursorColor: ColorConsts.kHeadingsAndLogosColor,
+                                validator: Validators.reviewValidation,
+                                decoration: InputDecoration(
+                                  hintText: 'Write a review',
+                                  hintStyle: const TextStyle(
+                                    fontFamily: kFontFamily,
+                                    fontSize: 16,
+                                    color: ColorConsts.kBodyTextColor,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  fillColor: ColorConsts.kCardsColor,
+                                  filled: true,
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: const BorderSide(
+                                      color: ColorConsts.kCardsColor,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: const BorderSide(
+                                      color: ColorConsts.kCardsColor,
+                                    ),
                                   ),
                                 ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: const BorderSide(
-                                    color: ColorConsts.kCardsColor,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: const BorderSide(
-                                    color: ColorConsts.kCardsColor,
-                                  ),
-                                ),
+                                maxLines: 5,
+                                minLines: 3,
                               ),
-                              maxLines: 5,
-                              minLines: 3,
-                            ),
+                            ],
                           ),
                         ),
                         const SizedBox(height: 30),
@@ -1729,9 +1725,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     ),
                     const SizedBox(height: 20),
                     Container(
-                      decoration: const BoxDecoration(
-                          color: ColorConsts.kCardsColor,
-                          borderRadius: BorderRadius.all(Radius.circular(7))),
                       child: Form(
                         key: _formKey,
                         child: TextFormField(
@@ -1764,7 +1757,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(10),
                               borderSide: const BorderSide(
-                                color: ColorConsts.kCardsColor,
+                                color: ColorConsts.kBodyTextColor,
                               ),
                             ),
                           ),
