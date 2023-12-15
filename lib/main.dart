@@ -1,12 +1,9 @@
-import 'dart:convert';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -122,13 +119,13 @@ Future<void> main() async {
       // We recommend adjusting this value in production.
       options.tracesSampleRate = 1.0;
     },
-    appRunner: () => runApp(RestartWidget(child: MyApp())),
+    appRunner: () => runApp(const RestartWidget(child: MyApp())),
   );
 }
 
 // ignore: must_be_immutable
 class MyApp extends StatefulWidget {
-  MyApp({super.key});
+  const MyApp({super.key});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -181,7 +178,7 @@ class _MyAppState extends State<MyApp> {
                       avatar: null,
                     );
                   } else {
-                    return NotificationsScreen();
+                    return const NotificationsScreen();
                   }
                 }),
 
@@ -252,7 +249,7 @@ class _MyAppState extends State<MyApp> {
                     )),
             GoRoute(
                 path: NotificationsScreen.routeName,
-                builder: (_, __) => NotificationsScreen()),
+                builder: (_, __) => const NotificationsScreen()),
             GoRoute(
                 path: ChangeCurrency.routeName,
                 builder: (_, __) => const ChangeCurrency()),
@@ -367,9 +364,7 @@ class _MyAppState extends State<MyApp> {
         String url = notificationResponse.payload!
             .replaceFirst('https://api.nyoko.com', "");
         print(url);
-        GoRouter.of(navigatorKey.currentContext!).push(
-          url
-        );
+        GoRouter.of(navigatorKey.currentContext!).push(url);
       }
     });
     super.initState();
