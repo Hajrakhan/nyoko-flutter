@@ -32,31 +32,37 @@ Widget reviewCard(Review review) {
                 const SizedBox(
                   width: 10,
                 ),
-                Column(
-                  children: [
-                    Text(
-                      '${review.userId!.firstName} ${review.userId!.lastName}',
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w600,
-                        color: ColorConsts.kHeadingsAndLogosColor,
+                Container(
+                  width: 150,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${review.userId!.firstName} ${review.userId!.lastName}',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w600,
+                          color: ColorConsts.kHeadingsAndLogosColor,
+                        ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    Text(
-                      dateConverter(review.created!),
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w400,
-                        color: ColorConsts.darkGrey,
+                      const SizedBox(
+                        height: 5,
                       ),
-                    ),
-                  ],
+                      Text(
+                        dateConverter(review.created!),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w400,
+                          color: ColorConsts.darkGrey,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

@@ -1518,6 +1518,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                 cursorColor: ColorConsts.kHeadingsAndLogosColor,
                                 validator: Validators.reviewValidation,
                                 decoration: InputDecoration(
+                                  hintText: 'Write a review',
                                   hintStyle: const TextStyle(
                                     fontFamily: kFontFamily,
                                     fontSize: 16,
@@ -1532,17 +1533,10 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                       color: ColorConsts.kCardsColor,
                                     ),
                                   ),
-                                  errorText: "Please enter review",
-                                  errorBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(6),
-                                    borderSide: const BorderSide(
-                                      color: Colors.red,
-                                    ),
-                                  ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: const BorderSide(
-                                      color: ColorConsts.kBodyTextColor,
+                                      color: ColorConsts.kCardsColor,
                                     ),
                                   ),
                                 ),
@@ -1731,9 +1725,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     ),
                     const SizedBox(height: 20),
                     Container(
-                      decoration: const BoxDecoration(
-                          color: ColorConsts.kCardsColor,
-                          borderRadius: BorderRadius.all(Radius.circular(7))),
                       child: Form(
                         key: _formKey,
                         child: TextFormField(

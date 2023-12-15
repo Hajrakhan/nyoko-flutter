@@ -195,19 +195,24 @@ class _ProfileShowState extends State<ProfileShow> {
                               ),
                               const SizedBox(height: 10),
                               Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   const Icon(
                                     Icons.location_on_outlined,
                                     size: 16,
                                     color: ColorConsts.kHeadingsAndLogosColor,
                                   ),
-                                  const SizedBox(width: 12),
-                                  Text(
-                                    '${snapshot.data?.homeLocation}',
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      fontFamily: kFontFamily,
-                                      fontWeight: FontWeight.w600,
+                                  const SizedBox(width: 5),
+                                  SizedBox(
+                                    width: 180,
+                                    child: Text(
+                                      '${snapshot.data?.homeLocation}',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontFamily: kFontFamily,
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
                                   ),
                                 ],
