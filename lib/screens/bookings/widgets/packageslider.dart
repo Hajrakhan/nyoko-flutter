@@ -11,7 +11,7 @@ Widget packagesSlider(BuildContext context, List<BookingItem> bookingItem) {
   return CarouselSlider(
     options: CarouselOptions(
       height: 500,
-      viewportFraction: 0.9,
+      viewportFraction: 1,
       enableInfiniteScroll: false,
       animateToClosest: false,
       autoPlay: false,
@@ -72,7 +72,7 @@ Widget packageCardProfile({
   return GestureDetector(
     onTap: onPressed,
     child: Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
       decoration: const BoxDecoration(
         border: Border.fromBorderSide(
           BorderSide(
@@ -112,7 +112,7 @@ Widget packageCardProfile({
           ),
           const SizedBox(height: 10),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

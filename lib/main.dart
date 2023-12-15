@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -92,14 +94,7 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  flutterLocalNotificationsPlugin.initialize(
-    // ignore: prefer_const_constructors
-    InitializationSettings(
-      // ignore: prefer_const_constructors
-      android: AndroidInitializationSettings('app_icon'),
-      iOS: initializationSettingsDarwin,
-    ),
-  );
+
   Workmanager().initialize(
     callbackDispatcher,
   );
@@ -127,22 +122,24 @@ Future<void> main() async {
       // We recommend adjusting this value in production.
       options.tracesSampleRate = 1.0;
     },
-    appRunner: () => runApp(const RestartWidget(child: MyApp())),
+    appRunner: () => runApp(RestartWidget(child: MyApp())),
   );
 }
 
 // ignore: must_be_immutable
 class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+  MyApp({super.key});
 
   @override
   State<MyApp> createState() => _MyAppState();
 }
 
+final GlobalKey<NavigatorState> navigatorKey =
+    GlobalKey(debugLabel: "Main Navigator");
+
 class _MyAppState extends State<MyApp> {
-  final GlobalKey _mpKey = GlobalKey();
   final GoRouter routes = GoRouter(
-      navigatorKey: Get.key,
+      navigatorKey: navigatorKey,
       debugLogDiagnostics: true,
       initialLocation: '/splash',
       onException:
@@ -355,6 +352,30 @@ class _MyAppState extends State<MyApp> {
       ]);
 
   @override
+  void initState() {
+    flutterLocalNotificationsPlugin.initialize(
+        // ignore: prefer_const_constructors
+        InitializationSettings(
+          // ignore: prefer_const_constructors
+          android: AndroidInitializationSettings('app_icon'),
+          iOS: initializationSettingsDarwin,
+        ), onDidReceiveNotificationResponse:
+            (NotificationResponse notificationResponse) async {
+      print(notificationResponse);
+      if (notificationResponse.payload != null) {
+        print('wqwq');
+        String url = notificationResponse.payload!
+            .replaceFirst('https://api.nyoko.com', "");
+        print(url);
+        GoRouter.of(navigatorKey.currentContext!).push(
+          url
+        );
+      }
+    });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     EasyLoading.instance
       ..displayDuration = const Duration(milliseconds: 2000)
@@ -380,7 +401,6 @@ class _MyAppState extends State<MyApp> {
       )
       ..dismissOnTap = false;
     return MultiProvider(
-      key: _mpKey,
       providers: [
         ChangeNotifierProvider(create: (_) => Authentication()),
         ChangeNotifierProvider(create: (_) => ProfileP()),
@@ -403,6 +423,7 @@ class _MyAppState extends State<MyApp> {
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.dark,
+        key: navigatorKey,
         title: 'NYOKO',
         checkerboardRasterCacheImages: false,
         theme: ThemeData(

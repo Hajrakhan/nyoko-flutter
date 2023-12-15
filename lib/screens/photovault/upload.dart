@@ -20,8 +20,12 @@ import 'package:provider/provider.dart';
 class UploadManagerScreen extends StatefulWidget {
   final int bookingId;
   final String folderName;
+  final bool showUploadButton;
   const UploadManagerScreen(
-      {super.key, required this.bookingId, required this.folderName});
+      {super.key,
+      required this.bookingId,
+      required this.folderName,
+      required this.showUploadButton});
 
   @override
   State<UploadManagerScreen> createState() => _UploadManagerScreenState();
@@ -95,69 +99,73 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
         children: [
           Text(
               '$totalPhotos Images total,$pendingPhotos uploading, $uploaded uploaded'),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: uploadProvider.jobs.isNotEmpty
-                ? job != null
-                    ? job!.pendingFiles.length + 1
-                    : 1
-                : 1,
-            padding: const EdgeInsets.only(top: 33),
-            gridDelegate: //auto increase the main axis count
-                const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 300,
-              childAspectRatio: 1 / 1,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 20,
-            ),
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                //if the porttfolio is more then 10 do not show the add button
-                return UploadPhotosButton(
-                  context,
-                  (() => {
-                        EasyLoading.show(status: 'Adding Files to Upload'),
-                        ImagePicker()
-                            .pickMultiImage(imageQuality: 50)
-                            .then((value) async => {
-                                  //check if there is a job with the booking id
-                                  if (uploadProvider.jobs.any((element) =>
-                                      element.bookingId == widget.bookingId))
-                                    {
-                                      //add the files to the job
-                                      uploadProvider.addFilesToJob(
-                                          widget.bookingId, value),
-                                    }
-                                  else
-                                    {
-                                      //create a new job
-                                      uploadProvider
-                                          .createJob(widget.bookingId),
-                                      //add the files to the job
-                                      uploadProvider.addFilesToJob(
-                                          widget.bookingId, value)
-                                    },
+          widget.showUploadButton
+              ? GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: uploadProvider.jobs.isNotEmpty
+                      ? job != null
+                          ? job!.pendingFiles.length + 1
+                          : 1
+                      : 1,
+                  padding: const EdgeInsets.only(top: 33),
+                  gridDelegate: //auto increase the main axis count
+                      const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 300,
+                    childAspectRatio: 1 / 1,
+                    crossAxisSpacing: 20,
+                    mainAxisSpacing: 20,
+                  ),
+                  itemBuilder: (context, index) {
+                    if (index == 0) {
+                      //if the porttfolio is more then 10 do not show the add button
+                      return UploadPhotosButton(
+                        context,
+                        (() => {
+                              EasyLoading.show(
+                                  status: 'Adding Files to Upload'),
+                              ImagePicker()
+                                  .pickMultiImage(imageQuality: 50)
+                                  .then((value) async => {
+                                        //check if there is a job with the booking id
+                                        if (uploadProvider.jobs.any((element) =>
+                                            element.bookingId ==
+                                            widget.bookingId))
+                                          {
+                                            //add the files to the job
+                                            uploadProvider.addFilesToJob(
+                                                widget.bookingId, value),
+                                          }
+                                        else
+                                          {
+                                            //create a new job
+                                            uploadProvider
+                                                .createJob(widget.bookingId),
+                                            //add the files to the job
+                                            uploadProvider.addFilesToJob(
+                                                widget.bookingId, value)
+                                          },
 
-                                  await uploadProvider
-                                      .uploadFiles(widget.bookingId),
-                                }),
-                        EasyLoading.dismiss(),
-                      }),
-                );
-              }
-              return FileShowWidget(
-                  isFile: true,
-                  url: uploadProvider.jobs
-                      .firstWhere(
-                          (element) => element.bookingId == widget.bookingId)
-                      .pendingFiles[index - 1]
-                      .path,
-                  context: context,
-                  loading: true);
-              // Display the first list
-            },
-          ),
+                                        await uploadProvider
+                                            .uploadFiles(widget.bookingId),
+                                      }),
+                              EasyLoading.dismiss(),
+                            }),
+                      );
+                    }
+                    return FileShowWidget(
+                        isFile: true,
+                        url: uploadProvider.jobs
+                            .firstWhere((element) =>
+                                element.bookingId == widget.bookingId)
+                            .pendingFiles[index - 1]
+                            .path,
+                        context: context,
+                        loading: true);
+                    // Display the first list
+                  },
+                )
+              : SizedBox(),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),

@@ -178,6 +178,8 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                                 MessageScreen(
                                                                   args:
                                                                       ScreenArguments(
+                                                                    message2:
+                                                                        null,
                                                                     title:
                                                                         'Thank you',
                                                                     message:

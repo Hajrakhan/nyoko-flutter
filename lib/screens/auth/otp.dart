@@ -199,7 +199,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                                       EasyLoading.dismiss(),
                                       // RestartWidget.restartApp(
                                       //     context, const HomeScreen()),
-                                      GoRouter.of(context).push('/')
+                                      GoRouter.of(context).pushReplacement('/')
                                     }
                                   else
                                     {

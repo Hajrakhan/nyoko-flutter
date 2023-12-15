@@ -31,6 +31,7 @@ class _InfoWidgetState extends State<InfoWidget> {
 
   @override
   Widget build(BuildContext context) {
+    print('is visitbale is' + _isVisible.toString());
     if (!_isVisible) {
       return const SizedBox.shrink();
     }
@@ -54,7 +55,7 @@ class _InfoWidgetState extends State<InfoWidget> {
       child: Center(
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (widget.type == 'error')

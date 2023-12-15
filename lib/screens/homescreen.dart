@@ -9,6 +9,7 @@ import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
 import 'package:nyoko/screens/dashboard.dart';
+import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';

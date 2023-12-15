@@ -487,7 +487,7 @@ class _BookingScreenState extends State<BookingScreen> {
                                         }),
                                         if (value == 201)
                                           {
-                                            Navigator.push(
+                                            Navigator.pushReplacement(
                                                 context,
                                                 MaterialPageRoute(
                                                     builder: (context) =>
@@ -496,7 +496,9 @@ class _BookingScreenState extends State<BookingScreen> {
                                                               title:
                                                                   'Booking Request Sent',
                                                               message:
-                                                                  'Your booking request has been sent successfully, Photographer will Accept or Reject your request soon if he/she is available on the selected date.Note: Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                                                                  'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                                                              message2:
+                                                                  'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
                                                               button:
                                                                   'Go To Photoshoots',
                                                               route:
