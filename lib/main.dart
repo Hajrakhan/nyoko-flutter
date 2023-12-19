@@ -137,7 +137,7 @@ final GlobalKey<NavigatorState> navigatorKey =
 
 class _MyAppState extends State<MyApp> {
   final GoRouter routes = GoRouter(
-      navigatorKey: Get.key,
+      navigatorKey: navigatorKey,
       debugLogDiagnostics: true,
       initialLocation: '/splash',
       onException:
@@ -362,7 +362,6 @@ class _MyAppState extends State<MyApp> {
         print('wqwq');
         String url = notificationResponse.payload!
             .replaceFirst('https://api.nyoko.com', "");
-        print(url);
         GoRouter.of(navigatorKey.currentContext!).push(url);
       }
     });
@@ -417,7 +416,7 @@ class _MyAppState extends State<MyApp> {
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.dark,
-        key: navigatorKey,
+        // key: navigatorKey,
         title: 'NYOKO',
         checkerboardRasterCacheImages: false,
         theme: ThemeData(
