@@ -6,6 +6,7 @@ import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/signup.dart';
@@ -27,6 +28,7 @@ class SettingsScreen extends StatefulWidget {
   bool? isPhotographer;
 
   bool? isAbleToRequest;
+  bool notificationsOnOtherSide = false;
   SettingsScreen(
       {super.key,
       required this.isAbleToRequest,
@@ -77,8 +79,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       height: 40,
                     ),
 
-                    Consumer<ProfileP>(
-                        builder: (context, ProfileP profileP, child) {
+                    Consumer2<ProfileP, NotificationProvider>(builder: (context,
+                        ProfileP profileP,
+                        NotificationProvider notification,
+                        child) {
                       if (profileP.ableToRequest) {
                         return settingTile(
                           title: 'Become a Photographer',
@@ -105,17 +109,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       } else {
                         return settingTile(
                           title: 'Switch account',
+                          haveUpdate: notification.haveNewNotifications(),
                           icon: const Icon(
                             Icons.toggle_on_outlined,
                             color: ColorConsts.kBodyTextColor,
                           ),
                           onTap: () async {
-                            // EasyLoading.show(
-                            //     status: 'Switching account...');
-                            // Provider.of<ProfileP>(context, listen: false)
-                            //     .switchProfile();
-                            // RestartWidget.restartApp(context);
-                            // EasyLoading.dismiss();
                             GoRouter.of(context).push('/');
                             await Provider.of<ProfileP>(context, listen: false)
                                 .switchProfile()

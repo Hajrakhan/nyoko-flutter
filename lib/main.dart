@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -136,13 +137,11 @@ final GlobalKey<NavigatorState> navigatorKey =
 
 class _MyAppState extends State<MyApp> {
   final GoRouter routes = GoRouter(
-      navigatorKey: navigatorKey,
+      navigatorKey: Get.key,
       debugLogDiagnostics: true,
       initialLocation: '/splash',
       onException:
-          (BuildContext context, GoRouterState state, dynamic exception) {
-        print('Exception was thrown: $exception');
-      },
+          (BuildContext context, GoRouterState state, dynamic exception) {},
       routes: [
         GoRoute(
           path: '/',
