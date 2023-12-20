@@ -234,6 +234,7 @@ class BookingP with ChangeNotifier {
           element.bookingStatus!.name = status;
         }
       }
+      getPendingBookingsAndSet();
     }
 
     notifyListeners();

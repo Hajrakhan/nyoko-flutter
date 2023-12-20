@@ -40,8 +40,8 @@ class BookingDetailScreen extends StatefulWidget {
 }
 
 class _BookingDetailScreenState extends State<BookingDetailScreen> {
-  DateTime startDateTime = DateTime.now();
-  DateTime endDateTime = DateTime.now().add(const Duration(hours: 1));
+  DateTime startDateTime = DateTime.now().add(const Duration(hours: 1));
+  DateTime endDateTime = DateTime.now().add(const Duration(hours: 2));
   late Future<PhotographerFullProfile> photographerFUllProfile;
   var _selectedPkg;
   final TextEditingController _descriptionController = TextEditingController();
@@ -459,6 +459,8 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                     onDateRangeSelected:
                                                         (start, end) {
                                                       setState(() {
+                                                        print(startDateTime);
+
                                                         startDateTime =
                                                             DateTime(
                                                                 startDateTime
@@ -780,6 +782,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                         Form(
                           key: _formKey,
                           child: TextFormField(
+                            textInputAction: TextInputAction.done,
                             controller: _descriptionController,
                             textCapitalization: TextCapitalization.sentences,
                             maxLines: 5,

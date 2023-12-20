@@ -195,7 +195,7 @@ class _ProfileShowState extends State<ProfileShow> {
                               ),
                               const SizedBox(height: 10),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   const Icon(
                                     Icons.location_on_outlined,

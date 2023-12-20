@@ -143,16 +143,23 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                                         alignment: Alignment.center,
                                         children: [
                                           Positioned(
-                                            child: CachedNetworkImage(
-                                              imageUrl: value
-                                                  .getPortfolio![_currentIndex!]
-                                                  .file,
-                                              fit: BoxFit.fill,
-                                              height: 400,
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width *
-                                                  0.95,
+                                            child: Container(
+                                              width: 300,
+                                              height: 350,
+                                              color:
+                                                  ColorConsts.kBackgroundColor,
+                                              child: CachedNetworkImage(
+                                                imageUrl: value
+                                                    .getPortfolio![
+                                                        _currentIndex!]
+                                                    .file,
+                                                fit: BoxFit
+                                                    .contain, // Use BoxFit.contain to center and prevent stretching
+                                                width: MediaQuery.of(context)
+                                                        .size
+                                                        .width *
+                                                    0.95,
+                                              ),
                                             ),
                                           ),
                                           Positioned(
