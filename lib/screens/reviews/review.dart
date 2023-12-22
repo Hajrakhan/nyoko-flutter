@@ -91,7 +91,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                     const Padding(
                       padding:
                           EdgeInsets.symmetric(vertical: 10, horizontal: 18),
-                      child: Text("Avrage Rating",
+                      child: Text("Average Rating",
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,

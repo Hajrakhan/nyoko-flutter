@@ -10,7 +10,7 @@ class BookingP with ChangeNotifier {
   //pending bookings
   List<BookingModel> _pendingBookings = [];
   //upcoming bookings
-  final List<BookingModel> _upcomingBookings = [];
+  List<BookingModel> _upcomingBookings = [];
   //completed bookings
   List<BookingModel> _completedBookings = [];
   //cancelled bookings
@@ -249,5 +249,12 @@ class BookingP with ChangeNotifier {
   //get available dates
   Future<List<DateTime>> getAvailableDates(int phId, String date) async {
     return await Bookings().getAvailability(phId, date);
+  }
+
+  emptyBookingLists() {
+    _pendingBookings = [];
+    _cancelledBookings = [];
+    _completedBookings = [];
+    _upcomingBookings = [];
   }
 }

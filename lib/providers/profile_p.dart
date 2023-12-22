@@ -9,6 +9,7 @@ import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
+import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/notification_p.dart';
 
@@ -89,6 +90,8 @@ class ProfileP with ChangeNotifier {
     notif.emptyNotifications();
     ChatProvider chat = ChatProvider();
     chat.emptyChat();
+    BookingP bookingP = BookingP();
+    bookingP.emptyBookingLists();
     await Profile.switchProfile();
     await Auth.me();
   }

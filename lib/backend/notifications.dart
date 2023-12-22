@@ -45,9 +45,9 @@ class Notifications {
   //mark all notifications as read
   Future<bool> markNotificationAsRead(int? id) async {
     try {
-      final response = await ApiWrapper.post('/notification/read/${id}',
+      final response = await ApiWrapper.post('/notification/read/${id}/',
           isauthenticated: true);
-      if (response.statusCode == 204) {
+      if (response.statusCode == 200) {
         return true;
       } else {
         return false;
