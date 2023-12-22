@@ -24,6 +24,10 @@ class NotificationProvider with ChangeNotifier {
     }
   }
 
+  emptyNotifications() {
+    _notifications = [];
+  }
+
   //add notification
   void addNotification(NotificationModel notification) {
     _notifications.insert(0, notification);
@@ -54,6 +58,13 @@ class NotificationProvider with ChangeNotifier {
     }
 
     await Notifications().markAllAsRead();
+  }
+
+  Future<void> markNotificationAsRead(int? id) async {
+    //if there are no notifications or no unread notifications pass it
+    if (_notifications.isEmpty) return;
+
+    await Notifications().markNotificationAsRead(id);
   }
 
   //delete notifications

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/profile.dart';
@@ -8,6 +9,8 @@ import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
+import 'package:nyoko/providers/chatp.dart';
+import 'package:nyoko/providers/notification_p.dart';
 
 class ProfileP with ChangeNotifier {
   Future<ProfileModel> getProfile() async {
@@ -82,6 +85,10 @@ class ProfileP with ChangeNotifier {
 
   //switch the profile
   Future<void> switchProfile() async {
+    NotificationProvider notif = NotificationProvider();
+    notif.emptyNotifications();
+    ChatProvider chat = ChatProvider();
+    chat.emptyChat();
     await Profile.switchProfile();
     await Auth.me();
   }

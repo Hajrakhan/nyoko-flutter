@@ -13,13 +13,16 @@ Widget settingTile(
     title: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: const TextStyle(
-              color: ColorConsts.kHeadingsAndLogosColor,
-              fontSize: 18,
-              fontFamily: 'Jost',
-              fontWeight: FontWeight.w400),
+        Flexible(
+          child: Text(
+            title,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+                color: ColorConsts.kHeadingsAndLogosColor,
+                fontSize: 18,
+                fontFamily: 'Jost',
+                fontWeight: FontWeight.w400),
+          ),
         ),
         const SizedBox(
           width: 5,

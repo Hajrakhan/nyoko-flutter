@@ -5,6 +5,7 @@ import 'package:nyoko/Utils/consts/consts.dart';
 Widget headingCommon(String title) {
   return Text(
     title,
+    overflow: TextOverflow.ellipsis,
     style: const TextStyle(
       color: ColorConsts.kHeadingsAndLogosColor,
       fontSize: 25,

@@ -10,6 +10,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
+import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/profile/widgets/p_add_btn.dart';
 import 'package:nyoko/screens/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/widgets/infowidget.dart';

@@ -459,8 +459,6 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                     onDateRangeSelected:
                                                         (start, end) {
                                                       setState(() {
-                                                        print(startDateTime);
-
                                                         startDateTime =
                                                             DateTime(
                                                                 startDateTime

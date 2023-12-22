@@ -105,7 +105,7 @@ class BookingId {
         about: json["about"],
         bookingStatus: json["bookingStatus"],
         price: json["price"],
-        location: json["location"],
+        location: json["location"] == null ? '' : json["location"],
         lat: json["lat"],
         lng: json["lng"],
         status: StatusId.fromMap(json["status"]),

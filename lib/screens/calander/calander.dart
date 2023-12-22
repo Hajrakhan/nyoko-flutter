@@ -397,7 +397,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                               message: booking.about,
                               price: booking.bookingItemId?.price ?? "",
                               isPhotographer: true,
-                              status: booking.id.toString(),
+                              status: booking.bookingStatus!.name,
                               bookingItem: booking.bookingItemId,
                             ),
                           )

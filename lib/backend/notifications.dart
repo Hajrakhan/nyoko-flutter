@@ -42,6 +42,21 @@ class Notifications {
     }
   }
 
+  //mark all notifications as read
+  Future<bool> markNotificationAsRead(int? id) async {
+    try {
+      final response = await ApiWrapper.post('/notification/read/${id}',
+          isauthenticated: true);
+      if (response.statusCode == 204) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e, s) {
+      throw Exception(e);
+    }
+  }
+
   //delete notifications
   Future<bool> deleteNotifications() async {
     try {

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
+import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:provider/provider.dart';
 
@@ -32,9 +33,14 @@ class _NotificationTileState extends State<NotificationTile> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return InkWell(
       onTap: () async {
+        if (widget.notification.read == false) {
+          Provider.of<NotificationProvider>(context, listen: false)
+              .markNotificationAsRead(widget.notification.id);
+        }
         setState(() {
           widget.notification.read = true;
         });
+
         String url =
             widget.notification.url!.replaceFirst('https://api.nyoko.com', "");
         if (url.isNotEmpty) {

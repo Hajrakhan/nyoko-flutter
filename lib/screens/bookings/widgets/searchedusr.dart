@@ -218,7 +218,9 @@ class _SearchedUserState extends State<SearchedUser> {
                 children: [
                   Text(
                     //total rating and avrage rating
-                    '${widget.searched.rating}',
+                    widget.searched.rating == null
+                        ? '0.0'
+                        : '${widget.searched.rating}',
                     style: const TextStyle(
                         color: ColorConsts.kHeadingsAndLogosColor,
                         fontSize: 12,

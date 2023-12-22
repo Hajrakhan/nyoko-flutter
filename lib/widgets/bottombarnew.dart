@@ -247,7 +247,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
                   fit: BoxFit.fitWidth,
                   allowDrawingOutsideViewBox: true,
                   colorFilter: ColorFilter.mode(
-                      widget.selectedIndex == 3
+                      widget.selectedIndex == 4
                           ? ColorConsts.kHeadingsAndLogosColor
                           : ColorConsts.otherGrey,
                       BlendMode.srcATop),
@@ -258,7 +258,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
                 Text(
                   "Profile",
                   style: TextStyle(
-                    color: widget.selectedIndex == 3
+                    color: widget.selectedIndex == 4
                         ? ColorConsts.kHeadingsAndLogosColor
                         : ColorConsts.otherGrey,
                     fontSize: 12,
@@ -298,6 +298,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
     int notificationcount,
     bool notificationOnOtherSide,
   ) {
+    print(widget.selectedIndex);
     return [
       PersistentBottomNavBarItem(
         contentPadding: 0,
@@ -460,7 +461,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
                   fit: BoxFit.fitWidth,
                   allowDrawingOutsideViewBox: true,
                   colorFilter: ColorFilter.mode(
-                      widget.selectedIndex == 3
+                      widget.selectedIndex == 4
                           ? ColorConsts.kHeadingsAndLogosColor
                           : ColorConsts.otherGrey,
                       BlendMode.srcATop),
@@ -471,7 +472,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
                 Text(
                   "Profile",
                   style: TextStyle(
-                    color: widget.selectedIndex == 3
+                    color: widget.selectedIndex == 4
                         ? ColorConsts.kHeadingsAndLogosColor
                         : ColorConsts.otherGrey,
                     fontSize: 12,

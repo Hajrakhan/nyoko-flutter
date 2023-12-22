@@ -30,6 +30,7 @@ class BookingP with ChangeNotifier {
         return a.bookingStatus!.name.compareTo(b.bookingStatus!.name);
       }
     });
+    _pendingBookings.sort((a, b) => b.id!.compareTo(a.id!));
     return [..._pendingBookings];
   }
 
@@ -229,11 +230,15 @@ class BookingP with ChangeNotifier {
   Future<int> updateStatus(int bookingId, String status) async {
     var response = await Bookings().updateStatus(bookingId, status);
     if (response == 200) {
-      for (var element in _bookings) {
-        if (element.id == bookingId) {
-          element.bookingStatus!.name = status;
-        }
-      }
+      _bookings
+          .firstWhere((element) => element.id == bookingId)
+          .bookingStatus!
+          .name = status;
+      // for (var element in _bookings) {
+      //   if (element.id == bookingId) {
+      //     element.bookingStatus!.name = status;
+      //   }
+      // }
       getPendingBookingsAndSet();
     }
 
