@@ -252,9 +252,15 @@ class BookingP with ChangeNotifier {
   }
 
   emptyBookingLists() {
-    _pendingBookings = [];
+    _bookings = [];
+
     _cancelledBookings = [];
     _completedBookings = [];
     _upcomingBookings = [];
+    print('this is empty function');
+    print('booking length is ${_bookings.length}');
+    print('pending booking length is ${_pendingBookings.length}');
+
+    getPendingBookingsAndSet();
   }
 }

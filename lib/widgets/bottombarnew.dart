@@ -410,36 +410,65 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        icon: Stack(
           children: [
-            Stack(
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SvgPicture.asset(
-                  'assets/icons/inbox.svg',
-                  height: 26,
-                  fit: BoxFit.fitWidth,
-                  allowDrawingOutsideViewBox: true,
-                  colorFilter: ColorFilter.mode(
-                      widget.selectedIndex == 3
-                          ? ColorConsts.kHeadingsAndLogosColor
-                          : ColorConsts.otherGrey,
-                      BlendMode.srcATop),
+                Stack(
+                  children: [
+                    SvgPicture.asset(
+                      'assets/icons/inbox.svg',
+                      height: 26,
+                      fit: BoxFit.fitWidth,
+                      allowDrawingOutsideViewBox: true,
+                      colorFilter: ColorFilter.mode(
+                          widget.selectedIndex == 3
+                              ? ColorConsts.kHeadingsAndLogosColor
+                              : ColorConsts.otherGrey,
+                          BlendMode.srcATop),
+                    ),
+                  ],
                 ),
+                const SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  "Inbox",
+                  style: TextStyle(
+                    color: widget.selectedIndex == 3
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                )
               ],
             ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "Inbox",
-              style: TextStyle(
-                color: widget.selectedIndex == 3
-                    ? ColorConsts.kHeadingsAndLogosColor
-                    : ColorConsts.otherGrey,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
+            Positioned(
+              top: 0,
+              right: 0,
+              child: notificationcount > 0
+                  ? Container(
+                      padding: const EdgeInsets.all(1),
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      constraints: const BoxConstraints(
+                        minWidth: 12,
+                        minHeight: 12,
+                      ),
+                      child: Text(
+                        '$notificationcount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 8,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  : const SizedBox(),
             )
           ],
         ),

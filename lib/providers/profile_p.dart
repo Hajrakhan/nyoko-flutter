@@ -86,12 +86,13 @@ class ProfileP with ChangeNotifier {
 
   //switch the profile
   Future<void> switchProfile() async {
+    BookingP bookingP = BookingP();
+    bookingP.emptyBookingLists();
     NotificationProvider notif = NotificationProvider();
     notif.emptyNotifications();
     ChatProvider chat = ChatProvider();
     chat.emptyChat();
-    BookingP bookingP = BookingP();
-    bookingP.emptyBookingLists();
+
     await Profile.switchProfile();
     await Auth.me();
   }

@@ -1352,30 +1352,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                           'RATE & REVIEW THE CLIENT',
                         ),
                         const SizedBox(height: 20),
-                        RatingBar.builder(
-                          initialRating: 0,
-                          minRating: 1,
-                          direction: Axis.horizontal,
-                          allowHalfRating: true,
-                          itemCount: 5,
-                          itemSize: 30,
-                          unratedColor: const Color(0xffFF9500),
-                          itemPadding:
-                              const EdgeInsets.symmetric(horizontal: 4.0),
-                          itemBuilder: (context, index) => Icon(
-                            index < ratingSelected
-                                ? Icons
-                                    .star_rounded // Use filled star for rated items
-                                : Icons.star_border_rounded,
-                            color: const Color(0xffFF9500),
-                          ),
-                          onRatingUpdate: (rating) {
-                            setState(() {
-                              ratingSelected =
-                                  int.parse(rating.toString().split('.').first);
-                            });
-                          },
-                        ),
+                        ratingBar(),
                         const SizedBox(height: 20),
                         Form(
                           key: _formKey,
@@ -1461,6 +1438,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                     ),
                                   ),
                                 );
+                                reviewsp.refreshReviews();
                                 //clear the form
                                 _reviewController.clear();
                               } else {
@@ -1571,29 +1549,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                       'RATE & REVIEW THE CLIENT',
                     ),
                     const SizedBox(height: 20),
-                    RatingBar.builder(
-                      initialRating: 0,
-                      minRating: 1,
-                      direction: Axis.horizontal,
-                      allowHalfRating: true,
-                      itemCount: 5,
-                      itemSize: 30,
-                      unratedColor: const Color(0xffFF9500),
-                      itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
-                      itemBuilder: (context, index) => Icon(
-                        index < ratingSelected
-                            ? Icons
-                                .star_rounded // Use filled star for rated items
-                            : Icons.star_border_rounded,
-                        color: const Color(0xffFF9500),
-                      ),
-                      onRatingUpdate: (rating) {
-                        setState(() {
-                          ratingSelected =
-                              int.parse(rating.toString().split('.').first);
-                        });
-                      },
-                    ),
+                    ratingBar(),
                     const SizedBox(height: 20),
                     Container(
                       child: Form(
@@ -1731,6 +1687,28 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
       ),
     );
   }
+
+  Widget ratingBar() => RatingBar.builder(
+        initialRating: 0,
+        minRating: 1,
+        direction: Axis.horizontal,
+        allowHalfRating: true,
+        itemCount: 5,
+        itemSize: 30,
+        unratedColor: const Color(0xffFF9500),
+        itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
+        itemBuilder: (context, index) => Icon(
+          index < ratingSelected
+              ? Icons.star_rounded // Use filled star for rated items
+              : Icons.star_border_rounded,
+          color: const Color(0xffFF9500),
+        ),
+        onRatingUpdate: (rating) {
+          setState(() {
+            ratingSelected = int.parse(rating.toString().split('.').first);
+          });
+        },
+      );
 }
 
 // all caps with font size of 12 font waight must be w600 take a text kBodyTextColor tak text make a widget for small headings

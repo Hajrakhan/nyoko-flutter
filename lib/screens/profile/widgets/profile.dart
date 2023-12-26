@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/Shimmer/package_card.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -39,7 +40,11 @@ class _ProfileShowState extends State<ProfileShow> {
         child: FutureBuilder<ProfileModel>(
             future: widget.profile,
             builder: (context, snapshot) {
-              if (snapshot.hasData) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                EasyLoading.show(status: 'Loading');
+                return SizedBox();
+              } else if (snapshot.hasData) {
+                EasyLoading.dismiss();
                 Future<pkg.PhotographerFullProfile> photographerFullProfile =
                     Provider.of<SearchP>(context, listen: false)
                         .getPhotographerProfile(snapshot.data?.id ?? 0);
@@ -318,7 +323,8 @@ class _ProfileShowState extends State<ProfileShow> {
                                     builder: (context, snapshot) {
                                       if (snapshot.connectionState ==
                                           ConnectionState.waiting) {
-                                        return shimmerPackageCard(context);
+                                        return SizedBox();
+                                        // return shimmerPackageCard(context);
                                       } else if (snapshot
                                           .data!.bookingItems!.isNotEmpty) {
                                         return packagesSlider(context,
@@ -645,98 +651,100 @@ class _ProfileShowState extends State<ProfileShow> {
                 );
               } else if (snapshot.hasError) {
                 return Text("${snapshot.error}");
+              } else {
+                return SizedBox();
               }
-              return Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    shimmerbgandPP(),
-                    const SizedBox(
-                      height: 80,
-                    ),
-                    shimerName(),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    subTitle(
-                        title:
-                            'Upload your cover photo that reflectes the package'),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    headingProfile(title: 'About Me', fontSize: 20),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    shimerDiscription(100),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    headingProfile(title: 'Email', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    shimerDiscription(20),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    headingProfile(title: 'Birth Date', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    shimerDiscription(20),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    headingProfile(title: 'Languages', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    shimerDiscription(20),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    headingProfile(title: 'Gender', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    shimerDiscription(20),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    headingProfile(title: 'Home Address', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    shimerDiscription(20),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    headingProfile(title: 'Phone Number', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    shimerDiscription(20),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    headingProfile(title: 'Custom URL', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    shimerDiscription(20),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    headingProfile(title: 'Camera Model', fontSize: 18),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    shimerDiscription(20),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                  ]);
+              // return Column(
+              //     mainAxisAlignment: MainAxisAlignment.start,
+              //     crossAxisAlignment: CrossAxisAlignment.start,
+              //     children: [
+              //       shimmerbgandPP(),
+              //       const SizedBox(
+              //         height: 80,
+              //       ),
+              //       shimerName(),
+              //       const SizedBox(
+              //         height: 10,
+              //       ),
+              //       subTitle(
+              //           title:
+              //               'Upload your cover photo that reflectes the package'),
+              //       const SizedBox(
+              //         height: 20,
+              //       ),
+              //       headingProfile(title: 'About Me', fontSize: 20),
+              //       const SizedBox(
+              //         height: 10,
+              //       ),
+              //       shimerDiscription(100),
+              //       const SizedBox(
+              //         height: 20,
+              //       ),
+              //       headingProfile(title: 'Email', fontSize: 18),
+              //       const SizedBox(
+              //         height: 10,
+              //       ),
+              //       shimerDiscription(20),
+              //       const SizedBox(
+              //         height: 20,
+              //       ),
+              //       headingProfile(title: 'Birth Date', fontSize: 18),
+              //       const SizedBox(
+              //         height: 10,
+              //       ),
+              //       shimerDiscription(20),
+              //       const SizedBox(
+              //         height: 20,
+              //       ),
+              //       headingProfile(title: 'Languages', fontSize: 18),
+              //       const SizedBox(
+              //         height: 10,
+              //       ),
+              //       shimerDiscription(20),
+              //       const SizedBox(
+              //         height: 20,
+              //       ),
+              //       headingProfile(title: 'Gender', fontSize: 18),
+              //       const SizedBox(
+              //         height: 10,
+              //       ),
+              //       shimerDiscription(20),
+              //       const SizedBox(
+              //         height: 20,
+              //       ),
+              //       headingProfile(title: 'Home Address', fontSize: 18),
+              //       const SizedBox(
+              //         height: 10,
+              //       ),
+              //       shimerDiscription(20),
+              //       const SizedBox(
+              //         height: 20,
+              //       ),
+              //       headingProfile(title: 'Phone Number', fontSize: 18),
+              //       const SizedBox(
+              //         height: 10,
+              //       ),
+              //       shimerDiscription(20),
+              //       const SizedBox(
+              //         height: 20,
+              //       ),
+              //       headingProfile(title: 'Custom URL', fontSize: 18),
+              //       const SizedBox(
+              //         height: 10,
+              //       ),
+              //       shimerDiscription(20),
+              //       const SizedBox(
+              //         height: 20,
+              //       ),
+              //       headingProfile(title: 'Camera Model', fontSize: 18),
+              //       const SizedBox(
+              //         height: 10,
+              //       ),
+              //       shimerDiscription(20),
+              //       const SizedBox(
+              //         height: 20,
+              //       ),
+              //     ]);
             }));
   }
 }

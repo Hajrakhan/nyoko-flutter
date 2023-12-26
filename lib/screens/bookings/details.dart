@@ -305,23 +305,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                       initialEntryMode:
                                           DatePickerEntryMode.calendar,
                                       builder: (context, child) {
-                                        return Theme(
-                                          data: Theme.of(context).copyWith(
-                                            colorScheme:
-                                                const ColorScheme.light(
-                                              onSurface: ColorConsts
-                                                  .kBodyTextColor, // body text color
-                                            ),
-                                            textButtonTheme:
-                                                TextButtonThemeData(
-                                              style: TextButton.styleFrom(
-                                                foregroundColor: Colors
-                                                    .blue, // button text color
-                                              ),
-                                            ),
-                                          ),
-                                          child: child!,
-                                        );
+                                        return child!;
                                       }
 
                                       //avoid selecting past dates
