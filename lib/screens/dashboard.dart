@@ -35,6 +35,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   int currentIndex = 0;
   @override
   void initState() {
+    Provider.of<BookingP>(context, listen: false).getBookingsBe();
+
     super.initState();
     Provider.of<Authentication>(context, listen: false)
         .verifyToken()
