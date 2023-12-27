@@ -8,10 +8,26 @@ import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
+import 'package:nyoko/providers/profile_p.dart';
 
 class NotificationProvider with ChangeNotifier {
   List<NotificationModel> _notifications = [];
-  List<NotificationModel> get notifications => _notifications;
+  List<NotificationModel> get notifications {
+    if (ProfileP().isPhotographer()) {
+      return _notifications
+          .where((notification) => notification.forRole == 'photographer')
+          .toList();
+    } else {
+      return _notifications
+          .where((notification) => notification.forRole == 'user')
+          .toList();
+    }
+  }
+
+  emptyNotifications() {
+    _notifications = [];
+  }
+
   //add notification
   void addNotification(NotificationModel notification) {
     _notifications.insert(0, notification);
@@ -42,6 +58,13 @@ class NotificationProvider with ChangeNotifier {
     }
 
     await Notifications().markAllAsRead();
+  }
+
+  Future<void> markNotificationAsRead(int? id) async {
+    //if there are no notifications or no unread notifications pass it
+    if (_notifications.isEmpty) return;
+
+    await Notifications().markNotificationAsRead(id);
   }
 
   //delete notifications
@@ -101,5 +124,18 @@ class NotificationProvider with ChangeNotifier {
       notifyListeners();
       //show notification
     });
+  }
+
+  //function to check if other side of account have new notifications
+  // if i am user check if photographer have new notifications
+  // if i am photographer check if user have new notifications
+  bool haveNewNotifications() {
+    if (ProfileP().isPhotographer()) {
+      return _notifications
+          .any((element) => element.forRole == 'user' && element.read == false);
+    } else {
+      return _notifications.any((element) =>
+          element.forRole == 'photographer' && element.read == false);
+    }
   }
 }

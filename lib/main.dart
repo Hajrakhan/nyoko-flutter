@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -122,13 +120,13 @@ Future<void> main() async {
       // We recommend adjusting this value in production.
       options.tracesSampleRate = 1.0;
     },
-    appRunner: () => runApp(RestartWidget(child: MyApp())),
+    appRunner: () => runApp(const RestartWidget(child: MyApp())),
   );
 }
 
 // ignore: must_be_immutable
 class MyApp extends StatefulWidget {
-  MyApp({super.key});
+  const MyApp({super.key});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -143,9 +141,7 @@ class _MyAppState extends State<MyApp> {
       debugLogDiagnostics: true,
       initialLocation: '/splash',
       onException:
-          (BuildContext context, GoRouterState state, dynamic exception) {
-        print('Exception was thrown: $exception');
-      },
+          (BuildContext context, GoRouterState state, dynamic exception) {},
       routes: [
         GoRoute(
           path: '/',
@@ -181,7 +177,7 @@ class _MyAppState extends State<MyApp> {
                       avatar: null,
                     );
                   } else {
-                    return NotificationsScreen();
+                    return const NotificationsScreen();
                   }
                 }),
 
@@ -252,7 +248,7 @@ class _MyAppState extends State<MyApp> {
                     )),
             GoRoute(
                 path: NotificationsScreen.routeName,
-                builder: (_, __) => NotificationsScreen()),
+                builder: (_, __) => const NotificationsScreen()),
             GoRoute(
                 path: ChangeCurrency.routeName,
                 builder: (_, __) => const ChangeCurrency()),
@@ -366,10 +362,7 @@ class _MyAppState extends State<MyApp> {
         print('wqwq');
         String url = notificationResponse.payload!
             .replaceFirst('https://api.nyoko.com', "");
-        print(url);
-        GoRouter.of(navigatorKey.currentContext!).push(
-          url
-        );
+        GoRouter.of(navigatorKey.currentContext!).push(url);
       }
     });
     super.initState();
@@ -423,7 +416,7 @@ class _MyAppState extends State<MyApp> {
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.dark,
-        key: navigatorKey,
+        // key: navigatorKey,
         title: 'NYOKO',
         checkerboardRasterCacheImages: false,
         theme: ThemeData(

@@ -138,4 +138,8 @@ class ChatProvider with ChangeNotifier {
       rethrow;
     }
   }
+
+  emptyChat() {
+    _chats = [];
+  }
 }

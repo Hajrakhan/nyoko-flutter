@@ -99,16 +99,19 @@ class _SearchedUserState extends State<SearchedUser> {
                         right: 10,
                         child: IconButton(
                             onPressed: () {
+                              print('is oressed');
                               Provider.of<UserP>(context, listen: false)
                                   .saveUserData(
                                       widget.searched.photographer!.id ?? 0)
                                   .then((value) => {
-                                        if (value == 200)
+                                        if (value == 201)
                                           {
                                             setState(() {
                                               widget.searched.isBookmarked =
                                                   !widget
                                                       .searched.isBookmarked!;
+                                              print(
+                                                  widget.searched.isBookmarked);
                                             })
                                           }
                                       });
@@ -215,7 +218,9 @@ class _SearchedUserState extends State<SearchedUser> {
                 children: [
                   Text(
                     //total rating and avrage rating
-                    '${widget.searched.rating}',
+                    widget.searched.rating == null
+                        ? '0.0'
+                        : '${widget.searched.rating}',
                     style: const TextStyle(
                         color: ColorConsts.kHeadingsAndLogosColor,
                         fontSize: 12,

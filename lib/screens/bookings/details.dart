@@ -40,8 +40,8 @@ class BookingDetailScreen extends StatefulWidget {
 }
 
 class _BookingDetailScreenState extends State<BookingDetailScreen> {
-  DateTime startDateTime = DateTime.now();
-  DateTime endDateTime = DateTime.now().add(const Duration(hours: 1));
+  DateTime startDateTime = DateTime.now().add(const Duration(hours: 1));
+  DateTime endDateTime = DateTime.now().add(const Duration(hours: 2));
   late Future<PhotographerFullProfile> photographerFUllProfile;
   var _selectedPkg;
   final TextEditingController _descriptionController = TextEditingController();
@@ -305,23 +305,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                       initialEntryMode:
                                           DatePickerEntryMode.calendar,
                                       builder: (context, child) {
-                                        return Theme(
-                                          data: Theme.of(context).copyWith(
-                                            colorScheme:
-                                                const ColorScheme.light(
-                                              onSurface: ColorConsts
-                                                  .kBodyTextColor, // body text color
-                                            ),
-                                            textButtonTheme:
-                                                TextButtonThemeData(
-                                              style: TextButton.styleFrom(
-                                                foregroundColor: Colors
-                                                    .blue, // button text color
-                                              ),
-                                            ),
-                                          ),
-                                          child: child!,
-                                        );
+                                        return child!;
                                       }
 
                                       //avoid selecting past dates
@@ -780,6 +764,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                         Form(
                           key: _formKey,
                           child: TextFormField(
+                            textInputAction: TextInputAction.done,
                             controller: _descriptionController,
                             textCapitalization: TextCapitalization.sentences,
                             maxLines: 5,

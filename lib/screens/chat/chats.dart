@@ -42,6 +42,7 @@ class NotificationsScreen extends StatelessWidget {
 
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
+
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.only(
@@ -59,34 +60,32 @@ class NotificationsScreen extends StatelessWidget {
                 tabs: [
                   Consumer<ChatProvider>(
                     builder: (context, ChatProvider notif, child) {
+                      int unreadMessages = 0;
+                      if (notif.chats.isNotEmpty) {
+                        if (isPhotographer) {
+                          unreadMessages = notif.chats
+                              .map((e) => e.message?.seen == false &&
+                                      e.message?.userId!.id !=
+                                          e.chat?.photographerId!.id
+                                  ? 1
+                                  : 0)
+                              .reduce((value, element) => value + element);
+                        } else {
+                          unreadMessages = notif.chats
+                              .map((e) => e.message?.seen == false &&
+                                      e.message?.userId!.id !=
+                                          e.chat?.userId!.id
+                                  ? 1
+                                  : 0)
+                              .reduce((value, element) => value + element);
+                        }
+                      }
                       return SizedBox(
                         width: tabWidth[0],
                         child: getTab(
                           'Messages',
-                          notif.chats.isNotEmpty
-                              ? isPhotographer
-                                  ? notif.chats
-                                          .map((e) => e.message?.seen ==
-                                                      false &&
-                                                  e.message?.userId!.id !=
-                                                      e.chat?.photographerId!.id
-                                              ? 1
-                                              : 0)
-                                          .reduce((value, element) =>
-                                              value + element) >
-                                      0
-                                  : notif.chats
-                                          .map((e) =>
-                                              e.message?.seen == false &&
-                                                      e.message?.userId!.id !=
-                                                          e.chat?.userId!.id
-                                                  ? 1
-                                                  : 0)
-                                          .reduce((value, element) =>
-                                              value + element) >
-                                      0
-                              : false,
-                          '${notif.chats.isNotEmpty ? notif.chats.map((e) => e.message?.seen == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
+                          notif.chats.isNotEmpty ? unreadMessages > 0 : false,
+                          '$unreadMessages',
                         ),
                       );
                     },

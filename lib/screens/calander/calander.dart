@@ -147,7 +147,8 @@ class _CalanderScreenState extends State<CalanderScreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       selectedDecoration: BoxDecoration(
-                        color: ColorConsts.kHeadingsAndLogosColor,
+                        // color: ColorConsts.kHeadingsAndLogosColor,
+                        color: ColorConsts.kAcceptButtonColor,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       weekendTextStyle: const TextStyle(
@@ -325,52 +326,17 @@ class _CalanderScreenState extends State<CalanderScreen> {
                     bookings = bookings.where((booking) {
                       DateTime bookingDate = DateTime(booking.startDate.year,
                           booking.startDate.month, booking.startDate.day);
-
-                      if (booking.id == 246) {
-                        print('start date is ');
-                        print(booking.startDate);
-                        print('end date is ');
-                        print(booking.endDate);
-                        print('raange start is ');
-                        print(_rangeStart);
-                        print('raange end is ');
-                        print(_rangeStart.subtract(Duration(days: 1)));
-                        print(_rangeEnd);
-                        print(bookingDate
-                            .isAfter(_rangeStart.subtract(Duration(days: 1))));
-                        print('nbext is');
-                        print(bookingDate.isAfter(
-                                _rangeStart.subtract(Duration(days: 1))) &&
-                            bookingDate
-                                .isBefore(_rangeEnd.add(Duration(days: 1))));
-                      }
+                      DateTime rangeStartedNew = DateTime(
+                          _rangeStart.year, _rangeStart.month, _rangeStart.day);
+                      DateTime rangeEndNew = DateTime(
+                          _rangeEnd.year, _rangeEnd.month, _rangeEnd.day);
 
                       return bookingDate.isAfter(
-                              _rangeStart.subtract(Duration(days: 1))) &&
+                              rangeStartedNew.subtract(Duration(days: 1))) &&
                           bookingDate
-                              .isBefore(_rangeEnd.add(Duration(days: 1)));
+                              .isBefore(rangeEndNew.add(Duration(days: 1)));
                     }).toList();
 
-                    //if current day is selected show all the bookings
-                    // if (_rangeStart.day == _rangeEnd.day &&
-                    //     _date.day == _rangeStart.day) {
-                    //   bookings = bookingP.pendingBookings;
-                    // } else {
-                    //   if (_rangeStart.day == _rangeEnd.day) {
-                    //     bookings = bookingP.pendingBookings
-                    //         .where((booking) =>
-                    //             booking.startDate.day == _rangeStart.day)
-                    //         .toList();
-                    //   } else if (_rangeStart.day != _rangeEnd.day) {
-                    //     bookings = bookingP.pendingBookings
-                    //         .where((booking) =>
-                    //             booking.startDate.day >= _rangeStart.day &&
-                    //             booking.startDate.day <= _rangeEnd.day)
-                    //         .toList();
-                    //   } else {
-                    //     bookings = [];
-                    //   }
-                    // }
                     bookings.sort((a, b) => a.startDate.compareTo(b.startDate));
                     return Column(
                       children: [
@@ -431,7 +397,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                               message: booking.about,
                               price: booking.bookingItemId?.price ?? "",
                               isPhotographer: true,
-                              status: booking.bookingStatus?.name,
+                              status: booking.bookingStatus!.name,
                               bookingItem: booking.bookingItemId,
                             ),
                           )

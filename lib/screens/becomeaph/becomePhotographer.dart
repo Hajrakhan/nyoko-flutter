@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -91,7 +92,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   Stack(
                     children: [
                       Container(
-
                         height: 250,
                         width: double.infinity,
                         decoration: BoxDecoration(
@@ -178,7 +178,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-
                                 const SizedBox(height: 27),
                                 const Center(
                                   child: Text(
@@ -194,12 +193,10 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                   ),
                                 ),
                                 const SizedBox(height: 27),
-
                                 if (policeClearance != '')
                                   Stack(
                                     children: [
                                       Container(
-
                                         height: 250,
                                         width: double.infinity,
                                         decoration: BoxDecoration(
@@ -246,7 +243,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                   ),
                                 if (policeClearance == '')
                                   Container(
-
                                     height: 250,
                                     width: double.infinity,
                                     decoration: BoxDecoration(
@@ -283,7 +279,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                     ),
                                   ),
                                 const SizedBox(height: 48),
-
                                 buttonCustom(
                                   title: policeClearance == ''
                                       ? 'Add Certificate'
@@ -306,7 +301,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                       });
                                     }
                                   },
-
                                 ),
                                 SizedBox(
                                   height: 30,
@@ -435,6 +429,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                           }
                         });
                       } else {
+                        EasyLoading.show(status: 'Submitting');
                         int status =
                             await Provider.of<ProfileP>(context, listen: false)
                                 .becomePhotographer(
@@ -498,8 +493,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       title: 'Done',
                       onPressed: () async {
                         //pop two screens
-                        Navigator.pop(context);
-                        Navigator.pop(context);
+                        GoRouter.of(context).push('/bottombarnew');
                       },
                     ),
                     SizedBox(

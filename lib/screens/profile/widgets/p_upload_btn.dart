@@ -6,16 +6,15 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 
 Widget UploadPhotosButton(BuildContext context, Function() onPressedbtn) {
-  return Container(
-    // height: 200,
-    width: double.infinity,
-    child: DottedBorder(
-      color: ColorConsts.other,
-      radius: const Radius.circular(AlignmentConstants.borderRadius),
-      strokeWidth: 1,
-      dashPattern: [3, 5],
-      child: GestureDetector(
-        onTap: onPressedbtn,
+  return GestureDetector(
+    onTap: onPressedbtn,
+    child: SizedBox(
+      width: double.infinity,
+      child: DottedBorder(
+        color: ColorConsts.other,
+        radius: const Radius.circular(AlignmentConstants.borderRadius),
+        strokeWidth: 1,
+        dashPattern: [3, 5],
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,

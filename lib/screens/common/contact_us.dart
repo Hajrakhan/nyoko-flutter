@@ -157,7 +157,8 @@ class _ContactUsState extends State<ContactUs> {
                                           'Please fill out all required fields';
                                     });
                                   }
-                                  if (_formKey.currentState!.validate()) {
+                                  // if (_formKey.currentState!.validate()) {
+                                  else {
                                     EasyLoading.show(status: 'Submitting...');
                                     ContactUsModel contactUsModel =
                                         ContactUsModel(
@@ -191,7 +192,8 @@ class _ContactUsState extends State<ContactUs> {
                                   }
                                 }),
                       ],
-                    )
+                    ),
+                    SizedBox(height: 20),
                   ],
                 ),
               ),

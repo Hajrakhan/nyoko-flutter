@@ -33,7 +33,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
       const HomeScreen(),
       const PhotoshootScreen(),
       const ExploreScreen(),
-      NotificationsScreen(),
+      const NotificationsScreen(),
       SettingsScreen(
           isPhotographer:
               Provider.of<ProfileP>(context).isVerifiedPhotographer(),
@@ -47,7 +47,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
       const DashboardScreen(),
       const PhotoshootScreen(),
       const CalanderScreen(),
-      NotificationsScreen(),
+      const NotificationsScreen(),
       SettingsScreen(
           isPhotographer:
               Provider.of<ProfileP>(context).isVerifiedPhotographer(),
@@ -56,7 +56,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
     ];
   }
 
-  List<PersistentBottomNavBarItem> _navBarsItems(int notificationcount) {
+  List<PersistentBottomNavBarItem> _navBarsItems(
+      int notificationcount, bool notificationOnOtherSide) {
     return [
       PersistentBottomNavBarItem(
         contentPadding: 0,
@@ -101,18 +102,16 @@ class _BottomBarNewState extends State<BottomBarNew> {
         icon: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              child: SvgPicture.asset(
-                'assets/icons/photoshoot.svg',
-                height: 26,
-                fit: BoxFit.fitWidth,
-                allowDrawingOutsideViewBox: true,
-                colorFilter: ColorFilter.mode(
-                    widget.selectedIndex == 1
-                        ? ColorConsts.kHeadingsAndLogosColor
-                        : ColorConsts.otherGrey,
-                    BlendMode.srcATop),
-              ),
+            SvgPicture.asset(
+              'assets/icons/photoshoot.svg',
+              height: 26,
+              fit: BoxFit.fitWidth,
+              allowDrawingOutsideViewBox: true,
+              colorFilter: ColorFilter.mode(
+                  widget.selectedIndex == 1
+                      ? ColorConsts.kHeadingsAndLogosColor
+                      : ColorConsts.otherGrey,
+                  BlendMode.srcATop),
             ),
             const SizedBox(
               height: 5,
@@ -237,32 +236,53 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        icon: Stack(
           children: [
-            SvgPicture.asset(
-              'assets/icons/profile.svg',
-              height: 26,
-              fit: BoxFit.fitWidth,
-              allowDrawingOutsideViewBox: true,
-              colorFilter: ColorFilter.mode(
-                  widget.selectedIndex == 4
-                      ? ColorConsts.kHeadingsAndLogosColor
-                      : ColorConsts.otherGrey,
-                  BlendMode.srcATop),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  'assets/icons/profile.svg',
+                  height: 26,
+                  fit: BoxFit.fitWidth,
+                  allowDrawingOutsideViewBox: true,
+                  colorFilter: ColorFilter.mode(
+                      widget.selectedIndex == 4
+                          ? ColorConsts.kHeadingsAndLogosColor
+                          : ColorConsts.otherGrey,
+                      BlendMode.srcATop),
+                ),
+                const SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  "Profile",
+                  style: TextStyle(
+                    color: widget.selectedIndex == 4
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                )
+              ],
             ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "Profile",
-              style: TextStyle(
-                color: widget.selectedIndex == 4
-                    ? ColorConsts.kHeadingsAndLogosColor
-                    : ColorConsts.otherGrey,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
+            Positioned(
+              top: 0,
+              right: 0,
+              child: notificationOnOtherSide
+                  ? Container(
+                      padding: const EdgeInsets.all(1),
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      constraints: const BoxConstraints(
+                        minWidth: 12,
+                        minHeight: 12,
+                      ),
+                    )
+                  : const SizedBox(),
             )
           ],
         ),
@@ -275,7 +295,10 @@ class _BottomBarNewState extends State<BottomBarNew> {
   }
 
   List<PersistentBottomNavBarItem> _navBarsItemsPhotographer(
-      int notificationcount) {
+    int notificationcount,
+    bool notificationOnOtherSide,
+  ) {
+    print(widget.selectedIndex);
     return [
       PersistentBottomNavBarItem(
         contentPadding: 0,
@@ -387,36 +410,65 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        icon: Stack(
           children: [
-            Stack(
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SvgPicture.asset(
-                  'assets/icons/inbox.svg',
-                  height: 26,
-                  fit: BoxFit.fitWidth,
-                  allowDrawingOutsideViewBox: true,
-                  colorFilter: ColorFilter.mode(
-                      widget.selectedIndex == 3
-                          ? ColorConsts.kHeadingsAndLogosColor
-                          : ColorConsts.otherGrey,
-                      BlendMode.srcATop),
+                Stack(
+                  children: [
+                    SvgPicture.asset(
+                      'assets/icons/inbox.svg',
+                      height: 26,
+                      fit: BoxFit.fitWidth,
+                      allowDrawingOutsideViewBox: true,
+                      colorFilter: ColorFilter.mode(
+                          widget.selectedIndex == 3
+                              ? ColorConsts.kHeadingsAndLogosColor
+                              : ColorConsts.otherGrey,
+                          BlendMode.srcATop),
+                    ),
+                  ],
                 ),
+                const SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  "Inbox",
+                  style: TextStyle(
+                    color: widget.selectedIndex == 3
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                )
               ],
             ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "Inbox",
-              style: TextStyle(
-                color: widget.selectedIndex == 3
-                    ? ColorConsts.kHeadingsAndLogosColor
-                    : ColorConsts.otherGrey,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
+            Positioned(
+              top: 0,
+              right: 0,
+              child: notificationcount > 0
+                  ? Container(
+                      padding: const EdgeInsets.all(1),
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      constraints: const BoxConstraints(
+                        minWidth: 12,
+                        minHeight: 12,
+                      ),
+                      child: Text(
+                        '$notificationcount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 8,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  : const SizedBox(),
             )
           ],
         ),
@@ -427,32 +479,53 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
       PersistentBottomNavBarItem(
         contentPadding: 0,
-        icon: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        icon: Stack(
           children: [
-            SvgPicture.asset(
-              'assets/icons/profile.svg',
-              height: 26,
-              fit: BoxFit.fitWidth,
-              allowDrawingOutsideViewBox: true,
-              colorFilter: ColorFilter.mode(
-                  widget.selectedIndex == 4
-                      ? ColorConsts.kHeadingsAndLogosColor
-                      : ColorConsts.otherGrey,
-                  BlendMode.srcATop),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  'assets/icons/profile.svg',
+                  height: 26,
+                  fit: BoxFit.fitWidth,
+                  allowDrawingOutsideViewBox: true,
+                  colorFilter: ColorFilter.mode(
+                      widget.selectedIndex == 4
+                          ? ColorConsts.kHeadingsAndLogosColor
+                          : ColorConsts.otherGrey,
+                      BlendMode.srcATop),
+                ),
+                const SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  "Profile",
+                  style: TextStyle(
+                    color: widget.selectedIndex == 4
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                )
+              ],
             ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "Profile",
-              style: TextStyle(
-                  color: widget.selectedIndex == 4
-                      ? ColorConsts.kHeadingsAndLogosColor
-                      : ColorConsts.otherGrey,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  fontFamily: 'Lato'),
+            Positioned(
+              top: 0,
+              right: 0,
+              child: notificationOnOtherSide
+                  ? Container(
+                      padding: const EdgeInsets.all(1),
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      constraints: const BoxConstraints(
+                        minWidth: 12,
+                        minHeight: 12,
+                      ),
+                    )
+                  : const SizedBox(),
             )
           ],
         ),
@@ -502,6 +575,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
         .where((element) => element.read == false)
         .toList()
         .length;
+    bool notificationOnOtherSide =
+        Provider.of<NotificationProvider>(context).haveNewNotifications();
     return Scaffold(
       restorationId: 'bottombarnew',
       body: PersistentTabView(
@@ -522,10 +597,11 @@ class _BottomBarNewState extends State<BottomBarNew> {
                 ? _buildScreens()
                 : _buildScreens(),
         items: isPhotographer
-            ? _navBarsItemsPhotographer(notificationcount)
+            ? _navBarsItemsPhotographer(
+                notificationcount, notificationOnOtherSide)
             : isloggedIn
-                ? _navBarsItems(notificationcount)
-                : _navBarsItems(notificationcount),
+                ? _navBarsItems(notificationcount, notificationOnOtherSide)
+                : _navBarsItems(notificationcount, notificationOnOtherSide),
         confineInSafeArea: true,
         backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
         handleAndroidBackButtonPress: true,
