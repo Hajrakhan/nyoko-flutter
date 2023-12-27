@@ -1,6 +1,7 @@
 import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
@@ -51,6 +52,12 @@ class _NotificationTileState extends State<NotificationTile> {
           } else {
             context.push(url, extra: {"source": 'app'});
           }
+        }
+        if (widget.notification.type == 'approval_request_approved') {
+          //refresh users
+          LocalStorage storage = LocalStorage('nyoko');
+          storage.deleteItem('data_verified');
+          storage.setItem('data_verified', true);
         }
       },
       child: Container(

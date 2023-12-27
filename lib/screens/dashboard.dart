@@ -136,9 +136,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           date:
                               '${pendingRequests[index - 1].startDate.year}-${pendingRequests[index - 1].startDate.month}-${pendingRequests[index - 1].startDate.day}',
                           message: pendingRequests[index - 1].about,
-                          price:
-                              pendingRequests[index - 1].price ??
-                                  "",
+                          price: pendingRequests[index - 1].price ?? "",
                           isPhotographer: isPhotographer,
                           status:
                               pendingRequests[index - 1].bookingStatus?.name,
@@ -190,8 +188,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     screen: const ChecklistScreen(),
                                     withNavBar: true);
                                 setState(() {});
-
-                                print('he');
                               }
                             },
                             child: Column(
