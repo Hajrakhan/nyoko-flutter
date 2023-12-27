@@ -10,6 +10,7 @@ import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ChangeCurrency extends StatefulWidget {
   static const routeName = 'change_currency';
@@ -129,9 +130,24 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                                 },
                                 items: dropdownItems);
                           }
-                          return const Center(
-                            child: CircularProgressIndicator(),
-                          );
+                          return Shimmer.fromColors(
+                              direction: ShimmerDirection.ltr,
+                              baseColor: Colors.black38,
+                              highlightColor: Colors.white38,
+                              child: Container(
+                                  decoration: BoxDecoration(
+                                    color: ColorConsts.kCardsColor,
+                                    borderRadius: const BorderRadius.all(
+                                      Radius.circular(6),
+                                    ),
+                                    border: Border.all(
+                                      color: ColorConsts.kCardsColor,
+                                      width: 0,
+                                    ),
+                                  ),
+                                  height: 50,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.8));
                         },
                       );
                     },
