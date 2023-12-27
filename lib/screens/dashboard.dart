@@ -137,7 +137,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               '${pendingRequests[index - 1].startDate.year}-${pendingRequests[index - 1].startDate.month}-${pendingRequests[index - 1].startDate.day}',
                           message: pendingRequests[index - 1].about,
                           price:
-                              pendingRequests[index - 1].bookingItemId?.price ??
+                              pendingRequests[index - 1].price ??
                                   "",
                           isPhotographer: isPhotographer,
                           status:

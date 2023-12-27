@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';

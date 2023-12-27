@@ -7,7 +7,7 @@ import 'package:nyoko/models/transection.dart';
 class TransactionsBe {
   static Future<TopTenModel> getTopTen() async {
     try {
-      final response = await ApiWrapper.get('/payment/topten/');
+      final response = await ApiWrapper.get('/payment/topten/',isauthenticated: true);
       var data = json.decode(utf8.decode(response.bodyBytes));
       return TopTenModel.fromMap(data as Map<String, dynamic>);
     } catch (e) {
