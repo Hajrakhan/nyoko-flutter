@@ -26,6 +26,7 @@ class NotificationProvider with ChangeNotifier {
 
   emptyNotifications() {
     _notifications = [];
+    notifyListeners();
   }
 
   //add notification
