@@ -915,7 +915,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                       message2:
                                           'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
                                       button: 'Go To Photoshoots',
-                                      route: BottomBarNew(selectedIndex: 1)),
+                                      route: PhotoshootScreen()),
                                 )));
                   } else {
                     EasyLoading.showError('Booking request failed');
