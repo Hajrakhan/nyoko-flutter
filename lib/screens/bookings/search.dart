@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searcheduserhr.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
@@ -209,8 +208,42 @@ class _SearcedScreenState extends State<SearcedScreen> {
                             ],
                           ));
                     } else if (searchP.searched.isEmpty) {
-                      return const Center(
-                        child: Text('No Photographers found'),
+                      return Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          //showimg photographers in Qatar
+                          const Text(
+                            'OTHER PHOTOGRAPHERS',
+                            style: TextStyle(
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600),
+                          ),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: searchP.inyourAO.length,
+                              itemBuilder: (context, index) {
+                                if (listview) {
+                                  return SearchedUserHorizontal(
+                                    searched: searchP.inyourAO[index],
+                                    selectedsDate: start!,
+                                    selectedeDate: end!,
+                                    location: widget.search,
+                                  );
+                                }
+                                return SearchedUser(
+                                  searched: searchP.inyourAO[index],
+                                  selectedsDate: start!,
+                                  selectedeDate: end!,
+                                  location: widget.search,
+                                );
+                              }),
+                        ],
                       );
                     } else {
                       return ListView.builder(
