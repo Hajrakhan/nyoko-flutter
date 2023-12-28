@@ -220,7 +220,8 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                   }
                                 }),
                       ],
-                    )
+                    ),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),

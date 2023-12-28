@@ -9,7 +9,7 @@ class ChatProvider with ChangeNotifier {
   List<ChatModel> _chats = [];
   List<Message> _messages = [];
   bool chatIsLoading = false;
-  List<ChatModel> get chats {
+  List<ChatModel> chats() {
     //sort chats by last message
     _chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
     return [..._chats];
@@ -55,6 +55,7 @@ class ChatProvider with ChangeNotifier {
             if (_chats != value) _chats = value,
           });
       _chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
+
       notifyListeners();
     } catch (e) {
       rethrow;
@@ -100,7 +101,7 @@ class ChatProvider with ChangeNotifier {
     try {
       _messages = messages;
       await chatController.markChatAsRead(id);
-      chats[_chats.indexWhere((element) => element.chat!.id == id)]
+      chats()[_chats.indexWhere((element) => element.chat!.id == id)]
           .message!
           .seen = true;
       notifyListeners();
@@ -137,5 +138,18 @@ class ChatProvider with ChangeNotifier {
     } catch (e) {
       rethrow;
     }
+  }
+
+  emptyChat() {
+    _chats = [];
+
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _chats = [];
+    // TODO: implement dispose
+    super.dispose();
   }
 }

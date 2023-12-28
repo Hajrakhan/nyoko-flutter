@@ -10,7 +10,7 @@ class BookingP with ChangeNotifier {
   //pending bookings
   List<BookingModel> _pendingBookings = [];
   //upcoming bookings
-  final List<BookingModel> _upcomingBookings = [];
+  List<BookingModel> _upcomingBookings = [];
   //completed bookings
   List<BookingModel> _completedBookings = [];
   //cancelled bookings
@@ -30,6 +30,7 @@ class BookingP with ChangeNotifier {
         return a.bookingStatus!.name.compareTo(b.bookingStatus!.name);
       }
     });
+    _pendingBookings.sort((a, b) => b.id!.compareTo(a.id!));
     return [..._pendingBookings];
   }
 
@@ -229,11 +230,16 @@ class BookingP with ChangeNotifier {
   Future<int> updateStatus(int bookingId, String status) async {
     var response = await Bookings().updateStatus(bookingId, status);
     if (response == 200) {
-      for (var element in _bookings) {
-        if (element.id == bookingId) {
-          element.bookingStatus!.name = status;
-        }
-      }
+      _bookings
+          .firstWhere((element) => element.id == bookingId)
+          .bookingStatus!
+          .name = status;
+      // for (var element in _bookings) {
+      //   if (element.id == bookingId) {
+      //     element.bookingStatus!.name = status;
+      //   }
+      // }
+      getPendingBookingsAndSet();
     }
 
     notifyListeners();
@@ -243,5 +249,18 @@ class BookingP with ChangeNotifier {
   //get available dates
   Future<List<DateTime>> getAvailableDates(int phId, String date) async {
     return await Bookings().getAvailability(phId, date);
+  }
+
+  emptyBookingLists() {
+    _bookings = [];
+
+    _cancelledBookings = [];
+    _completedBookings = [];
+    _upcomingBookings = [];
+    print('this is empty function');
+    print('booking length is ${_bookings.length}');
+    print('pending booking length is ${_pendingBookings.length}');
+
+    getPendingBookingsAndSet();
   }
 }

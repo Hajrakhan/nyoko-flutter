@@ -137,13 +137,16 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                     size: 16,
                                     color: ColorConsts.kHeadingsAndLogosColor,
                                   ),
-                                  const SizedBox(width: 12),
-                                  Text(
-                                    '${snapshot.data?.homeLocation}',
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      fontFamily: kFontFamily,
-                                      fontWeight: FontWeight.w600,
+                                  const SizedBox(width: 5),
+                                  Flexible(
+                                    child: Text(
+                                      '${snapshot.data?.homeLocation}',
+                                      maxLines: 2,
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontFamily: kFontFamily,
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
                                   ),
                                 ],

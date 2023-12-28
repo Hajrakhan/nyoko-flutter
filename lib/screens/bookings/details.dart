@@ -11,6 +11,7 @@ import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/bookings/map.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
 import 'package:nyoko/screens/photoshoots.dart';
+import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -40,8 +41,8 @@ class BookingDetailScreen extends StatefulWidget {
 }
 
 class _BookingDetailScreenState extends State<BookingDetailScreen> {
-  DateTime startDateTime = DateTime.now();
-  DateTime endDateTime = DateTime.now().add(const Duration(hours: 1));
+  DateTime startDateTime = DateTime.now().add(const Duration(hours: 1));
+  DateTime endDateTime = DateTime.now().add(const Duration(hours: 2));
   late Future<PhotographerFullProfile> photographerFUllProfile;
   var _selectedPkg;
   final TextEditingController _descriptionController = TextEditingController();
@@ -305,23 +306,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                       initialEntryMode:
                                           DatePickerEntryMode.calendar,
                                       builder: (context, child) {
-                                        return Theme(
-                                          data: Theme.of(context).copyWith(
-                                            colorScheme:
-                                                const ColorScheme.light(
-                                              onSurface: ColorConsts
-                                                  .kBodyTextColor, // body text color
-                                            ),
-                                            textButtonTheme:
-                                                TextButtonThemeData(
-                                              style: TextButton.styleFrom(
-                                                foregroundColor: Colors
-                                                    .blue, // button text color
-                                              ),
-                                            ),
-                                          ),
-                                          child: child!,
-                                        );
+                                        return child!;
                                       }
 
                                       //avoid selecting past dates
@@ -425,8 +410,17 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
 
                                                     // Check if the start date is today
                                                     if (currentStartDateTime
-                                                            .day ==
-                                                        DateTime.now().day) {
+                                                                .day ==
+                                                            DateTime.now()
+                                                                .day &&
+                                                        currentStartDateTime
+                                                                .month ==
+                                                            DateTime.now()
+                                                                .month &&
+                                                        currentStartDateTime
+                                                                .year ==
+                                                            DateTime.now()
+                                                                .year) {
                                                       // Check if the current hour has passed
                                                       if (currentStartDateTime
                                                           .isBefore(
@@ -451,7 +445,14 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                   busyHoursList = busyHoursList
                                                       .where((element) =>
                                                           element.day ==
-                                                          startDateTime.day)
+                                                              startDateTime
+                                                                  .day &&
+                                                          element.month ==
+                                                              startDateTime
+                                                                  .month &&
+                                                          element.year ==
+                                                              startDateTime
+                                                                  .year)
                                                       .toList();
                                                   return TimeRangePickCustom(
                                                     busyHours: busyHoursList,
@@ -780,6 +781,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                         Form(
                           key: _formKey,
                           child: TextFormField(
+                            textInputAction: TextInputAction.done,
                             controller: _descriptionController,
                             textCapitalization: TextCapitalization.sentences,
                             maxLines: 5,
@@ -923,14 +925,13 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                         MaterialPageRoute(
                             builder: (context) => MessageScreen(
                                   args: ScreenArguments(
-                                    title: 'Booking Request Sent',
-                                    message:
-                                        'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
-                                    message2:
-                                        'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-                                    button: 'Go To Photoshoots',
-                                    route: const PhotoshootScreen(),
-                                  ),
+                                      title: 'Booking Request Sent',
+                                      message:
+                                          'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                                      message2:
+                                          'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                                      button: 'Go To Photoshoots',
+                                      route: PhotoshootScreen()),
                                 )));
                   } else {
                     EasyLoading.showError('Booking request failed');

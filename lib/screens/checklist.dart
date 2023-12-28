@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/profile/profile.dart';
@@ -152,9 +154,10 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       const SizedBox(height: 43),
 
                       GestureDetector(
-                        onTap: () {
-                          PersistentNavBarNavigator.pushNewScreen(context,
+                        onTap: () async {
+                          await PersistentNavBarNavigator.pushNewScreen(context,
                               screen: ProfileScreen(), withNavBar: true);
+                          setState(() {});
                         },
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
@@ -190,9 +193,10 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       ),
 
                       GestureDetector(
-                        onTap: () {
-                          PersistentNavBarNavigator.pushNewScreen(context,
+                        onTap: () async {
+                          await PersistentNavBarNavigator.pushNewScreen(context,
                               screen: ProfileScreen(), withNavBar: true);
+                          setState(() {});
                         },
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
@@ -231,10 +235,11 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       ),
 
                       GestureDetector(
-                        onTap: () {
-                          PersistentNavBarNavigator.pushNewScreen(context,
+                        onTap: () async {
+                          await PersistentNavBarNavigator.pushNewScreen(context,
                               screen: const CreatePkgWidget(),
                               withNavBar: true);
+                          setState(() {});
                         },
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,

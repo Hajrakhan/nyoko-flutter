@@ -113,11 +113,13 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(16.0),
+                Container(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.of(context).size.width * 0.9,
+                  ),
                   child: Wrap(
-                    // spacing: 8,
-                    // runSpacing: 8,
+                    spacing: 8.0,
+                    runSpacing: 8.0,
                     children: _buildChips(),
                   ),
                 ),
@@ -235,6 +237,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
         ),
       ),
       child: Container(
+        width: MediaQuery.of(context).size.width * 0.12,
         padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
         child: Text(
           label,
