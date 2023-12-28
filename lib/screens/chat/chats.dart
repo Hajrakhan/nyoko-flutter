@@ -61,9 +61,12 @@ class NotificationsScreen extends StatelessWidget {
                   Consumer<ChatProvider>(
                     builder: (context, ChatProvider notif, child) {
                       int unreadMessages = 0;
-                      if (notif.chats.isNotEmpty) {
+                      if (notif.chats().isNotEmpty) {
+                        print('chat lenth on UI folder');
+                        print(notif.chats().length);
                         if (isPhotographer) {
-                          unreadMessages = notif.chats
+                          unreadMessages = notif
+                              .chats()
                               .map((e) => e.message?.seen == false &&
                                       e.message?.userId!.id !=
                                           e.chat?.photographerId!.id
@@ -71,7 +74,8 @@ class NotificationsScreen extends StatelessWidget {
                                   : 0)
                               .reduce((value, element) => value + element);
                         } else {
-                          unreadMessages = notif.chats
+                          unreadMessages = notif
+                              .chats()
                               .map((e) => e.message?.seen == false &&
                                       e.message?.userId!.id !=
                                           e.chat?.userId!.id
@@ -84,7 +88,7 @@ class NotificationsScreen extends StatelessWidget {
                         width: tabWidth[0],
                         child: getTab(
                           'Messages',
-                          notif.chats.isNotEmpty ? unreadMessages > 0 : false,
+                          notif.chats().isNotEmpty ? unreadMessages > 0 : false,
                           '$unreadMessages',
                         ),
                       );
@@ -193,10 +197,10 @@ class NotificationsScreen extends StatelessWidget {
                           );
                         }
 
-                        if (chat.chats.isEmpty) {
+                        if (chat.chats().isEmpty) {
                           return nothingFound('No Messages yet');
                         }
-                        if (chat.chats.isNotEmpty) {
+                        if (chat.chats().isNotEmpty) {
                           return SmartRefresher(
                             controller: chatRefreshController,
                             onRefresh: () async {
@@ -206,52 +210,72 @@ class NotificationsScreen extends StatelessWidget {
                               chatRefreshController.refreshCompleted();
                             },
                             child: ListView.builder(
-                              itemCount: chat.chats.length,
+                              itemCount: chat.chats().length,
                               padding: EdgeInsets.zero,
                               itemBuilder: (context, index) {
                                 return chatTile(
                                   image: isPhotographer
-                                      ? '${chat.chats[index].chat?.userId?.profilePhoto}'
-                                      : '${chat.chats[index].chat?.photographerId?.profilePhoto}',
+                                      ? '${chat.chats()[index].chat?.userId?.profilePhoto}'
+                                      : '${chat.chats()[index].chat?.photographerId?.profilePhoto}',
                                   title: isPhotographer
-                                      ? '${chat.chats[index].chat?.userId?.firstName} ${chat.chats[index].chat?.userId?.lastName}'
-                                      : '${chat.chats[index].chat?.photographerId?.firstName} ${chat.chats[index].chat?.photographerId?.lastName}',
+                                      ? '${chat.chats()[index].chat?.userId?.firstName} ${chat.chats()[index].chat?.userId?.lastName}'
+                                      : '${chat.chats()[index].chat?.photographerId?.firstName} ${chat.chats()[index].chat?.photographerId?.lastName}',
                                   time: timeAgo(
-                                      chat.chats[index].message?.created),
+                                      chat.chats()[index].message?.created),
                                   subtitle:
-                                      chat.chats[index].message?.message ?? '',
+                                      chat.chats()[index].message?.message ??
+                                          '',
                                   isSeen: isPhotographer
-                                      ? (chat.chats[index].message?.seen ==
+                                      ? (chat.chats()[index].message?.seen ==
                                                   false &&
-                                              chat.chats[index].message?.userId!
+                                              chat
+                                                      .chats()[index]
+                                                      .message
+                                                      ?.userId!
                                                       .id !=
-                                                  chat.chats[index].chat
-                                                      ?.photographerId!.id)
+                                                  chat
+                                                      .chats()[index]
+                                                      .chat
+                                                      ?.photographerId!
+                                                      .id)
                                           ? false
                                           : true
-                                      : (chat.chats[index].message?.seen ==
+                                      : (chat.chats()[index].message?.seen ==
                                                   false &&
-                                              chat.chats[index].message?.userId!
+                                              chat
+                                                      .chats()[index]
+                                                      .message
+                                                      ?.userId!
                                                       .id !=
-                                                  chat.chats[index].chat
-                                                      ?.userId!.id)
+                                                  chat
+                                                      .chats()[index]
+                                                      .chat
+                                                      ?.userId!
+                                                      .id)
                                           ? false
                                           : true,
                                   onTap: () {
                                     PersistentNavBarNavigator.pushNewScreen(
                                       context,
                                       screen: MessagingScreen(
-                                        chatId: chat.chats[index].chat!.id,
+                                        chatId: chat.chats()[index].chat!.id,
                                         id: isPhotographer
-                                            ? chat.chats[index].chat!.userId!.id
-                                            : chat.chats[index].chat!
-                                                .photographerId!.id,
+                                            ? chat
+                                                .chats()[index]
+                                                .chat!
+                                                .userId!
+                                                .id
+                                            : chat
+                                                .chats()[index]
+                                                .chat!
+                                                .photographerId!
+                                                .id,
                                         name: isPhotographer
-                                            ? '${chat.chats[index].chat!.userId!.firstName} ${chat.chats[index].chat!.userId!.lastName}'
-                                            : '${chat.chats[index].chat!.photographerId!.firstName} ${chat.chats[index].chat!.photographerId!.lastName}',
+                                            ? '${chat.chats()[index].chat!.userId!.firstName} ${chat.chats()[index].chat!.userId!.lastName}'
+                                            : '${chat.chats()[index].chat!.photographerId!.firstName} ${chat.chats()[index].chat!.photographerId!.lastName}',
                                         avatar: isPhotographer
-                                            ? '${chat.chats[index].chat!.userId!.profilePhoto}'
-                                            : '${chat.chats[index].chat!.photographerId!.profilePhoto}',
+                                            ? '${chat.chats()[index].chat!.userId!.profilePhoto}'
+                                            : '${chat.chats()[index].chat!.photographerId!.profilePhoto}',
                                       ),
                                       withNavBar: false,
                                     );

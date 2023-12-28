@@ -538,7 +538,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       RichText(
-                        maxLines: 2,
+                        maxLines: 3,
                         textHeightBehavior: const TextHeightBehavior(
                           applyHeightToFirstAscent: false,
                           applyHeightToLastDescent: false,

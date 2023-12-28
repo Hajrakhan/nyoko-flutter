@@ -22,6 +22,7 @@ import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:nyoko/screens/packages/widgets/cover.dart';
 import 'package:provider/provider.dart';
@@ -93,6 +94,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
     return Form(
       key: _formKey,
       child: Scaffold(
+        appBar: AppBar(leading: backButton(context)),
         body: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: ConstrainedBox(

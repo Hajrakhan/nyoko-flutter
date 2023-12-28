@@ -118,8 +118,9 @@ class SearchData {
   ///return PhotographerFullProfile
   Future<PhotographerFullProfile> getPhotographerProfileById(int id) async {
     try {
-      final response =
-          await ApiWrapper.get('/user/photographer/$id/?format=json');
+      final response = await ApiWrapper.get(
+          '/user/photographer/$id/?format=json',
+          isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         //remove busy_hours

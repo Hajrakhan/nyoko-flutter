@@ -11,6 +11,7 @@ import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/bookings/map.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
 import 'package:nyoko/screens/photoshoots.dart';
+import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -908,14 +909,13 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                         MaterialPageRoute(
                             builder: (context) => MessageScreen(
                                   args: ScreenArguments(
-                                    title: 'Booking Request Sent',
-                                    message:
-                                        'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
-                                    message2:
-                                        'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-                                    button: 'Go To Photoshoots',
-                                    route: const PhotoshootScreen(),
-                                  ),
+                                      title: 'Booking Request Sent',
+                                      message:
+                                          'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                                      message2:
+                                          'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                                      button: 'Go To Photoshoots',
+                                      route: PhotoshootScreen()),
                                 )));
                   } else {
                     EasyLoading.showError('Booking request failed');

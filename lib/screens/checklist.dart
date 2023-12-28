@@ -154,8 +154,8 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       const SizedBox(height: 43),
 
                       GestureDetector(
-                        onTap: () {
-                          PersistentNavBarNavigator.pushNewScreen(context,
+                        onTap: () async {
+                          await PersistentNavBarNavigator.pushNewScreen(context,
                               screen: ProfileScreen(), withNavBar: true);
                           setState(() {});
                         },
@@ -235,8 +235,8 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       ),
 
                       GestureDetector(
-                        onTap: () {
-                          PersistentNavBarNavigator.pushNewScreen(context,
+                        onTap: () async {
+                          await PersistentNavBarNavigator.pushNewScreen(context,
                               screen: const CreatePkgWidget(),
                               withNavBar: true);
                           setState(() {});
