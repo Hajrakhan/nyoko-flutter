@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:geocoding/geocoding.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -9,9 +7,7 @@ import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
 import 'package:nyoko/screens/dashboard.dart';
-import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/widgets/search_bar.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -32,33 +28,31 @@ class _HomeScreenState extends State<HomeScreen> {
 //location service enabled or not
   Future<String> _getLocationInfo() async {
     try {
-      var status = await Permission.location.status;
-      if (status.isDenied) {
-        await Permission.location.request();
-      }
+      // var status = await Permission.location.status;
+      // if (status.isDenied) {
+      //   await Permission.location.request();
+      // }
 
-      serviceEnabled = await Permission.location.serviceStatus.isEnabled;
-      if (!serviceEnabled && status.isDenied) {
-        //show a popup to enable location
-        return 'Doha, Qatar';
-      }
+      // serviceEnabled = await Permission.location.serviceStatus.isEnabled;
+      // if (!serviceEnabled && status.isDenied) {
+      //   //show a popup to enable location
+      //   return 'Doha, Qatar';
+      // }
 
-      if (serviceEnabled) {
-        final currentLocation = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.low,
-        ).timeout(const Duration(
-            seconds: 30)); // Adjust the timeout duration as needed.
+      // if (serviceEnabled) {
+      //   final currentLocation = await Geolocator.getCurrentPosition(
+      //     desiredAccuracy: LocationAccuracy.low,
+      //   ).timeout(const Duration(
+      //       seconds: 30)); // Adjust the timeout duration as needed.
 
-        final address = await GeocodingPlatform.instance
-            .placemarkFromCoordinates(
-                currentLocation.latitude, currentLocation.longitude)
-            .timeout(const Duration(
-                seconds: 10)); // Adjust the timeout duration as needed.
+      //   final address = await GeocodingPlatform.instance
+      //       .placemarkFromCoordinates(
+      //           currentLocation.latitude, currentLocation.longitude)
+      //       .timeout(const Duration(
+      //           seconds: 10)); // Adjust the timeout duration as needed.
 
-        return '${address.first.locality}, ${address.first.country}';
-      } else {
-        return 'Doha, Qatar';
-      }
+      //   return '${address.first.locality}, ${address.first.country}';
+      return 'Qatar';
     } catch (e) {
       // Handle exceptions (e.g., TimeoutException) appropriately
       return 'Doha, Qatar';

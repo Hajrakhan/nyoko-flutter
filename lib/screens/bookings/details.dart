@@ -410,8 +410,17 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
 
                                                     // Check if the start date is today
                                                     if (currentStartDateTime
-                                                            .day ==
-                                                        DateTime.now().day) {
+                                                                .day ==
+                                                            DateTime.now()
+                                                                .day &&
+                                                        currentStartDateTime
+                                                                .month ==
+                                                            DateTime.now()
+                                                                .month &&
+                                                        currentStartDateTime
+                                                                .year ==
+                                                            DateTime.now()
+                                                                .year) {
                                                       // Check if the current hour has passed
                                                       if (currentStartDateTime
                                                           .isBefore(
@@ -436,7 +445,14 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                   busyHoursList = busyHoursList
                                                       .where((element) =>
                                                           element.day ==
-                                                          startDateTime.day)
+                                                              startDateTime
+                                                                  .day &&
+                                                          element.month ==
+                                                              startDateTime
+                                                                  .month &&
+                                                          element.year ==
+                                                              startDateTime
+                                                                  .year)
                                                       .toList();
                                                   return TimeRangePickCustom(
                                                     busyHours: busyHoursList,
