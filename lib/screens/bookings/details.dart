@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/common.dart';
@@ -870,10 +871,6 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
               child: TextButton(
                 onPressed: () async {
                   //check if the time is not less than 1 hour
-                  print(
-                      'start time is${startDateTime.day}-${startDateTime.month}-${startDateTime.year} ${startDateTime.hour}: ${startDateTime.minute}');
-                  print(
-                      'end time is${endDateTime.day}-${endDateTime.month}-${endDateTime.year} ${endDateTime.hour}: ${endDateTime.minute}');
 
                   int diff = startDateTime.difference(endDateTime).inHours * -1;
                   if (diff < 1) {
@@ -920,19 +917,17 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                     ),
                   );
                   if (status == 201) {
-                    Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => MessageScreen(
-                                  args: ScreenArguments(
-                                      title: 'Booking Request Sent',
-                                      message:
-                                          'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
-                                      message2:
-                                          'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-                                      button: 'Go To Photoshoots',
-                                      route: PhotoshootScreen()),
-                                )));
+                    GoRouter.of(context).replace('/${MessageScreen.routeName}',
+                        extra: ScreenArguments(
+                            title: 'Booking Request Sent',
+                            message:
+                                'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                            message2:
+                                'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                            button: 'Go To Photoshoots',
+                            route: BottomBarNew(
+                              selectedIndex: 1,
+                            )));
                   } else {
                     EasyLoading.showError('Booking request failed');
                   }

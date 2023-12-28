@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -14,6 +15,7 @@ import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
@@ -173,21 +175,19 @@ class _ContactUsState extends State<ContactUs> {
                                         .contactUs(contactUsModel)
                                         .then((value) => {
                                               EasyLoading.dismiss(),
-                                              Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          MessageScreen(
-                                                            args: ScreenArguments(
-                                                                message2: null,
-                                                                title:
-                                                                    'Thank you',
-                                                                message:
-                                                                    'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
-                                                                button: 'Home',
-                                                                route:
-                                                                    HomeScreen()),
-                                                          )))
+                                              GoRouter.of(context)
+                                                  .pushReplacement(
+                                                '/${MessageScreen.routeName}',
+                                                extra: ScreenArguments(
+                                                    message2: null,
+                                                    title: 'Thank you',
+                                                    message:
+                                                        'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+                                                    button: 'Home',
+                                                    route: BottomBarNew(
+                                                      selectedIndex: 0,
+                                                    )),
+                                              )
                                             });
                                   }
                                 }),

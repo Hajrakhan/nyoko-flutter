@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/photovault.dart';
+import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/screens/photovault/widgets/file.dart';
@@ -59,6 +60,9 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
 
   @override
   Widget build(BuildContext context) {
+    bool isPhotographer =
+        Provider.of<ProfileP>(context).isVerifiedPhotographer();
+
     return Scaffold(
         appBar: AppBar(
           title: const Text('Upload Photos'),
@@ -76,12 +80,13 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                 PhotoVaultP photovault,
                 FileUploadProvider uploadProvider,
                 child) {
-              return _buildPhotosToUploadTab(uploadProvider, photovault.files);
+              return _buildPhotosToUploadTab(
+                  uploadProvider, photovault.files, isPhotographer);
             })));
   }
 
-  Widget _buildPhotosToUploadTab(
-      FileUploadProvider uploadProvider, List<String> snapshot) {
+  Widget _buildPhotosToUploadTab(FileUploadProvider uploadProvider,
+      List<String> snapshot, isPhotographer) {
     List<Map> allFiles = [];
     int? pendingPhotos = 0;
     int? totalPhotos = 0;
@@ -128,7 +133,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
           ),
           GridView.builder(
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: allFiles.length + 1,
+            itemCount: isPhotographer ? allFiles.length + 1 : allFiles.length,
             shrinkWrap: true,
             gridDelegate: //auto increase the main axis count
                 const SliverGridDelegateWithMaxCrossAxisExtent(
@@ -138,7 +143,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
               mainAxisSpacing: 20,
             ),
             itemBuilder: (context, index) {
-              if (index == 0) {
+              if (index == 0 && isPhotographer) {
                 //if the porttfolio is more then 10 do not show the add button
                 return UploadPhotosButton(
                   context,
@@ -172,11 +177,17 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                       }),
                 );
               }
-              return FileShowWidget(
-                  context: context,
-                  loading: allFiles[index - 1]["loading"],
-                  url: allFiles[index - 1]['url'],
-                  isFile: allFiles[index - 1]['isFile']);
+              return isPhotographer
+                  ? FileShowWidget(
+                      context: context,
+                      loading: allFiles[index - 1]["loading"],
+                      url: allFiles[index - 1]['url'],
+                      isFile: allFiles[index - 1]['isFile'])
+                  : FileShowWidget(
+                      context: context,
+                      loading: allFiles[index]["loading"],
+                      url: allFiles[index]['url'],
+                      isFile: allFiles[index]['isFile']);
             },
           )
         ],

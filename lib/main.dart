@@ -36,6 +36,7 @@ import 'package:nyoko/screens/account/revenue.dart';
 import 'package:nyoko/screens/account/storage.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
 import 'package:nyoko/screens/auth/login.dart';
+import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/auth/reset_pass.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/becomeaph/becomePhotographer.dart';
@@ -159,6 +160,12 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
               path: SplashScreen.routeName,
               builder: (context, __) => const SplashScreen(),
+            ),
+            GoRoute(
+              path: MessageScreen.routeName,
+              builder: (context, __) => MessageScreen(
+                args: __.extra as ScreenArguments,
+              ),
             ),
             GoRoute(
                 path: HomeScreen.routeName,

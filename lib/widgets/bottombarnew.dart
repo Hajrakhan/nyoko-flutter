@@ -56,8 +56,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
     ];
   }
 
-  List<PersistentBottomNavBarItem> _navBarsItems(
-      int notificationcount, bool notificationOnOtherSide) {
+  List<PersistentBottomNavBarItem> _navBarsItems(bool notificationOnOtherSide) {
     return [
       PersistentBottomNavBarItem(
         contentPadding: 0,
@@ -202,31 +201,34 @@ class _BottomBarNewState extends State<BottomBarNew> {
                 )
               ],
             ),
-            Positioned(
-              top: 0,
-              right: 0,
-              child: notificationcount > 0
-                  ? Container(
-                      padding: const EdgeInsets.all(1),
-                      decoration: BoxDecoration(
-                        color: Colors.red,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      constraints: const BoxConstraints(
-                        minWidth: 12,
-                        minHeight: 12,
-                      ),
-                      child: Text(
-                        '$notificationcount',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 8,
+            Consumer<NotificationProvider>(
+                builder: (context, NotificationProvider notif, child) {
+              return Positioned(
+                top: 0,
+                right: 0,
+                child: notif.newNotificationCount > 0
+                    ? Container(
+                        padding: const EdgeInsets.all(1),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(6),
                         ),
-                        textAlign: TextAlign.center,
-                      ),
-                    )
-                  : const SizedBox(),
-            )
+                        constraints: const BoxConstraints(
+                          minWidth: 12,
+                          minHeight: 12,
+                        ),
+                        child: Text(
+                          '${notif.newNotificationCount}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 8,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      )
+                    : const SizedBox(),
+              );
+            })
           ],
         ),
         activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
@@ -295,7 +297,6 @@ class _BottomBarNewState extends State<BottomBarNew> {
   }
 
   List<PersistentBottomNavBarItem> _navBarsItemsPhotographer(
-    int notificationcount,
     bool notificationOnOtherSide,
   ) {
     print(widget.selectedIndex);
@@ -445,31 +446,34 @@ class _BottomBarNewState extends State<BottomBarNew> {
                 )
               ],
             ),
-            Positioned(
-              top: 0,
-              right: 0,
-              child: notificationcount > 0
-                  ? Container(
-                      padding: const EdgeInsets.all(1),
-                      decoration: BoxDecoration(
-                        color: Colors.red,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      constraints: const BoxConstraints(
-                        minWidth: 12,
-                        minHeight: 12,
-                      ),
-                      child: Text(
-                        '$notificationcount',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 8,
+            Consumer<NotificationProvider>(
+                builder: (context, NotificationProvider notif, child) {
+              return Positioned(
+                top: 0,
+                right: 0,
+                child: notif.newNotificationCount > 0
+                    ? Container(
+                        padding: const EdgeInsets.all(1),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(6),
                         ),
-                        textAlign: TextAlign.center,
-                      ),
-                    )
-                  : const SizedBox(),
-            )
+                        constraints: const BoxConstraints(
+                          minWidth: 12,
+                          minHeight: 12,
+                        ),
+                        child: Text(
+                          '${notif.newNotificationCount}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 8,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      )
+                    : const SizedBox(),
+              );
+            })
           ],
         ),
         activeColorPrimary: ColorConsts.kBodyTextColor,
@@ -570,11 +574,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isloggedIn = Provider.of<Authentication>(context).isAuth;
-    int notificationcount = Provider.of<NotificationProvider>(context)
-        .notifications
-        .where((element) => element.read == false)
-        .toList()
-        .length;
+
     bool notificationOnOtherSide =
         Provider.of<NotificationProvider>(context).haveNewNotifications();
     return Scaffold(
@@ -597,11 +597,10 @@ class _BottomBarNewState extends State<BottomBarNew> {
                 ? _buildScreens()
                 : _buildScreens(),
         items: isPhotographer
-            ? _navBarsItemsPhotographer(
-                notificationcount, notificationOnOtherSide)
+            ? _navBarsItemsPhotographer(notificationOnOtherSide)
             : isloggedIn
-                ? _navBarsItems(notificationcount, notificationOnOtherSide)
-                : _navBarsItems(notificationcount, notificationOnOtherSide),
+                ? _navBarsItems(notificationOnOtherSide)
+                : _navBarsItems(notificationOnOtherSide),
         confineInSafeArea: true,
         backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
         handleAndroidBackButtonPress: true,

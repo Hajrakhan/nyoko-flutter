@@ -335,8 +335,11 @@ class NotificationsScreen extends StatelessWidget {
                                         notification.notifications.length,
                                     itemBuilder: (context, index) {
                                       return NotificationTile(
-                                          notification: notification
-                                              .notifications[index]);
+                                        notification:
+                                            notification.notifications[index],
+                                        notificationRefreshController:
+                                            notificationRefreshController,
+                                      );
                                     },
                                   ),
                                 ),
