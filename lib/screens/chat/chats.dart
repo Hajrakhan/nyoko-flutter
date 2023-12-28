@@ -63,7 +63,6 @@ class NotificationsScreen extends StatelessWidget {
                       int unreadMessages = 0;
                       if (notif.chats().isNotEmpty) {
                         print('chat lenth on UI folder');
-                        print(notif.chats().length);
                         if (isPhotographer) {
                           unreadMessages = notif
                               .chats()

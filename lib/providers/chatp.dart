@@ -9,6 +9,7 @@ class ChatProvider with ChangeNotifier {
   List<ChatModel> _chats = [];
   List<Message> _messages = [];
   bool chatIsLoading = false;
+
   List<ChatModel> chats() {
     //sort chats by last message
     _chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));

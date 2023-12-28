@@ -486,7 +486,7 @@ class _ProfileShowState extends State<ProfileShow> {
                                             ),
                                             child: Center(
                                               child: Text(
-                                                'Show all ${reviewdata.length} reviews',
+                                                'Show all reviews',
                                                 style: const TextStyle(
                                                   fontSize: 16,
                                                   color: ColorConsts.kTextColor,

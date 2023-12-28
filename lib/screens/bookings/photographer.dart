@@ -602,10 +602,10 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                 width: 1,
                               ),
                             ),
-                            child: Center(
+                            child: const Center(
                               child: Text(
-                                'Show all ${snapshot.data!.reviews!.length} reviews',
-                                style: const TextStyle(
+                                'Show all reviews',
+                                style: TextStyle(
                                   fontSize: 16,
                                   color: ColorConsts.kTextColor,
                                   fontFamily: kFontFamily,
