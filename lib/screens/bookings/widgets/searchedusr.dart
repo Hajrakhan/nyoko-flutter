@@ -35,8 +35,8 @@ class _SearchedUserState extends State<SearchedUser> {
         .fetchReviewsCountandAvrage(widget.searched.photographer!.id);
     //a container with rounded corners a background picture and a text with slightlu darken from bottom
     return GestureDetector(
-      onTap: () {
-        Navigator.push(
+      onTap: () async {
+        await Navigator.push(
             context,
             MaterialPageRoute(
                 builder: (context) => PhotographerProfile(
@@ -49,6 +49,7 @@ class _SearchedUserState extends State<SearchedUser> {
                         for (var i in widget.searched.bookingItems!) i.id ?? 0
                       ],
                     )));
+        setState(() {});
       },
       child: Container(
         height: 290,

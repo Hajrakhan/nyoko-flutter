@@ -329,7 +329,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       context,
                       screen: BookingDetailScreen(
                         id: widget.id,
-                        location: widget.location,
+                        location: null,
                         packagesonSearch: widget.packagesonSearch,
                         startDateTime: widget.selectedsDate ?? startDateTime,
                         endDateTime: widget.selectedeDate ?? endDateTime,
