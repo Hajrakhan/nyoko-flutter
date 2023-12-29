@@ -65,7 +65,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
 
     return Scaffold(
         appBar: AppBar(
-          title: const Text('Upload Photos'),
+          title: Text(isPhotographer ? 'Upload Photos' : 'View Photos'),
           centerTitle: false,
           leading: backButton(context),
         ),
