@@ -101,9 +101,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   withNavBar: true);
                             } else {
                               Provider.of<ProfileP>(context, listen: false)
-                                  .switchProfile()
-                                  .then((value) =>
-                                      {GoRouter.of(context).push('/')});
+                                  .switchProfile(context);
                             }
                           },
                         );
@@ -116,6 +114,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             color: ColorConsts.kBodyTextColor,
                           ),
                           onTap: () async {
+                            RestartWidget.restartApp(context);
                             GoRouter.of(context).push('/');
 
                             await Provider.of<ProfileP>(context, listen: false)

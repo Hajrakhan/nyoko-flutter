@@ -18,7 +18,7 @@ Widget listDashboardDesktop(BuildContext context) {
       paddingListHorizontal: 0,
       paddingListBottom: 0,
       paddingListTop: 0,
-      openAndCloseAnimation: true,
+      openAndCloseAnimation: false,
       headerBorderRadius: 7,
       scaleWhenAnimating: false,
       children: [

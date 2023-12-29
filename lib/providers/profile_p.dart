@@ -1,6 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/transactions.dart';
@@ -96,6 +96,7 @@ class ProfileP with ChangeNotifier {
     chat.emptyChat();
 
     await Auth.me();
+    RestartWidget.restartApp(context);
   }
 
   //update the profile
