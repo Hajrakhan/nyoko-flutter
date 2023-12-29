@@ -401,7 +401,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               children: [
                                 Expanded(
                                   child: actionButton(
-                                      title: 'Deliver',
+                                      title: 'Deliver Photos',
                                       icon: SvgPicture.asset(
                                         'assets/icons/deliver.svg',
                                         height: 20,
