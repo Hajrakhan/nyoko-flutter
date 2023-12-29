@@ -6,15 +6,17 @@ import 'package:nyoko/models/chat.dart';
 
 class ChatProvider with ChangeNotifier {
   ChatController chatController = ChatController();
-  List<ChatModel> _chats = [];
+  List<ChatModel> chats = [];
   List<Message> _messages = [];
   bool chatIsLoading = false;
 
-  List<ChatModel> chats() {
-    //sort chats by last message
-    _chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
-    return [..._chats];
-  }
+  // List<ChatModel> getChats() {
+  //   //sort chats by last message
+  //   chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
+  //     print('chat lenght in getChats is: ${chats.length}');
+
+  //   return [...chats];
+  // }
 
   List<Message> get messages {
     return [..._messages];
@@ -27,12 +29,12 @@ class ChatProvider with ChangeNotifier {
   }
 
   void addChat(ChatModel chat) {
-    _chats.add(chat);
+    chats.add(chat);
     notifyListeners();
   }
 
   void removeChat(ChatModel chat) {
-    _chats.remove(chat);
+    chats.remove(chat);
     notifyListeners();
   }
 
@@ -53,10 +55,10 @@ class ChatProvider with ChangeNotifier {
       chatIsLoading = true;
       await ChatController.getChats().then((value) => {
             chatIsLoading = false,
-            if (_chats != value) _chats = value,
+            if (chats != value) chats = value,
           });
-      _chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
-
+      chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
+      print('chat lenght in getChats is: ${chats.length}');
       notifyListeners();
     } catch (e) {
       rethrow;
@@ -102,7 +104,7 @@ class ChatProvider with ChangeNotifier {
     try {
       _messages = messages;
       await chatController.markChatAsRead(id);
-      chats()[_chats.indexWhere((element) => element.chat!.id == id)]
+      chats[chats.indexWhere((element) => element.chat!.id == id)]
           .message!
           .seen = true;
       notifyListeners();
@@ -116,7 +118,7 @@ class ChatProvider with ChangeNotifier {
       await chatController.sendMessage(message).then((value) => {
             //update last message
             message = value,
-            _chats[_chats.indexWhere(
+            chats[chats.indexWhere(
                     (element) => element.chat!.id == message.chatId)]
                 .message = message,
             notifyListeners()
@@ -131,9 +133,9 @@ class ChatProvider with ChangeNotifier {
     try {
       ChatModel chat = await chatController.createChat(id, u);
       //if not already in chats
-      if (_chats.indexWhere((element) => element.chat!.id == chat.chat!.id) ==
+      if (chats.indexWhere((element) => element.chat!.id == chat.chat!.id) ==
           -1) {
-        _chats.add(chat);
+        chats.add(chat);
       }
       return chat;
     } catch (e) {
@@ -142,14 +144,14 @@ class ChatProvider with ChangeNotifier {
   }
 
   emptyChat() {
-    _chats = [];
+    chats = [];
 
     notifyListeners();
   }
 
   @override
   void dispose() {
-    _chats = [];
+    chats = [];
     // TODO: implement dispose
     super.dispose();
   }

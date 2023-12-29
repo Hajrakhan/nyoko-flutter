@@ -121,7 +121,7 @@ Future<void> main() async {
       // We recommend adjusting this value in production.
       options.tracesSampleRate = 1.0;
     },
-    appRunner: () => runApp(const RestartWidget(child: MyApp())),
+    appRunner: () => runApp(RestartWidget(child: MyApp())),
   );
 }
 

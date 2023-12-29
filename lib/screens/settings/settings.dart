@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -115,10 +116,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             color: ColorConsts.kBodyTextColor,
                           ),
                           onTap: () async {
-                            GoRouter.of(context).push('/');
+                            EasyLoading.show(status: 'Swtitching account');
                             await Provider.of<ProfileP>(context, listen: false)
                                 .switchProfile()
-                                .then((value) => {});
+                                .then((value) {
+                              EasyLoading.dismiss();
+                              GoRouter.of(context).push('/');
+                            });
                           },
                         );
                       }
