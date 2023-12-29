@@ -397,7 +397,7 @@ class NotificationsScreen extends StatelessWidget {
         child: badges.Badge(
           position: badges.BadgePosition.topEnd(
               top: text.length > 1 ? -11 : -13,
-              end: text.length > 1 ? -18 : -16),
+              end: text.length > 1 ? -22 : -16),
           showBadge: showBadge,
           badgeContent: Text(
             text,

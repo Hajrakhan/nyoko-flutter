@@ -214,16 +214,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
                           borderRadius: BorderRadius.circular(6),
                         ),
                         constraints: const BoxConstraints(
-                          minWidth: 12,
-                          minHeight: 12,
-                        ),
-                        child: Text(
-                          '${notif.newNotificationCount}',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 8,
-                          ),
-                          textAlign: TextAlign.center,
+                          minWidth: 9,
+                          minHeight: 9,
                         ),
                       )
                     : const SizedBox(),
@@ -459,16 +451,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
                           borderRadius: BorderRadius.circular(6),
                         ),
                         constraints: const BoxConstraints(
-                          minWidth: 12,
-                          minHeight: 12,
-                        ),
-                        child: Text(
-                          '${notif.newNotificationCount}',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 8,
-                          ),
-                          textAlign: TextAlign.center,
+                          minWidth: 9,
+                          minHeight: 9,
                         ),
                       )
                     : const SizedBox(),
@@ -525,8 +509,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       constraints: const BoxConstraints(
-                        minWidth: 12,
-                        minHeight: 12,
+                        minWidth: 9,
+                        minHeight: 9,
                       ),
                     )
                   : const SizedBox(),
