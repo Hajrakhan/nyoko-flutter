@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -100,9 +101,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   withNavBar: true);
                             } else {
                               Provider.of<ProfileP>(context, listen: false)
-                                  .switchProfile()
-                                  .then((value) =>
-                                      {GoRouter.of(context).push('/')});
+                                  .switchProfile();
                             }
                           },
                         );
@@ -115,10 +114,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             color: ColorConsts.kBodyTextColor,
                           ),
                           onTap: () async {
+                            RestartWidget.restartApp(context);
                             GoRouter.of(context).push('/');
+
                             await Provider.of<ProfileP>(context, listen: false)
                                 .switchProfile()
-                                .then((value) => {});
+                                .then((value) {});
                           },
                         );
                       }

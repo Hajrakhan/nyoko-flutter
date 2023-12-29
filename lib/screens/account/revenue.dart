@@ -194,14 +194,14 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                       flex: 3,
                                       child: bodyText(
                                         dateConverterdMMMYY(
-                                            snapshot.data![0].created),
+                                            snapshot.data![index].created),
                                       ),
                                     ),
                                     Expanded(
                                       flex: 3,
                                       child: bodyText(
                                         dateTimeConverterWhole(
-                                          snapshot.data![0].created,
+                                          snapshot.data![index].created,
                                           timeOnly: true,
                                         ),
                                       ),
@@ -214,7 +214,8 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                     ),
                                     Expanded(
                                       flex: 2,
-                                      child: bodyText(snapshot.data![0].amount,
+                                      child: bodyText(
+                                          snapshot.data![index].amount,
                                           isPrice: true),
                                     ),
                                   ],

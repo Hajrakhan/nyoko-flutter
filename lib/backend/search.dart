@@ -71,8 +71,9 @@ class SearchData {
   Future<List<SearchedUserModel>> searchUser(String search,
       {String? date}) async {
     try {
-      final response =
-          await ApiWrapper.get('/search/user?format=json&searchterm=$search');
+      final response = await ApiWrapper.get(
+          '/search/user?format=json&searchterm=$search',
+          isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
 

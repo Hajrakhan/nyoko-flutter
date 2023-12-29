@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/common.dart';
@@ -300,7 +301,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                 onTap: () => {
                                   showDatePicker(
                                       context: context,
-                                      initialDate: DateTime.now(),
+                                      initialDate: startDateTime,
                                       firstDate: DateTime.now(),
                                       lastDate: DateTime(2050),
                                       initialEntryMode:
@@ -312,7 +313,22 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                       //avoid selecting past dates
                                       ).then((value) {
                                     setState(() {
-                                      startDateTime = value!;
+                                      DateTime today = DateTime.now();
+
+                                      bool isToday =
+                                          value!.year == today.year &&
+                                              value.month == today.month &&
+                                              value.day == today.day;
+                                      if (isToday) {
+                                        startDateTime = DateTime.now()
+                                            .add(const Duration(hours: 1));
+                                        endDateTime = DateTime.now()
+                                            .add(const Duration(hours: 2));
+                                      } else {
+                                        startDateTime = value!;
+                                        endDateTime = value!
+                                            .add(const Duration(hours: 1));
+                                      }
                                     });
                                   })
                                 },
@@ -372,18 +388,18 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                     .withOpacity(0.9),
                                                 builder: (context) {
                                                   //make the startDateTime and endDateTime to be the same day and on 12:00 am
-                                                  startDateTime = DateTime(
-                                                      startDateTime.year,
-                                                      startDateTime.month,
-                                                      startDateTime.day,
-                                                      0,
-                                                      00);
-                                                  endDateTime = DateTime(
-                                                      startDateTime.year,
-                                                      startDateTime.month,
-                                                      startDateTime.day,
-                                                      0,
-                                                      00);
+                                                  // startDateTime = DateTime(
+                                                  //     startDateTime.year,
+                                                  //     startDateTime.month,
+                                                  //     startDateTime.day,
+                                                  //     0,
+                                                  //     00);
+                                                  // endDateTime = DateTime(
+                                                  //     startDateTime.year,
+                                                  //     startDateTime.month,
+                                                  //     startDateTime.day,
+                                                  //     0,
+                                                  //     00);
                                                   List<BusyHours> busyHours =
                                                       [];
 
@@ -456,7 +472,9 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                       .toList();
                                                   return TimeRangePickCustom(
                                                     busyHours: busyHoursList,
-                                                    selectedDate: startDateTime,
+                                                    selectedDate: DateTime.now()
+                                                        .add(const Duration(
+                                                            hours: 1)),
                                                     onDateRangeSelected:
                                                         (start, end) {
                                                       setState(() {
@@ -565,61 +583,6 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                         .toList();
                                   },
                                   items: [
-                                    // const DropdownMenuItem(
-                                    //   value: null,
-                                    //   enabled: false,
-                                    //   child: Text('On Selected Location',
-                                    //       style: TextStyle(
-                                    //           fontFamily: kFontFamily,
-                                    //           fontWeight: FontWeight.bold,
-                                    //           color:Colors.white)),
-                                    // ),
-                                    // // show packages that are in widget.packagesonSearch
-                                    // ...snapshot.data!.bookingItems
-                                    //         ?.where((element) =>
-                                    //             false !=
-                                    //             widget.packagesonSearch
-                                    //                 ?.contains(element.id))
-                                    //         .map((e) => DropdownMenuItem(
-                                    //               value: e,
-                                    //               child: Center(
-                                    //                 child: Text(
-                                    //                     '${e.name} - ${e.price}/hr'),
-                                    //               ),
-                                    //             ))
-                                    //         .toList() ??
-                                    //     [],
-                                    // if (snapshot.data!.bookingItems
-                                    //         ?.where((element) =>
-                                    //             false ==
-                                    //             widget.packagesonSearch
-                                    //                 ?.contains(element.id))
-                                    //         .isEmpty ==
-                                    //     false)
-                                    //   const DropdownMenuItem(
-                                    //     value: null,
-                                    //     enabled: false,
-                                    //     child: Text('Not in Location',
-                                    //         style: TextStyle(
-                                    //             fontWeight: FontWeight.bold)),
-                                    //   ),
-                                    // // show packages that are not in widget.packagesonSearch
-                                    // ...snapshot.data!.bookingItems
-                                    //         ?.where((element) =>
-                                    //             false ==
-                                    //             widget.packagesonSearch
-                                    //                 ?.contains(element.id))
-                                    //         .map((e) => DropdownMenuItem(
-                                    //               value: e,
-                                    //               enabled: false,
-                                    //               child: Text(
-                                    //                   '${e.name} - ${e.price}',
-                                    //                   style: const TextStyle(
-                                    //                       color:Colors.grey)),
-                                    //             ))
-                                    //         .toList() ??
-                                    //     [],
-
                                     //ignore the upper code we want to temporarily show all packages
 
                                     ...snapshot.data!.bookingItems
@@ -870,10 +833,6 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
               child: TextButton(
                 onPressed: () async {
                   //check if the time is not less than 1 hour
-                  print(
-                      'start time is${startDateTime.day}-${startDateTime.month}-${startDateTime.year} ${startDateTime.hour}: ${startDateTime.minute}');
-                  print(
-                      'end time is${endDateTime.day}-${endDateTime.month}-${endDateTime.year} ${endDateTime.hour}: ${endDateTime.minute}');
 
                   int diff = startDateTime.difference(endDateTime).inHours * -1;
                   if (diff < 1) {
@@ -920,19 +879,17 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                     ),
                   );
                   if (status == 201) {
-                    Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => MessageScreen(
-                                  args: ScreenArguments(
-                                      title: 'Booking Request Sent',
-                                      message:
-                                          'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
-                                      message2:
-                                          'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-                                      button: 'Go To Photoshoots',
-                                      route: PhotoshootScreen()),
-                                )));
+                    GoRouter.of(context).replace('/${MessageScreen.routeName}',
+                        extra: ScreenArguments(
+                            title: 'Booking Request Sent',
+                            message:
+                                'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                            message2:
+                                'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                            button: 'Go To Photoshoots',
+                            route: BottomBarNew(
+                              selectedIndex: 1,
+                            )));
                   } else {
                     EasyLoading.showError('Booking request failed');
                   }

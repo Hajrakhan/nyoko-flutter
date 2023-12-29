@@ -24,6 +24,12 @@ class NotificationProvider with ChangeNotifier {
     }
   }
 
+  int get newNotificationCount {
+    int notificationcount =
+        notifications.where((element) => element.read == false).toList().length;
+    return notificationcount;
+  }
+
   emptyNotifications() {
     _notifications = [];
     notifyListeners();

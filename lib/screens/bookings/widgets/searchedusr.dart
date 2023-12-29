@@ -31,14 +31,12 @@ class SearchedUser extends StatefulWidget {
 class _SearchedUserState extends State<SearchedUser> {
   @override
   Widget build(BuildContext context) {
-    bool bookmarkLoading = widget.searched.isBookmarked!;
-
     var reviews = Provider.of<ReviewsProvider>(context, listen: false)
         .fetchReviewsCountandAvrage(widget.searched.photographer!.id);
     //a container with rounded corners a background picture and a text with slightlu darken from bottom
     return GestureDetector(
-      onTap: () {
-        Navigator.push(
+      onTap: () async {
+        await Navigator.push(
             context,
             MaterialPageRoute(
                 builder: (context) => PhotographerProfile(
@@ -51,6 +49,7 @@ class _SearchedUserState extends State<SearchedUser> {
                         for (var i in widget.searched.bookingItems!) i.id ?? 0
                       ],
                     )));
+        setState(() {});
       },
       child: Container(
         height: 290,
@@ -116,29 +115,20 @@ class _SearchedUserState extends State<SearchedUser> {
                                           }
                                       });
                             },
-                            icon: bookmarkLoading
-                                ? Shimmer.fromColors(
-                                    baseColor: Colors.grey,
-                                    highlightColor: Colors.white,
-                                    child: const Icon(
-                                      Icons.bookmark_border,
-                                      size: 30,
-                                      color: ColorConsts.kHeadingsAndLogosColor,
-                                    ))
-                                : widget.searched.isBookmarked!
-                                    ? const Icon(
-                                        Icons.favorite,
-                                        size: 30,
-                                        weight: 0.1,
-                                        color: ColorConsts.kCardsColor,
-                                      )
-                                    : const Icon(
-                                        Icons.favorite_border,
-                                        size: 27,
-                                        weight: 0.1,
-                                        grade: 0.1,
-                                        color: ColorConsts.kBodyTextColor,
-                                      )),
+                            icon: widget.searched.isBookmarked!
+                                ? const Icon(
+                                    Icons.favorite,
+                                    size: 30,
+                                    weight: 0.1,
+                                    color: ColorConsts.kBodyTextColor,
+                                  )
+                                : const Icon(
+                                    Icons.favorite_border,
+                                    size: 27,
+                                    weight: 0.1,
+                                    grade: 0.1,
+                                    color: ColorConsts.kBodyTextColor,
+                                  )),
                       ),
                     ],
                   ),

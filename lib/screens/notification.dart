@@ -8,10 +8,15 @@ import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationTile extends StatefulWidget {
   final NotificationModel notification;
-  const NotificationTile({super.key, required this.notification});
+  final RefreshController notificationRefreshController;
+  const NotificationTile(
+      {super.key,
+      required this.notification,
+      required this.notificationRefreshController});
 
   @override
   State<NotificationTile> createState() => _NotificationTileState();
@@ -41,24 +46,27 @@ class _NotificationTileState extends State<NotificationTile> {
         setState(() {
           widget.notification.read = true;
         });
-
-        String url =
-            widget.notification.url!.replaceFirst('https://api.nyoko.com', "");
-        if (url.isNotEmpty) {
-          String role = isPhotographer ? 'photographer' : 'user';
-          if (widget.notification.forRole != role) {
-            await Provider.of<ProfileP>(context, listen: false).switchProfile();
-            GoRouter.of(context).push(url, extra: {"source": 'app'});
-          } else {
-            context.push(url, extra: {"source": 'app'});
-          }
-        }
         if (widget.notification.type == 'approval_request_approved') {
           //refresh users
           LocalStorage storage = LocalStorage('nyoko');
           storage.deleteItem('data_verified');
           storage.setItem('data_verified', true);
         }
+        String url =
+            widget.notification.url!.replaceFirst('https://api.nyoko.com', "");
+
+        if (url.isNotEmpty) {
+          String role = isPhotographer ? 'photographer' : 'user';
+          if (widget.notification.forRole != role) {
+            await Provider.of<ProfileP>(context, listen: false).switchProfile();
+            await GoRouter.of(context).push(url, extra: {"source": 'app'});
+          } else {
+            await context.push(url, extra: {"source": 'app'});
+          }
+        }
+        await Provider.of<NotificationProvider>(context, listen: false)
+            .getNotifications();
+        widget.notificationRefreshController.refreshCompleted();
       },
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
@@ -135,21 +143,6 @@ class _NotificationTileState extends State<NotificationTile> {
                           fontSize: 12,
                         ),
                       ),
-                      //   GestureDetector(
-                      //     onTap: () {
-                      //       setState(() {
-                      //         readMore = !readMore;
-                      //       });
-                      //     },
-                      //     child: Text(
-                      //       readMore ? 'Read less' : 'Read more',
-                      //       style: const TextStyle(
-                      //         color:Colors.white,
-                      //         fontSize: 12,
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ],
                     ],
                   ),
                 ],

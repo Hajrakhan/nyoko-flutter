@@ -371,68 +371,115 @@ class _ProfileShowState extends State<ProfileShow> {
                               ),
                             ),
                             const SizedBox(height: 16),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 20),
-                              child: Row(
-                                children: [
-                                  //start icon
-                                  const Icon(
-                                    Icons.star_outline,
-                                    size: 16,
-                                    color: ColorConsts.kPendingButtonColor,
-                                  ),
-                                  const SizedBox(width: 12),
-                                  FutureBuilder(
-                                    future: photographerFullProfile,
-                                    builder: (context, snapshot) {
-                                      debugPrint(
-                                          'snapshot.hasData ${snapshot.data?.totalRating}');
-                                      if (snapshot.hasData) {
-                                        return Text(
-                                          '${snapshot.data?.totalRating} .${snapshot.data?.totalReviews} Reviews',
-                                          style: const TextStyle(
-                                            fontSize: 12,
-                                            fontFamily: kFontFamily,
-                                            color: ColorConsts
-                                                .kHeadingsAndLogosColor,
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                        );
-                                      } else {
-                                        return const Text(
-                                          '0.0 (0 reviews)',
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            fontFamily: kFontFamily,
-                                            color: ColorConsts
-                                                .kHeadingsAndLogosColor,
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                        );
-                                      }
-                                    },
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 22),
-                            //reviews list view
                             FutureBuilder(
                               future: photographerFullProfile,
                               builder: (context, snapshot) {
                                 if (snapshot.hasData) {
-                                  return ListView.builder(
-                                    shrinkWrap: true,
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
-                                    itemCount: snapshot.data?.reviews!.length,
-                                    itemBuilder: (context, index) {
-                                      return reviewCard(
-                                        snapshot.data!.reviews![index],
-                                      );
-                                    },
-                                  );
+                                  if (snapshot.data!.reviews!.isNotEmpty) {
+                                    return Column(
+                                      children: [
+                                        Row(
+                                          children: [
+                                            const Icon(
+                                              Icons.star_rounded,
+                                              size: 16,
+                                              color: ColorConsts
+                                                  .kPendingButtonColor,
+                                            ),
+                                            const SizedBox(width: 5),
+                                            Text(
+                                              '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                                fontFamily: kFontFamily,
+                                                color: ColorConsts
+                                                    .kHeadingsAndLogosColor,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(
+                                          height: 20,
+                                        ),
+                                        ListView.builder(
+                                          shrinkWrap: true,
+                                          physics:
+                                              const NeverScrollableScrollPhysics(),
+                                          itemCount:
+                                              snapshot.data?.reviews!.length,
+                                          itemBuilder: (context, index) {
+                                            return index < 3
+                                                ? reviewCard(
+                                                    snapshot
+                                                        .data!.reviews![index],
+                                                  )
+                                                : const SizedBox();
+                                          },
+                                        ),
+                                        snapshot.data!.reviews!.length > 3
+                                            ? Padding(
+                                                padding: const EdgeInsets.only(
+                                                    top: 10),
+                                                child: GestureDetector(
+                                                  onTap: () {
+                                                    Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                        builder: (context) =>
+                                                            ReviewsScreen(
+                                                          userId:
+                                                              userId.toString(),
+                                                        ),
+                                                      ),
+                                                    );
+                                                  },
+                                                  child: Container(
+                                                    width: double.infinity,
+                                                    height: 50,
+                                                    decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              7),
+                                                      border: Border.all(
+                                                        color: ColorConsts
+                                                            .kHeadingsAndLogosColor,
+                                                        width: 1,
+                                                      ),
+                                                    ),
+                                                    child: const Center(
+                                                      child: Text(
+                                                        'Show all reviews',
+                                                        style: TextStyle(
+                                                          fontSize: 16,
+                                                          color: ColorConsts
+                                                              .kTextColor,
+                                                          fontFamily:
+                                                              kFontFamily,
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              )
+                                            : SizedBox()
+                                      ],
+                                    );
+                                  } else {
+                                    return const Center(
+                                      child: Text(
+                                        'This photographer has no reviews yet',
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          color: ColorConsts.kBodyTextColor,
+                                          fontFamily: kFontFamily,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    );
+                                  }
                                 } else {
                                   return Shimmer.fromColors(
                                     baseColor: Colors.grey,
@@ -446,207 +493,13 @@ class _ProfileShowState extends State<ProfileShow> {
                                 }
                               },
                             ),
-                            const SizedBox(height: 50),
-                            //if reviews are more than 3 show all reviews button
-                            FutureBuilder(
-                              future: photographerFullProfile,
-                              builder: (context, snapshot) {
-                                if (snapshot.hasData) {
-                                  if (snapshot.data!.reviews!.isNotEmpty) {
-                                    List<Review> reviewdata =
-                                        snapshot.data!.reviews!;
-                                    return GestureDetector(
-                                      onTap: () {},
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 20),
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) =>
-                                                    ReviewsScreen(
-                                                  userId: userId.toString(),
-                                                ),
-                                              ),
-                                            );
-                                          },
-                                          child: Container(
-                                            width: double.infinity,
-                                            height: 50,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(7),
-                                              border: Border.all(
-                                                color: ColorConsts
-                                                    .kHeadingsAndLogosColor,
-                                                width: 1,
-                                              ),
-                                            ),
-                                            child: Center(
-                                              child: Text(
-                                                'Show all ${reviewdata.length} reviews',
-                                                style: const TextStyle(
-                                                  fontSize: 16,
-                                                  color: ColorConsts.kTextColor,
-                                                  fontFamily: kFontFamily,
-                                                  fontWeight: FontWeight.w700,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    );
-                                  } else {
-                                    //show a message if there are no reviews
-                                    return const Center(
-                                      child: Text(
-                                        'This photographer has no reviews yet',
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          color: ColorConsts.kCardsColor,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                } else {
-                                  return const SizedBox();
-                                }
-                              },
-                            ),
-                            const SizedBox(height: 50),
+
+                            SizedBox(
+                              height: 20,
+                            )
                           ],
                         ),
                       )
-
-                    // headingProfile(title: 'Email', fontSize: 18),
-                    // const SizedBox(
-                    //   height: 10,
-                    // ),
-                    // discriptionP(title: snapshot.data!.email ?? ''),
-                    // const SizedBox(
-                    //   height: 20,
-                    // ),
-                    // headingProfile(title: 'Birth Date', fontSize: 18),
-                    // const SizedBox(
-                    //   height: 10,
-                    // ),
-                    // discriptionP(
-                    //     title:
-                    //         '${snapshot.data!.dateBirth.day} ${monthName(snapshot.data!.dateBirth.month)}, ${snapshot.data!.dateBirth.year}'),
-                    // const SizedBox(
-                    //   height: 20,
-                    // ),
-                    // snapshot.data!.languages == ''
-                    //     ? const SizedBox()
-                    //     : Column(
-                    //         crossAxisAlignment: CrossAxisAlignment.start,
-                    //         children: [
-                    //           headingProfile(title: 'Languages', fontSize: 18),
-                    //           const SizedBox(
-                    //             height: 10,
-                    //           ),
-                    //           discriptionP(title: snapshot.data!.languages),
-                    //           const SizedBox(
-                    //             height: 20,
-                    //           ),
-                    //         ],
-                    //       ),
-                    // snapshot.data!.gender == ''
-                    //     ? const SizedBox()
-                    //     : Column(
-                    //         crossAxisAlignment: CrossAxisAlignment.start,
-                    //         children: [
-                    //             headingProfile(title: 'Gender', fontSize: 18),
-                    //             const SizedBox(
-                    //               height: 10,
-                    //             ),
-                    //             discriptionP(title: snapshot.data!.gender),
-                    //             const SizedBox(
-                    //               height: 20,
-                    //             ),
-                    //           ]),
-                    // snapshot.data?.homeLocation == ''
-                    //     ? const SizedBox()
-                    //     : Column(
-                    //         crossAxisAlignment: CrossAxisAlignment.start,
-                    //         children: [
-                    //           headingProfile(
-                    //               title: 'Home Address', fontSize: 18),
-                    //           const SizedBox(
-                    //             height: 10,
-                    //           ),
-                    //           discriptionP(title: snapshot.data!.homeLocation),
-                    //           const SizedBox(
-                    //             height: 20,
-                    //           ),
-                    //         ],
-                    //       ),
-                    // snapshot.data?.phone == ''
-                    //     ? const SizedBox()
-                    //     : Column(
-                    //         crossAxisAlignment: CrossAxisAlignment.start,
-                    //         children: [
-                    //           headingProfile(
-                    //               title: 'Phone Number', fontSize: 18),
-                    //           const SizedBox(
-                    //             height: 10,
-                    //           ),
-                    //           discriptionP(title: snapshot.data!.phone),
-                    //           const SizedBox(
-                    //             height: 20,
-                    //           ),
-                    //         ],
-                    //       ),
-                    // headingProfile(title: 'Custom URL', fontSize: 18),
-                    // const SizedBox(
-                    //   height: 10,
-                    // ),
-                    // Row(
-                    //   children: [
-                    //     Flexible(
-                    //       child: discriptionP(title: profileUrl),
-                    //     ),
-                    //     const SizedBox(width: 10),
-                    //     IconButton(
-                    //       onPressed: () {
-                    //         Clipboard.setData(ClipboardData(text: profileUrl));
-                    //         ScaffoldMessenger.of(context).showSnackBar(
-                    //           const SnackBar(
-                    //             content: Text('Copied to Clipboard'),
-                    //           ),
-                    //         );
-                    //       },
-                    //       icon: const Icon(
-                    //         Icons.copy,
-                    //         color: Colors.grey,
-                    //       ),
-                    //     )
-                    //   ],
-                    // ),
-                    // const SizedBox(
-                    //   height: 20,
-                    // ),
-                    // snapshot.data?.camera == ''
-                    //     ? const SizedBox()
-                    //     : Column(
-                    //         crossAxisAlignment: CrossAxisAlignment.start,
-                    //         children: [
-                    //           headingProfile(
-                    //               title: 'Camera Model', fontSize: 18),
-                    //           const SizedBox(
-                    //             height: 10,
-                    //           ),
-                    //           discriptionP(title: snapshot.data!.camera),
-                    //           const SizedBox(
-                    //             height: 20,
-                    //           ),
-                    //         ],
-                    //       )
                   ],
                 );
               } else if (snapshot.hasError) {
@@ -654,97 +507,6 @@ class _ProfileShowState extends State<ProfileShow> {
               } else {
                 return SizedBox();
               }
-              // return Column(
-              //     mainAxisAlignment: MainAxisAlignment.start,
-              //     crossAxisAlignment: CrossAxisAlignment.start,
-              //     children: [
-              //       shimmerbgandPP(),
-              //       const SizedBox(
-              //         height: 80,
-              //       ),
-              //       shimerName(),
-              //       const SizedBox(
-              //         height: 10,
-              //       ),
-              //       subTitle(
-              //           title:
-              //               'Upload your cover photo that reflectes the package'),
-              //       const SizedBox(
-              //         height: 20,
-              //       ),
-              //       headingProfile(title: 'About Me', fontSize: 20),
-              //       const SizedBox(
-              //         height: 10,
-              //       ),
-              //       shimerDiscription(100),
-              //       const SizedBox(
-              //         height: 20,
-              //       ),
-              //       headingProfile(title: 'Email', fontSize: 18),
-              //       const SizedBox(
-              //         height: 10,
-              //       ),
-              //       shimerDiscription(20),
-              //       const SizedBox(
-              //         height: 20,
-              //       ),
-              //       headingProfile(title: 'Birth Date', fontSize: 18),
-              //       const SizedBox(
-              //         height: 10,
-              //       ),
-              //       shimerDiscription(20),
-              //       const SizedBox(
-              //         height: 20,
-              //       ),
-              //       headingProfile(title: 'Languages', fontSize: 18),
-              //       const SizedBox(
-              //         height: 10,
-              //       ),
-              //       shimerDiscription(20),
-              //       const SizedBox(
-              //         height: 20,
-              //       ),
-              //       headingProfile(title: 'Gender', fontSize: 18),
-              //       const SizedBox(
-              //         height: 10,
-              //       ),
-              //       shimerDiscription(20),
-              //       const SizedBox(
-              //         height: 20,
-              //       ),
-              //       headingProfile(title: 'Home Address', fontSize: 18),
-              //       const SizedBox(
-              //         height: 10,
-              //       ),
-              //       shimerDiscription(20),
-              //       const SizedBox(
-              //         height: 20,
-              //       ),
-              //       headingProfile(title: 'Phone Number', fontSize: 18),
-              //       const SizedBox(
-              //         height: 10,
-              //       ),
-              //       shimerDiscription(20),
-              //       const SizedBox(
-              //         height: 20,
-              //       ),
-              //       headingProfile(title: 'Custom URL', fontSize: 18),
-              //       const SizedBox(
-              //         height: 10,
-              //       ),
-              //       shimerDiscription(20),
-              //       const SizedBox(
-              //         height: 20,
-              //       ),
-              //       headingProfile(title: 'Camera Model', fontSize: 18),
-              //       const SizedBox(
-              //         height: 10,
-              //       ),
-              //       shimerDiscription(20),
-              //       const SizedBox(
-              //         height: 20,
-              //       ),
-              //     ]);
             }));
   }
 }

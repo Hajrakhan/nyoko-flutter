@@ -401,7 +401,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                               children: [
                                 Expanded(
                                   child: actionButton(
-                                      title: 'Deliver',
+                                      title: 'Deliver Photos',
                                       icon: SvgPicture.asset(
                                         'assets/icons/deliver.svg',
                                         height: 20,
@@ -1426,35 +1426,19 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                 .then((value) {
                               if (value == 200) {
                                 //show a snackbar
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text(
-                                      'Review added successfully',
-                                      style: TextStyle(
-                                        fontFamily: kFontFamily,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ),
-                                );
+                                setState(() {
+                                  error = 'Review added Successfully';
+                                  isError = false;
+                                });
                                 reviewsp.refreshReviews();
                                 //clear the form
                                 _reviewController.clear();
                               } else {
                                 //show a snackbar
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text(
-                                      'Failed to add review',
-                                      style: TextStyle(
-                                        fontFamily: kFontFamily,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ),
-                                );
+                                setState(() {
+                                  error = 'Failed to add review';
+                                  isError = true;
+                                });
                               }
                             });
                           },

@@ -9,7 +9,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'widgets/text.dart';
 
 class MessageScreen extends StatelessWidget {
-  static const routeName = '/message';
+  static const routeName = 'message';
   final ScreenArguments args;
   const MessageScreen({super.key, required this.args});
 

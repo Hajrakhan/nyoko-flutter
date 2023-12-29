@@ -10,7 +10,7 @@ import 'package:shimmer/shimmer.dart';
 Widget packagesSlider(BuildContext context, List<BookingItem> bookingItem) {
   return CarouselSlider(
     options: CarouselOptions(
-      height: 500,
+      height: 450,
       viewportFraction: 1,
       enableInfiniteScroll: false,
       animateToClosest: false,

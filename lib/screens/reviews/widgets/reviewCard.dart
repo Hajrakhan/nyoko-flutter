@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
@@ -8,10 +9,11 @@ import '../../../Utils/consts/color_consts.dart';
 
 Widget reviewCard(Review review) {
   return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 36),
+    padding: const EdgeInsets.symmetric(
+        horizontal: AlignmentConstants.paddingInsideCards, vertical: 18),
     margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
     decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
       border: Border.all(color: ColorConsts.kCardsColor, width: 1),
     ),
     clipBehavior: Clip.antiAlias,
@@ -32,7 +34,7 @@ Widget reviewCard(Review review) {
                 const SizedBox(
                   width: 10,
                 ),
-                Container(
+                SizedBox(
                   width: 150,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,7 +71,7 @@ Widget reviewCard(Review review) {
             Row(
               children: [
                 const Icon(
-                  Icons.star_outline,
+                  Icons.star_rounded,
                   color: ColorConsts.kPendingButtonColor,
                 ),
                 const SizedBox(
