@@ -272,8 +272,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       constraints: const BoxConstraints(
-                        minWidth: 12,
-                        minHeight: 12,
+                        minWidth: 9,
+                        minHeight: 9,
                       ),
                     )
                   : const SizedBox(),
