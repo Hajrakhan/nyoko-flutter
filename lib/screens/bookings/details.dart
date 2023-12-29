@@ -566,61 +566,6 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                         .toList();
                                   },
                                   items: [
-                                    // const DropdownMenuItem(
-                                    //   value: null,
-                                    //   enabled: false,
-                                    //   child: Text('On Selected Location',
-                                    //       style: TextStyle(
-                                    //           fontFamily: kFontFamily,
-                                    //           fontWeight: FontWeight.bold,
-                                    //           color:Colors.white)),
-                                    // ),
-                                    // // show packages that are in widget.packagesonSearch
-                                    // ...snapshot.data!.bookingItems
-                                    //         ?.where((element) =>
-                                    //             false !=
-                                    //             widget.packagesonSearch
-                                    //                 ?.contains(element.id))
-                                    //         .map((e) => DropdownMenuItem(
-                                    //               value: e,
-                                    //               child: Center(
-                                    //                 child: Text(
-                                    //                     '${e.name} - ${e.price}/hr'),
-                                    //               ),
-                                    //             ))
-                                    //         .toList() ??
-                                    //     [],
-                                    // if (snapshot.data!.bookingItems
-                                    //         ?.where((element) =>
-                                    //             false ==
-                                    //             widget.packagesonSearch
-                                    //                 ?.contains(element.id))
-                                    //         .isEmpty ==
-                                    //     false)
-                                    //   const DropdownMenuItem(
-                                    //     value: null,
-                                    //     enabled: false,
-                                    //     child: Text('Not in Location',
-                                    //         style: TextStyle(
-                                    //             fontWeight: FontWeight.bold)),
-                                    //   ),
-                                    // // show packages that are not in widget.packagesonSearch
-                                    // ...snapshot.data!.bookingItems
-                                    //         ?.where((element) =>
-                                    //             false ==
-                                    //             widget.packagesonSearch
-                                    //                 ?.contains(element.id))
-                                    //         .map((e) => DropdownMenuItem(
-                                    //               value: e,
-                                    //               enabled: false,
-                                    //               child: Text(
-                                    //                   '${e.name} - ${e.price}',
-                                    //                   style: const TextStyle(
-                                    //                       color:Colors.grey)),
-                                    //             ))
-                                    //         .toList() ??
-                                    //     [],
-
                                     //ignore the upper code we want to temporarily show all packages
 
                                     ...snapshot.data!.bookingItems

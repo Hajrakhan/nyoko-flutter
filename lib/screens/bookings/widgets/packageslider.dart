@@ -10,7 +10,7 @@ import 'package:shimmer/shimmer.dart';
 Widget packagesSlider(BuildContext context, List<BookingItem> bookingItem) {
   return CarouselSlider(
     options: CarouselOptions(
-      height: 500,
+      height: 450,
       viewportFraction: 1,
       enableInfiniteScroll: false,
       animateToClosest: false,
@@ -27,8 +27,8 @@ Widget packagesSlider(BuildContext context, List<BookingItem> bookingItem) {
         builder: (BuildContext context) {
           return packageCardProfile(
             image: i.coverImage ?? '',
-            title: i.name!.length > 20
-                ? '${i.name!.substring(0, 20)}...'
+            title: i.name!.length > 30
+                ? '${i.name!.substring(0, 30)}...'
                 : i.name ?? '',
             price: i.price ?? '',
             category: i.catagoryId!.name ?? '',

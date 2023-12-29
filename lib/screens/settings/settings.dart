@@ -116,13 +116,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             color: ColorConsts.kBodyTextColor,
                           ),
                           onTap: () async {
-                            EasyLoading.show(status: 'Swtitching account');
+                            GoRouter.of(context).push('/');
+
                             await Provider.of<ProfileP>(context, listen: false)
                                 .switchProfile()
-                                .then((value) {
-                              EasyLoading.dismiss();
-                              GoRouter.of(context).push('/');
-                            });
+                                .then((value) {});
                           },
                         );
                       }

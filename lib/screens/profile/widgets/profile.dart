@@ -390,7 +390,7 @@ class _ProfileShowState extends State<ProfileShow> {
                                           'snapshot.hasData ${snapshot.data?.totalRating}');
                                       if (snapshot.hasData) {
                                         return Text(
-                                          '${snapshot.data?.totalRating} .${snapshot.data?.totalReviews} Reviews',
+                                          '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
                                           style: const TextStyle(
                                             fontSize: 12,
                                             fontFamily: kFontFamily,
