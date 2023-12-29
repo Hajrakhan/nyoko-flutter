@@ -47,7 +47,8 @@ class _NotificationTileState extends State<NotificationTile> {
         if (url.isNotEmpty) {
           String role = isPhotographer ? 'photographer' : 'user';
           if (widget.notification.forRole != role) {
-            await Provider.of<ProfileP>(context, listen: false).switchProfile();
+            await Provider.of<ProfileP>(context, listen: false)
+                .switchProfile(context);
             GoRouter.of(context).push(url, extra: {"source": 'app'});
           } else {
             context.push(url, extra: {"source": 'app'});

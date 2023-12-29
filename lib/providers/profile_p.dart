@@ -1,6 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/transactions.dart';
@@ -85,7 +85,7 @@ class ProfileP with ChangeNotifier {
   }
 
   //switch the profile
-  Future<void> switchProfile() async {
+  Future<void> switchProfile(BuildContext context) async {
     BookingP bookingP = BookingP();
     bookingP.emptyBookingLists();
     NotificationProvider notif = NotificationProvider();
@@ -95,6 +95,7 @@ class ProfileP with ChangeNotifier {
 
     await Profile.switchProfile();
     await Auth.me();
+    RestartWidget.restartApp(context);
   }
 
   //update the profile
