@@ -101,7 +101,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   withNavBar: true);
                             } else {
                               Provider.of<ProfileP>(context, listen: false)
-                                  .switchProfile(context);
+                                  .switchProfile();
                             }
                           },
                         );

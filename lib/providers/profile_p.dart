@@ -96,7 +96,6 @@ class ProfileP with ChangeNotifier {
     chat.emptyChat();
 
     await Auth.me();
-    RestartWidget.restartApp(context);
   }
 
   //update the profile

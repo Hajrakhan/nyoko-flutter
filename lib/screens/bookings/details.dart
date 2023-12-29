@@ -301,7 +301,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                 onTap: () => {
                                   showDatePicker(
                                       context: context,
-                                      initialDate: DateTime.now(),
+                                      initialDate: startDateTime,
                                       firstDate: DateTime.now(),
                                       lastDate: DateTime(2050),
                                       initialEntryMode:
@@ -313,7 +313,22 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                       //avoid selecting past dates
                                       ).then((value) {
                                     setState(() {
-                                      startDateTime = value!;
+                                      DateTime today = DateTime.now();
+
+                                      bool isToday =
+                                          value!.year == today.year &&
+                                              value.month == today.month &&
+                                              value.day == today.day;
+                                      if (isToday) {
+                                        startDateTime = DateTime.now()
+                                            .add(const Duration(hours: 1));
+                                        endDateTime = DateTime.now()
+                                            .add(const Duration(hours: 2));
+                                      } else {
+                                        startDateTime = value!;
+                                        endDateTime = value!
+                                            .add(const Duration(hours: 1));
+                                      }
                                     });
                                   })
                                 },
@@ -373,18 +388,18 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                     .withOpacity(0.9),
                                                 builder: (context) {
                                                   //make the startDateTime and endDateTime to be the same day and on 12:00 am
-                                                  startDateTime = DateTime(
-                                                      startDateTime.year,
-                                                      startDateTime.month,
-                                                      startDateTime.day,
-                                                      0,
-                                                      00);
-                                                  endDateTime = DateTime(
-                                                      startDateTime.year,
-                                                      startDateTime.month,
-                                                      startDateTime.day,
-                                                      0,
-                                                      00);
+                                                  // startDateTime = DateTime(
+                                                  //     startDateTime.year,
+                                                  //     startDateTime.month,
+                                                  //     startDateTime.day,
+                                                  //     0,
+                                                  //     00);
+                                                  // endDateTime = DateTime(
+                                                  //     startDateTime.year,
+                                                  //     startDateTime.month,
+                                                  //     startDateTime.day,
+                                                  //     0,
+                                                  //     00);
                                                   List<BusyHours> busyHours =
                                                       [];
 
@@ -457,7 +472,9 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                       .toList();
                                                   return TimeRangePickCustom(
                                                     busyHours: busyHoursList,
-                                                    selectedDate: startDateTime,
+                                                    selectedDate: DateTime.now()
+                                                        .add(const Duration(
+                                                            hours: 1)),
                                                     onDateRangeSelected:
                                                         (start, end) {
                                                       setState(() {
