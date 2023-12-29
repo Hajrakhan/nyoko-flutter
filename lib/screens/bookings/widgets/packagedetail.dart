@@ -164,7 +164,7 @@ class PackageDetails extends StatelessWidget {
               //package details eg number of photos, duration etc in bullet points
 
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 15),
+                padding: const EdgeInsets.only(left: 15, right: 15, bottom: 30),
                 child: Text(
                   'Duration: ${bookingItem.time} hours',
                   style: const TextStyle(
