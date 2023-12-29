@@ -260,6 +260,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                     onRangeSelected: (start, end, focusedDay) async {
                       setState(() {
                         _rangeStart = start!;
+                        _date = start!;
                         _rangeEnd = end ?? start;
                       });
                     },
