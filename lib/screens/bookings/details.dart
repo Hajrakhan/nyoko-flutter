@@ -900,7 +900,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                       'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
                                   button: 'Go To Photoshoots',
                                   onPressed: () {
-                                    context.go('/bottombarnew/1');
+                                    context.pushReplacement('/bottombarnew/1');
                                   }));
                         },
                       ),
