@@ -869,13 +869,13 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                     if (deliverables.isEmpty) {
                                       return;
                                     }
-                                    String a = deliverables
+
+                                    String folderName = deliverables
                                         .where((element) =>
                                             element.booking.id ==
-                                            widget.booking!.id)
+                                            widget.bookingId)
                                         .first
                                         .folder!;
-
                                     PersistentNavBarNavigator.pushNewScreen(
                                         context,
                                         screen: UploadManagerScreen(
@@ -883,20 +883,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                                 bookingStatus == 'Delivered'
                                                     ? false
                                                     : true,
-                                            folderName: deliverables
-                                                    .where((element) =>
-                                                        element.booking.id ==
-                                                        widget.booking!.id)
-                                                    .first
-                                                    .folder ??
-                                                '',
-                                            bookingId: int.parse(deliverables
-                                                .where((element) =>
-                                                    element.booking.id ==
-                                                    widget.booking!.id)
-                                                .first
-                                                .folder!
-                                                .split('/')[1])),
+                                            folderName: folderName ?? '',
+                                            bookingId: int.parse(
+                                                folderName.split('/')[1])),
                                         withNavBar: true);
                                   },
                                   child: Container(

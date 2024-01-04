@@ -104,19 +104,26 @@ class _InviteScreenState extends State<InviteScreen> {
                                             if (value == 201)
                                               {
                                                 EasyLoading.dismiss(),
-                                                GoRouter.of(context)
+                                                Navigator.of(context)
                                                     .pushReplacement(
-                                                  '/${MessageScreen.routeName}',
-                                                  extra: ScreenArguments(
-                                                      message2: null,
-                                                      title: 'Invitation sent',
-                                                      message:
-                                                          'Invitation sent successfully',
-                                                      button: 'Back',
-                                                      onPressed: () {
-                                                        Navigator.pop(context);
-                                                      }),
-                                                )
+                                                        MaterialPageRoute(
+                                                  builder:
+                                                      (BuildContext context) {
+                                                    return MessageScreen(
+                                                      args: ScreenArguments(
+                                                          message2: null,
+                                                          title:
+                                                              'Invitation sent',
+                                                          message:
+                                                              'Invitation sent successfully',
+                                                          button: 'Back',
+                                                          onPressed: () {
+                                                            Navigator.pop(
+                                                                context);
+                                                          }),
+                                                    );
+                                                  },
+                                                )),
                                               }
                                             else
                                               {

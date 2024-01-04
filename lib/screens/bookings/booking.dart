@@ -505,7 +505,8 @@ class _BookingScreenState extends State<BookingScreen> {
                                                               button:
                                                                   'Go To Photoshoots',
                                                               onPressed: () {
-                                                                context.go(
+                                                                context
+                                                                    .pushReplacement(
                                                                   '/bottombarnew/${1}',
                                                                 );
                                                               }),

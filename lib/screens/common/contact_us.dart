@@ -175,19 +175,25 @@ class _ContactUsState extends State<ContactUs> {
                                         .contactUs(contactUsModel)
                                         .then((value) => {
                                               EasyLoading.dismiss(),
-                                              GoRouter.of(context)
+                                              Navigator.of(context)
                                                   .pushReplacement(
-                                                '/${MessageScreen.routeName}',
-                                                extra: ScreenArguments(
-                                                    message2: null,
-                                                    title: 'Thank you',
-                                                    message:
-                                                        'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
-                                                    button: 'Home',
-                                                    onPressed: () {
-                                                      Navigator.pop(context);
-                                                    }),
-                                              )
+                                                      MaterialPageRoute(
+                                                builder:
+                                                    (BuildContext context) {
+                                                  return MessageScreen(
+                                                    args: ScreenArguments(
+                                                        message2: null,
+                                                        title: 'Thank you',
+                                                        message:
+                                                            'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+                                                        button: 'Home',
+                                                        onPressed: () {
+                                                          context.pushReplacement(
+                                                              '/bottombarnew/0');
+                                                        }),
+                                                  );
+                                                },
+                                              )),
                                             });
                                   }
                                 }),
