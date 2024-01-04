@@ -13,6 +13,8 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  DateTime? currentBackPressTime;
+
   @override
   void initState() {
     super.initState();
@@ -27,12 +29,14 @@ class _SplashScreenState extends State<SplashScreen> {
     });
   }
 
-  void _navigate(bool? isLogedIn) {
+  void _navigate(bool? isLogedIn) async {
     if (mounted) {
       if (isLogedIn == true) {
-        GoRouter.of(context).replace('/bottombarnew/${0}');
+        await GoRouter.of(context).replace('/bottombarnew/${0}');
+        setState(() {});
       } else {
-        GoRouter.of(context).replace('/login');
+        await GoRouter.of(context).replace('/login');
+        setState(() {});
       }
     }
   }
@@ -44,13 +48,29 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Container(
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage('assets/splash.gif'),
-              fit: BoxFit.fitWidth,
+    return WillPopScope(
+      onWillPop: () async {
+        DateTime now = DateTime.now();
+        if (currentBackPressTime == null ||
+            now.difference(currentBackPressTime!) > Duration(seconds: 2)) {
+          currentBackPressTime = now;
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Press back again to exit'),
+            ),
+          );
+          return false;
+        }
+        return true;
+      },
+      child: Scaffold(
+        body: Center(
+          child: Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage('assets/splash.gif'),
+                fit: BoxFit.fitWidth,
+              ),
             ),
           ),
         ),

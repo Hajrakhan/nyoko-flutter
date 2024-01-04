@@ -114,7 +114,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             color: ColorConsts.kBodyTextColor,
                           ),
                           onTap: () async {
-                            GoRouter.of(context).push('/');
+                            GoRouter.of(context).pushReplacement('/');
 
                             await Provider.of<ProfileP>(context, listen: false)
                                 .switchProfile()

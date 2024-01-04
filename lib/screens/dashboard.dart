@@ -75,90 +75,96 @@ class _DashboardScreenState extends State<DashboardScreen> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     List<BookingModel> pendingRequests =
         Provider.of<BookingP>(context).pendingBookings;
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Container(
-          margin: const EdgeInsets.only(top: AlignmentConstants.topPadding),
-          padding: const EdgeInsets.symmetric(
-              horizontal: AlignmentConstants.horizontalPadding),
-          child: Column(
-            children: [
-              topGridDesktop(),
-              listDashboardDesktop(context),
-              Container(
-                height: 1,
-                width: double.infinity,
-                color: ColorConsts.kCardsColor,
-              ),
-              Consumer<BookingP>(builder: (context, BookingP booking, child) {
-                return booking.isLoading
-                    ? ListView.builder(
-                        itemCount: 3,
-                        padding: EdgeInsets.zero,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemBuilder: (context, index) {
-                          return shimmerBookingCard(context);
-                        },
-                      )
-                    : Column(
-                        children: [
-                          pendinReqBarDesktop(
-                              context, pendingRequests.length.toString()),
-                          ListView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: pendingRequests.length + 1,
-                            padding: EdgeInsets.zero,
-                            itemBuilder: (context, index) {
-                              if (index == 0) {
-                                if (pendingRequests.isEmpty) {
-                                  return noRequestFound(1);
+    return PopScope(
+      canPop: true,
+      onPopInvoked: (a) {
+        print('invoked');
+      },
+      child: Scaffold(
+        body: SingleChildScrollView(
+          child: Container(
+            margin: const EdgeInsets.only(top: AlignmentConstants.topPadding),
+            padding: const EdgeInsets.symmetric(
+                horizontal: AlignmentConstants.horizontalPadding),
+            child: Column(
+              children: [
+                topGridDesktop(),
+                listDashboardDesktop(context),
+                Container(
+                  height: 1,
+                  width: double.infinity,
+                  color: ColorConsts.kCardsColor,
+                ),
+                Consumer<BookingP>(builder: (context, BookingP booking, child) {
+                  return booking.isLoading
+                      ? ListView.builder(
+                          itemCount: 3,
+                          padding: EdgeInsets.zero,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            return shimmerBookingCard(context);
+                          },
+                        )
+                      : Column(
+                          children: [
+                            pendinReqBarDesktop(
+                                context, pendingRequests.length.toString()),
+                            ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: pendingRequests.length + 1,
+                              padding: EdgeInsets.zero,
+                              itemBuilder: (context, index) {
+                                if (index == 0) {
+                                  if (pendingRequests.isEmpty) {
+                                    return noRequestFound(1);
+                                  }
+                                  return Container(
+                                    color: Colors.green,
+                                    height: 0,
+                                  );
                                 }
-                                return Container(
-                                  color: Colors.green,
-                                  height: 0,
-                                );
-                              }
 
-                              return RequestCard(
-                                booking: pendingRequests[index - 1],
-                                key: ValueKey(pendingRequests[index - 1].id),
-                                name:
-                                    '${pendingRequests[index - 1].user!.firstName}  ${pendingRequests[index - 1].user!.lastName}',
-                                location: pendingRequests[index - 1]
-                                            .bookingLocation ==
-                                        ''
-                                    ? 'No location'
-                                    : '${pendingRequests[index - 1].bookingLocation}',
-                                totalPrices:
-                                    '${pendingRequests[index - 1].priceindigit}',
-                                avatar: pendingRequests[index - 1]
-                                        .user!
-                                        .profilePhoto ??
-                                    'https://via.placeholder.com/150',
-                                time: CommonFunctions.formatTime(
-                                    pendingRequests[index - 1].startDate.hour,
-                                    pendingRequests[index - 1]
-                                        .startDate
-                                        .minute),
-                                date:
-                                    '${pendingRequests[index - 1].startDate.year}-${pendingRequests[index - 1].startDate.month}-${pendingRequests[index - 1].startDate.day}',
-                                message: pendingRequests[index - 1].about,
-                                price: pendingRequests[index - 1].price ?? "",
-                                isPhotographer: isPhotographer,
-                                status: pendingRequests[index - 1]
-                                    .bookingStatus
-                                    ?.name,
-                                bookingItem:
-                                    pendingRequests[index - 1].bookingItemId,
-                              );
-                            },
-                          ),
-                        ],
-                      );
-              }),
-            ],
+                                return RequestCard(
+                                  booking: pendingRequests[index - 1],
+                                  key: ValueKey(pendingRequests[index - 1].id),
+                                  name:
+                                      '${pendingRequests[index - 1].user!.firstName}  ${pendingRequests[index - 1].user!.lastName}',
+                                  location: pendingRequests[index - 1]
+                                              .bookingLocation ==
+                                          ''
+                                      ? 'No location'
+                                      : '${pendingRequests[index - 1].bookingLocation}',
+                                  totalPrices:
+                                      '${pendingRequests[index - 1].priceindigit}',
+                                  avatar: pendingRequests[index - 1]
+                                          .user!
+                                          .profilePhoto ??
+                                      'https://via.placeholder.com/150',
+                                  time: CommonFunctions.formatTime(
+                                      pendingRequests[index - 1].startDate.hour,
+                                      pendingRequests[index - 1]
+                                          .startDate
+                                          .minute),
+                                  date:
+                                      '${pendingRequests[index - 1].startDate.year}-${pendingRequests[index - 1].startDate.month}-${pendingRequests[index - 1].startDate.day}',
+                                  message: pendingRequests[index - 1].about,
+                                  price: pendingRequests[index - 1].price ?? "",
+                                  isPhotographer: isPhotographer,
+                                  status: pendingRequests[index - 1]
+                                      .bookingStatus
+                                      ?.name,
+                                  bookingItem:
+                                      pendingRequests[index - 1].bookingItemId,
+                                );
+                              },
+                            ),
+                          ],
+                        );
+                }),
+              ],
+            ),
           ),
         ),
       ),

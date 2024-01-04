@@ -848,7 +848,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                       isError = true;
                       error = 'Please select a package';
                     });
-                  } else if (location != "Select Location") {
+                  } else if (location ==null) {
                     setState(() {
                       isError = true;
                       error = 'Please select a location';

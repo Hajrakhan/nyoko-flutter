@@ -157,8 +157,10 @@ class PhotoshootScreen extends StatelessWidget {
                       avatar: isPhotographer
                           ? '${booking.completedBookings[index - 1].user?.profilePhoto}'
                           : '${booking.completedBookings[index - 1].photographer?.profilePhoto}',
-                      time:
-                          '${booking.completedBookings[index - 1].startDate.hour} : ${booking.completedBookings[index - 1].startDate.minute}',
+                      time: CommonFunctions.formatTime(
+                          booking.completedBookings[index - 1].startDate.hour,
+                          booking
+                              .completedBookings[index - 1].startDate.minute),
                       date:
                           '${booking.completedBookings[index - 1].startDate.year} - ${booking.completedBookings[index - 1].startDate.month} - ${booking.completedBookings[index - 1].startDate.day}',
                       message: booking.completedBookings[index - 1].about,
@@ -209,8 +211,10 @@ class PhotoshootScreen extends StatelessWidget {
                       avatar: isPhotographer
                           ? '${booking.cancelledBookings[index - 1].user?.profilePhoto}'
                           : '${booking.cancelledBookings[index - 1].photographer?.profilePhoto}',
-                      time:
-                          '${booking.cancelledBookings[index - 1].startDate.hour} : ${booking.cancelledBookings[index - 1].startDate.minute}',
+                      time: CommonFunctions.formatTime(
+                          booking.cancelledBookings[index - 1].startDate.hour,
+                          booking
+                              .cancelledBookings[index - 1].startDate.minute),
                       date:
                           '${booking.cancelledBookings[index - 1].startDate.year} - ${booking.cancelledBookings[index - 1].startDate.month} - ${booking.cancelledBookings[index - 1].startDate.day}',
                       message: booking.cancelledBookings[index - 1].about,
