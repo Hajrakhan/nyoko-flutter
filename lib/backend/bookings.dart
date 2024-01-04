@@ -35,16 +35,10 @@ class Bookings {
           await ApiWrapper.get('/booking/booking/$id', isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        BookingModel? bookings;
-        for (var i = 0; i < data.length; i++) {
-          //replace the bookingStatus with the status from the booking
-          data[i]['booking']['status'] =
-              BookingStatus.fromMap(data[i]['booking']['status']);
+        // BookingModel? bookings;
+        List<BookingModel> bookings = bookingModelFromJson(response.body);
 
-          bookings = BookingModel.fromMap(data[i]['booking']);
-        }
-
-        return bookings;
+        return bookings[0];
       } else {
         return null;
       }
