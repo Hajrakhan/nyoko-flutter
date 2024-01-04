@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/models/searchedUser.dart';
 import 'package:nyoko/providers/userP.dart';
+import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
-import 'package:nyoko/screens/settings/widgets/savedphotographertile.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
@@ -118,8 +119,33 @@ class _BookMarkedUserScreenState extends State<BookMarkedUserScreen> {
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: snapshot.data!.length,
                             itemBuilder: (context, index) {
-                              return SaveUserTile(
-                                  snapshot.data![index], context);
+                              return SearchedUser(
+                                searched: SearchedUserModel(
+                                  isBookmarked: true,
+                                  minPrice: 'QAR111',
+                                  bookingItems: [],
+                                  rating: 4,
+                                  photographer: Photographer(
+                                    id: snapshot.data![index].bookmarkedUser.id,
+                                    firstName: snapshot
+                                        .data![index].bookmarkedUser.firstName,
+                                    lastName: snapshot
+                                        .data![index].bookmarkedUser.lastName,
+                                    username: snapshot
+                                        .data![index].bookmarkedUser.username,
+                                    profilePhoto: snapshot.data![index]
+                                        .bookmarkedUser.profilePhoto,
+                                    coverPhoto: snapshot
+                                        .data![index].bookmarkedUser.coverPhoto,
+                                  ),
+                                ),
+                                selectedsDate: DateTime.now(),
+                                selectedeDate: DateTime.now(),
+                                location: "",
+                                showBookmarked: false,
+                              );
+                              // return SaveUserTile(
+                              //     snapshot.data![index], context);
                             },
                           );
                         }

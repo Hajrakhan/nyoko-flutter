@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
@@ -171,31 +172,20 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                 if (value == 201)
                                                   {
                                                     EasyLoading.dismiss(),
-                                                    Navigator.push(
+                                                    Navigator.pushReplacement(
                                                         context,
                                                         MaterialPageRoute(
                                                             builder: (context) =>
                                                                 MessageScreen(
-                                                                  args:
-                                                                      ScreenArguments(
-                                                                    message2:
-                                                                        null,
-                                                                    title:
-                                                                        'Thank you',
-                                                                    message:
-                                                                        'Your message has been sent successfully our team will review it and get back to you as soon as possible',
-                                                                    button:
-                                                                        'Back',
-                                                                    route: SettingsScreen(
-                                                                        isPhotographer:
-                                                                            Provider.of<ProfileP>(context)
-                                                                                .isVerifiedPhotographer(),
-                                                                        isAbleToRequest:
-                                                                            Provider.of<ProfileP>(context)
-                                                                                .ableToRequest,
-                                                                        isLogedIn:
-                                                                            Provider.of<Authentication>(context).isAuth),
-                                                                  ),
+                                                                  args: ScreenArguments(
+                                                                      message2: null,
+                                                                      title: 'Thank you',
+                                                                      message: 'Your message has been sent successfully our team will review it and get back to you as soon as possible',
+                                                                      button: 'Back',
+                                                                      onPressed: () {
+                                                                        Navigator.pop(
+                                                                            context);
+                                                                      }),
                                                                 )))
                                                   }
                                                 else

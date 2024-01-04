@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/common.dart';
@@ -11,6 +12,7 @@ import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -502,8 +504,11 @@ class _BookingScreenState extends State<BookingScreen> {
                                                                   'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
                                                               button:
                                                                   'Go To Photoshoots',
-                                                              route:
-                                                                  const PhotoshootScreen()),
+                                                              onPressed: () {
+                                                                context.go(
+                                                                  '/bottombarnew/${1}',
+                                                                );
+                                                              }),
                                                         )))
                                           }
                                         else

@@ -178,7 +178,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const SizedBox(height: 27),
                                 const Center(
                                   child: Text(
                                     'Now add your Police Certificate as part of our documentation and verification process. This helps us to accurately confirm your identity.',
@@ -493,7 +492,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       title: 'Done',
                       onPressed: () async {
                         //pop two screens
-                        GoRouter.of(context).push('/bottombarnew');
+                        GoRouter.of(context).push('/bottombarnew/${0}');
                       },
                     ),
                     SizedBox(

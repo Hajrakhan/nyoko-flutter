@@ -6,6 +6,7 @@ Widget headingCommon(String title) {
   return Text(
     title,
     overflow: TextOverflow.ellipsis,
+    maxLines: 2,
     style: const TextStyle(
       color: ColorConsts.kHeadingsAndLogosColor,
       fontSize: 25,

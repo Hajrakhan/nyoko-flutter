@@ -30,7 +30,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void _navigate(bool? isLogedIn) {
     if (mounted) {
       if (isLogedIn == true) {
-        GoRouter.of(context).replace('/bottombarnew');
+        GoRouter.of(context).replace('/bottombarnew/${0}');
       } else {
         GoRouter.of(context).replace('/login');
       }

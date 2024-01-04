@@ -184,9 +184,9 @@ class _ContactUsState extends State<ContactUs> {
                                                     message:
                                                         'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
                                                     button: 'Home',
-                                                    route: BottomBarNew(
-                                                      selectedIndex: 0,
-                                                    )),
+                                                    onPressed: () {
+                                                      Navigator.pop(context);
+                                                    }),
                                               )
                                             });
                                   }

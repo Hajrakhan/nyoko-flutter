@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -55,6 +56,7 @@ import 'package:nyoko/screens/explore.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/create.dart';
+import 'package:nyoko/screens/packages/edit.dart';
 import 'package:nyoko/screens/photoshootDetails.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
@@ -154,7 +156,9 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
               path: BottomBarNew.routeName,
               builder: (_, __) => BottomBarNew(
-                selectedIndex: 0,
+                selectedIndex: __.pathParameters['selectedIndex'] != null
+                    ? int.parse(__.pathParameters['selectedIndex']!)
+                    : 0,
               ),
             ),
             GoRoute(
@@ -205,7 +209,7 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) {
                   return ForgotPassScreen(
                     onPressed: () {
-                      GoRouter.of(_).replace('/bottombarnew');
+                      GoRouter.of(_).replace('/bottombarnew/${0}');
                     },
                   );
                 }),
@@ -222,14 +226,16 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: ProfileScreen.routeName,
                 builder: (_, __) => ProfileScreen(
-                    onPressed: () => GoRouter.of(_).push('/bottombarnew'))),
+                    onPressed: () =>
+                        GoRouter.of(_).push('/bottombarnew/${0}'))),
             GoRoute(
                 path: AccountScreen.routeName,
                 builder: (_, __) => const AccountScreen()),
             GoRoute(
                 path: ContactUs.routeName,
                 builder: (_, __) => ContactUs(
-                      onPressed: () => GoRouter.of(_).push('/bottombarnew'),
+                      onPressed: () =>
+                          GoRouter.of(_).push('/bottombarnew/${0}'),
                     )),
             GoRoute(
                 path: FeedBackScreen.routeName,
@@ -317,7 +323,7 @@ class _MyAppState extends State<MyApp> {
                       bookingId: int.parse(__.pathParameters['id']!),
                       onPressed: __.extra == null
                           ? () {
-                              GoRouter.of(context).push('/bottombarnew');
+                              GoRouter.of(context).push('/bottombarnew/${0}');
                             }
                           : () {
                               context.pop();
@@ -334,16 +340,17 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: BecomePhotographerScreen.routeName,
                 builder: (_, __) => BecomePhotographerScreen(
-                    onPressed: () => GoRouter.of(_).push('/bottombarnew'))),
+                    onPressed: () =>
+                        GoRouter.of(_).push('/bottombarnew/${0}'))),
             GoRoute(
                 path: ResetPassScreen.routeName,
                 builder: (context, __) => ResetPassScreen(
                     code: __.pathParameters['code']!,
                     onPressed: () =>
-                        GoRouter.of(context).push('/bottombarnew'))),
+                        GoRouter.of(context).push('/bottombarnew/${0}'))),
             GoRoute(
-                path: CalanderScreen.routeName,
-                builder: (_, __) => const CalanderScreen()),
+                path: CalenderScreen.routeName,
+                builder: (_, __) => const CalenderScreen()),
             GoRoute(
                 path: ChecklistScreen.routeName,
                 builder: (_, __) => const ChecklistScreen()),

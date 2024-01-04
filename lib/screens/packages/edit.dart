@@ -8,6 +8,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -30,7 +31,7 @@ import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
 
 class EditPkgWidget extends StatefulWidget {
-  static const routeName = '/editPkg';
+  static const routeName = 'editPkg';
   final PackageModel pkg;
   const EditPkgWidget({super.key, required this.pkg});
 
@@ -94,7 +95,10 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
     return Form(
       key: _formKey,
       child: Scaffold(
-        appBar: AppBar(leading: backButton(context)),
+        appBar: AppBar(
+            leading: backButton(context, onPressed: () {
+          GoRouter.of(context).pushReplacement('/${PackagesScreen.routeName}');
+        })),
         body: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: ConstrainedBox(

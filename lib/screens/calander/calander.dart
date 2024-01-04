@@ -9,15 +9,15 @@ import 'package:nyoko/widgets/photoshoots/request_card.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 
-class CalanderScreen extends StatefulWidget {
+class CalenderScreen extends StatefulWidget {
   static const String routeName = 'calender';
-  const CalanderScreen({super.key});
+  const CalenderScreen({super.key});
 
   @override
-  State<CalanderScreen> createState() => _CalanderScreenState();
+  State<CalenderScreen> createState() => _CalenderScreenState();
 }
 
-class _CalanderScreenState extends State<CalanderScreen> {
+class _CalenderScreenState extends State<CalenderScreen> {
   DateTime? start = DateTime.now();
   DateTime? end = DateTime.now();
   bool selectionMode = false;
@@ -293,16 +293,16 @@ class _CalanderScreenState extends State<CalanderScreen> {
                   ),
                 ),
                 const SizedBox(height: 30),
-                if (_rangeStart == _rangeEnd && _date == _rangeStart)
-                  const Text(
-                    "Your Bookings",
-                    style: TextStyle(
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                if (_rangeStart == _rangeEnd && _date != _rangeStart)
+                // if (_rangeStart == _rangeEnd && _date == _rangeStart)
+                //   const Text(
+                //     "Your Bookings",
+                //     style: TextStyle(
+                //       color: ColorConsts.kHeadingsAndLogosColor,
+                //       fontSize: 16,
+                //       fontWeight: FontWeight.bold,
+                //     ),
+                //   ),
+                if (CommonFunctions.compareDateOnly(_rangeStart, _rangeEnd))
                   Text(
                     "Bookings on ${DateFormat.yMMMMd().format(_rangeStart)}",
                     style: const TextStyle(
@@ -311,7 +311,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                if (_rangeStart != _rangeEnd)
+                if (!CommonFunctions.compareDateOnly(_rangeStart, _rangeEnd))
                   Text(
                     "Bookings from ${DateFormat.yMMMMd().format(_rangeStart)} to ${DateFormat.yMMMMd().format(_rangeEnd)}",
                     style: const TextStyle(
@@ -396,7 +396,7 @@ class _CalanderScreenState extends State<CalanderScreen> {
                               date:
                                   '${booking.startDate.year}-${booking.startDate.month}-${booking.startDate.day}',
                               message: booking.about,
-                              price: booking.bookingItemId?.price ?? "",
+                              price: booking.price ?? "",
                               isPhotographer: true,
                               status: booking.bookingStatus!.name,
                               bookingItem: booking.bookingItemId,

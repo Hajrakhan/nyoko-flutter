@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/auth/widgets/heading.dart';
@@ -16,7 +18,10 @@ class MessageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(leading: backButton(context)),
+      appBar: AppBar(
+          leading: backButton(
+        context,
+      )),
       body: Container(
         width: MediaQuery.of(context).size.width,
         //background image
@@ -43,24 +48,10 @@ class MessageScreen extends StatelessWidget {
                       ),
                       child: textCustom(title: args.message, maxLines: 8),
                     )
-                  : SizedBox(),
+                  : const SizedBox(),
               args.button != null
-                  ? buttonCustom(
-                      title: args.button!,
-                      onPressed: () {
-                        //push named and clear stack
-                        // Navigator.of(context).pushNamedAndRemoveUntil(
-                        //     args.route, (Route<dynamic> route) => false);
-                        PersistentNavBarNavigator.pushNewScreen(
-                          context,
-                          screen: args.route!,
-                          withNavBar: true,
-                          pageTransitionAnimation:
-                              PageTransitionAnimation.cupertino,
-                        );
-                      },
-                    )
-                  : SizedBox(),
+                  ? buttonCustom(title: args.button!, onPressed: args.onPressed)
+                  : const SizedBox(),
             ],
           ),
         ),
@@ -75,27 +66,28 @@ class ScreenArguments {
   final String? message2;
 
   final String? button;
-  final Widget? route;
+  final Function()? onPressed;
 
-  ScreenArguments(
-      {required this.title,
-      required this.message,
-      required this.message2,
-      required this.button,
-      this.route});
+  ScreenArguments({
+    required this.title,
+    required this.message,
+    required this.message2,
+    required this.button,
+    this.onPressed,
+  });
 
   ScreenArguments.fromJson(Map<String, dynamic> json)
       : title = json['title'],
         message = json['message'],
         message2 = json['message2'],
         button = json['button'],
-        route = json['route'];
+        onPressed = json['onPressed'];
 
   Map<String, dynamic> toJson() => {
         'title': title,
         'message': message,
         'message2': message2,
         'button': button,
-        'route': route,
+        'onPressed': onPressed,
       };
 }

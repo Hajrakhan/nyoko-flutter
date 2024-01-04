@@ -22,7 +22,6 @@ class BookingDetailScreen extends StatefulWidget {
   final int id;
   DateTime startDateTime;
   DateTime endDateTime;
-  String? location;
   List<int>? packagesonSearch;
   final String reviewdata;
   final Future<PhotographerFullProfile> photographerFUllProfile;
@@ -31,7 +30,6 @@ class BookingDetailScreen extends StatefulWidget {
       required this.id,
       required this.startDateTime,
       required this.endDateTime,
-      this.location,
       this.packagesonSearch,
       this.reviewdata = '0.0 (0 reviews)',
       required this.photographerFUllProfile})
@@ -47,10 +45,11 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
   late Future<PhotographerFullProfile> photographerFUllProfile;
   var _selectedPkg;
   final TextEditingController _descriptionController = TextEditingController();
-  String location = 'Select Location';
-  bool invalidDate = false;
-  bool invalidPackage = false;
-  bool invalidLocation = false;
+  String? location;
+  bool? isError = false;
+  String? error;
+
+  bool isToday = true;
   //form key
   final _formKey = GlobalKey<FormState>();
   @override
@@ -58,7 +57,6 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
     photographerFUllProfile = Future.value(widget.photographerFUllProfile);
     startDateTime = startDateTime;
     endDateTime = endDateTime;
-    location = widget.location ?? 'Select Location';
     super.initState();
   }
 
@@ -231,31 +229,44 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
               ),
             ),
             const SizedBox(height: 27),
-            if (invalidDate)
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: InfoWidget(
-                  content:
-                      'The time difference between the start and end time must be greater than 1 hour',
-                  type: 'error',
-                ),
-              ),
-            if (invalidPackage)
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: InfoWidget(
-                  content: 'Please select a package',
-                  type: 'error',
-                ),
-              ),
-            if (invalidLocation)
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: InfoWidget(
-                  content: 'Please select a location',
-                  type: 'error',
-                ),
-              ),
+            // if (invalidDate)
+            //   const Padding(
+            //     padding: EdgeInsets.symmetric(horizontal: 20),
+            //     child: InfoWidget(
+            //       content:
+            //           'The time difference between the start and end time must be greater than 1 hour',
+            //       type: 'error',
+            //     ),
+            //   ),
+            // if (invalidPackage)
+            //   const Padding(
+            //     padding: EdgeInsets.symmetric(horizontal: 20),
+            //     child: InfoWidget(
+            //       content: 'Please select a package',
+            //       type: 'error',
+            //     ),
+            //   ),
+
+            // if (isError)
+            //   const Padding(
+            //     padding: EdgeInsets.symmetric(horizontal: 20),
+            //     child: InfoWidget(
+            //       content: 'Please select a location',
+            //       type: 'error',
+            //     ),
+            //   ),
+
+            error != null
+                ? Container(
+                    padding:
+                        const EdgeInsets.only(bottom: 10, left: 20, right: 20),
+                    child: InfoWidget(
+                      content: error!,
+                      type: isError == true ? 'error' : 'success',
+                    ),
+                  )
+                : const SizedBox.shrink(),
+
             const SizedBox(height: 10),
 
             // first section for date and time picker with package
@@ -315,10 +326,9 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                     setState(() {
                                       DateTime today = DateTime.now();
 
-                                      bool isToday =
-                                          value!.year == today.year &&
-                                              value.month == today.month &&
-                                              value.day == today.day;
+                                      isToday = value!.year == today.year &&
+                                          value.month == today.month &&
+                                          value.day == today.day;
                                       if (isToday) {
                                         startDateTime = DateTime.now()
                                             .add(const Duration(hours: 1));
@@ -472,9 +482,9 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                       .toList();
                                                   return TimeRangePickCustom(
                                                     busyHours: busyHoursList,
-                                                    selectedDate: DateTime.now()
-                                                        .add(const Duration(
-                                                            hours: 1)),
+                                                    selectedDate: isToday
+                                                        ? DateTime.now()
+                                                        : startDateTime,
                                                     onDateRangeSelected:
                                                         (start, end) {
                                                       setState(() {
@@ -694,13 +704,13 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                           builder: (context) => MapScreen(
                                                 onLocationSelected: (value) {
                                                   setState(() {
-                                                    widget.location = value;
+                                                    location = value;
                                                   });
                                                 },
                                               )));
                                 },
                                 child: Text(
-                                  widget.location ?? 'Select Location',
+                                  location ?? 'Select Location',
                                   style: const TextStyle(
                                     fontSize: 16,
                                     color: ColorConsts.kHeadingsAndLogosColor,
@@ -832,30 +842,24 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: TextButton(
                 onPressed: () async {
-                  //check if the time is not less than 1 hour
-
-                  int diff = startDateTime.difference(endDateTime).inHours * -1;
-                  if (diff < 1) {
-                    setState(() {
-                      invalidDate = true;
-                    });
-                    return;
-                  } else {
-                    setState(() {
-                      invalidDate = false;
-                    });
-                  }
                   //check if the package is selected
                   if (_selectedPkg == null) {
                     setState(() {
-                      invalidPackage = true;
+                      isError = true;
+                      error = 'Please select a package';
                     });
-                    return;
+                  } else if (location != "Select Location") {
+                    setState(() {
+                      isError = true;
+                      error = 'Please select a location';
+                    });
                   } else {
                     setState(() {
-                      invalidPackage = false;
+                      isError = false;
+                      error = null;
                     });
                   }
+
                   //check if the location is selected
 
                   //check if the description is not empty
@@ -869,9 +873,14 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                       await Provider.of<BookingP>(context, listen: false)
                           .makeBookingRequest(
                     BookingModel(
-                      startDate: startDateTime,
-                      endDate: endDateTime,
-                      bookingLocation: widget.location,
+                      startDate: DateTime(
+                          startDateTime.year,
+                          startDateTime.month,
+                          startDateTime.day,
+                          startDateTime.hour),
+                      endDate: DateTime(endDateTime.year, endDateTime.month,
+                          endDateTime.day, endDateTime.hour),
+                      bookingLocation: location,
                       bookingItemId: BookingItemBookingModel(
                         id: _selectedPkg.id,
                       ),
@@ -879,17 +888,23 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                     ),
                   );
                   if (status == 201) {
-                    GoRouter.of(context).replace('/${MessageScreen.routeName}',
-                        extra: ScreenArguments(
-                            title: 'Booking Request Sent',
-                            message:
-                                'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
-                            message2:
-                                'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-                            button: 'Go To Photoshoots',
-                            route: BottomBarNew(
-                              selectedIndex: 1,
-                            )));
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (BuildContext context) {
+                          return MessageScreen(
+                              args: ScreenArguments(
+                                  title: 'Booking Request Sent',
+                                  message:
+                                      'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                                  message2:
+                                      'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                                  button: 'Go To Photoshoots',
+                                  onPressed: () {
+                                    context.go('/bottombarnew/1');
+                                  }));
+                        },
+                      ),
+                    );
                   } else {
                     EasyLoading.showError('Booking request failed');
                   }

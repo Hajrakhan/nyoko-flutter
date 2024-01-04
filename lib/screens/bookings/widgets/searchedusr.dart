@@ -16,13 +16,15 @@ class SearchedUser extends StatefulWidget {
   final DateTime selectedsDate;
   final DateTime selectedeDate;
   final String? location;
+  final bool? showBookmarked;
 
   const SearchedUser(
       {super.key,
       required this.searched,
       this.location,
       required this.selectedsDate,
-      required this.selectedeDate});
+      required this.selectedeDate,
+      this.showBookmarked});
 
   @override
   State<SearchedUser> createState() => _SearchedUserState();
@@ -98,7 +100,6 @@ class _SearchedUserState extends State<SearchedUser> {
                         right: 10,
                         child: IconButton(
                             onPressed: () {
-                              print('is oressed');
                               Provider.of<UserP>(context, listen: false)
                                   .saveUserData(
                                       widget.searched.photographer!.id ?? 0)
@@ -109,26 +110,26 @@ class _SearchedUserState extends State<SearchedUser> {
                                               widget.searched.isBookmarked =
                                                   !widget
                                                       .searched.isBookmarked!;
-                                              print(
-                                                  widget.searched.isBookmarked);
                                             })
                                           }
                                       });
                             },
-                            icon: widget.searched.isBookmarked!
-                                ? const Icon(
-                                    Icons.favorite,
-                                    size: 30,
-                                    weight: 0.1,
-                                    color: ColorConsts.kBodyTextColor,
-                                  )
-                                : const Icon(
-                                    Icons.favorite_border,
-                                    size: 27,
-                                    weight: 0.1,
-                                    grade: 0.1,
-                                    color: ColorConsts.kBodyTextColor,
-                                  )),
+                            icon: widget.showBookmarked == false
+                                ? SizedBox()
+                                : widget.searched.isBookmarked!
+                                    ? const Icon(
+                                        Icons.favorite,
+                                        size: 30,
+                                        weight: 0.1,
+                                        color: ColorConsts.kCancelButtonColor,
+                                      )
+                                    : const Icon(
+                                        Icons.favorite_border,
+                                        size: 27,
+                                        weight: 0.1,
+                                        grade: 0.1,
+                                        color: ColorConsts.kBodyTextColor,
+                                      )),
                       ),
                     ],
                   ),

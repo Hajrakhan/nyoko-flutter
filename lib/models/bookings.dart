@@ -3,6 +3,12 @@ import 'dart:convert';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/user.dart';
 
+List<BookingModel> bookingModelFromJson(String str) => List<BookingModel>.from(
+    json.decode(str).map((x) => BookingModel.fromMap(x["booking"])));
+
+String bookingModelToJson(List<BookingModel> data) =>
+    json.encode(List<dynamic>.from(data.map((x) => x.toMap())));
+
 class BookingModel {
   BookingModel({
     this.id,
@@ -39,11 +45,6 @@ class BookingModel {
   DateTime? created;
   DateTime? updated;
 
-  factory BookingModel.fromJson(String str) =>
-      BookingModel.fromMap(json.decode(str));
-
-  String toJson() => json.encode(toMap());
-
   factory BookingModel.fromMap(Map<String, dynamic> json) => BookingModel(
         id: json["id"],
         photographer: UserModel.fromMap(json["photographer"]),
@@ -60,7 +61,7 @@ class BookingModel {
             ? null
             : List<Location>.from(
                 json["location"].map((x) => Location.fromMap(x))),
-        bookingStatus: json["status"],
+        bookingStatus: BookingStatus.fromMap(json["status"]),
         bookingLocation: json["booking_location"],
         created: DateTime.parse(json["created"]),
         updated:

@@ -130,7 +130,7 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
                       child: widget.searched.isBookmarked == true
                           ? const Icon(
                               Icons.bookmark,
-                              color: Colors.white,
+                              color: ColorConsts.kCancelButtonColor,
                               size: 20,
                             )
                           : const Icon(
