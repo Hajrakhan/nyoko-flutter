@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/user.dart';
 
 List<BookingModel> bookingModelFromJson(String str) => List<BookingModel>.from(
@@ -21,7 +20,6 @@ class BookingModel {
     required this.about,
     this.price,
     this.priceindigit,
-    this.location,
     this.bookingStatus,
     this.bookingLocation,
     this.created,
@@ -38,7 +36,6 @@ class BookingModel {
   final String about;
   String? price;
   String? priceindigit;
-  List<Location>? location;
   BookingStatus? bookingStatus;
   String? bookingLocation;
   //created and updated
@@ -57,12 +54,8 @@ class BookingModel {
         about: json["about"],
         price: json["price"],
         priceindigit: json["priceindigit"].toString(),
-        location: json["location"] == null
-            ? null
-            : List<Location>.from(
-                json["location"].map((x) => Location.fromMap(x))),
         bookingStatus: BookingStatus.fromMap(json["status"]),
-        bookingLocation: json["booking_location"],
+        bookingLocation: json["location"],
         created: DateTime.parse(json["created"]),
         updated:
             json["updated"] == null ? null : DateTime.parse(json["updated"]),

@@ -23,9 +23,9 @@ class TransactionsBe {
       final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
 
       List<Transaction> transactions = data
-          .map((e) => Transaction.fromMap(e as Map<String, dynamic>))
+          .map((e) => Transaction.fromJson(e as Map<String, dynamic>))
           .toList();
-      transactions.sort((a, b) => b.id.compareTo(a.id));
+
       return transactions;
     } catch (e) {
       throw Exception(e);

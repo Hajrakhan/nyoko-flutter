@@ -17,13 +17,19 @@ class Bookings {
 
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        List<BookingModel> bookings = bookingModelFromJson(response.body);
-
+        List<BookingModel> bookings = [];
+        debugPrint(data.length.toString());
+        for (var i = 0; i < data.length; i++) {
+          BookingModel booking = BookingModel.fromMap(data[i]);
+          bookings.add(booking);
+        }
+        debugPrint(bookings.length.toString());
         return bookings;
       } else {
         return [];
       }
     } catch (e) {
+      debugPrint(e.toString());
       throw Exception(e);
     }
   }
