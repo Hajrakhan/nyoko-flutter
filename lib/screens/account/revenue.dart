@@ -60,13 +60,15 @@ class _RevenueScreenState extends State<RevenueScreen> {
                     var totalAmount = 0.0;
                     for (var i = 0; i < snapshot.data!.length; i++) {
                       if (snapshot.data![i].statusId!.name == "Success") {
-                        totalAmount += int.parse(snapshot.data![i].amount!);
+                        double? amount =
+                            double.parse(snapshot.data![i].amount!);
+                        totalAmount = amount + totalAmount;
                       }
                     }
                     if (snapshot.data!.isEmpty) {
                       return withdrawCard(context, 0);
                     }
-                    return withdrawCard(context, totalAmount as int);
+                    return withdrawCard(context, totalAmount);
                   }
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Shimmer.fromColors(
