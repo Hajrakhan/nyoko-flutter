@@ -93,11 +93,8 @@ class PhotoshootScreen extends StatelessWidget {
                         name: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.firstName}  ${booking.pendingBookings[index - 1].user?.lastName}'
                             : '${booking.pendingBookings[index - 1].photographer?.firstName}  ${booking.pendingBookings[index - 1].photographer?.lastName}',
-                        location: booking.pendingBookings[index - 1]
-                                    .bookingLocation ==
-                                ''
-                            ? 'No location'
-                            : '${booking.pendingBookings[index - 1].bookingLocation}',
+                        location:
+                            '${booking.pendingBookings[index - 1].bookingLocation}',
                         avatar: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.profilePhoto}'
                             : '${booking.pendingBookings[index - 1].photographer?.profilePhoto}',

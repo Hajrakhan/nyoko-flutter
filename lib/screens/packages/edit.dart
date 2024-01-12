@@ -363,6 +363,8 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                   });
                                 }
                                 if (value == 400) {
+                                  EasyLoading.dismiss();
+
                                   setState(() {
                                     _isLoading = false;
                                   });

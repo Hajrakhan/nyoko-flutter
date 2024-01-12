@@ -15,25 +15,6 @@ class BookingP with ChangeNotifier {
   List<BookingModel> _completedBookings = [];
   //cancelled bookings
   List<BookingModel> _cancelledBookings = [];
-  BookingP() {
-    getBookingsBe();
-  }
-
-  List<BookingModel> get pendingBookings {
-    //sort pending bookings bookingStatus.name == "Pending"
-    _pendingBookings.sort((a, b) {
-      if (a.bookingStatus!.name == "Pending") {
-        return -1; // a comes before b
-      } else if (b.bookingStatus!.name == "Pending") {
-        return 1; // b comes before a
-      } else {
-        return a.bookingStatus!.name.compareTo(b.bookingStatus!.name);
-      }
-    });
-    _pendingBookings.sort((a, b) => b.id!.compareTo(a.id!));
-    return [..._pendingBookings];
-  }
-
   List<String> get pendingBookingStatus => ["Pending", 'Confirmed'];
 
   List<String> pastBookingStatus = [
@@ -48,28 +29,23 @@ class BookingP with ChangeNotifier {
     "Withdrawn",
     "Refunded "
   ];
+  BookingP() {
+    getBookingsBe();
+  }
+
+  List<BookingModel> get pendingBookings {
+    return [..._pendingBookings];
+  }
+
   // ignore: unnecessary_getters_setters
-  List<BookingModel> get completedBookings {
-    //sort completed bookings by created date
-    _completedBookings.sort((a, b) => b.created!.compareTo(a.created!));
-    return [..._completedBookings];
-  }
+  List<BookingModel> get completedBookings => [..._completedBookings];
 
-  List<BookingModel> get upcomingBookings {
-    //sort upcoming bookings by created date
-    _upcomingBookings.sort((a, b) => b.created!.compareTo(a.created!));
-    return [..._upcomingBookings];
-  }
+  List<BookingModel> get upcomingBookings => [..._upcomingBookings];
 
-  List<BookingModel> get cancelledBookings {
-    //sort cancelled bookings by created date
-    _cancelledBookings.sort((a, b) => b.created!.compareTo(a.created!));
-    return [..._cancelledBookings];
-  }
+  List<BookingModel> get cancelledBookings => [..._cancelledBookings];
 
   List<BookingModel> get bookings {
     //sort bookings by created date
-    _bookings.sort((a, b) => b.created!.compareTo(a.created!));
     return [..._bookings];
   }
 
@@ -90,31 +66,38 @@ class BookingP with ChangeNotifier {
 
   void getPendingBookingsAndSet() async {
     _pendingBookings = [];
-    for (var element in _bookings) {
-      if (pendingBookingStatus.contains(element.bookingStatus!.name)) {
-        _pendingBookings.add(element);
-      }
-    }
+    _pendingBookings = _bookings
+        .where((element) =>
+            pendingBookingStatus.contains(element.bookingStatus?.name))
+        .toList();
+    // _pendingBookings.sort((a, b) {
+    //   if (a.bookingStatus!.name == "Pending") {
+    //     return -1; // a comes before b
+    //   } else if (b.bookingStatus!.name == "Pending") {
+    //     return 1; // b comes before a
+    //   } else {
+    //     return a.bookingStatus!.name.compareTo(b.bookingStatus!.name);
+    //   }
+    // });
+    _pendingBookings.sort((a, b) => b.id!.compareTo(a.id!));
   }
 
   void getCompletedBookingsAndSet() async {
     _completedBookings = [];
-    for (var element in _bookings) {
-      //if element.bookingStatus.name matches any of the pastBookingStatus names
-      if (pastBookingStatus.contains(element.bookingStatus!.name)) {
-        _completedBookings.add(element);
-      }
-    }
+    _completedBookings = _bookings
+        .where((element) =>
+            pastBookingStatus.contains(element.bookingStatus?.name))
+        .toList();
+    _completedBookings.sort((a, b) => b.id!.compareTo(a.id!));
   }
 
   void getCancelledBookingsAndSet() async {
     _cancelledBookings = [];
-    for (var element in _bookings) {
-      //if element.bookingStatus.name matches any of the pastBookingStatus names
-      if (cancelledBookingStatus.contains(element.bookingStatus!.name)) {
-        _cancelledBookings.add(element);
-      }
-    }
+    _cancelledBookings = _bookings
+        .where((element) =>
+            cancelledBookingStatus.contains(element.bookingStatus?.name))
+        .toList();
+    _cancelledBookings.sort((a, b) => b.id!.compareTo(a.id!));
   }
 
   void addBooking(BookingModel booking) {
@@ -258,9 +241,6 @@ class BookingP with ChangeNotifier {
     _cancelledBookings = [];
     _completedBookings = [];
     _upcomingBookings = [];
-    print('this is empty function');
-    print('booking length is ${_bookings.length}');
-    print('pending booking length is ${_pendingBookings.length}');
 
     getPendingBookingsAndSet();
   }

@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+import 'package:nyoko/models/topten.dart';
+import 'package:nyoko/models/user.dart';
+
 class Transaction {
   int id;
   int user;
@@ -59,8 +62,8 @@ class Transaction {
 
 class BookingId {
   int id;
-  int photographer;
-  int user;
+  Photographer photographer;
+  UserModel user;
   bool paymentStatus;
   DateTime startDate;
   DateTime endDate;
@@ -96,8 +99,8 @@ class BookingId {
 
   factory BookingId.fromMap(Map<String, dynamic> json) => BookingId(
         id: json["id"],
-        photographer: json["photographer"],
-        user: json["user"],
+        photographer: Photographer.fromMap(json["photographer"]),
+        user: UserModel.fromMap(json["user"]),
         paymentStatus: json["payment_status"],
         startDate: DateTime.parse(json["start_date"]),
         endDate: DateTime.parse(json["end_date"]),
@@ -139,7 +142,7 @@ class BookingItemId {
   String photos;
   String description;
   String coverImage;
-  int priceindigit;
+  double? priceindigit;
 
   BookingItemId({
     required this.id,

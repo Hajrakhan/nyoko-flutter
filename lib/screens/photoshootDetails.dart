@@ -819,7 +819,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
         if (photovault.isloading) {
           return uploadButtonShimmer();
         }
-
         if (photovault.deliverables.isEmpty && !photovault.isloading) {
           return Container(
             //show an error message

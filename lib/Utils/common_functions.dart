@@ -19,7 +19,7 @@ class CommonFunctions {
     if (match != null) {
       final currency = match.group(1);
       final amount = match.group(2);
-      return '$currency $amount';
+      return '$currency ${amount}';
     }
 
     return input; // Return the original string if no match is found
