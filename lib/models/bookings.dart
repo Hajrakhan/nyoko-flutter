@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/user.dart';
 
 List<BookingModel> bookingModelFromJson(String str) => List<BookingModel>.from(

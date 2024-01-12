@@ -57,11 +57,14 @@ class _RevenueScreenState extends State<RevenueScreen> {
                   if (snapshot.connectionState == ConnectionState.done &&
                       snapshot.hasData &&
                       snapshot.data!.isNotEmpty) {
-                    int totalAmount = snapshot.data!
-                        .map((e) => double.tryParse(e.amount) ?? 0.0)
-                        .reduce((value, element) => value + element)
-                        .toInt();
-
+                    var totalAmount = 0.0;
+                    for (var i = 0; i < snapshot.data!.length; i++) {
+                      if (snapshot.data![i].statusId!.name == "Success") {
+                        double? amount =
+                            double.parse(snapshot.data![i].amount!);
+                        totalAmount = amount + totalAmount;
+                      }
+                    }
                     if (snapshot.data!.isEmpty) {
                       return withdrawCard(context, 0);
                     }
@@ -114,8 +117,8 @@ class _RevenueScreenState extends State<RevenueScreen> {
               const SizedBox(height: 22),
               // table for transactions
               Container(
-                padding:
-                    EdgeInsets.only(left: 10, right: 10, bottom: 20, top: 12),
+                padding: const EdgeInsets.only(
+                    left: 10, right: 10, bottom: 20, top: 12),
                 decoration: BoxDecoration(
                   color: ColorConsts.kCardsColor,
                   borderRadius: BorderRadius.circular(10),
@@ -194,14 +197,14 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                       flex: 3,
                                       child: bodyText(
                                         dateConverterdMMMYY(
-                                            snapshot.data![index].created),
+                                            snapshot.data![index].created!),
                                       ),
                                     ),
                                     Expanded(
                                       flex: 3,
                                       child: bodyText(
                                         dateTimeConverterWhole(
-                                          snapshot.data![index].created,
+                                          snapshot.data![index].created!,
                                           timeOnly: true,
                                         ),
                                       ),
