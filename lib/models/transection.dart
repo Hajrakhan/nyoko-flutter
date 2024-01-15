@@ -1,5 +1,41 @@
 import 'dart:convert';
 
+TransactionModel transactionModelFromJson(String str) =>
+    TransactionModel.fromJson(json.decode(str));
+
+String transactionModelToJson(TransactionModel data) =>
+    json.encode(data.toJson());
+
+class TransactionModel {
+  String? currency;
+  String? symbol;
+  List<Transaction>? data;
+
+  TransactionModel({
+    this.currency,
+    this.symbol,
+    this.data,
+  });
+
+  factory TransactionModel.fromJson(Map<String, dynamic> json) =>
+      TransactionModel(
+        currency: json["currency"],
+        symbol: json["symbol"],
+        data: json["data"] == null
+            ? []
+            : List<Transaction>.from(
+                json["data"]!.map((x) => Transaction.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "currency": currency,
+        "symbol": symbol,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+      };
+}
+
 class Transaction {
   int? id;
   int? user;

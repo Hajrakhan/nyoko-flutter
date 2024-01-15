@@ -17,16 +17,11 @@ class TransactionsBe {
   }
 
   // /payment
-  static Future<List<Transaction>> payments() async {
+  static Future<TransactionModel> payments() async {
     try {
-      final response = await ApiWrapper.get('/payment/', isauthenticated: true);
-      final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
-
-      List<Transaction> transactions = data
-          .map((e) => Transaction.fromJson(e as Map<String, dynamic>))
-          .toList();
-
-      return transactions;
+      final response = await ApiWrapper.get('/payment', isauthenticated: true);
+      TransactionModel transaction = transactionModelFromJson(response.body);
+      return transaction;
     } catch (e) {
       throw Exception(e);
     }
