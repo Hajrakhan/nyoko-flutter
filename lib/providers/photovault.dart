@@ -6,12 +6,12 @@ import 'package:nyoko/models/dropboxFile.dart';
 class PhotoVaultP with ChangeNotifier {
   List<DeliverableModel> _deliverables = [];
   List<String> _files = [];
-  bool _isloading = false;
+  bool isloading = false;
   bool _isFileloading = false;
 
   List<DeliverableModel> get deliverables => _deliverables;
   List<String> get files => _files;
-  bool get isloading => _isloading;
+  // bool get isloading => _isloading;
   bool get isFilesloading => _isFileloading;
 
   void setDeliverables(List<DeliverableModel> value) {
@@ -77,11 +77,11 @@ class PhotoVaultP with ChangeNotifier {
   }
 
   Future getDeliverables() async {
-    _isloading = true;
+    isloading = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     List<DeliverableModel> deliverables = await photovaultBackend.getFolders();
     _deliverables = deliverables;
-    _isloading = false;
+    isloading = false;
     notifyListeners();
   }
 
@@ -93,12 +93,13 @@ class PhotoVaultP with ChangeNotifier {
 
   //get files for a deliverable
   Future<void> getFiles(int deliverable) async {
-    _isloading = true;
+    isloading = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     List<DropboxFileModel> files =
         await photovaultBackend.getPictures(deliverable);
     _files = files.map((e) => e.file ?? '').toList();
-    _isloading = false;
+    isloading = false;
+    notifyListeners();
   }
 
   //make a new deliverable

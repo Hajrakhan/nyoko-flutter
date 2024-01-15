@@ -276,17 +276,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                                   'Account created successfully';
                                               isError = null;
                                             }),
-                                            PersistentNavBarNavigator
-                                                .pushNewScreen(context,
-                                                    screen:
-                                                        OtpVerificationScreen(
-                                                            email: signupModel
-                                                                .email
-                                                                .toString(),
-                                                            password: signupModel
-                                                                .password
-                                                                .toString()),
-                                                    withNavBar: false)
+                                            Navigator.of(context)
+                                                .pushReplacement(
+                                                    MaterialPageRoute(builder:
+                                                        (BuildContext context) {
+                                              return OtpVerificationScreen(
+                                                  email: signupModel.email
+                                                      .toString(),
+                                                  password: signupModel.password
+                                                      .toString());
+                                            }))
                                           },
                                         if (value.statusCode == 400)
                                           {

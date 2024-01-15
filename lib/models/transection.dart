@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:nyoko/models/user.dart';
+
 TransactionModel transactionModelFromJson(String str) =>
     TransactionModel.fromJson(json.decode(str));
 
@@ -103,7 +105,7 @@ class Transaction {
 class BookingId {
   int? id;
   Photographer? photographer;
-  Photographer? user;
+  UserModel? user;
   bool? paymentStatus;
   DateTime? startDate;
   DateTime? endDate;
@@ -112,8 +114,8 @@ class BookingId {
   int? bookingStatus;
   String? price;
   String? location;
-  dynamic lat;
-  dynamic lng;
+  dynamic? lat;
+  dynamic? lng;
   DateTime? created;
   DateTime? updated;
   StatusId? status;
@@ -144,10 +146,8 @@ class BookingId {
 
   factory BookingId.fromJson(Map<String, dynamic> json) => BookingId(
         id: json["id"],
-        photographer: json["photographer"] == null
-            ? null
-            : Photographer.fromJson(json["photographer"]),
-        user: json["user"] == null ? null : Photographer.fromJson(json["user"]),
+        photographer: Photographer.fromJson(json["photographer"]),
+        user: UserModel.fromMap(json["user"]),
         paymentStatus: json["payment_status"],
         startDate: json["start_date"] == null
             ? null

@@ -19,7 +19,23 @@ class _InfoWidgetState extends State<InfoWidget> {
 
   @override
   void initState() {
+    if (widget.type == 'success') {
+      Timer(const Duration(seconds: 4), () {
+        setState(() {
+          _isVisible = false;
+        });
+      });
+    }
     super.initState();
+  }
+
+  @override
+  void didUpdateWidget(InfoWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    // Reset _isVisible to true when the widget is updated
+    _isVisible = true;
+
     if (widget.type == 'success') {
       Timer(const Duration(seconds: 4), () {
         setState(() {
