@@ -45,7 +45,7 @@ class _ProfileShowState extends State<ProfileShow> {
                 return SizedBox();
               } else if (snapshot.hasData) {
                 EasyLoading.dismiss();
-                Future<pkg.PhotographerFullProfile> photographerFullProfile =
+                Future<pkg.PhotographerFullProfile?> photographerFullProfile =
                     Provider.of<SearchP>(context, listen: false)
                         .getPhotographerProfile(snapshot.data?.id ?? 0);
                 int userId = snapshot.data!.id ?? 0;

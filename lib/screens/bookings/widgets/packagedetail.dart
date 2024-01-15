@@ -107,7 +107,7 @@ class PackageDetails extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Catagory: ${bookingItem.catagoryId!.name}',
+                      'Category: ${bookingItem.catagoryId!.name}',
                       style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,

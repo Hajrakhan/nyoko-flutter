@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -121,7 +120,7 @@ Future<void> main() async {
       // We recommend adjusting this value in production.
       options.tracesSampleRate = 1.0;
     },
-    appRunner: () => runApp(RestartWidget(child: MyApp())),
+    appRunner: () => runApp(const RestartWidget(child: MyApp())),
   );
 }
 
@@ -140,7 +139,7 @@ class _MyAppState extends State<MyApp> {
   final GoRouter routes = GoRouter(
       navigatorKey: navigatorKey,
       debugLogDiagnostics: true,
-      initialLocation: '/splash',
+      routerNeglect: true,
       onException:
           (BuildContext context, GoRouterState state, dynamic exception) {},
       routes: [
@@ -154,7 +153,9 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
               path: BottomBarNew.routeName,
               builder: (_, __) => BottomBarNew(
-                selectedIndex: 0,
+                selectedIndex: __.pathParameters['selectedIndex'] != null
+                    ? int.parse(__.pathParameters['selectedIndex']!)
+                    : 0,
               ),
             ),
             GoRoute(
@@ -205,7 +206,7 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) {
                   return ForgotPassScreen(
                     onPressed: () {
-                      GoRouter.of(_).replace('/bottombarnew');
+                      GoRouter.of(_).replace('/bottombarnew/${0}');
                     },
                   );
                 }),
@@ -222,14 +223,16 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: ProfileScreen.routeName,
                 builder: (_, __) => ProfileScreen(
-                    onPressed: () => GoRouter.of(_).push('/bottombarnew'))),
+                    onPressed: () =>
+                        GoRouter.of(_).push('/bottombarnew/${0}'))),
             GoRoute(
                 path: AccountScreen.routeName,
                 builder: (_, __) => const AccountScreen()),
             GoRoute(
                 path: ContactUs.routeName,
                 builder: (_, __) => ContactUs(
-                      onPressed: () => GoRouter.of(_).push('/bottombarnew'),
+                      onPressed: () =>
+                          GoRouter.of(_).push('/bottombarnew/${0}'),
                     )),
             GoRoute(
                 path: FeedBackScreen.routeName,
@@ -317,7 +320,7 @@ class _MyAppState extends State<MyApp> {
                       bookingId: int.parse(__.pathParameters['id']!),
                       onPressed: __.extra == null
                           ? () {
-                              GoRouter.of(context).push('/bottombarnew');
+                              GoRouter.of(context).push('/bottombarnew/${0}');
                             }
                           : () {
                               context.pop();
@@ -334,16 +337,17 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: BecomePhotographerScreen.routeName,
                 builder: (_, __) => BecomePhotographerScreen(
-                    onPressed: () => GoRouter.of(_).push('/bottombarnew'))),
+                    onPressed: () =>
+                        GoRouter.of(_).push('/bottombarnew/${0}'))),
             GoRoute(
                 path: ResetPassScreen.routeName,
                 builder: (context, __) => ResetPassScreen(
                     code: __.pathParameters['code']!,
                     onPressed: () =>
-                        GoRouter.of(context).push('/bottombarnew'))),
+                        GoRouter.of(context).push('/bottombarnew/${0}'))),
             GoRoute(
-                path: CalanderScreen.routeName,
-                builder: (_, __) => const CalanderScreen()),
+                path: CalenderScreen.routeName,
+                builder: (_, __) => const CalenderScreen()),
             GoRoute(
                 path: ChecklistScreen.routeName,
                 builder: (_, __) => const ChecklistScreen()),

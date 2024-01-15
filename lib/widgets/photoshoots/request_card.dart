@@ -212,16 +212,6 @@ class _RequestCardState extends State<RequestCard> {
                               ),
                             ],
                           ),
-
-                          // SvgPicture.asset(
-                          //   height: 26,
-                          // ),
-
-                          // Icon(
-                          //   Icons.location_on_rounded,
-                          //   color: ColorConsts.kCancelButtonColor,
-                          //   size: 14,
-                          // ),
                           const SizedBox(
                             width: 4,
                           ),
@@ -232,8 +222,10 @@ class _RequestCardState extends State<RequestCard> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  widget.location != null
-                                      ? widget.location.split(' ').map((e) {
+                                  widget.location == "null" ||
+                                          widget.location == null
+                                      ? 'No Location'
+                                      : widget.location.split(' ').map((e) {
                                           if (wordIndex == 2) {
                                             if (e.length > 2) {
                                               wordIndex = wordIndex + 1;
@@ -248,8 +240,7 @@ class _RequestCardState extends State<RequestCard> {
                                           } else {
                                             return '$e ';
                                           }
-                                        }).join()
-                                      : '',
+                                        }).join(),
                                   style: RequestCardStyles.locationStyleLine(),
                                 ),
                                 // Text(
@@ -366,6 +357,7 @@ class _RequestCardState extends State<RequestCard> {
 
                 //price
                 Text(
+                  // double.parse(widget.price).round().toString(),
                   CommonFunctions.formatPrice(widget.price),
                   style: RequestCardStyles.priceStyle(),
                 ),

@@ -14,24 +14,22 @@ class Bookings {
   Future<List<BookingModel>> getBookings() async {
     try {
       final response = await ApiWrapper.get('/booking/', isauthenticated: true);
+
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        final List<BookingModel> bookings = [];
-
+        List<BookingModel> bookings = [];
+        debugPrint(data.length.toString());
         for (var i = 0; i < data.length; i++) {
-          //replace the bookingStatus with the status from the booking
-          data[i]['booking']['status'] =
-              BookingStatus.fromMap(data[i]['booking']['status']);
-
-          bookings.add(BookingModel.fromMap(data[i]['booking']));
+          BookingModel booking = BookingModel.fromMap(data[i]);
+          bookings.add(booking);
         }
-
+        debugPrint(bookings.length.toString());
         return bookings;
       } else {
         return [];
       }
     } catch (e) {
-      throw Exception(e);
+      return [];
     }
   }
 
@@ -42,16 +40,10 @@ class Bookings {
           await ApiWrapper.get('/booking/booking/$id', isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        BookingModel? bookings;
-        for (var i = 0; i < data.length; i++) {
-          //replace the bookingStatus with the status from the booking
-          data[i]['booking']['status'] =
-              BookingStatus.fromMap(data[i]['booking']['status']);
+        // BookingModel? bookings;
+        List<BookingModel> bookings = bookingModelFromJson(response.body);
 
-          bookings = BookingModel.fromMap(data[i]['booking']);
-        }
-
-        return bookings;
+        return bookings[0];
       } else {
         return null;
       }

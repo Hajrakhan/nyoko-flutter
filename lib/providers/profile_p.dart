@@ -71,7 +71,6 @@ class ProfileP with ChangeNotifier {
 
   //upload profile image
   Future<int> uploadProfileImage(String image) async {
-    print(image);
     int status = await Profile.updateProfileImage(image);
     notifyListeners();
     return status;
@@ -157,8 +156,8 @@ class ProfileP with ChangeNotifier {
   }
 
   //get all transactions
-  Future<List<Transaction>> getTransactions() async {
-    List<Transaction> transactions = await TransactionsBe.payments();
+  Future<TransactionModel> getTransactions() async {
+    TransactionModel transactions = await TransactionsBe.payments();
     return transactions;
   }
 

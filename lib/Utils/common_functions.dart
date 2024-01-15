@@ -1,3 +1,5 @@
+import 'dart:math';
+
 class CommonFunctions {
   static String formatTime(int? hour, int? minute) {
     // Pad the hour and minute with leading zeros if necessary
@@ -17,9 +19,15 @@ class CommonFunctions {
     if (match != null) {
       final currency = match.group(1);
       final amount = match.group(2);
-      return '$currency $amount';
+      return '$currency ${amount}';
     }
 
     return input; // Return the original string if no match is found
+  }
+
+  static bool compareDateOnly(DateTime start, DateTime end) {
+    return start.year == end.year &&
+        start.month == end.month &&
+        start.day == end.day;
   }
 }

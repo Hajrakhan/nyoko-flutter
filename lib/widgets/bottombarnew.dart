@@ -16,7 +16,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class BottomBarNew extends StatefulWidget {
-  static const routeName = 'bottombarnew';
+  static const routeName = 'bottombarnew/:selectedIndex';
   int? selectedIndex;
   BottomBarNew({super.key, this.selectedIndex});
 
@@ -46,7 +46,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
     return [
       const DashboardScreen(),
       const PhotoshootScreen(),
-      const CalanderScreen(),
+      const CalenderScreen(),
       const NotificationsScreen(),
       SettingsScreen(
           isPhotographer:
@@ -291,7 +291,6 @@ class _BottomBarNewState extends State<BottomBarNew> {
   List<PersistentBottomNavBarItem> _navBarsItemsPhotographer(
     bool notificationOnOtherSide,
   ) {
-    print(widget.selectedIndex);
     return [
       PersistentBottomNavBarItem(
         contentPadding: 0,

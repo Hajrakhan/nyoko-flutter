@@ -65,7 +65,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     super.initState();
 
     if (widget.booking == null) {
-      print('loading');
       EasyLoading.show(status: 'Loading...');
 
       _fetchBookingData(widget.bookingId);
@@ -819,7 +818,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
         if (photovault.isloading) {
           return uploadButtonShimmer();
         }
-
         if (photovault.deliverables.isEmpty && !photovault.isloading) {
           return Container(
             //show an error message
@@ -869,13 +867,13 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                     if (deliverables.isEmpty) {
                                       return;
                                     }
-                                    String a = deliverables
+
+                                    String folderName = deliverables
                                         .where((element) =>
                                             element.booking.id ==
-                                            widget.booking!.id)
+                                            widget.bookingId)
                                         .first
                                         .folder!;
-
                                     PersistentNavBarNavigator.pushNewScreen(
                                         context,
                                         screen: UploadManagerScreen(
@@ -883,20 +881,9 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                                                 bookingStatus == 'Delivered'
                                                     ? false
                                                     : true,
-                                            folderName: deliverables
-                                                    .where((element) =>
-                                                        element.booking.id ==
-                                                        widget.booking!.id)
-                                                    .first
-                                                    .folder ??
-                                                '',
-                                            bookingId: int.parse(deliverables
-                                                .where((element) =>
-                                                    element.booking.id ==
-                                                    widget.booking!.id)
-                                                .first
-                                                .folder!
-                                                .split('/')[1])),
+                                            folderName: folderName ?? '',
+                                            bookingId: int.parse(
+                                                folderName.split('/')[1])),
                                         withNavBar: true);
                                   },
                                   child: Container(

@@ -57,16 +57,12 @@ class _NotificationTileState extends State<NotificationTile> {
 
         if (url.isNotEmpty) {
           String role = isPhotographer ? 'photographer' : 'user';
-          if (widget.notification.forRole != role) {
-            await Provider.of<ProfileP>(context, listen: false).switchProfile();
-            await GoRouter.of(context).push(url, extra: {"source": 'app'});
-          } else {
-            await context.push(url, extra: {"source": 'app'});
-          }
+
+          await context.push(url, extra: {"source": 'app'});
+          await Provider.of<NotificationProvider>(context, listen: false)
+              .getNotifications();
+          widget.notificationRefreshController.refreshCompleted();
         }
-        await Provider.of<NotificationProvider>(context, listen: false)
-            .getNotifications();
-        widget.notificationRefreshController.refreshCompleted();
       },
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),

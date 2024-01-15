@@ -52,7 +52,6 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
 
   @override
   Widget build(BuildContext context) {
-    print(data[currentIndex]['title']);
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -89,7 +88,6 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                   pauseAutoPlayOnManualNavigate: true,
                   viewportFraction: 1,
                   onPageChanged: (index, reason) {
-                    print(index);
                     changeIndex(index);
                   },
                 ),

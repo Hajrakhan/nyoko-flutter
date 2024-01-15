@@ -9,22 +9,7 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb40ca8d-b8e6-460c-83f3-3c88603b3e7c" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.flutter-plugins-dependencies" beforeDir="false" afterPath="$PROJECT_DIR$/.flutter-plugins-dependencies" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/main.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/main.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/providers/notification_p.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/providers/notification_p.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/account/revenue.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/account/revenue.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/auth/message.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/auth/message.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/bookings/details.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/bookings/details.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/chat/chats.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/chat/chats.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/common/contact_us.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/common/contact_us.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/common/invite.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/common/invite.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/explore.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/explore.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/notification.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/notification.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/photoshootDetails.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/photoshootDetails.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/widgets/bottombarnew.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/widgets/bottombarnew.dart" afterDir="false" />
-    </list>
+    <list default="true" id="bb40ca8d-b8e6-460c-83f3-3c88603b3e7c" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

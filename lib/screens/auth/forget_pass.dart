@@ -160,7 +160,7 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                                           setState(() {
                                             loading = false;
 
-                                            Navigator.push(
+                                            Navigator.pushReplacement(
                                                 context,
                                                 MaterialPageRoute(
                                                     builder: (context) =>

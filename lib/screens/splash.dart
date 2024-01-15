@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/screens/auth/login.dart';
+import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -13,48 +14,56 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  DateTime? currentBackPressTime;
+
   @override
   void initState() {
-    super.initState();
     _checkLoginStatus();
+    super.initState();
   }
 
-  void _checkLoginStatus() async {
+  Future<int> _checkLoginStatus() async {
     final isLogedIn = await Provider.of<Authentication>(context, listen: false)
         .tryAutoLogin();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _navigate(isLogedIn);
-    });
-  }
-
-  void _navigate(bool? isLogedIn) {
-    if (mounted) {
-      if (isLogedIn == true) {
-        GoRouter.of(context).replace('/bottombarnew');
-      } else {
-        GoRouter.of(context).replace('/login');
-      }
+    if (isLogedIn) {
+      return 1;
+    } else {
+      return 0;
     }
   }
 
   @override
-  void dispose() {
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Container(
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage('assets/splash.gif'),
-              fit: BoxFit.fitWidth,
-            ),
-          ),
-        ),
-      ),
-    );
+    return FutureBuilder(
+        future: _checkLoginStatus(),
+        builder: (context, AsyncSnapshot<int> snapshot) {
+          if (snapshot.hasData) {
+            if (snapshot.data == 1) {
+              return BottomBarNew(
+                selectedIndex: 0,
+              );
+            } else {
+              return const LoginScreen();
+            }
+          }
+          if (snapshot.hasError) {
+            return const LoginScreen();
+          }
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Scaffold(
+              body: Center(
+                child: Container(
+                  decoration: const BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage('assets/splash.gif'),
+                      fit: BoxFit.fitWidth,
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }
+          return const LoginScreen();
+        });
   }
 }

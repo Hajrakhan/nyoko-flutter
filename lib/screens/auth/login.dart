@@ -42,6 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // ignore: deprecated_member_use
     return Scaffold(
       body: GestureDetector(
         onTap: () {
@@ -149,7 +150,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               .then((value) {
                             if (value == 200) {
                               EasyLoading.dismiss();
-                              GoRouter.of(context).push('/');
+                              GoRouter.of(context).pushReplacement('/');
                             }
                             if (value == 401) {
                               EasyLoading.dismiss();

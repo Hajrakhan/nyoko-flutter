@@ -51,21 +51,25 @@ class _RevenueScreenState extends State<RevenueScreen> {
                     fontSize: 22,
                     fontWeight: FontWeight.w600),
               ),
-              FutureBuilder<List<Transaction>>(
+              FutureBuilder<TransactionModel>(
                 future: Provider.of<ProfileP>(context).getTransactions(),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.done &&
                       snapshot.hasData &&
-                      snapshot.data!.isNotEmpty) {
-                    int totalAmount = snapshot.data!
-                        .map((e) => double.tryParse(e.amount) ?? 0.0)
-                        .reduce((value, element) => value + element)
-                        .toInt();
-
-                    if (snapshot.data!.isEmpty) {
-                      return withdrawCard(context, 0);
+                      snapshot.data!.data!.isNotEmpty) {
+                    var totalAmount = 0.0;
+                    for (var i = 0; i < snapshot.data!.data!.length; i++) {
+                      if (snapshot.data!.data![i].statusId!.name == "Success") {
+                        double? amount =
+                            double.parse(snapshot.data!.data![i].amount!);
+                        totalAmount = amount + totalAmount;
+                      }
                     }
-                    return withdrawCard(context, totalAmount);
+                    if (snapshot.data!.data!.isEmpty) {
+                      return withdrawCard('', context, 0);
+                    }
+                    return withdrawCard(
+                        snapshot.data!.currency, context, totalAmount);
                   }
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Shimmer.fromColors(
@@ -107,24 +111,24 @@ class _RevenueScreenState extends State<RevenueScreen> {
                     );
                   }
 
-                  return withdrawCard(context, 0);
+                  return withdrawCard('', context, 0);
                 },
               ),
 
               const SizedBox(height: 22),
               // table for transactions
               Container(
-                padding:
-                    EdgeInsets.only(left: 10, right: 10, bottom: 20, top: 12),
+                padding: const EdgeInsets.only(
+                    left: 10, right: 10, bottom: 20, top: 12),
                 decoration: BoxDecoration(
                   color: ColorConsts.kCardsColor,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: FutureBuilder<List<Transaction>>(
+                child: FutureBuilder<TransactionModel>(
                     future: Provider.of<ProfileP>(context).getTransactions(),
                     builder: (context, snapshot) {
                       if (snapshot.data != null) {
-                        if (snapshot.data!.isEmpty) {
+                        if (snapshot.data!.data!.isEmpty) {
                           return Container(
                             height: 300,
                             width: MediaQuery.of(context).size.width,
@@ -158,7 +162,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                             padding: EdgeInsets.zero,
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
-                            itemCount: snapshot.data!.length,
+                            itemCount: snapshot.data!.data!.length,
                             itemBuilder: (context, index) {
                               if (index == 0) {
                                 return Padding(
@@ -193,15 +197,15 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                     Expanded(
                                       flex: 3,
                                       child: bodyText(
-                                        dateConverterdMMMYY(
-                                            snapshot.data![index].created),
+                                        dateConverterdMMMYY(snapshot
+                                            .data!.data![index].created!),
                                       ),
                                     ),
                                     Expanded(
                                       flex: 3,
                                       child: bodyText(
                                         dateTimeConverterWhole(
-                                          snapshot.data![index].created,
+                                          snapshot.data!.data![index].created!,
                                           timeOnly: true,
                                         ),
                                       ),
@@ -215,7 +219,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                     Expanded(
                                       flex: 2,
                                       child: bodyText(
-                                          snapshot.data![index].amount,
+                                          snapshot.data!.data![index].amount,
                                           isPrice: true),
                                     ),
                                   ],

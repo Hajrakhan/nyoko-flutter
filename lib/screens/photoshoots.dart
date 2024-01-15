@@ -93,11 +93,8 @@ class PhotoshootScreen extends StatelessWidget {
                         name: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.firstName}  ${booking.pendingBookings[index - 1].user?.lastName}'
                             : '${booking.pendingBookings[index - 1].photographer?.firstName}  ${booking.pendingBookings[index - 1].photographer?.lastName}',
-                        location: booking.pendingBookings[index - 1]
-                                    .bookingLocation ==
-                                ''
-                            ? 'No location'
-                            : '${booking.pendingBookings[index - 1].bookingLocation}',
+                        location:
+                            '${booking.pendingBookings[index - 1].bookingLocation}',
                         avatar: isPhotographer
                             ? '${booking.pendingBookings[index - 1].user?.profilePhoto}'
                             : '${booking.pendingBookings[index - 1].photographer?.profilePhoto}',
@@ -157,8 +154,10 @@ class PhotoshootScreen extends StatelessWidget {
                       avatar: isPhotographer
                           ? '${booking.completedBookings[index - 1].user?.profilePhoto}'
                           : '${booking.completedBookings[index - 1].photographer?.profilePhoto}',
-                      time:
-                          '${booking.completedBookings[index - 1].startDate.hour} : ${booking.completedBookings[index - 1].startDate.minute}',
+                      time: CommonFunctions.formatTime(
+                          booking.completedBookings[index - 1].startDate.hour,
+                          booking
+                              .completedBookings[index - 1].startDate.minute),
                       date:
                           '${booking.completedBookings[index - 1].startDate.year} - ${booking.completedBookings[index - 1].startDate.month} - ${booking.completedBookings[index - 1].startDate.day}',
                       message: booking.completedBookings[index - 1].about,
@@ -209,8 +208,10 @@ class PhotoshootScreen extends StatelessWidget {
                       avatar: isPhotographer
                           ? '${booking.cancelledBookings[index - 1].user?.profilePhoto}'
                           : '${booking.cancelledBookings[index - 1].photographer?.profilePhoto}',
-                      time:
-                          '${booking.cancelledBookings[index - 1].startDate.hour} : ${booking.cancelledBookings[index - 1].startDate.minute}',
+                      time: CommonFunctions.formatTime(
+                          booking.cancelledBookings[index - 1].startDate.hour,
+                          booking
+                              .cancelledBookings[index - 1].startDate.minute),
                       date:
                           '${booking.cancelledBookings[index - 1].startDate.year} - ${booking.cancelledBookings[index - 1].startDate.month} - ${booking.cancelledBookings[index - 1].startDate.day}',
                       message: booking.cancelledBookings[index - 1].about,

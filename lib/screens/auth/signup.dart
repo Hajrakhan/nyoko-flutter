@@ -268,7 +268,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       listen: false)
                                   .signUp(signupModel)
                                   .then((value) => {
-                                        print(value),
                                         if (value.statusCode == 201)
                                           {
                                             setState(() {
@@ -277,17 +276,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                                   'Account created successfully';
                                               isError = null;
                                             }),
-                                            PersistentNavBarNavigator
-                                                .pushNewScreen(context,
-                                                    screen:
-                                                        OtpVerificationScreen(
-                                                            email: signupModel
-                                                                .email
-                                                                .toString(),
-                                                            password: signupModel
-                                                                .password
-                                                                .toString()),
-                                                    withNavBar: false)
+                                            Navigator.of(context)
+                                                .pushReplacement(
+                                                    MaterialPageRoute(builder:
+                                                        (BuildContext context) {
+                                              return OtpVerificationScreen(
+                                                  email: signupModel.email
+                                                      .toString(),
+                                                  password: signupModel.password
+                                                      .toString());
+                                            }))
                                           },
                                         if (value.statusCode == 400)
                                           {

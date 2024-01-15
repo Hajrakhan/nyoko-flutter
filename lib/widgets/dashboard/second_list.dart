@@ -24,6 +24,8 @@ Widget listDashboardDesktop(BuildContext context) {
       children: [
         AccordionSection(
           isOpen: true,
+          headerBorderWidth: 0,
+          contentBorderWidth: 0,
           contentBackgroundColor: ColorConsts.kCardsColor,
           headerPadding:
               const EdgeInsets.symmetric(vertical: 10, horizontal: 10),

@@ -4,6 +4,9 @@
 
 import 'dart:convert';
 
+import 'package:nyoko/models/topten.dart';
+import 'package:nyoko/models/user.dart';
+
 class DropboxFileModel {
   DropboxFileModel({
     this.id,
@@ -105,8 +108,8 @@ class Booking {
   });
 
   int? id;
-  int? photographer;
-  int? user;
+  Photographer? photographer;
+  UserModel? user;
   bool? paymentStatus;
   DateTime? startDate;
   DateTime? endDate;
@@ -120,8 +123,8 @@ class Booking {
 
   factory Booking.fromMap(Map<String, dynamic> json) => Booking(
         id: json["id"],
-        photographer: json["photographer"],
-        user: json["user"],
+        photographer: Photographer.fromMap(json["photographer"]),
+        user: UserModel.fromMap(json["user"]),
         paymentStatus: json["payment_status"],
         startDate: json["start_date"] == null
             ? null

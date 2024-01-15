@@ -28,30 +28,6 @@ class _HomeScreenState extends State<HomeScreen> {
 //location service enabled or not
   Future<String> _getLocationInfo() async {
     try {
-      // var status = await Permission.location.status;
-      // if (status.isDenied) {
-      //   await Permission.location.request();
-      // }
-
-      // serviceEnabled = await Permission.location.serviceStatus.isEnabled;
-      // if (!serviceEnabled && status.isDenied) {
-      //   //show a popup to enable location
-      //   return 'Doha, Qatar';
-      // }
-
-      // if (serviceEnabled) {
-      //   final currentLocation = await Geolocator.getCurrentPosition(
-      //     desiredAccuracy: LocationAccuracy.low,
-      //   ).timeout(const Duration(
-      //       seconds: 30)); // Adjust the timeout duration as needed.
-
-      //   final address = await GeocodingPlatform.instance
-      //       .placemarkFromCoordinates(
-      //           currentLocation.latitude, currentLocation.longitude)
-      //       .timeout(const Duration(
-      //           seconds: 10)); // Adjust the timeout duration as needed.
-
-      //   return '${address.first.locality}, ${address.first.country}';
       return 'Qatar';
     } catch (e) {
       // Handle exceptions (e.g., TimeoutException) appropriately
@@ -139,13 +115,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     context,
                     controller: controller,
                     hintText: 'Search Location',
-                    inSubmit: (value) => {
-                      controller.text = value,
-                      PersistentNavBarNavigator.pushNewScreen(context,
+                    inSubmit: (value) async => {
+                      print(controller.text),
+                      // controller.text = value,
+                      await PersistentNavBarNavigator.pushNewScreen(context,
                           screen: SearcedScreen(value),
                           withNavBar: true,
                           pageTransitionAnimation:
-                              PageTransitionAnimation.cupertino)
+                              PageTransitionAnimation.cupertino),
+                      setState(() {})
                     },
                   ),
                   const SizedBox(
