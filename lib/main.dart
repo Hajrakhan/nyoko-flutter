@@ -4,12 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -56,7 +54,6 @@ import 'package:nyoko/screens/explore.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/create.dart';
-import 'package:nyoko/screens/packages/edit.dart';
 import 'package:nyoko/screens/photoshootDetails.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
@@ -123,7 +120,7 @@ Future<void> main() async {
       // We recommend adjusting this value in production.
       options.tracesSampleRate = 1.0;
     },
-    appRunner: () => runApp(RestartWidget(child: MyApp())),
+    appRunner: () => runApp(const RestartWidget(child: MyApp())),
   );
 }
 
@@ -142,7 +139,7 @@ class _MyAppState extends State<MyApp> {
   final GoRouter routes = GoRouter(
       navigatorKey: navigatorKey,
       debugLogDiagnostics: true,
-      initialLocation: '/splash',
+      routerNeglect: true,
       onException:
           (BuildContext context, GoRouterState state, dynamic exception) {},
       routes: [

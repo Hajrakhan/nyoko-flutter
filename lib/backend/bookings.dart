@@ -29,8 +29,7 @@ class Bookings {
         return [];
       }
     } catch (e) {
-      debugPrint(e.toString());
-      throw Exception(e);
+      return [];
     }
   }
 

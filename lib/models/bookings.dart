@@ -55,7 +55,7 @@ class BookingModel {
         price: json["price"],
         priceindigit: json["priceindigit"].toString(),
         bookingStatus: BookingStatus.fromMap(json["status"]),
-        bookingLocation: json["location"],
+        bookingLocation: json["location"] ?? "",
         created: DateTime.parse(json["created"]),
         updated:
             json["updated"] == null ? null : DateTime.parse(json["updated"]),
