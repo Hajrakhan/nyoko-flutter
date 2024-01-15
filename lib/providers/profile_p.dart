@@ -71,7 +71,6 @@ class ProfileP with ChangeNotifier {
 
   //upload profile image
   Future<int> uploadProfileImage(String image) async {
-    print(image);
     int status = await Profile.updateProfileImage(image);
     notifyListeners();
     return status;

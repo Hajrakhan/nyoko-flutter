@@ -32,7 +32,6 @@ class BookingReviwsData {
         Review review = Review.fromMap(data[i]);
         reviews.add(review);
       }
-      debugPrint(reviews.toString());
       return reviews;
     } catch (e) {
       throw Exception(e);

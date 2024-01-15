@@ -96,7 +96,6 @@ Future<void> main() async {
     test('getMyPackages', () async {
       Bookings bookings = Bookings();
       final response = await bookings.getMyPackages();
-      print(response);
       // ignore: unnecessary_type_check
       expect(response.every((item) => item is PackageModel), true);
     });

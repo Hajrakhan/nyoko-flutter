@@ -2,8 +2,21 @@ import 'dart:convert';
 
 import 'package:nyoko/models/user.dart';
 
-List<BookingModel> bookingModelFromJson(String str) => List<BookingModel>.from(
-    json.decode(str).map((x) => BookingModel.fromMap(x["booking"])));
+List<BookingModel> bookingModelFromJson(String str) {
+  dynamic jsonData = json.decode(str);
+
+  if (jsonData is List) {
+    // If jsonData is a List, map each element to BookingModel
+    return List<BookingModel>.from(
+        jsonData.map((x) => BookingModel.fromMap(x)));
+  } else if (jsonData is Map<String, dynamic>) {
+    // If jsonData is a single object, create a List with a single BookingModel
+    return [BookingModel.fromMap(jsonData)];
+  } else {
+    // Handle other cases as needed, such as throwing an exception
+    throw FormatException("Invalid JSON format");
+  }
+}
 
 String bookingModelToJson(List<BookingModel> data) =>
     json.encode(List<dynamic>.from(data.map((x) => x.toMap())));

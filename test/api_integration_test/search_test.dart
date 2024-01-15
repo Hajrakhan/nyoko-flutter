@@ -35,7 +35,6 @@ void main() {
     test('searchPhotographers() should return a List of SearchedModel',
         () async {
       final results = await SearchData().searchPhotographers('adam');
-      print(results.toList());
       // Ensure the results are a list of SearchedModel
       expect(results, isA<List<SearchedModel>>());
     });

@@ -202,8 +202,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     screen: const ChecklistScreen(),
                                     withNavBar: true);
                                 setState(() {});
-
-                                print('he');
                               }
                             },
                             child: Column(
