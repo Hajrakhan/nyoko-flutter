@@ -314,7 +314,16 @@ class _MyAppState extends State<MyApp> {
                 builder: (context, __) {
                   if (__.pathParameters != null) {
                     int id = int.parse(__.pathParameters['id']!);
-                    return PhotographerProfile(id: id);
+                    Map map = __.extra as Map;
+                    return PhotographerProfile(
+                      id: id,
+                      location: map['location'],
+                      selectedsDate: map['selectedsDate'],
+                      selectedeDate: map['selectedeDate'],
+                      packagesonSearch: [
+                        for (var i in map['bookingItems!']) i.id ?? 0
+                      ],
+                    );
                   } else {
                     return PhotographerProfile(
                         id: ModalRoute.of(context)!.settings.arguments as int);
