@@ -38,9 +38,10 @@ class _FolderWidgetState extends State<FolderWidget> {
             builder: (context, UserP user, child) {
               return FutureBuilder(
                   future: widget.isPhotographer
-                      ? user.getUserData(widget.deliverable.booking.user)
-                      : user
-                          .getUserData(widget.deliverable.booking.photographer),
+                      ? user
+                          .getUserData(widget.deliverable.booking.user.id ?? 0)
+                      : user.getUserData(
+                          widget.deliverable.booking.photographer.id ?? 0),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.done) {
                       return Text(

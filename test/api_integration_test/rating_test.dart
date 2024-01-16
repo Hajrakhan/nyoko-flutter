@@ -29,7 +29,6 @@ void main() {
   group('Profile APIs', () {
     test('getReviewByUserId() should return a List of reviews', () async {
       final response = await BookingReviwsData.getReviewsByUserId(81);
-      print(response.toList());
       // ignore: unnecessary_type_check
       expect(response.every((element) => element is Review), true);
     });

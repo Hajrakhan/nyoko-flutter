@@ -37,6 +37,9 @@ class _MessagingScreenState extends State<MessagingScreen> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _messageController = TextEditingController();
   bool isLoading = false;
+  final FocusNode _focusNode = FocusNode(
+    canRequestFocus: true,
+  );
   @override
   void initState() {
     //if name and avatar missing, call user API
@@ -236,11 +239,11 @@ class _MessagingScreenState extends State<MessagingScreen> {
                           textCapitalization: TextCapitalization.sentences,
                           controller: _messageController,
                           readOnly: isLoading,
-                          autofocus: false,
-                          maxLines: 1,
+                          autofocus: true,
+                          maxLines: 3,
                           minLines: 1,
                           maxLength: 1000,
-                          focusNode: FocusNode(),
+                          focusNode: _focusNode,
                           //send on enter
                           onFieldSubmitted: (value) {
                             //dont close keyboard
@@ -251,6 +254,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                               seenByUser: false,
                             );
                             _messageController.clear();
+                            _focusNode.requestFocus();
                             Provider.of<ChatProvider>(context, listen: false)
                                 .sendMessage(message);
                           },
@@ -276,6 +280,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                         );
 
                         _messageController.clear();
+                        _focusNode.requestFocus();
                         Provider.of<ChatProvider>(context, listen: false)
                             .sendMessage(message);
                       },

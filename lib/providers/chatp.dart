@@ -58,7 +58,6 @@ class ChatProvider with ChangeNotifier {
             if (chats != value) chats = value,
           });
       chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
-      print('chat lenght in getChats is: ${chats.length}');
       notifyListeners();
     } catch (e) {
       rethrow;
@@ -81,7 +80,9 @@ class ChatProvider with ChangeNotifier {
 
             notifyListeners();
           }
-        } catch (e) {}
+        } catch (e) {
+          debugPrint(e.toString());
+        }
         var newMessage = json.decode(event);
         if (newMessage['message'] != null) {
           final messageNew = Message.fromMap(newMessage['message']);
@@ -115,14 +116,17 @@ class ChatProvider with ChangeNotifier {
 
   Future<void> sendMessage(Message message) async {
     try {
-      await chatController.sendMessage(message).then((value) => {
-            //update last message
-            message = value,
-            chats[chats.indexWhere(
-                    (element) => element.chat!.id == message.chatId)]
-                .message = message,
-            notifyListeners()
-          });
+      Message messageSent = await chatController.sendMessage(message);
+      int chatId = messageSent.chatId!;
+      //if not already in chats
+      if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {
+        await getChats();
+      }
+      //now add the last message to the chat
+      chats[chats.indexWhere((element) => element.chat!.id == chatId)].message =
+          messageSent;
+      //add message to the list of messages
+      addMessage(messageSent);
     } catch (e) {
       rethrow;
     }
@@ -147,12 +151,5 @@ class ChatProvider with ChangeNotifier {
     chats = [];
 
     notifyListeners();
-  }
-
-  @override
-  void dispose() {
-    chats = [];
-    // TODO: implement dispose
-    super.dispose();
   }
 }

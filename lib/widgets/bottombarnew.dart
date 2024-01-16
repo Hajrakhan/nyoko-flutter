@@ -291,7 +291,6 @@ class _BottomBarNewState extends State<BottomBarNew> {
   List<PersistentBottomNavBarItem> _navBarsItemsPhotographer(
     bool notificationOnOtherSide,
   ) {
-    print(widget.selectedIndex);
     return [
       PersistentBottomNavBarItem(
         contentPadding: 0,

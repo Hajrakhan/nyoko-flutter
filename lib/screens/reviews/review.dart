@@ -75,8 +75,6 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
           .first["percentage"] = starReviewsPercentage.toStringAsFixed(0);
     }
 
-    print(reviewsPercentage);
-
     return Scaffold(
       appBar: AppBar(),
       body: SingleChildScrollView(

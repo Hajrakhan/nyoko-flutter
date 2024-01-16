@@ -1,7 +1,42 @@
 import 'dart:convert';
 
-import 'package:nyoko/models/topten.dart';
 import 'package:nyoko/models/user.dart';
+
+TransactionModel transactionModelFromJson(String str) =>
+    TransactionModel.fromJson(json.decode(str));
+
+String transactionModelToJson(TransactionModel data) =>
+    json.encode(data.toJson());
+
+class TransactionModel {
+  String? currency;
+  String? symbol;
+  List<Transaction>? data;
+
+  TransactionModel({
+    this.currency,
+    this.symbol,
+    this.data,
+  });
+
+  factory TransactionModel.fromJson(Map<String, dynamic> json) =>
+      TransactionModel(
+        currency: json["currency"],
+        symbol: json["symbol"],
+        data: json["data"] == null
+            ? []
+            : List<Transaction>.from(
+                json["data"]!.map((x) => Transaction.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "currency": currency,
+        "symbol": symbol,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+      };
+}
 
 class Transaction {
   int? id;
@@ -68,19 +103,19 @@ class Transaction {
 }
 
 class BookingId {
-  int id;
-  Photographer photographer;
-  UserModel user;
-  bool paymentStatus;
-  DateTime startDate;
-  DateTime endDate;
-  BookingItemId bookingItemId;
-  String about;
-  int bookingStatus;
-  String price;
-  String location;
-  dynamic lat;
-  dynamic lng;
+  int? id;
+  Photographer? photographer;
+  UserModel? user;
+  bool? paymentStatus;
+  DateTime? startDate;
+  DateTime? endDate;
+  BookingItemId? bookingItemId;
+  String? about;
+  int? bookingStatus;
+  String? price;
+  String? location;
+  dynamic? lat;
+  dynamic? lng;
   DateTime? created;
   DateTime? updated;
   StatusId? status;
@@ -111,7 +146,7 @@ class BookingId {
 
   factory BookingId.fromJson(Map<String, dynamic> json) => BookingId(
         id: json["id"],
-        photographer: Photographer.fromMap(json["photographer"]),
+        photographer: Photographer.fromJson(json["photographer"]),
         user: UserModel.fromMap(json["user"]),
         paymentStatus: json["payment_status"],
         startDate: json["start_date"] == null
@@ -157,15 +192,15 @@ class BookingId {
 }
 
 class BookingItemId {
-  int id;
-  String name;
-  int catagoryId;
-  int photographerId;
-  String price;
-  int time;
-  String photos;
-  String description;
-  String coverImage;
+  int? id;
+  String? name;
+  int? catagoryId;
+  int? photographerId;
+  String? price;
+  int? time;
+  String? photos;
+  String? description;
+  String? coverImage;
   double? priceindigit;
 
   BookingItemId({

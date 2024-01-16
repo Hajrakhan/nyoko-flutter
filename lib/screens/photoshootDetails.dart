@@ -65,7 +65,6 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     super.initState();
 
     if (widget.booking == null) {
-      print('loading');
       EasyLoading.show(status: 'Loading...');
 
       _fetchBookingData(widget.bookingId);

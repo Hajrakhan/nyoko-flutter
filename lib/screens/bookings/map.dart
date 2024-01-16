@@ -66,7 +66,6 @@ class _MapScreenState extends State<MapScreen> {
       setState(() {
         _myLocation = LatLng(position.latitude, position.longitude);
       });
-      print('my location: ${_myLocation.latitude}, ${_myLocation.longitude}');
     }
 
     return true;
@@ -132,7 +131,6 @@ class _MapScreenState extends State<MapScreen> {
                           // },
                           onCameraIdle: () async {
                             FocusManager.instance.primaryFocus?.unfocus();
-                            print(isMapDragged);
                             //user dragged map
                             if (isMapDragged) {
                               final GoogleMapController controller =
@@ -289,7 +287,6 @@ class _MapScreenState extends State<MapScreen> {
         debounceTime: 500, // default 600 ms,
         isLatLngRequired: true, // if you required coordinates from place detail
         getPlaceDetailWithLatLng: (Prediction prediction) async {
-          print('here');
           isMapDragged = false;
           mapController?.animateCamera(CameraUpdate.newCameraPosition(
               CameraPosition(
@@ -306,8 +303,6 @@ class _MapScreenState extends State<MapScreen> {
 
         //if user searched the location then it would take that location, if he drags it, it would detect location from the map.
         itemClick: (Prediction prediction) {
-          print('there');
-
           isMapDragged = false;
           _searchController.text = prediction.description!;
           FocusManager.instance.primaryFocus?.unfocus();

@@ -62,11 +62,9 @@ class FileUploadProvider with ChangeNotifier {
 
   //remove a file from uploading files
   void removeFileUploading(int bookingId, XFile file) {
-    print(_jobs.firstWhere((element) => element.bookingId == bookingId));
     _jobs
         .firstWhere((element) => element.bookingId == bookingId)
         .removeFileUploading();
-    print(_jobs.firstWhere((element) => element.bookingId == bookingId));
     notifyListeners();
   }
 

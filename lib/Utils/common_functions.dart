@@ -26,9 +26,6 @@ class CommonFunctions {
   }
 
   static bool compareDateOnly(DateTime start, DateTime end) {
-    print(start.year == end.year &&
-        start.month == end.month &&
-        start.day == end.day);
     return start.year == end.year &&
         start.month == end.month &&
         start.day == end.day;

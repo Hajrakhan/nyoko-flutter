@@ -52,7 +52,6 @@ Future<int> verifyToken() async {
 //conver date time to 1 Jan 2021 12:00 AM and also have an option to show time only or date only
 String dateTimeConverterWhole(DateTime date,
     {bool timeOnly = false, bool round = false, bool dateOnly = false}) {
-  print(date);
   //if round is true then round the date to the next hour
   if (round) {
     date = DateTime(date.year, date.month, date.day, date.hour);

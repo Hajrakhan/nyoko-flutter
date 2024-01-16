@@ -75,7 +75,6 @@ class UserData {
     try {
       var response = await ApiWrapper.post('/user/availability/',
           isauthenticated: true, body: model.toMap());
-      debugPrint(response.body.toString());
       return response.statusCode;
     } catch (e, s) {
       throw Exception(e);

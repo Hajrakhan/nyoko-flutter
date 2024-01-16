@@ -42,8 +42,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    print('Navigation Stack: ${Navigator.of(context).widget.pages}');
-
     // ignore: deprecated_member_use
     return Scaffold(
       body: GestureDetector(

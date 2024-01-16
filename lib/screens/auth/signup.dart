@@ -268,7 +268,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       listen: false)
                                   .signUp(signupModel)
                                   .then((value) => {
-                                        print(value),
                                         if (value.statusCode == 201)
                                           {
                                             setState(() {

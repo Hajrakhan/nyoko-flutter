@@ -202,8 +202,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     .push('/${ChecklistScreen.routeName}');
 
                                 setState(() {});
-
-                                print('he');
                               }
                             },
                             child: Column(
