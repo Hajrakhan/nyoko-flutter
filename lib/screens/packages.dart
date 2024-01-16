@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/Shimmer/package_card.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -181,12 +182,9 @@ class _PackagesScreenState extends State<PackagesScreen> {
                                 category:
                                     '${value.packages[index - 1].catagory?.name}',
                                 onPressed: () {
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                      context,
-                                      screen: ViewPackage(
-                                        package: value.packages[index - 1],
-                                      ),
-                                      withNavBar: true);
+                                  GoRouter.of(context).push(
+                                      '/${ViewPackage.routeName}',
+                                      extra: value.packages[index - 1]);
                                 },
                               );
                       },

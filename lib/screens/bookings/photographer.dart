@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -22,7 +23,7 @@ import '../../Utils/consts/color_consts.dart';
 
 // ignore: must_be_immutable
 class PhotographerProfile extends StatefulWidget {
-  static const routeName = 'photographer';
+  static const routeName = 'photographer-profile/:id';
   final int id;
   DateTime? selectedsDate;
   DateTime? selectedeDate;
@@ -325,20 +326,45 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextButton(
                   onPressed: () {
-                    PersistentNavBarNavigator.pushNewScreen(
-                      context,
-                      screen: BookingDetailScreen(
-                        id: widget.id,
-                        packagesonSearch: widget.packagesonSearch,
-                        startDateTime: widget.selectedsDate ?? startDateTime,
-                        endDateTime: widget.selectedeDate ?? endDateTime,
-                        reviewdata: reviewdata,
-                        photographerFUllProfile: photographerFUllProfile,
-                      ),
-                      withNavBar: true,
-                      pageTransitionAnimation:
-                          PageTransitionAnimation.cupertino,
+                    // PersistentNavBarNavigator.pushNewScreen(
+                    //   context,
+                    //   screen: BookingDetailScreen(
+                    //     id: widget.id,
+                    //     packagesonSearch: widget.packagesonSearch,
+                    //     startDateTime: widget.selectedsDate ?? startDateTime,
+                    //     endDateTime: widget.selectedeDate ?? endDateTime,
+                    //     reviewdata: reviewdata,
+                    //     photographerFUllProfile: photographerFUllProfile,
+                    //   ),
+                    //   withNavBar: true,
+                    //   pageTransitionAnimation:
+                    //       PageTransitionAnimation.cupertino,
+                    // )
+                    GoRouter.of(context).push(
+                      '/${BookingDetailScreen.routeName}',
+                      extra: {
+                        "id": widget.id,
+                        "packagesonSearch": widget.packagesonSearch,
+                        "startDateTime": widget.selectedsDate ?? startDateTime,
+                        "endDateTime": widget.selectedeDate ?? endDateTime,
+                        "reviewdata": reviewdata,
+                        "photographerFUllProfile": photographerFUllProfile,
+                      },
                     );
+                    // Navigator.push(
+                    //     context,
+                    //     MaterialPageRoute(
+                    //         builder: (context) => BookingDetailScreen(
+                    //               id: widget.id,
+                    //               packagesonSearch: widget.packagesonSearch,
+                    //               startDateTime:
+                    //                   widget.selectedsDate ?? startDateTime,
+                    //               endDateTime:
+                    //                   widget.selectedeDate ?? endDateTime,
+                    //               reviewdata: reviewdata,
+                    //               photographerFUllProfile:
+                    //                   photographerFUllProfile,
+                    //             )));
                   },
                   style: ButtonStyle(
                     backgroundColor: MaterialStateProperty.all(

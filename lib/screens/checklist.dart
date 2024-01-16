@@ -155,8 +155,9 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
                       GestureDetector(
                         onTap: () async {
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: ProfileScreen(), withNavBar: true);
+                          GoRouter.of(context)
+                              .push('/${ProfileScreen.routeName}');
+
                           setState(() {});
                         },
                         child: Row(
@@ -194,8 +195,9 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
                       GestureDetector(
                         onTap: () async {
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: ProfileScreen(), withNavBar: true);
+                          GoRouter.of(context)
+                              .push('/${ProfileScreen.routeName}');
+
                           setState(() {});
                         },
                         child: Row(
@@ -236,9 +238,9 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
                       GestureDetector(
                         onTap: () async {
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: const CreatePkgWidget(),
-                              withNavBar: true);
+                          GoRouter.of(context)
+                              .push('/${CreatePkgWidget.routeName}');
+
                           setState(() {});
                         },
                         child: Row(

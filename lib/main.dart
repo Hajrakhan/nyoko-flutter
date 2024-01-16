@@ -42,6 +42,7 @@ import 'package:nyoko/screens/auth/reset_pass.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/becomeaph/becomePhotographer.dart';
 import 'package:nyoko/screens/becomeaph/onboarding.dart';
+import 'package:nyoko/screens/bookings/details.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/calander/calander.dart';
@@ -54,9 +55,10 @@ import 'package:nyoko/screens/common/invite.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/screens/explore.dart';
 import 'package:nyoko/screens/homescreen.dart';
+import 'package:nyoko/screens/leaderboard/leaderboard.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/create.dart';
-import 'package:nyoko/screens/packages/edit.dart';
+import 'package:nyoko/screens/packages/view.dart';
 import 'package:nyoko/screens/photoshootDetails.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
@@ -287,9 +289,37 @@ class _MyAppState extends State<MyApp> {
                 path: DeleteAccount.routeName,
                 builder: (_, __) => const DeleteAccount()),
             GoRoute(
+                path: ViewPackage.routeName,
+                builder: (_, __) => ViewPackage(
+                      package: __.extra as PackageModel,
+                    )),
+            GoRoute(
+                path: SearcedScreen.routeName,
+                builder: (_, __) =>
+                    SearcedScreen(__.pathParameters['searched'])),
+            GoRoute(
+                path: BookingDetailScreen.routeName,
+                builder: (_, __) {
+                  Map map = __.extra as Map<String, dynamic>;
+                  return BookingDetailScreen(
+                      id: map['id'],
+                      packagesonSearch: map['packagesonSearch'],
+                      startDateTime: map['startDateTime'],
+                      endDateTime: map['endDateTime'],
+                      reviewdata: map['reviewdata'],
+                      photographerFUllProfile: map['photographerFUllProfile']);
+                }),
+            GoRoute(
                 path: PhotographerProfile.routeName,
-                builder: (context, __) => PhotographerProfile(
-                    id: ModalRoute.of(context)!.settings.arguments as int)),
+                builder: (context, __) {
+                  if (__.pathParameters != null) {
+                    int id = int.parse(__.pathParameters['id']!);
+                    return PhotographerProfile(id: id);
+                  } else {
+                    return PhotographerProfile(
+                        id: ModalRoute.of(context)!.settings.arguments as int);
+                  }
+                }),
             GoRoute(
                 path: SearcedScreen.routeName,
                 builder: (context, __) => SearcedScreen(
@@ -342,6 +372,10 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => BecomePhotographerScreen(
                     onPressed: () =>
                         GoRouter.of(_).push('/bottombarnew/${0}'))),
+
+            GoRoute(
+                path: LeaderBoardScreen.routeName,
+                builder: (_, __) => LeaderBoardScreen()),
             GoRoute(
                 path: ResetPassScreen.routeName,
                 builder: (context, __) => ResetPassScreen(

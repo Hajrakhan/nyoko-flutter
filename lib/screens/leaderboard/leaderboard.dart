@@ -5,7 +5,7 @@ import 'package:nyoko/providers/leaderboard.dart';
 import 'package:provider/provider.dart';
 
 class LeaderBoardScreen extends StatefulWidget {
-  static const routeName = '/leaderboard';
+  static const routeName = 'leaderboard';
 
   const LeaderBoardScreen({super.key});
 

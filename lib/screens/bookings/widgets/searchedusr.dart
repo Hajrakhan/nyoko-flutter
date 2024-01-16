@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -38,19 +39,18 @@ class _SearchedUserState extends State<SearchedUser> {
     //a container with rounded corners a background picture and a text with slightlu darken from bottom
     return GestureDetector(
       onTap: () async {
-        await Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => PhotographerProfile(
-                      id: widget.searched.photographer!.id ?? 0,
-                      location: widget.location,
-                      selectedsDate: widget.selectedsDate,
-                      selectedeDate: widget.selectedeDate,
-                      // id of the photographer bookingitems
-                      packagesonSearch: [
-                        for (var i in widget.searched.bookingItems!) i.id ?? 0
-                      ],
-                    )));
+        GoRouter.of(context).push(
+          '/photographer-profile/${widget.searched.photographer!.id ?? 0}',
+          extra: {
+            "location": widget.location,
+            "selectedsDate": widget.selectedsDate,
+            "selectedeDate": widget.selectedeDate,
+            // id of the photographer bookingitems
+            "packagesonSearch": [
+              for (var i in widget.searched.bookingItems!) i.id ?? 0
+            ],
+          },
+        );
         setState(() {});
       },
       child: Container(

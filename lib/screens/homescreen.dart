@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -118,11 +119,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     inSubmit: (value) async => {
                       print(controller.text),
                       // controller.text = value,
-                      await PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: SearcedScreen(value),
-                          withNavBar: true,
-                          pageTransitionAnimation:
-                              PageTransitionAnimation.cupertino),
+                      await GoRouter.of(context).push('/searched/$value'),
                       setState(() {})
                     },
                   ),

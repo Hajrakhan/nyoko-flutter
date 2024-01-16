@@ -24,7 +24,7 @@ import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import '../../Utils/consts/color_consts.dart';
 
 class ViewPackage extends StatefulWidget {
-  static const routeName = '/packages/view';
+  static const routeName = 'packages-view';
   //get package as argument
   final PackageModel package;
   const ViewPackage({super.key, required this.package});

@@ -18,7 +18,7 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class BookingDetailScreen extends StatefulWidget {
-  static const routeName = '/booking-details';
+  static const routeName = 'booking-details';
   final int id;
   DateTime startDateTime;
   DateTime endDateTime;
@@ -848,7 +848,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                       isError = true;
                       error = 'Please select a package';
                     });
-                  } else if (location ==null) {
+                  } else if (location == null) {
                     setState(() {
                       isError = true;
                       error = 'Please select a location';
