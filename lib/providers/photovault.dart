@@ -93,12 +93,11 @@ class PhotoVaultP with ChangeNotifier {
 
   //get files for a deliverable
   Future<void> getFiles(int deliverable) async {
-    isloading = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     List<DropboxFileModel> files =
         await photovaultBackend.getPictures(deliverable);
     _files = files.map((e) => e.file ?? '').toList();
-    isloading = false;
+
     notifyListeners();
   }
 

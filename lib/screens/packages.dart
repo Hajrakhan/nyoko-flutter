@@ -123,9 +123,8 @@ class _PackagesScreenState extends State<PackagesScreen> {
                             return Container();
                           } else if (value.packages.length < 4) {
                             return createpkgButton(context, () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const CreatePkgWidget(),
-                                  withNavBar: false);
+                              GoRouter.of(context)
+                                  .push(CreatePkgWidget.routeName);
                             });
                           }
                         }

@@ -19,6 +19,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class UploadManagerScreen extends StatefulWidget {
+  static const routeName = 'upload-screen';
   final int bookingId;
   final String folderName;
   final bool showUploadButton;

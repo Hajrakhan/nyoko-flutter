@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -59,6 +60,7 @@ import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/packages/view.dart';
 import 'package:nyoko/screens/photoshootDetails.dart';
 import 'package:nyoko/screens/photoshoots.dart';
+import 'package:nyoko/screens/photovault/upload.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
@@ -160,6 +162,16 @@ class _MyAppState extends State<MyApp> {
                     ? int.parse(__.pathParameters['selectedIndex']!)
                     : 0,
               ),
+            ),
+            GoRoute(
+              path: UploadManagerScreen.routeName,
+              builder: (_, __) {
+                Map map = __.extra as Map;
+                return UploadManagerScreen(
+                    showUploadButton: map['showUploadButton'],
+                    folderName: map['folderName'] ?? '',
+                    bookingId: map['bookingId']);
+              },
             ),
             GoRoute(
               path: SplashScreen.routeName,
@@ -318,9 +330,7 @@ class _MyAppState extends State<MyApp> {
                       location: map['location'],
                       selectedsDate: map['selectedsDate'],
                       selectedeDate: map['selectedeDate'],
-                      packagesonSearch: [
-                        for (var i in map['bookingItems!']) i.id ?? 0
-                      ],
+                      packagesonSearch: map['packagesonSearch'],
                     );
                   } else {
                     return PhotographerProfile(

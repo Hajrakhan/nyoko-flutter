@@ -6,6 +6,7 @@ import 'package:nyoko/models/login.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
 import 'package:nyoko/screens/auth/invitation.dart';
+import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/auth/widgets/input_feild.dart';
 import 'package:nyoko/screens/auth/widgets/link.dart';
@@ -88,9 +89,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         linkCustom(
                             title: 'Sign up here',
                             onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const SignupInvitationCodeScreen(),
-                                  withNavBar: true);
+                              GoRouter.of(context)
+                                  .push('/${SignUpScreen.routeName}');
                             },
                             underlined: true),
                       ],
@@ -172,11 +172,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       title: 'Forgot Password?',
                       underlined: true,
                       onTap: () {
-                        PersistentNavBarNavigator.pushNewScreen(
-                          context,
-                          screen: ForgotPassScreen(),
-                          withNavBar: true,
-                        );
+                        GoRouter.of(context)
+                            .push('/${ForgotPassScreen.routeName}');
                       },
                     ),
                   ],
