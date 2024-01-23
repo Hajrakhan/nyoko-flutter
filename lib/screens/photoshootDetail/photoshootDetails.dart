@@ -21,6 +21,7 @@ import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
+import 'package:nyoko/screens/photoshootDetail/widgets/reused-widgets.dart';
 import 'package:nyoko/screens/photovault/upload.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/widgets/infowidget.dart';
@@ -36,7 +37,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 // ignore: must_be_immutable
 class PhotoshootDetailsScreen extends StatefulWidget {
-  static const routeName = 'photoshoot-details/:id';
+  static const routeName = 'photoshoot-details1/:id';
   final int bookingId;
   BookingModel? booking;
   Function()? onPressed;
@@ -102,7 +103,7 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
     // // Check the source
     // final String source = args['source'];
     // print('source is $sou rce');
-    Provider.of<PhotoVaultP>(context, listen: false).getDeliverables();
+    Provider.of<PhotoVaultP>(context, listen: false).getDeliverables(1);
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
 
@@ -1075,26 +1076,25 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
                             if (deliverables.isEmpty) {
                               return;
                             }
-                            PersistentNavBarNavigator.pushNewScreen(
-                              context,
-                              screen: UploadManagerScreen(
-                                  showUploadButton: false,
-                                  folderName: deliverables
+                            GoRouter.of(context).push(
+                                '/${UploadManagerScreen.routeName}',
+                                extra: {
+                                  "showUploadButton": false,
+                                  "folderName": deliverables
                                           .where((element) =>
                                               element.booking.id ==
                                               widget.booking!.id)
                                           .first
                                           .folder ??
                                       '',
-                                  bookingId: int.parse(deliverables
+                                  "bookingId": int.parse(deliverables
                                       .where((element) =>
                                           element.booking.id ==
                                           widget.booking!.id)
                                       .first
                                       .folder!
-                                      .split('/')[1])),
-                              withNavBar: true,
-                            );
+                                      .split('/')[1])
+                                });
                           },
                           child: Container(
                             padding: const EdgeInsets.all(10),
@@ -1659,20 +1659,4 @@ class _PhotoshootDetailsScreenState extends State<PhotoshootDetailsScreen> {
           });
         },
       );
-}
-
-// all caps with font size of 12 font waight must be w600 take a text kBodyTextColor tak text make a widget for small headings
-Widget smallHeading(String text) {
-  return Text(
-    text,
-    //captaize the text
-
-    style: const TextStyle(
-      fontFamily: kFontFamily,
-      fontSize: 12,
-      color: ColorConsts.kBodyTextColor,
-      textBaseline: TextBaseline.alphabetic,
-      fontWeight: FontWeight.w600,
-    ),
-  );
 }

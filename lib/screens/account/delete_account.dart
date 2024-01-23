@@ -59,7 +59,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                     )
                   : const SizedBox.shrink(),
               const Text(
-                'All good things must come to an end and we’re sad to see you leave, but we’re thankful that you were here. Please enter your email address to confirm that you want to deactivate your account.',
+                'All good things must come to an end and we’re sad to see you leave, but we’re thankful that you were here. Please add your email address to confirm that you want to deactivate your account.',
                 style: TextStyle(
                   fontSize: 16,
                   color: ColorConsts.kBodyTextColor,

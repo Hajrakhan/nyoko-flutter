@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/user.dart';
@@ -94,11 +95,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
               Consumer<ChatProvider>(builder: (context, ChatProvider chat, _) {
             return GestureDetector(
               onTap: () {
-                PersistentNavBarNavigator.pushNewScreen(context,
-                    screen: PhotographerProfile(
-                      id: widget.id ?? 0,
-                    ),
-                    withNavBar: true);
+                GoRouter.of(context).push('/photographer-profile/${widget.id}');
               },
               child: Row(
                 children: [

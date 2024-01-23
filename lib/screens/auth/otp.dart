@@ -9,6 +9,7 @@ import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
+  static String routeName = 'otp-screen';
   final String? email;
   final String? password;
   const OtpVerificationScreen({super.key, this.email, this.password});
@@ -71,7 +72,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                   ),
                 )
               : const SizedBox.shrink(),
-          const Text('Please enter the OTP sent to your email'),
+          const Text('Please add the OTP sent to your email'),
           const SizedBox(
             height: 20,
           ),

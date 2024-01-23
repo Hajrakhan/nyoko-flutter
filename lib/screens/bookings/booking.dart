@@ -413,7 +413,7 @@ class _BookingScreenState extends State<BookingScreen> {
                         cursorColor: ColorConsts.kHeadingsAndLogosColor,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter some text';
+                            return 'Please add some text';
                           }
                           return null;
                         },
@@ -527,7 +527,7 @@ class _BookingScreenState extends State<BookingScreen> {
                               ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
                                       content:
-                                          Text('Please enter a description')));
+                                          Text('Please add a description')));
                             }
                           },
                           style: ElevatedButton.styleFrom(

@@ -44,13 +44,8 @@ class UserData {
     try {
       var response =
           await ApiWrapper.get('/user/bookmarks/', isauthenticated: true);
-      List<BookmarkedUserModel> data = [];
-      var ddata = json.decode(utf8.decode(response.bodyBytes));
-      if (response.statusCode == 200) {
-        for (var i in ddata) {
-          data.add(BookmarkedUserModel.fromMap(i['bookmarked_user']));
-        }
-      }
+
+      List<BookmarkedUserModel> data = bookmarkedModelFromJson(response.body);
       return data;
     } catch (e, s) {
       throw Exception(e);

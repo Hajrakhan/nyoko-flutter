@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+// import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -16,6 +17,8 @@ import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
+
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class BookingDetailScreen extends StatefulWidget {
   static const routeName = 'booking-details';
@@ -46,6 +49,8 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
   var _selectedPkg;
   final TextEditingController _descriptionController = TextEditingController();
   String? location;
+  LatLng myLocation = LatLng(25.270192, 51.528550);
+
   bool? isError = false;
   String? error;
 
@@ -702,9 +707,13 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) => MapScreen(
-                                                onLocationSelected: (value) {
+                                                myLocation: myLocation,
+                                                location: location,
+                                                onLocationSelected:
+                                                    (value, _myLocation) {
                                                   setState(() {
                                                     location = value;
+                                                    myLocation = _myLocation;
                                                   });
                                                 },
                                               )));
@@ -760,7 +769,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                             maxLines: 5,
                             validator: (value) {
                               if (value!.isEmpty) {
-                                return 'Please enter a description';
+                                return 'Please add a description';
                               }
                               return null;
                             },
@@ -873,38 +882,36 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                       await Provider.of<BookingP>(context, listen: false)
                           .makeBookingRequest(
                     BookingModel(
-                      startDate: DateTime(
-                          startDateTime.year,
-                          startDateTime.month,
-                          startDateTime.day,
-                          startDateTime.hour),
-                      endDate: DateTime(endDateTime.year, endDateTime.month,
-                          endDateTime.day, endDateTime.hour),
-                      bookingLocation: location,
-                      bookingItemId: BookingItemBookingModel(
-                        id: _selectedPkg.id,
-                      ),
-                      about: _descriptionController.text,
-                    ),
+                        startDate: DateTime(
+                            startDateTime.year,
+                            startDateTime.month,
+                            startDateTime.day,
+                            startDateTime.hour),
+                        endDate: DateTime(endDateTime.year, endDateTime.month,
+                            endDateTime.day, endDateTime.hour),
+                        bookingLocation: location,
+                        bookingItemId: BookingItemBookingModel(
+                          id: _selectedPkg.id,
+                        ),
+                        about: _descriptionController.text,
+                        lat: myLocation.latitude,
+                        lng: myLocation.longitude),
                   );
                   if (status == 201) {
-                    Navigator.of(context).pushReplacement(
-                      MaterialPageRoute(
-                        builder: (BuildContext context) {
-                          return MessageScreen(
-                              args: ScreenArguments(
-                                  title: 'Booking Request Sent',
-                                  message:
-                                      'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
-                                  message2:
-                                      'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-                                  button: 'Go To Photoshoots',
-                                  onPressed: () {
-                                    context.pushReplacement('/bottombarnew/1');
-                                  }));
-                        },
-                      ),
-                    );
+                    EasyLoading.dismiss();
+
+                    // ignore: use_build_context_synchronously
+                    GoRouter.of(context).push('/${MessageScreen.routeName}',
+                        extra: ScreenArguments(
+                            title: 'Booking Request Sent',
+                            message:
+                                'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                            message2:
+                                'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                            button: 'Go To Photoshoots',
+                            onPressed: () {
+                              context.pushReplacement('/bottombarnew/1');
+                            }));
                   } else {
                     EasyLoading.showError('Booking request failed');
                   }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
@@ -58,233 +59,12 @@ class _BottomBarNewState extends State<BottomBarNew> {
 
   List<PersistentBottomNavBarItem> _navBarsItems(bool notificationOnOtherSide) {
     return [
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              child: SvgPicture.asset(
-                'assets/icons/home.svg',
-                height: 26,
-                fit: BoxFit.fitWidth,
-                allowDrawingOutsideViewBox: true,
-                colorFilter: ColorFilter.mode(
-                    widget.selectedIndex == 0
-                        ? ColorConsts.kHeadingsAndLogosColor
-                        : ColorConsts.otherGrey,
-                    BlendMode.srcATop),
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "Home",
-              style: TextStyle(
-                color: widget.selectedIndex == 0
-                    ? ColorConsts.kHeadingsAndLogosColor
-                    : ColorConsts.otherGrey,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
-            )
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kBodyTextColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kBodyTextColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      ),
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              'assets/icons/photoshoot.svg',
-              height: 26,
-              fit: BoxFit.fitWidth,
-              allowDrawingOutsideViewBox: true,
-              colorFilter: ColorFilter.mode(
-                  widget.selectedIndex == 1
-                      ? ColorConsts.kHeadingsAndLogosColor
-                      : ColorConsts.otherGrey,
-                  BlendMode.srcATop),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "Bookings",
-              style: TextStyle(
-                color: widget.selectedIndex == 1
-                    ? ColorConsts.kHeadingsAndLogosColor
-                    : ColorConsts.otherGrey,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
-            )
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      ),
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              'assets/icons/explore.svg',
-              height: 26,
-              fit: BoxFit.fitWidth,
-              allowDrawingOutsideViewBox: true,
-              colorFilter: ColorFilter.mode(
-                  widget.selectedIndex == 2
-                      ? ColorConsts.kHeadingsAndLogosColor
-                      : ColorConsts.otherGrey,
-                  BlendMode.srcATop),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "Explore",
-              style: TextStyle(
-                color: widget.selectedIndex == 2
-                    ? ColorConsts.kHeadingsAndLogosColor
-                    : ColorConsts.otherGrey,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
-            )
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      ),
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Stack(
-          children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  'assets/icons/inbox.svg',
-                  height: 26,
-                  fit: BoxFit.fitWidth,
-                  allowDrawingOutsideViewBox: true,
-                  colorFilter: ColorFilter.mode(
-                      widget.selectedIndex == 3
-                          ? ColorConsts.kHeadingsAndLogosColor
-                          : ColorConsts.otherGrey,
-                      BlendMode.srcATop),
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Text(
-                  "Inbox",
-                  style: TextStyle(
-                    color: widget.selectedIndex == 3
-                        ? ColorConsts.kHeadingsAndLogosColor
-                        : ColorConsts.otherGrey,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                )
-              ],
-            ),
-            Consumer<NotificationProvider>(
-                builder: (context, NotificationProvider notif, child) {
-              return Positioned(
-                top: 0,
-                right: 0,
-                child: notif.newNotificationCount > 0
-                    ? Container(
-                        padding: const EdgeInsets.all(1),
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        constraints: const BoxConstraints(
-                          minWidth: 9,
-                          minHeight: 9,
-                        ),
-                      )
-                    : const SizedBox(),
-              );
-            })
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      ),
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Stack(
-          children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  'assets/icons/profile.svg',
-                  height: 26,
-                  fit: BoxFit.fitWidth,
-                  allowDrawingOutsideViewBox: true,
-                  colorFilter: ColorFilter.mode(
-                      widget.selectedIndex == 4
-                          ? ColorConsts.kHeadingsAndLogosColor
-                          : ColorConsts.otherGrey,
-                      BlendMode.srcATop),
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Text(
-                  "Profile",
-                  style: TextStyle(
-                    color: widget.selectedIndex == 4
-                        ? ColorConsts.kHeadingsAndLogosColor
-                        : ColorConsts.otherGrey,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                )
-              ],
-            ),
-            Positioned(
-              top: 0,
-              right: 0,
-              child: notificationOnOtherSide
-                  ? Container(
-                      padding: const EdgeInsets.all(1),
-                      decoration: BoxDecoration(
-                        color: Colors.red,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      constraints: const BoxConstraints(
-                        minWidth: 9,
-                        minHeight: 9,
-                      ),
-                    )
-                  : const SizedBox(),
-            )
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      ),
+      customNavBarItem('assets/icons/home.svg', "Home", 0, false),
+      customNavBarItem('assets/icons/photoshoot.svg', "Bookings", 1, false),
+      customNavBarItem('assets/icons/explore.svg', "Explore", 2, false),
+      customNavBarInbox(),
+      customNavBarItem('assets/icons/profile.svg', "Profile", 4,
+          notificationOnOtherSide == true ? true : false),
     ];
   }
 
@@ -292,235 +72,12 @@ class _BottomBarNewState extends State<BottomBarNew> {
     bool notificationOnOtherSide,
   ) {
     return [
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              'assets/icons/dashboard.svg',
-              height: 26,
-              fit: BoxFit.fitWidth,
-              allowDrawingOutsideViewBox: true,
-              colorFilter: ColorFilter.mode(
-                  widget.selectedIndex == 0
-                      ? ColorConsts.kHeadingsAndLogosColor
-                      : ColorConsts.otherGrey,
-                  BlendMode.srcATop),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "Home",
-              style: TextStyle(
-                color: widget.selectedIndex == 0
-                    ? ColorConsts.kHeadingsAndLogosColor
-                    : ColorConsts.otherGrey,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
-            )
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kBodyTextColor,
-        inactiveColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        activeColorSecondary: ColorConsts.kBodyTextColor,
-        inactiveColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-      ),
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              'assets/icons/photoshoot.svg',
-              height: 26,
-              fit: BoxFit.fitWidth,
-              allowDrawingOutsideViewBox: true,
-              colorFilter: ColorFilter.mode(
-                  widget.selectedIndex == 1
-                      ? ColorConsts.kHeadingsAndLogosColor
-                      : ColorConsts.otherGrey,
-                  BlendMode.srcATop),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "Bookings",
-              style: TextStyle(
-                color: widget.selectedIndex == 1
-                    ? ColorConsts.kHeadingsAndLogosColor
-                    : ColorConsts.otherGrey,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
-            )
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      ),
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              'assets/icons/calender.svg',
-              height: 26,
-              fit: BoxFit.fitWidth,
-              allowDrawingOutsideViewBox: true,
-              colorFilter: ColorFilter.mode(
-                  widget.selectedIndex == 2
-                      ? ColorConsts.kHeadingsAndLogosColor
-                      : ColorConsts.otherGrey,
-                  BlendMode.srcATop),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "Calender",
-              style: TextStyle(
-                color: widget.selectedIndex == 2
-                    ? ColorConsts.kHeadingsAndLogosColor
-                    : ColorConsts.otherGrey,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
-            )
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      ),
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Stack(
-          children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Stack(
-                  children: [
-                    SvgPicture.asset(
-                      'assets/icons/inbox.svg',
-                      height: 26,
-                      fit: BoxFit.fitWidth,
-                      allowDrawingOutsideViewBox: true,
-                      colorFilter: ColorFilter.mode(
-                          widget.selectedIndex == 3
-                              ? ColorConsts.kHeadingsAndLogosColor
-                              : ColorConsts.otherGrey,
-                          BlendMode.srcATop),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Text(
-                  "Inbox",
-                  style: TextStyle(
-                    color: widget.selectedIndex == 3
-                        ? ColorConsts.kHeadingsAndLogosColor
-                        : ColorConsts.otherGrey,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                )
-              ],
-            ),
-            Consumer<NotificationProvider>(
-                builder: (context, NotificationProvider notif, child) {
-              return Positioned(
-                top: 0,
-                right: 0,
-                child: notif.newNotificationCount > 0
-                    ? Container(
-                        padding: const EdgeInsets.all(1),
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        constraints: const BoxConstraints(
-                          minWidth: 9,
-                          minHeight: 9,
-                        ),
-                      )
-                    : const SizedBox(),
-              );
-            })
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kBodyTextColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kBodyTextColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      ),
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Stack(
-          children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  'assets/icons/profile.svg',
-                  height: 26,
-                  fit: BoxFit.fitWidth,
-                  allowDrawingOutsideViewBox: true,
-                  colorFilter: ColorFilter.mode(
-                      widget.selectedIndex == 4
-                          ? ColorConsts.kHeadingsAndLogosColor
-                          : ColorConsts.otherGrey,
-                      BlendMode.srcATop),
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Text(
-                  "Profile",
-                  style: TextStyle(
-                    color: widget.selectedIndex == 4
-                        ? ColorConsts.kHeadingsAndLogosColor
-                        : ColorConsts.otherGrey,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                )
-              ],
-            ),
-            Positioned(
-              top: 0,
-              right: 0,
-              child: notificationOnOtherSide
-                  ? Container(
-                      padding: const EdgeInsets.all(1),
-                      decoration: BoxDecoration(
-                        color: Colors.red,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      constraints: const BoxConstraints(
-                        minWidth: 9,
-                        minHeight: 9,
-                      ),
-                    )
-                  : const SizedBox(),
-            )
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      ),
+      customNavBarItem('assets/icons/dashboard.svg', "Home", 0, false),
+      customNavBarItem('assets/icons/photoshoot.svg', "Bookings", 1, false),
+      customNavBarItem('assets/icons/calender.svg', "Calender", 2, false),
+      customNavBarInbox(),
+      customNavBarItem('assets/icons/profile.svg', "Profile", 4,
+          notificationOnOtherSide == true ? true : false),
     ];
   }
 
@@ -557,6 +114,9 @@ class _BottomBarNewState extends State<BottomBarNew> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isloggedIn = Provider.of<Authentication>(context).isAuth;
+    Provider.of<ChatProvider>(context, listen: false).getChats();
+    Provider.of<NotificationProvider>(context, listen: false)
+        .getNewNotifications();
 
     bool notificationOnOtherSide =
         Provider.of<NotificationProvider>(context).haveNewNotifications();
@@ -621,4 +181,141 @@ class _BottomBarNewState extends State<BottomBarNew> {
       ),
     );
   }
+
+  PersistentBottomNavBarItem customNavBarItem(
+          String assetName, String title, indexNo, bool markRed) =>
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: Stack(
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  assetName,
+                  height: 26,
+                  fit: BoxFit.fitWidth,
+                  allowDrawingOutsideViewBox: true,
+                  colorFilter: ColorFilter.mode(
+                      widget.selectedIndex == indexNo
+                          ? ColorConsts.kHeadingsAndLogosColor
+                          : ColorConsts.otherGrey,
+                      BlendMode.srcATop),
+                ),
+                const SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: widget.selectedIndex == indexNo
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                )
+              ],
+            ),
+            Positioned(
+              top: 0,
+              right: 0,
+              child: markRed
+                  ? Container(
+                      padding: const EdgeInsets.all(1),
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      constraints: const BoxConstraints(
+                        minWidth: 9,
+                        minHeight: 9,
+                      ),
+                    )
+                  : const SizedBox(),
+            )
+          ],
+        ),
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
+      );
+
+  PersistentBottomNavBarItem customNavBarInbox() => PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: Stack(
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  'assets/icons/inbox.svg',
+                  height: 26,
+                  fit: BoxFit.fitWidth,
+                  allowDrawingOutsideViewBox: true,
+                  colorFilter: ColorFilter.mode(
+                      widget.selectedIndex == 3
+                          ? ColorConsts.kHeadingsAndLogosColor
+                          : ColorConsts.otherGrey,
+                      BlendMode.srcATop),
+                ),
+                const SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  "Inbox",
+                  style: TextStyle(
+                    color: widget.selectedIndex == 3
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                )
+              ],
+            ),
+            Consumer<NotificationProvider>(
+                builder: (context, NotificationProvider notif, child) {
+              return Positioned(
+                  top: 0,
+                  right: 0,
+                  child: Consumer<ChatProvider>(
+                    builder: (context, ChatProvider chatP, child) {
+                      bool hasUnseenMessage;
+                      if (Provider.of<ProfileP>(context)
+                          .isVerifiedPhotographer()) {
+                        hasUnseenMessage = chatP.chats.any((e) =>
+                            e.message!.seen == false &&
+                            e.message?.userId!.id !=
+                                e.chat?.photographerId!.id);
+                      } else {
+                        hasUnseenMessage = chatP.chats.any((e) =>
+                            e.message!.seen == false &&
+                            e.message?.userId!.id != e.chat?.userId!.id);
+                      }
+
+                      return notif.newNotificationCount > 0 || hasUnseenMessage
+                          ? Container(
+                              padding: const EdgeInsets.all(1),
+                              decoration: BoxDecoration(
+                                color: Colors.red,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              constraints: const BoxConstraints(
+                                minWidth: 9,
+                                minHeight: 9,
+                              ),
+                            )
+                          : const SizedBox();
+                    },
+                  ));
+            })
+          ],
+        ),
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
+      );
 }

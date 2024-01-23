@@ -58,7 +58,7 @@ class _NotificationTileState extends State<NotificationTile> {
         if (url.isNotEmpty) {
           String role = isPhotographer ? 'photographer' : 'user';
 
-          await context.push(url, extra: {"source": 'app'});
+          await context.push(url);
           await Provider.of<NotificationProvider>(context, listen: false)
               .getNotifications();
           widget.notificationRefreshController.refreshCompleted();

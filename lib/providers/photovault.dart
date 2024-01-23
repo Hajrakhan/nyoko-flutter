@@ -2,12 +2,15 @@ import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/models/deliverable%20.dart';
 import 'package:nyoko/models/dropboxFile.dart';
+import 'package:nyoko/providers/upload.dart';
+import 'package:provider/provider.dart';
 
 class PhotoVaultP with ChangeNotifier {
   List<DeliverableModel> _deliverables = [];
   List<String> _files = [];
   bool isloading = false;
   bool _isFileloading = false;
+  String? folderName;
 
   List<DeliverableModel> get deliverables => _deliverables;
   List<String> get files => _files;
@@ -76,11 +79,16 @@ class PhotoVaultP with ChangeNotifier {
     notifyListeners();
   }
 
-  Future getDeliverables() async {
+  Future getDeliverables(bookingId) async {
     isloading = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     List<DeliverableModel> deliverables = await photovaultBackend.getFolders();
     _deliverables = deliverables;
+    folderName = deliverables
+        .where((element) => element.booking.id == bookingId)
+        .first
+        .folder;
+    await getFiles(bookingId);
     isloading = false;
     notifyListeners();
   }
@@ -92,13 +100,22 @@ class PhotoVaultP with ChangeNotifier {
   }
 
   //get files for a deliverable
-  Future<void> getFiles(int deliverable) async {
+  Future<void> getFiles(int bookingId) async {
+    isloading = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     List<DropboxFileModel> files =
-        await photovaultBackend.getPictures(deliverable);
+        await photovaultBackend.getPictures(bookingId);
+    FileUploadProvider fileUploadProvider = FileUploadProvider();
+    if (fileUploadProvider.jobs.isNotEmpty) {
+      Iterable<Job> job = fileUploadProvider.jobs.where(
+        (element) => element.bookingId == bookingId,
+      );
+      if (job.isNotEmpty) {
+        job.first.uploadedFiles = [];
+      }
+    }
     _files = files.map((e) => e.file ?? '').toList();
-
-    notifyListeners();
+    isloading = false;
   }
 
   //make a new deliverable

@@ -326,20 +326,6 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextButton(
                   onPressed: () {
-                    // PersistentNavBarNavigator.pushNewScreen(
-                    //   context,
-                    //   screen: BookingDetailScreen(
-                    //     id: widget.id,
-                    //     packagesonSearch: widget.packagesonSearch,
-                    //     startDateTime: widget.selectedsDate ?? startDateTime,
-                    //     endDateTime: widget.selectedeDate ?? endDateTime,
-                    //     reviewdata: reviewdata,
-                    //     photographerFUllProfile: photographerFUllProfile,
-                    //   ),
-                    //   withNavBar: true,
-                    //   pageTransitionAnimation:
-                    //       PageTransitionAnimation.cupertino,
-                    // )
                     GoRouter.of(context).push(
                       '/${BookingDetailScreen.routeName}',
                       extra: {
@@ -394,13 +380,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextButton(
                   onPressed: () {
-                    PersistentNavBarNavigator.pushNewScreen(
-                      context,
-                      screen: ProfileScreen(),
-                      withNavBar: true,
-                      pageTransitionAnimation:
-                          PageTransitionAnimation.cupertino,
-                    );
+                    GoRouter.of(context).push('/${ProfileScreen.routeName}');
                   },
                   style: ButtonStyle(
                     backgroundColor: MaterialStateProperty.all(
@@ -436,16 +416,14 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         .createChat(widget.id, 0)
                         .then((value) => {
                               EasyLoading.dismiss(),
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: MessagingScreen(
-                                    chatId: value.chat!.id,
-                                    id: widget.id,
-                                    name:
-                                        '${value.chat!.photographerId!.firstName} ${value.chat!.photographerId!.lastName}',
-                                    avatar:
-                                        value.chat!.photographerId!.coverPhoto,
-                                  ),
-                                  withNavBar: false)
+                              GoRouter.of(context).push(
+                                  '/Messages-screen/${widget.id}/${value.chat!.id}',
+                                  extra: {
+                                    "name":
+                                        ' ${value.chat!.photographerId!.firstName} ${value.chat!.photographerId!.lastName}',
+                                    "avatar":
+                                        value.chat!.photographerId!.coverPhoto
+                                  })
                             })
                   },
                   child: RichText(

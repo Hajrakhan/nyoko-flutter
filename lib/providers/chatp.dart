@@ -10,14 +10,6 @@ class ChatProvider with ChangeNotifier {
   List<Message> _messages = [];
   bool chatIsLoading = false;
 
-  // List<ChatModel> getChats() {
-  //   //sort chats by last message
-  //   chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
-  //     print('chat lenght in getChats is: ${chats.length}');
-
-  //   return [...chats];
-  // }
-
   List<Message> get messages {
     return [..._messages];
   }

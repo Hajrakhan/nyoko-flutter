@@ -12,13 +12,18 @@ import 'package:google_places_flutter/model/prediction.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/widgets/search_bar.dart';
 
-typedef OnLocationSelected = void Function(String location);
+typedef OnLocationSelected = void Function(
+  String location,
+  LatLng myLocation,
+);
 
 class MapScreen extends StatefulWidget {
   final OnLocationSelected? onLocationSelected;
-  const MapScreen({Key? key, this.onLocationSelected}) : super(key: key);
+  LatLng? myLocation;
+  String? location;
+  MapScreen({Key? key, this.onLocationSelected, this.myLocation, this.location})
+      : super(key: key);
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -31,8 +36,8 @@ class _MapScreenState extends State<MapScreen> {
   final TextEditingController _searchController = TextEditingController();
   bool isMapDragged = true;
   bool serviceEnabled = false;
+
   //my location
-  LatLng _myLocation = const LatLng(25.270192, 51.528550);
   @override
   void initState() {
     locationService();
@@ -64,7 +69,7 @@ class _MapScreenState extends State<MapScreen> {
       Position position = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.bestForNavigation);
       setState(() {
-        _myLocation = LatLng(position.latitude, position.longitude);
+        widget.myLocation = LatLng(position.latitude, position.longitude);
       });
     }
 
@@ -73,6 +78,11 @@ class _MapScreenState extends State<MapScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.location != null) {
+      isMapDragged = false;
+      _searchController.text = widget.location!;
+    }
+
     //if i have location permission
     //then show my location
     //else show the default location
@@ -103,7 +113,7 @@ class _MapScreenState extends State<MapScreen> {
                           mapType: MapType.normal,
                           liteModeEnabled: false,
                           initialCameraPosition: CameraPosition(
-                            target: _myLocation,
+                            target: widget.myLocation!,
                             zoom: 15,
                           ),
                           mapToolbarEnabled: false,
@@ -118,12 +128,13 @@ class _MapScreenState extends State<MapScreen> {
                             FocusManager.instance.primaryFocus?.unfocus();
                             // Make center of the map as the picked location
                             setState(() {
-                              _myLocation = _searchController.text.isNotEmpty
-                                  ? LatLng(
-                                      position.target.latitude,
-                                      position.target.longitude,
-                                    )
-                                  : _myLocation;
+                              widget.myLocation =
+                                  _searchController.text.isNotEmpty
+                                      ? LatLng(
+                                          position.target.latitude,
+                                          position.target.longitude,
+                                        )
+                                      : widget.myLocation;
                             });
                           },
                           // onCameraMoveStarted: () {
@@ -168,7 +179,7 @@ class _MapScreenState extends State<MapScreen> {
                               controller.moveCamera(
                                 CameraUpdate.newCameraPosition(
                                   CameraPosition(
-                                    target: _myLocation,
+                                    target: widget.myLocation!,
                                     zoom: 15,
                                   ),
                                 ),
@@ -220,7 +231,10 @@ class _MapScreenState extends State<MapScreen> {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () {
-                        widget.onLocationSelected!(_searchController.text);
+                        widget.onLocationSelected!(
+                          _searchController.text,
+                          widget.myLocation!,
+                        );
                         Navigator.of(context).pop();
                       },
                       style: ElevatedButton.styleFrom(

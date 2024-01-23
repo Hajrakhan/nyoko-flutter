@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/models/searched.dart';
 import 'package:nyoko/providers/packagesp.dart';
@@ -20,14 +21,8 @@ class SearchedPackage extends StatelessWidget {
     //a container with rounded corners a background picture and a text with slightlu darken from bottom
     return GestureDetector(
       onTap: () {
-        PersistentNavBarNavigator.pushNewScreen(
-          context,
-          screen: PhotographerProfile(
-            id: searched.bookingitem.photographerId ?? 0,
-          ),
-          withNavBar: true,
-          pageTransitionAnimation: PageTransitionAnimation.cupertino,
-        );
+        GoRouter.of(context).push(
+            '/photographer-profile/${searched.bookingitem.photographerId}');
       },
       child: Container(
         height: 300,

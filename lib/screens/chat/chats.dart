@@ -2,6 +2,7 @@ import 'package:badges/badges.dart' as badges;
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -237,23 +238,16 @@ class NotificationsScreen extends StatelessWidget {
                                           ? false
                                           : true,
                                   onTap: () {
-                                    PersistentNavBarNavigator.pushNewScreen(
-                                      context,
-                                      screen: MessagingScreen(
-                                        chatId: chat.chats[index].chat!.id,
-                                        id: isPhotographer
-                                            ? chat.chats[index].chat!.userId!.id
-                                            : chat.chats[index].chat!
-                                                .photographerId!.id,
-                                        name: isPhotographer
-                                            ? '${chat.chats[index].chat!.userId!.firstName} ${chat.chats[index].chat!.userId!.lastName}'
-                                            : '${chat.chats[index].chat!.photographerId!.firstName} ${chat.chats[index].chat!.photographerId!.lastName}',
-                                        avatar: isPhotographer
-                                            ? '${chat.chats[index].chat!.userId!.profilePhoto}'
-                                            : '${chat.chats[index].chat!.photographerId!.profilePhoto}',
-                                      ),
-                                      withNavBar: false,
-                                    );
+                                    GoRouter.of(context).push(
+                                        '/Messages-screen/${isPhotographer ? chat.chats[index].chat!.userId!.id : chat.chats[index].chat!.photographerId!.id}/${chat.chats[index].chat!.id}',
+                                        extra: {
+                                          "name": isPhotographer
+                                              ? '${chat.chats[index].chat!.userId!.firstName} ${chat.chats[index].chat!.userId!.lastName}'
+                                              : '${chat.chats[index].chat!.photographerId!.firstName} ${chat.chats[index].chat!.photographerId!.lastName}',
+                                          "avatar": isPhotographer
+                                              ? '${chat.chats[index].chat!.userId!.profilePhoto}'
+                                              : '${chat.chats[index].chat!.photographerId!.profilePhoto}',
+                                        });
                                   },
                                 );
                               },

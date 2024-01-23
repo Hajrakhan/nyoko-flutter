@@ -126,17 +126,18 @@ class _BookMarkedUserScreenState extends State<BookMarkedUserScreen> {
                                   bookingItems: [],
                                   rating: 4,
                                   photographer: Photographer(
-                                    id: snapshot.data![index].bookmarkedUser.id,
+                                    id: snapshot
+                                        .data![index].bookmarkedUser!.id,
                                     firstName: snapshot
-                                        .data![index].bookmarkedUser.firstName,
+                                        .data![index].bookmarkedUser!.firstName,
                                     lastName: snapshot
-                                        .data![index].bookmarkedUser.lastName,
+                                        .data![index].bookmarkedUser!.lastName,
                                     username: snapshot
-                                        .data![index].bookmarkedUser.username,
+                                        .data![index].bookmarkedUser!.username,
                                     profilePhoto: snapshot.data![index]
-                                        .bookmarkedUser.profilePhoto,
-                                    coverPhoto: snapshot
-                                        .data![index].bookmarkedUser.coverPhoto,
+                                        .bookmarkedUser!.profilePhoto,
+                                    coverPhoto: snapshot.data![index]
+                                        .bookmarkedUser!.coverPhoto,
                                   ),
                                 ),
                                 selectedsDate: DateTime.now(),

@@ -8,6 +8,7 @@ import 'package:nyoko/models/user.dart';
 
 class UserP extends ChangeNotifier {
   UserModel _user = UserModel();
+
   UserModel get user => _user;
   void setUser(UserModel user) {
     _user = user;
@@ -34,8 +35,21 @@ class UserP extends ChangeNotifier {
   }
 
   //get saved user data
+  Future<List<int>?> getSavedList() async {
+    List<int>? savedUsers = [];
+
+    List<BookmarkedUserModel> response = await getSavedUserData();
+    for (BookmarkedUserModel i in response) {
+      savedUsers!.add(i.bookmarkedUser!.id!);
+    }
+    //return data
+    return savedUsers;
+  }
+
+  //get saved user data
   Future<List<BookmarkedUserModel>> getSavedUserData() async {
-    var response = await UserData().getBookmarkUser();
+    List<BookmarkedUserModel> response = await UserData().getBookmarkUser();
+
     //return data
     return response;
   }

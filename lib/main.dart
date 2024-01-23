@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
@@ -37,6 +38,7 @@ import 'package:nyoko/screens/account/storage.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/message.dart';
+import 'package:nyoko/screens/auth/otp.dart';
 import 'package:nyoko/screens/auth/reset_pass.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/becomeaph/becomePhotographer.dart';
@@ -57,10 +59,13 @@ import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/screens/leaderboard/leaderboard.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/create.dart';
+import 'package:nyoko/screens/packages/edit.dart';
 import 'package:nyoko/screens/packages/view.dart';
-import 'package:nyoko/screens/photoshootDetails.dart';
+import 'package:nyoko/screens/photoshootDetail/photoshootDetails.dart';
+import 'package:nyoko/screens/photoshootDetail/shootDetail.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/screens/photovault/upload.dart';
+import 'package:nyoko/screens/photovault/viewPhotos.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
@@ -190,14 +195,34 @@ class _MyAppState extends State<MyApp> {
                 path: LoginScreen.routeName,
                 builder: (_, __) => const LoginScreen()),
             GoRoute(
+                path: ViewPhotosScreen.routeName,
+                builder: (_, __) => const ViewPhotosScreen()),
+
+            GoRoute(
+                path: OtpVerificationScreen.routeName,
+                builder: (_, __) => const OtpVerificationScreen()),
+
+            GoRoute(
                 path: MessagingScreen.routeName,
                 builder: (_, __) {
+                  int? id;
+                  int? chatId;
+                  String? name;
+                  String? avatar;
+
                   if (__.pathParameters['id'] != null) {
+                    id = int.parse(__.pathParameters['id']!);
+                    chatId = int.parse(__.pathParameters['chatId']!);
+                    if (__.extra != null) {
+                      Map map = __.extra as Map;
+                      name = map["name"];
+                      avatar = map["avator"];
+                    }
                     return MessagingScreen(
-                      id: int.parse(__.pathParameters['id']!),
-                      chatId: int.parse(__.pathParameters['chatId']!),
-                      name: null,
-                      avatar: null,
+                      id: id,
+                      chatId: chatId,
+                      name: name,
+                      avatar: avatar,
                     );
                   } else {
                     return const NotificationsScreen();
@@ -324,18 +349,38 @@ class _MyAppState extends State<MyApp> {
                 builder: (context, __) {
                   if (__.pathParameters != null) {
                     int id = int.parse(__.pathParameters['id']!);
-                    Map map = __.extra as Map;
-                    return PhotographerProfile(
-                      id: id,
-                      location: map['location'],
-                      selectedsDate: map['selectedsDate'],
-                      selectedeDate: map['selectedeDate'],
-                      packagesonSearch: map['packagesonSearch'],
-                    );
+                    if (__.extra != null) {
+                      Map map = __.extra as Map;
+                      return PhotographerProfile(
+                        id: id,
+                        location: map['location'],
+                        selectedsDate: map['selectedsDate'],
+                        selectedeDate: map['selectedeDate'],
+                        packagesonSearch: map['packagesonSearch'],
+                      );
+                    } else {
+                      return PhotographerProfile(
+                        id: id,
+                      );
+                    }
                   } else {
                     return PhotographerProfile(
                         id: ModalRoute.of(context)!.settings.arguments as int);
                   }
+                }),
+            GoRoute(
+                path: EditPkgWidget.routeName,
+                builder: (context, __) => EditPkgWidget(
+                      pkg: __.extra as PackageModel,
+                    )),
+            GoRoute(
+                path: ViewPictureScreen.routeName,
+                builder: (context, __) {
+                  Map map = __.extra as Map;
+                  return ViewPictureScreen(
+                    url: map["url"],
+                    fromFile: map["fromFile"],
+                  );
                 }),
             GoRoute(
                 path: SearcedScreen.routeName,
@@ -358,15 +403,26 @@ class _MyAppState extends State<MyApp> {
                       url: ModalRoute.of(context)!.settings.arguments as String,
                     )),
             GoRoute(
+                path: ShootDetailScreen.routeName,
+                builder: (context, __) {
+                  return ShootDetailScreen(
+                    bookingId: int.parse(__.pathParameters['id']!),
+                    onPressed: __.extra == null
+                        ? () {
+                            GoRouter.of(context).push('/bottombarnew/${0}');
+                          }
+                        : () {
+                            context.pop();
+                          },
+                  );
+                }),
+            GoRoute(
                 path: PhotoshootDetailsScreen.routeName,
                 builder: (context, __) {
                   if (__.pathParameters['id'] != null) {
-                    //same account same notifi
-                    //different account notifi
-                    //email k through
-
                     return PhotoshootDetailsScreen(
-                      booking: null,
+                      booking:
+                          __.extra != null ? __.extra as BookingModel : null,
                       bookingId: int.parse(__.pathParameters['id']!),
                       onPressed: __.extra == null
                           ? () {

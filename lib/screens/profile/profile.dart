@@ -1,5 +1,6 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
@@ -9,6 +10,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/profile/widgets/edit.dart';
 import 'package:nyoko/screens/profile/widgets/portfolio.dart';
 import 'package:nyoko/screens/profile/widgets/profile.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:provider/provider.dart';
 
 // ignore: must_be_immutable
@@ -30,14 +32,7 @@ class ProfileScreen extends StatelessWidget {
         centerTitle: false,
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: Padding(
-            padding: const EdgeInsets.only(left: 10),
-            child: IconButton(
-                icon: const Icon(Icons.arrow_back_ios),
-                onPressed: onPressed ??
-                    () {
-                      Navigator.of(context).pop();
-                    })),
+        leading: backButton((context)),
       ),
       body: Container(
         padding: const EdgeInsets.only(

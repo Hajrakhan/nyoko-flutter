@@ -165,7 +165,7 @@ class FileUploadProvider with ChangeNotifier {
         // removeFileUploading(bookingId, file);
         setUploadingStatus(bookingId, false);
 
-        photoVaultP.getDeliverables();
+        // photoVaultP.getDeliverables();
         // Send a notification for the upload progress
       }
       // Unqueue the job
@@ -173,7 +173,7 @@ class FileUploadProvider with ChangeNotifier {
       //can i call anothrt provider from here
       //call photovault provider and refresh the files
 
-      photoVaultP.getDeliverables();
+      // photoVaultP.getDeliverables();
       // Send a notification for the upload progress
     } catch (e) {
       // Handle the exception here

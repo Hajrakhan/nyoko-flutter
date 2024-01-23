@@ -120,16 +120,6 @@ class AccountScreen extends StatelessWidget {
                 color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
-              // settingTile(
-              //     title: 'Deactivate Account',
-              //     icon: const Icon(
-              //       Icons.delete_outline,
-              //       color: ColorConsts.kBodyTextColor,
-              //     ),
-              //     onTap: () {
-              //       PersistentNavBarNavigator.pushNewScreen(context,
-              //           screen: const DeleteAccount(), withNavBar: true);
-              //     }),
               const Divider(
                 color: ColorConsts.kCardsColor,
                 thickness: 0.3,

@@ -28,7 +28,7 @@ class _VerifyAcoountScreenState extends State<VerifyAcoountScreen> {
       ),
       body: Column(
         children: [
-          Text('Please enter the OTP String sent to your email'),
+          Text('Please add the OTP String sent to your email'),
           SizedBox(
             height: 20,
           ),
@@ -44,7 +44,7 @@ class _VerifyAcoountScreenState extends State<VerifyAcoountScreen> {
                 keyboardType: TextInputType.text,
                 validator: (value) {
                   if (value!.isEmpty) {
-                    return 'Please enter OTP';
+                    return 'Please add OTP';
                   }
                   return null;
                 },

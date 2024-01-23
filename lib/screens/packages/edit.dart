@@ -97,7 +97,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
       child: Scaffold(
         appBar: AppBar(
             leading: backButton(context, onPressed: () {
-          GoRouter.of(context).pushReplacement('/${PackagesScreen.routeName}');
+          GoRouter.of(context).pop();
         })),
         body: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
@@ -353,13 +353,8 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                       _isLoading = false;
                                     });
                                     EasyLoading.dismiss();
-                                    Navigator.of(context).pushReplacement(
-                                      //packages screen
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            const PackagesScreen(),
-                                      ),
-                                    );
+                                    GoRouter.of(context)
+                                        .push('/${PackagesScreen.routeName}');
                                   });
                                 }
                                 if (value == 400) {

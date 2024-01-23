@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -32,6 +33,21 @@ class SearchedUser extends StatefulWidget {
 }
 
 class _SearchedUserState extends State<SearchedUser> {
+  @override
+  void initState() {
+    print('hi');
+    // TODO: implement initState
+
+    // if (Provider.of<UserP>(context, listen: false)
+    //     .savedUsers!
+    //     .contains(widget.searched.photographer!.id)) {
+    //   // widget.searched.isBookmarked == true;
+    // } else {
+    //   // widget.searched.isBookmarked == false;
+    // }
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     var reviews = Provider.of<ReviewsProvider>(context, listen: false)
@@ -98,8 +114,8 @@ class _SearchedUserState extends State<SearchedUser> {
                       Positioned(
                         top: 10,
                         right: 10,
-                        child: IconButton(
-                            onPressed: () {
+                        child: InkWell(
+                            onTap: () {
                               Provider.of<UserP>(context, listen: false)
                                   .saveUserData(
                                       widget.searched.photographer!.id ?? 0)
@@ -108,28 +124,32 @@ class _SearchedUserState extends State<SearchedUser> {
                                           {
                                             setState(() {
                                               widget.searched.isBookmarked =
-                                                  !widget
-                                                      .searched.isBookmarked!;
+                                                  true;
+                                            })
+                                          }
+                                        else
+                                          {
+                                            setState(() {
+                                              widget.searched.isBookmarked =
+                                                  false;
                                             })
                                           }
                                       });
                             },
-                            icon: widget.showBookmarked == false
-                                ? SizedBox()
-                                : widget.searched.isBookmarked!
-                                    ? const Icon(
-                                        Icons.favorite,
-                                        size: 30,
-                                        weight: 0.1,
-                                        color: ColorConsts.kCancelButtonColor,
-                                      )
-                                    : const Icon(
-                                        Icons.favorite_border,
-                                        size: 27,
-                                        weight: 0.1,
-                                        grade: 0.1,
-                                        color: ColorConsts.kBodyTextColor,
-                                      )),
+                            child: widget.searched.isBookmarked!
+                                ? const Icon(
+                                    Icons.favorite,
+                                    size: 30,
+                                    weight: 0.1,
+                                    color: ColorConsts.kCancelButtonColor,
+                                  )
+                                : const Icon(
+                                    Icons.favorite_border,
+                                    size: 27,
+                                    weight: 0.1,
+                                    grade: 0.1,
+                                    color: ColorConsts.kBodyTextColor,
+                                  )),
                       ),
                     ],
                   ),

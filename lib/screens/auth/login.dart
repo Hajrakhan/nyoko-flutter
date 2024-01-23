@@ -6,11 +6,13 @@ import 'package:nyoko/models/login.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
 import 'package:nyoko/screens/auth/invitation.dart';
+import 'package:nyoko/screens/auth/otp.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/auth/widgets/input_feild.dart';
 import 'package:nyoko/screens/auth/widgets/link.dart';
 import 'package:nyoko/screens/auth/widgets/text.dart';
+import 'package:nyoko/screens/common/invite.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -90,7 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             title: 'Sign up here',
                             onTap: () {
                               GoRouter.of(context)
-                                  .push('/${SignUpScreen.routeName}');
+                                  .push('/${OtpVerificationScreen.routeName}');
                             },
                             underlined: true),
                       ],

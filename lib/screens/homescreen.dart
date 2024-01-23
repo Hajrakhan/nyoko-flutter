@@ -5,6 +5,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
+import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
 import 'package:nyoko/screens/dashboard.dart';
@@ -25,6 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int currentIndex = 0;
   bool serviceEnabled = false;
   TextEditingController controller = TextEditingController();
+  List<int>? savedPhotographersList;
 
 //location service enabled or not
   Future<String> _getLocationInfo() async {
@@ -39,6 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     //if you didnt allowed the Location permission then ask for it
+
     super.initState();
   }
 
@@ -48,6 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
     // clear the searched list
     //if role is photographer then navigate to photographer home screen
     bool ispr = Provider.of<ProfileP>(context, listen: false).isPhotographer();
+
     if (ispr) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Navigator.pushReplacement(context,
@@ -205,7 +209,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               );
                             }
-
                             return Consumer<SearchP>(
                               builder: (context, SearchP searched, child) {
                                 if (searched.inyourAO.isEmpty) {

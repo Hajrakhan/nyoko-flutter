@@ -226,15 +226,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         thickness: 0.5,
                       ),
 
-                    // settingTile(
-                    //   title: 'Calender',
-                    //   icon: const Icon(Icons.feedback_outlined,
-                    //       color: ColorConsts.kBodyTextColor),
-                    //   onTap: () {
-                    //     PersistentNavBarNavigator.pushNewScreen(context,
-                    //         screen: const CalenderScreen(), withNavBar: true);
-                    //   },
-                    // ),
                     if (widget.isLogedIn! && widget.isPhotographer!)
                       settingTile(
                         title: 'Packages',
@@ -303,7 +294,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   .logout()
                                   .then(
                                     (value) => {
-                                      GoRouter.of(context).push('/'),
+                                      GoRouter.of(context).go('/'),
                                     },
                                   );
                             },

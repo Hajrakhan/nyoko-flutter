@@ -147,7 +147,7 @@ class _ChangeEmailState extends State<ChangeEmail> {
 
                                 setState(() {
                                   error =
-                                      'Please enter same email in both fields';
+                                      'Please add same email in both fields';
                                   isError = true;
                                 });
                               }

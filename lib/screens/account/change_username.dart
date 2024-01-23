@@ -128,12 +128,12 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                             if (_usernameController.text.isEmpty) {
                               setState(() {
                                 isError = true;
-                                error = 'Please enter your username';
+                                error = 'Please add your username';
                               });
                             } else if (_repeatUsernameController.text.isEmpty) {
                               setState(() {
                                 isError = true;
-                                error = 'Please enter your password';
+                                error = 'Please add your password';
                               });
                             } else {
                               EasyLoading.show(status: 'Loading...');
