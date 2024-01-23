@@ -708,6 +708,9 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                       MaterialPageRoute(
                                           builder: (context) => MapScreen(
                                                 myLocation: myLocation,
+                                                isMapDragged: location == null
+                                                    ? true
+                                                    : false,
                                                 location: location,
                                                 onLocationSelected:
                                                     (value, _myLocation) {

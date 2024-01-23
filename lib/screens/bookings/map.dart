@@ -22,7 +22,14 @@ class MapScreen extends StatefulWidget {
   final OnLocationSelected? onLocationSelected;
   LatLng? myLocation;
   String? location;
-  MapScreen({Key? key, this.onLocationSelected, this.myLocation, this.location})
+  bool? isMapDragged;
+
+  MapScreen(
+      {Key? key,
+      this.onLocationSelected,
+      this.myLocation,
+      this.location,
+      this.isMapDragged})
       : super(key: key);
 
   @override
@@ -34,12 +41,14 @@ class _MapScreenState extends State<MapScreen> {
   GoogleMapController? mapController;
   //input field controller
   final TextEditingController _searchController = TextEditingController();
-  bool isMapDragged = true;
   bool serviceEnabled = false;
 
   //my location
   @override
   void initState() {
+    if (widget.location != null) {
+      _searchController.text = widget.location!;
+    }
     locationService();
     super.initState();
   }
@@ -78,11 +87,6 @@ class _MapScreenState extends State<MapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.location != null) {
-      isMapDragged = false;
-      _searchController.text = widget.location!;
-    }
-
     //if i have location permission
     //then show my location
     //else show the default location
@@ -143,7 +147,7 @@ class _MapScreenState extends State<MapScreen> {
                           onCameraIdle: () async {
                             FocusManager.instance.primaryFocus?.unfocus();
                             //user dragged map
-                            if (isMapDragged) {
+                            if (widget.isMapDragged!) {
                               final GoogleMapController controller =
                                   await _controller.future;
 
@@ -170,7 +174,7 @@ class _MapScreenState extends State<MapScreen> {
                             }
                             //location changed programatically
                             else {
-                              isMapDragged = true;
+                              widget.isMapDragged = true;
                             }
                           },
                           onMapCreated: (GoogleMapController controller) {
@@ -301,7 +305,7 @@ class _MapScreenState extends State<MapScreen> {
         debounceTime: 500, // default 600 ms,
         isLatLngRequired: true, // if you required coordinates from place detail
         getPlaceDetailWithLatLng: (Prediction prediction) async {
-          isMapDragged = false;
+          widget.isMapDragged = false;
           mapController?.animateCamera(CameraUpdate.newCameraPosition(
               CameraPosition(
                   target: LatLng(double.parse(prediction.lat!),
@@ -317,7 +321,7 @@ class _MapScreenState extends State<MapScreen> {
 
         //if user searched the location then it would take that location, if he drags it, it would detect location from the map.
         itemClick: (Prediction prediction) {
-          isMapDragged = false;
+          widget.isMapDragged = false;
           _searchController.text = prediction.description!;
           FocusManager.instance.primaryFocus?.unfocus();
           _searchController.selection = TextSelection.fromPosition(
