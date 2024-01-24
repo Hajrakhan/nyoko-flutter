@@ -178,10 +178,7 @@ class _MyAppState extends State<MyApp> {
                     bookingId: map['bookingId']);
               },
             ),
-            GoRoute(
-              path: SplashScreen.routeName,
-              builder: (context, __) => const SplashScreen(),
-            ),
+
             GoRoute(
               path: MessageScreen.routeName,
               builder: (context, __) => MessageScreen(

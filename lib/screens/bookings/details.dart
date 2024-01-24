@@ -688,9 +688,20 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                 location: location,
                                                 onLocationSelected:
                                                     (value, _myLocation) {
+                                                  print(_myLocation);
+                                                  String lat = _myLocation
+                                                      .latitude
+                                                      .toString();
+                                                  String lng = _myLocation
+                                                      .longitude
+                                                      .toString();
+                                                  print(lat);
+                                                  print(lng);
                                                   setState(() {
                                                     location = value;
-                                                    myLocation = _myLocation;
+                                                    myLocation = LatLng(
+                                                        double.parse(lat),
+                                                        double.parse(lng));
                                                   });
                                                 },
                                               )));
@@ -851,27 +862,30 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                   if (!_formKey.currentState!.validate()) {
                     return;
                   } else {
+                    String lat = myLocation.latitude.toString();
+                    String lng = myLocation.longitude.toString();
+                    print(lat);
+                    print(lng);
                     //make the booking request
                     EasyLoading.show(status: 'Please wait...');
                     int status =
                         await Provider.of<BookingP>(context, listen: false)
-                            .makeBookingRequest(
-                      BookingModel(
-                          startDate: DateTime(
-                              startDateTime.year,
-                              startDateTime.month,
-                              startDateTime.day,
-                              startDateTime.hour),
-                          endDate: DateTime(endDateTime.year, endDateTime.month,
-                              endDateTime.day, endDateTime.hour),
-                          bookingLocation: location,
-                          bookingItemId: BookingItemBookingModel(
-                            id: _selectedPkg.id,
-                          ),
-                          about: _descriptionController.text,
-                          lat: myLocation.latitude.toString(),
-                          lng: myLocation.longitude.toString()),
-                    );
+                            .makeBookingRequest(BookingModel(
+                      startDate: DateTime(
+                          startDateTime.year,
+                          startDateTime.month,
+                          startDateTime.day,
+                          startDateTime.hour),
+                      endDate: DateTime(endDateTime.year, endDateTime.month,
+                          endDateTime.day, endDateTime.hour),
+                      bookingLocation: location,
+                      bookingItemId: BookingItemBookingModel(
+                        id: _selectedPkg.id,
+                      ),
+                      about: _descriptionController.text,
+                      lat: lat.length > 9 ? lat.substring(0, 9) : lat,
+                      lng: lng.length > 9 ? lng.substring(0, 9) : lng,
+                    ));
                     if (status == 201) {
                       EasyLoading.dismiss();
                       Navigator.of(context)
