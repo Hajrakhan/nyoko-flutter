@@ -4,6 +4,7 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -17,7 +18,9 @@ import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
+import 'package:nyoko/screens/bookings/map.dart';
 import 'package:nyoko/screens/photoshootDetail/widgets/%20button.dart';
+import 'package:nyoko/screens/photoshootDetail/widgets/map-view-screen.dart';
 import 'package:nyoko/screens/photoshootDetail/widgets/reused-widgets.dart';
 import 'package:nyoko/screens/photoshootDetail/widgets/statusCard.dart';
 import 'package:nyoko/screens/photovault/viewPhotos.dart';
@@ -114,32 +117,42 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
                           padding: const EdgeInsets.only(bottom: 27),
                           child: smallHeading('LOCATION')),
                       //location text
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.location_on_outlined,
-                            size: 20,
-                            color: ColorConsts.kCancelButtonColor,
-                          ),
-                          const SizedBox(width: 10),
-                          SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.8,
-                            child: Text(
-                              widget.booking!.bookingLocation ??
-                                  'No location provided by the client',
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 4,
-                              style: const TextStyle(
-                                fontFamily: kFontFamily,
-                                fontSize: 16,
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                                fontWeight: FontWeight.w400,
-                              ),
+                      InkWell(
+                        onTap: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) => MapViewScreen(
+                                    myLocation: LatLng(
+                                        double.parse(widget.booking!.lat!),
+                                        double.parse(widget.booking!.lng!)),
+                                  )));
+                        },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            const Icon(
+                              Icons.location_on_outlined,
+                              size: 20,
+                              color: ColorConsts.kCancelButtonColor,
                             ),
-                          )
-                        ],
+                            const SizedBox(width: 10),
+                            SizedBox(
+                              width: MediaQuery.of(context).size.width * 0.8,
+                              child: Text(
+                                widget.booking!.bookingLocation ??
+                                    'No location provided by the client',
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 4,
+                                style: const TextStyle(
+                                  fontFamily: kFontFamily,
+                                  fontSize: 16,
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
                       ),
                       Padding(
                         padding: const EdgeInsets.only(top: 27, bottom: 27),

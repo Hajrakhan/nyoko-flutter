@@ -234,32 +234,6 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
               ),
             ),
             const SizedBox(height: 27),
-            // if (invalidDate)
-            //   const Padding(
-            //     padding: EdgeInsets.symmetric(horizontal: 20),
-            //     child: InfoWidget(
-            //       content:
-            //           'The time difference between the start and end time must be greater than 1 hour',
-            //       type: 'error',
-            //     ),
-            //   ),
-            // if (invalidPackage)
-            //   const Padding(
-            //     padding: EdgeInsets.symmetric(horizontal: 20),
-            //     child: InfoWidget(
-            //       content: 'Please select a package',
-            //       type: 'error',
-            //     ),
-            //   ),
-
-            // if (isError)
-            //   const Padding(
-            //     padding: EdgeInsets.symmetric(horizontal: 20),
-            //     child: InfoWidget(
-            //       content: 'Please select a location',
-            //       type: 'error',
-            //     ),
-            //   ),
 
             error != null
                 ? Container(
