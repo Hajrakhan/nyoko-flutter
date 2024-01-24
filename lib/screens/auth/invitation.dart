@@ -9,6 +9,7 @@ import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class SignupInvitationCodeScreen extends StatefulWidget {
+  static String routeName = 'sign-up-invitation';
   final String? email;
   final String? password;
   const SignupInvitationCodeScreen({super.key, this.email, this.password});

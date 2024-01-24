@@ -36,6 +36,7 @@ import 'package:nyoko/screens/account/payment.dart';
 import 'package:nyoko/screens/account/revenue.dart';
 import 'package:nyoko/screens/account/storage.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
+import 'package:nyoko/screens/auth/invitation.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/auth/otp.dart';
@@ -198,6 +199,9 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: OtpVerificationScreen.routeName,
                 builder: (_, __) => const OtpVerificationScreen()),
+            GoRoute(
+                path: SignupInvitationCodeScreen.routeName,
+                builder: (_, __) => const SignupInvitationCodeScreen()),
 
             GoRoute(
                 path: MessagingScreen.routeName,

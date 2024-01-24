@@ -91,8 +91,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         linkCustom(
                             title: 'Sign up here',
                             onTap: () {
-                              GoRouter.of(context)
-                                  .push('/${OtpVerificationScreen.routeName}');
+                              GoRouter.of(context).push(
+                                  '/${SignupInvitationCodeScreen.routeName}');
                             },
                             underlined: true),
                       ],
