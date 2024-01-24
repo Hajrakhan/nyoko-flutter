@@ -18,10 +18,7 @@ class MessageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-          leading: backButton(
-        context,
-      )),
+      appBar: AppBar(leading: backButton(context, onPressed: args.onPressed)),
       body: Container(
         width: MediaQuery.of(context).size.width,
         //background image

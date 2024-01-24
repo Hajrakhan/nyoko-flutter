@@ -57,7 +57,6 @@ class Bookings {
     try {
       final response = await ApiWrapper.post('/booking/',
           body: booking.toMap(), isauthenticated: true);
-      debugPrint(utf8.decode(response.bodyBytes));
       return response.statusCode;
     } catch (e) {
       debugPrint(e.toString());

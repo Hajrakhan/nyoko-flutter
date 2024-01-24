@@ -860,11 +860,13 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                       isError = true;
                       error = 'Please select a package';
                     });
+                    return;
                   } else if (location == null) {
                     setState(() {
                       isError = true;
                       error = 'Please select a location';
                     });
+                    return;
                   } else {
                     setState(() {
                       isError = false;
@@ -872,53 +874,63 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                     });
                   }
 
-                  //check if the location is selected
-
-                  //check if the description is not empty
                   if (!_formKey.currentState!.validate()) {
                     return;
-                  }
-
-                  //make the booking request
-                  EasyLoading.show(status: 'Please wait...');
-                  int status =
-                      await Provider.of<BookingP>(context, listen: false)
-                          .makeBookingRequest(
-                    BookingModel(
-                        startDate: DateTime(
-                            startDateTime.year,
-                            startDateTime.month,
-                            startDateTime.day,
-                            startDateTime.hour),
-                        endDate: DateTime(endDateTime.year, endDateTime.month,
-                            endDateTime.day, endDateTime.hour),
-                        bookingLocation: location,
-                        bookingItemId: BookingItemBookingModel(
-                          id: _selectedPkg.id,
-                        ),
-                        about: _descriptionController.text,
-                        lat: myLocation.latitude,
-                        lng: myLocation.longitude),
-                  );
-                  if (status == 201) {
-                    EasyLoading.dismiss();
-
-                    // ignore: use_build_context_synchronously
-                    GoRouter.of(context).push('/${MessageScreen.routeName}',
-                        extra: ScreenArguments(
-                            title: 'Booking Request Sent',
-                            message:
-                                'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
-                            message2:
-                                'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-                            button: 'Go To Photoshoots',
-                            onPressed: () {
-                              context.pushReplacement('/bottombarnew/1');
-                            }));
                   } else {
-                    EasyLoading.showError('Booking request failed');
+                    //make the booking request
+                    EasyLoading.show(status: 'Please wait...');
+                    int status =
+                        await Provider.of<BookingP>(context, listen: false)
+                            .makeBookingRequest(
+                      BookingModel(
+                          startDate: DateTime(
+                              startDateTime.year,
+                              startDateTime.month,
+                              startDateTime.day,
+                              startDateTime.hour),
+                          endDate: DateTime(endDateTime.year, endDateTime.month,
+                              endDateTime.day, endDateTime.hour),
+                          bookingLocation: location,
+                          bookingItemId: BookingItemBookingModel(
+                            id: _selectedPkg.id,
+                          ),
+                          about: _descriptionController.text,
+                          lat: myLocation.latitude.toString(),
+                          lng: myLocation.longitude.toString()),
+                    );
+                    if (status == 201) {
+                      EasyLoading.dismiss();
+                      Navigator.of(context)
+                          .push(MaterialPageRoute(builder: (context) {
+                        return MessageScreen(
+                            args: ScreenArguments(
+                                title: 'Booking Request Sent',
+                                message:
+                                    'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                                message2:
+                                    'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                                button: 'Go To Photoshoots',
+                                onPressed: () {
+                                  context.pushReplacement('/bottombarnew/1');
+                                }));
+                      }));
+                      // ignore: use_build_context_synchronously
+                      // GoRouter.of(context).push('/${MessageScreen.routeName}',
+                      //     extra: ScreenArguments(
+                      //         title: 'Booking Request Sent',
+                      //         message:
+                      //             'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                      //         message2:
+                      //             'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                      //         button: 'Go To Photoshoots',
+                      //         onPressed: () {
+                      //           context.pushReplacement('/bottombarnew/1');
+                      //         }));
+                    } else {
+                      EasyLoading.showError('Booking request failed');
+                    }
+                    EasyLoading.dismiss();
                   }
-                  EasyLoading.dismiss();
                 },
                 style: ButtonStyle(
                   backgroundColor: MaterialStateProperty.all(
