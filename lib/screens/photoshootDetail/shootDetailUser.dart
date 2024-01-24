@@ -44,6 +44,8 @@ class _ShootDetailUserState extends State<ShootDetailUser> {
   String? error;
   bool? isError;
   int ratingSelected = 0;
+  final formKey = GlobalKey<FormState>();
+  final TextEditingController reviewController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -552,9 +554,6 @@ class _ShootDetailUserState extends State<ShootDetailUser> {
   }
 
   Widget addRatingForm() {
-    final formKey = GlobalKey<FormState>();
-    final TextEditingController reviewController = TextEditingController();
-
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(

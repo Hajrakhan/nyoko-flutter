@@ -688,20 +688,26 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                                 location: location,
                                                 onLocationSelected:
                                                     (value, _myLocation) {
-                                                  print(_myLocation);
                                                   String lat = _myLocation
                                                       .latitude
                                                       .toString();
                                                   String lng = _myLocation
                                                       .longitude
                                                       .toString();
-                                                  print(lat);
-                                                  print(lng);
                                                   setState(() {
                                                     location = value;
                                                     myLocation = LatLng(
-                                                        double.parse(lat),
-                                                        double.parse(lng));
+                                                        double.parse(lat
+                                                                    .length >
+                                                                9
+                                                            ? lat.substring(
+                                                                0, 9)
+                                                            : lat),
+                                                        double.parse(
+                                                            lng.length > 9
+                                                                ? lng.substring(
+                                                                    0, 9)
+                                                                : lng));
                                                   });
                                                 },
                                               )));
@@ -862,10 +868,6 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                   if (!_formKey.currentState!.validate()) {
                     return;
                   } else {
-                    String lat = myLocation.latitude.toString();
-                    String lng = myLocation.longitude.toString();
-                    print(lat);
-                    print(lng);
                     //make the booking request
                     EasyLoading.show(status: 'Please wait...');
                     int status =
@@ -883,8 +885,8 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                         id: _selectedPkg.id,
                       ),
                       about: _descriptionController.text,
-                      lat: lat.length > 9 ? lat.substring(0, 9) : lat,
-                      lng: lng.length > 9 ? lng.substring(0, 9) : lng,
+                      lat: myLocation.latitude.toString(),
+                      lng: myLocation.longitude.toString(),
                     ));
                     if (status == 201) {
                       EasyLoading.dismiss();

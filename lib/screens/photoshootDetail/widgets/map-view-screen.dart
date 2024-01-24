@@ -88,7 +88,7 @@ class _MapScreenState extends State<MapViewScreen> {
                 //map
                 Stack(children: [
                   Container(
-                    height: MediaQuery.of(context).size.height * 0.53,
+                    height: MediaQuery.of(context).size.height * 0.83,
                     width: MediaQuery.of(context).size.width,
                     color: ColorConsts.kCardsColor,
                     child: Stack(
@@ -104,7 +104,7 @@ class _MapScreenState extends State<MapViewScreen> {
                           myLocationEnabled: true,
                           myLocationButtonEnabled: false,
                           buildingsEnabled: false,
-                          scrollGesturesEnabled: true,
+                          scrollGesturesEnabled: false,
                           zoomControlsEnabled: false,
                           zoomGesturesEnabled: true,
                           cameraTargetBounds: CameraTargetBounds.unbounded,
@@ -117,30 +117,6 @@ class _MapScreenState extends State<MapViewScreen> {
                           // },
                           onCameraIdle: () async {
                             FocusManager.instance.primaryFocus?.unfocus();
-                            //user dragged map
-                            if (widget.isMapDragged!) {
-                              final GoogleMapController controller =
-                                  await _controller.future;
-
-                              final LatLng latLng = await controller.getLatLng(
-                                ScreenCoordinate(
-                                  x: (MediaQuery.of(context).size.width * 0.5)
-                                      .floor(),
-                                  y: ((MediaQuery.of(context).size.height) *
-                                          0.70 /
-                                          2)
-                                      .floor(),
-                                ),
-                              );
-
-                              final List<Placemark> placemarks =
-                                  await placemarkFromCoordinates(
-                                      latLng.latitude, latLng.longitude);
-                            }
-                            //location changed programatically
-                            else {
-                              widget.isMapDragged = true;
-                            }
                           },
                           onMapCreated: (GoogleMapController controller) {
                             setState(() {
@@ -160,7 +136,7 @@ class _MapScreenState extends State<MapViewScreen> {
 
                         //pick icon in center
                         Positioned(
-                          top: MediaQuery.of(context).size.width * 0.5 - 25,
+                          top: MediaQuery.of(context).size.width * 0.78 - 25,
                           left: MediaQuery.of(context).size.width * 0.5 - 25,
                           child: Container(
                             height: 50,
