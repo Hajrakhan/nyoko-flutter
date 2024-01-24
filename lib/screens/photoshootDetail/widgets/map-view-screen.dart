@@ -12,6 +12,7 @@ import 'package:google_places_flutter/model/prediction.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class MapViewScreen extends StatefulWidget {
   LatLng? myLocation;
@@ -88,7 +89,7 @@ class _MapScreenState extends State<MapViewScreen> {
                 //map
                 Stack(children: [
                   Container(
-                    height: MediaQuery.of(context).size.height * 0.83,
+                    height: MediaQuery.of(context).size.height * 0.75,
                     width: MediaQuery.of(context).size.width,
                     color: ColorConsts.kCardsColor,
                     child: Stack(
@@ -136,7 +137,7 @@ class _MapScreenState extends State<MapViewScreen> {
 
                         //pick icon in center
                         Positioned(
-                          top: MediaQuery.of(context).size.width * 0.78 - 25,
+                          top: MediaQuery.of(context).size.width * 0.7 - 25,
                           left: MediaQuery.of(context).size.width * 0.5 - 25,
                           child: Container(
                             height: 50,
@@ -156,7 +157,7 @@ class _MapScreenState extends State<MapViewScreen> {
                             ),
                             child: const Icon(
                               Icons.location_on,
-                              size: 50,
+                              size: 40,
                               color: ColorConsts.kCancelButtonColor,
                             ),
                           ),
@@ -169,7 +170,38 @@ class _MapScreenState extends State<MapViewScreen> {
                   height: 20,
                 ),
                 //Confirm button
-                SizedBox(height: 20)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: SizedBox(
+                    height: 50,
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        String googleUrl =
+                            'https://www.google.com/maps/search/?api=1&query=${widget.myLocation!.latitude},${widget.myLocation!.longitude}';
+                        if (await canLaunchUrl(Uri.parse(googleUrl))) {
+                          await launchUrl(Uri.parse(googleUrl));
+                        } else {
+                          throw 'Could not open the map.';
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: ColorConsts.kHeadingsAndLogosColor,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: const Text(
+                        'Get Directions',
+                        style: TextStyle(
+                          color: ColorConsts.kBackgroundColor,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
