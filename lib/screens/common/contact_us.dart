@@ -58,7 +58,7 @@ class _ContactUsState extends State<ContactUs> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       appBar: AppBar(
-        leading: backButton(onPressed: widget.onPressed, context),
+        leading: backButton(context),
       ),
       body: SingleChildScrollView(
         child: Padding(
