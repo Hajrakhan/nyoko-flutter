@@ -9,9 +9,11 @@ import 'package:provider/provider.dart';
 class SearchP with ChangeNotifier {
   bool _loading = false;
   List<SearchedUserModel> _searched = [];
+
   List<SearchedUserModel> _inyourAO = [];
   List<SearchedUserModel> get searched => _searched;
   UserP userP = UserP();
+  List<int>? savedUsers;
 
   List<SearchedUserModel> get inyourAO => _inyourAO;
   bool get loading => _loading;
@@ -63,20 +65,10 @@ class SearchP with ChangeNotifier {
   Future<void> getInyourAO(String search,
       {String? cid, String? gender, String? minPrice, String? maxPrice}) async {
     _loading = true;
-    List<int>? savedUsers = await userP.getSavedList();
+    savedUsers = await userP.getSavedList();
     await SearchData()
         .searchUser(search, date: DateTime.now().toString())
         .then((value) => {
-              if (savedUsers!.isNotEmpty)
-                {
-                  for (SearchedUserModel temp in value)
-                    {
-                      if (savedUsers!.contains(temp.photographer!.id))
-                        {temp.isBookmarked = true}
-                      else
-                        {temp.isBookmarked = false}
-                    }
-                },
               setInyourAO(value),
               _loading = false,
             });
