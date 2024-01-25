@@ -56,6 +56,7 @@ class _SearchedUserState extends State<SearchedUser> {
             "location": widget.location,
           },
         );
+        setState(() {});
       },
       child: Container(
         height: 290,

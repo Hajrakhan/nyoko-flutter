@@ -277,10 +277,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                                   'Account created successfully';
                                               isError = null;
                                             }),
-                                            Navigator.of(context)
-                                                .pushReplacement(
-                                                    MaterialPageRoute(builder:
-                                                        (BuildContext context) {
+                                            Navigator.of(context).push(
+                                                MaterialPageRoute(builder:
+                                                    (BuildContext context) {
                                               return OtpVerificationScreen(
                                                   email: signupModel.email
                                                       .toString(),
