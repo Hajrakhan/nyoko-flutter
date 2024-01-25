@@ -40,7 +40,6 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
             MaterialPageRoute(
                 builder: (context) => PhotographerProfile(
                       id: widget.searched.photographer!.id ?? 0,
-                      location: widget.location,
                       // id of the photographer bookingitems
                       packagesonSearch: [
                         for (var i in widget.searched.bookingItems!) i.id ?? 0

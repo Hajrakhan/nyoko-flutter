@@ -11,11 +11,9 @@ import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/details.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
-import 'package:nyoko/screens/chat/messaging.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/reviews/review.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
@@ -31,7 +29,6 @@ class PhotographerProfile extends StatefulWidget {
   PhotographerProfile({
     Key? key,
     required this.id,
-    this.location,
     this.packagesonSearch,
   }) : super(key: key);
 
@@ -237,14 +234,19 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
           Container(
             height: 100,
             width: 100,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              image: DecorationImage(
-                image: CachedNetworkImageProvider(
-                  '${snapshot.data?.profilePhoto}',
+            child: CachedNetworkImage(
+              imageUrl: '${snapshot.data?.profilePhoto}',
+              imageBuilder: (context, imageProvider) => Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  image: DecorationImage(
+                      image: imageProvider,
+                      fit: BoxFit.cover,
+                      colorFilter:
+                          ColorFilter.mode(Colors.red, BlendMode.colorBurn)),
                 ),
-                fit: BoxFit.cover,
               ),
+              errorWidget: (context, url, error) => Icon(Icons.error),
             ),
           ),
           const SizedBox(width: 20),

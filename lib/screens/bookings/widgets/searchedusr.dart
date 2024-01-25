@@ -54,15 +54,8 @@ class _SearchedUserState extends State<SearchedUser> {
           '/photographer-profile/${widget.searched.photographer!.id ?? 0}',
           extra: {
             "location": widget.location,
-            "selectedsDate": widget.selectedsDate,
-            "selectedeDate": widget.selectedeDate,
-            // id of the photographer bookingitems
-            "packagesonSearch": [
-              for (var i in widget.searched.bookingItems!) i.id ?? 0
-            ],
           },
         );
-        setState(() {});
       },
       child: Container(
         height: 290,

@@ -350,7 +350,6 @@ class _MyAppState extends State<MyApp> {
                       Map map = __.extra as Map;
                       return PhotographerProfile(
                         id: id,
-                        location: map['location'],
                         packagesonSearch: map['packagesonSearch'],
                       );
                     } else {
