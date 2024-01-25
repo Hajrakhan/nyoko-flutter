@@ -104,8 +104,7 @@ class _InviteScreenState extends State<InviteScreen> {
                                             if (value == 201)
                                               {
                                                 EasyLoading.dismiss(),
-                                                GoRouter.of(context)
-                                                    .pushReplacement(
+                                                GoRouter.of(context).push(
                                                   '/${MessageScreen.routeName}',
                                                   extra: ScreenArguments(
                                                       message2: null,
@@ -133,7 +132,7 @@ class _InviteScreenState extends State<InviteScreen> {
                                                       button: 'Try again',
                                                       onPressed: () {
                                                         context.go(
-                                                            '/bottombarnew/${0}');
+                                                            '/bottombarnew/${4}');
                                                       }),
                                                 )
                                               }
