@@ -64,20 +64,19 @@ class SearchP with ChangeNotifier {
       {String? cid, String? gender, String? minPrice, String? maxPrice}) async {
     _loading = true;
     List<int>? savedUsers = await userP.getSavedList();
-    print('saved users list is savedUsers');
     await SearchData()
         .searchUser(search, date: DateTime.now().toString())
         .then((value) => {
-              // if (savedUsers!.length > 0)
-              //   {
-              //     for (SearchedUserModel temp in value)
-              //       {
-              //         if (savedUsers!.contains(temp.photographer!.id))
-              //           {temp.isBookmarked = true}
-              //         else
-              //           {temp.isBookmarked = false}
-              //       }
-              //   },
+              if (savedUsers!.isNotEmpty)
+                {
+                  for (SearchedUserModel temp in value)
+                    {
+                      if (savedUsers!.contains(temp.photographer!.id))
+                        {temp.isBookmarked = true}
+                      else
+                        {temp.isBookmarked = false}
+                    }
+                },
               setInyourAO(value),
               _loading = false,
             });

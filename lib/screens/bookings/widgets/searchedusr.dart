@@ -38,13 +38,6 @@ class _SearchedUserState extends State<SearchedUser> {
     print('hi');
     // TODO: implement initState
 
-    // if (Provider.of<UserP>(context, listen: false)
-    //     .savedUsers!
-    //     .contains(widget.searched.photographer!.id)) {
-    //   // widget.searched.isBookmarked == true;
-    // } else {
-    //   // widget.searched.isBookmarked == false;
-    // }
     super.initState();
   }
 
