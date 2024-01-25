@@ -298,12 +298,32 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
                   icon: const Icon(Icons.cancel_outlined,
                       color: ColorConsts.kCancelButtonColor),
                   color: ColorConsts.kCancelButtonColor,
-                  onPressed: () {
-                    setState(() {
-                      bookingStatus = 'Cancelled';
-                    });
-                    Provider.of<BookingP>(context, listen: false)
-                        .updateStatus(widget.booking!.id!, 'Cancelled');
+                  onPressed: () async {
+                    EasyLoading.show(status: 'Cancelling your booking...');
+                    int status =
+                        await Provider.of<BookingP>(context, listen: false)
+                            .updateStatus(widget.booking!.id!, 'Cancelled');
+                    if (status == 200) {
+                      EasyLoading.dismiss();
+
+                      setState(() {
+                        bookingStatus = 'Cancelled';
+                      });
+                      Provider.of<PhotoVaultP>(context, listen: false)
+                          .getDeliverables(widget.booking!.id!);
+
+                      //add the event to the calendar
+                    } else if (status == 406) {
+                      EasyLoading.dismiss();
+
+                      setState(() {
+                        isError = true;
+                        error =
+                            'You have already confirmed a booking at this time and slot';
+                      });
+                    } else {
+                      EasyLoading.showError('Failed to update status');
+                    }
                   }),
             )
           ],

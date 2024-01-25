@@ -22,20 +22,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class BookingDetailScreen extends StatefulWidget {
   static const routeName = 'booking-details';
-  final int id;
-  DateTime startDateTime;
-  DateTime endDateTime;
-  List<int>? packagesonSearch;
-  final String reviewdata;
   final Future<PhotographerFullProfile> photographerFUllProfile;
-  BookingDetailScreen(
-      {Key? key,
-      required this.id,
-      required this.startDateTime,
-      required this.endDateTime,
-      this.packagesonSearch,
-      this.reviewdata = '0.0 (0 reviews)',
-      required this.photographerFUllProfile})
+  BookingDetailScreen({Key? key, required this.photographerFUllProfile})
       : super(key: key);
 
   @override

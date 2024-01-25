@@ -339,11 +339,6 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) {
                   Map map = __.extra as Map<String, dynamic>;
                   return BookingDetailScreen(
-                      id: map['id'],
-                      packagesonSearch: map['packagesonSearch'],
-                      startDateTime: map['startDateTime'],
-                      endDateTime: map['endDateTime'],
-                      reviewdata: map['reviewdata'],
                       photographerFUllProfile: map['photographerFUllProfile']);
                 }),
             GoRoute(
@@ -356,8 +351,6 @@ class _MyAppState extends State<MyApp> {
                       return PhotographerProfile(
                         id: id,
                         location: map['location'],
-                        selectedsDate: map['selectedsDate'],
-                        selectedeDate: map['selectedeDate'],
                         packagesonSearch: map['packagesonSearch'],
                       );
                     } else {

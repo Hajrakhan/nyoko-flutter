@@ -41,8 +41,6 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
                 builder: (context) => PhotographerProfile(
                       id: widget.searched.photographer!.id ?? 0,
                       location: widget.location,
-                      selectedsDate: widget.selectedsDate,
-                      selectedeDate: widget.selectedeDate,
                       // id of the photographer bookingitems
                       packagesonSearch: [
                         for (var i in widget.searched.bookingItems!) i.id ?? 0
