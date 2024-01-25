@@ -231,7 +231,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
   Widget header(snapshot) => Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Container(
+          SizedBox(
             height: 100,
             width: 100,
             child: CachedNetworkImage(

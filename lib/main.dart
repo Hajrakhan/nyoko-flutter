@@ -222,7 +222,7 @@ class _MyAppState extends State<MyApp> {
                     if (__.extra != null) {
                       Map map = __.extra as Map;
                       name = map["name"];
-                      avatar = map["avator"];
+                      avatar = map["avatar"];
                     }
                     return MessagingScreen(
                       id: id,
