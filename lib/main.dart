@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -187,6 +188,10 @@ class _MyAppState extends State<MyApp> {
               ),
             ),
             GoRoute(
+              path: 'splash',
+              builder: (context, __) => SplashScreen(),
+            ),
+            GoRoute(
                 path: HomeScreen.routeName,
                 builder: (_, __) => const HomeScreen()),
             GoRoute(
@@ -245,11 +250,7 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: ForgotPassScreen.routeName,
                 builder: (_, __) {
-                  return ForgotPassScreen(
-                    onPressed: () {
-                      GoRouter.of(_).replace('/bottombarnew/${0}');
-                    },
-                  );
+                  return ForgotPassScreen();
                 }),
             // ignore: equal_keys_in_map
             GoRoute(
@@ -535,7 +536,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => LeaderboardProvider()),
         ChangeNotifierProvider(create: (_) => FileUploadProvider()),
       ],
-      child: MaterialApp.router(
+      child: GetMaterialApp.router(
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.dark,
         // key: navigatorKey,
@@ -664,7 +665,10 @@ class _MyAppState extends State<MyApp> {
               .copyWith(secondary: ColorConsts.kCardsColor)
               .copyWith(secondary: Colors.white),
         ),
-        routerConfig: routes,
+        // routerConfig: routes,
+        routeInformationParser: routes.routeInformationParser,
+        routerDelegate: routes.routerDelegate,
+        routeInformationProvider: routes.routeInformationProvider,
         builder: EasyLoading.init(
           builder: (context, child) => child!,
         ),

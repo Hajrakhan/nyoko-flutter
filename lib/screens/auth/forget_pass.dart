@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/models/forgotpass.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -16,8 +17,9 @@ import '../../widgets/infowidget.dart';
 
 class ForgotPassScreen extends StatefulWidget {
   static const routeName = 'forgotpass';
-  Function()? onPressed;
-  ForgotPassScreen({super.key, this.onPressed});
+  ForgotPassScreen({
+    super.key,
+  });
 
   @override
   State<ForgotPassScreen> createState() => _ForgotPassScreenState();
@@ -26,27 +28,8 @@ class ForgotPassScreen extends StatefulWidget {
 class _ForgotPassScreenState extends State<ForgotPassScreen> {
   TextEditingController emailController = TextEditingController();
   bool remember = false;
-  bool loading = false;
-  bool isemailerr = false;
-  bool ispasserr = false;
   bool iserr = false;
   String error = '';
-  bool validate() {
-    if (emailController.text.isEmpty) {
-      setState(() {
-        isemailerr = true;
-      });
-      return false;
-    }
-    if (!emailController.text.contains('@')) {
-      setState(() {
-        isemailerr = true;
-      });
-      return false;
-    }
-
-    return true;
-  }
 
   @override
   void dispose() {
@@ -76,10 +59,9 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                     height: 50,
                   ),
                   GestureDetector(
-                    onTap: widget.onPressed ??
-                        () {
-                          Navigator.of(context).pop();
-                        },
+                    onTap: () {
+                      GoRouter.of(context).pop();
+                    },
                     child: const Icon(
                       Icons.arrow_back_ios,
                       color: Colors.white,
@@ -121,72 +103,63 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                   const SizedBox(
                     height: 40,
                   ),
-                  loading
-                      ? Center(
-                          child: Center(
-                            child: buttonCustom(
-                              title: 'Please wait...',
-                              onPressed: () {},
-                            ),
-                          ),
-                        )
-                      : buttonCustom(
-                          title: 'Send',
-                          onPressed: () {
-                            bool valid = validate();
-                            if (!valid) {
-                              setState(() {
-                                loading = false;
-                                iserr = true;
-                                error = 'Please fill all the fields';
+                  buttonCustom(
+                    title: 'Send',
+                    onPressed: () {
+                      if (emailController.text.isEmpty) {
+                        setState(() {
+                          iserr = true;
+                          error = 'Please fill all the fields';
+                        });
+                        return false;
+                      }
+                      if (!emailController.text.contains('@')) {
+                        setState(() {
+                          iserr = true;
+                          error = 'Please enter the right email address';
+                        });
+                        return false;
+                      }
+
+                      EasyLoading.show(status: 'In progress...');
+                      //close the keyboard
+                      FocusScope.of(context).unfocus();
+                      ForgotPassModel forgotPassModel = ForgotPassModel(
+                        email: emailController.text,
+                      );
+                      Provider.of<Authentication>(context, listen: false)
+                          .forgotPassword(forgotPassModel)
+                          .then((value) => {
+                                iserr = false,
+                                EasyLoading.dismiss(),
+
+                                //status codde changed from 204 to 200
+                                if (value == 200)
+                                  {
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) => MessageScreen(
+                                                  args: ScreenArguments(
+                                                    message2: null,
+                                                    title:
+                                                        'Password reset link sent',
+                                                    message:
+                                                        'Please check your email for a link to reset your password. If it doesn’t appear within a few minutes, check your spam folder.',
+                                                    button: null,
+                                                  ),
+                                                )))
+                                  }
+                                else
+                                  {
+                                    setState(() {
+                                      iserr = true;
+                                      error = 'Email not found';
+                                    }),
+                                  }
                               });
-                              return;
-                            }
-                            EasyLoading.show(status: 'In progress...');
-                            //close the keyboard
-                            FocusScope.of(context).unfocus();
-                            ForgotPassModel forgotPassModel = ForgotPassModel(
-                              email: emailController.text,
-                            );
-                            Provider.of<Authentication>(context, listen: false)
-                                .forgotPassword(forgotPassModel)
-                                .then((value) => {
-                                      iserr = false,
-                                      EasyLoading.dismiss(),
-
-                                      //status codde changed from 204 to 200
-                                      if (value == 200)
-                                        {
-                                          setState(() {
-                                            loading = false;
-
-                                            Navigator.pushReplacement(
-                                                context,
-                                                MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        MessageScreen(
-                                                          args: ScreenArguments(
-                                                            message2: null,
-                                                            title:
-                                                                'Password reset link sent',
-                                                            message:
-                                                                'Please check your email for a link to reset your password. If it doesn’t appear within a few minutes, check your spam folder.',
-                                                            button: null,
-                                                          ),
-                                                        )));
-                                          }),
-                                        }
-                                      else
-                                        {
-                                          setState(() {
-                                            loading = false;
-                                            iserr = true;
-                                            error = 'Email not found';
-                                          }),
-                                        }
-                                    });
-                          },
-                        ),
+                    },
+                  ),
                 ],
               ),
             ),

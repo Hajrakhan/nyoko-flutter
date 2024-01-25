@@ -294,7 +294,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   .logout()
                                   .then(
                                     (value) => {
-                                      GoRouter.of(context).go('/'),
+                                      GoRouter.of(context).go('/splash'),
                                     },
                                   );
                             },

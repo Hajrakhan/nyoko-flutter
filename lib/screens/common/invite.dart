@@ -114,7 +114,8 @@ class _InviteScreenState extends State<InviteScreen> {
                                                           'Invitation sent successfully.',
                                                       button: 'Back',
                                                       onPressed: () {
-                                                        Navigator.pop(context);
+                                                        GoRouter.of(context).push(
+                                                            '/bottombarnew/${4}');
                                                       }),
                                                 )
                                               }

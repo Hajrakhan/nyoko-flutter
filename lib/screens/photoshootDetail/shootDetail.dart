@@ -1,6 +1,7 @@
 // ignore: must_be_immutable
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/bookings.dart';
@@ -51,11 +52,16 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Provider.of<ProfileP>(context).isVerifiedPhotographer() == true
-        ? ShootDetailPhotographer(booking: booking, onPressed: () {})
-        : ShootDetailUser(
-            booking: booking!,
-            onPressed: widget.onPressed!,
+    return booking != null
+        ? Provider.of<ProfileP>(context).isVerifiedPhotographer() == true
+            ? ShootDetailPhotographer(booking: booking, onPressed: () {})
+            : ShootDetailUser(
+                booking: booking!,
+                onPressed: widget.onPressed!,
+              )
+        : Scaffold(
+            backgroundColor: ColorConsts.kBackgroundColor,
+            body: Container(),
           );
   }
 }
