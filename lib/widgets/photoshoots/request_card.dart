@@ -8,7 +8,6 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/request_card_styles.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/bookings.dart';
-import 'package:nyoko/screens/photoshootDetail/photoshootDetails.dart';
 import 'package:provider/provider.dart';
 import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';

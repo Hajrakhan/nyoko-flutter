@@ -238,13 +238,11 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
               imageUrl: '${snapshot.data?.profilePhoto}',
               imageBuilder: (context, imageProvider) => Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  image: DecorationImage(
+                    borderRadius: BorderRadius.circular(12),
+                    image: DecorationImage(
                       image: imageProvider,
                       fit: BoxFit.cover,
-                      colorFilter:
-                          ColorFilter.mode(Colors.red, BlendMode.colorBurn)),
-                ),
+                    )),
               ),
               errorWidget: (context, url, error) => Icon(Icons.error),
             ),

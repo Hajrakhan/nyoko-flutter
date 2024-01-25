@@ -9,7 +9,6 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
@@ -63,7 +62,6 @@ import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/packages/edit.dart';
 import 'package:nyoko/screens/packages/view.dart';
-import 'package:nyoko/screens/photoshootDetail/photoshootDetails.dart';
 import 'package:nyoko/screens/photoshootDetail/shootDetail.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/screens/photovault/upload.dart';
@@ -409,30 +407,6 @@ class _MyAppState extends State<MyApp> {
                             context.pop();
                           },
                   );
-                }),
-            GoRoute(
-                path: PhotoshootDetailsScreen.routeName,
-                builder: (context, __) {
-                  if (__.pathParameters['id'] != null) {
-                    return PhotoshootDetailsScreen(
-                      booking:
-                          __.extra != null ? __.extra as BookingModel : null,
-                      bookingId: int.parse(__.pathParameters['id']!),
-                      onPressed: __.extra == null
-                          ? () {
-                              GoRouter.of(context).push('/bottombarnew/${0}');
-                            }
-                          : () {
-                              context.pop();
-                            },
-                    );
-                  } else {
-                    return PhotoshootDetailsScreen(
-                      booking: null,
-                      bookingId:
-                          ModalRoute.of(context)!.settings.arguments as int,
-                    );
-                  }
                 }),
             GoRoute(
                 path: BecomePhotographerScreen.routeName,
