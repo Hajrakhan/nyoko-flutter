@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/auth/signup.dart';
@@ -199,11 +200,8 @@ class _SignupInvitationCodeScreenState
                       .then((value) {
                     if (value == 200) {
                       EasyLoading.dismiss();
-                      Navigator.of(context).pushReplacement(
-                        MaterialPageRoute(
-                          builder: (context) => const SignUpScreen(),
-                        ),
-                      );
+                      GoRouter.of(context)
+                          .pushReplacement('/${SignUpScreen.routeName}');
                     } else {
                       EasyLoading.dismiss();
                       setState(() {
