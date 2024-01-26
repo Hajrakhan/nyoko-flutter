@@ -42,16 +42,24 @@ class _ProfileShowState extends State<ProfileShow> {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          height: 250,
-          padding: const EdgeInsets.only(top: 20, bottom: 20),
-          decoration: BoxDecoration(
-            borderRadius:
-                BorderRadius.circular(AlignmentConstants.borderRadius),
-          ),
-          child: FadeInImage.memoryNetwork(
-            placeholder: kTransparentImage,
-            image: '${widget.profile.coverImage}',
+        Center(
+          child: Container(
+            height: 200,
+            padding: const EdgeInsets.only(top: 20, bottom: 20),
+            decoration: BoxDecoration(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+            ),
+            child: ClipRRect(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+              child: FadeInImage.memoryNetwork(
+                placeholder: kTransparentImage,
+                image: '${widget.profile.coverImage}',
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ),
           ),
         ),
         profileWidget(
@@ -384,7 +392,7 @@ class _ProfileShowState extends State<ProfileShow> {
   Widget profileWidget(
       {String? imageUrl, String? name, String? location, int? id}) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
           height: 100,
@@ -392,9 +400,13 @@ class _ProfileShowState extends State<ProfileShow> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(50),
           ),
-          child: ClipOval(
+          child: ClipRRect(
+              borderRadius: BorderRadius.circular(50),
               child: FadeInImage.memoryNetwork(
-                  placeholder: kTransparentImage, image: imageUrl!)),
+                placeholder: kTransparentImage,
+                image: imageUrl!,
+                fit: BoxFit.cover,
+              )),
         ),
         const SizedBox(width: 20),
         Flexible(

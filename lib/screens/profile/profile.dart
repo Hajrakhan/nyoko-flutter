@@ -50,6 +50,7 @@ class ProfileScreen extends StatelessWidget {
                     height: MediaQuery.of(context).size.height * 0.8,
                   );
                 } else {
+                  EasyLoading.dismiss();
                   return ContainedTabBarView(
                     tabs: [
                       SizedBox(
