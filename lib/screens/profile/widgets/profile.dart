@@ -55,7 +55,9 @@ class _ProfileShowState extends State<ProfileShow> {
                   BorderRadius.circular(AlignmentConstants.borderRadius),
               child: FadeInImage.memoryNetwork(
                 placeholder: kTransparentImage,
-                image: '${widget.profile.coverImage}',
+                image: widget.profile.coverImage == ""
+                    ? 'https://via.placeholder.com/150'
+                    : widget.profile.coverImage!,
                 width: double.infinity,
                 fit: BoxFit.cover,
               ),
@@ -361,32 +363,34 @@ class _ProfileShowState extends State<ProfileShow> {
   }
 
   Widget about(String? about) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'About'.toUpperCase(),
-          style: const TextStyle(
-            fontSize: 16,
-            color: ColorConsts.kBodyTextColor,
-            fontFamily: kFontFamily,
-            fontWeight: FontWeight.w400,
-          ),
-        ),
-        const SizedBox(
-          height: 10,
-        ),
-        Text(
-          about!,
-          style: const TextStyle(
-            fontSize: 16,
-            color: ColorConsts.kHeadingsAndLogosColor,
-            fontFamily: kFontFamily,
-            fontWeight: FontWeight.w400,
-          ),
-        ),
-      ],
-    );
+    return about == ''
+        ? SizedBox()
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'About'.toUpperCase(),
+                style: const TextStyle(
+                  fontSize: 16,
+                  color: ColorConsts.kBodyTextColor,
+                  fontFamily: kFontFamily,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Text(
+                about!,
+                style: const TextStyle(
+                  fontSize: 16,
+                  color: ColorConsts.kHeadingsAndLogosColor,
+                  fontFamily: kFontFamily,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+            ],
+          );
   }
 
   Widget profileWidget(
@@ -404,7 +408,9 @@ class _ProfileShowState extends State<ProfileShow> {
               borderRadius: BorderRadius.circular(50),
               child: FadeInImage.memoryNetwork(
                 placeholder: kTransparentImage,
-                image: imageUrl!,
+                image: imageUrl == ''
+                    ? 'https://via.placeholder.com/150'
+                    : imageUrl!,
                 fit: BoxFit.cover,
               )),
         ),
