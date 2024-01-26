@@ -272,6 +272,7 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
                     if (status == 200) {
                       EasyLoading.showSuccess('Booking confirmed');
                       setState(() {
+                        widget.booking!.bookingStatus!.name = 'Confirmed';
                         bookingStatus = 'Confirmed';
                       });
                       Provider.of<PhotoVaultP>(context, listen: false)
@@ -300,6 +301,7 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
                   color: ColorConsts.kCancelButtonColor,
                   onPressed: () async {
                     EasyLoading.show(status: 'Cancelling your booking...');
+
                     int status =
                         await Provider.of<BookingP>(context, listen: false)
                             .updateStatus(widget.booking!.id!, 'Cancelled');
@@ -307,6 +309,8 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
                       EasyLoading.dismiss();
 
                       setState(() {
+                        widget.booking!.bookingStatus!.name = 'Cancelled';
+
                         bookingStatus = 'Cancelled';
                       });
                       Provider.of<PhotoVaultP>(context, listen: false)
