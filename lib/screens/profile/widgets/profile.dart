@@ -20,22 +20,20 @@ import 'package:shimmer/shimmer.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShow extends StatefulWidget {
-  const ProfileShow({
-    super.key,
-  });
+  final Future<ProfileModel> profile;
+
+  const ProfileShow({super.key, required this.profile});
 
   @override
   State<ProfileShow> createState() => _ProfileShowState();
 }
 
 class _ProfileShowState extends State<ProfileShow> {
-  ProfileModel? profile;
-
   int _currentPage = 0;
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
-        future: Provider.of<ProfileP>(context, listen: false).getProfile(),
+        future: widget.profile,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             EasyLoading.show(status: 'Loading');
@@ -44,19 +42,18 @@ class _ProfileShowState extends State<ProfileShow> {
               height: MediaQuery.of(context).size.height * 0.8,
             );
           } else {
-            profile = snapshot.data;
             EasyLoading.dismiss();
             return SingleChildScrollView(
                 child:
                     Provider.of<ProfileP>(context).isVerifiedPhotographer() ==
                             true
-                        ? photographerProfile()
-                        : userProfile());
+                        ? photographerProfile(snapshot.data)
+                        : userProfile(snapshot.data));
           }
         });
   }
 
-  Widget userProfile() {
+  Widget userProfile(profile) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,8 +96,9 @@ class _ProfileShowState extends State<ProfileShow> {
     );
   }
 
-  Widget photographerProfile() {
+  Widget photographerProfile(profile) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(
           height: 20,

@@ -5,10 +5,10 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget chatTile(
-    {required String title,
-    required String subtitle,
-    required String time,
-    required String image,
+    {required String? title,
+    required String? subtitle,
+    required String? time,
+    required String? image,
     required bool isSeen,
     required Function onTap}) {
   return ListTile(
@@ -17,7 +17,7 @@ Widget chatTile(
     selectedTileColor: ColorConsts.kCardsColor.withOpacity(0.2),
     contentPadding: const EdgeInsets.symmetric(
         vertical: AlignmentConstants.spaceBetweenCards, horizontal: 0),
-    leading: image == '' || image == 'null'
+    leading: image == '' || image == null
         ? const CircleAvatar(
             radius: 30,
             backgroundColor: ColorConsts.kCardsColor,
@@ -33,7 +33,7 @@ Widget chatTile(
             ),
             clipBehavior: Clip.antiAlias,
             child: CachedNetworkImage(
-              imageUrl: image,
+              imageUrl: image ?? "",
               fit: BoxFit.cover,
               width: 60,
               height: 60,
@@ -55,7 +55,7 @@ Widget chatTile(
         Flexible(
           fit: FlexFit.loose,
           child: Text(
-            title,
+            title ?? '',
             style: const TextStyle(
               color: ColorConsts.kHeadingsAndLogosColor,
               fontSize: 18,
@@ -67,7 +67,7 @@ Widget chatTile(
           width: 10,
         ),
         Text(
-          time,
+          time ?? '',
           style: TextStyle(
             color: ColorConsts.kBodyTextColor,
             fontSize: 14,
@@ -76,7 +76,7 @@ Widget chatTile(
         ),
       ],
     ),
-    subtitle: Text(subtitle,
+    subtitle: Text(subtitle ?? "",
         maxLines: 2,
         softWrap: true,
         style: TextStyle(

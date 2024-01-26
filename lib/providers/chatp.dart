@@ -42,15 +42,18 @@ class ChatProvider with ChangeNotifier {
   }
   //call this to get chats when consumer is built
   //this is called in the consumer dashboard
-  Future<void> getChats() async {
+  Future<List<ChatModel>> getChats(
+      {int? pageKey = 5, int? pageSize = 0}) async {
     try {
       chatIsLoading = true;
-      await ChatController.getChats().then((value) => {
+      await ChatController.getChats(pageKey, pageSize).then((value) => {
             chatIsLoading = false,
             if (chats != value) chats = value,
           });
       chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
       notifyListeners();
+
+      return chats;
     } catch (e) {
       rethrow;
     }
@@ -67,7 +70,7 @@ class ChatProvider with ChangeNotifier {
         try {
           final data = json.decode(event);
           for (var i = 0; i < data['messages_past'].length; i++) {
-            final message = Message.fromMap(data['messages_past'][i]);
+            final message = Message.fromJson(data['messages_past'][i]);
             _messages.add(message);
 
             notifyListeners();
@@ -77,7 +80,7 @@ class ChatProvider with ChangeNotifier {
         }
         var newMessage = json.decode(event);
         if (newMessage['message'] != null) {
-          final messageNew = Message.fromMap(newMessage['message']);
+          final messageNew = Message.fromJson(newMessage['message']);
           addMessage(messageNew);
         }
       });

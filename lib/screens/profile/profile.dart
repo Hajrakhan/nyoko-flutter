@@ -85,7 +85,7 @@ class ProfileScreen extends StatelessWidget {
               ],
               tabBarProperties: tabBarProperties,
               views: [
-                const ProfileShow(),
+                ProfileShow(profile: profile),
                 EditProfile(
                   profile: profile,
                 ),

@@ -56,8 +56,6 @@ class _NotificationTileState extends State<NotificationTile> {
             widget.notification.url!.replaceFirst('https://api.nyoko.com', "");
 
         if (url.isNotEmpty) {
-          String role = isPhotographer ? 'photographer' : 'user';
-
           await context.push(url);
           await Provider.of<NotificationProvider>(context, listen: false)
               .getNotifications();
