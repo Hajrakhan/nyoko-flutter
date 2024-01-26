@@ -342,8 +342,11 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
       );
     }
     if (bookingStatus == 'Delivered') {
-      return SizedBox(
-          width: MediaQuery.of(context).size.width, child: viewPhotos());
+      return Column(
+        children: [
+          uploadPhotosButton(bookingStatus),
+        ],
+      );
     }
     if (bookingStatus == 'Completed') {
       return SizedBox(
@@ -392,7 +395,9 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
             width: MediaQuery.of(context).size.width,
             child: actionButton(
                 fill: false,
-                title: 'Upload Photos',
+                title: bookingStatus != 'Confirmed'
+                    ? 'Edit Photos'
+                    : 'Upload Photos',
                 icon: SvgPicture.asset(
                   'assets/icons/upload.svg',
                   height: 20,
