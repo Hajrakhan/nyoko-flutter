@@ -20,21 +20,40 @@ import 'package:shimmer/shimmer.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShow extends StatefulWidget {
-  final ProfileModel profile;
-  const ProfileShow({super.key, required this.profile});
+  const ProfileShow({
+    super.key,
+  });
 
   @override
   State<ProfileShow> createState() => _ProfileShowState();
 }
 
 class _ProfileShowState extends State<ProfileShow> {
+  ProfileModel? profile;
+
   int _currentPage = 0;
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-        child: Provider.of<ProfileP>(context).isVerifiedPhotographer() == true
-            ? photographerProfile()
-            : userProfile());
+    return FutureBuilder(
+        future: Provider.of<ProfileP>(context, listen: false).getProfile(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            EasyLoading.show(status: 'Loading');
+            return SizedBox(
+              width: MediaQuery.of(context).size.width * 9,
+              height: MediaQuery.of(context).size.height * 0.8,
+            );
+          } else {
+            profile = snapshot.data;
+            EasyLoading.dismiss();
+            return SingleChildScrollView(
+                child:
+                    Provider.of<ProfileP>(context).isVerifiedPhotographer() ==
+                            true
+                        ? photographerProfile()
+                        : userProfile());
+          }
+        });
   }
 
   Widget userProfile() {
@@ -55,9 +74,9 @@ class _ProfileShowState extends State<ProfileShow> {
                   BorderRadius.circular(AlignmentConstants.borderRadius),
               child: FadeInImage.memoryNetwork(
                 placeholder: kTransparentImage,
-                image: widget.profile.coverImage == ""
+                image: profile!.coverImage == ""
                     ? 'https://via.placeholder.com/150'
-                    : widget.profile.coverImage!,
+                    : profile!.coverImage!,
                 width: double.infinity,
                 fit: BoxFit.cover,
               ),
@@ -65,14 +84,14 @@ class _ProfileShowState extends State<ProfileShow> {
           ),
         ),
         profileWidget(
-            location: widget.profile.homeLocation,
-            imageUrl: widget.profile.profileImage,
-            name: '${widget.profile.firstName} ${widget.profile.lastName}',
-            id: widget.profile.id),
+            location: profile!.homeLocation,
+            imageUrl: profile!.profileImage,
+            name: '${profile!.firstName} ${profile!.lastName}',
+            id: profile!.id),
         const SizedBox(
           height: 20,
         ),
-        about(widget.profile.about),
+        about(profile!.about),
         const SizedBox(
           height: 20,
         ),
@@ -156,7 +175,7 @@ class _ProfileShowState extends State<ProfileShow> {
                         BorderRadius.circular(AlignmentConstants.borderRadius),
                     image: DecorationImage(
                       image: CachedNetworkImageProvider(
-                        '${widget.profile.coverImage}',
+                        '${profile!.coverImage}',
                       ),
                       fit: BoxFit.cover,
                     ),
@@ -169,21 +188,21 @@ class _ProfileShowState extends State<ProfileShow> {
 
         const SizedBox(height: 20),
         profileWidget(
-            imageUrl: widget.profile.profileImage!,
-            name: '${widget.profile.firstName} ${widget.profile.lastName}',
-            location: widget.profile.homeLocation,
-            id: widget.profile.id!),
+            imageUrl: profile!.profileImage!,
+            name: '${profile!.firstName} ${profile!.lastName}',
+            location: profile!.homeLocation,
+            id: profile!.id!),
         const SizedBox(
           height: 20,
         ),
-        about(widget.profile.about),
+        about(profile!.about),
         const SizedBox(
           height: 20,
         ),
 
         FutureBuilder<pkg.PhotographerFullProfile>(
             future: Provider.of<SearchP>(context, listen: false)
-                .getPhotographerProfile(widget.profile.id ?? 0),
+                .getPhotographerProfile(profile!.id ?? 0),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 EasyLoading.show(status: 'Loading');
@@ -298,8 +317,7 @@ class _ProfileShowState extends State<ProfileShow> {
                                                 MaterialPageRoute(
                                                   builder: (context) =>
                                                       ReviewsScreen(
-                                                          userId: widget
-                                                              .profile.id!
+                                                          userId: profile!.id!
                                                               .toString()),
                                                 ),
                                               );
