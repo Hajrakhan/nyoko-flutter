@@ -2,27 +2,21 @@ import 'package:badges/badges.dart' as badges;
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/providers/announcementp.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/chat/messaging.dart';
 import 'package:nyoko/screens/chat/widgets/annoumcement_card.dart';
 import 'package:nyoko/screens/chat/widgets/chatTab.dart';
-import 'package:nyoko/screens/chat/widgets/chattile.dart';
 import 'package:nyoko/screens/chat/widgets/reusedWidgets.dart';
 import 'package:nyoko/screens/notification.dart';
 import 'package:nyoko/widgets/topbar.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:shimmer/shimmer.dart';
 
 class NotificationsScreen extends StatelessWidget {
   static const routeName = 'notifications';
@@ -39,9 +33,9 @@ class NotificationsScreen extends StatelessWidget {
     final RefreshController notificationRefreshController =
         RefreshController(initialRefresh: true);
     // Provider.of<ChatProvider>(context, listen: false).getChats(10, 0);
-    final RefreshController announcementRefreshController =
-        RefreshController(initialRefresh: true);
-
+    final RefreshController announcementRefreshController = RefreshController();
+    Provider.of<NotificationProvider>(context, listen: false)
+        .getNotifications();
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
 
@@ -120,7 +114,7 @@ class NotificationsScreen extends StatelessWidget {
                 onChange: (index) {
                   if (index == 0) {
                     Provider.of<ChatProvider>(context, listen: false)
-                        .getChats();
+                        .getPaginatedChats();
                   }
                 },
                 tabBarProperties: tabBarProperties,

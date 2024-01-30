@@ -117,7 +117,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
     Provider.of<ChatProvider>(context, listen: false).getChats();
     Provider.of<NotificationProvider>(context, listen: false)
         .getNewNotifications();
-
+    Provider.of<NotificationProvider>(context, listen: false)
+        .getNotifications();
     bool notificationOnOtherSide =
         Provider.of<NotificationProvider>(context).haveNewNotifications();
     return Scaffold(

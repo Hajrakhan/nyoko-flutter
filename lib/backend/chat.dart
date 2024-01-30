@@ -8,11 +8,14 @@ class ChatController {
   late IOWebSocketChannel channel;
   static Future<List<ChatModel>> getChats(pageKey, pageSize) async {
     try {
-      final response = await ApiWrapper.get('/chat/${pageSize}/${pageKey}',
-          isauthenticated: true);
+      final response;
+      if (pageKey == null) {
+        response = await ApiWrapper.get('/chat/', isauthenticated: true);
+      } else {
+        response = await ApiWrapper.get('/chat/${pageSize}/${pageKey}',
+            isauthenticated: true);
+      }
       if (response.statusCode == 200) {
-        List<ChatModel> returnData = [];
-
         final data = chatMessageModelFromJson(response.body);
         return data;
       } else {

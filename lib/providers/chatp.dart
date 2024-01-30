@@ -7,6 +7,7 @@ import 'package:nyoko/models/chat.dart';
 class ChatProvider with ChangeNotifier {
   ChatController chatController = ChatController();
   List<ChatModel> chats = [];
+  int? unreadMessageLength;
   List<Message> _messages = [];
   bool chatIsLoading = false;
 
@@ -38,19 +39,19 @@ class ChatProvider with ChangeNotifier {
   //constuctor for getting chats on start
 
   ChatProvider() {
-    getChats();
+    getPaginatedChats();
+    // getChats();
   }
   //call this to get chats when consumer is built
   //this is called in the consumer dashboard
-  Future<List<ChatModel>> getChats(
-      {int? pageKey = 5, int? pageSize = 0}) async {
+  Future<List<ChatModel>> getChats() async {
     try {
       chatIsLoading = true;
-      await ChatController.getChats(pageKey, pageSize).then((value) => {
+      await ChatController.getChats(null, null).then((value) => {
             chatIsLoading = false,
             if (chats != value) chats = value,
           });
-      chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
+      // chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
       notifyListeners();
 
       return chats;
@@ -64,15 +65,18 @@ class ChatProvider with ChangeNotifier {
   Future<List<ChatModel>> getPaginatedChats(
       {int? pageKey = 5, int? pageSize = 0}) async {
     try {
+      List<ChatModel> chats1 = [];
+
       chatIsLoading = true;
       await ChatController.getChats(pageKey, pageSize).then((value) => {
             chatIsLoading = false,
-            if (chats != value) chats = value,
+            if (chats != value) chats1 = value,
           });
-      chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
+
+      // chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
       notifyListeners();
 
-      return chats;
+      return chats1;
     } catch (e) {
       rethrow;
     }

@@ -136,6 +136,8 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                                 error = 'Please add your password';
                               });
                             } else {
+                              FocusScope.of(context).unfocus();
+
                               EasyLoading.show(status: 'Loading...');
                               Provider.of<ProfileP>(context, listen: false)
                                   .updateUsername(
