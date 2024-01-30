@@ -47,6 +47,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
     if (widget.name == null) {
       _fetchUserData();
       EasyLoading.show(status: 'Loading...');
+      print('hey');
     }
 
     super.initState();
