@@ -26,14 +26,14 @@ class _CalenderScreenState extends State<CalenderScreen> {
   DateTime _rangeEnd = DateTime.now();
   final CalendarFormat _calendarFormat = CalendarFormat.month;
   @override
-  void didChangeDependencies() {
-    //reset all the settings
+  void initState() {
+    // TODO: implement initState
     setState(() {
       _date = DateTime.now();
       _rangeStart = DateTime.now();
       _rangeEnd = DateTime.now();
     });
-    super.didChangeDependencies();
+    super.initState();
   }
 
   @override

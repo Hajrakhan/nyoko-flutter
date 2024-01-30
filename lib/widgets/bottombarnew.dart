@@ -114,7 +114,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isloggedIn = Provider.of<Authentication>(context).isAuth;
-    Provider.of<ChatProvider>(context, listen: false).getChats();
+    Provider.of<ChatProvider>(context, listen: false).getPaginatedChats();
     Provider.of<NotificationProvider>(context, listen: false)
         .getNewNotifications();
     Provider.of<NotificationProvider>(context, listen: false)

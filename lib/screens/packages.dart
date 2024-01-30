@@ -180,10 +180,12 @@ class _PackagesScreenState extends State<PackagesScreen> {
                                     '${value.packages[index - 1].location?.first.address}',
                                 category:
                                     '${value.packages[index - 1].catagory?.name}',
-                                onPressed: () {
-                                  GoRouter.of(context).push(
+                                onPressed: () async {
+                                  await GoRouter.of(context).push(
                                       '/${ViewPackage.routeName}',
                                       extra: value.packages[index - 1]);
+
+                                  setState(() {});
                                 },
                               );
                       },
