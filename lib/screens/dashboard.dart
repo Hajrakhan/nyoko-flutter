@@ -195,10 +195,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           return GestureDetector(
                             onTap: () async {
                               if (snapshot.data == 100) {
-                                GoRouter.of(context)
+                                await GoRouter.of(context)
                                     .push('/${ProfileScreen.routeName}');
                               } else {
-                                GoRouter.of(context)
+                                await GoRouter.of(context)
                                     .push('/${ChecklistScreen.routeName}');
 
                                 setState(() {});

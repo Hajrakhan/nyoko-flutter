@@ -42,7 +42,7 @@ class _BeerListViewState extends State<ChatShow> {
       isLoading = true;
       List<ChatModel> newItems =
           await Provider.of<ChatProvider>(context, listen: false)
-              .getChats(pageKey: pageKey, pageSize: _pageSize);
+              .getPaginatedChats(pageKey: pageKey, pageSize: _pageSize);
       isLoading = false;
       final isLastPage = newItems.length < _pageSize;
       if (isLastPage) {
@@ -61,7 +61,8 @@ class _BeerListViewState extends State<ChatShow> {
     return SmartRefresher(
         controller: widget.chatRefreshController,
         onRefresh: () async {
-          await Provider.of<ChatProvider>(context, listen: false).getChats();
+          await Provider.of<ChatProvider>(context, listen: false)
+              .getPaginatedChats();
           widget.chatRefreshController.refreshCompleted();
         },
         child: PagedListView<int, ChatModel>(

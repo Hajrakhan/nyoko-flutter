@@ -105,13 +105,18 @@ class PackageDetails extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 8.0, left: 15, right: 15),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text(
-                      'Category: ${bookingItem.catagoryId!.name}',
-                      style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: ColorConsts.kBodyTextColor),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.6,
+                      height: 40,
+                      child: Text(
+                        'Category: ${bookingItem.catagoryId!.name}',
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: ColorConsts.kBodyTextColor),
+                      ),
                     ),
                     Text(
                       bookingItem.price ?? '',

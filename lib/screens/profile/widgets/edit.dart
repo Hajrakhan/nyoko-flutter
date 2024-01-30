@@ -357,6 +357,14 @@ class _EditProfileState extends State<EditProfile> {
                                                       'Profile Updated Successfully';
                                                 })
                                               }
+                                            else
+                                              {
+                                                setState(() {
+                                                  isError = true;
+                                                  error =
+                                                      "something went wrong";
+                                                })
+                                              }
                                           });
                                 } else {
                                   setState(() {

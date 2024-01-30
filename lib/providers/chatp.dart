@@ -59,6 +59,25 @@ class ChatProvider with ChangeNotifier {
     }
   }
 
+  //call this to get chats when consumer is built
+  //this is called in the consumer dashboard
+  Future<List<ChatModel>> getPaginatedChats(
+      {int? pageKey = 5, int? pageSize = 0}) async {
+    try {
+      chatIsLoading = true;
+      await ChatController.getChats(pageKey, pageSize).then((value) => {
+            chatIsLoading = false,
+            if (chats != value) chats = value,
+          });
+      chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
+      notifyListeners();
+
+      return chats;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   Future<void> connectToChat(int id) async {
     try {
       _messages = [];

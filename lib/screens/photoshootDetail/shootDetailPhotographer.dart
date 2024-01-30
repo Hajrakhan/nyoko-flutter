@@ -51,7 +51,7 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
   int ratingSelected = 0;
   final formKey = GlobalKey<FormState>();
   final TextEditingController reviewController = TextEditingController();
-
+  FileUploadProvider uploadProvider = FileUploadProvider();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -395,30 +395,35 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
             ),
           );
         } else {
-          return SizedBox(
-            width: MediaQuery.of(context).size.width,
-            child: actionButton(
-                fill: false,
-                title: bookingStatus != 'Confirmed'
-                    ? 'Edit Photos'
-                    : 'Upload Photos',
-                icon: SvgPicture.asset(
-                  'assets/icons/upload.svg',
-                  height: 20,
-                  fit: BoxFit.fitWidth,
-                  allowDrawingOutsideViewBox: true,
-                ),
-                color: ColorConsts.kHighlightColor,
-                onPressed: () async {
-                  await GoRouter.of(context)
-                      .push('/${UploadManagerScreen.routeName}', extra: {
-                    "showUploadButton":
-                        bookingStatus == 'Delivered' ? false : true,
-                    "folderName": photovault.folderName ?? '',
-                    "bookingId": int.parse(photovault.folderName!.split('/')[1])
-                  });
-                }),
-          );
+          return FutureBuilder(
+              future: photovault.getFiles(widget.booking!.id!),
+              builder: (context, snapshot) {
+                return SizedBox(
+                  width: MediaQuery.of(context).size.width,
+                  child: actionButton(
+                      fill: false,
+                      title: bookingStatus != 'Confirmed'
+                          ? 'Edit Photos'
+                          : 'Upload Photos',
+                      icon: SvgPicture.asset(
+                        'assets/icons/upload.svg',
+                        height: 20,
+                        fit: BoxFit.fitWidth,
+                        allowDrawingOutsideViewBox: true,
+                      ),
+                      color: ColorConsts.kHighlightColor,
+                      onPressed: () async {
+                        await GoRouter.of(context)
+                            .push('/${UploadManagerScreen.routeName}', extra: {
+                          "showUploadButton":
+                              bookingStatus == 'Delivered' ? false : true,
+                          "folderName": photovault.folderName ?? '',
+                          "bookingId":
+                              int.parse(photovault.folderName!.split('/')[1])
+                        });
+                      }),
+                );
+              });
         }
       });
 
@@ -442,24 +447,7 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
           ),
           color: Colors.green.withOpacity(0.8),
           onPressed: isUploading == true
-              ? () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: const Text(
-                        'Cannot deliver the photoshoot while photos are uploading. Please try again after the upload is complete.',
-                      ),
-                      behavior: SnackBarBehavior.floating,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      margin: EdgeInsets.only(
-                        bottom: MediaQuery.of(context).size.height - 100,
-                        right: 20,
-                        left: 20,
-                      ),
-                    ),
-                  );
-                }
+              ? () {}
               : () {
                   EasyLoading.show(status: 'Please wait...');
                   Provider.of<PhotoVaultP>(context, listen: false)

@@ -124,7 +124,8 @@ class _BookMarkedUserScreenState extends State<BookMarkedUserScreen> {
                                   isBookmarked: true,
                                   minPrice: 'QAR111',
                                   bookingItems: [],
-                                  rating: 4,
+                                  rating: double.parse(
+                                      snapshot.data![index].rating ?? "0.0"),
                                   photographer: Photographer(
                                     id: snapshot
                                         .data![index].bookmarkedUser!.id,

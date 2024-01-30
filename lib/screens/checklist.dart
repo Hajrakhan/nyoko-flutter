@@ -155,7 +155,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
                       GestureDetector(
                         onTap: () async {
-                          GoRouter.of(context)
+                          await GoRouter.of(context)
                               .push('/${ProfileScreen.routeName}');
 
                           setState(() {});
@@ -195,7 +195,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
                       GestureDetector(
                         onTap: () async {
-                          GoRouter.of(context)
+                          await GoRouter.of(context)
                               .push('/${ProfileScreen.routeName}');
 
                           setState(() {});
@@ -238,7 +238,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
                       GestureDetector(
                         onTap: () async {
-                          GoRouter.of(context)
+                          await GoRouter.of(context)
                               .push('/${CreatePkgWidget.routeName}');
 
                           setState(() {});
