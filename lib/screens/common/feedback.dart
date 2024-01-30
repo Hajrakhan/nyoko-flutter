@@ -172,38 +172,28 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                 if (value == 201)
                                                   {
                                                     EasyLoading.dismiss(),
-                                                    Navigator.pushReplacement(
-                                                        context,
-                                                        MaterialPageRoute(
-                                                            builder: (context) =>
-                                                                MessageScreen(
-                                                                  args: ScreenArguments(
-                                                                      message2: null,
-                                                                      title: 'Thank you',
-                                                                      message: 'Your message has been sent successfully our team will review it and get back to you as soon as possible',
-                                                                      button: 'Back',
-                                                                      onPressed: () {
-                                                                        Navigator.pop(
-                                                                            context);
-                                                                      }),
-                                                                )))
+                                                    GoRouter.of(context).push(
+                                                      '/${MessageScreen.routeName}',
+                                                      extra: ScreenArguments(
+                                                          message2: null,
+                                                          title: 'Thank you',
+                                                          message:
+                                                              'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+                                                          button: 'Back',
+                                                          onPressed: () {
+                                                            GoRouter.of(context)
+                                                                .pop();
+                                                          }),
+                                                    )
                                                   }
                                                 else
                                                   {
                                                     EasyLoading.dismiss(),
-                                                    ScaffoldMessenger.of(
-                                                            context)
-                                                        .showSnackBar(
-                                                      const SnackBar(
-                                                        backgroundColor: ColorConsts
-                                                            .kHeadingsAndLogosColor,
-                                                        content: Text(
-                                                            'Something went wrong',
-                                                            style: TextStyle(
-                                                                color: Colors
-                                                                    .black)),
-                                                      ),
-                                                    )
+                                                    setState(() {
+                                                      isError = true;
+                                                      error =
+                                                          'Something went wrong';
+                                                    })
                                                   }
                                               });
                                     }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/Shimmer/package_card.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -6,6 +7,7 @@ import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/packages/view.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/createpackagebtn.dart';
 import 'package:nyoko/widgets/photoshoots/package.dart';
 import 'package:nyoko/widgets/topbar.dart';
@@ -58,27 +60,26 @@ class _PackagesScreenState extends State<PackagesScreen> {
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.only(
-            top: AlignmentConstants.topPadding,
+            top: 30,
             left: AlignmentConstants.horizontalPadding,
             right: AlignmentConstants.horizontalPadding),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                //back button
                 IconButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  icon: const Icon(
-                    Icons.arrow_back_ios,
-                    color: ColorConsts.kHeadingsAndLogosColor,
-                  ),
-                ),
+                    icon: const Icon(Icons.arrow_back_ios),
+                    iconSize: 20,
+                    color: const Color.fromRGBO(213, 211, 212, 1),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    }),
                 TopBar(title: 'Packages'),
               ],
+            ),
+            const SizedBox(
+              height: 20,
             ),
             Expanded(
               flex: 9,
@@ -122,9 +123,8 @@ class _PackagesScreenState extends State<PackagesScreen> {
                             return Container();
                           } else if (value.packages.length < 4) {
                             return createpkgButton(context, () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const CreatePkgWidget(),
-                                  withNavBar: false);
+                              GoRouter.of(context)
+                                  .push('/${CreatePkgWidget.routeName}');
                             });
                           }
                         }
@@ -181,12 +181,9 @@ class _PackagesScreenState extends State<PackagesScreen> {
                                 category:
                                     '${value.packages[index - 1].catagory?.name}',
                                 onPressed: () {
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                      context,
-                                      screen: ViewPackage(
-                                        package: value.packages[index - 1],
-                                      ),
-                                      withNavBar: true);
+                                  GoRouter.of(context).push(
+                                      '/${ViewPackage.routeName}',
+                                      extra: value.packages[index - 1]);
                                 },
                               );
                       },

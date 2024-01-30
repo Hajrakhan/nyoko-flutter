@@ -76,7 +76,6 @@ class SearchData {
           isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-
         List<SearchedUserModel> searched = [];
         for (var i = 0; i < data.length; i++) {
           searched.add(SearchedUserModel.fromMap(data[i]));

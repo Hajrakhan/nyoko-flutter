@@ -126,12 +126,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         ),
                         trailing: IconButton(
                           onPressed: () {
-                            PersistentNavBarNavigator.pushNewScreen(
-                              context,
-                              screen: PhotographerProfile(
-                                id: suggestion.id ?? 0,
-                              ),
-                            );
+                            Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) =>
+                                    PhotographerProfile(id: suggestion.id!)));
                           },
                           icon: const Icon(
                             Icons.arrow_forward_ios,
@@ -165,12 +162,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     );
                   },
                   onSuggestionSelected: (suggestion) {
-                    PersistentNavBarNavigator.pushNewScreen(
-                      context,
-                      screen: PhotographerProfile(
-                        id: suggestion.id ?? 0,
-                      ),
-                    );
+                    GoRouter.of(context)
+                        .push('/photographer-profile/${suggestion.id!}');
                   },
                 ),
               ],

@@ -81,7 +81,7 @@ class BottomBar extends StatelessWidget {
                 ? ColorConsts.kHighlightColor
                 : ColorConsts.kHeadingsAndLogosColor,
           ),
-          label: 'Bookings',
+          label: 'Bookings2332',
           tooltip: 'Photoshoots',
         ),
         BottomNavigationBarItem(
@@ -220,8 +220,8 @@ class AuthBottomBar extends StatelessWidget {
                 ? ColorConsts.kHighlightColor
                 : ColorConsts.kHeadingsAndLogosColor,
           ),
-          label: 'Bookings',
-          tooltip: 'Bookings',
+          label: 'Bookings2323',
+          tooltip: 'Bookings3223',
         ),
         BottomNavigationBarItem(
           backgroundColor: currentIndex == 3

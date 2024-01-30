@@ -1,12 +1,14 @@
 import 'package:badges/badges.dart' as badges;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/request_card_styles.dart';
 import 'package:nyoko/models/bookings.dart';
-import 'package:nyoko/screens/photoshootDetails.dart';
+import 'package:nyoko/providers/bookings.dart';
+import 'package:provider/provider.dart';
 import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -332,17 +334,14 @@ class _RequestCardState extends State<RequestCard> {
                         borderRadius: BorderRadius.circular(
                             AlignmentConstants.borderRadius)),
                   ),
-                  onPressed: () {
-                    // move to photovault
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => PhotoshootDetailsScreen(
-                          bookingId: (widget.key as ValueKey).value,
-                          booking: widget.booking,
-                        ),
-                      ),
+                  onPressed: () async {
+                    Provider.of<BookingP>(context, listen: false)
+                        .selectedBooking = widget.booking;
+                    await GoRouter.of(context).push(
+                      '/photoshoot-details/${(widget.key as ValueKey).value}',
                     );
+                    Provider.of<BookingP>(context, listen: false)
+                        .getBookingsBe();
                   },
                   child: Padding(
                     padding:

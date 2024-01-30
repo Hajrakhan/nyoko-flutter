@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/Shimmer/booking_card.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -194,13 +195,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           return GestureDetector(
                             onTap: () async {
                               if (snapshot.data == 100) {
-                                PersistentNavBarNavigator.pushNewScreen(context,
-                                    screen: ProfileScreen(), withNavBar: true);
+                                await GoRouter.of(context)
+                                    .push('/${ProfileScreen.routeName}');
                               } else {
-                                await PersistentNavBarNavigator.pushNewScreen(
-                                    context,
-                                    screen: const ChecklistScreen(),
-                                    withNavBar: true);
+                                await GoRouter.of(context)
+                                    .push('/${ChecklistScreen.routeName}');
+
                                 setState(() {});
                               }
                             },
@@ -298,9 +298,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         if (snapshot.hasData) {
                           return GestureDetector(
                             onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const LeaderBoardScreen(),
-                                  withNavBar: true);
+                              GoRouter.of(context)
+                                  .push('/${LeaderBoardScreen.routeName}');
                             },
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -381,8 +380,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     builder: (context, PackageProvider packages, child) {
                   return GestureDetector(
                     onTap: () {
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: const PackagesScreen(), withNavBar: true);
+                      GoRouter.of(context).push('/${PackagesScreen.routeName}');
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,

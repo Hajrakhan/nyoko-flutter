@@ -329,6 +329,7 @@ class _EditProfileState extends State<EditProfile> {
                             height: 46,
                             child: ElevatedButton(
                               onPressed: () {
+                                EasyLoading.show(status: 'Updating');
                                 ProfileModel profileModel = ProfileModel(
                                   firstName: firstName.text,
                                   lastName: lastName.text,
@@ -346,6 +347,7 @@ class _EditProfileState extends State<EditProfile> {
                                   Provider.of<ProfileP>(context, listen: false)
                                       .updateProfile(profileModel)
                                       .then((value) => {
+                                            EasyLoading.dismiss(),
                                             if (value == 200)
                                               {
                                                 //alert
@@ -355,7 +357,20 @@ class _EditProfileState extends State<EditProfile> {
                                                       'Profile Updated Successfully';
                                                 })
                                               }
+                                            else
+                                              {
+                                                setState(() {
+                                                  isError = true;
+                                                  error =
+                                                      "something went wrong";
+                                                })
+                                              }
                                           });
+                                } else {
+                                  setState(() {
+                                    isError = true;
+                                    error = "something wnt wrong";
+                                  });
                                 }
                               },
                               style: ElevatedButton.styleFrom(

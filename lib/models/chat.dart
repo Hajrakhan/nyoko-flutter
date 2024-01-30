@@ -1,31 +1,57 @@
 import 'dart:convert';
 
+List<ChatModel> chatMessageModelFromJson(String str) =>
+    List<ChatModel>.from(json.decode(str).map((x) => ChatModel.fromJson(x)));
+
+String chatMessageModelToJson(List<ChatModel> data) =>
+    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class ChatModel {
+  Chat? chat;
+  Message? message;
+
   ChatModel({
     this.chat,
     this.message,
   });
 
-  Chat? chat;
-  Message? message;
-
-  factory ChatModel.fromJson(String str) => ChatModel.fromMap(json.decode(str));
-
-  String toJson() => json.encode(toMap());
-
-  factory ChatModel.fromMap(Map<String, dynamic> json) => ChatModel(
-        chat: json["chat"] == null ? null : Chat.fromMap(json["chat"]),
+  factory ChatModel.fromJson(Map<String, dynamic> json) => ChatModel(
+        chat: json["chat"] == null ? null : Chat.fromJson(json["chat"]),
         message: json["last_message"] == null
             ? null
-            : Message.fromMap(json["last_message"]),
+            : Message.fromJson(json["last_message"]),
       );
 
-  Map<String, dynamic> toMap() => {
-        "chat": chat?.toMap(),
-        "last_message": message?.toMap(),
+  Map<String, dynamic> toJson() => {
+        "chat": chat?.toJson(),
+        "last_message": message?.toJson(),
       };
 }
+// class ChatModel {
+//   ChatModel({
+//     this.chat,
+//     this.message,
+//   });
+
+//   Chat? chat;
+//   Message? message;
+
+//   factory ChatModel.fromJson(String str) => ChatModel.fromMap(json.decode(str));
+
+//   String toJson() => json.encode(toMap());
+
+//   factory ChatModel.fromMap(Map<String, dynamic> json) => ChatModel(
+//         chat: json["chat"] == null ? null : Chat.fromMap(json["chat"]),
+//         message: json["last_message"] == null
+//             ? null
+//             : Message.fromMap(json["last_message"]),
+//       );
+
+//   Map<String, dynamic> toMap() => {
+//         "chat": chat?.toMap(),
+//         "last_message": message?.toMap(),
+//       };
+// }
 
 class Chat {
   Chat({
@@ -44,11 +70,11 @@ class Chat {
   DateTime? created;
   DateTime? updated;
 
-  factory Chat.fromJson(String str) => Chat.fromMap(json.decode(str));
+  // factory Chat.fromJs,on(String str) => Chat.fromMap(json.decode(str));
 
   String toJson() => json.encode(toMap());
 
-  factory Chat.fromMap(Map<String, dynamic> json) => Chat(
+  factory Chat.fromJson(Map<String, dynamic> json) => Chat(
         id: json["id"],
         userId: json["user_id"] == null ? null : ErId.fromMap(json["user_id"]),
         photographerId: json["photographer_id"] == null
@@ -156,11 +182,9 @@ class Message {
   DateTime? created;
   DateTime? updated;
 
-  factory Message.fromJson(String str) => Message.fromMap(json.decode(str));
-
   String toJson() => json.encode(toMap());
 
-  factory Message.fromMap(Map<String, dynamic> json) => Message(
+  factory Message.fromJson(Map<String, dynamic> json) => Message(
         id: json["id"],
         chatId: json["chat_id"],
         userId: json["user_id"] == null ? null : ErId.fromMap(json["user_id"]),

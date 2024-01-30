@@ -96,9 +96,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 Provider.of<ProfileP>(context, listen: false)
                                     .ableToRequest;
                             if (ableToRequest) {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const OnboardasPhotographer(),
-                                  withNavBar: true);
+                              GoRouter.of(context)
+                                  .push('/${OnboardasPhotographer.routeName}');
                             } else {
                               Provider.of<ProfileP>(context, listen: false)
                                   .switchProfile();
@@ -160,13 +159,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: ColorConsts.kBodyTextColor,
                             ),
                             onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(
-                                context,
-                                screen: ProfileScreen(),
-                                withNavBar: true,
-                                pageTransitionAnimation:
-                                    PageTransitionAnimation.cupertino,
-                              );
+                              GoRouter.of(context)
+                                  .push('/${ProfileScreen.routeName}');
                             },
                           )
                         : settingTile(
@@ -176,9 +170,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: ColorConsts.kBodyTextColor,
                             ),
                             onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const LoginScreen(),
-                                  withNavBar: true);
+                              GoRouter.of(context)
+                                  .push('/${LoginScreen.routeName}');
                             },
                           ),
                     //divider
@@ -192,9 +185,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             icon: const Icon(Icons.settings_outlined,
                                 color: ColorConsts.kBodyTextColor),
                             onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const AccountScreen(),
-                                  withNavBar: true);
+                              GoRouter.of(context)
+                                  .push('/${AccountScreen.routeName}');
                             },
                           )
                         : settingTile(
@@ -204,9 +196,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: ColorConsts.kBodyTextColor,
                             ),
                             onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const SignUpScreen(),
-                                  withNavBar: true);
+                              GoRouter.of(context)
+                                  .push('/${SignUpScreen.routeName}');
                             },
                           ),
 
@@ -223,9 +214,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: ColorConsts.kBodyTextColor,
                             ),
                             onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const BookMarkedUserScreen(),
-                                  withNavBar: true);
+                              GoRouter.of(context)
+                                  .push('/${BookMarkedUserScreen.routeName}');
                             },
                           )
                         : const SizedBox(),
@@ -236,15 +226,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         thickness: 0.5,
                       ),
 
-                    // settingTile(
-                    //   title: 'Calender',
-                    //   icon: const Icon(Icons.feedback_outlined,
-                    //       color: ColorConsts.kBodyTextColor),
-                    //   onTap: () {
-                    //     PersistentNavBarNavigator.pushNewScreen(context,
-                    //         screen: const CalenderScreen(), withNavBar: true);
-                    //   },
-                    // ),
                     if (widget.isLogedIn! && widget.isPhotographer!)
                       settingTile(
                         title: 'Packages',
@@ -256,8 +237,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                         ),
                         onTap: () {
-                          PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: const PackagesScreen(), withNavBar: true);
+                          GoRouter.of(context)
+                              .push('/${PackagesScreen.routeName}');
                         },
                       ),
                     if (widget.isLogedIn! && widget.isPhotographer!)
@@ -270,8 +251,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: const Icon(Icons.feedback_outlined,
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
-                        PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: const FeedBackScreen(), withNavBar: true);
+                        GoRouter.of(context)
+                            .push('/${FeedBackScreen.routeName}');
                       },
                     ),
                     const Divider(
@@ -283,8 +264,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: const Icon(Icons.phone_outlined,
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
-                        PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: ContactUs(), withNavBar: true);
+                        GoRouter.of(context).push('/${ContactUs.routeName}');
                       },
                     ),
                     const Divider(
@@ -296,8 +276,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: const Icon(Icons.share_outlined,
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
-                        PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: const InviteScreen(), withNavBar: true);
+                        GoRouter.of(context).push('/${InviteScreen.routeName}');
                       },
                     ),
                     const Divider(
@@ -315,8 +294,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   .logout()
                                   .then(
                                     (value) => {
-                                      RestartWidget.restartApp(context),
-                                      GoRouter.of(context).push('/'),
+                                      GoRouter.of(context).go('/splash'),
                                     },
                                   );
                             },

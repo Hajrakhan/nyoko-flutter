@@ -12,7 +12,7 @@ import 'package:shimmer/shimmer.dart';
 
 // ignore: must_be_immutable
 class SearcedScreen extends StatefulWidget {
-  static const routeName = 'searched';
+  static const routeName = 'searched/:searched';
   String? search;
   SearcedScreen(this.search, {super.key});
 
@@ -31,7 +31,6 @@ class _SearcedScreenState extends State<SearcedScreen> {
   DateTime? end = DateTime.now().add(const Duration(hours: 1));
   OverlayEntry? _overlayEntry;
   GlobalKey globalKey = GlobalKey();
-  bool listview = false;
   //date related variables
 
   @override
@@ -147,30 +146,6 @@ class _SearcedScreenState extends State<SearcedScreen> {
                         }
                       },
                     ),
-                    Row(
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              listview = !listview;
-                            });
-                          },
-                          child: Container(
-                            margin: const EdgeInsets.only(right: 10),
-                            height: 40,
-                            width: 40,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: ColorConsts.kCardsColor,
-                            ),
-                            child: Icon(
-                              listview ? Icons.grid_view_rounded : Icons.list,
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                            ),
-                          ),
-                        ),
-                      ],
-                    )
                   ],
                 ),
                 const SizedBox(
@@ -228,14 +203,6 @@ class _SearcedScreenState extends State<SearcedScreen> {
                               physics: const NeverScrollableScrollPhysics(),
                               itemCount: searchP.inyourAO.length,
                               itemBuilder: (context, index) {
-                                if (listview) {
-                                  return SearchedUserHorizontal(
-                                    searched: searchP.inyourAO[index],
-                                    selectedsDate: start!,
-                                    selectedeDate: end!,
-                                    location: widget.search,
-                                  );
-                                }
                                 return SearchedUser(
                                   searched: searchP.inyourAO[index],
                                   selectedsDate: start!,
@@ -251,14 +218,6 @@ class _SearcedScreenState extends State<SearcedScreen> {
                           physics: const NeverScrollableScrollPhysics(),
                           itemCount: searchP.searched.length,
                           itemBuilder: (context, index) {
-                            if (listview) {
-                              return SearchedUserHorizontal(
-                                searched: searchP.searched[index],
-                                selectedsDate: start!,
-                                selectedeDate: end!,
-                                location: widget.search,
-                              );
-                            }
                             return SearchedUser(
                               searched: searchP.searched[index],
                               selectedsDate: start!,

@@ -136,7 +136,7 @@ class _ResetPassScreenState extends State<ResetPassScreen> {
                           validator: (value) {
                             if (value!.isEmpty) {
                               codeController.text =
-                                  'Please enter code from email';
+                                  'Please add code from email';
                             }
                             return null;
                           },
@@ -152,7 +152,7 @@ class _ResetPassScreenState extends State<ResetPassScreen> {
                           validator: (value) {
                             if (value!.isEmpty) {
                               codeController.text =
-                                  'Please enter code from email';
+                                  'Please add code from email';
                             }
                             return null;
                           },

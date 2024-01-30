@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -9,6 +10,7 @@ import 'package:nyoko/screens/account/change_password.dart';
 import 'package:nyoko/screens/account/change_username.dart';
 import 'package:nyoko/screens/account/delete_account.dart';
 import 'package:nyoko/screens/account/revenue.dart';
+import 'package:nyoko/screens/common/invite.dart';
 import 'package:nyoko/screens/settings/widgets/settingTile.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -58,8 +60,7 @@ class AccountScreen extends StatelessWidget {
                       color: ColorConsts.kBodyTextColor,
                     ),
                     onTap: () {
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: const RevenueScreen(), withNavBar: true);
+                      GoRouter.of(context).push('/${RevenueScreen.routeName}');
                     }),
               if (isPhotographer)
                 const Divider(
@@ -73,8 +74,7 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: const ChangeEmail(), withNavBar: true);
+                    GoRouter.of(context).push('/${ChangeEmail.routeName}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -88,8 +88,7 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: const ChangePassword(), withNavBar: true);
+                    GoRouter.of(context).push('/${ChangePassword.routeName}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -102,8 +101,7 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: const ChangeUsername(), withNavBar: true);
+                    GoRouter.of(context).push('/${ChangeUsername.routeName}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -116,23 +114,12 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: const ChangeCurrency(), withNavBar: true);
+                    GoRouter.of(context).push('/${ChangeCurrency.routeName}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
-              // settingTile(
-              //     title: 'Deactivate Account',
-              //     icon: const Icon(
-              //       Icons.delete_outline,
-              //       color: ColorConsts.kBodyTextColor,
-              //     ),
-              //     onTap: () {
-              //       PersistentNavBarNavigator.pushNewScreen(context,
-              //           screen: const DeleteAccount(), withNavBar: true);
-              //     }),
               const Divider(
                 color: ColorConsts.kCardsColor,
                 thickness: 0.3,

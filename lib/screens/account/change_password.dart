@@ -141,6 +141,8 @@ class _ChangePasswordState extends State<ChangePassword> {
                                             reNewPassword:
                                                 _confirmPasswordController
                                                     .text);
+                                    FocusScope.of(context).unfocus();
+
                                     EasyLoading.show(
                                         status: 'Changing Password...');
                                     Provider.of<ProfileP>(context,

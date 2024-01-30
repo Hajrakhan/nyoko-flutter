@@ -2,24 +2,20 @@ import 'dart:convert';
 
 import 'package:nyoko/models/user.dart';
 
+List<BookmarkedUserModel> bookmarkedModelFromJson(String str) =>
+    List<BookmarkedUserModel>.from(
+        json.decode(str).map((x) => BookmarkedUserModel.fromJson(x)));
+
 class BookmarkedUserModel {
-  BookmarkedUserModel({
-    required this.bookmarkedUser,
-  });
+  BookmarkedUserModel({required this.bookmarkedUser, required this.rating});
 
-  final UserModel bookmarkedUser;
+  final UserModel? bookmarkedUser;
+  String? rating;
 
-  factory BookmarkedUserModel.fromJson(String str) =>
-      BookmarkedUserModel.fromMap(json.decode(str));
-
-  String toJson() => json.encode(toMap());
-
-  factory BookmarkedUserModel.fromMap(Map<String, dynamic> json) =>
+  factory BookmarkedUserModel.fromJson(Map<String, dynamic> json) =>
       BookmarkedUserModel(
-        bookmarkedUser: UserModel.fromMap(json),
-      );
-
-  Map<String, dynamic> toMap() => {
-        "bookmarked_user": bookmarkedUser,
-      };
+          bookmarkedUser: json["bookmarked_user"] == null
+              ? null
+              : UserModel.fromMap(json["bookmarked_user"]),
+          rating: json["rating"]);
 }

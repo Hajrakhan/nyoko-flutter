@@ -4,22 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/providers/announcementp.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/chat/messaging.dart';
 import 'package:nyoko/screens/chat/widgets/annoumcement_card.dart';
-import 'package:nyoko/screens/chat/widgets/chattile.dart';
+import 'package:nyoko/screens/chat/widgets/chatTab.dart';
+import 'package:nyoko/screens/chat/widgets/reusedWidgets.dart';
 import 'package:nyoko/screens/notification.dart';
 import 'package:nyoko/widgets/topbar.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:shimmer/shimmer.dart';
 
 class NotificationsScreen extends StatelessWidget {
   static const routeName = 'notifications';
@@ -35,10 +32,10 @@ class NotificationsScreen extends StatelessWidget {
     final RefreshController chatRefreshController = RefreshController();
     final RefreshController notificationRefreshController =
         RefreshController(initialRefresh: true);
-    Provider.of<ChatProvider>(context, listen: false).getChats();
-    final RefreshController announcementRefreshController =
-        RefreshController(initialRefresh: true);
-
+    // Provider.of<ChatProvider>(context, listen: false).getChats(10, 0);
+    final RefreshController announcementRefreshController = RefreshController();
+    Provider.of<NotificationProvider>(context, listen: false)
+        .getNotifications();
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
 
@@ -117,154 +114,15 @@ class NotificationsScreen extends StatelessWidget {
                 onChange: (index) {
                   if (index == 0) {
                     Provider.of<ChatProvider>(context, listen: false)
-                        .getChats();
+                        .getPaginatedChats();
                   }
                 },
                 tabBarProperties: tabBarProperties,
                 views: [
                   //a simple message screen
-                  Container(
-                    alignment: Alignment.topCenter,
-                    child: Consumer<ChatProvider>(
-                      // ignore: curly_braces_in_flow_control_structures
-                      builder: (context, ChatProvider chat, child) {
-                        if (chat.chatIsLoading) {
-                          return Shimmer.fromColors(
-                            baseColor: Colors.grey[300]!,
-                            highlightColor: Colors.grey[100]!,
-                            child: ListView.builder(
-                              itemCount: 5,
-                              padding: EdgeInsets.zero,
-                              itemBuilder: (context, index) {
-                                return Container(
-                                  margin: const EdgeInsets.symmetric(
-                                      vertical:
-                                          AlignmentConstants.spaceBetweenCards),
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                    color: ColorConsts.kInputFieldColor,
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        width: 50,
-                                        height: 50,
-                                        decoration: BoxDecoration(
-                                          color: ColorConsts
-                                              .kHeadingsAndLogosColor,
-                                          borderRadius: BorderRadius.circular(
-                                              AlignmentConstants.borderRadius),
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        width: 10,
-                                      ),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Container(
-                                              width: double.infinity,
-                                              height: 10,
-                                              color: ColorConsts
-                                                  .kHeadingsAndLogosColor,
-                                            ),
-                                            const SizedBox(
-                                              height: 10,
-                                            ),
-                                            Container(
-                                              width: double.infinity,
-                                              height: 10,
-                                              color: ColorConsts
-                                                  .kHeadingsAndLogosColor,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              },
-                            ),
-                          );
-                        }
-
-                        if (chat.chats.isEmpty) {
-                          return nothingFound('No Messages yet');
-                        }
-                        if (chat.chats.isNotEmpty) {
-                          return SmartRefresher(
-                            controller: chatRefreshController,
-                            onRefresh: () async {
-                              await Provider.of<ChatProvider>(context,
-                                      listen: false)
-                                  .getChats();
-                              chatRefreshController.refreshCompleted();
-                            },
-                            child: ListView.builder(
-                              itemCount: chat.chats.length,
-                              padding: EdgeInsets.zero,
-                              itemBuilder: (context, index) {
-                                return chatTile(
-                                  image: isPhotographer
-                                      ? '${chat.chats[index].chat?.userId?.profilePhoto}'
-                                      : '${chat.chats[index].chat?.photographerId?.profilePhoto}',
-                                  title: isPhotographer
-                                      ? '${chat.chats[index].chat?.userId?.firstName} ${chat.chats[index].chat?.userId?.lastName}'
-                                      : '${chat.chats[index].chat?.photographerId?.firstName} ${chat.chats[index].chat?.photographerId?.lastName}',
-                                  time: timeAgo(
-                                      chat.chats[index].message?.created),
-                                  subtitle:
-                                      chat.chats[index].message?.message ?? '',
-                                  isSeen: isPhotographer
-                                      ? (chat.chats[index].message?.seen ==
-                                                  false &&
-                                              chat.chats[index].message?.userId!
-                                                      .id !=
-                                                  chat.chats[index].chat
-                                                      ?.photographerId!.id)
-                                          ? false
-                                          : true
-                                      : (chat.chats[index].message?.seen ==
-                                                  false &&
-                                              chat.chats[index].message?.userId!
-                                                      .id !=
-                                                  chat.chats[index].chat
-                                                      ?.userId!.id)
-                                          ? false
-                                          : true,
-                                  onTap: () {
-                                    PersistentNavBarNavigator.pushNewScreen(
-                                      context,
-                                      screen: MessagingScreen(
-                                        chatId: chat.chats[index].chat!.id,
-                                        id: isPhotographer
-                                            ? chat.chats[index].chat!.userId!.id
-                                            : chat.chats[index].chat!
-                                                .photographerId!.id,
-                                        name: isPhotographer
-                                            ? '${chat.chats[index].chat!.userId!.firstName} ${chat.chats[index].chat!.userId!.lastName}'
-                                            : '${chat.chats[index].chat!.photographerId!.firstName} ${chat.chats[index].chat!.photographerId!.lastName}',
-                                        avatar: isPhotographer
-                                            ? '${chat.chats[index].chat!.userId!.profilePhoto}'
-                                            : '${chat.chats[index].chat!.photographerId!.profilePhoto}',
-                                      ),
-                                      withNavBar: false,
-                                    );
-                                  },
-                                );
-                              },
-                            ),
-                          );
-                        }
-                        return const SizedBox();
-                      },
-                    ),
-                  ),
-
+                  ChatShow(
+                      chatRefreshController: chatRefreshController,
+                      isPhotographer: isPhotographer),
                   //notification
                   Container(
                     alignment: Alignment.topCenter,
@@ -415,39 +273,6 @@ class NotificationsScreen extends StatelessWidget {
                 color: ColorConsts.kCancelButtonColor, width: 1),
           ),
           child: Text(title),
-        ),
-      );
-
-  Widget nothingFound(String message) => Container(
-        padding: const EdgeInsets.only(
-          top: 20,
-        ),
-        child: Container(
-          // padding: EdgeInsets.symmetric(horizontal: 22),
-          width: double.infinity,
-          height: 200,
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: ColorConsts.kCardsColor,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                message,
-                style: const TextStyle(
-                  color: ColorConsts.kBodyTextColor,
-                  fontFamily: kFontFamily,
-                  fontSize: 16,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-            ],
-          ),
         ),
       );
 

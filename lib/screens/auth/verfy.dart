@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -27,7 +28,7 @@ class _VerifyAcoountScreenState extends State<VerifyAcoountScreen> {
       ),
       body: Column(
         children: [
-          Text('Please enter the OTP String sent to your email'),
+          Text('Please add the OTP String sent to your email'),
           SizedBox(
             height: 20,
           ),
@@ -43,7 +44,7 @@ class _VerifyAcoountScreenState extends State<VerifyAcoountScreen> {
                 keyboardType: TextInputType.text,
                 validator: (value) {
                   if (value!.isEmpty) {
-                    return 'Please enter OTP';
+                    return 'Please add OTP';
                   }
                   return null;
                 },
@@ -116,8 +117,8 @@ class _VerifyAcoountScreenState extends State<VerifyAcoountScreen> {
                             {}
                           else
                             {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: const LoginScreen(), withNavBar: true)
+                              GoRouter.of(context)
+                                  .push('/${LoginScreen.routeName}')
                             }
                         });
                   }))

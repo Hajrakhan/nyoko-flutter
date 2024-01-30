@@ -4,10 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -34,12 +36,15 @@ import 'package:nyoko/screens/account/payment.dart';
 import 'package:nyoko/screens/account/revenue.dart';
 import 'package:nyoko/screens/account/storage.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
+import 'package:nyoko/screens/auth/invitation.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/message.dart';
+import 'package:nyoko/screens/auth/otp.dart';
 import 'package:nyoko/screens/auth/reset_pass.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/becomeaph/becomePhotographer.dart';
 import 'package:nyoko/screens/becomeaph/onboarding.dart';
+import 'package:nyoko/screens/bookings/details.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/calander/calander.dart';
@@ -52,10 +57,15 @@ import 'package:nyoko/screens/common/invite.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/screens/explore.dart';
 import 'package:nyoko/screens/homescreen.dart';
+import 'package:nyoko/screens/leaderboard/leaderboard.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/create.dart';
-import 'package:nyoko/screens/photoshootDetails.dart';
+import 'package:nyoko/screens/packages/edit.dart';
+import 'package:nyoko/screens/packages/view.dart';
+import 'package:nyoko/screens/photoshootDetail/shootDetail.dart';
 import 'package:nyoko/screens/photoshoots.dart';
+import 'package:nyoko/screens/photovault/upload.dart';
+import 'package:nyoko/screens/photovault/viewPhotos.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
@@ -159,14 +169,25 @@ class _MyAppState extends State<MyApp> {
               ),
             ),
             GoRoute(
-              path: SplashScreen.routeName,
-              builder: (context, __) => const SplashScreen(),
+              path: UploadManagerScreen.routeName,
+              builder: (_, __) {
+                Map map = __.extra as Map;
+                return UploadManagerScreen(
+                    showUploadButton: map['showUploadButton'],
+                    folderName: map['folderName'] ?? '',
+                    bookingId: map['bookingId']);
+              },
             ),
+
             GoRoute(
               path: MessageScreen.routeName,
               builder: (context, __) => MessageScreen(
                 args: __.extra as ScreenArguments,
               ),
+            ),
+            GoRoute(
+              path: 'splash',
+              builder: (context, __) => SplashScreen(),
             ),
             GoRoute(
                 path: HomeScreen.routeName,
@@ -175,14 +196,37 @@ class _MyAppState extends State<MyApp> {
                 path: LoginScreen.routeName,
                 builder: (_, __) => const LoginScreen()),
             GoRoute(
+                path: ViewPhotosScreen.routeName,
+                builder: (_, __) => const ViewPhotosScreen()),
+
+            GoRoute(
+                path: OtpVerificationScreen.routeName,
+                builder: (_, __) => const OtpVerificationScreen()),
+            GoRoute(
+                path: SignupInvitationCodeScreen.routeName,
+                builder: (_, __) => const SignupInvitationCodeScreen()),
+
+            GoRoute(
                 path: MessagingScreen.routeName,
                 builder: (_, __) {
+                  int? id;
+                  int? chatId;
+                  String? name;
+                  String? avatar;
+
                   if (__.pathParameters['id'] != null) {
+                    id = int.parse(__.pathParameters['id']!);
+                    chatId = int.parse(__.pathParameters['chatId']!);
+                    if (__.extra != null) {
+                      Map map = __.extra as Map;
+                      name = map["name"];
+                      avatar = map["avatar"];
+                    }
                     return MessagingScreen(
-                      id: int.parse(__.pathParameters['id']!),
-                      chatId: int.parse(__.pathParameters['chatId']!),
-                      name: null,
-                      avatar: null,
+                      id: id,
+                      chatId: chatId,
+                      name: name,
+                      avatar: avatar,
                     );
                   } else {
                     return const NotificationsScreen();
@@ -204,11 +248,7 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: ForgotPassScreen.routeName,
                 builder: (_, __) {
-                  return ForgotPassScreen(
-                    onPressed: () {
-                      GoRouter.of(_).replace('/bottombarnew/${0}');
-                    },
-                  );
+                  return ForgotPassScreen();
                 }),
             // ignore: equal_keys_in_map
             GoRoute(
@@ -284,9 +324,56 @@ class _MyAppState extends State<MyApp> {
                 path: DeleteAccount.routeName,
                 builder: (_, __) => const DeleteAccount()),
             GoRoute(
+                path: ViewPackage.routeName,
+                builder: (_, __) => ViewPackage(
+                      package: __.extra as PackageModel,
+                    )),
+            GoRoute(
+                path: SearcedScreen.routeName,
+                builder: (_, __) =>
+                    SearcedScreen(__.pathParameters['searched'])),
+            GoRoute(
+                path: BookingDetailScreen.routeName,
+                builder: (_, __) {
+                  Map map = __.extra as Map<String, dynamic>;
+                  return BookingDetailScreen(
+                      photographerFUllProfile: map['photographerFUllProfile']);
+                }),
+            GoRoute(
                 path: PhotographerProfile.routeName,
-                builder: (context, __) => PhotographerProfile(
-                    id: ModalRoute.of(context)!.settings.arguments as int)),
+                builder: (context, __) {
+                  if (__.pathParameters != null) {
+                    int id = int.parse(__.pathParameters['id']!);
+                    if (__.extra != null) {
+                      Map map = __.extra as Map;
+                      return PhotographerProfile(
+                        id: id,
+                        packagesonSearch: map['packagesonSearch'],
+                      );
+                    } else {
+                      return PhotographerProfile(
+                        id: id,
+                      );
+                    }
+                  } else {
+                    return PhotographerProfile(
+                        id: ModalRoute.of(context)!.settings.arguments as int);
+                  }
+                }),
+            GoRoute(
+                path: EditPkgWidget.routeName,
+                builder: (context, __) => EditPkgWidget(
+                      pkg: __.extra as PackageModel,
+                    )),
+            GoRoute(
+                path: ViewPictureScreen.routeName,
+                builder: (context, __) {
+                  Map map = __.extra as Map;
+                  return ViewPictureScreen(
+                    url: map["url"],
+                    fromFile: map["fromFile"],
+                  );
+                }),
             GoRoute(
                 path: SearcedScreen.routeName,
                 builder: (context, __) => SearcedScreen(
@@ -308,37 +395,31 @@ class _MyAppState extends State<MyApp> {
                       url: ModalRoute.of(context)!.settings.arguments as String,
                     )),
             GoRoute(
-                path: PhotoshootDetailsScreen.routeName,
+                path: ShootDetailScreen.routeName,
                 builder: (context, __) {
-                  if (__.pathParameters['id'] != null) {
-                    //same account same notifi
-                    //different account notifi
-                    //email k through
+                  Provider.of<BookingP>(context, listen: false)
+                      .selectedBooking = null;
 
-                    return PhotoshootDetailsScreen(
-                      booking: null,
-                      bookingId: int.parse(__.pathParameters['id']!),
-                      onPressed: __.extra == null
-                          ? () {
-                              GoRouter.of(context).push('/bottombarnew/${0}');
-                            }
-                          : () {
-                              context.pop();
-                            },
-                    );
-                  } else {
-                    return PhotoshootDetailsScreen(
-                      booking: null,
-                      bookingId:
-                          ModalRoute.of(context)!.settings.arguments as int,
-                    );
-                  }
+                  return ShootDetailScreen(
+                    bookingId: int.parse(__.pathParameters['id']!),
+                    onPressed: __.extra == null
+                        ? () {
+                            GoRouter.of(context).push('/bottombarnew/${0}');
+                          }
+                        : () {
+                            context.pop();
+                          },
+                  );
                 }),
             GoRoute(
                 path: BecomePhotographerScreen.routeName,
                 builder: (_, __) => BecomePhotographerScreen(
                     onPressed: () =>
                         GoRouter.of(_).push('/bottombarnew/${0}'))),
+
+            GoRoute(
+                path: LeaderBoardScreen.routeName,
+                builder: (_, __) => LeaderBoardScreen()),
             GoRoute(
                 path: ResetPassScreen.routeName,
                 builder: (context, __) => ResetPassScreen(
@@ -424,7 +505,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => LeaderboardProvider()),
         ChangeNotifierProvider(create: (_) => FileUploadProvider()),
       ],
-      child: MaterialApp.router(
+      child: GetMaterialApp.router(
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.dark,
         // key: navigatorKey,
@@ -553,7 +634,10 @@ class _MyAppState extends State<MyApp> {
               .copyWith(secondary: ColorConsts.kCardsColor)
               .copyWith(secondary: Colors.white),
         ),
-        routerConfig: routes,
+        // routerConfig: routes,
+        routeInformationParser: routes.routeInformationParser,
+        routerDelegate: routes.routerDelegate,
+        routeInformationProvider: routes.routeInformationProvider,
         builder: EasyLoading.init(
           builder: (context, child) => child!,
         ),

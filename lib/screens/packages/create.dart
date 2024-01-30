@@ -507,7 +507,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                     if (_formKey.currentState!.validate()) {
                                       if (_locationIds.isEmpty) {
                                         EasyLoading.showError(
-                                            'Please enter a location');
+                                            'Please add a location');
                                         return;
                                       }
                                       //if there is no cover image

@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/searchedUser.dart';
@@ -27,8 +28,6 @@ class SearchedUserHorizontal extends StatefulWidget {
 }
 
 class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
-  bool bookmarkLoading = false;
-
   @override
   Widget build(BuildContext context) {
     var reviews = Provider.of<ReviewsProvider>(context, listen: false)
@@ -41,9 +40,6 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
             MaterialPageRoute(
                 builder: (context) => PhotographerProfile(
                       id: widget.searched.photographer!.id ?? 0,
-                      location: widget.location,
-                      selectedsDate: widget.selectedsDate,
-                      selectedeDate: widget.selectedeDate,
                       // id of the photographer bookingitems
                       packagesonSearch: [
                         for (var i in widget.searched.bookingItems!) i.id ?? 0
@@ -104,22 +100,22 @@ class _SearchedUserHorizontalState extends State<SearchedUserHorizontal> {
                   left: 2,
                   child: InkWell(
                     onTap: () async {
-                      setState(() {
-                        bookmarkLoading = true;
-                      });
                       Provider.of<UserP>(context, listen: false)
                           .saveUserData(widget.searched.photographer!.id ?? 0)
                           .then((value) => {
-                                if (value == 200)
+                                if (value == 201)
                                   {
                                     setState(() {
-                                      bookmarkLoading = true;
+                                      widget.searched.isBookmarked = true;
+                                    })
+                                  }
+                                else if (value == 200)
+                                  {
+                                    setState(() {
+                                      widget.searched.isBookmarked = false;
                                     })
                                   }
                               });
-                      setState(() {
-                        bookmarkLoading = false;
-                      });
                     },
                     child: Container(
                       padding: const EdgeInsets.all(5),

@@ -3,12 +3,18 @@ import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
+import 'package:nyoko/providers/userP.dart';
+import 'package:provider/provider.dart';
 
 class SearchP with ChangeNotifier {
   bool _loading = false;
   List<SearchedUserModel> _searched = [];
+
   List<SearchedUserModel> _inyourAO = [];
   List<SearchedUserModel> get searched => _searched;
+  UserP userP = UserP();
+  List<int>? savedUsers;
+
   List<SearchedUserModel> get inyourAO => _inyourAO;
   bool get loading => _loading;
 
@@ -59,9 +65,13 @@ class SearchP with ChangeNotifier {
   Future<void> getInyourAO(String search,
       {String? cid, String? gender, String? minPrice, String? maxPrice}) async {
     _loading = true;
+    savedUsers = await userP.getSavedList();
     await SearchData()
         .searchUser(search, date: DateTime.now().toString())
-        .then((value) => {_loading = false, setInyourAO(value)});
+        .then((value) => {
+              setInyourAO(value),
+              _loading = false,
+            });
   }
 
   //get searched photographers bu username retern usermodel list

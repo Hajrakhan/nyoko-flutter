@@ -4,7 +4,7 @@ import 'package:nyoko/models/bookings.dart';
 
 class BookingP with ChangeNotifier {
   List<BookingModel> _bookings = [];
-  BookingModel? booking;
+  BookingModel? selectedBooking;
   bool isLoading = false;
 
   //pending bookings
@@ -65,20 +65,11 @@ class BookingP with ChangeNotifier {
   }
 
   void getPendingBookingsAndSet() async {
-    _pendingBookings = [];
     _pendingBookings = _bookings
         .where((element) =>
             pendingBookingStatus.contains(element.bookingStatus?.name))
         .toList();
-    // _pendingBookings.sort((a, b) {
-    //   if (a.bookingStatus!.name == "Pending") {
-    //     return -1; // a comes before b
-    //   } else if (b.bookingStatus!.name == "Pending") {
-    //     return 1; // b comes before a
-    //   } else {
-    //     return a.bookingStatus!.name.compareTo(b.bookingStatus!.name);
-    //   }
-    // });
+
     _pendingBookings.sort((a, b) => b.id!.compareTo(a.id!));
   }
 
@@ -200,7 +191,7 @@ class BookingP with ChangeNotifier {
 
   Future<void> getBookingByIdBe(id) async {
     await Bookings().getBookingById(id).then((value) => {
-          booking = value,
+          selectedBooking = value,
         });
 
     notifyListeners();
@@ -212,16 +203,13 @@ class BookingP with ChangeNotifier {
 
   Future<int> updateStatus(int bookingId, String status) async {
     var response = await Bookings().updateStatus(bookingId, status);
+
     if (response == 200) {
       _bookings
           .firstWhere((element) => element.id == bookingId)
           .bookingStatus!
           .name = status;
-      // for (var element in _bookings) {
-      //   if (element.id == bookingId) {
-      //     element.bookingStatus!.name = status;
-      //   }
-      // }
+
       getPendingBookingsAndSet();
       return response;
     }

@@ -1,30 +1,26 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/styles/package_view_style.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/packagesp.dart';
-import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages/edit.dart';
-import 'package:nyoko/widgets/topbar.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:scrollable_clean_calendar/utils/extensions.dart';
 
 import '../../Utils/consts/color_consts.dart';
 
 class ViewPackage extends StatefulWidget {
-  static const routeName = '/packages/view';
+  static const routeName = 'packages-view';
   //get package as argument
   final PackageModel package;
   const ViewPackage({super.key, required this.package});
@@ -172,12 +168,9 @@ class _ViewPackageState extends State<ViewPackage> {
                                           Navigator.pop(context),
                                         });
                                   } else if (value == 'edit') {
-                                    PersistentNavBarNavigator.pushNewScreen(
-                                        context,
-                                        screen: EditPkgWidget(
-                                          pkg: widget.package,
-                                        ),
-                                        withNavBar: true);
+                                    GoRouter.of(context).push(
+                                        '/${EditPkgWidget.routeName}',
+                                        extra: widget.package);
                                   }
                                 },
                                 itemBuilder: (BuildContext context) =>

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
@@ -55,8 +56,7 @@ Widget priceFeildPkg({
           child: Center(
             child: InkWell(
               onTap: () {
-                PersistentNavBarNavigator.pushNewScreen(context,
-                    screen: const ChangeCurrency(), withNavBar: true);
+                GoRouter.of(context).push('/${ChangeCurrency.routeName}');
               },
               child: Text(
                 currency,

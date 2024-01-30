@@ -12,10 +12,15 @@ import 'package:nyoko/widgets/photoshoots/request_card.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class PhotoshootScreen extends StatelessWidget {
+class PhotoshootScreen extends StatefulWidget {
   static const routeName = 'photoshoots';
   const PhotoshootScreen({super.key});
 
+  @override
+  State<PhotoshootScreen> createState() => _PhotoshootScreenState();
+}
+
+class _PhotoshootScreenState extends State<PhotoshootScreen> {
   @override
   Widget build(BuildContext context) {
     final tabWidth = [
@@ -29,6 +34,7 @@ class PhotoshootScreen extends StatelessWidget {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     Provider.of<BookingP>(context, listen: false).getBookingsBe();
+
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.only(

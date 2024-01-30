@@ -104,46 +104,37 @@ class _InviteScreenState extends State<InviteScreen> {
                                             if (value == 201)
                                               {
                                                 EasyLoading.dismiss(),
-                                                Navigator.of(context)
-                                                    .pushReplacement(
-                                                        MaterialPageRoute(
-                                                  builder:
-                                                      (BuildContext context) {
-                                                    return MessageScreen(
-                                                      args: ScreenArguments(
-                                                          message2: null,
-                                                          title:
-                                                              'Invitation sent',
-                                                          message:
-                                                              'Invitation sent successfully',
-                                                          button: 'Back',
-                                                          onPressed: () {
-                                                            Navigator.pop(
-                                                                context);
-                                                          }),
-                                                    );
-                                                  },
-                                                )),
+                                                GoRouter.of(context).push(
+                                                  '/${MessageScreen.routeName}',
+                                                  extra: ScreenArguments(
+                                                      message2: null,
+                                                      title: 'Invitation sent',
+                                                      message:
+                                                          'Invitation sent successfully.',
+                                                      button: 'Back',
+                                                      onPressed: () {
+                                                        GoRouter.of(context).push(
+                                                            '/bottombarnew/${4}');
+                                                      }),
+                                                )
                                               }
                                             else
                                               {
                                                 EasyLoading.dismiss(),
-                                                Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder:
-                                                            (context) =>
-                                                                MessageScreen(
-                                                                  args: ScreenArguments(
-                                                                      message2: null,
-                                                                      title: 'Invitation failed',
-                                                                      message: 'Invitation failed, please try again',
-                                                                      button: 'Try again',
-                                                                      onPressed: () {
-                                                                        context.go(
-                                                                            '/bottombarnew/${0}');
-                                                                      }),
-                                                                )))
+                                                GoRouter.of(context).push(
+                                                  '/${MessageScreen.routeName}',
+                                                  extra: ScreenArguments(
+                                                      message2: null,
+                                                      title:
+                                                          'Invitation failed',
+                                                      message:
+                                                          'Invitation failed, please try again',
+                                                      button: 'Try again',
+                                                      onPressed: () {
+                                                        context.go(
+                                                            '/bottombarnew/${4}');
+                                                      }),
+                                                )
                                               }
                                           });
                                 } else {

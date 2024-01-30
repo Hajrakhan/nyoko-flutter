@@ -5,7 +5,7 @@ import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
 
 class SplashScreen extends StatefulWidget {
-  static const String routeName = 'splash';
+  static const String routeName = '/';
 
   const SplashScreen({Key? key}) : super(key: key);
 

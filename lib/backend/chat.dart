@@ -6,27 +6,18 @@ import 'package:web_socket_channel/io.dart';
 
 class ChatController {
   late IOWebSocketChannel channel;
-  static Future<List<ChatModel>> getChats() async {
+  static Future<List<ChatModel>> getChats(pageKey, pageSize) async {
     try {
-      final response = await ApiWrapper.get('/chat/', isauthenticated: true);
+      final response;
+      if (pageKey == null) {
+        response = await ApiWrapper.get('/chat/', isauthenticated: true);
+      } else {
+        response = await ApiWrapper.get('/chat/${pageSize}/${pageKey}',
+            isauthenticated: true);
+      }
       if (response.statusCode == 200) {
-        List<ChatModel> returnData = [];
-
-        final data = jsonDecode(utf8.decode(response.bodyBytes));
-        for (var i = 0; i < data.length; i++) {
-          Chat chat = Chat.fromMap(data[i]['chat']);
-          //if last message is null
-          if (data[i]['last_message'] == null) {
-            final chatModel = ChatModel(chat: chat, message: null);
-            returnData.add(chatModel);
-            continue;
-          }
-          Message lastMessage = Message.fromMap(data[i]['last_message']);
-          final chatModel = ChatModel(chat: chat, message: lastMessage);
-          returnData.add(chatModel);
-        }
-
-        return returnData;
+        final data = chatMessageModelFromJson(response.body);
+        return data;
       } else {
         throw Exception('Failed to load chats');
       }
@@ -50,7 +41,7 @@ class ChatController {
           isauthenticated: true);
       if (response.statusCode == 200) {
         final data = jsonDecode(utf8.decode(response.bodyBytes));
-        Chat chat = Chat.fromMap(data);
+        Chat chat = Chat.fromJson(data);
         final chatModel = ChatModel(chat: chat);
         return chatModel;
       } else {
@@ -67,7 +58,7 @@ class ChatController {
           body: message.toMap(), isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        final message = Message.fromMap(data);
+        final message = Message.fromJson(data);
         return message;
       } else {
         throw Exception('Failed to send message');

@@ -36,6 +36,8 @@ class BookingModel {
     this.bookingStatus,
     this.bookingLocation,
     this.created,
+    this.lat,
+    this.lng,
     this.updated,
   });
 
@@ -54,6 +56,8 @@ class BookingModel {
   //created and updated
   DateTime? created;
   DateTime? updated;
+  String? lat;
+  String? lng;
 
   factory BookingModel.fromMap(Map<String, dynamic> json) => BookingModel(
         id: json["id"],
@@ -69,6 +73,8 @@ class BookingModel {
         priceindigit: json["priceindigit"].toString(),
         bookingStatus: BookingStatus.fromMap(json["status"]),
         bookingLocation: json["location"] ?? "",
+        lat: json["lat"] ?? "",
+        lng: json["lng"] ?? "",
         created: DateTime.parse(json["created"]),
         updated:
             json["updated"] == null ? null : DateTime.parse(json["updated"]),
@@ -80,6 +86,8 @@ class BookingModel {
         "location": bookingLocation,
         "bookingItem_id": bookingItemId?.id as int,
         "about": about,
+        "lat": lat,
+        "lng": lng
       };
 }
 

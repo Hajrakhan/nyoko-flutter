@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/validators.dart';
@@ -108,8 +109,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           fontSize: 12,
                           underlined: true,
                           onTap: () {
-                            PersistentNavBarNavigator.pushNewScreen(context,
-                                screen: const LoginScreen());
+                            GoRouter.of(context)
+                                .replace('/${LoginScreen.routeName}');
                           }),
                     ],
                   ),
@@ -276,10 +277,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                                   'Account created successfully';
                                               isError = null;
                                             }),
-                                            Navigator.of(context)
-                                                .pushReplacement(
-                                                    MaterialPageRoute(builder:
-                                                        (BuildContext context) {
+                                            Navigator.of(context).push(
+                                                MaterialPageRoute(builder:
+                                                    (BuildContext context) {
                                               return OtpVerificationScreen(
                                                   email: signupModel.email
                                                       .toString(),

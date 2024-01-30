@@ -60,9 +60,8 @@ class _RevenueScreenState extends State<RevenueScreen> {
                     var totalAmount = 0.0;
                     for (var i = 0; i < snapshot.data!.data!.length; i++) {
                       if (snapshot.data!.data![i].statusId!.name == "Success") {
-                        double? amount =
-                            double.parse(snapshot.data!.data![i].amount!);
-                        totalAmount = amount + totalAmount;
+                        totalAmount =
+                            snapshot.data!.data![i].amount! + totalAmount;
                       }
                     }
                     if (snapshot.data!.data!.isEmpty) {
@@ -162,7 +161,7 @@ class _RevenueScreenState extends State<RevenueScreen> {
                             padding: EdgeInsets.zero,
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
-                            itemCount: snapshot.data!.data!.length,
+                            itemCount: snapshot.data!.data!.length + 1,
                             itemBuilder: (context, index) {
                               if (index == 0) {
                                 return Padding(
@@ -198,14 +197,15 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                       flex: 3,
                                       child: bodyText(
                                         dateConverterdMMMYY(snapshot
-                                            .data!.data![index].created!),
+                                            .data!.data![index - 1].created!),
                                       ),
                                     ),
                                     Expanded(
                                       flex: 3,
                                       child: bodyText(
                                         dateTimeConverterWhole(
-                                          snapshot.data!.data![index].created!,
+                                          snapshot
+                                              .data!.data![index - 1].created!,
                                           timeOnly: true,
                                         ),
                                       ),
@@ -219,7 +219,8 @@ class _RevenueScreenState extends State<RevenueScreen> {
                                     Expanded(
                                       flex: 2,
                                       child: bodyText(
-                                          snapshot.data!.data![index].amount,
+                                          snapshot.data!.data![index - 1].amount
+                                              .toString(),
                                           isPrice: true),
                                     ),
                                   ],

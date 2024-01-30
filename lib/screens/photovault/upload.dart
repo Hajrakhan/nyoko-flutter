@@ -19,6 +19,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class UploadManagerScreen extends StatefulWidget {
+  static const routeName = 'upload-screen';
   final int bookingId;
   final String folderName;
   final bool showUploadButton;
@@ -51,9 +52,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
         Iterable<Job> job = jobs.where(
           (element) => element.bookingId == widget.bookingId,
         );
-        if (job.length != 0) {
-          job.first.uploadedFiles = [];
-        }
+        job.first.uploadedFiles = [];
       }
     }
   }

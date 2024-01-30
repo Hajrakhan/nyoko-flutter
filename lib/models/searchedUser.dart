@@ -1,6 +1,6 @@
 // To parse this JSON data, do
 //
-//     final searchedUserModel = searchedUserModelFromMap(jsonString);
+//     final searchedUserModel = searchedUserModelFrom Map(jsonString);
 
 import 'dart:convert';
 

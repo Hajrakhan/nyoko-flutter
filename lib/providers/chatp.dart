@@ -7,16 +7,9 @@ import 'package:nyoko/models/chat.dart';
 class ChatProvider with ChangeNotifier {
   ChatController chatController = ChatController();
   List<ChatModel> chats = [];
+  int? unreadMessageLength;
   List<Message> _messages = [];
   bool chatIsLoading = false;
-
-  // List<ChatModel> getChats() {
-  //   //sort chats by last message
-  //   chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
-  //     print('chat lenght in getChats is: ${chats.length}');
-
-  //   return [...chats];
-  // }
 
   List<Message> get messages {
     return [..._messages];
@@ -46,19 +39,44 @@ class ChatProvider with ChangeNotifier {
   //constuctor for getting chats on start
 
   ChatProvider() {
-    getChats();
+    getPaginatedChats();
+    // getChats();
   }
   //call this to get chats when consumer is built
   //this is called in the consumer dashboard
-  Future<void> getChats() async {
+  Future<List<ChatModel>> getChats() async {
     try {
       chatIsLoading = true;
-      await ChatController.getChats().then((value) => {
+      await ChatController.getChats(null, null).then((value) => {
             chatIsLoading = false,
             if (chats != value) chats = value,
           });
-      chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
+      // chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
       notifyListeners();
+
+      return chats;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  //call this to get chats when consumer is built
+  //this is called in the consumer dashboard
+  Future<List<ChatModel>> getPaginatedChats(
+      {int? pageKey = 5, int? pageSize = 0}) async {
+    try {
+      List<ChatModel> chats1 = [];
+
+      chatIsLoading = true;
+      await ChatController.getChats(pageKey, pageSize).then((value) => {
+            chatIsLoading = false,
+            if (chats != value) chats1 = value,
+          });
+
+      // chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
+      notifyListeners();
+
+      return chats1;
     } catch (e) {
       rethrow;
     }
@@ -75,7 +93,7 @@ class ChatProvider with ChangeNotifier {
         try {
           final data = json.decode(event);
           for (var i = 0; i < data['messages_past'].length; i++) {
-            final message = Message.fromMap(data['messages_past'][i]);
+            final message = Message.fromJson(data['messages_past'][i]);
             _messages.add(message);
 
             notifyListeners();
@@ -85,7 +103,7 @@ class ChatProvider with ChangeNotifier {
         }
         var newMessage = json.decode(event);
         if (newMessage['message'] != null) {
-          final messageNew = Message.fromMap(newMessage['message']);
+          final messageNew = Message.fromJson(newMessage['message']);
           addMessage(messageNew);
         }
       });

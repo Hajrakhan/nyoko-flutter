@@ -18,10 +18,7 @@ class MessageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-          leading: backButton(
-        context,
-      )),
+      appBar: AppBar(leading: backButton(context, onPressed: args.onPressed)),
       body: Container(
         width: MediaQuery.of(context).size.width,
         //background image
@@ -46,7 +43,7 @@ class MessageScreen extends StatelessWidget {
                       padding: const EdgeInsets.only(
                         bottom: 20,
                       ),
-                      child: textCustom(title: args.message, maxLines: 8),
+                      child: textCustom(title: args.message2!, maxLines: 8),
                     )
                   : const SizedBox(),
               args.button != null

@@ -58,7 +58,7 @@ class _ContactUsState extends State<ContactUs> {
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     return Scaffold(
       appBar: AppBar(
-        leading: backButton(onPressed: widget.onPressed, context),
+        leading: backButton(context),
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -158,9 +158,8 @@ class _ContactUsState extends State<ContactUs> {
                                       error =
                                           'Please fill out all required fields';
                                     });
-                                  }
-                                  // if (_formKey.currentState!.validate()) {
-                                  else {
+                                  } else if (_formKey.currentState!
+                                      .validate()) {
                                     EasyLoading.show(status: 'Submitting...');
                                     ContactUsModel contactUsModel =
                                         ContactUsModel(
@@ -175,31 +174,25 @@ class _ContactUsState extends State<ContactUs> {
                                         .contactUs(contactUsModel)
                                         .then((value) => {
                                               EasyLoading.dismiss(),
-                                              Navigator.of(context)
-                                                  .pushReplacement(
-                                                      MaterialPageRoute(
-                                                builder:
-                                                    (BuildContext context) {
-                                                  return MessageScreen(
-                                                    args: ScreenArguments(
-                                                        message2: null,
-                                                        title: 'Thank you',
-                                                        message:
-                                                            'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
-                                                        button: 'Home',
-                                                        onPressed: () {
-                                                          context.pushReplacement(
-                                                              '/bottombarnew/0');
-                                                        }),
-                                                  );
-                                                },
-                                              )),
+                                              GoRouter.of(context).push(
+                                                '/${MessageScreen.routeName}',
+                                                extra: ScreenArguments(
+                                                    message2: null,
+                                                    title: 'Thank you',
+                                                    message:
+                                                        'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+                                                    button: 'Home',
+                                                    onPressed: () {
+                                                      context.go(
+                                                          '/bottombarnew/0');
+                                                    }),
+                                              )
                                             });
                                   }
                                 }),
                       ],
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),

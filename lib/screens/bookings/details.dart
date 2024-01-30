@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+// import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -17,22 +18,12 @@ import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+
 class BookingDetailScreen extends StatefulWidget {
-  static const routeName = '/booking-details';
-  final int id;
-  DateTime startDateTime;
-  DateTime endDateTime;
-  List<int>? packagesonSearch;
-  final String reviewdata;
+  static const routeName = 'booking-details';
   final Future<PhotographerFullProfile> photographerFUllProfile;
-  BookingDetailScreen(
-      {Key? key,
-      required this.id,
-      required this.startDateTime,
-      required this.endDateTime,
-      this.packagesonSearch,
-      this.reviewdata = '0.0 (0 reviews)',
-      required this.photographerFUllProfile})
+  BookingDetailScreen({Key? key, required this.photographerFUllProfile})
       : super(key: key);
 
   @override
@@ -46,6 +37,8 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
   var _selectedPkg;
   final TextEditingController _descriptionController = TextEditingController();
   String? location;
+  LatLng myLocation = LatLng(25.270192, 51.528550);
+
   bool? isError = false;
   String? error;
 
@@ -229,32 +222,6 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
               ),
             ),
             const SizedBox(height: 27),
-            // if (invalidDate)
-            //   const Padding(
-            //     padding: EdgeInsets.symmetric(horizontal: 20),
-            //     child: InfoWidget(
-            //       content:
-            //           'The time difference between the start and end time must be greater than 1 hour',
-            //       type: 'error',
-            //     ),
-            //   ),
-            // if (invalidPackage)
-            //   const Padding(
-            //     padding: EdgeInsets.symmetric(horizontal: 20),
-            //     child: InfoWidget(
-            //       content: 'Please select a package',
-            //       type: 'error',
-            //     ),
-            //   ),
-
-            // if (isError)
-            //   const Padding(
-            //     padding: EdgeInsets.symmetric(horizontal: 20),
-            //     child: InfoWidget(
-            //       content: 'Please select a location',
-            //       type: 'error',
-            //     ),
-            //   ),
 
             error != null
                 ? Container(
@@ -702,9 +669,33 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) => MapScreen(
-                                                onLocationSelected: (value) {
+                                                myLocation: myLocation,
+                                                isMapDragged: location == null
+                                                    ? true
+                                                    : false,
+                                                location: location,
+                                                onLocationSelected:
+                                                    (value, _myLocation) {
+                                                  String lat = _myLocation
+                                                      .latitude
+                                                      .toString();
+                                                  String lng = _myLocation
+                                                      .longitude
+                                                      .toString();
                                                   setState(() {
                                                     location = value;
+                                                    myLocation = LatLng(
+                                                        double.parse(lat
+                                                                    .length >
+                                                                9
+                                                            ? lat.substring(
+                                                                0, 9)
+                                                            : lat),
+                                                        double.parse(
+                                                            lng.length > 9
+                                                                ? lng.substring(
+                                                                    0, 9)
+                                                                : lng));
                                                   });
                                                 },
                                               )));
@@ -760,7 +751,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                             maxLines: 5,
                             validator: (value) {
                               if (value!.isEmpty) {
-                                return 'Please enter a description';
+                                return 'Please add a description';
                               }
                               return null;
                             },
@@ -848,11 +839,13 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                       isError = true;
                       error = 'Please select a package';
                     });
-                  } else if (location ==null) {
+                    return;
+                  } else if (location == null) {
                     setState(() {
                       isError = true;
                       error = 'Please select a location';
                     });
+                    return;
                   } else {
                     setState(() {
                       isError = false;
@@ -860,19 +853,14 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                     });
                   }
 
-                  //check if the location is selected
-
-                  //check if the description is not empty
                   if (!_formKey.currentState!.validate()) {
                     return;
-                  }
-
-                  //make the booking request
-                  EasyLoading.show(status: 'Please wait...');
-                  int status =
-                      await Provider.of<BookingP>(context, listen: false)
-                          .makeBookingRequest(
-                    BookingModel(
+                  } else {
+                    //make the booking request
+                    EasyLoading.show(status: 'Please wait...');
+                    int status =
+                        await Provider.of<BookingP>(context, listen: false)
+                            .makeBookingRequest(BookingModel(
                       startDate: DateTime(
                           startDateTime.year,
                           startDateTime.month,
@@ -885,30 +873,42 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                         id: _selectedPkg.id,
                       ),
                       about: _descriptionController.text,
-                    ),
-                  );
-                  if (status == 201) {
-                    Navigator.of(context).pushReplacement(
-                      MaterialPageRoute(
-                        builder: (BuildContext context) {
-                          return MessageScreen(
-                              args: ScreenArguments(
-                                  title: 'Booking Request Sent',
-                                  message:
-                                      'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
-                                  message2:
-                                      'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-                                  button: 'Go To Photoshoots',
-                                  onPressed: () {
-                                    context.pushReplacement('/bottombarnew/1');
-                                  }));
-                        },
-                      ),
-                    );
-                  } else {
-                    EasyLoading.showError('Booking request failed');
+                      lat: myLocation.latitude.toString(),
+                      lng: myLocation.longitude.toString(),
+                    ));
+                    if (status == 201) {
+                      EasyLoading.dismiss();
+                      Navigator.of(context)
+                          .push(MaterialPageRoute(builder: (context) {
+                        return MessageScreen(
+                            args: ScreenArguments(
+                                title: 'Booking Request Sent',
+                                message:
+                                    'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                                message2:
+                                    'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                                button: 'Go To Photoshoots',
+                                onPressed: () {
+                                  context.pushReplacement('/bottombarnew/1');
+                                }));
+                      }));
+                      // ignore: use_build_context_synchronously
+                      // GoRouter.of(context).push('/${MessageScreen.routeName}',
+                      //     extra: ScreenArguments(
+                      //         title: 'Booking Request Sent',
+                      //         message:
+                      //             'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                      //         message2:
+                      //             'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                      //         button: 'Go To Photoshoots',
+                      //         onPressed: () {
+                      //           context.pushReplacement('/bottombarnew/1');
+                      //         }));
+                    } else {
+                      EasyLoading.showError('Booking request failed');
+                    }
+                    EasyLoading.dismiss();
                   }
-                  EasyLoading.dismiss();
                 },
                 style: ButtonStyle(
                   backgroundColor: MaterialStateProperty.all(

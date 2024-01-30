@@ -1,6 +1,7 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/becomeaph/becomePhotographer.dart';
@@ -165,9 +166,8 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
               child: buttonCustom(
                 title: "Let’s start",
                 onPressed: () {
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: const BecomePhotographerScreen(),
-                      withNavBar: true);
+                  GoRouter.of(context)
+                      .push('/${BecomePhotographerScreen.routeName}');
                 },
               ),
             ),

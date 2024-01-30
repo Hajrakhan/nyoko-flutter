@@ -43,8 +43,8 @@ class Transaction {
   int? user;
   int? photographer;
   BookingId? bookingId;
-  String? amount;
-  String? transactionFee;
+  double? amount;
+  double? transactionFee;
   StatusId? typeId;
   StatusId? statusId;
   DateTime? created;
