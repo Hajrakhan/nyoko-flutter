@@ -32,8 +32,16 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    // clear the searched list
+    Provider.of<SearchP>(context, listen: false).getInyourAO('Doha, Qatar');
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+
     // clear the searched list
     //if role is photographer then navigate to photographer home screen
     bool ispr = Provider.of<ProfileP>(context, listen: false).isPhotographer();
@@ -98,174 +106,61 @@ class _HomeScreenState extends State<HomeScreen> {
                                 letterSpacing: 1,
                               ),
                             ),
-                            FutureBuilder(
-                              future:
-                                  Provider.of<SearchP>(context, listen: false)
-                                      .getInyourAO(controller.text),
-                              builder: (context, snapshot) {
-                                if (snapshot.connectionState ==
-                                    ConnectionState.waiting) {
+                            Consumer<SearchP>(
+                              builder: (context, SearchP searched, child) {
+                                if (searched.loading) {
                                   return lazyLoading();
                                 }
-                                return Consumer<SearchP>(
-                                  builder: (context, SearchP searched, child) {
-                                    if (searched.inyourAO.isEmpty) {
-                                      return Container(
-                                        height: 200,
-                                        margin: const EdgeInsets.symmetric(
-                                          vertical:
-                                              AlignmentConstants.topPadding,
+                                if (searched.inyourAO.isEmpty) {
+                                  return Container(
+                                    height: 200,
+                                    margin: const EdgeInsets.symmetric(
+                                      vertical: AlignmentConstants.topPadding,
+                                    ),
+                                    width: double.infinity,
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 20),
+                                    decoration: BoxDecoration(
+                                      color: ColorConsts.kCardsColor,
+                                      borderRadius: BorderRadius.circular(
+                                          AlignmentConstants.borderRadius),
+                                    ),
+                                    child: const Center(
+                                      child: Text(
+                                        'We could not find any photographers in your area',
+                                        style: TextStyle(
+                                          color: ColorConsts.kBodyTextColor,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w500,
+                                          fontFamily: kFontFamily,
+                                          letterSpacing: 1.2,
                                         ),
-                                        width: double.infinity,
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 20),
-                                        decoration: BoxDecoration(
-                                          color: ColorConsts.kCardsColor,
-                                          borderRadius: BorderRadius.circular(
-                                              AlignmentConstants.borderRadius),
-                                        ),
-                                        child: const Center(
-                                          child: Text(
-                                            'We could not find any photographers in your area',
-                                            style: TextStyle(
-                                              color: ColorConsts.kBodyTextColor,
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w500,
-                                              fontFamily: kFontFamily,
-                                              letterSpacing: 1.2,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                      );
-                                    }
-                                    return Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      children: [
-                                        ListView.builder(
-                                          shrinkWrap: true,
-                                          clipBehavior: Clip.none,
-                                          padding: const EdgeInsets.only(
-                                              bottom: 20, top: 20),
-                                          physics:
-                                              const NeverScrollableScrollPhysics(),
-                                          itemCount: searched.inyourAO.length,
-                                          itemBuilder: (context, index) {
-                                            return SearchedUser(
-                                              searched:
-                                                  searched.inyourAO[index],
-                                              selectedsDate: DateTime.now(),
-                                              selectedeDate: DateTime.now(),
-                                              location: controller.text,
-                                            );
-                                          },
-                                        ),
-                                      ],
-                                    );
-                                  },
-                                );
-                              },
-                            )
-                          ],
-                        ),
-                      if (snapshot.data == null)
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'Photographers in Doha, Qatar',
-                              style: TextStyle(
-                                color: ColorConsts.kTextColor,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: kFontFamily,
-                                letterSpacing: 1,
-                              ),
-                            ),
-                            FutureBuilder(
-                              future:
-                                  Provider.of<SearchP>(context, listen: false)
-                                      .getInyourAO('Doha, Qatar'),
-                              builder: (context, snapshot) {
-                                if (snapshot.connectionState ==
-                                    ConnectionState.waiting) {
-                                  return lazyLoading();
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                  );
                                 }
-
-                                return Consumer<SearchP>(
-                                  builder: (context, SearchP searched, child) {
-                                    if (searched.inyourAO.isEmpty) {
-                                      return Container(
-                                        height: 200,
-                                        margin: const EdgeInsets.symmetric(
-                                          vertical:
-                                              AlignmentConstants.topPadding,
-                                        ),
-                                        width: double.infinity,
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 20),
-                                        decoration: BoxDecoration(
-                                          color: ColorConsts.kCardsColor,
-                                          borderRadius: BorderRadius.circular(
-                                              AlignmentConstants.borderRadius),
-                                        ),
-                                        child: const Column(
-                                          children: [
-                                            Text(
-                                              'We could not find any photographers in your area',
-                                              style: TextStyle(
-                                                color:
-                                                    ColorConsts.kBodyTextColor,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w500,
-                                                fontFamily: kFontFamily,
-                                                letterSpacing: 1.2,
-                                              ),
-                                              textAlign: TextAlign.center,
-                                            ),
-                                            // show from Doha, Qatar
-                                            Text(
-                                              'Showing photographers from Doha, Qatar',
-                                              style: TextStyle(
-                                                color:
-                                                    ColorConsts.kBodyTextColor,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w500,
-                                                fontFamily: kFontFamily,
-                                                letterSpacing: 1.2,
-                                              ),
-                                              textAlign: TextAlign.center,
-                                            ),
-                                          ],
-                                        ),
-                                      );
-                                    }
-                                    return Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      children: [
-                                        ListView.builder(
-                                          shrinkWrap: true,
-                                          clipBehavior: Clip.none,
-                                          padding: const EdgeInsets.only(
-                                              bottom: 20, top: 20),
-                                          physics:
-                                              const NeverScrollableScrollPhysics(),
-                                          itemCount: searched.inyourAO.length,
-                                          itemBuilder: (context, index) {
-                                            return SearchedUser(
-                                              searched:
-                                                  searched.inyourAO[index],
-                                              selectedsDate: DateTime.now(),
-                                              selectedeDate: DateTime.now(),
-                                              location: controller.text,
-                                            );
-                                          },
-                                        ),
-                                      ],
-                                    );
-                                  },
+                                return Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    ListView.builder(
+                                      shrinkWrap: true,
+                                      clipBehavior: Clip.none,
+                                      padding: const EdgeInsets.only(
+                                          bottom: 20, top: 20),
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      itemCount: searched.inyourAO.length,
+                                      itemBuilder: (context, index) {
+                                        return SearchedUser(
+                                          searched: searched.inyourAO[index],
+                                          selectedsDate: DateTime.now(),
+                                          selectedeDate: DateTime.now(),
+                                          location: controller.text,
+                                        );
+                                      },
+                                    ),
+                                  ],
                                 );
                               },
                             )
