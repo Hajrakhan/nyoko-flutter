@@ -28,9 +28,6 @@ class _CalenderScreenState extends State<CalenderScreen> {
   @override
   void initState() {
     // TODO: implement initState
-    print(_date);
-    print(_date);
-
     setState(() {
       _date = DateTime.now();
       _rangeStart = DateTime.now();

@@ -63,7 +63,7 @@ class ChatProvider with ChangeNotifier {
   //call this to get chats when consumer is built
   //this is called in the consumer dashboard
   Future<List<ChatModel>> getPaginatedChats(
-      {int? pageKey = 5, int? pageSize = 0}) async {
+      {int? pageKey = 0, int? pageSize = 5}) async {
     try {
       List<ChatModel> chats1 = [];
 
