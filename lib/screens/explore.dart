@@ -122,6 +122,26 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           radius: 30,
                           child: ClipOval(
                               child: CachedNetworkImage(
+                                  placeholder: (context, url) => Center(
+                                        child: Shimmer.fromColors(
+                                          baseColor: Colors.black,
+                                          highlightColor: Colors.grey,
+                                          child: Container(
+                                            height: 70,
+                                            width: 70,
+                                          ),
+                                        ),
+                                      ),
+                                  errorWidget: (context, url, c) => Center(
+                                        child: Shimmer.fromColors(
+                                          baseColor: Colors.black,
+                                          highlightColor: Colors.grey,
+                                          child: Container(
+                                            height: 70,
+                                            width: 70,
+                                          ),
+                                        ),
+                                      ),
                                   fit: BoxFit.cover,
                                   width: 70,
                                   height: 70,
