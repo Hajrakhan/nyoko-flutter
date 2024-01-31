@@ -45,8 +45,6 @@ class _SearchedUserState extends State<SearchedUser> {
 
   @override
   Widget build(BuildContext context) {
-    var reviews = Provider.of<ReviewsProvider>(context, listen: false)
-        .fetchReviewsCountandAvrage(widget.searched.photographer!.id);
     //a container with rounded corners a background picture and a text with slightlu darken from bottom
     return GestureDetector(
       onTap: () async {

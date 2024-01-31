@@ -52,6 +52,7 @@ class _BeerListViewState extends State<ChatShow> {
         _pagingController.appendPage(newItems, nextPageKey);
       }
     } catch (error) {
+      print(error);
       _pagingController.error = error;
     }
   }
@@ -69,6 +70,8 @@ class _BeerListViewState extends State<ChatShow> {
             pagingController: _pagingController,
             builderDelegate: PagedChildBuilderDelegate<ChatModel>(
                 firstPageProgressIndicatorBuilder: (context) {
+              return chatLazyLoading();
+            }, firstPageErrorIndicatorBuilder: (context) {
               return chatLazyLoading();
             }, itemBuilder: (context, chats, index) {
               String? profilePhoto = widget.isPhotographer
@@ -103,7 +106,7 @@ class _BeerListViewState extends State<ChatShow> {
 
   @override
   void dispose() {
-    _pagingController.dispose();
+    // _pagingController.dispose();
     super.dispose();
   }
 
