@@ -11,6 +11,7 @@ class PackageDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('e');
     return SingleChildScrollView(
       child: Stack(
         children: [
