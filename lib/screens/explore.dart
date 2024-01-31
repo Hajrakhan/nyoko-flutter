@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:go_router/go_router.dart';
@@ -26,7 +27,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   @override
   void initState() {
     super.initState();
-    _currentImage = 'assets/explore/${Random().nextInt(20) + 1}.png';
+    _currentImage = 'assets/explore/${Random().nextInt(19) + 1}.png';
   }
 
   @override
@@ -118,11 +119,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       margin: const EdgeInsets.symmetric(vertical: 3),
                       child: ListTile(
                         leading: CircleAvatar(
-                          backgroundImage: suggestion.profilePhoto != null
-                              ? NetworkImage(suggestion.profilePhoto!)
-                              : Image.asset('assets/spinner.gif')
-                                  as ImageProvider,
                           radius: 30,
+                          child: ClipOval(
+                              child: CachedNetworkImage(
+                                  fit: BoxFit.cover,
+                                  width: 70,
+                                  height: 70,
+                                  imageUrl: suggestion.profilePhoto! != ""
+                                      ? suggestion.profilePhoto!
+                                      : 'assets/spinner.gif')),
                         ),
                         trailing: IconButton(
                           onPressed: () {

@@ -97,6 +97,16 @@ class _SearchedUserState extends State<SearchedUser> {
                         ),
                       ),
                     ),
+                    errorWidget: (context, s, url) => Center(
+                      child: Shimmer.fromColors(
+                        baseColor: Colors.black,
+                        highlightColor: Colors.grey,
+                        child: Container(
+                          margin: const EdgeInsets.only(bottom: 20),
+                          height: 200,
+                        ),
+                      ),
+                    ),
                   )),
             ),
             //bookmark sign
