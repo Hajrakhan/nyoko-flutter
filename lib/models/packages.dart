@@ -183,7 +183,7 @@ class UpdateBookingItem {
     required this.time,
     required this.photos,
     required this.description,
-    required this.coverImage,
+    this.coverImage,
   });
 
   int id;
@@ -193,7 +193,7 @@ class UpdateBookingItem {
   int time;
   String photos;
   String description;
-  String coverImage;
+  String? coverImage;
   Map<String, dynamic> toMap() => {
         "id": id.toString(),
         "name": name,
