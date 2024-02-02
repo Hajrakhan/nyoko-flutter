@@ -17,10 +17,25 @@ import 'package:nyoko/screens/notification.dart';
 import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:shimmer/shimmer.dart';
 
-class NotificationsScreen extends StatelessWidget {
+class NotificationsScreen extends StatefulWidget {
   static const routeName = 'notifications';
   const NotificationsScreen({super.key});
+
+  @override
+  State<NotificationsScreen> createState() => _NotificationsScreenState();
+}
+
+class _NotificationsScreenState extends State<NotificationsScreen> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    Provider.of<NotificationProvider>(context, listen: false)
+        .getNotifications();
+    Provider.of<ChatProvider>(context, listen: false).getChats();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,8 +49,7 @@ class NotificationsScreen extends StatelessWidget {
         RefreshController(initialRefresh: true);
     // Provider.of<ChatProvider>(context, listen: false).getChats(10, 0);
     final RefreshController announcementRefreshController = RefreshController();
-    Provider.of<NotificationProvider>(context, listen: false)
-        .getNotifications();
+
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
 
@@ -88,20 +102,22 @@ class NotificationsScreen extends StatelessWidget {
                   ),
                   Consumer<NotificationProvider>(
                     builder: (context, NotificationProvider notif, child) {
-                      return SizedBox(
-                        width: tabWidth[1],
-                        child: getTab(
-                          'Notifications',
-                          notif.notifications.isNotEmpty
-                              ? notif.notifications
-                                      .map((e) => e.read == false ? 1 : 0)
-                                      .reduce(
-                                          (value, element) => value + element) >
-                                  0
-                              : false,
-                          '${notif.notifications.isNotEmpty ? notif.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
-                        ),
-                      );
+                      return notif.isLoading == true
+                          ? getTabLoading()
+                          : SizedBox(
+                              width: tabWidth[1],
+                              child: getTab(
+                                'Notifications',
+                                notif.notifications.isNotEmpty
+                                    ? notif.notifications
+                                            .map((e) => e.read == false ? 1 : 0)
+                                            .reduce((value, element) =>
+                                                value + element) >
+                                        0
+                                    : false,
+                                '${notif.notifications.isNotEmpty ? notif.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
+                              ),
+                            );
                     },
                   ),
                   SizedBox(
@@ -273,6 +289,28 @@ class NotificationsScreen extends StatelessWidget {
                 color: ColorConsts.kCancelButtonColor, width: 1),
           ),
           child: Text(title),
+        ),
+      );
+
+  Widget getTabLoading() => Tab(
+        child: Shimmer.fromColors(
+          baseColor: ColorConsts.kCardsColor, // Light grey
+          highlightColor: ColorConsts.kBodyTextColor,
+          child: badges.Badge(
+            badgeContent: Text("text",
+                style: TextStyle(
+                  color: ColorConsts.kCancelButtonColor,
+                  fontWeight: FontWeight.w500,
+                )),
+            badgeStyle: badges.BadgeStyle(
+              badgeColor: ColorConsts.kCancelButtonColor
+                  .withOpacity(0.2), // Adjust the opacity as needed
+              borderRadius: BorderRadius.circular(4),
+              borderSide: const BorderSide(
+                  color: ColorConsts.kCancelButtonColor, width: 1),
+            ),
+            child: Text('title'),
+          ),
         ),
       );
 

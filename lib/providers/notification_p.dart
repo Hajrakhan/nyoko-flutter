@@ -12,6 +12,7 @@ import 'package:nyoko/providers/profile_p.dart';
 
 class NotificationProvider with ChangeNotifier {
   List<NotificationModel> _notifications = [];
+  bool? isLoading;
   List<NotificationModel> get notifications {
     if (ProfileP().isPhotographer()) {
       return _notifications
@@ -85,6 +86,7 @@ class NotificationProvider with ChangeNotifier {
 
   NotificationProvider() {
     getNewNotifications();
+
     getNotifications();
   }
   Future<void> getNewNotifications() async {

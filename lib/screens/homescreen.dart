@@ -158,6 +158,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           selectedeDate: DateTime.now(),
                                           location: controller.text,
                                         );
+                                        return SizedBox();
                                       },
                                     ),
                                   ],

@@ -30,7 +30,7 @@ class BookingP with ChangeNotifier {
     "Refunded "
   ];
   BookingP() {
-    getBookingsBe();
+    // getBookingsBe();
   }
 
   List<BookingModel> get pendingBookings {
@@ -181,6 +181,7 @@ class BookingP with ChangeNotifier {
 
   //get bookings from backend
   Future<void> getBookingsBe() async {
+    print('getting bookings');
     isLoading = true;
     await Bookings().getBookings().then((value) => {
           bookings = value,

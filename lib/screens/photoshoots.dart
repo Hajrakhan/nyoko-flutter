@@ -22,6 +22,14 @@ class PhotoshootScreen extends StatefulWidget {
 
 class _PhotoshootScreenState extends State<PhotoshootScreen> {
   @override
+  void initState() {
+    print('here');
+    Provider.of<BookingP>(context, listen: false).getBookingsBe();
+
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final tabWidth = [
       MediaQuery.of(context).size.width * 0.29,
@@ -33,7 +41,6 @@ class _PhotoshootScreenState extends State<PhotoshootScreen> {
         RefreshController(initialRefresh: false);
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
-    Provider.of<BookingP>(context, listen: false).getBookingsBe();
 
     return Scaffold(
       body: Container(

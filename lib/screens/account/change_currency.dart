@@ -175,9 +175,6 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                                   Provider.of<PackageProvider>(context,
                                           listen: false)
                                       .setcurrentCurrency(selectedValue!);
-                                  Provider.of<PackageProvider>(context,
-                                          listen: false)
-                                      .getPackages();
                                   setState(() {
                                     isError = false;
                                     error = 'Currency Updated Successfully';

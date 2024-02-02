@@ -50,8 +50,8 @@ class ChatProvider with ChangeNotifier {
       await ChatController.getChats(null, null).then((value) => {
             chatIsLoading = false,
             if (chats != value) chats = value,
+            chatIsLoading = false
           });
-      // chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
       notifyListeners();
 
       return chats;
@@ -66,14 +66,12 @@ class ChatProvider with ChangeNotifier {
       {int? pageKey = 0, int? pageSize = 5}) async {
     try {
       List<ChatModel> chats1 = [];
-
       chatIsLoading = true;
       await ChatController.getChats(pageKey, pageSize).then((value) => {
             chatIsLoading = false,
             if (chats != value) chats1 = value,
           });
 
-      // chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
       notifyListeners();
 
       return chats1;
