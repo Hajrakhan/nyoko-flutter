@@ -47,7 +47,6 @@ class _MessagingScreenState extends State<MessagingScreen> {
     if (widget.name == null) {
       _fetchUserData();
       EasyLoading.show(status: 'Loading...');
-      print('hey');
     }
 
     super.initState();
@@ -65,11 +64,6 @@ class _MessagingScreenState extends State<MessagingScreen> {
         EasyLoading.dismiss();
       });
     });
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
   }
 
   @override
@@ -240,19 +234,19 @@ class _MessagingScreenState extends State<MessagingScreen> {
                           maxLength: 1000,
                           focusNode: _focusNode,
                           //send on enter
-                          onFieldSubmitted: (value) {
-                            //dont close keyboard
-                            Message message = Message(
-                              message: _messageController.text,
-                              seen: false,
-                              chatId: widget.chatId,
-                              seenByUser: false,
-                            );
-                            _messageController.clear();
-                            _focusNode.requestFocus();
-                            Provider.of<ChatProvider>(context, listen: false)
-                                .sendMessage(message);
-                          },
+                          // onFieldSubmitted: (value) {
+                          //   //dont close keyboard
+                          //   Message message = Message(
+                          //     message: _messageController.text,
+                          //     seen: false,
+                          //     chatId: widget.chatId,
+                          //     seenByUser: false,
+                          //   );
+                          //   _messageController.clear();
+                          //   _focusNode.requestFocus();
+                          //   Provider.of<ChatProvider>(context, listen: false)
+                          //       .sendMessage(message);
+                          // },
                           style: const TextStyle(color: Colors.white),
                           decoration: const InputDecoration(
                             hintText: 'Type a message',
@@ -266,7 +260,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     ),
                     IconButton(
                       icon: const Icon(Icons.send, color: Colors.white),
-                      onPressed: () {
+                      onPressed: () async {
                         Message message = Message(
                           message: _messageController.text,
                           seen: false,
@@ -276,7 +270,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
 
                         _messageController.clear();
                         _focusNode.requestFocus();
-                        Provider.of<ChatProvider>(context, listen: false)
+                        await Provider.of<ChatProvider>(context, listen: false)
                             .sendMessage(message);
                       },
                     ),

@@ -93,13 +93,13 @@ Widget listDashboardDesktop(BuildContext context) {
                   Text('Revenue', style: DashboardStyles.statisticBodyStyle()),
                   Consumer<LeaderboardProvider>(
                     builder: (context, LeaderboardProvider value, child) {
-                      if (value.leaderboard == null) {
+                      if (value.isLoading == true) {
                         return Shimmer.fromColors(
                           baseColor: ColorConsts.kPendingButtonColor,
                           highlightColor:
                               ColorConsts.kPendingButtonColor.withOpacity(0.5),
                           child: Text(
-                            "0",
+                            "",
                             style: DashboardStyles.statisticValueStyle(),
                           ),
                         );

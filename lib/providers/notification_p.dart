@@ -71,7 +71,8 @@ class NotificationProvider with ChangeNotifier {
   Future<void> markNotificationAsRead(int? id) async {
     //if there are no notifications or no unread notifications pass it
     if (_notifications.isEmpty) return;
-
+    notifications.where((element) => element.id == id).first.read = true;
+    notifyListeners();
     await Notifications().markNotificationAsRead(id);
   }
 

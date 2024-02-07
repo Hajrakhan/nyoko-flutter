@@ -29,6 +29,7 @@ class _BeerListViewState extends State<ChatShow> {
   final PagingController<int, ChatModel> _pagingController =
       PagingController(firstPageKey: 0);
   bool? isLoading;
+
   @override
   void initState() {
     _pagingController.addPageRequestListener((pageKey) {
@@ -62,8 +63,7 @@ class _BeerListViewState extends State<ChatShow> {
     return SmartRefresher(
         controller: widget.chatRefreshController,
         onRefresh: () async {
-          await Provider.of<ChatProvider>(context, listen: false)
-              .getPaginatedChats();
+          _pagingController.refresh();
           widget.chatRefreshController.refreshCompleted();
         },
         child: PagedListView<int, ChatModel>(
@@ -96,10 +96,11 @@ class _BeerListViewState extends State<ChatShow> {
                                   chats.chat?.userId!.id)
                           ? false
                           : true,
-                  onTap: () {
-                    GoRouter.of(context).push(
+                  onTap: () async {
+                    await GoRouter.of(context).push(
                         '/Messages-screen/${widget.isPhotographer ? chats.chat!.userId!.id : chats.chat!.photographerId!.id}/${chats.chat!.id}',
                         extra: {"name": title, "avatar": profilePhoto});
+                    _pagingController.refresh();
                   });
             })));
   }

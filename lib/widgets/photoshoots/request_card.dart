@@ -336,7 +336,7 @@ class _RequestCardState extends State<RequestCard> {
                   ),
                   onPressed: () async {
                     Provider.of<BookingP>(context, listen: false)
-                        .selectedBooking = widget.booking;
+                        .setBooking(widget.booking);
                     await GoRouter.of(context).push(
                       '/photoshoot-details/${(widget.key as ValueKey).value}',
                     );
