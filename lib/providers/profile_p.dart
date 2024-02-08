@@ -14,6 +14,8 @@ import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/notification_p.dart';
 
 class ProfileP with ChangeNotifier {
+  bool? isLoading;
+  int? completionStatus;
   Future<ProfileModel> getProfile() async {
     ProfileModel profile = await Profile.getProfile();
     return profile;
@@ -128,9 +130,11 @@ class ProfileP with ChangeNotifier {
   }
 
   //completionStatus
-  Future<int> completionStatus() async {
-    int status = await Profile.completionStatus();
-    return status;
+  void getCompletionStatus() async {
+    isLoading == true;
+    await Profile.completionStatus().then((value) => completionStatus = value);
+
+    isLoading = false;
   }
 
   //get currency

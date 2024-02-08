@@ -7,6 +7,8 @@ import 'package:nyoko/models/chat.dart';
 class ChatProvider with ChangeNotifier {
   ChatController chatController = ChatController();
   List<ChatModel> chats = [];
+  List<ChatModel> paginatedChats = [];
+
   int? unreadMessageLength;
   List<Message> _messages = [];
   bool chatIsLoading = false;
@@ -15,10 +17,20 @@ class ChatProvider with ChangeNotifier {
     return [..._messages];
   }
 
+  List<ChatModel> get getChatList {
+    return [...paginatedChats];
+  }
+
   void addMessage(Message message) {
-    //add at the beginning of the list
-    _messages.insert(0, message);
-    notifyListeners();
+    // Check if the message ID is not already present in _messages list
+    bool isMessagePresent = _messages.any((msg) => msg.id == message.id);
+
+    // If message ID is not present, add it to the beginning of the list
+    print('is message pre $isMessagePresent');
+    if (!isMessagePresent) {
+      _messages.insert(0, message);
+      notifyListeners();
+    }
   }
 
   void addChat(ChatModel chat) {
@@ -50,8 +62,8 @@ class ChatProvider with ChangeNotifier {
       await ChatController.getChats(null, null).then((value) => {
             chatIsLoading = false,
             if (chats != value) chats = value,
+            chatIsLoading = false
           });
-      // chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
       notifyListeners();
 
       return chats;
@@ -65,18 +77,14 @@ class ChatProvider with ChangeNotifier {
   Future<List<ChatModel>> getPaginatedChats(
       {int? pageKey = 0, int? pageSize = 5}) async {
     try {
-      List<ChatModel> chats1 = [];
-
       chatIsLoading = true;
       await ChatController.getChats(pageKey, pageSize).then((value) => {
             chatIsLoading = false,
-            if (chats != value) chats1 = value,
+            if (chats != value) paginatedChats = value,
           });
-
-      // chats.sort((a, b) => b.message!.created!.compareTo(a.message!.created!));
       notifyListeners();
 
-      return chats1;
+      return paginatedChats;
     } catch (e) {
       rethrow;
     }
@@ -104,6 +112,7 @@ class ChatProvider with ChangeNotifier {
         var newMessage = json.decode(event);
         if (newMessage['message'] != null) {
           final messageNew = Message.fromJson(newMessage['message']);
+          print('new  chat connrect');
           addMessage(messageNew);
         }
       });
@@ -134,15 +143,16 @@ class ChatProvider with ChangeNotifier {
 
   Future<void> sendMessage(Message message) async {
     try {
+      print('sending message');
       Message messageSent = await chatController.sendMessage(message);
       int chatId = messageSent.chatId!;
       //if not already in chats
-      if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {
-        await getChats();
-      }
+      // if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {
+      //   await getChats();
+      // }
       //now add the last message to the chat
-      chats[chats.indexWhere((element) => element.chat!.id == chatId)].message =
-          messageSent;
+      // paginatedChats[paginatedChats.indexWhere((element) => element.chat!.id == chatId)].message =
+      // messageSent;
       //add message to the list of messages
       addMessage(messageSent);
     } catch (e) {

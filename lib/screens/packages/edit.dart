@@ -336,14 +336,25 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                 description: _descriptionController.text,
                                 time: int.parse(_durationController.text),
                                 catagoryId: _selectedCategory.id,
-                                coverImage: _selectedImagePath,
                                 price: _priceController.text,
+                                coverImage: _selectedImagePath,
                                 photos: _photoController.text,
                               );
+                              Map bookingItem;
+                              bookingItem = _bookingItemToBeUpdated.toMap();
+
+                              if (_bookingItemToBeUpdated.coverImage!
+                                  .startsWith('http')) {
+                                bookingItem.removeWhere(
+                                    (key, value) => key == 'cover_image');
+                              }
+
                               Provider.of<PackageProvider>(context,
                                       listen: false)
-                                  .updateBookingItem(_bookingItemToBeUpdated)
+                                  .updateBookingItem(bookingItem)
                                   .then((value) {
+                                EasyLoading.dismiss();
+
                                 if (value == 200) {
                                   Provider.of<PackageProvider>(context,
                                           listen: false)
@@ -352,7 +363,6 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                     setState(() {
                                       _isLoading = false;
                                     });
-                                    EasyLoading.dismiss();
                                     GoRouter.of(context)
                                         .push('/${PackagesScreen.routeName}');
                                   });

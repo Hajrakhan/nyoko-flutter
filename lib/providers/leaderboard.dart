@@ -5,7 +5,7 @@ import 'package:nyoko/models/topten.dart';
 
 class LeaderboardProvider extends ChangeNotifier {
   TopTenModel? _leaderboard;
-  bool getIsLoading = false;
+  bool isLoading = false;
 
   TopTenModel? get leaderboard {
     return _leaderboard;
@@ -14,11 +14,11 @@ class LeaderboardProvider extends ChangeNotifier {
   LeaderboardProvider() {
     getLeaderboard();
   }
-  Future<TopTenModel> getLeaderboard() async {
+  Future<void> getLeaderboard() async {
+    isLoading = true;
     try {
-      final leaderboard = await TransactionsBe.getTopTen();
+      _leaderboard = await TransactionsBe.getTopTen();
       LocalStorage storage = LocalStorage('nyoko');
-      _leaderboard = leaderboard;
       //if i am logged in search for my position in the leaderboard and add it to the model
       if (storage.getItem('email') != null) {
         //find my position
@@ -29,7 +29,7 @@ class LeaderboardProvider extends ChangeNotifier {
           _leaderboard!.amount = _leaderboard!.data[myPosition].amount;
         }
       }
-      return leaderboard;
+      isLoading = false;
     } catch (e) {
       rethrow;
     }

@@ -45,8 +45,6 @@ class _SearchedUserState extends State<SearchedUser> {
 
   @override
   Widget build(BuildContext context) {
-    var reviews = Provider.of<ReviewsProvider>(context, listen: false)
-        .fetchReviewsCountandAvrage(widget.searched.photographer!.id);
     //a container with rounded corners a background picture and a text with slightlu darken from bottom
     return GestureDetector(
       onTap: () async {
@@ -88,6 +86,16 @@ class _SearchedUserState extends State<SearchedUser> {
                         "https://picsum.photos/250?image=9",
                     fit: BoxFit.cover,
                     placeholder: (context, url) => Center(
+                      child: Shimmer.fromColors(
+                        baseColor: Colors.black,
+                        highlightColor: Colors.grey,
+                        child: Container(
+                          margin: const EdgeInsets.only(bottom: 20),
+                          height: 200,
+                        ),
+                      ),
+                    ),
+                    errorWidget: (context, s, url) => Center(
                       child: Shimmer.fromColors(
                         baseColor: Colors.black,
                         highlightColor: Colors.grey,

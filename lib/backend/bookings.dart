@@ -199,12 +199,12 @@ class Bookings {
 
   //update a package
   // Update booking item by id
-  Future<int> updateBookingItem(UpdateBookingItem bookingItem) async {
+  Future<int> updateBookingItem(Map bookingItem) async {
     try {
       // Make a put request to update booking item on server
       final response = await ApiWrapper.updatePackageWithMultipart(
           '/booking/bookingItem/',
-          body: bookingItem.toMap(),
+          body: bookingItem,
           isauthenticated: true);
       // Decode the response body to a string
       debugPrint(response.reasonPhrase);

@@ -37,6 +37,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     Provider.of<BookingP>(context, listen: false).getBookingsBe();
+    Provider.of<PackageProvider>(context, listen: false).getPackages();
+    Provider.of<LeaderboardProvider>(context, listen: false).getLeaderboard();
+    Provider.of<ProfileP>(context, listen: false).getCompletionStatus();
 
     super.initState();
     Provider.of<Authentication>(context, listen: false)
@@ -167,7 +170,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Widget topGridDesktop() {
-    Provider.of<PackageProvider>(context, listen: false).getPackages();
     return Container(
       padding: const EdgeInsets.symmetric(
           vertical: AlignmentConstants.spaceBetweenCards),
@@ -187,88 +189,83 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
               ),
               child: Consumer<ProfileP>(
-                builder: (context, ProfileP profile, child) {
-                  return FutureBuilder(
-                      future: profile.completionStatus(),
-                      builder: (context, AsyncSnapshot snapshot) {
-                        if (snapshot.hasData) {
-                          return GestureDetector(
-                            onTap: () async {
-                              if (snapshot.data == 100) {
-                                await GoRouter.of(context)
-                                    .push('/${ProfileScreen.routeName}');
-                              } else {
-                                await GoRouter.of(context)
-                                    .push('/${ChecklistScreen.routeName}');
-
-                                setState(() {});
-                              }
-                            },
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                FittedBox(
-                                    fit: BoxFit.fitWidth,
-                                    child: Text(
-                                      'Profile',
-                                      style:
-                                          DashboardStyles.topGridHeadingStyle(),
-                                    )),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                snapshot.data == 100
-                                    ? SvgPicture.asset(
-                                        'assets/icons/dashboard_checklist.svg',
-                                        height: 32,
-                                        color: Colors.green,
-                                      )
-                                    : const Icon(
-                                        Icons.incomplete_circle,
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        size: 32,
-                                      ),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                Text(
-                                    snapshot.data != null && snapshot.data != 0
-                                        ? '${snapshot.data}% '
-                                        : '20% ',
-                                    style: DashboardStyles.topGridBodyStyle()),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                              ],
-                            ),
-                          );
+                builder: (context, ProfileP profileP, child) {
+                  if (profileP.isLoading == false) {
+                    return GestureDetector(
+                      onTap: () async {
+                        if (profileP.completionStatus == 100) {
+                          await GoRouter.of(context)
+                              .push('/${ProfileScreen.routeName}');
                         } else {
-                          return Shimmer.fromColors(
-                            direction: ShimmerDirection.ltr,
-                            baseColor: Colors.black38,
-                            highlightColor: Colors.white38,
-                            child: Container(
-                              height: 140,
-                              width: 200,
-                              decoration: BoxDecoration(
-                                color: ColorConsts.kCardsColor,
-                                borderRadius: const BorderRadius.all(
-                                  Radius.circular(6),
-                                ),
-                                border: Border.all(
-                                  color: ColorConsts.kCardsColor,
-                                  width: 0,
-                                ),
-                              ),
-                            ),
-                          );
+                          await GoRouter.of(context)
+                              .push('/${ChecklistScreen.routeName}');
+
+                          setState(() {});
                         }
-                      });
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          FittedBox(
+                              fit: BoxFit.fitWidth,
+                              child: Text(
+                                'Profile',
+                                style: DashboardStyles.topGridHeadingStyle(),
+                              )),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          profileP.completionStatus == 100
+                              ? SvgPicture.asset(
+                                  'assets/icons/dashboard_checklist.svg',
+                                  height: 32,
+                                  color: Colors.green,
+                                )
+                              : const Icon(
+                                  Icons.incomplete_circle,
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  size: 32,
+                                ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                              profileP.completionStatus != null &&
+                                      profileP.completionStatus != 0
+                                  ? '${profileP.completionStatus}% '
+                                  : '20% ',
+                              style: DashboardStyles.topGridBodyStyle()),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                        ],
+                      ),
+                    );
+                  } else {
+                    return Shimmer.fromColors(
+                      direction: ShimmerDirection.ltr,
+                      baseColor: Colors.black38,
+                      highlightColor: Colors.white38,
+                      child: Container(
+                        height: 140,
+                        width: 200,
+                        decoration: BoxDecoration(
+                          color: ColorConsts.kCardsColor,
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(6),
+                          ),
+                          border: Border.all(
+                            color: ColorConsts.kCardsColor,
+                            width: 0,
+                          ),
+                        ),
+                      ),
+                    );
+                  }
                 },
               ),
             ),
@@ -291,70 +288,65 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
               ),
               child: Consumer<LeaderboardProvider>(
-                builder: (context, LeaderboardProvider leaderboard, child) {
-                  return FutureBuilder(
-                      future: leaderboard.getLeaderboard(),
-                      builder: (context, AsyncSnapshot snapshot) {
-                        if (snapshot.hasData) {
-                          return GestureDetector(
-                            onTap: () {
-                              GoRouter.of(context)
-                                  .push('/${LeaderBoardScreen.routeName}');
-                            },
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisSize: MainAxisSize.max,
-                              children: [
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                Text('Rank',
-                                    style:
-                                        DashboardStyles.topGridHeadingStyle()),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                SvgPicture.asset(
-                                  'assets/icons/dashboard_rank.svg',
-                                  height: 32,
-                                ),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                Text(
-                                    snapshot.data != null
-                                        ? '${snapshot.data.rank}'
-                                        : '0',
-                                    style: DashboardStyles.topGridBodyStyle()),
-                                const SizedBox(
-                                  height: 18,
-                                ),
-                              ],
-                            ),
-                          );
-                        } else {
-                          return Shimmer.fromColors(
-                            direction: ShimmerDirection.ltr,
-                            baseColor: Colors.black38,
-                            highlightColor: Colors.white38,
-                            child: Container(
-                              height: 140,
-                              width: 200,
-                              decoration: BoxDecoration(
-                                color: ColorConsts.kCardsColor,
-                                borderRadius: const BorderRadius.all(
-                                  Radius.circular(6),
-                                ),
-                                border: Border.all(
-                                  color: ColorConsts.kCardsColor,
-                                  width: 0,
-                                ),
-                              ),
-                            ),
-                          );
-                        }
-                      });
+                builder: (context, LeaderboardProvider leaderboardP, child) {
+                  if (leaderboardP.isLoading == false) {
+                    return GestureDetector(
+                      onTap: () {
+                        GoRouter.of(context)
+                            .push('/${LeaderBoardScreen.routeName}');
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text('Rank',
+                              style: DashboardStyles.topGridHeadingStyle()),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          SvgPicture.asset(
+                            'assets/icons/dashboard_rank.svg',
+                            height: 32,
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                              leaderboardP.leaderboard! != null
+                                  ? '${leaderboardP.leaderboard!.rank}'
+                                  : '0',
+                              style: DashboardStyles.topGridBodyStyle()),
+                          const SizedBox(
+                            height: 18,
+                          ),
+                        ],
+                      ),
+                    );
+                  } else {
+                    return Shimmer.fromColors(
+                      direction: ShimmerDirection.ltr,
+                      baseColor: Colors.black38,
+                      highlightColor: Colors.white38,
+                      child: Container(
+                        height: 140,
+                        width: 200,
+                        decoration: BoxDecoration(
+                          color: ColorConsts.kCardsColor,
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(6),
+                          ),
+                          border: Border.all(
+                            color: ColorConsts.kCardsColor,
+                            width: 0,
+                          ),
+                        ),
+                      ),
+                    );
+                  }
                 },
               ),
             ),

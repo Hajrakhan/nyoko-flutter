@@ -61,11 +61,11 @@ class PackageProvider with ChangeNotifier {
   }
 
   //update a package
-  Future<int> updateBookingItem(UpdateBookingItem package) async {
+  Future<int> updateBookingItem(Map package) async {
     //if cover image is a url set it to null
-    if (package.coverImage.startsWith('http') ?? false) {
-      package.coverImage = '';
-    }
+    // if (package.coverImage.startsWith('http') ?? false) {
+    // package.coverImage = '';
+    // }
     var response = await Bookings().updateBookingItem(package);
     return response;
   }

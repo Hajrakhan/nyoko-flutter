@@ -399,7 +399,6 @@ class _MyAppState extends State<MyApp> {
                 builder: (context, __) {
                   Provider.of<BookingP>(context, listen: false)
                       .selectedBooking = null;
-
                   return ShootDetailScreen(
                     bookingId: int.parse(__.pathParameters['id']!),
                     onPressed: __.extra == null

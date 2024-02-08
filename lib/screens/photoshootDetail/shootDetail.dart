@@ -32,6 +32,7 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
         .getDeliverables(widget.bookingId);
 
     super.initState();
+    print(Provider.of<BookingP>(context, listen: false).selectedBooking);
     if (Provider.of<BookingP>(context, listen: false).selectedBooking == null) {
       EasyLoading.show(status: 'Loading...');
 

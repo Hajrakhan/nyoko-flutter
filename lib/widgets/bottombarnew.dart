@@ -83,6 +83,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
 
   @override
   void initState() {
+    Provider.of<ChatProvider>(context, listen: false).getPaginatedChats();
+
     _controller = PersistentTabController(initialIndex: widget.selectedIndex!);
     super.initState();
     Provider.of<Authentication>(context, listen: false)
@@ -114,13 +116,9 @@ class _BottomBarNewState extends State<BottomBarNew> {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
     bool isloggedIn = Provider.of<Authentication>(context).isAuth;
-    Provider.of<ChatProvider>(context, listen: false).getPaginatedChats();
-    Provider.of<NotificationProvider>(context, listen: false)
-        .getNewNotifications();
-    Provider.of<NotificationProvider>(context, listen: false)
-        .getNotifications();
     bool notificationOnOtherSide =
         Provider.of<NotificationProvider>(context).haveNewNotifications();
+
     return Scaffold(
       restorationId: 'bottombarnew',
       body: PersistentTabView(
