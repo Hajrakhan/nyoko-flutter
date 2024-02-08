@@ -7,6 +7,7 @@ import 'package:nyoko/models/announcement.dart';
 class AnnouncementsData {
   static Future<List<AnnouncementModel>> getAnnouncements(
       {int offset = 0, int limit = 10}) async {
+    print('');
     try {
       final response = await ApiWrapper.get(
           '/notification/announcements/?offset=$offset&limit=$limit');

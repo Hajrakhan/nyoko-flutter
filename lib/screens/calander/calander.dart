@@ -31,6 +31,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
     setState(() {
       _date = DateTime.now();
       _rangeStart = DateTime.now();
+
       _rangeEnd = DateTime.now();
     });
     super.initState();
