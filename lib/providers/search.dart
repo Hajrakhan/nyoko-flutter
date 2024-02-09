@@ -62,16 +62,28 @@ class SearchP with ChangeNotifier {
             });
   }
 
-  Future<void> getInyourAO(String search,
-      {String? cid, String? gender, String? minPrice, String? maxPrice}) async {
+  Future<List<SearchedUserModel>> getInyourAO(String search,
+      {String? cid,
+      String? gender,
+      String? minPrice,
+      String? maxPrice,
+      int? pageKey,
+      int? pageSize}) async {
     _loading = true;
+    List<SearchedUserModel> inyourAO = [];
+
     savedUsers = await userP.getSavedList();
     await SearchData()
-        .searchUser(search, date: DateTime.now().toString())
+        .searchUser(search,
+            date: DateTime.now().toString(),
+            pageKey: pageKey,
+            pageSize: pageSize)
         .then((value) => {
               setInyourAO(value),
+              inyourAO = value,
               _loading = false,
             });
+    return inyourAO;
   }
 
   //get searched photographers bu username retern usermodel list

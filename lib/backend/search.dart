@@ -69,17 +69,27 @@ class SearchData {
   ///search/user/{searchterm}/{datetime}
 
   Future<List<SearchedUserModel>> searchUser(String search,
-      {String? date}) async {
+      {int? pageKey, int? pageSize, String? date}) async {
     try {
-      final response = await ApiWrapper.get(
-          '/search/user?format=json&searchterm=$search',
-          isauthenticated: true);
+      final response;
+      if (pageKey != null) {
+        response = await ApiWrapper.get(
+            '/search/user?format=json&searchterm=$search&offset=$pageKey&limit=$pageSize',
+            isauthenticated: true);
+      } else {
+        response = await ApiWrapper.get(
+            '/search/user?format=json&searchterm=$search/',
+            isauthenticated: true);
+      }
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         List<SearchedUserModel> searched = [];
         for (var i = 0; i < data.length; i++) {
           searched.add(SearchedUserModel.fromMap(data[i]));
         }
+        print(pageSize);
+        print(pageKey);
+        print('size of result+ ${searched.length}');
         return searched;
       } else {
         return [];
