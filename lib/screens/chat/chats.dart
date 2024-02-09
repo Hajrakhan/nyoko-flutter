@@ -47,7 +47,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final RefreshController chatRefreshController = RefreshController();
     final RefreshController notificationRefreshController =
         RefreshController(initialRefresh: true);
-    // Provider.of<ChatProvider>(context, listen: false).getChats(10, 0);
     final RefreshController announcementRefreshController = RefreshController();
 
     bool isPhotographer =

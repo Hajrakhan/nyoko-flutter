@@ -399,7 +399,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               extra: {
                                 "name":
                                     ' ${value.chat!.photographerId!.firstName} ${value.chat!.photographerId!.lastName}',
-                                "avatar": value.chat!.photographerId!.coverPhoto
+                                "avatar":
+                                    value.chat!.photographerId!.profilePhoto
                               })
                         })
               },
