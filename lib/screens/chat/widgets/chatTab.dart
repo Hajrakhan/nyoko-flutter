@@ -69,7 +69,15 @@ class _BeerListViewState extends State<ChatShow> {
         child: PagedListView<int, ChatModel>(
             pagingController: _pagingController,
             builderDelegate: PagedChildBuilderDelegate<ChatModel>(
-                firstPageProgressIndicatorBuilder: (context) {
+                noItemsFoundIndicatorBuilder: (context) {
+              return Container(
+                alignment: Alignment.topCenter,
+                padding: EdgeInsets.only(top: 20, bottom: 140),
+                child: nothingFound(
+                  'You don\'t have any new messages yet, but when you do, you\'ll see them here.',
+                ),
+              );
+            }, firstPageProgressIndicatorBuilder: (context) {
               return chatLazyLoading();
             }, firstPageErrorIndicatorBuilder: (context) {
               return chatLazyLoading();
