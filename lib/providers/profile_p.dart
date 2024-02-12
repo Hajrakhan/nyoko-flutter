@@ -130,11 +130,15 @@ class ProfileP with ChangeNotifier {
   }
 
   //completionStatus
-  void getCompletionStatus() async {
-    isLoading == true;
-    await Profile.completionStatus().then((value) => completionStatus = value);
+  Future<void> getCompletionStatus() async {
+    isLoading = true;
+    await Profile.completionStatus().then((value) {
+      completionStatus = value;
 
-    isLoading = false;
+      isLoading = false;
+    });
+
+    notifyListeners();
   }
 
   //get currency

@@ -26,7 +26,6 @@ class ChatProvider with ChangeNotifier {
     bool isMessagePresent = _messages.any((msg) => msg.id == message.id);
 
     // If message ID is not present, add it to the beginning of the list
-    print('is message pre $isMessagePresent');
     if (!isMessagePresent) {
       _messages.insert(0, message);
       notifyListeners();
@@ -146,10 +145,9 @@ class ChatProvider with ChangeNotifier {
       print('sending message');
       Message messageSent = await chatController.sendMessage(message);
       int chatId = messageSent.chatId!;
+
       //if not already in chats
-      // if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {
-      //   await getChats();
-      // }
+      if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
       //now add the last message to the chat
       // paginatedChats[paginatedChats.indexWhere((element) => element.chat!.id == chatId)].message =
       // messageSent;

@@ -285,13 +285,17 @@ class _BottomBarNewState extends State<BottomBarNew> {
                       if (Provider.of<ProfileP>(context)
                           .isVerifiedPhotographer()) {
                         hasUnseenMessage = chatP.chats.any((e) =>
-                            e.message!.seen == false &&
-                            e.message?.userId!.id !=
-                                e.chat?.photographerId!.id);
+                            e.message != null
+                                ? e.message!.seen == false &&
+                                    e.message?.userId!.id !=
+                                        e.chat?.photographerId!.id
+                                : false);
                       } else {
                         hasUnseenMessage = chatP.chats.any((e) =>
-                            e.message!.seen == false &&
-                            e.message?.userId!.id != e.chat?.userId!.id);
+                            e.message != null
+                                ? e.message!.seen == false &&
+                                    e.message?.userId!.id != e.chat?.userId!.id
+                                : false);
                       }
 
                       return notif.newNotificationCount > 0 || hasUnseenMessage

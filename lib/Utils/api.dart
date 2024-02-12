@@ -28,6 +28,7 @@ class ApiWrapper {
         'Content-Type': 'application/json',
       };
     }
+    print(path);
     return await http.get(Uri.parse(_baseUrl! + _version! + path),
         headers: headers);
   }

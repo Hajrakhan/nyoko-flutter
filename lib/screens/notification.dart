@@ -46,7 +46,8 @@ class _NotificationTileState extends State<NotificationTile> {
         setState(() {
           widget.notification.read = true;
         });
-        if (widget.notification.type == 'approval_request_approved') {
+        if (widget.notification.type == 'approval_request_approved' ||
+            widget.notification.type == 'Complete your profile') {
           //refresh users
           LocalStorage storage = LocalStorage('nyoko');
           storage.deleteItem('data_verified');

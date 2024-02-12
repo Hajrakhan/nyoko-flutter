@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/models/chat.dart';
+import 'package:nyoko/models/searched.dart';
+import 'package:nyoko/models/searchedUser.dart';
+import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
@@ -21,7 +26,11 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   TextEditingController controller = TextEditingController();
+  static const _pageSize = 5;
+  bool? isLoading;
 
+  final PagingController<int, SearchedUserModel> _pagingController =
+      PagingController(firstPageKey: 0);
 //location service enabled or not
   Future<String> _getLocationInfo() async {
     try {
@@ -31,17 +40,38 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  Future<void> _fetchPage(int pageKey) async {
+    try {
+      isLoading = true;
+      List<SearchedUserModel> newItems = await Provider.of<SearchP>(context,
+              listen: false)
+          .getInyourAO('Doha, Qatar', pageKey: pageKey, pageSize: _pageSize);
+      isLoading = false;
+      final isLastPage = newItems.length < _pageSize;
+      if (isLastPage) {
+        _pagingController.appendLastPage(newItems);
+      } else {
+        final nextPageKey = pageKey + newItems.length;
+        _pagingController.appendPage(newItems, nextPageKey);
+      }
+    } catch (error) {
+      print(error);
+      _pagingController.error = error;
+    }
+  }
+
   @override
   void initState() {
+    // TODO: implement initState
+    _pagingController.addPageRequestListener((pageKey) {
+      _fetchPage(pageKey);
+    });
     super.initState();
-    // clear the searched list
-    Provider.of<SearchP>(context, listen: false).getInyourAO('Doha, Qatar');
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-
     // clear the searched list
     //if role is photographer then navigate to photographer home screen
     bool ispr = Provider.of<ProfileP>(context, listen: false).isPhotographer();
@@ -92,81 +122,37 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(
                         height: 30,
                       ),
-                      if (snapshot.data != null)
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Photographers in ${controller.text}',
-                              style: const TextStyle(
-                                color: ColorConsts.kTextColor,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: kFontFamily,
-                                letterSpacing: 1,
-                              ),
-                            ),
-                            Consumer<SearchP>(
-                              builder: (context, SearchP searched, child) {
-                                if (searched.loading) {
-                                  return lazyLoading();
-                                }
-                                if (searched.inyourAO.isEmpty) {
-                                  return Container(
-                                    height: 200,
-                                    margin: const EdgeInsets.symmetric(
-                                      vertical: AlignmentConstants.topPadding,
-                                    ),
-                                    width: double.infinity,
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 20),
-                                    decoration: BoxDecoration(
-                                      color: ColorConsts.kCardsColor,
-                                      borderRadius: BorderRadius.circular(
-                                          AlignmentConstants.borderRadius),
-                                    ),
-                                    child: const Center(
-                                      child: Text(
-                                        'We could not find any photographers in your area',
-                                        style: TextStyle(
-                                          color: ColorConsts.kBodyTextColor,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w500,
-                                          fontFamily: kFontFamily,
-                                          letterSpacing: 1.2,
-                                        ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
-                                  );
-                                }
-                                return Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    ListView.builder(
-                                      shrinkWrap: true,
-                                      clipBehavior: Clip.none,
-                                      padding: const EdgeInsets.only(
-                                          bottom: 20, top: 20),
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      itemCount: searched.inyourAO.length,
-                                      itemBuilder: (context, index) {
-                                        return SearchedUser(
-                                          searched: searched.inyourAO[index],
-                                          selectedsDate: DateTime.now(),
-                                          selectedeDate: DateTime.now(),
-                                          location: controller.text,
-                                        );
-                                        return SizedBox();
-                                      },
-                                    ),
-                                  ],
-                                );
-                              },
-                            )
-                          ],
+                      Text(
+                        'Photographers in ${controller.text}',
+                        style: const TextStyle(
+                          color: ColorConsts.kTextColor,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400,
+                          fontFamily: kFontFamily,
+                          letterSpacing: 1,
                         ),
+                      ),
+                      SizedBox(
+                        width: MediaQuery.of(context).size.width,
+                        height: 700,
+                        child: PagedListView<int, SearchedUserModel>(
+                            pagingController: _pagingController,
+                            builderDelegate:
+                                PagedChildBuilderDelegate<SearchedUserModel>(
+                                    firstPageProgressIndicatorBuilder:
+                                        (context) {
+                              return lazyLoading();
+                            }, firstPageErrorIndicatorBuilder: (context) {
+                              return lazyLoading();
+                            }, itemBuilder: (context, searched, index) {
+                              return SearchedUser(
+                                searched: searched,
+                                selectedsDate: DateTime.now(),
+                                selectedeDate: DateTime.now(),
+                                location: controller.text,
+                              );
+                            })),
+                      ),
                     ],
                   );
                 },
