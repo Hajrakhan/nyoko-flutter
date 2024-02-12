@@ -329,7 +329,6 @@ class _EditProfileState extends State<EditProfile> {
                             height: 46,
                             child: ElevatedButton(
                               onPressed: () {
-                                EasyLoading.show(status: 'Updating');
                                 ProfileModel profileModel = ProfileModel(
                                   firstName: firstName.text,
                                   lastName: lastName.text,
@@ -344,6 +343,8 @@ class _EditProfileState extends State<EditProfile> {
                                   camera: cameraController.text,
                                 );
                                 if (_formKey.currentState!.validate()) {
+                                  EasyLoading.show(status: 'Updating');
+
                                   Provider.of<ProfileP>(context, listen: false)
                                       .updateProfile(profileModel)
                                       .then((value) => {

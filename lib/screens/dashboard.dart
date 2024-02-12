@@ -201,6 +201,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               .push('/${ChecklistScreen.routeName}');
 
                           setState(() {});
+                          await Provider.of<ProfileP>(context, listen: false)
+                              .getCompletionStatus();
                         }
                       },
                       child: Column(
