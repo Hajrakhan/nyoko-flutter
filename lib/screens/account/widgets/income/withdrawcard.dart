@@ -18,7 +18,7 @@ Widget withdrawCard(String? symbol, BuildContext context, double? amount) {
       children: [
         Center(
           child: Text(
-            '${symbol} ${amount.toString()}',
+            '${symbol} ${amount!.toStringAsFixed(0)}',
             style: const TextStyle(
               color: ColorConsts.kHeadingsAndLogosColor,
               fontSize: 22,
