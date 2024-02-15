@@ -1,155 +1,89 @@
 import 'dart:convert';
 
-class TopTenModel {
-  String currency;
-  String symbol;
-  int rank = 0;
-  double amount = 0;
-  List<Datum> data;
+TopTenModel topTenModelFromJson(String str) =>
+    TopTenModel.fromJson(json.decode(str));
 
+String topTenModelToJson(TopTenModel data) => json.encode(data.toJson());
+
+class TopTenModel {
+  int? rank;
+  double? amount;
+  String? currency;
+  String? symbol;
+  List<Datum>? data;
   TopTenModel({
-    required this.currency,
-    required this.symbol,
-    required this.rank,
-    required this.amount,
-    required this.data,
+    this.rank,
+    this.amount,
+    this.currency,
+    this.symbol,
+    this.data,
   });
 
-  factory TopTenModel.fromJson(String str) =>
-      TopTenModel.fromMap(json.decode(str));
-
-  String toJson() => json.encode(toMap());
-
-  factory TopTenModel.fromMap(Map<String, dynamic> json) => TopTenModel(
-        currency: json["currency"],
-        symbol: json["symbol"],
+  factory TopTenModel.fromJson(Map<String, dynamic> json) => TopTenModel(
         rank: json["rank"],
         amount: json["amount"],
-        data: List<Datum>.from(json["data"].map((x) => Datum.fromMap(x))),
+        currency: json["currency"],
+        symbol: json["symbol"],
+        data: json["data"] == null
+            ? []
+            : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
       );
 
-  Map<String, dynamic> toMap() => {
-        "currency": currency,
-        "symbol": symbol,
+  Map<String, dynamic> toJson() => {
         "rank": rank,
         "amount": amount,
-        "data": List<dynamic>.from(data.map((x) => x.toMap())),
+        "currency": currency,
+        "symbol": symbol,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
       };
 }
 
 class Datum {
-  Photographer photographer;
-  double amount;
+  int? photographer;
+  int? photographerId;
+  String? photographerUsername;
+  String? photographerFirstName;
+  String? photographerLastName;
+  String? photographerPhone;
+  String? photographerEmail;
+  int? photographerCurrency;
+  double? revenue;
 
   Datum({
-    required this.photographer,
-    required this.amount,
+    this.photographer,
+    this.photographerId,
+    this.photographerUsername,
+    this.photographerFirstName,
+    this.photographerLastName,
+    this.photographerPhone,
+    this.photographerEmail,
+    this.photographerCurrency,
+    this.revenue,
   });
 
-  factory Datum.fromJson(String str) => Datum.fromMap(json.decode(str));
-
-  String toJson() => json.encode(toMap());
-
-  factory Datum.fromMap(Map<String, dynamic> json) => Datum(
-        photographer: Photographer.fromMap(json["photographer"]),
-        amount: json["amount"]?.toDouble(),
+  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
+        photographer: json["photographer"],
+        photographerId: json["photographerId"],
+        photographerUsername: json["photographerUsername"],
+        photographerFirstName: json["photographerFirstName"],
+        photographerLastName: json["photographerLastName"],
+        photographerPhone: json["photographerPhone"],
+        photographerEmail: json["photographerEmail"],
+        photographerCurrency: json["photographerCurrency"],
+        revenue: json["revenue"],
       );
 
-  Map<String, dynamic> toMap() => {
-        "photographer": photographer.toMap(),
-        "amount": amount,
-      };
-}
-
-class Photographer {
-  int id;
-  String username;
-  String firstName;
-  String lastName;
-  String email;
-  String phone;
-  int currency;
-  String languages;
-  String homeLocation;
-  String gender;
-  String profilePhoto;
-  String? coverPhoto;
-  DateTime dateBirth;
-  dynamic availability;
-  bool published;
-  String camera;
-  int warning;
-  String about;
-  bool dataVerified;
-
-  Photographer({
-    required this.id,
-    required this.username,
-    required this.firstName,
-    required this.lastName,
-    required this.email,
-    required this.phone,
-    required this.currency,
-    required this.languages,
-    required this.homeLocation,
-    required this.gender,
-    required this.profilePhoto,
-    required this.coverPhoto,
-    required this.dateBirth,
-    required this.availability,
-    required this.published,
-    required this.camera,
-    required this.warning,
-    required this.about,
-    required this.dataVerified,
-  });
-
-  factory Photographer.fromJson(String str) =>
-      Photographer.fromMap(json.decode(str));
-
-  String toJson() => json.encode(toMap());
-
-  factory Photographer.fromMap(Map<String, dynamic> json) => Photographer(
-        id: json["id"],
-        username: json["username"],
-        firstName: json["first_name"],
-        lastName: json["last_name"],
-        email: json["email"],
-        phone: json["phone"],
-        currency: json["currency"],
-        languages: json["languages"],
-        homeLocation: json["home_location"],
-        gender: json["gender"],
-        profilePhoto: json["profile_photo"],
-        coverPhoto: json["cover_photo"],
-        dateBirth: DateTime.parse(json["date_birth"]),
-        availability: json["availability"],
-        published: json["published"],
-        camera: json["camera"],
-        warning: json["warning"],
-        about: json["about"],
-        dataVerified: json["data_verified"],
-      );
-
-  Map<String, dynamic> toMap() => {
-        "id": id,
-        "username": username,
-        "first_name": firstName,
-        "last_name": lastName,
-        "email": email,
-        "phone": phone,
-        "currency": currency,
-        "languages": languages,
-        "home_location": homeLocation,
-        "gender": gender,
-        "profile_photo": profilePhoto,
-        "cover_photo": coverPhoto,
-        "date_birth": dateBirth.toIso8601String(),
-        "availability": availability,
-        "published": published,
-        "camera": camera,
-        "warning": warning,
-        "about": about,
-        "data_verified": dataVerified,
+  Map<String, dynamic> toJson() => {
+        "photographer": photographer,
+        "photographerId": photographerId,
+        "photographerUsername": photographerUsername,
+        "photographerFirstName": photographerFirstName,
+        "photographerLastName": photographerLastName,
+        "photographerPhone": photographerPhone,
+        "photographerEmail": photographerEmail,
+        "photographerCurrency": photographerCurrency,
+        "revenue": revenue,
       };
 }

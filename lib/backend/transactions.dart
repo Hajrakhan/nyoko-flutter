@@ -9,8 +9,7 @@ class TransactionsBe {
     try {
       final response =
           await ApiWrapper.get('/payment/topten/', isauthenticated: true);
-      var data = json.decode(utf8.decode(response.bodyBytes));
-      return TopTenModel.fromMap(data as Map<String, dynamic>);
+      return topTenModelFromJson(response.body);
     } catch (e) {
       throw Exception(e);
     }

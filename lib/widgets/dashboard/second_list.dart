@@ -105,7 +105,7 @@ Widget listDashboardDesktop(BuildContext context) {
                         );
                       }
                       return Text(
-                        '${value.leaderboard?.currency} ${value.leaderboard?.amount.round() ?? 0}',
+                        '${value.leaderboard?.currency} ${value.leaderboard?.amount!.toStringAsFixed(0) ?? 0}',
                         style: DashboardStyles.statisticValueStyle(),
                       );
                     },
