@@ -112,8 +112,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             Icons.toggle_on_outlined,
                             color: ColorConsts.kBodyTextColor,
                           ),
-                          onTap: () async {
-                            await Provider.of<ProfileP>(context, listen: false)
+                          onTap: () {
+                            Provider.of<ProfileP>(context, listen: false)
                                 .switchProfile()
                                 .then((value) {
                               GoRouter.of(context).pushReplacement('/');

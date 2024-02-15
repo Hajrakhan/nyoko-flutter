@@ -168,7 +168,7 @@ class _ViewPackageState extends State<ViewPackage> {
                                           Navigator.pop(context),
                                         });
                                   } else if (value == 'edit') {
-                                    GoRouter.of(context).push(
+                                    GoRouter.of(context).replace(
                                         '/${EditPkgWidget.routeName}',
                                         extra: widget.package);
                                   }

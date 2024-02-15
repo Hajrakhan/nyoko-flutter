@@ -34,6 +34,7 @@ class Profile {
       } else {
         storage.setItem('role', 'photographer');
       }
+      return Future.value(true);
     } catch (e, s) {
       throw Exception(e);
     }
