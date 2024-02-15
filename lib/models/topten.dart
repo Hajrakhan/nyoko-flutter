@@ -7,7 +7,7 @@ String topTenModelToJson(TopTenModel data) => json.encode(data.toJson());
 
 class TopTenModel {
   int? rank;
-  double? amount;
+  int? amount;
   String? currency;
   String? symbol;
   List<Datum>? data;
@@ -49,7 +49,7 @@ class Datum {
   String? photographerPhone;
   String? photographerEmail;
   int? photographerCurrency;
-  double? revenue;
+  int? revenue;
 
   Datum({
     this.photographer,

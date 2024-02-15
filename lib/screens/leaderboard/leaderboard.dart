@@ -163,7 +163,7 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                                           //currency
                                           textAlign: TextAlign.end,
 
-                                          '${leaderboard.leaderboard!.currency} ${leaderboard.leaderboard!.data![index].revenue!.toStringAsFixed(0)}',
+                                          '${leaderboard.leaderboard!.currency} ${leaderboard.leaderboard!.data![index].revenue!}',
 
                                           style: const TextStyle(
                                             color: ColorConsts
