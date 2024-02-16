@@ -81,12 +81,12 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                                           .data!.profileCompletionPercentage ==
                                       0
                                   ? const AssetImage(
-                                      'assets/charts/checklist_20.png')
+                                      'assets/charts/checklist_25.png')
                                   : snapshot.data!
                                               .profileCompletionPercentage ==
                                           50
                                       ? const AssetImage(
-                                          'assets/charts/checklist_55.png')
+                                          'assets/charts/checklist_50.png')
                                       : snapshot.data!
                                                   .profileCompletionPercentage ==
                                               75
@@ -98,7 +98,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                                               ? const AssetImage(
                                                   'assets/charts/checklist_100.png')
                                               : const AssetImage(
-                                                  'assets/charts/checklist_20.png'),
+                                                  'assets/charts/checklist_25.png'),
                               fit: BoxFit.fitHeight,
                             ),
                           ),

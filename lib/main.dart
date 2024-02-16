@@ -449,6 +449,7 @@ class _MyAppState extends State<MyApp> {
         ), onDidReceiveNotificationResponse:
             (NotificationResponse notificationResponse) async {
       print(notificationResponse);
+      print(notificationResponse);
       if (notificationResponse.payload != null) {
         print('wqwq');
         String url = notificationResponse.payload!
