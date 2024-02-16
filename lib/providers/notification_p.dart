@@ -91,7 +91,7 @@ class NotificationProvider with ChangeNotifier {
     getNotifications();
   }
   Future<void> getNewNotifications() async {
-    final channel = await Notifications().getNewNotifications();
+    final channel = await Notifications.getNewNotifications();
     //listen to new notifications event
 
     channel.stream.listen((event) {

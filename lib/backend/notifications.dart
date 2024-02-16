@@ -75,7 +75,7 @@ class Notifications {
   }
 
   //get new notifications websocket
-  Future<IOWebSocketChannel> getNewNotifications() async {
+  static Future<IOWebSocketChannel> getNewNotifications() async {
     try {
       Future<IOWebSocketChannel> channel =
           WebSocketWrapper.connect('/ws/notifications/');
