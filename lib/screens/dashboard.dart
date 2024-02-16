@@ -8,6 +8,7 @@ import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/widgets/dashboard/pemding_req_bar.dart';
 import 'package:nyoko/widgets/dashboard/second_list.dart';
 import 'package:nyoko/widgets/photoshoots/not_found.dart';
@@ -39,7 +40,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     Provider.of<BookingP>(context, listen: false).getBookingsBe();
     Provider.of<PackageProvider>(context, listen: false).getPackages();
     Provider.of<LeaderboardProvider>(context, listen: false).getLeaderboard();
-    Provider.of<ProfileP>(context, listen: false).getCompletionStatus();
+    Provider.of<ProfileP>(context, listen: false).getChecklist();
 
     super.initState();
     Provider.of<Authentication>(context, listen: false)
@@ -193,7 +194,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   if (profileP.isLoading == false) {
                     return GestureDetector(
                       onTap: () async {
-                        if (profileP.completionStatus == 100) {
+                        if (profileP.checklist!.profileCompletionPercentage ==
+                            100) {
                           await GoRouter.of(context)
                               .push('/${ProfileScreen.routeName}');
                         } else {
@@ -202,7 +204,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                           setState(() {});
                           await Provider.of<ProfileP>(context, listen: false)
-                              .getCompletionStatus();
+                              .getChecklist();
                         }
                       },
                       child: Column(
@@ -221,7 +223,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           const SizedBox(
                             height: 20,
                           ),
-                          profileP.completionStatus == 100
+                          profileP.checklist!.profileCompletionPercentage == 100
                               ? SvgPicture.asset(
                                   'assets/icons/dashboard_checklist.svg',
                                   height: 32,
@@ -236,10 +238,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             height: 20,
                           ),
                           Text(
-                              profileP.completionStatus != null &&
-                                      profileP.completionStatus != 0
-                                  ? '${profileP.completionStatus}% '
-                                  : '20% ',
+                              profileP.checklist!.profileCompletionPercentage !=
+                                      null
+                                  ? '${profileP.checklist!.profileCompletionPercentage}% '
+                                  : '0% ',
                               style: DashboardStyles.topGridBodyStyle()),
                           const SizedBox(
                             height: 20,
