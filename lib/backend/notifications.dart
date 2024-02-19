@@ -6,6 +6,8 @@ import 'package:nyoko/models/notification.dart';
 import 'package:web_socket_channel/io.dart';
 
 class Notifications {
+  Future<IOWebSocketChannel> _channel =
+      WebSocketWrapper.connect('/ws/notifications/');
   //get all notifications
   Future<List<NotificationModel>> getNotifications() async {
     try {
@@ -75,11 +77,18 @@ class Notifications {
   }
 
   //get new notifications websocket
-  static Future<IOWebSocketChannel> getNewNotifications() async {
+  Future<IOWebSocketChannel> getNewNotifications() async {
     try {
-      Future<IOWebSocketChannel> channel =
-          WebSocketWrapper.connect('/ws/notifications/');
-      return channel;
+      return _channel;
+    } catch (e, s) {
+      throw Exception(e);
+    }
+  }
+
+  //disconnect websocket
+  Future<void> disconnect() async {
+    try {
+      await _channel.then((value) => value.sink.close());
     } catch (e, s) {
       throw Exception(e);
     }
