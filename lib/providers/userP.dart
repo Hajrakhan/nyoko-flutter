@@ -54,12 +54,6 @@ class UserP extends ChangeNotifier {
     return response;
   }
 
-  Future<ChecklistModel> getChecklist() async {
-    var response = await UserData().getProfileChecklist();
-    ChecklistModel checklist = ChecklistModel.fromMap(response);
-    return checklist;
-  }
-
   Future<int> setAvailability(SetAvailibityModel model) async {
     var response = await UserData().setAvailability(model);
     return response;

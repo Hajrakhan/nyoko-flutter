@@ -144,6 +144,8 @@ class NotificationProvider with ChangeNotifier {
       return _notifications
           .any((element) => element.forRole == 'user' && element.read == false);
     } else {
+      print(_notifications.any((element) =>
+          element.forRole == 'photographer' && element.read == false));
       return _notifications.any((element) =>
           element.forRole == 'photographer' && element.read == false);
     }
