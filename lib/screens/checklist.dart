@@ -158,6 +158,8 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                             .push('/${ProfileScreen.routeName}');
 
                         setState(() {});
+                        await Provider.of<ProfileP>(context, listen: false)
+                            .getChecklist();
                       },
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -196,8 +198,9 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       onTap: () async {
                         await GoRouter.of(context)
                             .push('/${ProfileScreen.routeName}');
-
                         setState(() {});
+                        await Provider.of<ProfileP>(context, listen: false)
+                            .getChecklist();
                       },
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -241,6 +244,8 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                             .push('/${CreatePkgWidget.routeName}');
 
                         setState(() {});
+                        await Provider.of<ProfileP>(context, listen: false)
+                            .getChecklist();
                       },
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.start,

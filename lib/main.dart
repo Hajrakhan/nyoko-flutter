@@ -397,8 +397,10 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: ShootDetailScreen.routeName,
                 builder: (context, __) {
-                  Provider.of<BookingP>(context, listen: false)
-                      .selectedBooking = null;
+                  if (__.extra == null) {
+                    Provider.of<BookingP>(context, listen: false)
+                        .selectedBooking = null;
+                  }
                   return ShootDetailScreen(
                     bookingId: int.parse(__.pathParameters['id']!),
                     onPressed: __.extra == null

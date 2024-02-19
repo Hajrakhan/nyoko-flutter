@@ -114,17 +114,19 @@ Widget packageCard({
               mainAxisSize: MainAxisSize.max,
               children: [
                 Expanded(
-                  flex: 7,
+                  flex: 4,
                   child: Text(
-                    category,
+                    category.capitalize(),
                     style: const TextStyle(
-                        color: ColorConsts.kBodyTextColor,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: kFontFamily,
-                        overflow: TextOverflow.ellipsis),
-                    overflow: TextOverflow.ellipsis,
+                      color: ColorConsts.kBodyTextColor,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: kFontFamily,
+                    ),
                   ),
+                ),
+                const SizedBox(
+                  width: 10,
                 ),
                 Text(
                   price.replaceAllMapped(
