@@ -384,6 +384,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           .getPackages();
                       Provider.of<LeaderboardProvider>(context, listen: false)
                           .getLeaderboard();
+                      Provider.of<ProfileP>(context, listen: false)
+                          .getChecklist();
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,

@@ -52,7 +52,9 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
         Iterable<Job> job = jobs.where(
           (element) => element.bookingId == widget.bookingId,
         );
-        job.first.uploadedFiles = [];
+        if (job.length > 0) {
+          job.first.uploadedFiles = [];
+        }
       }
     }
   }

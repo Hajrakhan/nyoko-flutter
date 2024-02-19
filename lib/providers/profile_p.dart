@@ -98,7 +98,7 @@ class ProfileP with ChangeNotifier {
 
   //switch the profile
   Future<void> switchProfile() async {
-    await Profile.switchProfile();
+    var temp = await Profile.switchProfile();
 
     BookingP bookingP = BookingP();
     bookingP.emptyBookingLists();
@@ -108,6 +108,7 @@ class ProfileP with ChangeNotifier {
     chat.emptyChat();
 
     await Auth.me();
+    return temp;
   }
 
   //update the profile
