@@ -47,139 +47,132 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     // ignore: deprecated_member_use
     return Scaffold(
-      body: GestureDetector(
-        onTap: () {
-          FocusScope.of(context).unfocus();
-        },
-        child: Center(
-          child: Container(
-            width: MediaQuery.of(context).size.width,
-            //background image
+      body: Center(
+        child: Container(
+          width: MediaQuery.of(context).size.width,
+          //background image
 
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: SingleChildScrollView(
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text(
-                      'NYOKO',
-                      style: TextStyle(
-                        fontSize: 50,
-                        fontWeight: FontWeight.w700,
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                      ),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: SingleChildScrollView(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    'NYOKO',
+                    style: TextStyle(
+                      fontSize: 50,
+                      fontWeight: FontWeight.w700,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                     ),
-                    const SizedBox(
-                      height: 50,
-                    ),
-                    errorVisible
-                        ? const InfoWidget(
-                            content: 'Invalid email or password',
-                            type: 'error',
-                          )
-                        : const SizedBox.shrink(),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        textCustom(title: 'Recieved an invite? '),
-                        linkCustom(
-                            title: 'Sign up here',
-                            onTap: () {
-                              GoRouter.of(context).push(
-                                  '/${SignupInvitationCodeScreen.routeName}');
-                            },
-                            underlined: true),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    inputCustom(
-                        hint: 'Email address',
-                        controller: emailController,
-                        obscureText: false,
-                        keyboardType: TextInputType.emailAddress,
-                        validator: Validators.validateEmail),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    inputCustom(
-                        hint: 'Password',
-                        controller: passwordController,
-                        obscureText: showPass ? false : true,
-                        trailingIcon: GestureDetector(
+                  ),
+                  const SizedBox(
+                    height: 50,
+                  ),
+                  errorVisible
+                      ? const InfoWidget(
+                          content: 'Invalid email or password',
+                          type: 'error',
+                        )
+                      : const SizedBox.shrink(),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      textCustom(title: 'Recieved an invite? '),
+                      linkCustom(
+                          title: 'Sign up here',
                           onTap: () {
-                            setState(() {
-                              showPass = !showPass;
-                            });
+                            GoRouter.of(context).push(
+                                '/${SignupInvitationCodeScreen.routeName}');
                           },
-                          child: Padding(
-                            padding: const EdgeInsets.only(right: 10),
-                            child: Icon(
-                              showPass
-                                  ? Icons.visibility
-                                  : Icons.visibility_off,
-                              color: Colors.grey,
-                              size: 20,
-                            ),
+                          underlined: true),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  inputCustom(
+                      hint: 'Email address',
+                      controller: emailController,
+                      obscureText: false,
+                      keyboardType: TextInputType.emailAddress,
+                      validator: Validators.validateEmail),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  inputCustom(
+                      hint: 'Password',
+                      controller: passwordController,
+                      obscureText: showPass ? false : true,
+                      trailingIcon: GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            showPass = !showPass;
+                          });
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 10),
+                          child: Icon(
+                            showPass ? Icons.visibility : Icons.visibility_off,
+                            color: Colors.grey,
+                            size: 20,
                           ),
                         ),
-                        keyboardType: TextInputType.visiblePassword,
-                        validator: Validators.passwordValidation),
-                    const SizedBox(
-                      height: 43,
-                    ),
-                    buttonCustom(
-                      title: 'Sign In',
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          //close the keyboard
-                          FocusScope.of(context).unfocus();
-                          EasyLoading.show(status: 'Signing in...');
-                          LoginModel loginModel = LoginModel(
-                            email: emailController.text,
-                            password: passwordController.text,
-                          );
+                      ),
+                      keyboardType: TextInputType.visiblePassword,
+                      validator: Validators.passwordValidation),
+                  const SizedBox(
+                    height: 43,
+                  ),
+                  buttonCustom(
+                    title: 'Sign In',
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                        //close the keyboard
+                        FocusScope.of(context).unfocus();
+                        EasyLoading.show(status: 'Signing in...');
+                        LoginModel loginModel = LoginModel(
+                          email: emailController.text,
+                          password: passwordController.text,
+                        );
 
-                          Provider.of<Authentication>(context, listen: false)
-                              .login(loginModel)
-                              .then((value) {
-                            if (value == 200) {
-                              EasyLoading.dismiss();
-                              GoRouter.of(context).pushReplacement('/');
-                            }
-                            if (value == 401) {
-                              EasyLoading.dismiss();
-                              setState(() {
-                                errorVisible = true;
-                              });
-                            }
-                            if (value == 500) {
-                              EasyLoading.showError('Server error');
-                            }
-                          });
-                        }
-                      },
-                    ),
-                    const SizedBox(
-                      height: 48,
-                    ),
-                    linkCustom(
-                      title: 'Forgot Password?',
-                      underlined: true,
-                      onTap: () {
-                        GoRouter.of(context)
-                            .push('/${ForgotPassScreen.routeName}');
-                      },
-                    ),
-                  ],
-                ),
+                        Provider.of<Authentication>(context, listen: false)
+                            .login(loginModel)
+                            .then((value) {
+                          if (value == 200) {
+                            EasyLoading.dismiss();
+                            GoRouter.of(context).pushReplacement('/');
+                          }
+                          if (value == 401) {
+                            EasyLoading.dismiss();
+                            setState(() {
+                              errorVisible = true;
+                            });
+                          }
+                          if (value == 500) {
+                            EasyLoading.showError('Server error');
+                          }
+                        });
+                      }
+                    },
+                  ),
+                  const SizedBox(
+                    height: 48,
+                  ),
+                  linkCustom(
+                    title: 'Forgot Password?',
+                    underlined: true,
+                    onTap: () {
+                      GoRouter.of(context)
+                          .push('/${ForgotPassScreen.routeName}');
+                    },
+                  ),
+                ],
               ),
             ),
           ),

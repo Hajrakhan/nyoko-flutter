@@ -18,6 +18,18 @@ class PhotovaultBackend {
     }
   }
 
+  static Future<int> deleteFile(int id) async {
+    try {
+      var response = await ApiWrapper.delete(
+        '/user/portfolio/?id=$id',
+        isauthenticated: true,
+      );
+      return response.statusCode;
+    } catch (e, s) {
+      throw Exception(e);
+    }
+  }
+
   //get all pictures for a booking
   //get request
   //takes in the booking id

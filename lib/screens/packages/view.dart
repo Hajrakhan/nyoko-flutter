@@ -51,10 +51,9 @@ class _ViewPackageState extends State<ViewPackage> {
                 children: [
                   //cover image 30 percent of screen
                   Hero(
-                    tag:
-                        'packageImage${widget.package.bookingItem?.coverImage}',
+                    tag: 'packageImage${widget.package.coverImage}',
                     child: CachedNetworkImage(
-                      imageUrl: widget.package.bookingItem?.coverImage ?? "",
+                      imageUrl: widget.package.coverImage ?? "",
                       imageBuilder: (context, imageProvider) => Container(
                         height: MediaQuery.of(context).size.height * 0.4,
                         decoration: BoxDecoration(
@@ -85,9 +84,7 @@ class _ViewPackageState extends State<ViewPackage> {
                             children: [
                               Expanded(
                                 child: Text(
-                                    '${widget.package.bookingItem?.name}'
-                                            .capitalize() ??
-                                        "",
+                                    '${widget.package.name}'.capitalize() ?? "",
                                     style: PackageViewStyles
                                         .packageHeadingStyle()),
                               ),
@@ -149,10 +146,7 @@ class _ViewPackageState extends State<ViewPackage> {
                                                             context,
                                                             listen: false)
                                                         .deleteBookingItem(
-                                                            widget
-                                                                .package
-                                                                .bookingItem!
-                                                                .id!);
+                                                            widget.package.id!);
                                                     //remove that from list
                                                     Provider.of<PackageProvider>(
                                                             context,
@@ -201,7 +195,7 @@ class _ViewPackageState extends State<ViewPackage> {
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
-                          Text(widget.package.bookingItem?.description ?? "",
+                          Text(widget.package.description ?? "",
                               style: PackageViewStyles.packageBodyStyle()),
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
@@ -212,7 +206,7 @@ class _ViewPackageState extends State<ViewPackage> {
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
-                          Text(widget.package.bookingItem?.price ?? "",
+                          Text(widget.package.price ?? "",
                               style: PackageViewStyles.packageBodyStyle()),
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
@@ -409,16 +403,15 @@ class _ViewPackageState extends State<ViewPackage> {
                                                         setState(() {
                                                           widget
                                                                   .package
-                                                                  .location![0]
+                                                                  .locationBooking![
+                                                                      0]
                                                                   .address =
                                                               value.address;
 
                                                           Bookings()
                                                               .updateLocation(
                                                                   value.id!,
-                                                                  widget
-                                                                      .package
-                                                                      .bookingItem!
+                                                                  widget.package
                                                                       .id!);
                                                         });
                                                       });
@@ -457,31 +450,31 @@ class _ViewPackageState extends State<ViewPackage> {
                               clipBehavior: Clip.antiAlias,
                               spacing: 10,
                               children: [
-                                for (var location in widget.package.location!)
-                                  Chip(
-                                    padding: EdgeInsets.zero,
-                                    shape: const RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.all(
-                                            Radius.circular(AlignmentConstants
-                                                .borderRadius))),
-                                    backgroundColor: ColorConsts.other,
-                                    label: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Flexible(
-                                          child: Text(
-                                            location.address ?? "",
-                                            style: const TextStyle(
-                                                fontSize: 15,
-                                                fontWeight: FontWeight.w400,
-                                                color: ColorConsts
-                                                    .kHeadingsAndLogosColor),
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                                // for (var location in widget.package.location!)
+                                Chip(
+                                  padding: EdgeInsets.zero,
+                                  shape: const RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.all(
+                                          Radius.circular(AlignmentConstants
+                                              .borderRadius))),
+                                  backgroundColor: ColorConsts.other,
+                                  label: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      // Flexible(
+                                      //   child: Text(
+                                      //     location.address ?? "",
+                                      //     style: const TextStyle(
+                                      //         fontSize: 15,
+                                      //         fontWeight: FontWeight.w400,
+                                      //         color: ColorConsts
+                                      //             .kHeadingsAndLogosColor),
+                                      //     overflow: TextOverflow.ellipsis,
+                                      //   ),
+                                      // ),
+                                    ],
                                   ),
+                                ),
                               ],
                             ),
                           ),

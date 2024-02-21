@@ -1,34 +1,65 @@
-// To parse this JSON data, do
-//
-//     final packageModel = packageModelFromMap(jsonString);
-
 import 'dart:convert';
 import 'package:nyoko/models/bookings.dart';
 
+List<PackageModel> packageModelFromJson(String str) => List<PackageModel>.from(
+    json.decode(str).map((x) => PackageModel.fromJson(x)));
+
 class PackageModel {
+  int? id;
+  String? name;
+  BookingCatagory? catagoryId;
+  int? photographerId;
+  String? price;
+  int? time;
+  String? photos;
+  String? description;
+  String? coverImage;
+  List<Location>? locationBooking;
+  double? priceindigit;
+
   PackageModel({
-    this.bookingItem,
-    this.location,
-    this.catagory,
+    this.id,
+    this.name,
+    this.catagoryId,
+    this.photographerId,
+    this.price,
+    this.time,
+    this.photos,
+    this.description,
+    this.coverImage,
+    this.locationBooking,
+    this.priceindigit,
   });
 
-  BookingItem? bookingItem;
-  List<Location>? location;
-  BookingCatagory? catagory;
-  factory PackageModel.fromJson(String str) =>
-      PackageModel.fromMap(json.decode(str));
+  factory PackageModel.fromJson(Map<String, dynamic> json) => PackageModel(
+        id: json["id"],
+        name: json["name"],
+        catagoryId: json["catagory_id"] == null
+            ? null
+            : BookingCatagory.fromMap(json["catagory_id"]),
+        photographerId: json["photographer_id"],
+        price: json["price"],
+        time: json["time"],
+        photos: json["photos"],
+        description: json["description"],
+        coverImage: json["cover_image"],
+        locationBooking: json["location_booking"] == null
+            ? []
+            : List<Location>.from(
+                json["location_booking"]!.map((x) => Location.fromMap(x))),
+        priceindigit: json["priceindigit"]?.toDouble(),
+      );
 
-  String toJson() => json.encode(toMap());
-
-  factory PackageModel.fromMap(Map<String, dynamic> json) => PackageModel(
-      bookingItem: BookingItem.fromMap(json["booking_item"]),
-      location:
-          List<Location>.from(json["location"].map((x) => Location.fromMap(x))),
-      catagory: json["catagory"]);
-
-  Map<String, dynamic> toMap() => {
-        "booking_item": bookingItem?.toMap(),
-        "location": List<dynamic>.from(location!.map((x) => x.toMap())),
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "photographer_id": photographerId,
+        "price": price,
+        "time": time,
+        "photos": photos,
+        "description": description,
+        "cover_image": coverImage,
+        "priceindigit": priceindigit,
       };
 }
 

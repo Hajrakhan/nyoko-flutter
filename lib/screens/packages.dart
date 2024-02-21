@@ -160,16 +160,16 @@ class _PackagesScreenState extends State<PackagesScreen> {
                                 ),
                               )
                             : packageCard(
-                                title:
-                                    '${value.packages[index - 1].bookingItem!.name}',
-                                price:
-                                    ' ${value.packages[index - 1].bookingItem!.price}',
+                                title: '${value.packages[index - 1].name}',
+                                price: ' ${value.packages[index - 1].price}',
                                 image:
-                                    '${value.packages[index - 1].bookingItem!.coverImage}',
-                                location:
-                                    '${value.packages[index - 1].location?.first.address}',
+                                    '${value.packages[index - 1].coverImage}',
+                                location: value.packages[index - 1]
+                                        .locationBooking!.isNotEmpty
+                                    ? "${value.packages[index - 1].locationBooking!.first.address}"
+                                    : '',
                                 category:
-                                    '${value.packages[index - 1].catagory?.name}',
+                                    "${value.packages[index - 1].catagoryId?.name}",
                                 onPressed: () async {
                                   await GoRouter.of(context).push(
                                       '/${ViewPackage.routeName}',

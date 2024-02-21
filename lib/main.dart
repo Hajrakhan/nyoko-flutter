@@ -65,6 +65,7 @@ import 'package:nyoko/screens/packages/view.dart';
 import 'package:nyoko/screens/photoshootDetail/shootDetail.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/screens/photovault/upload.dart';
+import 'package:nyoko/screens/photovault/upload2.dart';
 import 'package:nyoko/screens/photovault/viewPhotos.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/screens/profile/profile.dart';
@@ -173,7 +174,7 @@ class _MyAppState extends State<MyApp> {
               builder: (_, __) {
                 Map map = __.extra as Map;
                 return UploadManagerScreen(
-                    showUploadButton: map['showUploadButton'],
+                    edit: map['edit'],
                     folderName: map['folderName'] ?? '',
                     bookingId: map['bookingId']);
               },

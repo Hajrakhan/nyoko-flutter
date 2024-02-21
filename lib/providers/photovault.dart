@@ -8,6 +8,9 @@ import 'package:provider/provider.dart';
 class PhotoVaultP with ChangeNotifier {
   List<DeliverableModel> _deliverables = [];
   List<String> _files = [];
+  List<DropboxFileModel> dropboxFile = [];
+  PhotovaultBackend photovaultBackend = PhotovaultBackend();
+
   bool isloading = false;
   bool _isFileloading = false;
   String? folderName;
@@ -114,6 +117,9 @@ class PhotoVaultP with ChangeNotifier {
         job.first.uploadedFiles = [];
       }
     }
+    dropboxFile = files;
+    notifyListeners();
+
     _files = files.map((e) => e.file ?? '').toList();
     isloading = false;
   }
@@ -142,5 +148,15 @@ class PhotoVaultP with ChangeNotifier {
       }
     }
     return status;
+  }
+
+  //delete the portfolio
+  Future<void> deleteFile(int id) async {
+    return Future.value(true);
+    // await photovaultBackend.deleteFile(id).then((value) => {
+    //       if (value == 200) {
+    //         removePortfolio(id.toString())
+    //         }
+    //     });
   }
 }

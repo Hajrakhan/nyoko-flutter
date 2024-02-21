@@ -62,25 +62,22 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
   void initState() {
     super.initState();
     //remove any ALphabets from price and make it a number
-    var localprice = widget.pkg.bookingItem?.price = double.parse(widget
-            .pkg.bookingItem!.price
-            .toString()
-            .replaceAll(RegExp('[^0-9.]'), ''))
+    var localprice = widget.pkg?.price = double.parse(
+            widget.pkg!.price.toString().replaceAll(RegExp('[^0-9.]'), ''))
         .toString();
-    _titleController.text =
-        '${widget.pkg.bookingItem?.name}'.capitalize() ?? '';
+    _titleController.text = '${widget.pkg.name}'.capitalize() ?? '';
     _priceController.text = localprice ?? '';
-    _durationController.text = widget.pkg.bookingItem?.time.toString() ?? '';
-    _photoController.text = widget.pkg.bookingItem?.photos ?? '';
+    _durationController.text = widget.pkg.time.toString() ?? '';
+    _photoController.text = widget.pkg.photos ?? '';
     _descriptionController.text =
-        '${widget.pkg.bookingItem?.description}'.capitalize() ?? '';
-    _selectedImagePath = widget.pkg.bookingItem?.coverImage;
+        '${widget.pkg.description}'.capitalize() ?? '';
+    _selectedImagePath = widget.pkg.coverImage;
     _catagories =
         Provider.of<PackageProvider>(context, listen: false).getAllCatagories();
 
     _bookingItemToBeUpdated = UpdateBookingItem(
-      id: widget.pkg.bookingItem!.id ?? 0,
-      catagoryId: widget.pkg.bookingItem!.catagoryId ?? 0,
+      id: widget.pkg.id ?? 0,
+      catagoryId: widget.pkg.catagoryId!.id ?? 0,
       name: _titleController.text,
       price: _priceController.text,
       time: int.parse(_durationController.text),
@@ -216,7 +213,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                   (element) =>
                                       element.id ==
                                       (_selectedCategory == null
-                                          ? widget.pkg.bookingItem?.catagoryId
+                                          ? widget.pkg.catagoryId!.id
                                           : _selectedCategory.id),
                                   orElse: () => snapshot.data!.first);
                               return Container(
@@ -331,7 +328,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                   ? _durationController.text = '60'
                                   : _durationController.text;
                               _bookingItemToBeUpdated = UpdateBookingItem(
-                                id: widget.pkg.bookingItem!.id ?? 0,
+                                id: widget.pkg!.id ?? 0,
                                 name: _titleController.text,
                                 description: _descriptionController.text,
                                 time: int.parse(_durationController.text),

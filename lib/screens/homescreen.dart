@@ -134,7 +134,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       SizedBox(
                         width: MediaQuery.of(context).size.width,
-                        height: 700,
+                        height: 2000,
                         child: PagedListView<int, SearchedUserModel>(
                             pagingController: _pagingController,
                             builderDelegate:
