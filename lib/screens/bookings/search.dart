@@ -37,7 +37,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
   void initState() {
     super.initState();
     Provider.of<SearchP>(context, listen: false)
-        .getPhotographersonSearch(widget.search!);
+        .getPhotographersonSearch(widget.search ?? "Doha, Qatar");
 
     OverlayState? overlayState = Overlay.of(context);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -60,6 +60,9 @@ class _SearcedScreenState extends State<SearcedScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.search == null) {
+      widget.search = "Doha, Qatar";
+    }
     return Scaffold(
       appBar: AppBar(
         leading: backButton(context),
@@ -99,7 +102,9 @@ class _SearcedScreenState extends State<SearcedScreen> {
                   children: [
                     Consumer<SearchP>(
                       builder: (context, SearchP searchP, child) {
-                        if (searchP.loading && searchP.searched.isEmpty) {
+                        if (searchP.loading &&
+                            searchP.searched.isEmpty &&
+                            searchP.inyourAO.isEmpty) {
                           return Shimmer.fromColors(
                             baseColor: Colors.grey[300]!,
                             highlightColor: Colors.grey[100]!,
@@ -153,7 +158,9 @@ class _SearcedScreenState extends State<SearcedScreen> {
                 ),
                 Consumer<SearchP>(
                   builder: (context, SearchP searchP, child) {
-                    if (searchP.loading && searchP.searched.isEmpty) {
+                    if (searchP.loading &&
+                        searchP.searched.isEmpty &&
+                        searchP.inyourAO.isEmpty) {
                       return Shimmer.fromColors(
                           baseColor: Colors.black,
                           highlightColor: Colors.grey,
