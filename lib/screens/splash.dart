@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/providers/chatp.dart';
+import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
@@ -26,6 +28,9 @@ class _SplashScreenState extends State<SplashScreen> {
     final isLogedIn = await Provider.of<Authentication>(context, listen: false)
         .tryAutoLogin();
     if (isLogedIn) {
+      Provider.of<ChatProvider>(context, listen: false).getChats();
+      Provider.of<NotificationProvider>(context, listen: false)
+          .getNotifications();
       return 1;
     } else {
       return 0;

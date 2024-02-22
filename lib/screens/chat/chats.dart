@@ -30,10 +30,8 @@ class NotificationsScreen extends StatefulWidget {
 class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   void initState() {
-    // TODO: implement initState
     Provider.of<NotificationProvider>(context, listen: false)
         .getNotifications();
-    Provider.of<ChatProvider>(context, listen: false).getChats();
     super.initState();
   }
 
