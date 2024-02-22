@@ -22,12 +22,12 @@ class UploadManagerScreen extends StatefulWidget {
   static const routeName = 'upload-screen';
   final int bookingId;
   final String folderName;
-  final bool edit;
+  final String bookingStatus;
   const UploadManagerScreen(
       {super.key,
       required this.bookingId,
       required this.folderName,
-      required this.edit});
+      required this.bookingStatus});
 
   @override
   State<UploadManagerScreen> createState() => _UploadManagerScreenState();
@@ -63,7 +63,9 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
     bool? isError;
     return Scaffold(
         appBar: AppBar(
-          title: Text(widget.edit == true ? 'Edit Photos' : 'Upload Photos'),
+          title: Text(widget.bookingStatus != 'Confirmed'
+              ? 'Edit Photos'
+              : 'Upload Photos'),
           centerTitle: false,
           leading: backButton(context),
         ),
@@ -163,6 +165,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                                     url: allFiles[index - 1]['url'],
                                   )
                                 : ImageShowElement(
+                                    bookingStatus: widget.bookingStatus,
                                     deliverableId: value.folderName!.id,
                                     url: allFiles[index - 1]["url"]!,
                                     thumbnail: '',

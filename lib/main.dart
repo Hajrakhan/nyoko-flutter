@@ -174,7 +174,7 @@ class _MyAppState extends State<MyApp> {
               builder: (_, __) {
                 Map map = __.extra as Map;
                 return UploadManagerScreen(
-                    edit: map['edit'],
+                    bookingStatus: map['bookingStatus'],
                     folderName: map['folderName'] ?? '',
                     bookingId: map['bookingId']);
               },

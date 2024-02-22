@@ -17,9 +17,11 @@ class ImageShowElement extends StatefulWidget {
   final int deliverableId;
   final String url;
   final String thumbnail;
+  final String bookingStatus;
   const ImageShowElement(
       {super.key,
       required this.id,
+      required this.bookingStatus,
       required this.deliverableId,
       required this.url,
       required this.thumbnail});
@@ -89,7 +91,7 @@ class _PortfolioElementState extends State<ImageShowElement> {
               ),
             ),
           ),
-          is_selected
+          is_selected && widget.bookingStatus == 'Confirmed'
               ? Positioned(
                   top: 10,
                   left: 10,
