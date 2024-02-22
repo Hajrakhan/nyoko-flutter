@@ -372,7 +372,7 @@ class _EditProfileState extends State<EditProfile> {
                                 } else {
                                   setState(() {
                                     isError = true;
-                                    error = "something wnt wrong";
+                                    error = "something went wrong";
                                   });
                                 }
                               },

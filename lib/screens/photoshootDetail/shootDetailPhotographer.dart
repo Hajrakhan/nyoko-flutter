@@ -470,6 +470,8 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
                                               .getDeliverables(
                                                   widget.booking!.id!),
                                           setState(() {
+                                            isError = false;
+                                            error = null;
                                             widget.booking!.bookingStatus
                                                 ?.name = 'Delivered';
                                           }),
