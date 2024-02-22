@@ -113,9 +113,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             color: ColorConsts.kBodyTextColor,
                           ),
                           onTap: () {
+                            EasyLoading.show(status: 'Switching');
                             Provider.of<ProfileP>(context, listen: false)
                                 .switchProfile()
                                 .then((value) {
+                              EasyLoading.dismiss();
                               GoRouter.of(context).pushReplacement('/');
                             });
                           },
