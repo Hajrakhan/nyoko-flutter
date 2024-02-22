@@ -414,10 +414,10 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
                       onPressed: () async {
                         await GoRouter.of(context)
                             .push('/${UploadManagerScreen.routeName}', extra: {
-                          "edit": bookingStatus != 'Confirmed' ? false : true,
-                          "folderName": photovault.folderName ?? '',
-                          "bookingId":
-                              int.parse(photovault.folderName!.split('/')[1])
+                          "edit": bookingStatus != 'Confirmed' ? true : false,
+                          "folderName": photovault.folderName!.folder ?? '',
+                          "bookingId": int.parse(
+                              photovault.folderName!.folder!.split('/')[1])
                         });
                       }),
                 );

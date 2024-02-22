@@ -14,11 +14,13 @@ import 'package:shimmer/shimmer.dart';
 class ImageShowElement extends StatefulWidget {
   //id and image url
   final String id;
+  final int deliverableId;
   final String url;
   final String thumbnail;
   const ImageShowElement(
       {super.key,
       required this.id,
+      required this.deliverableId,
       required this.url,
       required this.thumbnail});
 
@@ -119,7 +121,7 @@ class _PortfolioElementState extends State<ImageShowElement> {
                               Provider.of<PhotoVaultP>(context, listen: false)
                                   .deleteFile(
                                     //convert to int
-                                    int.parse(widget.id),
+                                    widget.deliverableId, int.parse(widget.id),
                                   )
                                   .then((value) => {
                                         setState(() {

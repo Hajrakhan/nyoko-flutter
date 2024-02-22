@@ -75,7 +75,7 @@ class PackageProvider with ChangeNotifier {
     var response = await Bookings().deleteBookingItem(id).then((value) => {
           if (value == 200)
             {
-              packages.removeWhere((element) => element?.id == id),
+              packages.removeWhere((element) => element.bookingItem?.id == id),
               notifyListeners()
             }
         });

@@ -18,10 +18,10 @@ class PhotovaultBackend {
     }
   }
 
-  static Future<int> deleteFile(int id) async {
+  static Future<int> deleteFile(int diliverableId, int? fileId) async {
     try {
       var response = await ApiWrapper.delete(
-        '/user/portfolio/?id=$id',
+        '/files/delete-single-file-from-dropbox/?diliverable_id=$diliverableId&file_id=$fileId',
         isauthenticated: true,
       );
       return response.statusCode;

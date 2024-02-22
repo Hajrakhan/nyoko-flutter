@@ -163,6 +163,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                                     url: allFiles[index - 1]['url'],
                                   )
                                 : ImageShowElement(
+                                    deliverableId: value.folderName!.id,
                                     url: allFiles[index - 1]["url"]!,
                                     thumbnail: '',
                                     id: allFiles[index - 1]["id"].toString(),

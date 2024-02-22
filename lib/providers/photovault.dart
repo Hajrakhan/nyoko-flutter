@@ -13,7 +13,7 @@ class PhotoVaultP with ChangeNotifier {
 
   bool isloading = false;
   bool _isFileloading = false;
-  String? folderName;
+  DeliverableModel? folderName;
 
   List<DeliverableModel> get deliverables => _deliverables;
   List<String> get files => _files;
@@ -87,10 +87,8 @@ class PhotoVaultP with ChangeNotifier {
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     List<DeliverableModel> deliverables = await photovaultBackend.getFolders();
     _deliverables = deliverables;
-    folderName = deliverables
-        .where((element) => element.booking.id == bookingId)
-        .first
-        .folder;
+    folderName =
+        deliverables.where((element) => element.booking.id == bookingId).first;
     await getFiles(bookingId);
     isloading = false;
     notifyListeners();
@@ -151,12 +149,13 @@ class PhotoVaultP with ChangeNotifier {
   }
 
   //delete the portfolio
-  Future<void> deleteFile(int id) async {
-    return Future.value(true);
-    // await photovaultBackend.deleteFile(id).then((value) => {
-    //       if (value == 200) {
-    //         removePortfolio(id.toString())
-    //         }
-    //     });
+  Future<void> deleteFile(int deliverableId, int? fileId) async {
+    await PhotovaultBackend.deleteFile(deliverableId, fileId).then((value) => {
+          if (value == 200)
+            {
+              print(value)
+              // removePortfolio(id.toString())
+            }
+        });
   }
 }

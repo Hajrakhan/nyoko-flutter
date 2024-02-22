@@ -114,7 +114,19 @@ class Bookings {
           await ApiWrapper.get('/booking/bookingItem/', isauthenticated: true);
       //check if the response was successfull
       if (response.statusCode == 200) {
-        final List<PackageModel> packages = packageModelFromJson(response.body);
+        //decode the response data
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        //create a list of packages
+        final List<PackageModel> packages = [];
+        //loop through the data
+        for (var i = 0; i < data.length; i++) {
+          //add catagory to the package
+          data[i]['catagory'] =
+              await getByCatagoryId(data[i]['booking_item']['catagory_id']);
+          //convert the data to a package and add it to the list
+          packages.add(PackageModel.fromMap(data[i]));
+        }
+        //return the packages
         return packages;
       } else {
         //return an empty list
