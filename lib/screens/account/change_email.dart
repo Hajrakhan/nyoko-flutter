@@ -126,13 +126,13 @@ class _ChangeEmailState extends State<ChangeEmail> {
                                     _repatEmailController.text) {
                                   _repatEmailController.text =
                                       _repatEmailController.text!.trim();
-                                  RegExp usernameRegex =
-                                      RegExp(r'^[a-zA-Z0-9_\,.]{8,20}$');
-                                  if (!usernameRegex
-                                      .hasMatch(_repatEmailController.text!)) {
+                                  print(_emailController.text);
+                                  if (!RegExp(
+                                          r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$')
+                                      .hasMatch(_newEmailController.text)) {
                                     setState(() {
                                       error =
-                                          'Please enter a valid email address';
+                                          'Please add a valid email address';
                                       isError = true;
                                     });
                                   } else {
