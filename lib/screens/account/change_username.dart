@@ -132,16 +132,8 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                                 _usernameController.text!.trim();
                             RegExp usernameRegex =
                                 RegExp(r'^[a-zA-Z0-9_\,.]{8,20}$');
-                            if (!usernameRegex
-                                .hasMatch(_usernameController.text)) {
-                              setState(() {
-                                error = 'Invalid username';
-                                isError = true;
-                              });
-                            }
-
                             //validate the form
-                            else if (_usernameController.text.isEmpty) {
+                            if (_usernameController.text.isEmpty) {
                               setState(() {
                                 isError = true;
                                 error = 'Please add your username';
@@ -150,6 +142,12 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                               setState(() {
                                 isError = true;
                                 error = 'Please add your password';
+                              });
+                            } else if (!usernameRegex
+                                .hasMatch(_usernameController.text)) {
+                              setState(() {
+                                error = 'Please enter a valid username';
+                                isError = true;
                               });
                             } else {
                               FocusScope.of(context).unfocus();
