@@ -42,18 +42,6 @@ class _PortfolioElementState extends State<PortfolioElement> {
       },
       child: Stack(
         children: [
-          // ProgressiveImage.assetNetwork(
-          //   placeholder: widget.thumbnail != ''
-          //       ? widget.thumbnail
-          //       : 'https://via.placeholder.com/150',
-          //   thumbnail: widget.thumbnail != '' ? widget.thumbnail : widget.url,
-          //   image: widget.url,
-          //   height: 400,
-          //   width: 400,
-          //   fit: BoxFit.cover,
-          //   alignment: Alignment.center,
-          //   blur: 10,
-          // ),
           CachedNetworkImage(
             imageUrl: widget.url,
             placeholder: (context, url) => Container(
@@ -90,7 +78,6 @@ class _PortfolioElementState extends State<PortfolioElement> {
               ),
             ),
           ),
-
           is_selected
               ? Positioned(
                   top: 10,

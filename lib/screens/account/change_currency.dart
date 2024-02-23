@@ -170,11 +170,17 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                                   .updateCurrency(selectedValue!)
                                   .then((value) {
                                 EasyLoading.dismiss();
+                                Provider.of<PackageProvider>(context,
+                                        listen: false)
+                                    .getPackages();
 
                                 if (value == 200) {
                                   Provider.of<PackageProvider>(context,
                                           listen: false)
                                       .setcurrentCurrency(selectedValue!);
+                                  Provider.of<PackageProvider>(context,
+                                          listen: false)
+                                      .getPackages();
                                   setState(() {
                                     isError = false;
                                     error = 'Currency Updated Successfully';

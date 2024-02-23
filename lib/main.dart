@@ -65,6 +65,7 @@ import 'package:nyoko/screens/packages/view.dart';
 import 'package:nyoko/screens/photoshootDetail/shootDetail.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/screens/photovault/upload.dart';
+import 'package:nyoko/screens/photovault/upload2.dart';
 import 'package:nyoko/screens/photovault/viewPhotos.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/screens/profile/profile.dart';
@@ -173,7 +174,7 @@ class _MyAppState extends State<MyApp> {
               builder: (_, __) {
                 Map map = __.extra as Map;
                 return UploadManagerScreen(
-                    showUploadButton: map['showUploadButton'],
+                    bookingStatus: map['bookingStatus'],
                     folderName: map['folderName'] ?? '',
                     bookingId: map['bookingId']);
               },
@@ -397,8 +398,10 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: ShootDetailScreen.routeName,
                 builder: (context, __) {
-                  Provider.of<BookingP>(context, listen: false)
-                      .selectedBooking = null;
+                  if (__.extra == null) {
+                    Provider.of<BookingP>(context, listen: false)
+                        .selectedBooking = null;
+                  }
                   return ShootDetailScreen(
                     bookingId: int.parse(__.pathParameters['id']!),
                     onPressed: __.extra == null
@@ -448,6 +451,7 @@ class _MyAppState extends State<MyApp> {
           iOS: initializationSettingsDarwin,
         ), onDidReceiveNotificationResponse:
             (NotificationResponse notificationResponse) async {
+      print(notificationResponse);
       print(notificationResponse);
       if (notificationResponse.payload != null) {
         print('wqwq');

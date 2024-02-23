@@ -3,7 +3,7 @@
 import 'dart:convert';
 
 import 'package:nyoko/models/bookings.dart';
-import 'package:nyoko/models/topten.dart';
+import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/models/user.dart';
 
 class DeliverableModel {
@@ -94,7 +94,7 @@ class Booking {
 
   factory Booking.fromMap(Map<String, dynamic> json) => Booking(
         id: json["id"],
-        photographer: Photographer.fromMap(json["photographer"]),
+        photographer: Photographer.fromJson(json["photographer"]),
         user: UserModel.fromMap(json["user"]),
         paymentStatus: json["payment_status"],
         startDate: DateTime.parse(json["start_date"]),

@@ -118,7 +118,8 @@ class _BottomBarNewState extends State<BottomBarNew> {
     bool isloggedIn = Provider.of<Authentication>(context).isAuth;
     bool notificationOnOtherSide =
         Provider.of<NotificationProvider>(context).haveNewNotifications();
-
+    print(notificationOnOtherSide);
+    print(isPhotographer);
     return Scaffold(
       restorationId: 'bottombarnew',
       body: PersistentTabView(
@@ -147,7 +148,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
         backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
         handleAndroidBackButtonPress: true,
         resizeToAvoidBottomInset: false,
-        stateManagement: false,
+        stateManagement: true,
 
         hideNavigationBar: //hide if keyboard is open
             MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,

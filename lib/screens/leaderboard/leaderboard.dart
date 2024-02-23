@@ -76,7 +76,7 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                   const SizedBox(
                     height: 10,
                   ),
-                  leaderboard.leaderboard!.data.isEmpty
+                  leaderboard.leaderboard!.data!.isEmpty
                       ? const Center(
                           child: SizedBox(
                             height: 100,
@@ -93,7 +93,7 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                       : ListView.builder(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          itemCount: leaderboard.leaderboard!.data.length,
+                          itemCount: leaderboard.leaderboard!.data!.length,
                           itemBuilder: (context, index) {
                             return Container(
                                 margin:
@@ -146,7 +146,7 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                                       flex: 2,
                                       child: Text(
                                         textAlign: TextAlign.center,
-                                        '${leaderboard.leaderboard!.data[index].photographer.firstName.trim()} ${leaderboard.leaderboard!.data[index].photographer.lastName.trim()}',
+                                        '${leaderboard.leaderboard!.data![index].photographerFirstName!.trim()} ${leaderboard.leaderboard!.data![index].photographerLastName!.trim()}',
                                         style: const TextStyle(
                                           color: ColorConsts
                                               .kHeadingsAndLogosColor,
@@ -163,7 +163,7 @@ class _LeaderBoardScreenState extends State<LeaderBoardScreen> {
                                           //currency
                                           textAlign: TextAlign.end,
 
-                                          '${leaderboard.leaderboard!.currency} ${leaderboard.leaderboard!.data[index].amount.toStringAsFixed(0)}',
+                                          '${leaderboard.leaderboard!.currency} ${leaderboard.leaderboard!.data![index].revenue!}',
 
                                           style: const TextStyle(
                                             color: ColorConsts

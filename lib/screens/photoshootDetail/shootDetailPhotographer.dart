@@ -18,11 +18,11 @@ import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
-import 'package:nyoko/screens/bookings/map.dart';
 import 'package:nyoko/screens/photoshootDetail/widgets/%20button.dart';
 import 'package:nyoko/screens/photoshootDetail/widgets/map-view-screen.dart';
 import 'package:nyoko/screens/photoshootDetail/widgets/reused-widgets.dart';
 import 'package:nyoko/screens/photoshootDetail/widgets/statusCard.dart';
+import 'package:nyoko/screens/photovault/upload2.dart';
 import 'package:nyoko/screens/photovault/viewPhotos.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/widgets/infowidget.dart';
@@ -30,7 +30,6 @@ import 'package:provider/provider.dart';
 import 'package:nyoko/common.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:nyoko/screens/photovault/upload.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -415,11 +414,10 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
                       onPressed: () async {
                         await GoRouter.of(context)
                             .push('/${UploadManagerScreen.routeName}', extra: {
-                          "showUploadButton":
-                              bookingStatus == 'Delivered' ? false : true,
-                          "folderName": photovault.folderName ?? '',
-                          "bookingId":
-                              int.parse(photovault.folderName!.split('/')[1])
+                          "bookingStatus": bookingStatus,
+                          "folderName": photovault.folderName!.folder ?? '',
+                          "bookingId": int.parse(
+                              photovault.folderName!.folder!.split('/')[1])
                         });
                       }),
                 );
@@ -472,6 +470,8 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
                                               .getDeliverables(
                                                   widget.booking!.id!),
                                           setState(() {
+                                            isError = false;
+                                            error = null;
                                             widget.booking!.bookingStatus
                                                 ?.name = 'Delivered';
                                           }),

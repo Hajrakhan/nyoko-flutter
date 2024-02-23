@@ -165,7 +165,8 @@ class FileUploadProvider with ChangeNotifier {
         // removeFileUploading(bookingId, file);
         setUploadingStatus(bookingId, false);
 
-        // photoVaultP.getDeliverables();
+        photoVaultP.getFiles(bookingId);
+
         // Send a notification for the upload progress
       }
       // Unqueue the job

@@ -329,6 +329,8 @@ class _EditProfileState extends State<EditProfile> {
                             height: 46,
                             child: ElevatedButton(
                               onPressed: () {
+                                FocusScope.of(context).unfocus();
+
                                 ProfileModel profileModel = ProfileModel(
                                   firstName: firstName.text,
                                   lastName: lastName.text,
@@ -370,7 +372,7 @@ class _EditProfileState extends State<EditProfile> {
                                 } else {
                                   setState(() {
                                     isError = true;
-                                    error = "something wnt wrong";
+                                    error = "something went wrong";
                                   });
                                 }
                               },

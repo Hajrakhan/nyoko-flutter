@@ -55,7 +55,7 @@ class ChatProvider with ChangeNotifier {
   }
   //call this to get chats when consumer is built
   //this is called in the consumer dashboard
-  Future<List<ChatModel>> getChats() async {
+  Future<void> getChats() async {
     try {
       chatIsLoading = true;
       await ChatController.getChats(null, null).then((value) => {
@@ -64,8 +64,6 @@ class ChatProvider with ChangeNotifier {
             chatIsLoading = false
           });
       notifyListeners();
-
-      return chats;
     } catch (e) {
       rethrow;
     }

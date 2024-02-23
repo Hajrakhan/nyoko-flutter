@@ -8,9 +8,12 @@ import 'package:provider/provider.dart';
 class PhotoVaultP with ChangeNotifier {
   List<DeliverableModel> _deliverables = [];
   List<String> _files = [];
+  List<DropboxFileModel> dropboxFile = [];
+  PhotovaultBackend photovaultBackend = PhotovaultBackend();
+
   bool isloading = false;
   bool _isFileloading = false;
-  String? folderName;
+  DeliverableModel? folderName;
 
   List<DeliverableModel> get deliverables => _deliverables;
   List<String> get files => _files;
@@ -84,10 +87,8 @@ class PhotoVaultP with ChangeNotifier {
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     List<DeliverableModel> deliverables = await photovaultBackend.getFolders();
     _deliverables = deliverables;
-    folderName = deliverables
-        .where((element) => element.booking.id == bookingId)
-        .first
-        .folder;
+    folderName =
+        deliverables.where((element) => element.booking.id == bookingId).first;
     await getFiles(bookingId);
     isloading = false;
     notifyListeners();
@@ -114,6 +115,9 @@ class PhotoVaultP with ChangeNotifier {
         job.first.uploadedFiles = [];
       }
     }
+    dropboxFile = files;
+    notifyListeners();
+
     _files = files.map((e) => e.file ?? '').toList();
     isloading = false;
   }
@@ -142,5 +146,16 @@ class PhotoVaultP with ChangeNotifier {
       }
     }
     return status;
+  }
+
+  //delete the portfolio
+  Future<void> deleteFile(int deliverableId, int? fileId) async {
+    await PhotovaultBackend.deleteFile(deliverableId, fileId).then((value) => {
+          if (value == 200)
+            {
+              print(value)
+              // removePortfolio(id.toString())
+            }
+        });
   }
 }

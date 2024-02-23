@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 
-Widget PortfolioButton(BuildContext context, Function() onPressedbtn) {
+Widget PortfolioButton(
+    String? text, BuildContext context, Function() onPressedbtn) {
   return TextButton(
     onPressed: onPressedbtn,
     child: Container(
@@ -15,18 +16,18 @@ Widget PortfolioButton(BuildContext context, Function() onPressedbtn) {
         border: Border.all(
             color: ColorConsts.kCardsColor, width: 2, style: BorderStyle.solid),
       ),
-      child: const Column(
+      child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(
+          const Icon(
             Icons.add_box_outlined,
-            color: ColorConsts.kCardsColor,
+            color: ColorConsts.kBodyTextColor,
             size: 50,
           ),
           Text(
-            'Add Portfolio',
-            style: TextStyle(
+            text!,
+            style: const TextStyle(
               color: ColorConsts.kBodyTextColor,
               fontSize: 16,
               fontFamily: kFontFamily,

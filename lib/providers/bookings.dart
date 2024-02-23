@@ -79,6 +79,7 @@ class BookingP with ChangeNotifier {
         .toList();
 
     _pendingBookings.sort((a, b) => b.id!.compareTo(a.id!));
+    notifyListeners();
   }
 
   void getCompletedBookingsAndSet() async {
@@ -88,6 +89,7 @@ class BookingP with ChangeNotifier {
             pastBookingStatus.contains(element.bookingStatus?.name))
         .toList();
     _completedBookings.sort((a, b) => b.id!.compareTo(a.id!));
+    notifyListeners();
   }
 
   void getCancelledBookingsAndSet() async {
@@ -97,6 +99,7 @@ class BookingP with ChangeNotifier {
             cancelledBookingStatus.contains(element.bookingStatus?.name))
         .toList();
     _cancelledBookings.sort((a, b) => b.id!.compareTo(a.id!));
+    notifyListeners();
   }
 
   void addBooking(BookingModel booking) {
@@ -189,7 +192,6 @@ class BookingP with ChangeNotifier {
 
   //get bookings from backend
   Future<void> getBookingsBe() async {
-    print('getting bookings');
     isLoading = true;
     await Bookings().getBookings().then((value) => {
           bookings = value,

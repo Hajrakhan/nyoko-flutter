@@ -26,22 +26,12 @@ class PackagesScreen extends StatefulWidget {
 
 class _PackagesScreenState extends State<PackagesScreen> {
   int currentIndex = 0;
-  String currency = 'USD';
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-  }
 
   @override
   initState() {
     super.initState();
-    Provider.of<UserP>(context, listen: false).getCurrency().then((value) {
-      setState(() {
-        currency = value;
-      });
-    });
   }
 
   @override

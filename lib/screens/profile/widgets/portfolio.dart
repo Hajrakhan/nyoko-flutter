@@ -85,6 +85,7 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                       );
                     }
                     return PortfolioButton(
+                      'Add Portfolio',
                       context,
                       (() => {
                             ImagePicker()
@@ -115,8 +116,6 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                   }
                   return GestureDetector(
                     onTap: () {
-                      //show image in full screen using hero animation in a dialog
-
                       showDialog(
                           barrierColor: Colors.black.withOpacity(0.6),
                           context: context,

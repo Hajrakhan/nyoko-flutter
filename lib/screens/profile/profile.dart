@@ -41,21 +41,7 @@ class ProfileScreen extends StatelessWidget {
               right: AlignmentConstants.horizontalPadding,
             ),
             color: ColorConsts.kBackgroundColor,
-            child:
-                // FutureBuilder(
-                //     future:
-                //         Provider.of<ProfileP>(context, listen: false).getProfile(),
-                //     builder: (context, snapshot) {
-                //       if (snapshot.connectionState == ConnectionState.waiting) {
-                //         EasyLoading.show(status: 'Loading');
-                //         return SizedBox(
-                //           width: MediaQuery.of(context).size.width * 9,
-                //           height: MediaQuery.of(context).size.height * 0.8,
-                //         );
-                //       } else {
-                //         EasyLoading.dismiss();
-                // return
-                ContainedTabBarView(
+            child: ContainedTabBarView(
               tabs: [
                 SizedBox(
                   width: isVefiedPhotographer

@@ -338,8 +338,8 @@ class _RequestCardState extends State<RequestCard> {
                     Provider.of<BookingP>(context, listen: false)
                         .setBooking(widget.booking);
                     await GoRouter.of(context).push(
-                      '/photoshoot-details/${(widget.key as ValueKey).value}',
-                    );
+                        '/photoshoot-details/${(widget.key as ValueKey).value}',
+                        extra: {"app": true});
                     setState(() {});
                   },
                   child: Padding(

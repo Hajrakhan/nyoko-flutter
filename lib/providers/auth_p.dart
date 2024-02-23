@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 import 'package:nyoko/backend/auth.dart';
+import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/models/forgotpass.dart';
 import 'package:nyoko/models/login.dart';
 import 'package:nyoko/models/signup.dart';
@@ -18,6 +19,7 @@ class Authentication with ChangeNotifier {
   }
 
   Future<void> logout() async {
+    Notifications().disconnect();
     await Auth.storage.clear();
     notifyListeners();
   }

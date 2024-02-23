@@ -1,47 +1,34 @@
-import 'dart:io';
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/photovault.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/upload.dart';
-import 'package:nyoko/screens/photovault/viewPicture.dart';
-import 'package:nyoko/screens/photovault/widgets/file.dart';
-import 'package:nyoko/screens/profile/widgets/p_upload_btn.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
-class UploadManagerScreen extends StatefulWidget {
-  static const routeName = 'upload-screen';
+class UploadManagerScreen2 extends StatefulWidget {
+  static const routeName = 'upload-screen-2';
   final int bookingId;
   final String folderName;
-  final bool showUploadButton;
-  const UploadManagerScreen(
+  final bool edit;
+  const UploadManagerScreen2(
       {super.key,
       required this.bookingId,
       required this.folderName,
-      required this.showUploadButton});
+      required this.edit});
 
   @override
-  State<UploadManagerScreen> createState() => _UploadManagerScreenState();
+  State<UploadManagerScreen2> createState() => _UploadManagerScreenState();
 }
 
-class _UploadManagerScreenState extends State<UploadManagerScreen>
+class _UploadManagerScreenState extends State<UploadManagerScreen2>
     with SingleTickerProviderStateMixin {
   bool? blur = false;
 
   @override
   void initState() {
     super.initState();
-
-    // Provider.of<PhotoVaultP>(context, listen: false).getFiles(widget.bookingId);
 
     if (Provider.of<FileUploadProvider>(context, listen: false)
         .jobs
@@ -52,19 +39,18 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
         Iterable<Job> job = jobs.where(
           (element) => element.bookingId == widget.bookingId,
         );
-        job.first.uploadedFiles = [];
+        if (job.isNotEmpty) {
+          job.first.uploadedFiles = [];
+        }
       }
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
-
     return Scaffold(
         appBar: AppBar(
-          title: Text(isPhotographer ? 'Upload Photos' : 'View Photos'),
+          title: Text(widget.edit == true ? 'Edit Photos' : 'Upload Photos'),
           centerTitle: false,
           leading: backButton(context),
         ),
@@ -80,12 +66,16 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                 FileUploadProvider uploadProvider,
                 child) {
               return _buildPhotosToUploadTab(
-                  uploadProvider, photovault.files, isPhotographer);
+                uploadProvider,
+                photovault.files,
+              );
             })));
   }
 
-  Widget _buildPhotosToUploadTab(FileUploadProvider uploadProvider,
-      List<String> snapshot, isPhotographer) {
+  Widget _buildPhotosToUploadTab(
+    FileUploadProvider uploadProvider,
+    List<String> snapshot,
+  ) {
     List<Map> allFiles = [];
     int? pendingPhotos = 0;
     int? totalPhotos = 0;
@@ -132,7 +122,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
           ),
           GridView.builder(
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: isPhotographer ? allFiles.length + 1 : allFiles.length,
+            itemCount: allFiles.length + 1,
             shrinkWrap: true,
             gridDelegate: //auto increase the main axis count
                 const SliverGridDelegateWithMaxCrossAxisExtent(
@@ -142,51 +132,41 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
               mainAxisSpacing: 20,
             ),
             itemBuilder: (context, index) {
-              if (index == 0 && isPhotographer) {
-                //if the porttfolio is more then 10 do not show the add button
-                return UploadPhotosButton(
-                  context,
-                  (() => {
-                        EasyLoading.show(status: 'Adding Files to Upload'),
-                        ImagePicker()
-                            .pickMultiImage(imageQuality: 50)
-                            .then((value) async => {
-                                  //check if there is a job with the booking id
-                                  if (uploadProvider.jobs.any((element) =>
-                                      element.bookingId == widget.bookingId))
-                                    {
-                                      //add the files to the job
-                                      uploadProvider.addFilesToJob(
-                                          widget.bookingId, value),
-                                    }
-                                  else
-                                    {
-                                      //create a new job
-                                      uploadProvider
-                                          .createJob(widget.bookingId),
-                                      //add the files to the job
-                                      uploadProvider.addFilesToJob(
-                                          widget.bookingId, value)
-                                    },
+              return SizedBox();
+              // if (index == 0) {
+              //   //if the porttfolio is more then 10 do not show the add button
+              //   return UploadPhotosButton(
+              //     context,
+              //     (() => {
+              //           EasyLoading.show(status: 'Adding Files to Upload'),
+              //           ImagePicker()
+              //               .pickMultiImage(imageQuality: 50)
+              //               .then((value) async => {
+              //                     //check if there is a job with the booking id
+              //                     if (uploadProvider.jobs.any((element) =>
+              //                         element.bookingId == widget.bookingId))
+              //                       {
+              //                         //add the files to the job
+              //                         uploadProvider.addFilesToJob(
+              //                             widget.bookingId, value),
+              //                       }
+              //                     else
+              //                       {
+              //                         //create a new job
+              //                         uploadProvider
+              //                             .createJob(widget.bookingId),
+              //                         //add the files to the job
+              //                         uploadProvider.addFilesToJob(
+              //                             widget.bookingId, value)
+              //                       },
 
-                                  await uploadProvider
-                                      .uploadFiles(widget.bookingId),
-                                }),
-                        EasyLoading.dismiss(),
-                      }),
-                );
-              }
-              return isPhotographer
-                  ? FileShowWidget(
-                      context: context,
-                      loading: allFiles[index - 1]["loading"],
-                      url: allFiles[index - 1]['url'],
-                      isFile: allFiles[index - 1]['isFile'])
-                  : FileShowWidget(
-                      context: context,
-                      loading: allFiles[index]["loading"],
-                      url: allFiles[index]['url'],
-                      isFile: allFiles[index]['isFile']);
+              //                     await uploadProvider
+              //                         .uploadFiles(widget.bookingId),
+              //                   }),
+              //           EasyLoading.dismiss(),
+              //         }),
+              //   );
+              // }
             },
           )
         ],

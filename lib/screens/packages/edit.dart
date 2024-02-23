@@ -364,7 +364,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                       _isLoading = false;
                                     });
                                     GoRouter.of(context)
-                                        .push('/${PackagesScreen.routeName}');
+                                        .go('/${PackagesScreen.routeName}');
                                   });
                                 }
                                 if (value == 400) {

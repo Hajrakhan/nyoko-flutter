@@ -4,6 +4,8 @@ import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/transactions.dart';
+import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/models/checklist.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/transection.dart';
@@ -15,7 +17,8 @@ import 'package:nyoko/providers/notification_p.dart';
 
 class ProfileP with ChangeNotifier {
   bool? isLoading;
-  int? completionStatus;
+  // int? completionStatus;
+  ChecklistModel? checklist;
   Future<ProfileModel> getProfile() async {
     ProfileModel profile = await Profile.getProfile();
     return profile;
@@ -41,6 +44,14 @@ class ProfileP with ChangeNotifier {
       return true;
     }
     return false;
+  }
+
+  Future<void> getChecklist() async {
+    isLoading = true;
+    var response = await UserData().getProfileChecklist();
+    checklist = ChecklistModel.fromMap(response);
+    isLoading = false;
+    notifyListeners();
   }
 
   //is me
@@ -87,7 +98,7 @@ class ProfileP with ChangeNotifier {
 
   //switch the profile
   Future<void> switchProfile() async {
-    await Profile.switchProfile();
+    var temp = await Profile.switchProfile();
 
     BookingP bookingP = BookingP();
     bookingP.emptyBookingLists();
@@ -97,6 +108,7 @@ class ProfileP with ChangeNotifier {
     chat.emptyChat();
 
     await Auth.me();
+    return temp;
   }
 
   //update the profile
@@ -129,17 +141,17 @@ class ProfileP with ChangeNotifier {
     return status;
   }
 
-  //completionStatus
-  Future<void> getCompletionStatus() async {
-    isLoading = true;
-    await Profile.completionStatus().then((value) {
-      completionStatus = value;
+  // //completionStatus
+  // Future<void> getCompletionStatus() async {
+  //   isLoading = true;
+  //   await Profile.completionStatus().then((value) {
+  //     completionStatus = value;
 
-      isLoading = false;
-    });
+  //     isLoading = false;
+  //   });
 
-    notifyListeners();
-  }
+  //   notifyListeners();
+  // }
 
   //get currency
   Future<List<CurrencyModel>> getCurrency() async {

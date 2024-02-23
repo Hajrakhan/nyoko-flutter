@@ -1,15 +1,16 @@
+import 'package:accordion/accordion.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/Shimmer/booking_card.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/widgets/dashboard/pemding_req_bar.dart';
-import 'package:nyoko/widgets/dashboard/second_list.dart';
 import 'package:nyoko/widgets/photoshoots/not_found.dart';
 import 'package:nyoko/widgets/photoshoots/request_card.dart';
 import 'package:provider/provider.dart';
@@ -21,7 +22,6 @@ import 'package:nyoko/screens/checklist.dart';
 import 'package:nyoko/screens/leaderboard/leaderboard.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/profile/profile.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:shimmer/shimmer.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -39,7 +39,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     Provider.of<BookingP>(context, listen: false).getBookingsBe();
     Provider.of<PackageProvider>(context, listen: false).getPackages();
     Provider.of<LeaderboardProvider>(context, listen: false).getLeaderboard();
-    Provider.of<ProfileP>(context, listen: false).getCompletionStatus();
+    Provider.of<ProfileP>(context, listen: false).getChecklist();
 
     super.initState();
     Provider.of<Authentication>(context, listen: false)
@@ -69,6 +69,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   void didChangeDependencies() {
+    Provider.of<LeaderboardProvider>(context, listen: false).getLeaderboard();
+
     super.didChangeDependencies();
     //send notification
   }
@@ -193,7 +195,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   if (profileP.isLoading == false) {
                     return GestureDetector(
                       onTap: () async {
-                        if (profileP.completionStatus == 100) {
+                        if (profileP.checklist!.profileCompletionPercentage ==
+                            100) {
                           await GoRouter.of(context)
                               .push('/${ProfileScreen.routeName}');
                         } else {
@@ -202,7 +205,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                           setState(() {});
                           await Provider.of<ProfileP>(context, listen: false)
-                              .getCompletionStatus();
+                              .getChecklist();
                         }
                       },
                       child: Column(
@@ -221,7 +224,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           const SizedBox(
                             height: 20,
                           ),
-                          profileP.completionStatus == 100
+                          profileP.checklist!.profileCompletionPercentage == 100
                               ? SvgPicture.asset(
                                   'assets/icons/dashboard_checklist.svg',
                                   height: 32,
@@ -236,10 +239,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             height: 20,
                           ),
                           Text(
-                              profileP.completionStatus != null &&
-                                      profileP.completionStatus != 0
-                                  ? '${profileP.completionStatus}% '
-                                  : '20% ',
+                              profileP.checklist!.profileCompletionPercentage !=
+                                      null
+                                  ? '${profileP.checklist!.profileCompletionPercentage}% '
+                                  : '0% ',
                               style: DashboardStyles.topGridBodyStyle()),
                           const SizedBox(
                             height: 20,
@@ -373,8 +376,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: Consumer<PackageProvider>(
                     builder: (context, PackageProvider packages, child) {
                   return GestureDetector(
-                    onTap: () {
-                      GoRouter.of(context).push('/${PackagesScreen.routeName}');
+                    onTap: () async {
+                      await GoRouter.of(context)
+                          .push('/${PackagesScreen.routeName}');
+                      setState(() {});
+                      Provider.of<PackageProvider>(context, listen: false)
+                          .getPackages();
+                      Provider.of<LeaderboardProvider>(context, listen: false)
+                          .getLeaderboard();
+                      Provider.of<ProfileP>(context, listen: false)
+                          .getChecklist();
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -407,6 +418,120 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   );
                 })),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget listDashboardDesktop(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(
+          vertical: AlignmentConstants.spaceBetweenCards),
+      child: Accordion(
+        paddingListHorizontal: 0,
+        paddingListBottom: 0,
+        paddingListTop: 0,
+        openAndCloseAnimation: false,
+        headerBorderRadius: 7,
+        scaleWhenAnimating: false,
+        children: [
+          AccordionSection(
+            isOpen: true,
+            headerBorderWidth: 0,
+            contentBorderWidth: 0,
+            contentBackgroundColor: ColorConsts.kCardsColor,
+            headerPadding:
+                const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+            header: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Statistics',
+                      style: DashboardStyles.statisticHeadingStyle()),
+                ],
+              ),
+            ),
+            content: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Photoshoots',
+                        style: DashboardStyles.statisticBodyStyle()),
+                    Text(
+                      Provider.of<BookingP>(context)
+                          .completedBookings
+                          .length
+                          .toString(),
+                      style: DashboardStyles.statisticValueStyle(),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Rating', style: DashboardStyles.statisticBodyStyle()),
+                    FutureBuilder(
+                        future: BookingReviwsData.getReviewsByUserId(
+                            Provider.of<ProfileP>(context).getMyId()),
+                        builder: (context, s) {
+                          double avrage = 0.0;
+                          if (s.data != null && s.data!.isNotEmpty) {
+                            for (var i = 0; i < s.data!.length; i++) {
+                              avrage +=
+                                  double.parse(s.data![i].rating.toString());
+                            }
+                            avrage = avrage / s.data!.length;
+                            avrage = double.parse(avrage.toStringAsFixed(2));
+                          }
+                          return Text(
+                            '$avrage (${s.data?.length ?? 0})',
+                            style: DashboardStyles.statisticValueStyle(),
+                          );
+                        }),
+                  ],
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Revenue',
+                        style: DashboardStyles.statisticBodyStyle()),
+                    Consumer<LeaderboardProvider>(
+                      builder: (context, LeaderboardProvider value, child) {
+                        if (value.isLoading == true) {
+                          return Shimmer.fromColors(
+                            baseColor: ColorConsts.kPendingButtonColor,
+                            highlightColor: ColorConsts.kPendingButtonColor
+                                .withOpacity(0.5),
+                            child: Text(
+                              "",
+                              style: DashboardStyles.statisticValueStyle(),
+                            ),
+                          );
+                        }
+                        return Text(
+                          '${value.leaderboard?.currency} ${value.leaderboard?.amount ?? 0}',
+                          style: DashboardStyles.statisticValueStyle(),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+              ],
+            ),
+          )
         ],
       ),
     );

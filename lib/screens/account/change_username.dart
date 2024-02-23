@@ -24,8 +24,10 @@ class _ChangeUsernameState extends State<ChangeUsername> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _repeatUsernameController =
       TextEditingController();
+  final _formKey = GlobalKey<FormState>();
   int currentIndex = 0;
   bool showPassword = false;
+
   String? error;
   bool? isError;
   @override
@@ -61,6 +63,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                           ),
                         )
                       : const SizedBox.shrink(),
+
                   FutureBuilder(
                     future: Provider.of<ProfileP>(context).getProfile(),
                     builder: (context, snapshot) {
@@ -83,6 +86,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                       }
                     },
                   ),
+
                   const SizedBox(height: 20),
 
                   inputFeildSettings(
@@ -90,7 +94,7 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                       controller: _usernameController,
                       inputType: TextInputType.emailAddress,
                       obscureText: false,
-                      validator: Validators.validateEmail),
+                      validator: Validators.usernameValidation),
                   const SizedBox(height: 20),
                   inputFeildSettings(
                       hintText: 'Verify  Password',
@@ -124,6 +128,10 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                       submitBtnCommon(
                           text: 'Submit',
                           onPressed: () {
+                            _usernameController.text =
+                                _usernameController.text!.trim();
+                            RegExp usernameRegex =
+                                RegExp(r'^[a-zA-Z0-9_\,.]{8,20}$');
                             //validate the form
                             if (_usernameController.text.isEmpty) {
                               setState(() {
@@ -134,6 +142,12 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                               setState(() {
                                 isError = true;
                                 error = 'Please add your password';
+                              });
+                            } else if (!usernameRegex
+                                .hasMatch(_usernameController.text)) {
+                              setState(() {
+                                error = 'Please enter a valid username';
+                                isError = true;
                               });
                             } else {
                               FocusScope.of(context).unfocus();

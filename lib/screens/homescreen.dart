@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -93,75 +95,80 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorConsts.kBackgroundColor,
-      body: SingleChildScrollView(
-        child: Container(
-          padding: const EdgeInsets.only(
-              left: AlignmentConstants.horizontalPadding,
-              right: AlignmentConstants.horizontalPadding,
-              top: AlignmentConstants.topPadding),
-          child: Column(
-            children: [
-              searchBar(
-                context,
-                controller: controller,
-                hintText: 'Search Location',
-                inSubmit: (value) async => {
-                  // controller.text = value,
-                  await GoRouter.of(context).push('/searched/$value'),
-                  setState(() {})
-                },
+        backgroundColor: ColorConsts.kBackgroundColor,
+        body: Container(
+            padding: const EdgeInsets.only(
+                left: AlignmentConstants.horizontalPadding,
+                right: AlignmentConstants.horizontalPadding,
+                top: AlignmentConstants.topPadding),
+            child: Column(children: [
+              Expanded(
+                flex: 1,
+                child: searchBar(
+                  context,
+                  controller: controller,
+                  hintText: 'Search Location',
+                  inSubmit: (value) async => {
+                    // controller.text = value,
+                    await GoRouter.of(context).push('/searched/$value'),
+                    setState(() {})
+                  },
+                ),
               ),
               FutureBuilder(
-                future: _getLocationInfo(),
-                builder: (context, snapshot) {
-                  controller.text = snapshot.data ?? '';
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(
-                        height: 30,
-                      ),
-                      Text(
-                        'Photographers in ${controller.text}',
-                        style: const TextStyle(
-                          color: ColorConsts.kTextColor,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                          fontFamily: kFontFamily,
-                          letterSpacing: 1,
-                        ),
-                      ),
-                      SizedBox(
-                        width: MediaQuery.of(context).size.width,
-                        child: PagedListView<int, SearchedUserModel>(
-                            shrinkWrap: true,
-                            pagingController: _pagingController,
-                            builderDelegate:
-                                PagedChildBuilderDelegate<SearchedUserModel>(
-                                    firstPageProgressIndicatorBuilder:
-                                        (context) {
-                              return lazyLoading();
-                            }, firstPageErrorIndicatorBuilder: (context) {
-                              return lazyLoading();
-                            }, itemBuilder: (context, searched, index) {
-                              return SearchedUser(
-                                searched: searched,
-                                selectedsDate: DateTime.now(),
-                                selectedeDate: DateTime.now(),
-                                location: controller.text,
+                  future: _getLocationInfo(),
+                  builder: (context, snapshot) {
+                    controller.text = snapshot.data ?? '';
+                    return Expanded(
+                      flex: 10,
+                      child: PagedListView<int, SearchedUserModel>(
+                          pagingController: _pagingController,
+                          builderDelegate:
+                              PagedChildBuilderDelegate<SearchedUserModel>(
+                                  firstPageProgressIndicatorBuilder: (context) {
+                            return lazyLoading();
+                          }, firstPageErrorIndicatorBuilder: (context) {
+                            return lazyLoading();
+                          }, itemBuilder: (context, searched, index) {
+                            if (index == 0) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const SizedBox(
+                                    height: 10,
+                                  ),
+                                  Text(
+                                    'Photographers in ${controller.text}',
+                                    style: const TextStyle(
+                                      color: ColorConsts.kTextColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w400,
+                                      fontFamily: kFontFamily,
+                                      letterSpacing: 1,
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: 10,
+                                  ),
+                                  SearchedUser(
+                                    searched: searched,
+                                    selectedsDate: DateTime.now(),
+                                    selectedeDate: DateTime.now(),
+                                    location: controller.text,
+                                  )
+                                ],
                               );
-                            })),
-                      ),
-                    ],
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+                            }
+                            return SearchedUser(
+                              searched: searched,
+                              selectedsDate: DateTime.now(),
+                              selectedeDate: DateTime.now(),
+                              location: controller.text,
+                            );
+                          })),
+                    );
+                  }),
+            ])));
   }
 
   Widget lazyLoading() => Shimmer.fromColors(

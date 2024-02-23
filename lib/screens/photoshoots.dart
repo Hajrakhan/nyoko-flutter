@@ -23,7 +23,6 @@ class PhotoshootScreen extends StatefulWidget {
 class _PhotoshootScreenState extends State<PhotoshootScreen> {
   @override
   void initState() {
-    print('here');
     Provider.of<BookingP>(context, listen: false).getBookingsBe();
 
     super.initState();
