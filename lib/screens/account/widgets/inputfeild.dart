@@ -13,7 +13,7 @@ Widget inputFeildSettings({
   required TextEditingController controller,
   required TextInputType inputType,
   required bool obscureText,
-  required Function(String) validator,
+  required String? Function(String?)? validator,
 }) {
   return TextFormField(
     initialValue: initialValue,
@@ -23,7 +23,7 @@ Widget inputFeildSettings({
     enabled: enabled,
     keyboardType: inputType,
     textCapitalization: TextCapitalization.sentences,
-    validator: (value) => validator(value!),
+    validator: validator!,
     autofocus: false,
     enableSuggestions: true,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,

@@ -118,39 +118,54 @@ class _ChangeEmailState extends State<ChangeEmail> {
                             text: 'Submit',
                             onPressed: () {
                               error = null;
+
                               if (_emailController.text.isNotEmpty &&
                                   _newEmailController.text.isNotEmpty &&
                                   _repatEmailController.text.isNotEmpty) {
                                 if (_newEmailController.text ==
                                     _repatEmailController.text) {
-                                  UpdateEmailModel updateEmailModel =
-                                      UpdateEmailModel(
-                                          newEmail: _newEmailController.text,
-                                          currentPassword:
-                                              _emailController.text);
-                                  FocusScope.of(context).unfocus();
-
-                                  EasyLoading.show(status: 'Changing email');
-
-                                  Provider.of<ProfileP>(context, listen: false)
-                                      .setEmail(updateEmailModel)
-                                      .then((value) {
+                                  _repatEmailController.text =
+                                      _repatEmailController.text!.trim();
+                                  RegExp usernameRegex =
+                                      RegExp(r'^[a-zA-Z0-9_\,.]{8,20}$');
+                                  if (!usernameRegex
+                                      .hasMatch(_repatEmailController.text!)) {
+                                    setState(() {
+                                      error =
+                                          'Please enter a valid email address';
+                                      isError = true;
+                                    });
+                                  } else {
+                                    UpdateEmailModel updateEmailModel =
+                                        UpdateEmailModel(
+                                            newEmail: _newEmailController.text,
+                                            currentPassword:
+                                                _emailController.text);
                                     FocusScope.of(context).unfocus();
 
-                                    if (value == 204) {
-                                      EasyLoading.dismiss();
-                                      setState(() {
-                                        isError = false;
-                                        error = 'Email updated successfully';
-                                      });
-                                    } else {
-                                      EasyLoading.dismiss();
-                                      setState(() {
-                                        error = 'Error updating email';
-                                        isError = true;
-                                      });
-                                    }
-                                  });
+                                    EasyLoading.show(status: 'Changing email');
+
+                                    Provider.of<ProfileP>(context,
+                                            listen: false)
+                                        .setEmail(updateEmailModel)
+                                        .then((value) {
+                                      FocusScope.of(context).unfocus();
+
+                                      if (value == 204) {
+                                        EasyLoading.dismiss();
+                                        setState(() {
+                                          isError = false;
+                                          error = 'Email updated successfully';
+                                        });
+                                      } else {
+                                        EasyLoading.dismiss();
+                                        setState(() {
+                                          error = 'Error updating email';
+                                          isError = true;
+                                        });
+                                      }
+                                    });
+                                  }
                                 } else {
                                   isLoading = false;
 

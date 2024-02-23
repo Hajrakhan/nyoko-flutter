@@ -125,10 +125,10 @@ class _ChangePasswordState extends State<ChangePassword> {
                                     });
                                   } else if (_newPasswordController
                                           .text.length <
-                                      6) {
+                                      8) {
                                     setState(() {
                                       error =
-                                          'Password must be at least 6 characters';
+                                          'Password must be at least 8 characters';
                                       isError = true;
                                     });
                                   } else {
