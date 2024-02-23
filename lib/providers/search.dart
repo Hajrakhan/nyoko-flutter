@@ -36,8 +36,9 @@ class SearchP with ChangeNotifier {
   }
 
   void setInyourAO(List<SearchedUserModel> inyourAO) {
-    _inyourAO = inyourAO;
-    notifyListeners();
+    if (inyourAO.length >= 4) {
+      _inyourAO = inyourAO;
+    }
   }
 
   void addSearched(SearchedUserModel searched) {
