@@ -454,7 +454,6 @@ class _MyAppState extends State<MyApp> {
       print(notificationResponse);
       print(notificationResponse);
       if (notificationResponse.payload != null) {
-        print('wqwq');
         String url = notificationResponse.payload!
             .replaceFirst('https://api.nyoko.com', "");
         GoRouter.of(navigatorKey.currentContext!).push(url);
