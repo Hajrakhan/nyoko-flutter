@@ -118,8 +118,6 @@ class _BottomBarNewState extends State<BottomBarNew> {
     bool isloggedIn = Provider.of<Authentication>(context).isAuth;
     bool notificationOnOtherSide =
         Provider.of<NotificationProvider>(context).haveNewNotifications();
-    print(notificationOnOtherSide);
-    print(isPhotographer);
     return Scaffold(
       restorationId: 'bottombarnew',
       body: PersistentTabView(
