@@ -19,6 +19,7 @@ import 'package:nyoko/screens/auth/widgets/text.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SignUpScreen extends StatefulWidget {
   static const routeName = 'signup';
@@ -219,7 +220,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       linkCustom(
                         title: 'Privacy Policy',
                         fontSize: 12,
-                        onTap: () {},
+                        onTap: () {
+                          launchUrl(
+                              Uri.parse("https://nyoko.com/privacy-policy"));
+                        },
                       ),
                     ],
                   ),
