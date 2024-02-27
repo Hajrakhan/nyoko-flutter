@@ -4,9 +4,14 @@ import 'package:nyoko/models/photogapherProfile.dart';
 
 class ReviewsProvider with ChangeNotifier {
   final List<Review> _reviews = [];
+  List<Review> _reviewsByUserId = [];
 
   List<Review> get reviews {
     return [..._reviews];
+  }
+
+  List<Review> get reviewsByUserId {
+    return [..._reviewsByUserId];
   }
 
   set reviews(List<Review> reviews) {
@@ -54,7 +59,11 @@ class ReviewsProvider with ChangeNotifier {
   Future<List<Review>> fetchReviewsByUserId(int id) async {
     List<Review> reviews = [];
     await BookingReviwsData.getReviewsByUserId(id).then((value) => {
-          if (value.isNotEmpty) {reviews = value}
+          if (value.isNotEmpty)
+            {
+              reviews = value,
+              _reviewsByUserId = value,
+            }
         });
     return reviews;
   }

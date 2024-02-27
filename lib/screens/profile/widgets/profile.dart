@@ -173,7 +173,9 @@ class _ProfileShowState extends State<ProfileShow> {
                         BorderRadius.circular(AlignmentConstants.borderRadius),
                     image: DecorationImage(
                       image: CachedNetworkImageProvider(
-                        '${profile!.coverImage}',
+                        profile!.coverImage == ""
+                            ? 'https://via.placeholder.com/150'
+                            : '${profile!.coverImage}',
                       ),
                       fit: BoxFit.cover,
                     ),
@@ -221,7 +223,7 @@ class _ProfileShowState extends State<ProfileShow> {
                                   fontSize: 16,
                                   color: ColorConsts.kBodyTextColor,
                                   fontFamily: kFontFamily,
-                                  fontWeight: FontWeight.w400,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               )
                             : const SizedBox(),
@@ -235,16 +237,13 @@ class _ProfileShowState extends State<ProfileShow> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  SizedBox(
-                                    height: 20,
-                                  ),
                                   Text("You don't have any packages.",
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                           color: ColorConsts.kBodyTextColor,
                                           fontFamily: 'Poppins',
                                           fontWeight: FontWeight.w400,
-                                          fontSize: 14)),
+                                          fontSize: 12)),
                                 ],
                               ),
                         const SizedBox(
@@ -260,7 +259,7 @@ class _ProfileShowState extends State<ProfileShow> {
                               fontSize: 16,
                               color: ColorConsts.kBodyTextColor,
                               fontFamily: kFontFamily,
-                              fontWeight: FontWeight.w400,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
@@ -289,7 +288,7 @@ class _ProfileShowState extends State<ProfileShow> {
                                     ],
                                   ),
                                   const SizedBox(
-                                    height: 20,
+                                    height: 10,
                                   ),
                                   ListView.builder(
                                     shrinkWrap: true,
@@ -352,12 +351,12 @@ class _ProfileShowState extends State<ProfileShow> {
                               )
                             : const Center(
                                 child: Text(
-                                  'This photographer has no reviews yet',
+                                  "You don't have any reviews at the moment",
                                   style: TextStyle(
-                                    fontSize: 15,
+                                    fontSize: 12,
                                     color: ColorConsts.kBodyTextColor,
                                     fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w600,
+                                    fontWeight: FontWeight.w400,
                                   ),
                                 ),
                               ),

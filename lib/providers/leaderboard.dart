@@ -17,10 +17,14 @@ class LeaderboardProvider extends ChangeNotifier {
   Future<void> getLeaderboard() async {
     isLoading = true;
     try {
-      _leaderboard = await TransactionsBe.getTopTen();
-      isLoading = false;
-      notifyListeners();
+      TransactionsBe.getTopTen().then((value) {
+        _leaderboard = value;
+        isLoading = false;
+        notifyListeners();
+      });
     } catch (e) {
+      isLoading = false;
+
       rethrow;
     }
   }

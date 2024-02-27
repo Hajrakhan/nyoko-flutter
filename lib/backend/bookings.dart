@@ -18,12 +18,10 @@ class Bookings {
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         List<BookingModel> bookings = [];
-        debugPrint(data.length.toString());
         for (var i = 0; i < data.length; i++) {
           BookingModel booking = BookingModel.fromMap(data[i]);
           bookings.add(booking);
         }
-        debugPrint(bookings.length.toString());
         return bookings;
       } else {
         return [];
@@ -131,6 +129,33 @@ class Bookings {
       } else {
         //return an empty list
         return [];
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<int> getMyPackagesCount() async {
+    //call the api to get the packages
+    try {
+      final response =
+          await ApiWrapper.get('/booking/bookingItem/', isauthenticated: true);
+      //check if the response was successfull
+      if (response.statusCode == 200) {
+        //decode the response data
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        //create a list of packages
+        final List<PackageModel> packages = [];
+        //loop through the data
+        for (var i = 0; i < data.length; i++) {
+          //add catagory to the package
+          packages.add(PackageModel.fromMap(data[i]));
+        }
+        //return the packages
+        return packages.length;
+      } else {
+        //return an empty list
+        return 0;
       }
     } catch (e) {
       throw Exception(e);

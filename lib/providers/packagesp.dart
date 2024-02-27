@@ -6,6 +6,7 @@ import 'package:nyoko/models/packages.dart';
 
 class PackageProvider with ChangeNotifier {
   List<PackageModel> _packages = [];
+  int? noOfPackage;
   bool getIsLoading = false;
   String _currntCurrency = 'USD';
   get currentCurrency => _currntCurrency;
@@ -37,6 +38,13 @@ class PackageProvider with ChangeNotifier {
   Future<void> getPackages() async {
     getIsLoading = true;
     packages = await Bookings().getMyPackages();
+    getIsLoading = false;
+    notifyListeners();
+  }
+
+  Future<void> getPackageCount() async {
+    getIsLoading = true;
+    noOfPackage = await Bookings().getMyPackagesCount();
     getIsLoading = false;
     notifyListeners();
   }
