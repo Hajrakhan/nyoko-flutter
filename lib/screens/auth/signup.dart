@@ -241,79 +241,89 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           return;
                         }
                         EasyLoading.show(status: 'Creating account...');
-                        usernameAvailability().then((value) {
+                        emailAvailability().then((value) {
                           EasyLoading.dismiss();
-                          if (value != 200) {
+                          if (value == 406) {
+                            Navigator.of(context).push(MaterialPageRoute(
+                                builder: (BuildContext context) {
+                              return OtpVerificationScreen(
+                                  email: emailController.text.toString(),
+                                  password: null);
+                            }));
+                          } else if (value != 200) {
                             setState(() {
                               isError = true;
-                              error = 'Username already exists';
+                              error = 'Email already exists';
                             });
                             return;
+                          } else {
+                            usernameAvailability().then((value) {
+                              if (value != 200) {
+                                setState(() {
+                                  isError = true;
+                                  error = 'Username already exists';
+                                });
+                                return;
+                              } else {
+                                SignupModel signupModel = SignupModel(
+                                  fullName: nameController.text,
+                                  username: usernameController.text,
+                                  email: emailController.text,
+                                  password: passwordController.text,
+                                );
+
+                                Provider.of<Authentication>(context,
+                                        listen: false)
+                                    .signUp(signupModel)
+                                    .then((value) => {
+                                          if (value.statusCode == 201)
+                                            {
+                                              setState(() {
+                                                isError = false;
+                                                error =
+                                                    'Account created successfully';
+                                                isError = null;
+                                              }),
+                                              Navigator.of(context).push(
+                                                  MaterialPageRoute(builder:
+                                                      (BuildContext context) {
+                                                return OtpVerificationScreen(
+                                                    email: signupModel.email
+                                                        .toString(),
+                                                    password: signupModel
+                                                        .password
+                                                        .toString());
+                                              }))
+                                            },
+                                          if (value.statusCode == 400)
+                                            {
+                                              //make it line this is {"key": "error "} shows like Key: error
+
+                                              json
+                                                  .decode(value.body)
+                                                  .forEach((key, value) => {
+                                                        setState(() {
+                                                          isError = true;
+                                                          error =
+                                                              '$key: $value';
+                                                        })
+                                                      }),
+
+                                              EasyLoading.dismiss(),
+                                            },
+                                          if (value.statusCode == 500)
+                                            {
+                                              setState(() {
+                                                isError = true;
+                                                error = 'Something went wrong';
+                                              }),
+                                              EasyLoading.dismiss(),
+                                            },
+                                          EasyLoading.dismiss(),
+                                        });
+                              }
+                            });
                           }
-                          emailAvailability().then((value) {
-                            if (value != 200) {
-                              setState(() {
-                                isError = true;
-                                error = 'Email already exists';
-                              });
-                              return;
-                            } else {
-                              SignupModel signupModel = SignupModel(
-                                fullName: nameController.text,
-                                username: usernameController.text,
-                                email: emailController.text,
-                                password: passwordController.text,
-                              );
-
-                              Provider.of<Authentication>(context,
-                                      listen: false)
-                                  .signUp(signupModel)
-                                  .then((value) => {
-                                        if (value.statusCode == 201)
-                                          {
-                                            setState(() {
-                                              isError = false;
-                                              error =
-                                                  'Account created successfully';
-                                              isError = null;
-                                            }),
-                                            Navigator.of(context).push(
-                                                MaterialPageRoute(builder:
-                                                    (BuildContext context) {
-                                              return OtpVerificationScreen(
-                                                  email: signupModel.email
-                                                      .toString(),
-                                                  password: signupModel.password
-                                                      .toString());
-                                            }))
-                                          },
-                                        if (value.statusCode == 400)
-                                          {
-                                            //make it line this is {"key": "error "} shows like Key: error
-
-                                            json
-                                                .decode(value.body)
-                                                .forEach((key, value) => {
-                                                      setState(() {
-                                                        isError = true;
-                                                        error = '$key: $value';
-                                                      })
-                                                    }),
-
-                                            EasyLoading.dismiss(),
-                                          },
-                                        if (value.statusCode == 500)
-                                          {
-                                            setState(() {
-                                              isError = true;
-                                              error = 'Something went wrong';
-                                            }),
-                                            EasyLoading.dismiss(),
-                                          },
-                                        EasyLoading.dismiss(),
-                                      });
-                            }
-                          });
                         });
                       }),
                   SizedBox(height: 20)

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/backend/auth.dart';
+import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/widgets/infowidget.dart';
@@ -190,32 +191,42 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                   ).then((value) => {
                         if (value == 200)
                           {
-                            EasyLoading.show(status: 'Logging in...'),
-                            Auth.login(
-                              widget.email!,
-                              widget.password!,
-                            ).then((value) => {
-                                  if (value == 200)
-                                    {
-                                      EasyLoading.dismiss(),
-                                      // RestartWidget.restartApp(
-                                      //     context, const HomeScreen()),
-                                      GoRouter.of(context).pushReplacement('/')
-                                    }
-                                  else
-                                    {
-                                      EasyLoading.dismiss(),
-                                      EasyLoading.showError(
-                                        'Login failed',
-                                      ),
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        const SnackBar(
-                                          content: Text('Login failed'),
-                                        ),
-                                      )
-                                    }
-                                })
+                            if (widget.password != null)
+                              {
+                                EasyLoading.show(status: 'Logging in...'),
+                                Auth.login(
+                                  widget.email!,
+                                  widget.password!,
+                                ).then((value) => {
+                                      if (value == 200)
+                                        {
+                                          EasyLoading.dismiss(),
+                                          // RestartWidget.restartApp(
+                                          //     context, const HomeScreen()),
+                                          GoRouter.of(context)
+                                              .pushReplacement('/')
+                                        }
+                                      else
+                                        {
+                                          EasyLoading.dismiss(),
+                                          EasyLoading.showError(
+                                            'Login failed',
+                                          ),
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            const SnackBar(
+                                              content: Text('Login failed'),
+                                            ),
+                                          )
+                                        }
+                                    })
+                              }
+                            else
+                              {
+                                EasyLoading.dismiss(),
+                                GoRouter.of(context).pushReplacement(
+                                    '/${LoginScreen.routeName}')
+                              }
                           }
                         else
                           {

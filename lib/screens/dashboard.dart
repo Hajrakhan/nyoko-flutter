@@ -206,7 +206,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     child: ExpansionTile(
                       collapsedIconColor: ColorConsts.kBodyTextColor,
                       iconColor: ColorConsts.kBodyTextColor,
-                      dense: true,
+                      // dense: true,
                       initiallyExpanded: true,
                       tilePadding: const EdgeInsets.symmetric(
                           vertical: 0, horizontal: 10),
