@@ -293,16 +293,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 30),
-                // if (_rangeStart == _rangeEnd && _date == _rangeStart)
-                //   const Text(
-                //     "Your Bookings",
-                //     style: TextStyle(
-                //       color: ColorConsts.kHeadingsAndLogosColor,
-                //       fontSize: 16,
-                //       fontWeight: FontWeight.bold,
-                //     ),
-                //   ),
+                const SizedBox(height: 20),
                 if (CommonFunctions.compareDateOnly(_rangeStart, _rangeEnd))
                   Text(
                     "Bookings on ${DateFormat.yMMMMd().format(_rangeStart)}",
@@ -321,7 +312,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 0),
                 Consumer<BookingP>(
                   builder: (context, BookingP bookingP, child) {
                     List<BookingModel> bookings = bookingP.pendingBookings;
@@ -348,16 +339,18 @@ class _CalenderScreenState extends State<CalenderScreen> {
                               width: MediaQuery.of(context).size.width,
                               height: 200,
                               margin: const EdgeInsets.symmetric(vertical: 20),
-                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 10, horizontal: 20),
                               decoration: BoxDecoration(
                                 color: ColorConsts.kCardsColor,
                                 borderRadius: BorderRadius.circular(10),
                               ),
-                              child: const Column(
+                              child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  SizedBox(height: 10),
-                                  Text(
+                                  const SizedBox(height: 10),
+                                  const Text(
                                     "No Bookings Found",
                                     style: TextStyle(
                                       color: ColorConsts.kHeadingsAndLogosColor,
@@ -365,10 +358,14 @@ class _CalenderScreenState extends State<CalenderScreen> {
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                  SizedBox(height: 10),
+                                  const SizedBox(height: 10),
                                   Text(
-                                    "You currently don’t have any bookings.",
-                                    style: TextStyle(
+                                    CommonFunctions.compareDateOnly(
+                                            _rangeStart, _rangeEnd)
+                                        ? "You currently don’t have any bookings on selected date"
+                                        : "You currently don’t have any bookings on selected date range",
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
                                       color: ColorConsts.kBodyTextColor,
                                       fontSize: 16,
                                     ),

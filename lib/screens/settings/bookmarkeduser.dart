@@ -31,7 +31,7 @@ class _BookMarkedUserScreenState extends State<BookMarkedUserScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              headingCommon('Bookmarked User'),
+              headingCommon('Saved Photographers'),
               const SizedBox(height: 20),
               Consumer<UserP>(
                 builder: (context, UserP userP, child) {
