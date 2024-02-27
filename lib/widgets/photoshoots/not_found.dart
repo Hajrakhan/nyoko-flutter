@@ -34,7 +34,7 @@ Widget noRequestFound(int index) {
         const SizedBox(
           height: 10,
         ),
-        const Text('No request found!',
+        const Text('No requests found!',
             style: TextStyle(
                 color: ColorConsts.kHeadingsAndLogosColor,
                 fontFamily: 'Poppins',

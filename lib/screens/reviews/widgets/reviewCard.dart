@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/common.dart';
@@ -41,7 +42,8 @@ Widget reviewCard(Review review) {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Text(
-                        '${review.userId!.firstName} ${review.userId!.lastName}',
+                        '${review.userId!.firstName} ${review.userId!.lastName}'
+                            .capitalize!,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
