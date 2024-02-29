@@ -8,66 +8,6 @@ import 'package:nyoko/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
 
 class SearchData {
-  //search for photographers
-  Future<List<SearchedModel>> searchPhotographers(String search,
-      {String? date}) async {
-    try {
-      final response = await ApiWrapper.get('/search/$search/$date');
-      if (response.statusCode == 200) {
-        final data = json.decode(utf8.decode(response.bodyBytes));
-        List<SearchedModel> searched = [];
-        for (var i = 0; i < data.length; i++) {
-          searched.add(SearchedModel.fromMap(data[i]));
-        }
-        return searched;
-      } else {
-        return [];
-      }
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
-  //get Explore photographers
-  Future<List<SearchedModel>> getExplorePhotographers() async {
-    try {
-      final response = await ApiWrapper.get('/search/recomended');
-      if (response.statusCode == 200) {
-        final data = json.decode(utf8.decode(response.bodyBytes));
-        List<SearchedModel> searched = [];
-        for (var i = 0; i < data.length; i++) {
-          searched.add(SearchedModel.fromMap(data[i]));
-        }
-        return searched;
-      } else {
-        return [];
-      }
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
-  //get featured images
-  Future<List<FileModel>> getFeaturedImages() async {
-    try {
-      final response = await ApiWrapper.get('/search/featuredimages');
-      if (response.statusCode == 200) {
-        final data = json.decode(utf8.decode(response.bodyBytes));
-        List<FileModel> featured = [];
-        for (var i = 0; i < data.length; i++) {
-          featured.add(FileModel.fromMap(data[i]));
-        }
-        return featured;
-      } else {
-        return [];
-      }
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
-  ///search/user/{searchterm}/{datetime}
-
   Future<List<SearchedUserModel>> searchUser(String search,
       {int? pageKey, int? pageSize, String? date}) async {
     try {
