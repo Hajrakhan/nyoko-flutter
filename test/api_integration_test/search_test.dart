@@ -34,14 +34,14 @@ void main() {
   group('Search APIs', () {
     test('searchPhotographers() should return a List of SearchedModel',
         () async {
-      final results = await SearchData().searchPhotographers('adam');
+      final results = await SearchData().searchPhotographerUsername('adam');
       // Ensure the results are a list of SearchedModel
       expect(results, isA<List<SearchedModel>>());
     });
 
     test('getExplorePhotographers() should return a List of SearchedModel',
         () async {
-      final results = await SearchData().getExplorePhotographers();
+      final results = await SearchData().getFeaturedImages();
 
       // Ensure the results are a list of SearchedModel
       expect(results, isA<List<SearchedModel>>());

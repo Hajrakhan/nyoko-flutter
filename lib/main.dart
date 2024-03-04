@@ -14,7 +14,6 @@ import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/common_p.dart';
-import 'package:nyoko/providers/explorep.dart';
 import 'package:nyoko/providers/leaderboard.dart';
 import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/notification_p.dart';
@@ -499,7 +498,6 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => PhotographerProfilrProvider()),
         ChangeNotifierProvider(create: (_) => ReviewsProvider()),
         ChangeNotifierProvider(create: (_) => PackageProvider()),
-        ChangeNotifierProvider(create: (_) => ExploreProvider()),
         ChangeNotifierProvider(create: (_) => LocationP()),
         ChangeNotifierProvider(create: (_) => UserP()),
         ChangeNotifierProvider(create: (_) => PhotoVaultP()),
