@@ -223,7 +223,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                             width: 16,
                           ),
                           const Text(
-                            'Upload photo on Portfolio',
+                            'Upload a photo on Portfolio',
                             style: TextStyle(
                                 color: ColorConsts.kHeadingsAndLogosColor,
                                 fontFamily: kFontFamily,

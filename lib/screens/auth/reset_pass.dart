@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/forgotpass.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -129,18 +130,11 @@ class _ResetPassScreenState extends State<ResetPassScreen> {
                           height: 20,
                         ),
                         inputCustom(
-                          hint: 'New Password',
-                          controller: passController,
-                          obscureText: true,
-                          keyboardType: TextInputType.emailAddress,
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              codeController.text =
-                                  'Please add code from email';
-                            }
-                            return null;
-                          },
-                        ),
+                            hint: 'New Password',
+                            controller: passController,
+                            obscureText: true,
+                            keyboardType: TextInputType.emailAddress,
+                            validator: Validators.passwordValidation),
                         const SizedBox(
                           height: 20,
                         ),
@@ -149,13 +143,7 @@ class _ResetPassScreenState extends State<ResetPassScreen> {
                           controller: npassController,
                           obscureText: true,
                           keyboardType: TextInputType.emailAddress,
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              codeController.text =
-                                  'Please add code from email';
-                            }
-                            return null;
-                          },
+                          validator: Validators.passwordValidation,
                         ),
                         const SizedBox(
                           height: 20,

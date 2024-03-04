@@ -89,41 +89,41 @@ List statusGuidesUser = [
   {
     'status': 'Pending',
     'description':
-        'Your booking is pending please wait for the photographer to confirm your booking.',
+        'Your booking is pending. Please wait for the photographer to confirm your booking.',
   },
   {
     'status': 'Confirmed',
     'description':
-        'Your booking is confirmed please wait for the photographer to deliver your photoshoot.',
+        'Your booking is confirmed. Please wait for the photographer to deliver your photoshoot.',
   },
   {
     'status': 'Withdrawn',
     'description':
-        'Your booking has been withdrawn by you, Photographer will be notified.',
+        'Your booking has been withdrawn by you. The photographer will be notified.',
   },
   {
     'status': 'Delivered',
-    'description': 'Your booking is Delivered please confirm the photoshoot.',
+    'description': 'Your booking is delivered. Please confirm the photoshoot.',
   },
   {
     'status': 'Cancelled',
     'description':
-        'Your photoshoot has been cancelled, please contact the photographer for more information.',
+        'Your photoshoot has been cancelled. Please contact the photographer for more information.',
   },
   {
     'status': 'Rejected',
     'description':
-        'Your booking is rejected please try again with another photographer.',
+        'Your booking is rejected. Please try again with another photographer.',
   },
   {
     'status': 'Expired',
     'description':
-        'Your booking offer has been expired because of no response from photographer, please contact the photographer for more information.',
+        'Your booking offer has expired due to no response from the photographer. Please contact the photographer for more information.',
   },
   {
     'status': 'Completed',
     'description':
-        'Your booking is completed you can download the photoshoot from the download button.',
+        'Your booking is completed. You can download the photoshoot from the download button.',
   }
 ];
 

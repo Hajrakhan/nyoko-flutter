@@ -873,8 +873,8 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                         id: _selectedPkg.id,
                       ),
                       about: _descriptionController.text,
-                      lat: myLocation.latitude.toString(),
-                      lng: myLocation.longitude.toString(),
+                      lat: myLocation!.latitude.toString(),
+                      lng: myLocation!.longitude.toString(),
                     ));
                     if (status == 201) {
                       EasyLoading.dismiss();
@@ -884,9 +884,9 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                             args: ScreenArguments(
                                 title: 'Booking Request Sent',
                                 message:
-                                    'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                                    'Your booking request has been sent successfully. We will notify you once the photographer responds to your request.',
                                 message2:
-                                    'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                                    'Your request will be automatically rejected if there is no response from the photographer within 24 hours.',
                                 button: 'Go To Photoshoots',
                                 onPressed: () {
                                   context.pushReplacement('/bottombarnew/1');

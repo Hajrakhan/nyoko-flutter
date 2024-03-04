@@ -117,7 +117,7 @@ class _ContactUsState extends State<ContactUs> {
                         validator: Validators.questionValidation),
                     const SizedBox(height: 20),
                     inputFeildCommon(
-                        hintText: 'Provide additional information here...',
+                        hintText: 'Provide any additional information here',
                         controller: _detailsController,
                         inputType: TextInputType.text,
                         obscureText: false,

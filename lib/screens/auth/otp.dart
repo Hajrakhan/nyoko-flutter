@@ -3,6 +3,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
@@ -56,12 +57,15 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('OTP Verification Screen'),
+        title: const Text(
+          'OTP Verification',
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+        ),
       ),
       body: Column(
         children: [
           const SizedBox(
-            height: 20,
+            height: 60,
           ),
 
           error != null
@@ -73,9 +77,29 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                   ),
                 )
               : const SizedBox.shrink(),
-          const Text('Please add the OTP sent to your email'),
+          RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+              style: TextStyle(
+                  fontSize: 15,
+                  fontFamily: kFontFamily,
+                  color: ColorConsts.kBodyTextColor),
+              children: [
+                TextSpan(
+                  text: 'Please enter the verification code sent to ',
+                ),
+                TextSpan(
+                  text: '${widget.email}',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
           const SizedBox(
-            height: 20,
+            height: 30,
           ),
           // otp inputs
           Form(
@@ -148,28 +172,40 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
             height: 20,
           ),
           // resend otp button
-          TextButton(
-            onPressed: () {
-              Auth.resendActivation(widget.email!).then((value) => {
-                    if (value.statusCode == 200)
-                      {
-                        setState(() {
-                          isError = false;
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                "Didn't recieve OTP?",
+                style: TextStyle(
+                    fontFamily: kFontFamily,
+                    fontSize: 12,
+                    color: ColorConsts.kBodyTextColor),
+              ),
+              TextButton(
+                onPressed: () {
+                  Auth.resendActivation(widget.email!).then((value) => {
+                        if (value.statusCode == 200)
+                          {
+                            setState(() {
+                              isError = false;
 
-                          error = 'OTP sent';
-                        })
-                      }
-                    else
-                      {
-                        setState(() {
-                          isError = true;
+                              error = 'OTP sent';
+                            })
+                          }
+                        else
+                          {
+                            setState(() {
+                              isError = true;
 
-                          error = value.body;
-                        })
-                      }
-                  });
-            },
-            child: const Text('Resend OTP'),
+                              error = value.body;
+                            })
+                          }
+                      });
+                },
+                child: Text('Resend OTP'),
+              ),
+            ],
           ),
           const SizedBox(
             height: 20,

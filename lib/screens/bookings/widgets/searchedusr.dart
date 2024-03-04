@@ -180,7 +180,7 @@ class _SearchedUserState extends State<SearchedUser> {
             ),
             //name
             Positioned(
-              bottom: 20,
+              bottom: 12,
               left: 95,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

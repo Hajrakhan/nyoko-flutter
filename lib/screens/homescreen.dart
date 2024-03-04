@@ -101,9 +101,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 left: AlignmentConstants.horizontalPadding,
                 right: AlignmentConstants.horizontalPadding,
                 top: AlignmentConstants.topPadding),
-            child: Column(children: [
-              Expanded(
-                flex: 1,
+            child:
+                Column(mainAxisAlignment: MainAxisAlignment.start, children: [
+              Padding(
+                padding: EdgeInsets.only(bottom: 30),
                 child: searchBar(
                   context,
                   controller: controller,
@@ -120,8 +121,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   builder: (context, snapshot) {
                     controller.text = snapshot.data ?? '';
                     return Expanded(
-                      flex: 10,
                       child: PagedListView<int, SearchedUserModel>(
+                          padding: const EdgeInsets.all(0),
                           pagingController: _pagingController,
                           builderDelegate:
                               PagedChildBuilderDelegate<SearchedUserModel>(
@@ -133,10 +134,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             if (index == 0) {
                               return Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
-                                  const SizedBox(
-                                    height: 10,
-                                  ),
                                   Text(
                                     'Photographers in ${controller.text}',
                                     style: const TextStyle(

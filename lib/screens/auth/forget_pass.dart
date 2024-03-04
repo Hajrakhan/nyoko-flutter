@@ -79,7 +79,7 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                   textCustom(
                     maxLines: 2,
                     title:
-                        'Enter your email address and we will send you a code to reset your password.',
+                        'Enter your email address below, and we will send you a code to reset your password.',
                   ),
                   iserr ? const SizedBox(height: 10) : const SizedBox(),
                   iserr == true
@@ -145,7 +145,7 @@ class _ForgotPassScreenState extends State<ForgotPassScreen> {
                                                     title:
                                                         'Password reset link sent',
                                                     message:
-                                                        'Please check your email for a link to reset your password. If it doesn’t appear within a few minutes, check your spam folder.',
+                                                        "Please check your email for a password reset link. If you don’t see it in your inbox within a few minutes, please check your spam folder.",
                                                     button: null,
                                                   ),
                                                 )))

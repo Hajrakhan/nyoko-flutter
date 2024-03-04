@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
@@ -67,9 +68,9 @@ class _SignupInvitationCodeScreenState
             const Text(
               'Your invite code',
               style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w600,
-              ),
+                  fontSize: 22,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: kFontFamily),
             ),
             const SizedBox(
               height: 20,
@@ -88,7 +89,7 @@ class _SignupInvitationCodeScreenState
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
-                fontFamily: 'lato',
+                fontFamily: kFontFamily,
                 color: ColorConsts.kBodyTextColor,
               ),
             ),
@@ -206,7 +207,7 @@ class _SignupInvitationCodeScreenState
                       EasyLoading.dismiss();
                       setState(() {
                         isError = true;
-                        error = 'Invalid invitation code';
+                        error = 'Please enter a valid invitation code';
                       });
                     }
                   });

@@ -108,14 +108,14 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                         validator: Validators.validateLastName),
                     const SizedBox(height: 20),
                     inputFeildCommon(
-                        hintText: 'What is your question about?',
+                        hintText: 'What is your feedback about?',
                         controller: _questionController,
                         inputType: TextInputType.text,
                         obscureText: false,
                         validator: Validators.questionValidation),
                     const SizedBox(height: 20),
                     inputFeildCommon(
-                        hintText: 'Explain your question in detail',
+                        hintText: 'Provide any additional information here',
                         controller: _detailsController,
                         inputType: TextInputType.text,
                         obscureText: false,

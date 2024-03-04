@@ -229,7 +229,8 @@ class _ShootDetailUserState extends State<ShootDetailUser> {
                       statusCard(widget.booking!.bookingStatus!.name,
                           '${statusGuidesUser.firstWhere((element) => element['status'] == widget.booking!.bookingStatus?.name)['description']}'),
                       if ((widget.booking!.bookingStatus!.name != 'Withdrawn' &&
-                          widget.booking!.bookingStatus!.name != 'Cancelled'))
+                          widget.booking!.bookingStatus!.name != 'Cancelled' &&
+                          widget.booking!.bookingStatus!.name != 'Confirmed'))
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -279,24 +280,7 @@ class _ShootDetailUserState extends State<ShootDetailUser> {
             }),
       );
     }
-    if (bookingStatus == 'Confirmed') {
-      return SizedBox(
-        width: MediaQuery.of(context).size.width,
-        child: const Row(
-          children: [
-            Text(
-              'Waiting for photographer to deliver',
-              style: TextStyle(
-                fontFamily: kFontFamily,
-                fontSize: 16,
-                color: ColorConsts.kHeadingsAndLogosColor,
-                fontWeight: FontWeight.w400,
-              ),
-            )
-          ],
-        ),
-      );
-    }
+
     if (bookingStatus == 'Delivered') {
       return deliveredActionButtons();
     }
