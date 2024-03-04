@@ -353,7 +353,8 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
     }
     if (bookingStatus == 'Completed') {
       return SizedBox(
-          width: MediaQuery.of(context).size.width, child: viewPhotos());
+          width: MediaQuery.of(context).size.width,
+          child: uploadPhotosButton(bookingStatus));
     } else {
       return const SizedBox();
     }

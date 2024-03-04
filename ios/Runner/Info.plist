@@ -2,14 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Nyoko need to access the Microphone for this action</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>NSCameraUsageDescription</key>
-	<string>Nyoko need to access the Camera for this action</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Nyoko need the access to photos for this action</string>
+	<string>Nyoko requires access to your photo library to upload photoshoot images.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -61,12 +57,6 @@
 	<true/>
 	<key>FlutterDeepLinkingEnabled</key>
 	<true/>
-	<key>NSLocationUsageDescription</key>
-	<string>Nyoko requires location permission to continue </string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Nyoko will use your location in background</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Nyoko is going to use your location for this action</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Add your photoshoot to calender </string>
 </dict>

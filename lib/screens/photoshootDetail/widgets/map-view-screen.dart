@@ -35,40 +35,7 @@ class _MapScreenState extends State<MapViewScreen> {
   //my location
   @override
   void initState() {
-    locationService();
     super.initState();
-  }
-
-  locationService() async {
-    serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      await Geolocator.openLocationSettings();
-      return Future.error('Location services are disabled.');
-    }
-    var permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.deniedForever) {
-      await Geolocator.openAppSettings();
-      return Future.error(
-          'Location permissions are permantly denied, we cannot request permissions.');
-    }
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        return Future.error(
-            'Location permissions are denied (actual value: $permission).');
-      }
-    }
-    if (permission == LocationPermission.whileInUse ||
-        permission == LocationPermission.always) {
-      //get my location
-      Position position = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.bestForNavigation);
-      setState(() {
-        widget.myLocation = LatLng(position.latitude, position.longitude);
-      });
-    }
-
-    return true;
   }
 
   @override

@@ -36,7 +36,6 @@ class CreatePkgWidget extends StatefulWidget {
 class _CreatePkgWidgetState extends State<CreatePkgWidget> {
   PackagesScreen? ancestor;
   bool serviceEnabled = false;
-  LocationPermission permission = LocationPermission.denied;
   final _titleController = TextEditingController();
   final _priceController = TextEditingController();
   final _durationController = TextEditingController();
