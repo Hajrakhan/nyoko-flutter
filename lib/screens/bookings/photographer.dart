@@ -69,9 +69,11 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                 backgroundColor: Colors.transparent,
                 elevation: 20,
                 actions: [
-                  IconButton(
-                      onPressed: () => {_showBottomSheet(snapshot.data)},
-                      icon: Icon(Icons.more_vert)),
+                  if (!Provider.of<ProfileP>(context, listen: false)
+                      .isMe(widget.id))
+                    IconButton(
+                        onPressed: () => {_showBottomSheet(snapshot.data)},
+                        icon: Icon(Icons.more_vert)),
                 ],
                 leading: IconButton(
                   icon: const Icon(Icons.arrow_back_ios_new),
