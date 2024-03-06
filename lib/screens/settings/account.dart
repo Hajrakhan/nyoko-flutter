@@ -4,6 +4,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/account/blocked.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
 import 'package:nyoko/screens/account/change_email.dart';
 import 'package:nyoko/screens/account/change_password.dart';
@@ -115,6 +116,19 @@ class AccountScreen extends StatelessWidget {
                   ),
                   onTap: () {
                     GoRouter.of(context).push('/${ChangeCurrency.routeName}');
+                  }),
+              const Divider(
+                color: ColorConsts.kCardsColor,
+                thickness: 0.3,
+              ),
+              settingTile(
+                  title: 'Blocked',
+                  icon: const Icon(
+                    Icons.block,
+                    color: ColorConsts.kBodyTextColor,
+                  ),
+                  onTap: () {
+                    GoRouter.of(context).push('/${BlockedUsers.routeName}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,

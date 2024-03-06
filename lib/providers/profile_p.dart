@@ -133,10 +133,8 @@ class ProfileP with ChangeNotifier {
   }
 
   //become a photographer
-  Future<int> becomePhotographer(
-      String nationalId, String policeClearance, String portfolio) async {
-    int status = await Profile.becomePhotographer(
-        nationalId, policeClearance, portfolio);
+  Future<int> becomePhotographer(String nationalId, String portfolio) async {
+    int status = await Profile.becomePhotographer(nationalId, portfolio);
     notifyListeners();
     return status;
   }

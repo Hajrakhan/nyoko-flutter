@@ -97,16 +97,12 @@ class Profile {
 
   //become a photographer
   static Future<int> becomePhotographer(
-      String nationalId, String policeClearance, String portfolio) async {
+      String nationalId, String portfolio) async {
     try {
       final response = await ApiWrapper.becomeaPhotographer(
           '/user/request/approval/',
           isauthenticated: true,
-          body: {
-            'nationalIdCard': nationalId,
-            'policeClearance': policeClearance,
-            'portfolio': portfolio
-          });
+          body: {'nationalIdCard': nationalId, 'portfolio': portfolio});
 
       debugPrint(response.statusCode.toString());
       return response.statusCode;

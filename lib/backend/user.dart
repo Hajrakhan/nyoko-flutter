@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/availibility.dart';
+import 'package:nyoko/models/blocked.dart';
 import 'package:nyoko/models/bookmark.dart';
 
 class UserData {
@@ -21,6 +22,45 @@ class UserData {
     try {
       var response = await ApiWrapper.get('/user/portfolio/$id/');
       return utf8.decode(response.bodyBytes);
+    } catch (e, s) {
+      throw Exception(e);
+    }
+  }
+
+  //get user portfolio by id
+  Future<dynamic> getBlockedUsers() async {
+    try {
+      var response = await ApiWrapper.get(
+        '/user/block/',
+        isauthenticated: true,
+      );
+      List<BlockedModel> blocked = blockedModelFromJson(response.body);
+      return blocked;
+    } catch (e, s) {
+      throw Exception(e);
+    }
+  }
+
+  //bookmark user
+  Future<int> blockUser(int id) async {
+    try {
+      var response =
+          await ApiWrapper.post('/user/block/', isauthenticated: true, body: {
+        "blocked_user": id,
+      });
+      return response.statusCode;
+    } catch (e, s) {
+      throw Exception(e);
+    }
+  }
+
+  Future<int> unblockUser(int id) async {
+    try {
+      var response = await ApiWrapper.delete(
+        '/user/block/?blocked_user=$id',
+        isauthenticated: true,
+      );
+      return response.statusCode;
     } catch (e, s) {
       throw Exception(e);
     }

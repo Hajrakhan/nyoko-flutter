@@ -1,9 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -14,6 +18,7 @@ import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/reviews/review.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
+import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
@@ -52,26 +57,32 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: Colors.transparent,
-        elevation: 20,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new),
-          onPressed: () {
-            // add your back button logic here
-            Navigator.pop(context);
-          },
-        ),
-      ),
-      body: SingleChildScrollView(
-        child: FutureBuilder(
-            future: Provider.of<SearchP>(context, listen: false)
-                .getPhotographerProfile(widget.id),
-            builder: (context, snapshot) {
-              if (snapshot.hasData) {
-                return Column(
+    return FutureBuilder(
+        future: Provider.of<SearchP>(context, listen: false)
+            .getPhotographerProfile(widget.id),
+        builder: (context, snapshot) {
+          if (snapshot.hasData) {
+            return Scaffold(
+              backgroundColor: ColorConsts.kBackgroundColor,
+              appBar: AppBar(
+                automaticallyImplyLeading: false,
+                backgroundColor: Colors.transparent,
+                elevation: 20,
+                actions: [
+                  IconButton(
+                      onPressed: () => {_showBottomSheet(snapshot.data)},
+                      icon: Icon(Icons.more_vert)),
+                ],
+                leading: IconButton(
+                  icon: const Icon(Icons.arrow_back_ios_new),
+                  onPressed: () {
+                    // add your back button logic here
+                    Navigator.pop(context);
+                  },
+                ),
+              ),
+              body: SingleChildScrollView(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
@@ -121,13 +132,13 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                             horizontal: AlignmentConstants.horizontalPadding),
                         child: getReviews(snapshot)),
                   ],
-                );
-              } else {
-                return shimmerEffect();
-              }
-            }),
-      ),
-    );
+                ),
+              ),
+            );
+          } else {
+            return Scaffold(appBar: AppBar(), body: shimmerEffect());
+          }
+        });
   }
 
   Widget shimmerEffect() => Container(
@@ -254,7 +265,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${snapshot.data?.firstName} ${snapshot.data?.lastName}',
+                  '${snapshot.data?.firstName} ${snapshot.data?.lastName}'
+                      .capitalize!,
                   style: const TextStyle(
                     fontSize: 22,
                     fontFamily: kFontFamily,
@@ -565,5 +577,442 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
               ),
             )
     ]);
+  }
+
+  _showBottomSheet(snapshot) {
+    return showModalBottomSheet(
+        context: context,
+        backgroundColor: Colors.transparent,
+        constraints: BoxConstraints(),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AlignmentConstants.borderRadius),
+          ),
+        ),
+        builder: (context) {
+          return SizedBox(
+            height: 200,
+            width: MediaQuery.of(context).size.width * 0.9,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  decoration: const BoxDecoration(
+                    color: ColorConsts.kCardsColor,
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(AlignmentConstants.borderRadius),
+                    ),
+                  ),
+                  height: 90,
+                  width: MediaQuery.of(context).size.width * 0.9,
+                  child: Column(
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          _showBlockBottomSheet(snapshot);
+                        },
+                        child: Container(
+                          height: 45,
+                          alignment: Alignment.center,
+                          child: const Text(
+                            'Block',
+                            style: TextStyle(
+                                color: Color.fromRGBO(255, 69, 58, 1),
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ),
+                      const Divider(
+                        color: ColorConsts.otherGrey,
+                        thickness: 0.2,
+                        height: 0,
+                        indent: 0,
+                      ),
+                      InkWell(
+                        onTap: () {
+                          _showReportBottomSheet(snapshot);
+                        },
+                        child: Container(
+                          alignment: Alignment.center,
+                          height: 45,
+                          child: const Text('Report',
+                              style: TextStyle(
+                                  color: ColorConsts.kCancelButtonColor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  height: 15,
+                  color: Colors.transparent.withOpacity(0.7),
+                ),
+                Container(
+                  alignment: Alignment.center,
+                  height: 45,
+                  width: MediaQuery.of(context).size.width * 0.9,
+                  decoration: const BoxDecoration(
+                    color: ColorConsts.kCardsColor,
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(AlignmentConstants.borderRadius),
+                    ),
+                  ),
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text('Cancel',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: ColorConsts.kTextColor,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600)),
+                  ),
+                )
+              ],
+            ),
+          );
+        });
+  }
+
+  _showReportBottomSheet(PhotographerFullProfile snapshot) {
+    return showModalBottomSheet(
+        // enableDrag: true,
+        // isDismissible: true,
+        isScrollControlled: true,
+        context: context,
+        backgroundColor: Colors.red,
+        constraints: BoxConstraints(),
+        shape: const RoundedRectangleBorder(
+          // <-- SEE HERE
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(20),
+          ),
+        ),
+        builder: (context) {
+          return Expanded(
+            child: Container(
+              decoration: const BoxDecoration(
+                color: ColorConsts.kCardsColor,
+                borderRadius: BorderRadius.all(
+                  Radius.circular(20),
+                ),
+              ),
+              height: MediaQuery.of(context).size.height * 0.71,
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              width: MediaQuery.of(context).size.width,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Center(
+                    child: Container(
+                      alignment: Alignment.center,
+                      padding: EdgeInsets.only(top: 7),
+                      width: 40,
+                      child: Divider(thickness: 5, color: ColorConsts.other),
+                    ),
+                  ),
+                  Container(
+                      padding: const EdgeInsets.only(top: 20, bottom: 5),
+                      child: const Text(
+                        'Why do you want to report this?',
+                        style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: kFontFamily),
+                      )),
+                  const Text(
+                    "Your report is anonymous unless you're reporting an intellectual property infringement. If someone is in immediate danger, call the local emergency service—don't wait.",
+                    style: TextStyle(
+                        fontSize: 12,
+                        color: ColorConsts.kBodyTextColor,
+                        fontFamily: kFontFamily),
+                  ),
+                  const SizedBox(
+                    height: 15,
+                  ),
+                  divider(),
+                  showOption("It's a spam"),
+                  divider(),
+                  showOption("They are pretending to be someone else"),
+                  divider(),
+                  showOption("They may be under the age of 13"),
+                  divider(),
+                  showOption("I just don't like it"),
+                  divider(),
+                  showOption("Nudity or sexual content"),
+                  divider(),
+                  showOption("Hate speech or symbols"),
+                  divider(),
+                  showOption("Bullying or harrasment"),
+                  divider(),
+                  showOption("False Information"),
+                  divider(),
+                  showOption("Scam or Fraud"),
+                  divider(),
+                  showOption("Something else"),
+                  divider(),
+                ],
+              ),
+            ),
+          );
+        });
+  }
+
+  Widget divider() {
+    return const Divider(
+      color: ColorConsts.otherGrey,
+      thickness: 0.2,
+      height: 0,
+      indent: 0,
+    );
+  }
+
+  Widget showOption(text) {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          InkWell(
+            onTap: () {},
+            child: Text(text),
+          ),
+          Icon(Icons.chevron_right, color: ColorConsts.kBodyTextColor)
+        ],
+      ),
+    );
+  }
+
+  _showBlockBottomSheet(PhotographerFullProfile snapshot) {
+    return showModalBottomSheet(
+        // enableDrag: true,
+        // isDismissible: true,
+        isScrollControlled: true,
+        context: context,
+        backgroundColor: Colors.red,
+        constraints: BoxConstraints(),
+        shape: const RoundedRectangleBorder(
+          // <-- SEE HERE
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(20),
+          ),
+        ),
+        builder: (context) {
+          return Container(
+            decoration: const BoxDecoration(
+              color: ColorConsts.kCardsColor,
+              borderRadius: BorderRadius.all(
+                Radius.circular(20),
+              ),
+            ),
+            height: MediaQuery.of(context).size.height * 0.71,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            width: MediaQuery.of(context).size.width,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Container(
+                  padding: EdgeInsets.only(top: 7),
+                  width: 40,
+                  child: Divider(thickness: 5, color: ColorConsts.other),
+                ),
+                const SizedBox(
+                  height: 40,
+                ),
+                ClipOval(
+                  child: CachedNetworkImage(
+                    imageUrl: '${snapshot.profilePhoto}',
+                    imageBuilder: (context, imageProvider) => Container(
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          image: DecorationImage(
+                            image: imageProvider,
+                            fit: BoxFit.cover,
+                          )),
+                    ),
+                    errorWidget: (context, url, error) => Icon(Icons.error),
+                    fit: BoxFit.cover,
+                    width: 90,
+                    height: 90,
+                  ),
+                ),
+                Container(
+                    padding: const EdgeInsets.only(top: 10, bottom: 5),
+                    child: Text(
+                      'Block ${snapshot.username}?',
+                      style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: kFontFamily),
+                    )),
+                const Text(
+                  'This will block all interactions with their current and future activities',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontSize: 14,
+                      color: ColorConsts.kBodyTextColor,
+                      fontFamily: kFontFamily),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Container(
+                  padding: const EdgeInsets.only(top: 15, bottom: 15),
+                  child: const Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.block,
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      Expanded(
+                        child: Text(
+                          "They won't be able to message you or find your profile or your content on Nyoko.",
+                          maxLines: 3,
+                          overflow: TextOverflow
+                              .ellipsis, // Or TextOverflow.fade, or TextOverflow.clip
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: ColorConsts.kTextColor,
+                            fontFamily: kFontFamily,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.only(top: 15, bottom: 15),
+                  child: const Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.notifications_off,
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      Expanded(
+                        child: Text(
+                          "They won't be notified that you blocked them.",
+                          maxLines: 2,
+                          overflow: TextOverflow
+                              .ellipsis, // Or TextOverflow.fade, or TextOverflow.clip
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: ColorConsts.kTextColor,
+                            fontFamily: kFontFamily,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.only(top: 15, bottom: 15),
+                  child: const Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.settings,
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      Expanded(
+                        child: Text(
+                          "You can unblock them any time in settings.",
+                          maxLines: 2,
+                          overflow: TextOverflow
+                              .ellipsis, // Or TextOverflow.fade, or TextOverflow.clip
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: ColorConsts.kTextColor,
+                            fontFamily: kFontFamily,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.9,
+                  child: TextButton(
+                    onPressed: () async {
+                      await UserData().blockUser(snapshot.id!).then((value) {
+                        if (value == 201) {
+                          Navigator.of(context).pop();
+                          Navigator.of(context).pop();
+                          GoRouter.of(context).replace('/bottombarnew/0');
+                        }
+                      });
+                    },
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.all(
+                          ColorConsts.kHeadingsAndLogosColor),
+                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(7),
+                        ),
+                      ),
+                      padding: MaterialStateProperty.all(
+                        const EdgeInsets.symmetric(
+                            vertical: 10, horizontal: 25),
+                      ),
+                    ),
+                    child: const Text(
+                      'Block',
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                InkWell(
+                  onTap: () {},
+                  child: const Text(
+                    'Block and report',
+                    style: TextStyle(
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                const Text(
+                  "Your report is anonymous, unless you're reporting an intellectual property infringement.",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontSize: 12,
+                      color: ColorConsts.kBodyTextColor,
+                      fontFamily: kFontFamily),
+                ),
+              ],
+            ),
+          );
+        });
   }
 }

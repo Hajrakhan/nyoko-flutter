@@ -26,6 +26,7 @@ import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/providers/userP.dart';
+import 'package:nyoko/screens/account/blocked.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
 import 'package:nyoko/screens/account/change_email.dart';
 import 'package:nyoko/screens/account/change_password.dart';
@@ -302,6 +303,9 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: ChangeCurrency.routeName,
                 builder: (_, __) => const ChangeCurrency()),
+            GoRoute(
+                path: BlockedUsers.routeName,
+                builder: (_, __) => const BlockedUsers()),
             GoRoute(
                 path: ChangeUsername.routeName,
                 builder: (_, __) => const ChangeUsername()),

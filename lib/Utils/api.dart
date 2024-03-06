@@ -43,6 +43,7 @@ class ApiWrapper {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token'
       };
+      print(token);
     } else {
       headers = {
         'Content-Type': 'application/json',

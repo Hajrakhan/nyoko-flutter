@@ -287,7 +287,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                             await Provider.of<ProfileP>(context, listen: false)
                                 .becomePhotographer(
                           nationalId,
-                          policeClearance,
                           portfolio,
                         );
                         if (status == 201) {
