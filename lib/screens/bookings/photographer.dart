@@ -962,6 +962,30 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
                           GoRouter.of(context).replace('/bottombarnew/0');
+                        } else {
+                          Navigator.of(context).pop();
+                          Navigator.of(context).pop();
+
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content: const Text(
+                              "You can't block a user with active bookings. Please resolve your bookings before blocking them.",
+                              style: TextStyle(
+                                fontFamily: 'lato',
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: Color.fromARGB(255, 238, 238, 238),
+                              ),
+                            ),
+                            backgroundColor:
+                                const Color.fromARGB(255, 255, 69, 58),
+                            dismissDirection: DismissDirection.up,
+                            behavior: SnackBarBehavior.floating,
+                            margin: EdgeInsets.only(
+                                bottom:
+                                    MediaQuery.of(context).size.height - 150,
+                                left: 10,
+                                right: 10),
+                          ));
                         }
                       });
                     },
@@ -992,7 +1016,14 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                   height: 15,
                 ),
                 InkWell(
-                  onTap: () {},
+                  onTap: () async {
+                    await UserData().blockUser(snapshot.id!).then((value) {
+                      if (value == 201) {
+                        Navigator.of(context).pop();
+                        _showReportBottomSheet(snapshot);
+                      }
+                    });
+                  },
                   child: const Text(
                     'Block and report',
                     style: TextStyle(
