@@ -91,7 +91,7 @@ class _ChangeUsernameState extends State<BlockedUsers> {
                           SizedBox(
                             height: 20,
                           ),
-                          Text('No Accounts found!',
+                          Text('No Account Found',
                               style: TextStyle(
                                   color: ColorConsts.kHeadingsAndLogosColor,
                                   fontFamily: 'Poppins',

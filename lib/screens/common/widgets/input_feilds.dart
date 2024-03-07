@@ -3,19 +3,19 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 
-Widget inputFeildCommon({
-  required String hintText,
-  String? initialValue,
-  String? errorText,
-  int? maxLines,
-  bool? enabled,
-  int? maxLength,
-  Function(String)? onChanged,
-  required TextEditingController controller,
-  required TextInputType inputType,
-  required bool obscureText,
-  required Function(String) validator,
-}) {
+Widget inputFeildCommon(
+    {required String hintText,
+    String? initialValue,
+    String? errorText,
+    int? maxLines,
+    bool? enabled,
+    int? maxLength,
+    Function(String)? onChanged,
+    required TextEditingController controller,
+    required TextInputType inputType,
+    required bool obscureText,
+    required Function(String) validator,
+    Color? borderColor}) {
   return TextFormField(
     initialValue: initialValue,
     controller: controller,
@@ -33,6 +33,12 @@ Widget inputFeildCommon({
     textInputAction: TextInputAction.next,
     style: kInputFieldTextStyle,
     decoration: InputDecoration(
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+        borderSide: BorderSide(
+          color: borderColor ?? ColorConsts.kCardsColor,
+        ),
+      ),
       contentPadding: EdgeInsets.symmetric(
           horizontal: 0, vertical: errorText == null ? 16 : 14),
       prefix: const Padding(padding: EdgeInsets.only(left: 20.0)),
@@ -51,8 +57,8 @@ Widget inputFeildCommon({
       filled: true,
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-        borderSide: const BorderSide(
-          color: ColorConsts.kInputFieldColor,
+        borderSide: BorderSide(
+          color: borderColor ?? ColorConsts.kCardsColor,
         ),
       ),
 
@@ -60,17 +66,11 @@ Widget inputFeildCommon({
       errorText: errorText,
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-        borderSide: const BorderSide(
-          color: Colors.red,
+        borderSide: BorderSide(
+          color: borderColor ?? Colors.red,
         ),
       ),
       hintStyle: kInputFieldTextStyle,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-        borderSide: const BorderSide(
-          color: ColorConsts.kInputFieldColor,
-        ),
-      ),
     ),
   );
 }

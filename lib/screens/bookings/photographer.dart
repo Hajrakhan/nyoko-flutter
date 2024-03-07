@@ -1,12 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -15,10 +15,10 @@ import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/details.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
+import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/reviews/review.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
-import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
@@ -44,6 +44,7 @@ class PhotographerProfile extends StatefulWidget {
 class _PhotographerProfileState extends State<PhotographerProfile> {
   DateTime startDateTime = DateTime.now();
   DateTime endDateTime = DateTime.now().add(const Duration(hours: 1));
+  final TextEditingController _detailsController = TextEditingController();
 
   var time = '12:00';
   //only date
@@ -138,7 +139,9 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
               ),
             );
           } else {
-            return Scaffold(appBar: AppBar(), body: shimmerEffect());
+            return Scaffold(
+                appBar: AppBar(),
+                body: SingleChildScrollView(child: shimmerEffect()));
           }
         });
   }
@@ -697,71 +700,69 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
           ),
         ),
         builder: (context) {
-          return Expanded(
-            child: Container(
-              decoration: const BoxDecoration(
-                color: ColorConsts.kCardsColor,
-                borderRadius: BorderRadius.all(
-                  Radius.circular(20),
+          return Container(
+            decoration: const BoxDecoration(
+              color: ColorConsts.kCardsColor,
+              borderRadius: BorderRadius.all(
+                Radius.circular(20),
+              ),
+            ),
+            height: MediaQuery.of(context).size.height * 0.71,
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            width: MediaQuery.of(context).size.width,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Center(
+                  child: Container(
+                    alignment: Alignment.center,
+                    padding: EdgeInsets.only(top: 7),
+                    width: 40,
+                    child: Divider(thickness: 5, color: ColorConsts.other),
+                  ),
                 ),
-              ),
-              height: MediaQuery.of(context).size.height * 0.71,
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              width: MediaQuery.of(context).size.width,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Center(
-                    child: Container(
-                      alignment: Alignment.center,
-                      padding: EdgeInsets.only(top: 7),
-                      width: 40,
-                      child: Divider(thickness: 5, color: ColorConsts.other),
-                    ),
-                  ),
-                  Container(
-                      padding: const EdgeInsets.only(top: 20, bottom: 5),
-                      child: const Text(
-                        'Why do you want to report this?',
-                        style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: kFontFamily),
-                      )),
-                  const Text(
-                    "Your report is anonymous unless you're reporting an intellectual property infringement. If someone is in immediate danger, call the local emergency service—don't wait.",
-                    style: TextStyle(
-                        fontSize: 12,
-                        color: ColorConsts.kBodyTextColor,
-                        fontFamily: kFontFamily),
-                  ),
-                  const SizedBox(
-                    height: 15,
-                  ),
-                  divider(),
-                  showOption("It's a spam"),
-                  divider(),
-                  showOption("They are pretending to be someone else"),
-                  divider(),
-                  showOption("They may be under the age of 13"),
-                  divider(),
-                  showOption("I just don't like it"),
-                  divider(),
-                  showOption("Nudity or sexual content"),
-                  divider(),
-                  showOption("Hate speech or symbols"),
-                  divider(),
-                  showOption("Bullying or harrasment"),
-                  divider(),
-                  showOption("False Information"),
-                  divider(),
-                  showOption("Scam or Fraud"),
-                  divider(),
-                  showOption("Something else"),
-                  divider(),
-                ],
-              ),
+                Container(
+                    padding: const EdgeInsets.only(top: 20, bottom: 5),
+                    child: const Text(
+                      'Why do you want to report this?',
+                      style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: kFontFamily),
+                    )),
+                const Text(
+                  "Your report is anonymous unless you're reporting an intellectual property infringement. If someone is in immediate danger, call the local emergency service—don't wait.",
+                  style: TextStyle(
+                      fontSize: 12,
+                      color: ColorConsts.kBodyTextColor,
+                      fontFamily: kFontFamily),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                divider(),
+                showOption("It's a spam", snapshot),
+                divider(),
+                showOption("They are pretending to be someone else", snapshot),
+                divider(),
+                showOption("They may be under the age of 13", snapshot),
+                divider(),
+                showOption("I just don't like it", snapshot),
+                divider(),
+                showOption("Nudity or sexual content", snapshot),
+                divider(),
+                showOption("Hate speech or symbols", snapshot),
+                divider(),
+                showOption("Bullying or harrasment", snapshot),
+                divider(),
+                showOption("False Information", snapshot),
+                divider(),
+                showOption("Scam or Fraud", snapshot),
+                divider(),
+                showOption("Something else", snapshot),
+                divider(),
+              ],
             ),
           );
         });
@@ -776,20 +777,94 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
     );
   }
 
-  Widget showOption(text) {
+  Widget showOption(text, snapshot) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 10),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           InkWell(
-            onTap: () {},
+            onTap: () {
+              Navigator.of(context).pop();
+              Navigator.of(context).pop();
+              _showReportTextBoxBottomSheet(text, snapshot);
+            },
             child: Text(text),
           ),
           Icon(Icons.chevron_right, color: ColorConsts.kBodyTextColor)
         ],
       ),
     );
+  }
+
+  _showReportSuccessBottomSheet(
+      PhotographerFullProfile snapshot, String s1, String s2) {
+    return showModalBottomSheet(
+        // enableDrag: true,
+        // isDismissible: true,
+        isScrollControlled: true,
+        context: context,
+        backgroundColor: Colors.red,
+        constraints: BoxConstraints(),
+        shape: const RoundedRectangleBorder(
+          // <-- SEE HERE
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(20),
+          ),
+        ),
+        builder: (context) {
+          return Container(
+            decoration: const BoxDecoration(
+              color: ColorConsts.kCardsColor,
+              borderRadius: BorderRadius.all(
+                Radius.circular(20),
+              ),
+            ),
+            height: MediaQuery.of(context).size.height * 0.4,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            width: MediaQuery.of(context).size.width,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Container(
+                  padding: const EdgeInsets.only(top: 7),
+                  width: 40,
+                  child: const Divider(thickness: 5, color: ColorConsts.other),
+                ),
+                const SizedBox(
+                  height: 40,
+                ),
+                Lottie.asset('assets/success.json', repeat: false),
+                const SizedBox(
+                  height: 20,
+                ),
+                Container(
+                    padding: const EdgeInsets.only(top: 10, bottom: 5),
+                    child: Text(
+                      s1,
+                      style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: kFontFamily),
+                    )),
+                Expanded(
+                  child: Text(
+                    s2,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        fontSize: 14,
+                        color: ColorConsts.kBodyTextColor,
+                        fontFamily: kFontFamily),
+                  ),
+                ),
+                const SizedBox(
+                  height: 40,
+                ),
+              ],
+            ),
+          );
+        });
   }
 
   _showBlockBottomSheet(PhotographerFullProfile snapshot) {
@@ -962,30 +1037,13 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
                           GoRouter.of(context).replace('/bottombarnew/0');
+                          showSnackBar("The user has been blocked.", true);
                         } else {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
-
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                            content: const Text(
+                          showSnackBar(
                               "You can't block a user with active bookings. Please resolve your bookings before blocking them.",
-                              style: TextStyle(
-                                fontFamily: 'lato',
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: Color.fromARGB(255, 238, 238, 238),
-                              ),
-                            ),
-                            backgroundColor:
-                                const Color.fromARGB(255, 255, 69, 58),
-                            dismissDirection: DismissDirection.up,
-                            behavior: SnackBarBehavior.floating,
-                            margin: EdgeInsets.only(
-                                bottom:
-                                    MediaQuery.of(context).size.height - 150,
-                                left: 10,
-                                right: 10),
-                          ));
+                              false);
                         }
                       });
                     },
@@ -1021,6 +1079,12 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       if (value == 201) {
                         Navigator.of(context).pop();
                         _showReportBottomSheet(snapshot);
+                      } else {
+                        Navigator.of(context).pop();
+                        _showReportBottomSheet(snapshot);
+                        showSnackBar(
+                            "You can't block a user with active bookings. Please resolve your bookings before blocking them.",
+                            false);
                       }
                     });
                   },
@@ -1042,6 +1106,157 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       fontSize: 12,
                       color: ColorConsts.kBodyTextColor,
                       fontFamily: kFontFamily),
+                ),
+              ],
+            ),
+          );
+        });
+  }
+
+  showSnackBar(text, bool success) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(
+          text,
+          style: const TextStyle(
+            fontFamily: 'lato',
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: Color.fromARGB(255, 238, 238, 238),
+          ),
+        ),
+        backgroundColor: success == true
+            ? ColorConsts.kAcceptButtonColor
+            : const Color.fromARGB(255, 255, 69, 58),
+        dismissDirection: DismissDirection.up,
+        behavior: SnackBarBehavior.floating,
+        margin: EdgeInsets.only(
+            bottom: MediaQuery.of(context).size.height - 150,
+            left: 10,
+            right: 10),
+      ));
+
+  _showReportTextBoxBottomSheet(
+    text,
+    PhotographerFullProfile snapshot,
+  ) {
+    return showModalBottomSheet(
+        // enableDrag: true,
+        // isDismissible: true,
+        isScrollControlled: true,
+        context: context,
+        backgroundColor: Colors.red,
+        constraints: BoxConstraints(),
+        shape: const RoundedRectangleBorder(
+          // <-- SEE HERE
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(20),
+          ),
+        ),
+        builder: (context) {
+          return Container(
+            decoration: const BoxDecoration(
+              color: ColorConsts.kCardsColor,
+              borderRadius: BorderRadius.all(
+                Radius.circular(20),
+              ),
+            ),
+            height: MediaQuery.of(context).size.height * 0.48,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            width: MediaQuery.of(context).size.width,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Center(
+                  child: Container(
+                    padding: const EdgeInsets.only(top: 7),
+                    width: 40,
+                    child:
+                        const Divider(thickness: 5, color: ColorConsts.other),
+                  ),
+                ),
+                Container(
+                    padding: const EdgeInsets.only(top: 25, bottom: 5),
+                    child: const Text(
+                      'Tell us more, Why do you want to report this account? ',
+                      style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: kFontFamily),
+                    )),
+                const Text(
+                  "Your report is anonymous. Please provide additional information to help us better understand the matter.",
+                  style: TextStyle(
+                      fontSize: 12,
+                      color: ColorConsts.kBodyTextColor,
+                      fontFamily: kFontFamily),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                inputFeildCommon(
+                    hintText: 'Share additional details',
+                    controller: _detailsController,
+                    inputType: TextInputType.text,
+                    obscureText: false,
+                    maxLines: 5,
+                    validator: Validators.detailValidation,
+                    borderColor: ColorConsts.darkGrey),
+                const SizedBox(
+                  height: 20,
+                ),
+                SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.9,
+                  child: TextButton(
+                    onPressed: () async {
+                      await UserData()
+                          .reportUser(
+                              againstUser: snapshot.id!,
+                              title: text,
+                              detail: _detailsController.text)
+                          .then((value) {
+                        if (value == 201) {
+                          Navigator.of(context).pop();
+                          Navigator.of(context).pop();
+
+                          _showReportSuccessBottomSheet(
+                            snapshot,
+                            'Thanks for letting us know',
+                            'Your feedback is important in helping us keep the Nyoko community safe.',
+                          );
+                        } else {
+                          Navigator.of(context).pop();
+                          Navigator.of(context).pop();
+
+                          showSnackBar("You can't report this user", false);
+                        }
+                      });
+                    },
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.all(
+                          ColorConsts.kHeadingsAndLogosColor),
+                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(7),
+                        ),
+                      ),
+                      padding: MaterialStateProperty.all(
+                        const EdgeInsets.symmetric(
+                            vertical: 10, horizontal: 25),
+                      ),
+                    ),
+                    child: const Text(
+                      'Report',
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
                 ),
               ],
             ),

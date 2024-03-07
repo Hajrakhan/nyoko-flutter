@@ -54,6 +54,23 @@ class UserData {
     }
   }
 
+  Future<int> reportUser(
+      {String? title, int? againstUser, String? detail}) async {
+    try {
+      var response = await ApiWrapper.post('/settings/report/complaints/',
+          isauthenticated: true,
+          body: {
+            "title": title,
+            "against_user": againstUser,
+            "details": "profile",
+            "other": detail
+          });
+      return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   Future<int> unblockUser(int id) async {
     try {
       var response = await ApiWrapper.delete(

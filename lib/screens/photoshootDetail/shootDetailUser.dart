@@ -19,6 +19,7 @@ import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
+import 'package:nyoko/screens/bookings/widgets/dispute.dart';
 import 'package:nyoko/screens/photoshootDetail/widgets/%20button.dart';
 import 'package:nyoko/screens/photoshootDetail/widgets/map-view-screen.dart';
 import 'package:nyoko/screens/photoshootDetail/widgets/reused-widgets.dart';
@@ -246,8 +247,19 @@ class _ShootDetailUserState extends State<ShootDetailUser> {
                         reviewSection(
                           'Completed',
                         ),
-                      const SizedBox(height: 10),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 27, bottom: 27),
+                        child: Container(
+                          height: 1,
+                          width: double.infinity,
+                          color: ColorConsts.kBodyTextColor.withOpacity(0.2),
+                        ),
+                      ),
                       //if booking is withdrawn or cancelled dont show the deliverables
+
+                      Dispute(
+                        bookingModel: widget.booking,
+                      ),
                       const SizedBox(
                         height: 40,
                       ),
