@@ -60,15 +60,6 @@ class _ChangeUsernameState extends State<BlockedUsers> {
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 20),
-              error != null
-                  ? Container(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: InfoWidget(
-                        content: error!,
-                        type: isError == true ? 'error' : 'success',
-                      ),
-                    )
-                  : const SizedBox.shrink(),
               Consumer<UserP>(builder: (context, UserP user, child) {
                 if (user.isLoading == true) {
                   return const SizedBox();

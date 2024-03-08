@@ -62,6 +62,22 @@ class Bookings {
     }
   }
 
+  //book a package
+  Future<int> startaDispute({int? id, String? reason}) async {
+    try {
+      final response = await ApiWrapper.post('/booking/dispute/',
+          body: {
+            "id": id, //booking id
+            "dispute_reason": reason
+          },
+          isauthenticated: true);
+      return response.statusCode;
+    } catch (e) {
+      debugPrint(e.toString());
+      throw Exception(e);
+    }
+  }
+
   //get catagory by id ?id=1
   Future<BookingCatagory> getByCatagoryId(int id) async {
     try {

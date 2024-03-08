@@ -67,7 +67,7 @@ class UserData {
             "title": title,
             "against_user": againstUser,
             "details": "profile",
-            "other": detail,
+            "other": detail == "" ? title : detail,
             "template_id": templateId
           });
       return response.statusCode;

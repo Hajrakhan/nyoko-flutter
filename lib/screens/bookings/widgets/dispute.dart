@@ -3,9 +3,11 @@ import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/validators.dart';
+import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
+import 'package:nyoko/widgets/infowidget.dart';
 
 class Dispute extends StatefulWidget {
   Dispute({super.key, this.bookingModel});
@@ -16,6 +18,9 @@ class Dispute extends StatefulWidget {
 }
 
 class _DisputeState extends State<Dispute> {
+  String? error;
+  bool? isError;
+
   final TextEditingController _detailsController = TextEditingController();
 
   @override
@@ -73,12 +78,15 @@ class _DisputeState extends State<Dispute> {
                 Radius.circular(20),
               ),
             ),
-            height: MediaQuery.of(context).size.height * 0.71,
-            padding: const EdgeInsets.symmetric(horizontal: 15),
+            padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context).viewInsets.bottom,
+                left: 20,
+                right: 20),
             width: MediaQuery.of(context).size.width,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Center(
                   child: Container(
@@ -97,7 +105,7 @@ class _DisputeState extends State<Dispute> {
                           fontWeight: FontWeight.bold,
                           fontFamily: kFontFamily),
                     )),
-                Text(
+                const Text(
                   "Your dispute is handled anonymously. If you're reporting an intellectual property infringement, your identity may be disclosed. For immediate danger, contact local emergency services—do not delay.",
                   style: TextStyle(
                     fontSize: 12,
@@ -108,36 +116,25 @@ class _DisputeState extends State<Dispute> {
                 const SizedBox(
                   height: 15,
                 ),
-                inputFeildCommon(
-                    hintText: 'Email Address',
-                    controller: _detailsController,
-                    inputType: TextInputType.text,
-                    obscureText: false,
-                    maxLines: 1,
-                    validator: Validators.validateEmail,
-                    borderColor: ColorConsts.darkGrey),
-                const SizedBox(
-                  height: 15,
+                error != null
+                    ? Container(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: InfoWidget(
+                          content: error!,
+                          type: isError == true ? 'error' : 'success',
+                        ),
+                      )
+                    : const SizedBox.shrink(),
+                Form(
+                  child: inputFeildCommon(
+                      hintText: 'Please provide details of your dispute here',
+                      controller: _detailsController,
+                      inputType: TextInputType.text,
+                      obscureText: false,
+                      maxLines: 5,
+                      validator: Validators.detailValidation,
+                      borderColor: ColorConsts.darkGrey),
                 ),
-                inputFeildCommon(
-                    hintText: 'What is your dispute about?',
-                    controller: _detailsController,
-                    inputType: TextInputType.text,
-                    obscureText: false,
-                    maxLines: 1,
-                    validator: Validators.detailValidation,
-                    borderColor: ColorConsts.darkGrey),
-                const SizedBox(
-                  height: 15,
-                ),
-                inputFeildCommon(
-                    hintText: 'Provide any additional information here',
-                    controller: _detailsController,
-                    inputType: TextInputType.text,
-                    obscureText: false,
-                    maxLines: 5,
-                    validator: Validators.detailValidation,
-                    borderColor: ColorConsts.darkGrey),
                 const SizedBox(
                   height: 20,
                 ),
@@ -145,29 +142,28 @@ class _DisputeState extends State<Dispute> {
                   width: MediaQuery.of(context).size.width * 0.9,
                   child: TextButton(
                     onPressed: () async {
-                      _showDisputeSuccessBottomSheet();
-                      // await UserData()
-                      //     .reportUser(
-                      //         againstUser: snapshot.id!,
-                      //         title: text,
-                      //         detail: _detailsController.text)
-                      //     .then((value) {
-                      //   if (value == 201) {
-                      //     Navigator.of(context).pop();
-                      //     Navigator.of(context).pop();
+                      if (_detailsController.text == "") {
+                        setState(() {
+                          isError = true;
+                          error = "Please fill the details";
+                        });
+                      } else {
+                        await Bookings()
+                            .startaDispute(
+                                id: widget.bookingModel!.id,
+                                reason: _detailsController.text)
+                            .then((value) {
+                          if (value == 201) {
+                            Navigator.of(context).pop();
 
-                      //     _showReportSuccessBottomSheet(
-                      //       snapshot,
-                      //       'Thanks for letting us know',
-                      //       'Your feedback is important in helping us keep the Nyoko community safe.',
-                      //     );
-                      //   } else {
-                      //     Navigator.of(context).pop();
-                      //     Navigator.of(context).pop();
+                            _showDisputeSuccessBottomSheet();
+                          } else {
+                            Navigator.of(context).pop();
 
-                      //     showSnackBar("You can't report this user", false);
-                      //   }
-                      // });
+                            showSnackBar("You can't report this user", false);
+                          }
+                        });
+                      }
                     },
                     style: ButtonStyle(
                       backgroundColor: MaterialStateProperty.all(
@@ -191,6 +187,9 @@ class _DisputeState extends State<Dispute> {
                       ),
                     ),
                   ),
+                ),
+                const SizedBox(
+                  height: 40,
                 ),
               ],
             ),

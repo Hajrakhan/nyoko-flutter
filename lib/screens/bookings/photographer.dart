@@ -1193,16 +1193,19 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
         ),
         builder: (context) {
           return Container(
+            padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context).viewInsets.bottom,
+                left: 20,
+                right: 20),
             decoration: const BoxDecoration(
               color: ColorConsts.kCardsColor,
               borderRadius: BorderRadius.all(
                 Radius.circular(20),
               ),
             ),
-            height: MediaQuery.of(context).size.height * 0.48,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
             width: MediaQuery.of(context).size.width,
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
