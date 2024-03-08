@@ -291,7 +291,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                         );
                         if (status == 201) {
                           setState(() {
-                            currentIndex = 3;
+                            currentIndex = 2;
                           });
                         } else {
                           EasyLoading.showError('Error Submitting Application');
