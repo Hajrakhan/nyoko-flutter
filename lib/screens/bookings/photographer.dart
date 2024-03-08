@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +10,7 @@ import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/models/template.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
@@ -707,7 +709,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                 Radius.circular(20),
               ),
             ),
-            height: MediaQuery.of(context).size.height * 0.71,
+            height: MediaQuery.of(context).size.height * 0.5,
             padding: const EdgeInsets.symmetric(horizontal: 15),
             width: MediaQuery.of(context).size.width,
             child: Column(
@@ -741,27 +743,65 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                 const SizedBox(
                   height: 15,
                 ),
-                divider(),
-                showOption("It's a spam", snapshot),
-                divider(),
-                showOption("They are pretending to be someone else", snapshot),
-                divider(),
-                showOption("They may be under the age of 13", snapshot),
-                divider(),
-                showOption("I just don't like it", snapshot),
-                divider(),
-                showOption("Nudity or sexual content", snapshot),
-                divider(),
-                showOption("Hate speech or symbols", snapshot),
-                divider(),
-                showOption("Bullying or harrasment", snapshot),
-                divider(),
-                showOption("False Information", snapshot),
-                divider(),
-                showOption("Scam or Fraud", snapshot),
-                divider(),
-                showOption("Something else", snapshot),
-                divider(),
+                FutureBuilder(
+                    future: UserData().getTemplates(),
+                    builder: ((context, snapshot1) {
+                      if (snapshot1.connectionState ==
+                          ConnectionState.waiting) {
+                        return Expanded(
+                          child: ListView.builder(
+                            scrollDirection: Axis.vertical,
+                            itemBuilder: (context, i) {
+                              return Column(
+                                children: [
+                                  Shimmer.fromColors(
+                                      baseColor: Colors.black,
+                                      highlightColor: Colors.grey,
+                                      child: Column(
+                                        children: [
+                                          divider(),
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                                vertical: 10),
+                                            child: const Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(""),
+                                                Icon(Icons.chevron_right,
+                                                    color: ColorConsts
+                                                        .kBodyTextColor)
+                                              ],
+                                            ),
+                                          ),
+                                          divider(),
+                                        ],
+                                      ))
+                                ],
+                              );
+                            },
+                            itemCount: 4,
+                          ),
+                        );
+                      } else {
+                        return Expanded(
+                          child: ListView.builder(
+                            scrollDirection: Axis.vertical,
+                            itemBuilder: (context, i) {
+                              return Column(
+                                children: [
+                                  divider(),
+                                  showOption(snapshot1.data![i], snapshot),
+                                  divider(),
+                                ],
+                              );
+                            },
+                            itemCount: snapshot1.data!.length,
+                          ),
+                        );
+                      }
+                    })),
               ],
             ),
           );
@@ -777,7 +817,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
     );
   }
 
-  Widget showOption(text, snapshot) {
+  Widget showOption(Template template, snapshot) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 10),
       child: Row(
@@ -786,10 +826,9 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
           InkWell(
             onTap: () {
               Navigator.of(context).pop();
-              Navigator.of(context).pop();
-              _showReportTextBoxBottomSheet(text, snapshot);
+              _showReportTextBoxBottomSheet(template, snapshot);
             },
-            child: Text(text),
+            child: Text(template.title!),
           ),
           Icon(Icons.chevron_right, color: ColorConsts.kBodyTextColor)
         ],
@@ -1136,7 +1175,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
       ));
 
   _showReportTextBoxBottomSheet(
-    text,
+    Template template,
     PhotographerFullProfile snapshot,
   ) {
     return showModalBottomSheet(
@@ -1212,7 +1251,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       await UserData()
                           .reportUser(
                               againstUser: snapshot.id!,
-                              title: text,
+                              title: template.title,
+                              templateId: template.id,
                               detail: _detailsController.text)
                           .then((value) {
                         if (value == 201) {

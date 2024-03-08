@@ -5,6 +5,7 @@ import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/availibility.dart';
 import 'package:nyoko/models/blocked.dart';
 import 'package:nyoko/models/bookmark.dart';
+import 'package:nyoko/models/template.dart';
 
 class UserData {
   //get user data by id
@@ -55,7 +56,10 @@ class UserData {
   }
 
   Future<int> reportUser(
-      {String? title, int? againstUser, String? detail}) async {
+      {String? title,
+      int? againstUser,
+      String? detail,
+      int? templateId}) async {
     try {
       var response = await ApiWrapper.post('/settings/report/complaints/',
           isauthenticated: true,
@@ -63,7 +67,8 @@ class UserData {
             "title": title,
             "against_user": againstUser,
             "details": "profile",
-            "other": detail
+            "other": detail,
+            "template_id": templateId
           });
       return response.statusCode;
     } catch (e) {
@@ -115,6 +120,18 @@ class UserData {
       var response = await ApiWrapper.get('/user/profile/checklist/',
           isauthenticated: true);
       return json.decode(utf8.decode(response.bodyBytes));
+    } catch (e, s) {
+      throw Exception(e);
+    }
+  }
+
+  //GET : /user/profile/checklist/
+  Future<List<Template>> getTemplates() async {
+    try {
+      var response =
+          await ApiWrapper.get('/settings/report/', isauthenticated: true);
+      List<Template> templateList = templateFromJson(response.body);
+      return templateList;
     } catch (e, s) {
       throw Exception(e);
     }
