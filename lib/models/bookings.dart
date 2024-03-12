@@ -22,24 +22,24 @@ String bookingModelToJson(List<BookingModel> data) =>
     json.encode(List<dynamic>.from(data.map((x) => x.toMap())));
 
 class BookingModel {
-  BookingModel({
-    this.id,
-    this.photographer,
-    this.user,
-    this.paymentStatus,
-    required this.startDate,
-    required this.endDate,
-    required this.bookingItemId,
-    required this.about,
-    this.price,
-    this.priceindigit,
-    this.bookingStatus,
-    this.bookingLocation,
-    this.created,
-    this.lat,
-    this.lng,
-    this.updated,
-  });
+  BookingModel(
+      {this.id,
+      this.photographer,
+      this.user,
+      this.paymentStatus,
+      required this.startDate,
+      required this.endDate,
+      required this.bookingItemId,
+      required this.about,
+      this.price,
+      this.priceindigit,
+      this.bookingStatus,
+      this.bookingLocation,
+      this.created,
+      this.lat,
+      this.lng,
+      this.updated,
+      this.dispute});
 
   int? id;
   UserModel? photographer;
@@ -58,6 +58,7 @@ class BookingModel {
   DateTime? updated;
   String? lat;
   String? lng;
+  bool? dispute;
 
   factory BookingModel.fromMap(Map<String, dynamic> json) => BookingModel(
         id: json["id"],
@@ -69,6 +70,7 @@ class BookingModel {
         bookingItemId:
             BookingItemBookingModel.fromMap(json["bookingItem_id"] ?? {}),
         about: json["about"],
+        dispute: json["dispute"],
         price: json["price"],
         priceindigit: json["priceindigit"].toString(),
         bookingStatus: BookingStatus.fromMap(json["status"]),

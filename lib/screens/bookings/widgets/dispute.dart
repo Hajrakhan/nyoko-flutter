@@ -26,33 +26,53 @@ class _DisputeState extends State<Dispute> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(5),
-      width: 160,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const Icon(
-            Icons.help_center,
-            size: 22,
-            color: ColorConsts.kBodyTextColor,
-          ),
-          const SizedBox(
-            width: 5,
-          ),
-          InkWell(
-            onTap: () {
-              _showReportBottomSheet();
-            },
-            child: const Text(
-              'Start a dispute',
-              style: TextStyle(
-                  color: ColorConsts.kTextColor,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold),
+      padding: const EdgeInsets.all(5),
+      child: widget.bookingModel!.dispute == true
+          ? const Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.help_center,
+                  size: 22,
+                  color: ColorConsts.kBodyTextColor,
+                ),
+                SizedBox(
+                  width: 5,
+                ),
+                Text(
+                  'This booking is in dispute',
+                  style: TextStyle(
+                      color: ColorConsts.kTextColor,
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold),
+                ),
+              ],
+            )
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.help_center,
+                  size: 22,
+                  color: ColorConsts.kBodyTextColor,
+                ),
+                const SizedBox(
+                  width: 5,
+                ),
+                InkWell(
+                  onTap: () {
+                    _showReportBottomSheet();
+                  },
+                  child: const Text(
+                    'Start a dispute',
+                    style: TextStyle(
+                        color: ColorConsts.kTextColor,
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -62,7 +82,7 @@ class _DisputeState extends State<Dispute> {
         // isDismissible: true,
         isScrollControlled: true,
         context: context,
-        backgroundColor: Colors.red,
+        backgroundColor: ColorConsts.kCardsColor,
         constraints: BoxConstraints(),
         shape: const RoundedRectangleBorder(
           // <-- SEE HERE
@@ -155,13 +175,16 @@ class _DisputeState extends State<Dispute> {
                             .then((value) {
                           if (value == 201) {
                             Navigator.of(context).pop();
-
                             _showDisputeSuccessBottomSheet();
+                            setState(() {
+                              widget.bookingModel!.dispute = true;
+                            });
                           } else {
                             Navigator.of(context).pop();
 
                             showSnackBar("You can't report this user", false);
                           }
+                          _detailsController.clear();
                         });
                       }
                     },
@@ -201,10 +224,8 @@ class _DisputeState extends State<Dispute> {
     return showModalBottomSheet(
         // enableDrag: true,
         // isDismissible: true,
-        isScrollControlled: true,
         context: context,
-        backgroundColor: Colors.red,
-        constraints: BoxConstraints(),
+        backgroundColor: ColorConsts.kCardsColor,
         shape: const RoundedRectangleBorder(
           // <-- SEE HERE
           borderRadius: BorderRadius.vertical(
@@ -219,10 +240,10 @@ class _DisputeState extends State<Dispute> {
                 Radius.circular(20),
               ),
             ),
-            height: MediaQuery.of(context).size.height * 0.4,
             padding: const EdgeInsets.symmetric(horizontal: 20),
             width: MediaQuery.of(context).size.width,
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
@@ -240,7 +261,7 @@ class _DisputeState extends State<Dispute> {
                 ),
                 Container(
                   padding: const EdgeInsets.only(top: 10, bottom: 5),
-                  child: Text(
+                  child: const Text(
                     "Dispute Submitted",
                     style: TextStyle(
                       fontSize: 20,
@@ -286,7 +307,7 @@ class _DisputeState extends State<Dispute> {
         dismissDirection: DismissDirection.up,
         behavior: SnackBarBehavior.floating,
         margin: EdgeInsets.only(
-            bottom: MediaQuery.of(context).size.height - 150,
+            bottom: MediaQuery.of(context).size.height - 80,
             left: 10,
             right: 10),
       ));

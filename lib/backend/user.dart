@@ -130,7 +130,9 @@ class UserData {
     try {
       var response =
           await ApiWrapper.get('/settings/report/', isauthenticated: true);
+      print(response.body);
       List<Template> templateList = templateFromJson(response.body);
+
       return templateList;
     } catch (e, s) {
       throw Exception(e);

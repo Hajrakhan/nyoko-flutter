@@ -598,9 +598,9 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
         ),
         builder: (context) {
           return SizedBox(
-            height: 200,
             width: MediaQuery.of(context).size.width * 0.9,
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
@@ -689,12 +689,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
 
   _showReportBottomSheet(PhotographerFullProfile snapshot) {
     return showModalBottomSheet(
-        // enableDrag: true,
-        // isDismissible: true,
-        isScrollControlled: true,
         context: context,
-        backgroundColor: Colors.red,
-        constraints: BoxConstraints(),
+        backgroundColor: ColorConsts.kCardsColor,
         shape: const RoundedRectangleBorder(
           // <-- SEE HERE
           borderRadius: BorderRadius.vertical(
@@ -709,10 +705,10 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                 Radius.circular(20),
               ),
             ),
-            height: MediaQuery.of(context).size.height * 0.5,
             padding: const EdgeInsets.symmetric(horizontal: 15),
             width: MediaQuery.of(context).size.width,
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -843,8 +839,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
         // isDismissible: true,
         isScrollControlled: true,
         context: context,
-        backgroundColor: Colors.red,
         constraints: BoxConstraints(),
+        backgroundColor: ColorConsts.kCardsColor,
         shape: const RoundedRectangleBorder(
           // <-- SEE HERE
           borderRadius: BorderRadius.vertical(
@@ -912,7 +908,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
         // isDismissible: true,
         isScrollControlled: true,
         context: context,
-        backgroundColor: Colors.red,
+        backgroundColor: ColorConsts.kCardsColor,
         constraints: BoxConstraints(),
         shape: const RoundedRectangleBorder(
           // <-- SEE HERE
@@ -924,14 +920,14 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
           return Container(
             decoration: const BoxDecoration(
               color: ColorConsts.kCardsColor,
-              borderRadius: BorderRadius.all(
-                Radius.circular(20),
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(20),
               ),
             ),
-            height: MediaQuery.of(context).size.height * 0.71,
             padding: const EdgeInsets.symmetric(horizontal: 20),
             width: MediaQuery.of(context).size.width,
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
@@ -1120,7 +1116,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         _showReportBottomSheet(snapshot);
                       } else {
                         Navigator.of(context).pop();
-                        _showReportBottomSheet(snapshot);
+                        Navigator.of(context).pop();
+
                         showSnackBar(
                             "You can't block a user with active bookings. Please resolve your bookings before blocking them.",
                             false);
@@ -1146,6 +1143,9 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       color: ColorConsts.kBodyTextColor,
                       fontFamily: kFontFamily),
                 ),
+                const SizedBox(
+                  height: 20,
+                )
               ],
             ),
           );
@@ -1169,7 +1169,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
         dismissDirection: DismissDirection.up,
         behavior: SnackBarBehavior.floating,
         margin: EdgeInsets.only(
-            bottom: MediaQuery.of(context).size.height - 150,
+            bottom: MediaQuery.of(context).size.height - 70,
             left: 10,
             right: 10),
       ));
@@ -1183,8 +1183,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
         // isDismissible: true,
         isScrollControlled: true,
         context: context,
-        backgroundColor: Colors.red,
         constraints: BoxConstraints(),
+        backgroundColor: ColorConsts.kCardsColor,
         shape: const RoundedRectangleBorder(
           // <-- SEE HERE
           borderRadius: BorderRadius.vertical(

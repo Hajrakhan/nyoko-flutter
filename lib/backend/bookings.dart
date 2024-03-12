@@ -67,8 +67,8 @@ class Bookings {
     try {
       final response = await ApiWrapper.post('/booking/dispute/',
           body: {
-            "id": id, //booking id
-            "dispute_reason": reason
+            "booking": id, //booking id
+            "reason": reason
           },
           isauthenticated: true);
       return response.statusCode;
