@@ -12,9 +12,11 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/login.dart';
 import 'package:nyoko/screens/auth/signup.dart';
 import 'package:nyoko/screens/becomeaph/onboarding.dart';
+import 'package:nyoko/screens/common/aboutus.screen.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
+import 'package:nyoko/screens/common/privacypolicy.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
@@ -243,6 +245,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               .push('/${PackagesScreen.routeName}');
                         },
                       ),
+
+                    settingTile(
+                      title: 'Privacy Policy',
+                      icon: const Icon(Icons.feedback_outlined,
+                          color: ColorConsts.kBodyTextColor),
+                      onTap: () {
+                        GoRouter.of(context)
+                            .push('/${PrivacyPolicy.routename}');
+                      },
+                    ),
+                    const Divider(
+                      color: ColorConsts.kCardsColor,
+                      thickness: 0.5,
+                    ),
+
                     if (widget.isLogedIn! && widget.isPhotographer!)
                       const Divider(
                         color: ColorConsts.kCardsColor,
@@ -285,6 +302,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
+                    // settingTile(
+                    //   title: 'About us',
+                    //   icon: const Icon(Icons.feedback_outlined,
+                    //       color: ColorConsts.kBodyTextColor),
+                    //   onTap: () {
+                    //     GoRouter.of(context).push('/${AboutUs.routename}');
+                    //   },
+                    // ),
+                    // const Divider(
+                    //   color: ColorConsts.kCardsColor,
+                    //   thickness: 0.5,
+                    // ),
                     widget.isLogedIn!
                         ? settingTile(
                             title: 'Logout',

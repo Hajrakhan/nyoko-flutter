@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 Widget announcementCard(
@@ -23,11 +25,8 @@ Widget announcementCard(
         {
           print(url),
           //open url in browser
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => AnnouncementWebView(url: url)))
-          // launchUrl(Uri.parse(url))
+
+          launchUrl(Uri.parse(url))
         }
     },
     child: Container(
@@ -152,46 +151,4 @@ Widget announcementCard(
       ),
     ),
   );
-}
-
-class AnnouncementWebView extends StatefulWidget {
-  AnnouncementWebView({super.key, this.url});
-  String? url;
-  @override
-  State<AnnouncementWebView> createState() => _AnnouncementWebViewState();
-}
-
-class _AnnouncementWebViewState extends State<AnnouncementWebView> {
-  final controller = WebViewController()
-    ..setJavaScriptMode(JavaScriptMode.unrestricted)
-    ..setNavigationDelegate(
-      NavigationDelegate(
-        onProgress: (int progress) {
-          // Update loading bar.
-        },
-        onPageStarted: (String url) {},
-        onPageFinished: (String url) {},
-        onWebResourceError: (WebResourceError error) {},
-        onNavigationRequest: (NavigationRequest request) {
-          if (request.url.startsWith('https://www.youtube.com/')) {
-            return NavigationDecision.prevent;
-          }
-          return NavigationDecision.navigate;
-        },
-      ),
-    )
-    ..loadRequest(Uri.parse('https://nyoko.com/privacy-policy'));
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        leading: backButton(context),
-      ),
-      body: WebViewWidget(
-        controller: controller,
-        layoutDirection: TextDirection.ltr,
-      ),
-    );
-  }
 }

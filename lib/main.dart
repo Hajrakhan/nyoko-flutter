@@ -50,10 +50,13 @@ import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/chat/messaging.dart';
+import 'package:nyoko/screens/chat/widgets/annoumcement_card.dart';
 import 'package:nyoko/screens/checklist.dart';
+import 'package:nyoko/screens/common/aboutus.screen.dart';
 import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
+import 'package:nyoko/screens/common/privacypolicy.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/screens/explore.dart';
 import 'package:nyoko/screens/homescreen.dart';
@@ -392,12 +395,18 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: BookMarkedUserScreen.routeName,
                 builder: (_, __) => const BookMarkedUserScreen()),
+            GoRoute(
+                path: AboutUs.routename, builder: (_, __) => const AboutUs()),
+            GoRoute(
+                path: PrivacyPolicy.routename,
+                builder: (_, __) => const PrivacyPolicy()),
 
             GoRoute(
                 path: ViewPictureScreen.routeName,
                 builder: (context, __) => ViewPictureScreen(
                       url: ModalRoute.of(context)!.settings.arguments as String,
                     )),
+
             GoRoute(
                 path: ShootDetailScreen.routeName,
                 builder: (context, __) {
