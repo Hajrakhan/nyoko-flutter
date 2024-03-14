@@ -134,6 +134,15 @@ class AccountScreen extends StatelessWidget {
                 color: ColorConsts.kCardsColor,
                 thickness: 0.3,
               ),
+              settingTile(
+                  title: 'Delete Account',
+                  icon: const Icon(
+                    Icons.delete,
+                    color: ColorConsts.kBodyTextColor,
+                  ),
+                  onTap: () {
+                    GoRouter.of(context).push('/${DeleteAccount.routeName}');
+                  }),
               const Divider(
                 color: ColorConsts.kCardsColor,
                 thickness: 0.3,

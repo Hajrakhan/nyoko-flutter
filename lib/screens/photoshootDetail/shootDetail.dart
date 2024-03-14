@@ -24,8 +24,6 @@ class ShootDetailScreen extends StatefulWidget {
 }
 
 class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
-  BookingModel? booking;
-
   @override
   void initState() {
     Provider.of<PhotoVaultP>(context, listen: false)
@@ -34,35 +32,28 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
     super.initState();
     print(Provider.of<BookingP>(context, listen: false).selectedBooking);
     if (Provider.of<BookingP>(context, listen: false).selectedBooking == null) {
-      EasyLoading.show(status: 'Loading...');
-
       _fetchBookingData(widget.bookingId);
-    } else {
-      booking = Provider.of<BookingP>(context, listen: false).selectedBooking;
     }
   }
 
   Future<void> _fetchBookingData(int bookingId) async {
-    await Bookings().getBookingById(bookingId).then((value) {
-      setState(() {
-        booking = value;
-        EasyLoading.dismiss();
-      });
-    });
+    // await Bookings().getBookingById(bookingId).then((value) {
+    //   setState(() {
+    //     booking = value;
+    //     EasyLoading.dismiss();
+    //   });
+    // });
+    Provider.of<BookingP>(context, listen: false).getBookingByIdBe(bookingId);
   }
 
   @override
   Widget build(BuildContext context) {
-    return booking != null
-        ? Provider.of<ProfileP>(context).isVerifiedPhotographer() == true
-            ? ShootDetailPhotographer(booking: booking, onPressed: () {})
-            : ShootDetailUser(
-                booking: booking!,
-                onPressed: widget.onPressed!,
-              )
-        : Scaffold(
-            backgroundColor: ColorConsts.kBackgroundColor,
-            body: Container(),
+    return Provider.of<ProfileP>(context).isVerifiedPhotographer() == true
+        ? ShootDetailPhotographer(onPressed: () {})
+        : ShootDetailUser(
+            booking:
+                Provider.of<BookingP>(context, listen: false).selectedBooking,
+            onPressed: widget.onPressed!,
           );
   }
 }

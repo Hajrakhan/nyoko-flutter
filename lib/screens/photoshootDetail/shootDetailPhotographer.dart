@@ -33,11 +33,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ShootDetailPhotographer extends StatefulWidget {
-  ShootDetailPhotographer({super.key, this.booking, required this.onPressed});
-  BookingModel? booking;
+  ShootDetailPhotographer({super.key, required this.onPressed});
   Function() onPressed;
 
   @override
@@ -55,207 +55,217 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      //app bar simpleno text
-      appBar: AppBar(
-        title: const Text(''),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: Padding(
-            padding: const EdgeInsets.only(left: 10),
-            child: IconButton(
-                icon: const Icon(Icons.arrow_back_ios),
-                onPressed: () {
-                  GoRouter.of(context).pop();
-                })),
-      ),
-      body: SingleChildScrollView(
-          child: (widget.booking! != null)
-              ? Container(
-                  width: MediaQuery.of(context).size.width,
-                  margin: const EdgeInsets.only(
-                    left: AlignmentConstants.horizontalPadding,
-                    right: AlignmentConstants.horizontalPadding,
+        //app bar simpleno text
+        appBar: AppBar(
+          title: const Text(''),
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          leading: Padding(
+              padding: const EdgeInsets.only(left: 10),
+              child: IconButton(
+                  icon: const Icon(Icons.arrow_back_ios),
+                  onPressed: () {
+                    GoRouter.of(context).pop();
+                  })),
+        ),
+        body: SingleChildScrollView(child:
+            Consumer<BookingP>(builder: (context, BookingP booking, child) {
+          if (booking.isLoading == false) {
+            EasyLoading.dismiss();
+            return Container(
+              width: MediaQuery.of(context).size.width,
+              margin: const EdgeInsets.only(
+                left: AlignmentConstants.horizontalPadding,
+                right: AlignmentConstants.horizontalPadding,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  error != null
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: error!,
+                            type: isError == true ? 'error' : 'success',
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                  //booking details card
+                  topCard(
+                      profilePicture:
+                          booking.selectedBooking!.user!.profilePhoto,
+                      name: booking.selectedBooking!.bookingItemId?.name,
+                      name2: booking.selectedBooking!.user!.firstName! +
+                          booking.selectedBooking!.user!.lastName!),
+                  dateTimeDurationCard(
+                      date:
+                          '${monthNameShort(booking.selectedBooking!.startDate.month)} ${booking.selectedBooking!.startDate.day}',
+                      time: CommonFunctions.formatTime(
+                          booking.selectedBooking!.startDate.hour,
+                          booking.selectedBooking!.startDate.minute),
+                      duration:
+                          '${(booking.selectedBooking!.startDate.difference(booking.selectedBooking!.endDate).inHours * -1)} ${booking.selectedBooking!.startDate.difference(booking.selectedBooking!.endDate).inHours * -1 == 1 ? 'hour' : 'hours'}',
+                      context),
+                  //devider line
+                  Padding(
+                    padding: const EdgeInsets.only(top: 27, bottom: 27),
+                    child: Container(
+                      height: 1,
+                      width: double.infinity,
+                      color: ColorConsts.kBodyTextColor.withOpacity(0.2),
+                    ),
                   ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      error != null
-                          ? Container(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: InfoWidget(
-                                content: error!,
-                                type: isError == true ? 'error' : 'success',
-                              ),
-                            )
-                          : const SizedBox.shrink(),
-                      //booking details card
-                      topCard(
-                          profilePicture: widget.booking!.user!.profilePhoto,
-                          name: widget.booking!.bookingItemId?.name,
-                          name2: widget.booking!.user!.firstName! +
-                              widget.booking!.user!.lastName!),
-                      dateTimeDurationCard(
-                          date:
-                              '${monthNameShort(widget.booking!.startDate.month)} ${widget.booking!.startDate.day}',
-                          time: CommonFunctions.formatTime(
-                              widget.booking!.startDate.hour,
-                              widget.booking!.startDate.minute),
-                          duration:
-                              '${(widget.booking!.startDate.difference(widget.booking!.endDate).inHours * -1)} ${widget.booking!.startDate.difference(widget.booking!.endDate).inHours * -1 == 1 ? 'hour' : 'hours'}',
-                          context),
-                      //devider line
-                      Padding(
-                        padding: const EdgeInsets.only(top: 27, bottom: 27),
-                        child: Container(
-                          height: 1,
-                          width: double.infinity,
-                          color: ColorConsts.kBodyTextColor.withOpacity(0.2),
+                  Padding(
+                      padding: const EdgeInsets.only(bottom: 27),
+                      child: smallHeading('LOCATION')),
+                  //location text
+                  InkWell(
+                    onTap: () {
+                      Navigator.of(context).push(MaterialPageRoute(
+                          builder: (context) => MapViewScreen(
+                                myLocation: LatLng(
+                                    double.parse(booking.selectedBooking!.lat!),
+                                    double.parse(
+                                        booking.selectedBooking!.lng!)),
+                              )));
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.location_on_outlined,
+                          size: 20,
+                          color: ColorConsts.kCancelButtonColor,
                         ),
-                      ),
-                      Padding(
-                          padding: const EdgeInsets.only(bottom: 27),
-                          child: smallHeading('LOCATION')),
-                      //location text
-                      InkWell(
-                        onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (context) => MapViewScreen(
-                                    myLocation: LatLng(
-                                        double.parse(widget.booking!.lat!),
-                                        double.parse(widget.booking!.lng!)),
-                                  )));
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            const Icon(
-                              Icons.location_on_outlined,
-                              size: 20,
-                              color: ColorConsts.kCancelButtonColor,
+                        const SizedBox(width: 10),
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.8,
+                          child: Text(
+                            booking.selectedBooking!.bookingLocation ??
+                                'No location provided by the client',
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 4,
+                            style: const TextStyle(
+                              fontFamily: kFontFamily,
+                              fontSize: 16,
+                              color: ColorConsts.kHeadingsAndLogosColor,
+                              fontWeight: FontWeight.w400,
                             ),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 27, bottom: 27),
+                    child: Container(
+                      height: 1,
+                      width: double.infinity,
+                      color: ColorConsts.kBodyTextColor.withOpacity(0.2),
+                    ),
+                  ),
+                  Padding(
+                      padding: const EdgeInsets.only(bottom: 27),
+                      child: smallHeading('DESCRIPTION')),
+                  //description text
+                  Text(
+                    booking.selectedBooking!.about,
+                    style: const TextStyle(
+                      fontFamily: kFontFamily,
+                      fontSize: 16,
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 27, bottom: 27),
+                    child: Container(
+                      height: 1,
+                      width: double.infinity,
+                      color: ColorConsts.kBodyTextColor.withOpacity(0.2),
+                    ),
+                  ),
+
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 27),
+                    child: smallHeading('PAYMENT METHOD'),
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      // a little icon and text card for payment method
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: Row(
+                          children: [
+                            Icon(Icons.payments_outlined,
+                                color: ColorConsts.kAcceptButtonColor
+                                    .withOpacity(0.5)),
                             const SizedBox(width: 10),
-                            SizedBox(
-                              width: MediaQuery.of(context).size.width * 0.8,
-                              child: Text(
-                                widget.booking!.bookingLocation ??
-                                    'No location provided by the client',
-                                overflow: TextOverflow.ellipsis,
-                                maxLines: 4,
-                                style: const TextStyle(
+                            const Text('Cash ',
+                                style: TextStyle(
                                   fontFamily: kFontFamily,
                                   fontSize: 16,
                                   color: ColorConsts.kHeadingsAndLogosColor,
                                   fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                            )
+                                )),
                           ],
                         ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 27, bottom: 27),
-                        child: Container(
-                          height: 1,
-                          width: double.infinity,
-                          color: ColorConsts.kBodyTextColor.withOpacity(0.2),
-                        ),
-                      ),
-                      Padding(
-                          padding: const EdgeInsets.only(bottom: 27),
-                          child: smallHeading('DESCRIPTION')),
-                      //description text
-                      Text(
-                        widget.booking!.about,
-                        style: const TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          color: ColorConsts.kHeadingsAndLogosColor,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 27, bottom: 27),
-                        child: Container(
-                          height: 1,
-                          width: double.infinity,
-                          color: ColorConsts.kBodyTextColor.withOpacity(0.2),
-                        ),
-                      ),
-
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 27),
-                        child: smallHeading('PAYMENT METHOD'),
-                      ),
-
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          // a little icon and text card for payment method
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8),
-                            child: Row(
-                              children: [
-                                Icon(Icons.payments_outlined,
-                                    color: ColorConsts.kAcceptButtonColor
-                                        .withOpacity(0.5)),
-                                const SizedBox(width: 10),
-                                const Text('Cash ',
-                                    style: TextStyle(
-                                      fontFamily: kFontFamily,
-                                      fontSize: 16,
-                                      color: ColorConsts.kHeadingsAndLogosColor,
-                                      fontWeight: FontWeight.w400,
-                                    )),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 27, bottom: 27),
-                        child: Container(
-                          height: 1,
-                          width: double.infinity,
-                          color: ColorConsts.kBodyTextColor.withOpacity(0.2),
-                        ),
-                      ),
-
-                      statusCard(widget.booking!.bookingStatus!.name,
-                          '${statusGuidesPhotographer.firstWhere((element) => element['status'] == widget.booking!.bookingStatus!.name)['description']}'),
-                      if ((widget.booking!.bookingStatus!.name != 'Withdrawn' &&
-                          widget.booking!.bookingStatus!.name != 'Cancelled'))
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                                padding:
-                                    const EdgeInsets.only(top: 27, bottom: 27),
-                                child: smallHeading('ACTIONS')),
-                            actions(widget.booking!.bookingStatus!.name),
-                          ],
-                        ),
-
-                      if (widget.booking!.bookingStatus!.name == 'Completed')
-                        reviewSection('Completed'),
-                      const SizedBox(height: 20),
-                      //if booking is withdrawn or cancelled dont show the deliverables
-
-                      Dispute(
-                        bookingModel: widget.booking,
-                      ),
-                      const SizedBox(
-                        height: 40,
                       ),
                     ],
                   ),
-                )
-              : const SizedBox()),
-    );
+                  Padding(
+                    padding: const EdgeInsets.only(top: 27, bottom: 27),
+                    child: Container(
+                      height: 1,
+                      width: double.infinity,
+                      color: ColorConsts.kBodyTextColor.withOpacity(0.2),
+                    ),
+                  ),
+
+                  statusCard(booking.selectedBooking!.bookingStatus!.name,
+                      '${statusGuidesPhotographer.firstWhere((element) => element['status'] == booking.selectedBooking!.bookingStatus!.name)['description']}'),
+                  if ((booking.selectedBooking!.bookingStatus!.name !=
+                              'Withdrawn' &&
+                          booking.selectedBooking!.bookingStatus!.name !=
+                              'Cancelled') &&
+                      booking.selectedBooking!.dispute == false)
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                            padding: const EdgeInsets.only(top: 27, bottom: 27),
+                            child: smallHeading('ACTIONS')),
+                        actions(booking.selectedBooking!.bookingStatus!.name,
+                            booking.selectedBooking!.id!),
+                      ],
+                    ),
+
+                  if (booking.selectedBooking!.bookingStatus!.name ==
+                          'Completed' &&
+                      booking.selectedBooking!.dispute == false)
+                    reviewSection('Completed', booking.selectedBooking!.id!),
+                  const SizedBox(height: 20),
+                  //if booking is withdrawn or cancelled dont show the deliverables
+
+                  Dispute(),
+                  const SizedBox(
+                    height: 40,
+                  ),
+                ],
+              ),
+            );
+          } else {
+            EasyLoading.show(status: 'loading');
+            return SizedBox();
+          }
+        })));
   }
 
-  Widget actions(String? bookingStatus) {
+  Widget actions(String? bookingStatus, int bookingId) {
     if (bookingStatus == 'Pending') {
       return SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -271,16 +281,19 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
                     EasyLoading.show(status: 'Confirming your booking...');
                     int status =
                         await Provider.of<BookingP>(context, listen: false)
-                            .updateStatus(widget.booking!.id!, 'Confirmed');
+                            .updateStatus(bookingId, 'Confirmed');
 
                     if (status == 200) {
                       EasyLoading.showSuccess('Booking confirmed');
                       setState(() {
-                        widget.booking!.bookingStatus!.name = 'Confirmed';
+                        Provider.of<BookingP>(context, listen: false)
+                            .selectedBooking!
+                            .bookingStatus!
+                            .name = 'Confirmed';
                         bookingStatus = 'Confirmed';
                       });
                       Provider.of<PhotoVaultP>(context, listen: false)
-                          .getDeliverables(widget.booking!.id!);
+                          .getDeliverables(bookingId);
 
                       //add the event to the calendar
                     } else if (status == 406) {
@@ -308,17 +321,20 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
 
                     int status =
                         await Provider.of<BookingP>(context, listen: false)
-                            .updateStatus(widget.booking!.id!, 'Cancelled');
+                            .updateStatus(bookingId, 'Cancelled');
                     if (status == 200) {
                       EasyLoading.dismiss();
 
                       setState(() {
-                        widget.booking!.bookingStatus!.name = 'Cancelled';
+                        Provider.of<BookingP>(context, listen: false)
+                            .selectedBooking!
+                            .bookingStatus!
+                            .name = 'Cancelled';
 
                         bookingStatus = 'Cancelled';
                       });
                       Provider.of<PhotoVaultP>(context, listen: false)
-                          .getDeliverables(widget.booking!.id!);
+                          .getDeliverables(bookingId);
 
                       //add the event to the calendar
                     } else if (status == 406) {
@@ -341,31 +357,32 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
     if (bookingStatus == 'Confirmed') {
       return Column(
         children: [
-          uploadPhotosButton(bookingStatus),
+          uploadPhotosButton(bookingStatus, bookingId),
           const SizedBox(
             height: 10,
           ),
-          deliverPhotos()
+          deliverPhotos(bookingId)
         ],
       );
     }
     if (bookingStatus == 'Delivered') {
       return Column(
         children: [
-          uploadPhotosButton(bookingStatus),
+          uploadPhotosButton(bookingStatus, bookingId),
         ],
       );
     }
     if (bookingStatus == 'Completed') {
       return SizedBox(
           width: MediaQuery.of(context).size.width,
-          child: uploadPhotosButton(bookingStatus));
+          child: uploadPhotosButton(bookingStatus, bookingId));
     } else {
       return const SizedBox();
     }
   }
 
-  Widget uploadPhotosButton(bookingStatus) => Consumer<PhotoVaultP>(builder: (
+  Widget uploadPhotosButton(bookingStatus, bookingId) =>
+      Consumer<PhotoVaultP>(builder: (
         context,
         PhotoVaultP photovault,
         child,
@@ -384,7 +401,7 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
           );
         }
         if (photovault.deliverables
-            .where((element) => element.booking.id == widget.booking!.id)
+            .where((element) => element.booking.id == bookingId)
             .isEmpty) {
           return SizedBox(
             width: MediaQuery.of(context).size.width,
@@ -401,7 +418,7 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
           );
         } else {
           return FutureBuilder(
-              future: photovault.getFiles(widget.booking!.id!),
+              future: photovault.getFiles(bookingId),
               builder: (context, snapshot) {
                 return SizedBox(
                   width: MediaQuery.of(context).size.width,
@@ -431,12 +448,11 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
         }
       });
 
-  Widget deliverPhotos() {
+  Widget deliverPhotos(bookingId) {
     var jobs = Provider.of<FileUploadProvider>(context, listen: false).jobs;
     bool isUploading = false;
     if (jobs.isNotEmpty) {
-      Job? job =
-          jobs.firstWhereOrNull((a) => a.bookingId == widget.booking!.id!);
+      Job? job = jobs.firstWhereOrNull((a) => a.bookingId == bookingId);
       isUploading = job != null ? job.uploading : false;
     }
     return SizedBox(
@@ -455,10 +471,10 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
               : () {
                   EasyLoading.show(status: 'Please wait...');
                   Provider.of<PhotoVaultP>(context, listen: false)
-                      .getDownloadLink(widget.booking!.id!)
+                      .getDownloadLink(bookingId)
                       .then((value) => {
                             Provider.of<BookingP>(context, listen: false)
-                                .updateStatus(widget.booking!.id!, 'Delivered')
+                                .updateStatus(bookingId, 'Delivered')
                                 .then((value) => {
                                       if (value == 400)
                                         {
@@ -473,13 +489,15 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
                                         {
                                           Provider.of<PhotoVaultP>(context,
                                                   listen: false)
-                                              .getDeliverables(
-                                                  widget.booking!.id!),
+                                              .getDeliverables(bookingId),
                                           setState(() {
                                             isError = false;
                                             error = null;
-                                            widget.booking!.bookingStatus
-                                                ?.name = 'Delivered';
+                                            Provider.of<BookingP>(context,
+                                                    listen: false)
+                                                .selectedBooking!
+                                                .bookingStatus!
+                                                .name = 'Delivered';
                                           }),
                                           EasyLoading.dismiss(),
                                         }
@@ -489,158 +507,11 @@ class _ShootDetailPhotographerState extends State<ShootDetailPhotographer> {
     );
   }
 
-  Widget viewPhotos() => Consumer<PhotoVaultP>(
-        builder: (context, PhotoVaultP photovault, child) {
-          if (photovault.isloading) {
-            return uploadButtonShimmer(context);
-          }
-          if (photovault.deliverables.isEmpty) {
-            return const Text(
-              'No deliverables found',
-              style: TextStyle(
-                fontFamily: kFontFamily,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            );
-          } else {
-            return SizedBox(
-              width: MediaQuery.of(context).size.width,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        GoRouter.of(context).push(
-                          '/${ViewPhotosScreen.routeName}',
-                        );
-                      },
-                      child: Container(
-                        width: MediaQuery.of(context).size.width,
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: ColorConsts.kHighlightColor,
-                          ),
-                        ),
-                        child: const Center(
-                          child: Text('View Photos',
-                              style: TextStyle(
-                                fontFamily: kFontFamily,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              )),
-                        ),
-                      ),
-                    ),
-                  ),
-                  if (photovault.deliverables
-                          .where((element) =>
-                              element.booking.id == widget.booking!.id)
-                          .first
-                          .downloadable ==
-                      true)
-                    if (photovault.deliverables
-                            .where((element) =>
-                                element.booking.id == widget.booking!.id)
-                            .first
-                            .totalFiles! >
-                        0)
-                      IconButton(
-                        icon: const Icon(Icons.download,
-                            color: ColorConsts.kHeadingsAndLogosColor,
-                            size: 30),
-                        onPressed: () async {
-                          var dio = Dio();
-                          var downloadLink = photovault.deliverables
-                              .where((element) =>
-                                  element.booking.id == widget.booking!.id)
-                              .first
-                              .downloadLink;
-                          launchUrl(Uri.parse(downloadLink!));
-                          //filename as booking id and current date wit extension of .zip
-                          var fileName =
-                              '${widget.booking!.id.toString()}_${DateTime.now().toString()}.zip';
-                          //get external storage directory
-                          var dir = await getTemporaryDirectory();
-                          debugPrint(dir.path);
-                          //create path to save file
-                          var filePath = '${dir.path}/$fileName';
-                          final notificationPush =
-                              FlutterLocalNotificationsPlugin();
-                          //ask for storage permission if not granted already
-                          if (await Permission.storage.request().isGranted) {
-                            //download file
-                            debugPrint(downloadLink);
-                            await dio.download(downloadLink, filePath,
-                                onReceiveProgress: (rec, total) {
-                              //show local notification
-                              final int progress =
-                                  ((rec / total) * 100).toInt();
-
-                              notificationPush.show(
-                                0,
-                                'Downloading file',
-                                'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                                NotificationDetails(
-                                  android: AndroidNotificationDetails(
-                                    'channel id',
-                                    'channel NAME',
-                                    priority: Priority.high,
-                                    importance: Importance.min,
-                                    ongoing: true,
-                                    //show progress bar
-                                    showProgress: true,
-                                    progress: progress,
-                                    maxProgress: 100,
-                                  ),
-                                ),
-                              );
-                              if (progress == 100) {
-                                //dismiss notification when download is complete
-                                notificationPush.cancel(0);
-                                //send notification to user for download complete
-                                notificationPush.show(
-                                  0,
-                                  'Download complete',
-                                  'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                                  NotificationDetails(
-                                    android: AndroidNotificationDetails(
-                                      'channel id',
-                                      'channel NAME',
-                                      priority: Priority.high,
-                                      importance: Importance.max,
-                                      ongoing: false,
-                                      //show progress bar
-                                      showProgress: false,
-                                      progress: progress,
-                                      maxProgress: 100,
-                                    ),
-                                  ),
-                                );
-                              }
-                            });
-                            //move file to downloads folder
-                          } else {
-                            //if permission is not granted
-                            print('Permission not granted');
-                          }
-                        },
-                      ),
-                ],
-              ),
-            );
-          }
-        },
-      );
-
-  Consumer<ReviewsProvider> reviewSection(String currentStatus) {
+  Consumer<ReviewsProvider> reviewSection(String currentStatus, bookingId) {
     return Consumer<ReviewsProvider>(
       builder: (context, ReviewsProvider reviewsp, child) {
         return FutureBuilder(
-          future: reviewsp.fetchReviewsByBookingId(widget.booking!.id!),
+          future: reviewsp.fetchReviewsByBookingId(bookingId),
           builder: (context, snapshot) {
             if (!snapshot.hasData) {
               return Container();

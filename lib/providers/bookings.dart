@@ -201,15 +201,21 @@ class BookingP with ChangeNotifier {
   }
 
   Future<void> getBookingByIdBe(id) async {
-    await Bookings().getBookingById(id).then((value) => {
-          selectedBooking = value,
-        });
+    isLoading = true;
+    await Bookings()
+        .getBookingById(id)
+        .then((value) => {selectedBooking = value, isLoading = false});
 
     notifyListeners();
   }
 
   Future<int> makeBookingRequest(BookingModel booking) async {
     return await Bookings().bookPackage(booking);
+  }
+
+  startDispute() {
+    selectedBooking!.dispute = true;
+    notifyListeners();
   }
 
   Future<int> updateStatus(int bookingId, String status) async {

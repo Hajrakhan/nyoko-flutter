@@ -8,11 +8,12 @@ import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/infowidget.dart';
+// Your imports remain the same...
 
 class DeleteAccount extends StatefulWidget {
   static const routeName = 'delete_account';
 
-  const DeleteAccount({super.key});
+  const DeleteAccount({Key? key}) : super(key: key);
 
   @override
   State<DeleteAccount> createState() => _DeleteAccountState();
@@ -21,34 +22,31 @@ class DeleteAccount extends StatefulWidget {
 class _DeleteAccountState extends State<DeleteAccount> {
   final TextEditingController _emailController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-  int currentIndex = 0;
   String? error;
   bool? isError;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(leading: backButton(context)),
       body: SingleChildScrollView(
-          child: Padding(
         padding: const EdgeInsets.only(
             left: AlignmentConstants.horizontalPadding,
             right: AlignmentConstants.horizontalPadding),
         child: Form(
           key: _formKey,
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 20),
               const Text(
-                'Deactivate account',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+                "We're sorry to see you go!",
+                style: TextStyle(
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w600),
               ),
-              const SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 20),
               error != null
                   ? Container(
                       padding: const EdgeInsets.only(bottom: 10),
@@ -59,26 +57,28 @@ class _DeleteAccountState extends State<DeleteAccount> {
                     )
                   : const SizedBox.shrink(),
               const Text(
-                'All good things must come to an end and we’re sad to see you leave, but we’re thankful that you were here. Please add your email address to confirm that you want to deactivate your account.',
+                "Your data will be retained for 30 days after account deletion. After this period, it will be permanently deleted if you don't log in to your account.",
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 14,
                   color: ColorConsts.kBodyTextColor,
                   fontFamily: kFontFamily,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(
-                height: 30,
-              ),
+              const SizedBox(height: 30),
               inputFeildSettings(
-                  hintText: 'Current Email',
-                  controller: _emailController,
-                  inputType: TextInputType.emailAddress,
-                  obscureText: false,
-                  validator: Validators.validateEmail),
-              const SizedBox(
-                height: 30,
+                obscureText: false,
+                hintText: 'Enter your email',
+                controller: _emailController,
+                inputType: TextInputType.emailAddress,
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please enter your email';
+                  }
+                  return null;
+                },
               ),
+              const SizedBox(height: 30),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -89,32 +89,31 @@ class _DeleteAccountState extends State<DeleteAccount> {
                     },
                   ),
                   submitBtnCommon(
-                    text: 'Delete',
-                    onPressed: () {
-                      if (_emailController.text == '') {
-                        setState(() {
-                          error = 'Please fill all the fields';
-                          isError = true;
-                        });
-                      } else {
-                        // Provider.of<ProfileP>(context, listen: false)
-                        //     .deleteAccount(_emailController.text);
-                        setState(() {
-                          error = 'Account Deleted';
-                          isError = false;
-                        });
-                      }
-                    },
-                  ),
+                      text: 'Submit',
+                      onPressed: () {
+                        error = null;
+
+                        if (_emailController.text.isNotEmpty) {
+                          if (!RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$')
+                              .hasMatch(_emailController.text)) {
+                            setState(() {
+                              error = 'Please add a valid email address';
+                              isError = true;
+                            });
+                          }
+                        } else {
+                          setState(() {
+                            error = 'Please fill all the fields';
+                            isError = true;
+                          });
+                        }
+                      }),
                 ],
-              ),
-              const SizedBox(
-                height: 20,
               ),
             ],
           ),
         ),
-      )),
+      ),
     );
   }
 }
