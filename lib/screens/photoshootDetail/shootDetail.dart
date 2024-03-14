@@ -51,8 +51,6 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
     return Provider.of<ProfileP>(context).isVerifiedPhotographer() == true
         ? ShootDetailPhotographer(onPressed: () {})
         : ShootDetailUser(
-            booking:
-                Provider.of<BookingP>(context, listen: false).selectedBooking,
             onPressed: widget.onPressed!,
           );
   }
