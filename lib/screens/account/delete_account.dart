@@ -265,7 +265,11 @@ class _DeleteAccountState extends State<DeleteAccount> {
     bool showPassword = false;
 
     return showModalBottomSheet(
+        // enableDrag: true,
+        // isDismissible: true,
+        isScrollControlled: true,
         context: context,
+        constraints: BoxConstraints(),
         backgroundColor: ColorConsts.kCardsColor,
         shape: const RoundedRectangleBorder(
           // <-- SEE HERE
@@ -277,13 +281,16 @@ class _DeleteAccountState extends State<DeleteAccount> {
           return StatefulBuilder(
               builder: (BuildContext context, StateSetter setState) {
             return Container(
+              padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  left: 20,
+                  right: 20),
               decoration: const BoxDecoration(
                 color: ColorConsts.kCardsColor,
                 borderRadius: BorderRadius.all(
                   Radius.circular(20),
                 ),
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 15),
               width: MediaQuery.of(context).size.width,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
