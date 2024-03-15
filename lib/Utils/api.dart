@@ -113,7 +113,9 @@ class ApiWrapper {
   }
 
   static Future<http.Response> delete(String path,
-      {Map<String, String>? headers, bool isauthenticated = false}) async {
+      {Map<String, String>? headers,
+      bool isauthenticated = false,
+      Map<String, String>? body}) async {
     if (isauthenticated) {
       final LocalStorage storage = LocalStorage('nyoko');
       final token = storage.getItem('token');
@@ -127,8 +129,13 @@ class ApiWrapper {
         'Content-Type': 'application/json',
       };
     }
-    return await http.delete(Uri.parse(_baseUrl! + _version! + path),
-        headers: headers);
+    if (body != null) {
+      return await http.delete(Uri.parse(_baseUrl! + _version! + path),
+          body: jsonEncode(body), headers: headers);
+    } else {
+      return await http.delete(Uri.parse(_baseUrl! + _version! + path),
+          headers: headers);
+    }
   }
 
   static Future<http.Response> patch(String path,

@@ -61,7 +61,7 @@ Widget inputFeildSettings({
         ),
       ),
       hintStyle: kInputFieldTextStyle,
-      border: OutlineInputBorder(
+      enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(
           color: ColorConsts.kInputFieldColor,

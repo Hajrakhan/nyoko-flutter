@@ -55,6 +55,17 @@ class UserData {
     }
   }
 
+  Future<int> deleteUser(String password, String action) async {
+    try {
+      var response = await ApiWrapper.delete('/user/account/deletion/',
+          isauthenticated: true,
+          body: {"password": password, "action": action});
+      return response.statusCode;
+    } catch (e, s) {
+      throw Exception(e);
+    }
+  }
+
   Future<int> reportUser(
       {String? title,
       int? againstUser,
