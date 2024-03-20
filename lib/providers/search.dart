@@ -30,6 +30,10 @@ class SearchP with ChangeNotifier {
     notifyListeners();
   }
 
+  void setSearchedToEmpty() {
+    _searched = [];
+  }
+
   void setSearched(List<SearchedUserModel> searched) {
     _searched = searched;
     notifyListeners();
@@ -52,15 +56,25 @@ class SearchP with ChangeNotifier {
   }
 
   //get searched photographers
-  Future<void> getPhotographersonSearch(String search,
-      {String? cid, String? gender, String? minPrice, String? maxPrice}) async {
+  Future<List<SearchedUserModel>> getPhotographersonSearch(String search,
+      {String? cid,
+      String? gender,
+      String? minPrice,
+      String? maxPrice,
+      int? pageKey,
+      int? pageSize}) async {
     _loading = true;
+    _searched = [];
     await SearchData()
-        .searchUser(search, date: DateTime.now().toString())
+        .searchUser(search,
+            date: DateTime.now().toString(),
+            pageKey: pageKey,
+            pageSize: pageSize)
         .then((value) => {
               _loading = false,
               setSearched(value),
             });
+    return searched;
   }
 
   Future<List<SearchedUserModel>> getInyourAO(String search,
@@ -98,7 +112,7 @@ class SearchP with ChangeNotifier {
   //retern photographer profile by id
   Future<PhotographerFullProfile> getPhotographerProfile(int id) async {
     _loading = true;
-    PhotographerFullProfile searched =
+    PhotographerFullProfile? searched =
         await SearchData().getPhotographerProfileById(id);
     return searched;
   }

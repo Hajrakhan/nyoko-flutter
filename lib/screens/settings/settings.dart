@@ -231,19 +231,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
 
                     if (widget.isLogedIn! && widget.isPhotographer!)
-                      settingTile(
-                        title: 'Packages',
-                        icon: SvgPicture.asset(
-                          'assets/icons/packages.svg',
-                          color: ColorConsts.kBodyTextColor,
-                          theme: const SvgTheme(
-                            currentColor: ColorConsts.kBodyTextColor,
+                      Column(
+                        children: [
+                          settingTile(
+                            title: 'Packages',
+                            icon: SvgPicture.asset(
+                              'assets/icons/packages.svg',
+                              color: ColorConsts.kBodyTextColor,
+                              theme: const SvgTheme(
+                                currentColor: ColorConsts.kBodyTextColor,
+                              ),
+                            ),
+                            onTap: () {
+                              GoRouter.of(context)
+                                  .push('/${PackagesScreen.routeName}');
+                            },
                           ),
-                        ),
-                        onTap: () {
-                          GoRouter.of(context)
-                              .push('/${PackagesScreen.routeName}');
-                        },
+                          const Divider(
+                            color: ColorConsts.kCardsColor,
+                            thickness: 0.5,
+                          ),
+                        ],
                       ),
 
                     settingTile(
@@ -255,12 +263,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             .push('/${PrivacyPolicy.routename}');
                       },
                     ),
-                    const Divider(
-                      color: ColorConsts.kCardsColor,
-                      thickness: 0.5,
-                    ),
 
-                    if (widget.isLogedIn! && widget.isPhotographer!)
+                    if (widget.isLogedIn!)
                       const Divider(
                         color: ColorConsts.kCardsColor,
                         thickness: 0.5,

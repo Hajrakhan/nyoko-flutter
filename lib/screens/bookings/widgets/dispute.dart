@@ -30,8 +30,8 @@ class _DisputeState extends State<Dispute> {
   @override
   Widget build(BuildContext context) {
     return Consumer<BookingP>(builder: (context, BookingP booking, child) {
-      if (booking.selectedBooking!.bookingStatus!.name != 'Pending' &&
-          booking.selectedBooking!.bookingStatus!.name != 'Cancelled') {
+      if (booking.selectedBooking!.bookingStatus!.name == 'Pending' ||
+          booking.selectedBooking!.bookingStatus!.name == 'Pending') {
         return Container(
           padding: const EdgeInsets.all(5),
           child: booking.selectedBooking!.dispute == true

@@ -31,32 +31,32 @@ class _DeleteAccountState extends State<DeleteAccount> {
   final _formKey = GlobalKey<FormState>();
   String? error;
   bool? isError;
+  String? error1;
+  bool? isError1;
   int _selectedValue = 0;
   String deactivateText =
-      "Your data will be retained for 30 days after account deletion. After this period, it will be permanently deleted if you don't log in to your account.";
+      "Your data will be retained for 30 days after account deactivation. After this period, it will be permanently deleted if you don't log in to your account.";
   String deleteText =
-      "When you delete your Nyoko account, you won't be able to retrieve your account in future.Your profile will be permanently deleted. ";
+      "When you delete your Nyoko account, you won't be able to retrieve it in the future. Your profile will be permanently deleted.";
   final TextEditingController _passController = TextEditingController();
-
+  TextStyle style1 = const TextStyle(
+      fontSize: 16,
+      fontWeight: FontWeight.w700,
+      color: ColorConsts.kTextColor,
+      fontFamily: kFontFamily);
+  TextStyle style2 = const TextStyle(
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
+      color: ColorConsts.kTextColor,
+      fontFamily: kFontFamily);
+  TextStyle style3 = const TextStyle(
+    fontSize: 12,
+    color: ColorConsts.kBodyTextColor,
+    fontFamily: kFontFamily,
+    overflow: TextOverflow.ellipsis,
+  );
   @override
   Widget build(BuildContext context) {
-    TextStyle style1 = const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w700,
-        color: ColorConsts.kTextColor,
-        fontFamily: kFontFamily);
-    TextStyle style2 = const TextStyle(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        color: ColorConsts.kTextColor,
-        fontFamily: kFontFamily);
-    TextStyle style3 = const TextStyle(
-      fontSize: 12,
-      color: ColorConsts.kBodyTextColor,
-      fontFamily: kFontFamily,
-      overflow: TextOverflow.ellipsis,
-    );
-
     return Scaffold(
         appBar: AppBar(leading: backButton(context)),
         body: SingleChildScrollView(
@@ -89,14 +89,13 @@ class _DeleteAccountState extends State<DeleteAccount> {
                     const SizedBox(height: 10),
                     error != null
                         ? Container(
-                            padding: const EdgeInsets.only(bottom: 10),
+                            // padding: const EdgeInsets.only(bottom: 10),
                             child: InfoWidget(
                               content: error!,
                               type: isError == true ? 'error' : 'success',
                             ),
                           )
                         : const SizedBox.shrink(),
-                    const SizedBox(height: 10),
                     Container(
                       width: double.infinity,
                       margin: const EdgeInsets.symmetric(
@@ -307,55 +306,55 @@ class _DeleteAccountState extends State<DeleteAccount> {
                     ),
                   ),
                   Container(
-                      padding: const EdgeInsets.only(top: 20, bottom: 5),
+                      padding: const EdgeInsets.only(top: 15, bottom: 15),
                       child: Text(
                         _selectedValue == 1
-                            ? 'Are you sure you want to deactivate this account'
-                            : 'Are you sure you want to delete this account',
-                        style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: kFontFamily),
+                            ? 'Are you sure you want to deactivate this account?'
+                            : 'Are you sure you want to delete this account?',
+                        style: style1,
                       )),
                   Text(
-                    '${_selectedValue == 1 ? deactivateText : deleteText}Please enter your password below to perform this action',
+                    '${_selectedValue == 1 ? deactivateText : deleteText} Please enter your password below to perform this action.',
                     style: const TextStyle(
                         fontSize: 12,
                         color: ColorConsts.kBodyTextColor,
                         fontFamily: kFontFamily),
                   ),
                   const SizedBox(
-                    height: 15,
+                    height: 12,
                   ),
-                  error != null
+                  error1 != null
                       ? Container(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: InfoWidget(
-                            content: error!,
-                            type: isError == true ? 'error' : 'success',
+                            content: error1!,
+                            type: isError1 == true ? 'error' : 'success',
                           ),
                         )
                       : const SizedBox.shrink(),
-                  inputFeildSettings(
-                      hintText: 'Current Password',
-                      controller: _passController,
-                      inputType: TextInputType.visiblePassword,
-                      obscureText: !showPassword,
-                      maxLines: 1,
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          showPassword
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                          color: ColorConsts.kHeadingsAndLogosColor,
+                  Padding(
+                    padding: EdgeInsets.only(top: 5),
+                    child: inputFeildSettings(
+                        hintText: 'Current Password',
+                        controller: _passController,
+                        inputType: TextInputType.visiblePassword,
+                        obscureText: !showPassword,
+                        maxLines: 1,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            showPassword
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                            color: ColorConsts.kHeadingsAndLogosColor,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              showPassword = !showPassword;
+                            });
+                          },
                         ),
-                        onPressed: () {
-                          setState(() {
-                            showPassword = !showPassword;
-                          });
-                        },
-                      ),
-                      validator: Validators.passwordValidation),
+                        validator: Validators.passwordValidation),
+                  ),
                   const SizedBox(
                     height: 15,
                   ),
@@ -365,8 +364,8 @@ class _DeleteAccountState extends State<DeleteAccount> {
                       onPressed: () async {
                         if (_passController.text == "") {
                           setState(() {
-                            error = 'Enter your password';
-                            isError = true;
+                            error1 = 'Enter your password';
+                            isError1 = true;
                           });
                         } else {
                           String text =

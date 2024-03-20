@@ -27,9 +27,6 @@ class SearchData {
         for (var i = 0; i < data.length; i++) {
           searched.add(SearchedUserModel.fromMap(data[i]));
         }
-        print(pageSize);
-        print(pageKey);
-        print('size of result+ ${searched.length}');
         return searched;
       } else {
         return [];
