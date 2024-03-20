@@ -28,7 +28,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   TextEditingController controller = TextEditingController();
-  static const _pageSize = 5;
+  static const _pageSize = 8;
   bool? isLoading;
 
   final PagingController<int, SearchedUserModel> _pagingController =
