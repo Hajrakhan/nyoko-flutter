@@ -107,44 +107,43 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: AlignmentConstants.horizontalPadding),
                         child: about(snapshot)),
-                    if (ProfileP().isPhotographer())
-                      Column(
-                        children: [
-                          const SizedBox(height: 20),
-                          Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal:
-                                      AlignmentConstants.horizontalPadding),
-                              child: requestABooking(snapshot)),
-                          const SizedBox(height: 20),
-                          Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal:
-                                      AlignmentConstants.horizontalPadding),
-                              child: Text(
-                                'Packages'.toUpperCase(),
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  color: ColorConsts.kBodyTextColor,
-                                  fontFamily: kFontFamily,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              )),
-                          Padding(
+                    Column(
+                      children: [
+                        const SizedBox(height: 20),
+                        Padding(
                             padding: const EdgeInsets.symmetric(
                                 horizontal:
-                                    AlignmentConstants.horizontalPadding - 5),
-                            child: packagesSlider(
-                                context, snapshot.data!.bookingItems!),
-                          ),
-                          const SizedBox(height: 20),
-                          Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal:
-                                      AlignmentConstants.horizontalPadding),
-                              child: getReviews(snapshot)),
-                        ],
-                      )
+                                    AlignmentConstants.horizontalPadding),
+                            child: requestABooking(snapshot)),
+                        const SizedBox(height: 20),
+                        Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal:
+                                    AlignmentConstants.horizontalPadding),
+                            child: Text(
+                              'Packages'.toUpperCase(),
+                              style: const TextStyle(
+                                fontSize: 16,
+                                color: ColorConsts.kBodyTextColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            )),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal:
+                                  AlignmentConstants.horizontalPadding - 5),
+                          child: packagesSlider(
+                              context, snapshot.data!.bookingItems!),
+                        ),
+                        const SizedBox(height: 20),
+                        Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal:
+                                    AlignmentConstants.horizontalPadding),
+                            child: getReviews(snapshot)),
+                      ],
+                    )
                   ],
                 ),
               ),
