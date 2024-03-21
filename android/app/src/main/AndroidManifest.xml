@@ -25,8 +25,10 @@
         android:label="nyoko"
         android:name="${applicationName}"
         android:icon="@drawable/app_icon"
-        
+        android:usesCleartextTraffic="true"
         >
+          
+        
         <activity
             android:name=".MainActivity"
             android:exported="true"
