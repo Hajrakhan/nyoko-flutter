@@ -66,6 +66,7 @@ import 'package:nyoko/screens/packages/create.dart';
 import 'package:nyoko/screens/packages/edit.dart';
 import 'package:nyoko/screens/packages/view.dart';
 import 'package:nyoko/screens/photoshootDetail/shootDetail.dart';
+import 'package:nyoko/screens/photoshootDetail/shootDetailUser.dart';
 import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/screens/photovault/upload.dart';
 import 'package:nyoko/screens/photovault/upload2.dart';
@@ -176,6 +177,7 @@ class _MyAppState extends State<MyApp> {
               path: UploadManagerScreen.routeName,
               builder: (_, __) {
                 Map map = __.extra as Map;
+                print(map['bookingId']);
                 return UploadManagerScreen(
                     bookingStatus: map['bookingStatus'],
                     folderName: map['folderName'] ?? '',
@@ -396,7 +398,8 @@ class _MyAppState extends State<MyApp> {
                 path: BookMarkedUserScreen.routeName,
                 builder: (_, __) => const BookMarkedUserScreen()),
             GoRoute(
-                path: AboutUs.routename, builder: (_, __) => const AboutUs()),
+                path: TermsAndConditions.routename,
+                builder: (_, __) => const TermsAndConditions()),
             GoRoute(
                 path: PrivacyPolicy.routename,
                 builder: (_, __) => const PrivacyPolicy()),
@@ -410,10 +413,6 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: ShootDetailScreen.routeName,
                 builder: (context, __) {
-                  if (__.extra == null) {
-                    Provider.of<BookingP>(context, listen: false)
-                        .selectedBooking = null;
-                  }
                   return ShootDetailScreen(
                     bookingId: int.parse(__.pathParameters['id']!),
                     onPressed: __.extra == null

@@ -19,6 +19,8 @@ class ApiWrapper {
     if (isauthenticated) {
       final LocalStorage storage = LocalStorage('nyoko');
       final token = storage.getItem('token');
+      print(token);
+
       headers = {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token'

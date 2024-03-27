@@ -363,7 +363,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                 future: predictions,
                                 builder: (context, snapshot) {
                                   if (snapshot.hasError) {
-                                    return const Text('Error');
+                                    return const SizedBox();
                                   }
                                   if (snapshot.connectionState ==
                                       ConnectionState.waiting) {

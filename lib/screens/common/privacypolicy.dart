@@ -18,19 +18,13 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
     ..setBackgroundColor(ColorConsts.kBackgroundColor)
     ..setNavigationDelegate(
       NavigationDelegate(
-        onProgress: (int progress) {
-          EasyLoading.show(status: 'Loading');
-        },
-        onPageFinished: (String a) {
-          EasyLoading.dismiss();
-        },
         onWebResourceError: (WebResourceError error) {},
         onNavigationRequest: (NavigationRequest request) {
           return NavigationDecision.navigate;
         },
       ),
     )
-    ..loadRequest(Uri.parse('https://nyoko.com/privacy-policy'));
+    ..loadRequest(Uri.parse('https://nyoko.com/terms-and-conditions'));
 
   @override
   Widget build(BuildContext context) {

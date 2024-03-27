@@ -5,6 +5,7 @@ import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
+import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:provider/provider.dart';
@@ -55,8 +56,13 @@ class _NotificationTileState extends State<NotificationTile> {
         }
         String url =
             widget.notification.url!.replaceFirst('https://api.nyoko.com', "");
-
         if (url.isNotEmpty) {
+          RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
+          if (regex.hasMatch(url)) {
+            Provider.of<BookingP>(context, listen: false).selectedBooking =
+                null;
+          }
+
           await context.push(url);
           await Provider.of<NotificationProvider>(context, listen: false)
               .getNotifications();

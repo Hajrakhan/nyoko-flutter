@@ -223,52 +223,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             },
                           )
                         : const SizedBox(),
-                    //is loged in and is photographer show settings tile for Calendar
-                    if (widget.isLogedIn! && !widget.isPhotographer!)
-                      const Divider(
-                        color: ColorConsts.kCardsColor,
-                        thickness: 0.5,
-                      ),
 
                     if (widget.isLogedIn! && widget.isPhotographer!)
-                      Column(
-                        children: [
-                          settingTile(
-                            title: 'Packages',
-                            icon: SvgPicture.asset(
-                              'assets/icons/packages.svg',
-                              color: ColorConsts.kBodyTextColor,
-                              theme: const SvgTheme(
-                                currentColor: ColorConsts.kBodyTextColor,
-                              ),
-                            ),
-                            onTap: () {
-                              GoRouter.of(context)
-                                  .push('/${PackagesScreen.routeName}');
-                            },
+                      settingTile(
+                        title: 'Packages',
+                        icon: SvgPicture.asset(
+                          'assets/icons/packages.svg',
+                          color: ColorConsts.kBodyTextColor,
+                          theme: const SvgTheme(
+                            currentColor: ColorConsts.kBodyTextColor,
                           ),
-                          const Divider(
-                            color: ColorConsts.kCardsColor,
-                            thickness: 0.5,
-                          ),
-                        ],
+                        ),
+                        onTap: () {
+                          GoRouter.of(context)
+                              .push('/${PackagesScreen.routeName}');
+                        },
                       ),
 
-                    settingTile(
-                      title: 'Privacy Policy',
-                      icon: const Icon(Icons.feedback_outlined,
-                          color: ColorConsts.kBodyTextColor),
-                      onTap: () {
-                        GoRouter.of(context)
-                            .push('/${PrivacyPolicy.routename}');
-                      },
+                    const Divider(
+                      color: ColorConsts.kCardsColor,
+                      thickness: 0.5,
                     ),
-
-                    if (widget.isLogedIn!)
-                      const Divider(
-                        color: ColorConsts.kCardsColor,
-                        thickness: 0.5,
-                      ),
                     settingTile(
                       title: 'Feedback',
                       icon: const Icon(Icons.feedback_outlined,
@@ -306,18 +281,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
-                    // settingTile(
-                    //   title: 'About us',
-                    //   icon: const Icon(Icons.feedback_outlined,
-                    //       color: ColorConsts.kBodyTextColor),
-                    //   onTap: () {
-                    //     GoRouter.of(context).push('/${AboutUs.routename}');
-                    //   },
-                    // ),
-                    // const Divider(
-                    //   color: ColorConsts.kCardsColor,
-                    //   thickness: 0.5,
-                    // ),
+                    settingTile(
+                      title: 'Privacy Policy',
+                      icon: const Icon(Icons.feedback_outlined,
+                          color: ColorConsts.kBodyTextColor),
+                      onTap: () {
+                        GoRouter.of(context)
+                            .push('/${PrivacyPolicy.routename}');
+                      },
+                    ),
+
+                    const Divider(
+                      color: ColorConsts.kCardsColor,
+                      thickness: 0.5,
+                    ),
+                    settingTile(
+                      title: 'Terms and conditions',
+                      icon: const Icon(Icons.feedback_outlined,
+                          color: ColorConsts.kBodyTextColor),
+                      onTap: () {
+                        GoRouter.of(context)
+                            .push('/${TermsAndConditions.routename}');
+                      },
+                    ),
+                    const Divider(
+                      color: ColorConsts.kCardsColor,
+                      thickness: 0.5,
+                    ),
                     widget.isLogedIn!
                         ? settingTile(
                             title: 'Logout',
