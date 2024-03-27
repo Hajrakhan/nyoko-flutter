@@ -108,34 +108,43 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                             horizontal: AlignmentConstants.horizontalPadding),
                         child: about(snapshot)),
                     const SizedBox(height: 20),
-                    Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: AlignmentConstants.horizontalPadding),
-                        child: requestABooking(snapshot)),
-                    const SizedBox(height: 20),
-                    Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: AlignmentConstants.horizontalPadding),
-                        child: Text(
-                          'Packages'.toUpperCase(),
-                          style: const TextStyle(
-                            fontSize: 16,
-                            color: ColorConsts.kBodyTextColor,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.w400,
+                    if (snapshot.data!.dataVerified == true)
+                      Column(
+                        children: [
+                          Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal:
+                                      AlignmentConstants.horizontalPadding),
+                              child: requestABooking(snapshot)),
+                          Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal:
+                                      AlignmentConstants.horizontalPadding),
+                              child: Text(
+                                'Packages'.toUpperCase(),
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  color: ColorConsts.kBodyTextColor,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              )),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal:
+                                    AlignmentConstants.horizontalPadding - 5),
+                            child: packagesSlider(
+                                context, snapshot.data!.bookingItems!),
                           ),
-                        )),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: AlignmentConstants.horizontalPadding - 5),
-                      child:
-                          packagesSlider(context, snapshot.data!.bookingItems!),
-                    ),
+                          const SizedBox(height: 20),
+                          Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal:
+                                      AlignmentConstants.horizontalPadding),
+                              child: getReviews(snapshot))
+                        ],
+                      ),
                     const SizedBox(height: 20),
-                    Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: AlignmentConstants.horizontalPadding),
-                        child: getReviews(snapshot))
                   ],
                 ),
               ),
