@@ -158,6 +158,10 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                               child: getReviews(snapshot))
                         ],
                       ),
+                    Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: AlignmentConstants.horizontalPadding),
+                        child: getReviews(snapshot)),
                     const SizedBox(height: 20),
                   ],
                 ),
@@ -595,10 +599,12 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                 )
               ],
             )
-          : const Center(
+          : Center(
               child: Text(
-                'This photographer has no reviews yet',
-                style: TextStyle(
+                (snapshot.data!.dataVerified) == true
+                    ? 'This photographer has no reviews yet'
+                    : "This user has no reviews yet",
+                style: const TextStyle(
                   fontSize: 15,
                   color: ColorConsts.kBodyTextColor,
                   fontFamily: kFontFamily,
