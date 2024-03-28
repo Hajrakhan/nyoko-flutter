@@ -83,128 +83,125 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
     }
     return Scaffold(
       appBar: AppBar(),
-      body: SingleChildScrollView(
-        child: Container(
-          height: MediaQuery.of(context).size.height * 1.5,
-          padding: const EdgeInsets.only(
-              left: AlignmentConstants.horizontalPadding,
-              right: AlignmentConstants.horizontalPadding),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 18),
-                child: Text("Average Rating",
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    )),
-              ),
-              const SizedBox(height: 10),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-                child: RatingBar(
-                  initialRating: avrage,
-                  minRating: 1,
-                  direction: Axis.horizontal,
-                  allowHalfRating: true,
-                  itemCount: 5,
-                  itemSize: 50,
-                  itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
-                  onRatingUpdate: (rating) {},
-                  ratingWidget: RatingWidget(
-                    full: const Icon(Icons.star,
-                        color: ColorConsts.kPendingButtonColor),
-                    empty: const Icon(Icons.star_border,
-                        color: ColorConsts.kExtraColor),
-                    half: const Icon(Icons.star_half,
-                        color: ColorConsts.kPendingButtonColor),
-                  ),
+      body: Container(
+        padding: const EdgeInsets.only(
+            left: AlignmentConstants.horizontalPadding,
+            right: AlignmentConstants.horizontalPadding),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 18),
+              child: Text("Average Rating",
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  )),
+            ),
+            const SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: RatingBar(
+                initialRating: avrage,
+                minRating: 1,
+                direction: Axis.horizontal,
+                allowHalfRating: true,
+                itemCount: 5,
+                itemSize: 50,
+                itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
+                onRatingUpdate: (rating) {},
+                ratingWidget: RatingWidget(
+                  full: const Icon(Icons.star,
+                      color: ColorConsts.kPendingButtonColor),
+                  empty: const Icon(Icons.star_border,
+                      color: ColorConsts.kExtraColor),
+                  half: const Icon(Icons.star_half,
+                      color: ColorConsts.kPendingButtonColor),
                 ),
               ),
-              ratingDivision(reviewsPercentage),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                ),
-                child: Text("$count Reviews".toUpperCase(),
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: ColorConsts.kBodyTextColor,
-                    )),
+            ),
+            ratingDivision(reviewsPercentage),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 18,
               ),
-              const SizedBox(
-                height: 20,
-              ),
-              Consumer<ReviewsProvider>(
-                  builder: (context, ReviewsProvider review, child) {
-                return review.loading == true
-                    ? SizedBox()
-                    : Expanded(
-                        flex: 9,
-                        child: ContainedTabBarView(
-                            tabs: [
-                              SizedBox(
-                                width: MediaQuery.of(context).size.width * 0.37,
-                                child: const Tab(
-                                  text: 'From User',
-                                ),
+              child: Text("$count Reviews".toUpperCase(),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: ColorConsts.kBodyTextColor,
+                  )),
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+            Consumer<ReviewsProvider>(
+                builder: (context, ReviewsProvider review, child) {
+              return review.loading == true
+                  ? SizedBox()
+                  : Expanded(
+                      flex: 9,
+                      child: ContainedTabBarView(
+                          tabs: [
+                            SizedBox(
+                              width: MediaQuery.of(context).size.width * 0.37,
+                              child: const Tab(
+                                text: 'From User',
                               ),
-                              SizedBox(
-                                width: MediaQuery.of(context).size.width * 0.51,
-                                child: const Tab(
-                                  text: 'From Photographer',
-                                ),
+                            ),
+                            SizedBox(
+                              width: MediaQuery.of(context).size.width * 0.51,
+                              child: const Tab(
+                                text: 'From Photographer',
                               ),
-                            ],
-                            tabBarProperties: tabBarProperties,
-                            views: [
-                              review.reviewsByUserId!.user!.isNotEmpty
-                                  ? ListView.builder(
-                                      itemCount:
-                                          review.reviewsByUserId!.user!.length,
-                                      itemBuilder: (context, i) {
-                                        return reviewCard(
-                                            review.reviewsByUserId!.user![i]);
-                                      })
-                                  : const Center(
-                                      child: Text(
-                                        "You don't have any reviews at the moment",
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: ColorConsts.kBodyTextColor,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.w400,
-                                        ),
+                            ),
+                          ],
+                          tabBarProperties: tabBarProperties,
+                          views: [
+                            review.reviewsByUserId!.user!.isNotEmpty
+                                ? ListView.builder(
+                                    itemCount:
+                                        review.reviewsByUserId!.user!.length,
+                                    itemBuilder: (context, i) {
+                                      return reviewCard(
+                                          review.reviewsByUserId!.user![i]);
+                                    })
+                                : const Center(
+                                    child: Text(
+                                      "You don't have any reviews at the moment",
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: ColorConsts.kBodyTextColor,
+                                        fontFamily: kFontFamily,
+                                        fontWeight: FontWeight.w400,
                                       ),
                                     ),
-                              review.reviewsByUserId!.photographer!.isNotEmpty
-                                  ? ListView.builder(
-                                      itemCount: review.reviewsByUserId!
-                                          .photographer!.length,
-                                      itemBuilder: (context, i) {
-                                        return reviewCard(review
-                                            .reviewsByUserId!.photographer![i]);
-                                      })
-                                  : const Center(
-                                      child: Text(
-                                        "No reviews",
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: ColorConsts.kBodyTextColor,
-                                          fontFamily: kFontFamily,
-                                          fontWeight: FontWeight.w400,
-                                        ),
+                                  ),
+                            review.reviewsByUserId!.photographer!.isNotEmpty
+                                ? ListView.builder(
+                                    itemCount: review
+                                        .reviewsByUserId!.photographer!.length,
+                                    itemBuilder: (context, i) {
+                                      return reviewCard(review
+                                          .reviewsByUserId!.photographer![i]);
+                                    })
+                                : const Center(
+                                    child: Text(
+                                      "No reviews",
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: ColorConsts.kBodyTextColor,
+                                        fontFamily: kFontFamily,
+                                        fontWeight: FontWeight.w400,
                                       ),
-                                    )
-                              // Text('From Photographer')
-                            ]),
-                      );
-              })
-            ],
-          ),
+                                    ),
+                                  )
+                            // Text('From Photographer')
+                          ]),
+                    );
+            })
+          ],
         ),
       ),
     );
