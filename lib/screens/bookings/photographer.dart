@@ -151,11 +151,6 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                   ),
                                 ),
                           const SizedBox(height: 20),
-                          Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal:
-                                      AlignmentConstants.horizontalPadding),
-                              child: getReviews(snapshot))
                         ],
                       ),
                     Padding(
@@ -276,21 +271,35 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
   Widget header(snapshot) => Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          SizedBox(
-            height: 100,
-            width: 100,
-            child: CachedNetworkImage(
-              imageUrl: '${snapshot.data?.profilePhoto}',
-              imageBuilder: (context, imageProvider) => Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    image: DecorationImage(
-                      image: imageProvider,
-                      fit: BoxFit.cover,
-                    )),
+          Column(
+            children: [
+              SizedBox(
+                height: 100,
+                width: 100,
+                child: CachedNetworkImage(
+                  imageUrl: '${snapshot.data?.profilePhoto}',
+                  imageBuilder: (context, imageProvider) => Container(
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        image: DecorationImage(
+                          image: imageProvider,
+                          fit: BoxFit.cover,
+                        )),
+                  ),
+                  errorWidget: (context, url, error) => Icon(Icons.error),
+                ),
               ),
-              errorWidget: (context, url, error) => Icon(Icons.error),
-            ),
+              SizedBox(height: 10),
+              Text(
+                snapshot.data!.dataVerified ? 'Photographer' : 'Member',
+                style: const TextStyle(
+                  fontSize: 15,
+                  color: ColorConsts.kBodyTextColor,
+                  fontFamily: kFontFamily,
+                  fontWeight: FontWeight.w600,
+                ),
+              )
+            ],
           ),
           const SizedBox(width: 20),
           Flexible(

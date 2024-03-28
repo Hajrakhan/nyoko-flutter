@@ -66,6 +66,7 @@ class ReviewsProvider with ChangeNotifier {
             });
     reviews = _reviewsByUserId!.photographer!;
     reviews = reviews + _reviewsByUserId!.user!;
+    notifyListeners();
     return reviews;
   }
 

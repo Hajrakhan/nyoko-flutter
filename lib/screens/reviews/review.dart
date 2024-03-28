@@ -140,65 +140,68 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
               ),
               Consumer<ReviewsProvider>(
                   builder: (context, ReviewsProvider review, child) {
-                return Expanded(
-                  flex: 9,
-                  child: ContainedTabBarView(
-                      tabs: [
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.37,
-                          child: const Tab(
-                            text: 'From User',
-                          ),
-                        ),
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.51,
-                          child: const Tab(
-                            text: 'From Photographer',
-                          ),
-                        ),
-                      ],
-                      tabBarProperties: tabBarProperties,
-                      views: [
-                        review.reviewsByUserId!.user!.length > 0
-                            ? ListView.builder(
-                                itemCount: review.reviewsByUserId!.user!.length,
-                                itemBuilder: (context, i) {
-                                  return reviewCard(
-                                      review.reviewsByUserId!.user![i]);
-                                })
-                            : const Center(
-                                child: Text(
-                                  "You don't have any reviews at the moment",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: ColorConsts.kBodyTextColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w400,
-                                  ),
+                return review.loading == true
+                    ? SizedBox()
+                    : Expanded(
+                        flex: 9,
+                        child: ContainedTabBarView(
+                            tabs: [
+                              SizedBox(
+                                width: MediaQuery.of(context).size.width * 0.37,
+                                child: const Tab(
+                                  text: 'From User',
                                 ),
                               ),
-                        review.reviewsByUserId!.photographer!.isNotEmpty
-                            ? ListView.builder(
-                                itemCount: review
-                                    .reviewsByUserId!.photographer!.length,
-                                itemBuilder: (context, i) {
-                                  return reviewCard(
-                                      review.reviewsByUserId!.photographer![i]);
-                                })
-                            : const Center(
-                                child: Text(
-                                  "No reviews",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: ColorConsts.kBodyTextColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w400,
-                                  ),
+                              SizedBox(
+                                width: MediaQuery.of(context).size.width * 0.51,
+                                child: const Tab(
+                                  text: 'From Photographer',
                                 ),
-                              )
-                        // Text('From Photographer')
-                      ]),
-                );
+                              ),
+                            ],
+                            tabBarProperties: tabBarProperties,
+                            views: [
+                              review.reviewsByUserId!.user!.isNotEmpty
+                                  ? ListView.builder(
+                                      itemCount:
+                                          review.reviewsByUserId!.user!.length,
+                                      itemBuilder: (context, i) {
+                                        return reviewCard(
+                                            review.reviewsByUserId!.user![i]);
+                                      })
+                                  : const Center(
+                                      child: Text(
+                                        "You don't have any reviews at the moment",
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: ColorConsts.kBodyTextColor,
+                                          fontFamily: kFontFamily,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                    ),
+                              review.reviewsByUserId!.photographer!.isNotEmpty
+                                  ? ListView.builder(
+                                      itemCount: review.reviewsByUserId!
+                                          .photographer!.length,
+                                      itemBuilder: (context, i) {
+                                        return reviewCard(review
+                                            .reviewsByUserId!.photographer![i]);
+                                      })
+                                  : const Center(
+                                      child: Text(
+                                        "No reviews",
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: ColorConsts.kBodyTextColor,
+                                          fontFamily: kFontFamily,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                    )
+                              // Text('From Photographer')
+                            ]),
+                      );
               })
             ],
           ),
