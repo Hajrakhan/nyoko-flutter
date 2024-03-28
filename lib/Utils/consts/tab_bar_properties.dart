@@ -29,25 +29,3 @@ final tabBarProperties = TabBarProperties(
       fontSize: 15,
       fontWeight: FontWeight.w600,
     ));
-
-
-    // TabBarProperties(
-    //             isScrollable: false,
-    //             labelPadding: const EdgeInsets.symmetric(horizontal: 10),
-    //             height: 50,
-    //             margin: const EdgeInsets.symmetric(
-    //                 vertical: AlignmentConstants.spaceBetweenCards),
-    //             background: Container(
-    //               decoration: const BoxDecoration(
-    //                 color: ColorConsts.kCardsColor,
-    //                 borderRadius: BorderRadius.all(
-    //                     Radius.circular(AlignmentConstants.borderRadius)),
-    //               ),
-    //             ),
-    //             padding: EdgeInsets.zero,
-    //             indicatorPadding: EdgeInsets.zero,
-    //             indicatorColor: ColorConsts.kHeadingsAndLogosColor,
-    //             labelColor: ColorConsts.kHeadingsAndLogosColor,
-    //             unselectedLabelColor: ColorConsts.kBodyTextColor,
-    //             indicatorSize: TabBarIndicatorSize.label),
-            

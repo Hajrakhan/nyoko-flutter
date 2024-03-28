@@ -116,6 +116,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                   horizontal:
                                       AlignmentConstants.horizontalPadding),
                               child: requestABooking(snapshot)),
+                          const SizedBox(height: 20),
                           Padding(
                               padding: const EdgeInsets.symmetric(
                                   horizontal:
@@ -129,13 +130,26 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                   fontWeight: FontWeight.w400,
                                 ),
                               )),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal:
-                                    AlignmentConstants.horizontalPadding - 5),
-                            child: packagesSlider(
-                                context, snapshot.data!.bookingItems!),
-                          ),
+                          snapshot.data!.bookingItems!.isNotEmpty
+                              ? Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal:
+                                          AlignmentConstants.horizontalPadding -
+                                              5),
+                                  child: packagesSlider(
+                                      context, snapshot.data!.bookingItems!),
+                                )
+                              : const Center(
+                                  child: Text(
+                                    'This photographer has no packages',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: ColorConsts.kBodyTextColor,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
                           const SizedBox(height: 20),
                           Padding(
                               padding: const EdgeInsets.symmetric(

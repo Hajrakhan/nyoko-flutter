@@ -4,6 +4,39 @@
 
 import 'dart:convert';
 
+ReviewByUserId reviewByUserIdFromJson(String str) =>
+    ReviewByUserId.fromJson(json.decode(str));
+
+String reviewByUserIdToJson(ReviewByUserId data) => json.encode(data.toJson());
+
+class ReviewByUserId {
+  List<Review>? photographer;
+  List<Review>? user;
+
+  ReviewByUserId({
+    this.photographer,
+    this.user,
+  });
+
+  factory ReviewByUserId.fromJson(Map<String, dynamic> json) => ReviewByUserId(
+        photographer: json["photographer"] == null
+            ? []
+            : List<Review>.from(
+                json["photographer"]!.map((x) => Review.fromMap(x))),
+        user: json["user"] == null
+            ? []
+            : List<Review>.from(json["user"]!.map((x) => Review.fromMap(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "photographer": photographer == null
+            ? []
+            : List<dynamic>.from(photographer!.map((x) => x)),
+        "user":
+            user == null ? [] : List<dynamic>.from(user!.map((x) => x.toMap())),
+      };
+}
+
 class Review {
   Review({
     this.id,
@@ -26,10 +59,6 @@ class Review {
   String? reviewReply;
   DateTime? created;
   int? photographerRating;
-
-  factory Review.fromJson(String str) => Review.fromMap(json.decode(str));
-
-  String toJson() => json.encode(toMap());
 
   factory Review.fromMap(Map<String, dynamic> json) => Review(
         id: json["id"],
