@@ -1155,7 +1155,6 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       } else {
                         Navigator.of(context).pop();
                         Navigator.of(context).pop();
-
                         showSnackBar(
                             "You can't block a user with active bookings. Please resolve your bookings before blocking them.",
                             false);

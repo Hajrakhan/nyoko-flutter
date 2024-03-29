@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/announcements.dart';
 import 'package:nyoko/models/announcement.dart';

@@ -24,7 +24,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
         },
       ),
     )
-    ..loadRequest(Uri.parse('https://nyoko.com/terms-and-conditions'));
+    ..loadRequest(Uri.parse('https://nyoko.com/privacy-policy'));
 
   @override
   Widget build(BuildContext context) {

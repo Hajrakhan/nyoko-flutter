@@ -49,7 +49,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       body: Center(
         child: Container(
-          width: MediaQuery.of(context).size.width,
+          width: MediaQuery.of(context).size.width * 0.5,
           //background image
 
           padding: const EdgeInsets.symmetric(horizontal: 20),

@@ -147,7 +147,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                             SizedBox(
                               width: MediaQuery.of(context).size.width * 0.42,
                               child: const Tab(
-                                text: 'As a guest',
+                                text: 'As a photographer',
                               ),
                             ),
                             SizedBox(
