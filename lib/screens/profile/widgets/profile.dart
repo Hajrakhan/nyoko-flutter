@@ -92,6 +92,120 @@ class _ProfileShowState extends State<ProfileShow> {
         const SizedBox(
           height: 20,
         ),
+        const SizedBox(height: 20),
+        //heading for reviews
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Text(
+            'Reviews'.toUpperCase(),
+            style: const TextStyle(
+              fontSize: 16,
+              color: ColorConsts.kBodyTextColor,
+              fontFamily: kFontFamily,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        FutureBuilder<pkg.PhotographerFullProfile>(
+            future: Provider.of<SearchP>(context, listen: false)
+                .getPhotographerProfile(profile!.id ?? 0),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                EasyLoading.show(status: 'Loading');
+                return SizedBox();
+              } else if (snapshot.data!.reviews!.isNotEmpty) {
+                EasyLoading.dismiss();
+                return Column(
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.star_rounded,
+                          size: 16,
+                          color: ColorConsts.kPendingButtonColor,
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          '${snapshot.data!.totalRating} (${snapshot.data!.totalReviews})',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontFamily: kFontFamily,
+                            color: ColorConsts.kHeadingsAndLogosColor,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: snapshot.data!.reviews!.length,
+                      itemBuilder: (context, index) {
+                        return index < 3
+                            ? reviewCard(
+                                snapshot.data!.reviews![index],
+                              )
+                            : const SizedBox();
+                      },
+                    ),
+                    snapshot.data!.reviews!.length > 3
+                        ? Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => ReviewsScreen(
+                                        userId: profile!.id!.toString()),
+                                  ),
+                                );
+                              },
+                              child: Container(
+                                width: double.infinity,
+                                height: 50,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(7),
+                                  border: Border.all(
+                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                    width: 1,
+                                  ),
+                                ),
+                                child: const Center(
+                                  child: Text(
+                                    'Show all reviews',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      color: ColorConsts.kTextColor,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          )
+                        : SizedBox()
+                  ],
+                );
+              } else {
+                return const Center(
+                  child: Text(
+                    "You don't have any reviews at the moment",
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: ColorConsts.kBodyTextColor,
+                      fontFamily: kFontFamily,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                );
+              }
+            })
       ],
     );
   }

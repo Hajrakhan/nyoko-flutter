@@ -42,7 +42,7 @@ class SearchData {
   Future<List<UserModel>> searchPhotographerUsername(String search) async {
     try {
       final response = await ApiWrapper.get(
-          '/search/photographer/searched/$search',
+          '/search/photographer/searched/$search?name=$search',
           isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));

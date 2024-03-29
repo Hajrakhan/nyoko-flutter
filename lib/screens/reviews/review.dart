@@ -145,15 +145,15 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                       child: ContainedTabBarView(
                           tabs: [
                             SizedBox(
-                              width: MediaQuery.of(context).size.width * 0.37,
+                              width: MediaQuery.of(context).size.width * 0.42,
                               child: const Tab(
-                                text: 'From User',
+                                text: 'As a guest',
                               ),
                             ),
                             SizedBox(
-                              width: MediaQuery.of(context).size.width * 0.51,
+                              width: MediaQuery.of(context).size.width * 0.46,
                               child: const Tab(
-                                text: 'From Photographer',
+                                text: 'As a user',
                               ),
                             ),
                           ],
