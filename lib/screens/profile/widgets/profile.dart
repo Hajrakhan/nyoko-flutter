@@ -42,6 +42,7 @@ class _ProfileShowState extends State<ProfileShow> {
               height: MediaQuery.of(context).size.height * 0.8,
             );
           } else {
+            // print('removing');
             EasyLoading.dismiss();
             return SingleChildScrollView(
                 child:
@@ -193,7 +194,10 @@ class _ProfileShowState extends State<ProfileShow> {
                   ],
                 );
               } else {
-                return const Center(
+                EasyLoading.dismiss();
+
+                return const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
                   child: Text(
                     "You don't have any reviews at the moment",
                     style: TextStyle(
