@@ -48,6 +48,7 @@ class _ChangeUsernameState extends State<BlockedUsers> {
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(
+              bottom: 20,
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding),
           child: Column(
@@ -102,116 +103,118 @@ class _ChangeUsernameState extends State<BlockedUsers> {
                       ),
                     );
                   } else {
-                    return Container(
-                        height: MediaQuery.of(context).size.height * 0.9,
-                        width: MediaQuery.of(context).size.width,
-                        child: ListView.builder(
-                            itemCount: user.blockedUsers!.length,
-                            itemBuilder: (context, i) {
-                              return Container(
-                                margin: EdgeInsets.symmetric(vertical: 12),
-                                child: Row(
+                    return Column(
+                      children: [
+                        for (var i = 0; i < user.blockedUsers.length; i++)
+                          Container(
+                            margin: EdgeInsets.symmetric(vertical: 12),
+                            child: Row(
+                              children: [
+                                ClipOval(
+                                  child: CachedNetworkImage(
+                                    imageUrl:
+                                        '${user.blockedUsers[i].blockedUser!.profilePhoto}',
+                                    imageBuilder: (context, imageProvider) =>
+                                        Container(
+                                      decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                          image: DecorationImage(
+                                            image: imageProvider,
+                                            fit: BoxFit.cover,
+                                          )),
+                                    ),
+                                    errorWidget: (context, url, error) =>
+                                        Icon(Icons.error),
+                                    fit: BoxFit.cover,
+                                    width: 60,
+                                    height: 60,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 20,
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    ClipOval(
-                                      child: CachedNetworkImage(
-                                        imageUrl:
-                                            '${user.blockedUsers[i].blockedUser!.profilePhoto}',
-                                        imageBuilder:
-                                            (context, imageProvider) =>
-                                                Container(
-                                          decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
-                                              image: DecorationImage(
-                                                image: imageProvider,
-                                                fit: BoxFit.cover,
-                                              )),
-                                        ),
-                                        errorWidget: (context, url, error) =>
-                                            Icon(Icons.error),
-                                        fit: BoxFit.cover,
-                                        width: 60,
-                                        height: 60,
-                                      ),
+                                    Text(
+                                      user.blockedUsers[i].blockedUser!
+                                          .username!,
+                                      style: const TextStyle(
+                                          color: ColorConsts.kTextColor,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold),
                                     ),
-                                    const SizedBox(
-                                      width: 20,
-                                    ),
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          user.blockedUsers[i].blockedUser!
-                                              .username!,
-                                          style: const TextStyle(
-                                              color: ColorConsts.kTextColor,
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                        Text(
-                                          "${user.blockedUsers[i].blockedUser!.firstName!} ${user.blockedUsers[i].blockedUser!.lastName!}",
-                                          style: const TextStyle(
-                                            color: ColorConsts.kBodyTextColor,
-                                            fontSize: 14,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    Expanded(
-                                      child: Container(
-                                        alignment: Alignment.centerRight,
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.3,
-                                        child: TextButton(
-                                          onPressed: () async {
-                                            await UserData()
-                                                .unblockUser(user
-                                                    .blockedUsers[i]
-                                                    .blockedUser!
-                                                    .id!)
-                                                .then((value) {
-                                              if (value == 200) {
-                                                Provider.of<UserP>(context,
-                                                        listen: false)
-                                                    .getBlockedUsers();
-                                                setState(() {});
-                                              }
-                                            });
-                                          },
-                                          style: ButtonStyle(
-                                            backgroundColor:
-                                                MaterialStateProperty.all(
-                                                    ColorConsts
-                                                        .kHeadingsAndLogosColor),
-                                            shape: MaterialStateProperty.all<
-                                                RoundedRectangleBorder>(
-                                              RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(7),
-                                              ),
-                                            ),
-                                            padding: MaterialStateProperty.all(
-                                              const EdgeInsets.symmetric(
-                                                  vertical: 0, horizontal: 15),
-                                            ),
-                                          ),
-                                          child: const Text(
-                                            'Unblock',
-                                            style: TextStyle(
-                                              color: Colors.black,
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 14,
-                                            ),
-                                          ),
-                                        ),
+                                    Text(
+                                      "${user.blockedUsers[i].blockedUser!.firstName!} ${user.blockedUsers[i].blockedUser!.lastName!}",
+                                      style: const TextStyle(
+                                        color: ColorConsts.kBodyTextColor,
+                                        fontSize: 14,
                                       ),
                                     ),
                                   ],
                                 ),
-                              );
-                            }));
+                                Expanded(
+                                  child: Container(
+                                    alignment: Alignment.centerRight,
+                                    width:
+                                        MediaQuery.of(context).size.width * 0.3,
+                                    child: TextButton(
+                                      onPressed: () async {
+                                        await UserData()
+                                            .unblockUser(user.blockedUsers[i]
+                                                .blockedUser!.id!)
+                                            .then((value) {
+                                          if (value == 200) {
+                                            Provider.of<UserP>(context,
+                                                    listen: false)
+                                                .getBlockedUsers();
+                                            setState(() {});
+                                          }
+                                        });
+                                      },
+                                      style: ButtonStyle(
+                                        backgroundColor:
+                                            MaterialStateProperty.all(
+                                                ColorConsts
+                                                    .kHeadingsAndLogosColor),
+                                        shape: MaterialStateProperty.all<
+                                            RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(7),
+                                          ),
+                                        ),
+                                        padding: MaterialStateProperty.all(
+                                          const EdgeInsets.symmetric(
+                                              vertical: 0, horizontal: 15),
+                                        ),
+                                      ),
+                                      child: const Text(
+                                        'Unblock',
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                      ],
+                    );
+
+                    // return Expanded(
+                    //   child:<
+                    //   ListView.builder(
+                    //       itemCount: user.blockedUsers!.length,
+                    //       itemBuilder: (context, i) {
+                    // return
+                    // }),
+                    // );
                   }
                 }
               }),
