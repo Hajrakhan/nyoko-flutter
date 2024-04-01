@@ -159,13 +159,13 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                           ],
                           tabBarProperties: tabBarProperties,
                           views: [
-                            review.reviewsByUserId!.user!.isNotEmpty
+                            review.reviewsByUserId!.photographer!.isNotEmpty
                                 ? ListView.builder(
-                                    itemCount:
-                                        review.reviewsByUserId!.user!.length,
+                                    itemCount: review
+                                        .reviewsByUserId!.photographer!.length,
                                     itemBuilder: (context, i) {
-                                      return reviewCard(
-                                          review.reviewsByUserId!.user![i]);
+                                      return reviewCard(review
+                                          .reviewsByUserId!.photographer![i]);
                                     })
                                 : const Center(
                                     child: Text(
@@ -178,13 +178,13 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                       ),
                                     ),
                                   ),
-                            review.reviewsByUserId!.photographer!.isNotEmpty
+                            review.reviewsByUserId!.user!.isNotEmpty
                                 ? ListView.builder(
-                                    itemCount: review
-                                        .reviewsByUserId!.photographer!.length,
+                                    itemCount:
+                                        review.reviewsByUserId!.user!.length,
                                     itemBuilder: (context, i) {
-                                      return reviewCard(review
-                                          .reviewsByUserId!.photographer![i]);
+                                      return reviewCard(
+                                          review.reviewsByUserId!.user![i]);
                                     })
                                 : const Center(
                                     child: Text(
