@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -7,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
@@ -156,7 +158,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: AlignmentConstants.horizontalPadding),
-                        child: getReviews(snapshot)),
+                        child: getReviews(snapshot.data!)),
                     const SizedBox(height: 20),
                   ],
                 ),
@@ -339,7 +341,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 Row(
                   children: [
                     const Icon(
@@ -349,7 +351,9 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
+                      Provider.of<ProfileP>(context).isPhotographer()
+                          ? '${snapshot.data.totalRatingAsUser} (${snapshot.data.totalReviewsAsUser})'
+                          : '${snapshot.data.totalRating} (${snapshot.data.totalReviews})',
                       style: const TextStyle(
                         fontSize: 15,
                         fontFamily: kFontFamily,
@@ -512,7 +516,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
             ),
           ),
         );
-  getReviews(snapshot) {
+  getReviews(PhotographerFullProfile snapshot) {
     return Column(children: [
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -527,101 +531,202 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
         ),
       ),
       const SizedBox(height: 15),
-      snapshot.data!.reviews!.isNotEmpty
-          ? Column(
-              children: [
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.star_rounded,
-                      size: 16,
-                      color: ColorConsts.kPendingButtonColor,
-                    ),
-                    const SizedBox(width: 5),
-                    Text(
-                      '${snapshot.data?.totalRating} (${snapshot.data?.totalReviews})',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontFamily: kFontFamily,
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ],
+      Column(
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.star_rounded,
+                size: 16,
+                color: ColorConsts.kPendingButtonColor,
+              ),
+              const SizedBox(width: 5),
+              Text(
+                Provider.of<ProfileP>(context).isPhotographer()
+                    ? '${snapshot.totalRatingAsUser} (${snapshot.totalReviewsAsUser})'
+                    : '${snapshot.totalRating} (${snapshot.totalReviews})',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontFamily: kFontFamily,
+                  color: ColorConsts.kHeadingsAndLogosColor,
+                  fontWeight: FontWeight.w400,
                 ),
-                const SizedBox(
-                  height: 20,
-                ),
-                ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: snapshot.data?.reviews!.length,
-                  itemBuilder: (context, index) {
-                    return index < 3
-                        ? reviewCard(
-                            snapshot.data!.reviews![index],
-                          )
-                        : const SizedBox();
-                  },
-                ),
-                snapshot.data!.reviews!.length > 3
-                    ? Padding(
-                        padding: const EdgeInsets.only(top: 0),
-                        child: GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ReviewsScreen(
-                                  userId: widget.id.toString(),
+              ),
+            ],
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+          reviewSection(snapshot,
+              !Provider.of<ProfileP>(context).isVerifiedPhotographer()),
+          SizedBox(
+            height: 40,
+          )
+        ],
+      )
+    ]);
+  }
+
+  Widget reviewSection(
+      PhotographerFullProfile photographerProfile, bool isPhotographer) {
+    return Container(
+      height: 470,
+      child: ContainedTabBarView(
+          tabs: [
+            SizedBox(
+              width: MediaQuery.of(context).size.width * 0.42,
+              child: const Tab(
+                text: 'As a photographer',
+              ),
+            ),
+            SizedBox(
+              width: MediaQuery.of(context).size.width * 0.46,
+              child: const Tab(
+                text: 'As a user',
+              ),
+            ),
+          ],
+          tabBarProperties: tabBarProperties,
+          views: [
+            photographerProfile.reviews!.isNotEmpty
+                ? ListView.builder(
+                    shrinkWrap: true,
+                    scrollDirection: Axis.vertical,
+                    itemCount: photographerProfile.reviews!.length > 3
+                        ? (3 + 1)
+                        : photographerProfile.reviews!.length,
+                    itemBuilder: (context, i) {
+                      if (photographerProfile.reviews!.length > 3 && i == 3) {
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 10),
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ReviewsScreen(
+                                      rating: isPhotographer
+                                          ? photographerProfile.totalRating
+                                          : photographerProfile
+                                              .totalRatingAsUser,
+                                      totalReviews: isPhotographer
+                                          ? photographerProfile.totalReviews
+                                          : photographerProfile
+                                              .totalReviewsAsUser,
+                                      userId:
+                                          photographerProfile!.id!.toString()),
+                                ),
+                              );
+                            },
+                            child: Container(
+                              width: double.infinity,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(7),
+                                border: Border.all(
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  width: 1,
                                 ),
                               ),
-                            );
-                          },
-                          child: Container(
-                            width: double.infinity,
-                            height: 50,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(7),
-                              border: Border.all(
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                                width: 1,
-                              ),
-                            ),
-                            child: const Center(
-                              child: Text(
-                                'Show all reviews',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: ColorConsts.kTextColor,
-                                  fontFamily: kFontFamily,
-                                  fontWeight: FontWeight.w700,
+                              child: const Center(
+                                child: Text(
+                                  'Show all reviews',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: ColorConsts.kTextColor,
+                                    fontFamily: kFontFamily,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      )
-                    : SizedBox(),
-                SizedBox(
-                  height: 40,
-                )
-              ],
-            )
-          : Center(
-              child: Text(
-                (snapshot.data!.dataVerified) == true
-                    ? 'This photographer has no reviews yet'
-                    : "This user has no reviews yet",
-                style: const TextStyle(
-                  fontSize: 15,
-                  color: ColorConsts.kBodyTextColor,
-                  fontFamily: kFontFamily,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            )
-    ]);
+                        );
+                      } else {
+                        return reviewCard(photographerProfile.reviews![i]);
+                      }
+                    })
+                : const Center(
+                    child: Text(
+                      "User doesn't have any reviews at the moment",
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: ColorConsts.kBodyTextColor,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ),
+            photographerProfile.reviewsAsUser!.isNotEmpty
+                ? ListView.builder(
+                    itemCount: photographerProfile.reviewsAsUser!.length > 3
+                        ? (3 + 1)
+                        : photographerProfile.reviewsAsUser!.length,
+                    itemBuilder: (context, i) {
+                      if (photographerProfile.reviewsAsUser!.length > 3 &&
+                          i == 3) {
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 10),
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ReviewsScreen(
+                                    userId: photographerProfile!.id!.toString(),
+                                    rating: isPhotographer
+                                        ? photographerProfile.totalRating
+                                        : photographerProfile.totalRatingAsUser,
+                                    totalReviews: isPhotographer
+                                        ? photographerProfile.totalReviews
+                                        : photographerProfile
+                                            .totalReviewsAsUser,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: Container(
+                              width: double.infinity,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(7),
+                                border: Border.all(
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  width: 1,
+                                ),
+                              ),
+                              child: const Center(
+                                child: Text(
+                                  'Show all reviews',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: ColorConsts.kTextColor,
+                                    fontFamily: kFontFamily,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      } else {
+                        return reviewCard(
+                            photographerProfile.reviewsAsUser![i]);
+                      }
+                    })
+                : const Center(
+                    child: Text(
+                      "User doesn't have any reviews at the moment",
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: ColorConsts.kBodyTextColor,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ),
+          ]),
+    );
   }
 
   _showBottomSheet(snapshot) {

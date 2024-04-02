@@ -460,7 +460,7 @@ class _ProfileShowState extends State<ProfileShow> {
                     })
                 : const Center(
                     child: Text(
-                      "No reviews",
+                      "You don't have any reviews at the moment",
                       style: TextStyle(
                         fontSize: 12,
                         color: ColorConsts.kBodyTextColor,
