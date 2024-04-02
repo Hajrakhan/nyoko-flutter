@@ -110,9 +110,9 @@ class PackageDetails extends StatelessWidget {
                   children: [
                     SizedBox(
                       width: MediaQuery.of(context).size.width * 0.6,
-                      height: 40,
+                      height: 50,
                       child: Text(
-                        'Category: ${bookingItem.catagoryId!.name}',
+                        'Category: ${bookingItem.catagoryId!.name} bookingItem.catagoryId!. name}',
                         style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,

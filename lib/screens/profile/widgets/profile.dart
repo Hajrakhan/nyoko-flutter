@@ -276,7 +276,7 @@ class _ProfileShowState extends State<ProfileShow> {
               } else if (snapshot.hasData) {
                 EasyLoading.dismiss();
                 return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    // crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       profileWidget(
                           rating: snapshot.data!.totalRatingAsUser.toString(),
