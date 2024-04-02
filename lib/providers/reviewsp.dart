@@ -35,21 +35,25 @@ class ReviewsProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<List> fetchReviewsCountandAvrage(int? id) async {
+  Future<List> fetchReviewsCountandAvrage(int? id, bool? isPhotographer) async {
     double avrage = 0.0;
     int count = 0;
-    await BookingReviwsData.getReviewsByUserId(id!).then((value) => {
-          if (value.isNotEmpty)
-            {
-              reviews = value,
-              for (var i = 0; i < value.length; i++)
+    await BookingReviwsData.getPhotogrpaherUserReviewsByUserId(id!)
+        .then((value) => {
+              if (isPhotographer == true)
+                {reviews = value.photographer!}
+              else
+                {reviews = value.user!},
+              if (reviews.isNotEmpty)
                 {
-                  avrage += double.parse(value[i].rating.toString()),
-                  count += 1,
-                },
-              avrage = avrage / count,
-            }
-        });
+                  for (var i = 0; i < reviews.length; i++)
+                    {
+                      avrage += double.parse(reviews[i].rating.toString()),
+                      count += 1,
+                    },
+                  avrage = avrage / count,
+                }
+            });
     //round the avrage to 2 decimal places
     avrage = double.parse(avrage.toStringAsFixed(2));
     return [avrage, count];

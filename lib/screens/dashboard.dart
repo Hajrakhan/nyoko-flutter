@@ -79,7 +79,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     horizontal: AlignmentConstants.horizontalPadding),
                 child: Column(children: [
                   topGridDesktop(),
-                  listDashboardDesktop2(),
+                  // listDashboardDesktop2(),
                   Container(
                     height: 1,
                     width: double.infinity,
@@ -161,111 +161,112 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ]))));
   }
 
-  Widget listDashboardDesktop2() => Container(
-        padding: const EdgeInsets.symmetric(
-            vertical: AlignmentConstants.spaceBetweenCards),
-        child: FutureBuilder(
-            future: BookingReviwsData.getReviewsByUserId(
-                Provider.of<ProfileP>(context).getMyId()),
-            builder: (context, s) {
-              double avrage = 0.0;
-              if (s.data != null && s.data!.isNotEmpty) {
-                for (var i = 0; i < s.data!.length; i++) {
-                  avrage += double.parse(s.data![i].rating.toString());
-                }
-                avrage = avrage / s.data!.length;
-                avrage = double.parse(avrage.toStringAsFixed(2));
-              }
-              return Consumer2<LeaderboardProvider, BookingP>(builder: (context,
-                  LeaderboardProvider value, BookingP booking, child) {
-                if (value.isLoading == true) {
-                  return Shimmer.fromColors(
-                    baseColor: ColorConsts.kPendingButtonColor,
-                    highlightColor:
-                        ColorConsts.kPendingButtonColor.withOpacity(0.5),
-                    child: Text(
-                      "",
-                      style: DashboardStyles.statisticValueStyle(),
-                    ),
-                  );
-                }
-                return Card(
-                  shape: RoundedRectangleBorder(
-                    borderRadius:
-                        BorderRadius.circular(AlignmentConstants.borderRadius),
-                  ),
-                  elevation: 0.0,
-                  margin: const EdgeInsets.all(0),
-                  color: ColorConsts.kCardsColor,
-                  child: ListTileTheme(
-                    contentPadding: EdgeInsets.all(0),
-                    minVerticalPadding: 0,
-                    horizontalTitleGap: 0.0,
-                    minLeadingWidth: 0,
-                    dense: true,
-                    child: ExpansionTile(
-                      collapsedIconColor: ColorConsts.kBodyTextColor,
-                      iconColor: ColorConsts.kBodyTextColor,
-                      // dense: true,
-                      initiallyExpanded: true,
-                      tilePadding: const EdgeInsets.symmetric(
-                          vertical: 0, horizontal: 10),
-                      childrenPadding: const EdgeInsets.symmetric(
-                          vertical: 0, horizontal: 10),
-                      title: Text('Statistics',
-                          style: DashboardStyles.statisticHeadingStyle()),
-                      maintainState: true,
-                      expandedCrossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text('Photoshoots',
-                                style: DashboardStyles.statisticBodyStyle()),
-                            Text(
-                              booking.completedBookings.length.toString(),
-                              style: DashboardStyles.statisticValueStyle(),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text('Rating',
-                                style: DashboardStyles.statisticBodyStyle()),
-                            Text(
-                              '$avrage (${s.data?.length ?? 0})',
-                              style: DashboardStyles.statisticValueStyle(),
-                            )
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text('Revenue',
-                                style: DashboardStyles.statisticBodyStyle()),
-                            Text(
-                              '${value.leaderboard?.currency} ${value.leaderboard?.amount ?? 0}',
-                              style: DashboardStyles.statisticValueStyle(),
-                            )
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              });
-            }),
-      );
+  // Widget listDashboardDesktop2() => Container(
+  //       padding: const EdgeInsets.symmetric(
+  //           vertical: AlignmentConstants.spaceBetweenCards),
+  //       child: FutureBuilder(
+  //           future: BookingReviwsData.getReviewsByUserId(
+  //             Provider.of<ProfileP>(context).getMyId(),
+  //           ),
+  //           builder: (context, s) {
+  //             double avrage = 0.0;
+  //             if (s.data != null && s.data!.isNotEmpty) {
+  //               for (var i = 0; i < s.data!.length; i++) {
+  //                 avrage += double.parse(s.data![i].rating.toString());
+  //               }
+  //               avrage = avrage / s.data!.length;
+  //               avrage = double.parse(avrage.toStringAsFixed(2));
+  //             }
+  //             return Consumer2<LeaderboardProvider, BookingP>(builder: (context,
+  //                 LeaderboardProvider value, BookingP booking, child) {
+  //               if (value.isLoading == true) {
+  //                 return Shimmer.fromColors(
+  //                   baseColor: ColorConsts.kPendingButtonColor,
+  //                   highlightColor:
+  //                       ColorConsts.kPendingButtonColor.withOpacity(0.5),
+  //                   child: Text(
+  //                     "",
+  //                     style: DashboardStyles.statisticValueStyle(),
+  //                   ),
+  //                 );
+  //               }
+  //               return Card(
+  //                 shape: RoundedRectangleBorder(
+  //                   borderRadius:
+  //                       BorderRadius.circular(AlignmentConstants.borderRadius),
+  //                 ),
+  //                 elevation: 0.0,
+  //                 margin: const EdgeInsets.all(0),
+  //                 color: ColorConsts.kCardsColor,
+  //                 child: ListTileTheme(
+  //                   contentPadding: EdgeInsets.all(0),
+  //                   minVerticalPadding: 0,
+  //                   horizontalTitleGap: 0.0,
+  //                   minLeadingWidth: 0,
+  //                   dense: true,
+  //                   child: ExpansionTile(
+  //                     collapsedIconColor: ColorConsts.kBodyTextColor,
+  //                     iconColor: ColorConsts.kBodyTextColor,
+  //                     // dense: true,
+  //                     initiallyExpanded: true,
+  //                     tilePadding: const EdgeInsets.symmetric(
+  //                         vertical: 0, horizontal: 10),
+  //                     childrenPadding: const EdgeInsets.symmetric(
+  //                         vertical: 0, horizontal: 10),
+  //                     title: Text('Statistics',
+  //                         style: DashboardStyles.statisticHeadingStyle()),
+  //                     maintainState: true,
+  //                     expandedCrossAxisAlignment: CrossAxisAlignment.end,
+  //                     children: [
+  //                       Row(
+  //                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                         children: [
+  //                           Text('Photoshoots',
+  //                               style: DashboardStyles.statisticBodyStyle()),
+  //                           Text(
+  //                             booking.completedBookings.length.toString(),
+  //                             style: DashboardStyles.statisticValueStyle(),
+  //                           ),
+  //                         ],
+  //                       ),
+  //                       const SizedBox(
+  //                         height: 10,
+  //                       ),
+  //                       Row(
+  //                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                         children: [
+  //                           Text('Rating',
+  //                               style: DashboardStyles.statisticBodyStyle()),
+  //                           Text(
+  //                             '$avrage (${s.data?.length ?? 0})',
+  //                             style: DashboardStyles.statisticValueStyle(),
+  //                           )
+  //                         ],
+  //                       ),
+  //                       const SizedBox(
+  //                         height: 10,
+  //                       ),
+  //                       Row(
+  //                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                         children: [
+  //                           Text('Revenue',
+  //                               style: DashboardStyles.statisticBodyStyle()),
+  //                           Text(
+  //                             '${value.leaderboard?.currency} ${value.leaderboard?.amount ?? 0}',
+  //                             style: DashboardStyles.statisticValueStyle(),
+  //                           )
+  //                         ],
+  //                       ),
+  //                       const SizedBox(
+  //                         height: 10,
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //               );
+  //             });
+  //           }),
+  //     );
 
   Widget topGridDesktop() {
     return Consumer3<ProfileP, LeaderboardProvider, PackageProvider>(builder:

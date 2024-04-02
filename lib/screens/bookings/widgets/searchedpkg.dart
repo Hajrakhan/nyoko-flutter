@@ -17,7 +17,7 @@ class SearchedPackage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var reviews = Provider.of<ReviewsProvider>(context, listen: false)
-        .fetchReviewsCountandAvrage(searched.bookingitem.photographerId);
+        .fetchReviewsCountandAvrage(searched.bookingitem.photographerId, true);
     //a container with rounded corners a background picture and a text with slightlu darken from bottom
     return GestureDetector(
       onTap: () {

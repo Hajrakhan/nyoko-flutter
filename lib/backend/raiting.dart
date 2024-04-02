@@ -17,18 +17,18 @@ class BookingReviwsData {
     }
   }
 
-  static Future<List<Review>> getReviewsByUserId(int id) async {
-    try {
-      final response = await ApiWrapper.get('/review/user/$id/');
-      var data = json.decode(utf8.decode(response.bodyBytes));
-      List<Review> reviews = [];
-      ReviewByUserId reviewByUserId = reviewByUserIdFromJson(response.body);
-      reviews = reviewByUserId.photographer! + reviewByUserId.user!;
-      return reviews;
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
+  // static Future<List<Review>> getReviewsByUserId(int id) async {
+  //   try {
+  //     final response = await ApiWrapper.get('/review/user/$id/');
+  //     var data = json.decode(utf8.decode(response.bodyBytes));
+  //     List<Review> reviews = [];
+  //     ReviewByUserId reviewByUserId = reviewByUserIdFromJson(response.body);
+  //     reviews = reviewByUserId.photographer! + reviewByUserId.user!;
+  //     return reviews;
+  //   } catch (e) {
+  //     throw Exception(e);
+  //   }
+  // }
 
   //get Reviews by booking id
   static Future<List<Review>> getReviewsByBookingId(int id) async {

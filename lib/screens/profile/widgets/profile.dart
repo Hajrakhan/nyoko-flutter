@@ -1,10 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/models/photogapherProfile.dart' as pkg;
+import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -42,7 +46,6 @@ class _ProfileShowState extends State<ProfileShow> {
               height: MediaQuery.of(context).size.height * 0.8,
             );
           } else {
-            // print('removing');
             EasyLoading.dismiss();
             return SingleChildScrollView(
                 child:
@@ -54,167 +57,7 @@ class _ProfileShowState extends State<ProfileShow> {
         });
   }
 
-  Widget userProfile(profile) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Center(
-          child: Container(
-            height: 200,
-            padding: const EdgeInsets.only(top: 20, bottom: 20),
-            decoration: BoxDecoration(
-              borderRadius:
-                  BorderRadius.circular(AlignmentConstants.borderRadius),
-            ),
-            child: ClipRRect(
-              borderRadius:
-                  BorderRadius.circular(AlignmentConstants.borderRadius),
-              child: FadeInImage.memoryNetwork(
-                placeholder: kTransparentImage,
-                image: profile!.coverImage == ""
-                    ? 'https://via.placeholder.com/150'
-                    : profile!.coverImage!,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-        ),
-        profileWidget(
-            location: profile!.homeLocation,
-            imageUrl: profile!.profileImage,
-            name: '${profile!.firstName} ${profile!.lastName}',
-            id: profile!.id),
-        const SizedBox(
-          height: 20,
-        ),
-        about(profile!.about),
-        const SizedBox(
-          height: 20,
-        ),
-        const SizedBox(height: 20),
-        //heading for reviews
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            'Reviews'.toUpperCase(),
-            style: const TextStyle(
-              fontSize: 16,
-              color: ColorConsts.kBodyTextColor,
-              fontFamily: kFontFamily,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        FutureBuilder<pkg.PhotographerFullProfile>(
-            future: Provider.of<SearchP>(context, listen: false)
-                .getPhotographerProfile(profile!.id ?? 0),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                EasyLoading.show(status: 'Loading');
-                return SizedBox();
-              } else if (snapshot.data!.reviews!.isNotEmpty) {
-                EasyLoading.dismiss();
-                return Column(
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.star_rounded,
-                          size: 16,
-                          color: ColorConsts.kPendingButtonColor,
-                        ),
-                        const SizedBox(width: 5),
-                        Text(
-                          '${snapshot.data!.totalRating} (${snapshot.data!.totalReviews})',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontFamily: kFontFamily,
-                            color: ColorConsts.kHeadingsAndLogosColor,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: snapshot.data!.reviews!.length,
-                      itemBuilder: (context, index) {
-                        return index < 3
-                            ? reviewCard(
-                                snapshot.data!.reviews![index],
-                              )
-                            : const SizedBox();
-                      },
-                    ),
-                    snapshot.data!.reviews!.length > 3
-                        ? Padding(
-                            padding: const EdgeInsets.only(top: 10),
-                            child: GestureDetector(
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => ReviewsScreen(
-                                        userId: profile!.id!.toString()),
-                                  ),
-                                );
-                              },
-                              child: Container(
-                                width: double.infinity,
-                                height: 50,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(7),
-                                  border: Border.all(
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                    width: 1,
-                                  ),
-                                ),
-                                child: const Center(
-                                  child: Text(
-                                    'Show all reviews',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      color: ColorConsts.kTextColor,
-                                      fontFamily: kFontFamily,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          )
-                        : SizedBox()
-                  ],
-                );
-              } else {
-                EasyLoading.dismiss();
-
-                return const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20),
-                  child: Text(
-                    "You don't have any reviews at the moment",
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: ColorConsts.kBodyTextColor,
-                      fontFamily: kFontFamily,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                );
-              }
-            })
-      ],
-    );
-  }
-
-  Widget photographerProfile(profile) {
+  Widget photographerProfile(ProfileModel? profile) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -300,24 +143,8 @@ class _ProfileShowState extends State<ProfileShow> {
                   ),
                 );
         }),
-
         //row  with profile picture and name
-        const SizedBox(height: 10),
-
-        const SizedBox(height: 20),
-        profileWidget(
-            imageUrl: profile!.profileImage!,
-            name: '${profile!.firstName} ${profile!.lastName}',
-            location: profile!.homeLocation,
-            id: profile!.id!),
-        const SizedBox(
-          height: 20,
-        ),
-        about(profile!.about),
-        const SizedBox(
-          height: 20,
-        ),
-
+        const SizedBox(height: 30),
         FutureBuilder<pkg.PhotographerFullProfile>(
             future: Provider.of<SearchP>(context, listen: false)
                 .getPhotographerProfile(profile!.id ?? 0),
@@ -328,163 +155,80 @@ class _ProfileShowState extends State<ProfileShow> {
               } else if (snapshot.hasData) {
                 EasyLoading.dismiss();
                 return Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    //if you are a photographer
-                    Column(
-                      children: [
-                        Provider.of<ProfileP>(context).isVerifiedPhotographer()
-                            ? Text(
-                                'Packages'.toUpperCase(),
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  color: ColorConsts.kBodyTextColor,
-                                  fontFamily: kFontFamily,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              )
-                            : const SizedBox(),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        snapshot.data!.bookingItems!.isNotEmpty
-                            ? packagesSlider(
-                                context, snapshot.data!.bookingItems!)
-                            : const Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Text("You don't have any packages.",
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                          color: ColorConsts.kBodyTextColor,
-                                          fontFamily: 'Poppins',
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 12)),
-                                ],
-                              ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        const SizedBox(height: 20),
-                        //heading for reviews
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: Text(
-                            'Reviews'.toUpperCase(),
-                            style: const TextStyle(
-                              fontSize: 16,
-                              color: ColorConsts.kBodyTextColor,
-                              fontFamily: kFontFamily,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        snapshot.data!.reviews!.isNotEmpty
-                            ? Column(
-                                children: [
-                                  Row(
-                                    children: [
-                                      const Icon(
-                                        Icons.star_rounded,
-                                        size: 16,
-                                        color: ColorConsts.kPendingButtonColor,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      profileWidget(
+                        rating: snapshot.data!.totalRating.toString(),
+                        totalReviews: snapshot.data!.totalReviews,
+                        imageUrl: profile.profileImage!,
+                        name: '${profile.firstName} ${profile!.lastName}',
+                        location: profile.homeLocation,
+                        id: profile.id!,
+                      ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      about(profile!.about),
+                      const SizedBox(
+                        height: 30,
+                      ),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          //if you are a photographer
+                          Column(
+                            children: [
+                              Provider.of<ProfileP>(context)
+                                      .isVerifiedPhotographer()
+                                  ? Text(
+                                      'Packages'.toUpperCase(),
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        color: ColorConsts.kBodyTextColor,
+                                        fontFamily: kFontFamily,
+                                        fontWeight: FontWeight.w700,
                                       ),
-                                      const SizedBox(width: 5),
-                                      Text(
-                                        '${snapshot.data!.totalRating} (${snapshot.data!.totalReviews})',
-                                        style: const TextStyle(
-                                          fontSize: 12,
-                                          fontFamily: kFontFamily,
-                                          color: ColorConsts
-                                              .kHeadingsAndLogosColor,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(
-                                    height: 10,
-                                  ),
-                                  ListView.builder(
-                                    shrinkWrap: true,
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
-                                    itemCount: snapshot.data!.reviews!.length,
-                                    itemBuilder: (context, index) {
-                                      return index < 3
-                                          ? reviewCard(
-                                              snapshot.data!.reviews![index],
-                                            )
-                                          : const SizedBox();
-                                    },
-                                  ),
-                                  snapshot.data!.reviews!.length > 3
-                                      ? Padding(
-                                          padding:
-                                              const EdgeInsets.only(top: 10),
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      ReviewsScreen(
-                                                          userId: profile!.id!
-                                                              .toString()),
-                                                ),
-                                              );
-                                            },
-                                            child: Container(
-                                              width: double.infinity,
-                                              height: 50,
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(7),
-                                                border: Border.all(
-                                                  color: ColorConsts
-                                                      .kHeadingsAndLogosColor,
-                                                  width: 1,
-                                                ),
-                                              ),
-                                              child: const Center(
-                                                child: Text(
-                                                  'Show all reviews',
-                                                  style: TextStyle(
-                                                    fontSize: 16,
-                                                    color:
-                                                        ColorConsts.kTextColor,
-                                                    fontFamily: kFontFamily,
-                                                    fontWeight: FontWeight.w700,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        )
-                                      : SizedBox()
-                                ],
-                              )
-                            : const Center(
-                                child: Text(
-                                  "You don't have any reviews at the moment",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: ColorConsts.kBodyTextColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
+                                    )
+                                  : const SizedBox(),
+                              const SizedBox(
+                                height: 10,
                               ),
-                        const SizedBox(
-                          height: 20,
-                        )
-                      ],
-                    )
-                  ],
-                );
+                              snapshot.data!.bookingItems!.isNotEmpty
+                                  ? packagesSlider(
+                                      context, snapshot.data!.bookingItems!)
+                                  : const Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Text("You don't have any packages.",
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                                color:
+                                                    ColorConsts.kBodyTextColor,
+                                                fontFamily: 'Poppins',
+                                                fontWeight: FontWeight.w400,
+                                                fontSize: 12)),
+                                      ],
+                                    ),
+                              reviewHeading(),
+                              ratingWidget(
+                                  rating: snapshot.data!.totalRating.toString(),
+                                  totalReviews: snapshot.data!.totalReviews),
+                              const SizedBox(
+                                height: 20,
+                              ),
+                              reviewSection(snapshot.data!, true),
+                              const SizedBox(
+                                height: 20,
+                              )
+                            ],
+                          )
+                        ],
+                      )
+                    ]);
               } else if (snapshot.hasError) {
                 return Text("${snapshot.error}");
               } else {
@@ -492,6 +236,240 @@ class _ProfileShowState extends State<ProfileShow> {
               }
             }),
       ],
+    );
+  }
+
+  Widget userProfile(profile) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Center(
+          child: Container(
+            height: 200,
+            padding: const EdgeInsets.only(top: 20, bottom: 20),
+            decoration: BoxDecoration(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+            ),
+            child: ClipRRect(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+              child: FadeInImage.memoryNetwork(
+                placeholder: kTransparentImage,
+                image: profile!.coverImage == ""
+                    ? 'https://via.placeholder.com/150'
+                    : profile!.coverImage!,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+        ),
+        FutureBuilder<pkg.PhotographerFullProfile>(
+            future: Provider.of<SearchP>(context, listen: false)
+                .getPhotographerProfile(profile!.id ?? 0),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                EasyLoading.show(status: 'Loading');
+                return SizedBox();
+              } else if (snapshot.hasData) {
+                EasyLoading.dismiss();
+                return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      profileWidget(
+                          rating: snapshot.data!.totalRatingAsUser.toString(),
+                          totalReviews: snapshot.data!.totalReviewsAsUser,
+                          location: profile!.homeLocation,
+                          imageUrl: profile!.profileImage,
+                          name: '${profile!.firstName} ${profile!.lastName}',
+                          id: profile!.id),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      about(profile!.about),
+                      reviewHeading(),
+                      ratingWidget(
+                          rating: snapshot.data!.totalRatingAsUser.toString(),
+                          totalReviews: snapshot.data!.totalReviewsAsUser),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      reviewSection(snapshot.data!, false),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                    ]);
+              } else if (snapshot.hasError) {
+                return Text("${snapshot.error}");
+              } else {
+                return SizedBox();
+              }
+            }),
+      ],
+    );
+  }
+
+  Widget reviewSection(
+      PhotographerFullProfile photographerProfile, bool isPhotographer) {
+    return Container(
+      height: 470,
+      child: ContainedTabBarView(
+          tabs: [
+            SizedBox(
+              width: MediaQuery.of(context).size.width * 0.42,
+              child: const Tab(
+                text: 'As a photographer',
+              ),
+            ),
+            SizedBox(
+              width: MediaQuery.of(context).size.width * 0.46,
+              child: const Tab(
+                text: 'As a user',
+              ),
+            ),
+          ],
+          tabBarProperties: tabBarProperties,
+          views: [
+            photographerProfile.reviews!.isNotEmpty
+                ? ListView.builder(
+                    shrinkWrap: true,
+                    scrollDirection: Axis.vertical,
+                    itemCount: photographerProfile.reviews!.length > 3
+                        ? (3 + 1)
+                        : photographerProfile.reviews!.length,
+                    itemBuilder: (context, i) {
+                      if (photographerProfile.reviews!.length > 3 && i == 3) {
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 10),
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ReviewsScreen(
+                                      rating: isPhotographer
+                                          ? photographerProfile.totalRating
+                                          : photographerProfile
+                                              .totalRatingAsUser,
+                                      totalReviews: isPhotographer
+                                          ? photographerProfile.totalReviews
+                                          : photographerProfile
+                                              .totalReviewsAsUser,
+                                      userId:
+                                          photographerProfile!.id!.toString()),
+                                ),
+                              );
+                            },
+                            child: Container(
+                              width: double.infinity,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(7),
+                                border: Border.all(
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  width: 1,
+                                ),
+                              ),
+                              child: const Center(
+                                child: Text(
+                                  'Show all reviews',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: ColorConsts.kTextColor,
+                                    fontFamily: kFontFamily,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      } else {
+                        return reviewCard(photographerProfile.reviews![i]);
+                      }
+                    })
+                : const Center(
+                    child: Text(
+                      "You don't have any reviews at the moment",
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: ColorConsts.kBodyTextColor,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ),
+            photographerProfile.reviewsAsUser!.isNotEmpty
+                ? ListView.builder(
+                    itemCount: photographerProfile.reviewsAsUser!.length > 3
+                        ? (3 + 1)
+                        : photographerProfile.reviewsAsUser!.length,
+                    itemBuilder: (context, i) {
+                      if (photographerProfile.reviewsAsUser!.length > 3 &&
+                          i == 3) {
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 10),
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ReviewsScreen(
+                                    userId: photographerProfile!.id!.toString(),
+                                    rating: isPhotographer
+                                        ? photographerProfile.totalRating
+                                        : photographerProfile.totalRatingAsUser,
+                                    totalReviews: isPhotographer
+                                        ? photographerProfile.totalReviews
+                                        : photographerProfile
+                                            .totalReviewsAsUser,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: Container(
+                              width: double.infinity,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(7),
+                                border: Border.all(
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  width: 1,
+                                ),
+                              ),
+                              child: const Center(
+                                child: Text(
+                                  'Show all reviews',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: ColorConsts.kTextColor,
+                                    fontFamily: kFontFamily,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      } else {
+                        return reviewCard(
+                            photographerProfile.reviewsAsUser![i]);
+                      }
+                    })
+                : const Center(
+                    child: Text(
+                      "No reviews",
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: ColorConsts.kBodyTextColor,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  )
+          ]),
     );
   }
 
@@ -527,7 +505,12 @@ class _ProfileShowState extends State<ProfileShow> {
   }
 
   Widget profileWidget(
-      {String? imageUrl, String? name, String? location, int? id}) {
+      {String? imageUrl,
+      String? name,
+      String? location,
+      int? id,
+      int? totalReviews,
+      String? rating}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -588,46 +571,50 @@ class _ProfileShowState extends State<ProfileShow> {
                 ],
               ),
               const SizedBox(height: 10),
-              Row(
-                children: [
-                  const Icon(
-                    Icons.star_outlined,
-                    size: 16,
-                    color: ColorConsts.kPendingButtonColor,
-                  ),
-                  const SizedBox(width: 5),
-                  FutureBuilder(
-                    future: Provider.of<ReviewsProvider>(context, listen: false)
-                        .fetchReviewsCountandAvrage(id),
-                    builder: (context, snapshot) {
-                      if (snapshot.hasData) {
-                        return Text(
-                          '${snapshot.data![0]} (${snapshot.data![1]})',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        );
-                      } else {
-                        return const Text(
-                          '0.0 (0 reviews)',
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: ColorConsts.kBodyTextColor,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        );
-                      }
-                    },
-                  ),
-                ],
-              ),
+              ratingWidget(rating: rating, totalReviews: totalReviews)
             ],
           ),
         ),
       ],
+    );
+  }
+
+  Widget ratingWidget({int? totalReviews, String? rating}) {
+    return Row(
+      children: [
+        const Icon(
+          Icons.star_rounded,
+          size: 16,
+          color: ColorConsts.kPendingButtonColor,
+        ),
+        const SizedBox(width: 5),
+        Text(
+          '$rating ($totalReviews)',
+          style: const TextStyle(
+            fontSize: 12,
+            fontFamily: kFontFamily,
+            color: ColorConsts.kHeadingsAndLogosColor,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget reviewHeading() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        child: Text(
+          'Reviews'.toUpperCase(),
+          style: const TextStyle(
+            fontSize: 16,
+            color: ColorConsts.kBodyTextColor,
+            fontFamily: kFontFamily,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
     );
   }
 }

@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:provider/provider.dart';
@@ -15,7 +16,9 @@ import 'package:provider/provider.dart';
 class ReviewsScreen extends StatefulWidget {
   //optional user id to get reviews for a specific user
   final String? userId;
-  const ReviewsScreen({super.key, this.userId});
+  int? totalReviews = 0;
+  double? rating = 0.0;
+  ReviewsScreen({super.key, this.userId, this.rating, this.totalReviews});
 
   @override
   State<ReviewsScreen> createState() => _ReviewsScreenState();
@@ -24,21 +27,9 @@ class ReviewsScreen extends StatefulWidget {
 class _ReviewsScreenState extends State<ReviewsScreen> {
   List<Review> reviews = [];
 
-  int count = 0;
-  double avrage = 0.0;
   bool loading = true;
   @override
   void initState() {
-    super.initState();
-    Provider.of<ReviewsProvider>(context, listen: false)
-        .fetchReviewsCountandAvrage(int.parse(widget.userId!))
-        .then((value) {
-      setState(() {
-        avrage = value[0];
-        count = value[1];
-        loading = false;
-      });
-    });
     Provider.of<ReviewsProvider>(context, listen: false)
         .fetchAllReviewsByUserId(int.parse(widget.userId!))
         .then((value) {
@@ -47,6 +38,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
         loading = false;
       });
     });
+    super.initState();
   }
 
   @override
@@ -103,7 +95,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18),
               child: RatingBar(
-                initialRating: avrage,
+                initialRating: widget.rating!,
                 minRating: 1,
                 direction: Axis.horizontal,
                 allowHalfRating: true,
@@ -126,7 +118,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
               padding: const EdgeInsets.symmetric(
                 horizontal: 18,
               ),
-              child: Text("$count Reviews".toUpperCase(),
+              child: Text("${widget.totalReviews} Reviews".toUpperCase(),
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
