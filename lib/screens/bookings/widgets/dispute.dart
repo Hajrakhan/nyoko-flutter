@@ -31,7 +31,8 @@ class _DisputeState extends State<Dispute> {
   Widget build(BuildContext context) {
     return Consumer<BookingP>(builder: (context, BookingP booking, child) {
       if (booking.selectedBooking!.bookingStatus!.name != 'Pending' &&
-          booking.selectedBooking!.bookingStatus!.name != 'Cancelled') {
+          booking.selectedBooking!.bookingStatus!.name != 'Cancelled' &&
+          booking.selectedBooking!.bookingStatus!.name != 'Withdrawn') {
         return Container(
           padding: const EdgeInsets.all(5),
           child: booking.selectedBooking!.dispute == true
