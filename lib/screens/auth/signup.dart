@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +17,8 @@ import 'package:nyoko/screens/auth/widgets/heading.dart';
 import 'package:nyoko/screens/auth/widgets/input_feild.dart';
 import 'package:nyoko/screens/auth/widgets/link.dart';
 import 'package:nyoko/screens/auth/widgets/text.dart';
+import 'package:nyoko/screens/common/aboutus.screen.dart';
+import 'package:nyoko/screens/common/privacypolicy.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -44,6 +47,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool emailavailable = true;
   String? error;
   bool? isError;
+
   //username availability
   Future<int> usernameAvailability() async {
     final username = usernameController.text;
@@ -71,6 +75,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   @override
   Widget build(BuildContext context) {
+    TextStyle defaultStyle = TextStyle(
+      color: ColorConsts.kTextColor,
+      fontSize: 12.0,
+    );
+    TextStyle linkStyle = TextStyle(color: Colors.blue);
+
     return Scaffold(
       extendBodyBehindAppBar: true,
       extendBody: true,
@@ -204,28 +214,36 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                   ),
                   const SizedBox(
-                    height: 20,
+                    height: 40,
                   ),
-                  Row(
-                    children: [
-                      checkboxCustom(
-                        text: 'Accept ',
-                        value: privacy,
-                        onChanged: (value) {
-                          setState(() {
-                            privacy = value!;
-                          });
-                        },
-                      ),
-                      linkCustom(
-                        title: 'Privacy Policy',
-                        fontSize: 12,
-                        onTap: () {
-                          launchUrl(
-                              Uri.parse("https://nyoko.com/privacy-policy"));
-                        },
-                      ),
-                    ],
+                  RichText(
+                    text: TextSpan(
+                      style: defaultStyle,
+                      children: <TextSpan>[
+                        const TextSpan(
+                            text: 'By clicking Sign Up, you agree to our '),
+                        TextSpan(
+                            text: 'Terms and Conditions',
+                            style: linkStyle,
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                GoRouter.of(context)
+                                    .push('/${TermsAndConditions.routename}');
+                              }),
+                        const TextSpan(text: ' and that you have read our '),
+                        TextSpan(
+                            text: 'Privacy Policy',
+                            style: linkStyle,
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                GoRouter.of(context)
+                                    .push('/${PrivacyPolicy.routename}');
+                              }),
+                        const TextSpan(
+                            text:
+                                'You may receive email notification from us and opt out at anytime')
+                      ],
+                    ),
                   ),
                   const SizedBox(
                     height: 20,
