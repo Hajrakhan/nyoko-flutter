@@ -9,10 +9,11 @@ import 'package:nyoko/screens/reviews/review.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 
 class ReviewSectionWidget extends StatefulWidget {
-  ReviewSectionWidget(
-      {super.key, this.photographerProfile, this.isPhotographer});
+  ReviewSectionWidget({
+    super.key,
+    this.photographerProfile,
+  });
   PhotographerFullProfile? photographerProfile;
-  bool? isPhotographer;
 
   @override
   State<ReviewSectionWidget> createState() => _ReviewSectionWidgetState();
@@ -24,6 +25,7 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        reviewHeading(),
         ratingWidget(
           rating: selectedIndex == 0
               ? widget.photographerProfile!.totalRating.toString()
@@ -217,6 +219,23 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
               ]),
         ),
       ],
+    );
+  }
+
+  Widget reviewHeading() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        child: Text(
+          'Reviews'.toUpperCase(),
+          style: const TextStyle(
+            fontSize: 16,
+            color: ColorConsts.kBodyTextColor,
+            fontFamily: kFontFamily,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
     );
   }
 }

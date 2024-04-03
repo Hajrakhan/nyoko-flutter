@@ -21,6 +21,7 @@ import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/profile/profile.dart';
+import 'package:nyoko/screens/profile/widgets/reviewSection.dart';
 import 'package:nyoko/screens/reviews/review.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:provider/provider.dart';
@@ -152,13 +153,14 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                     ),
                                   ),
                                 ),
-                          const SizedBox(height: 20),
                         ],
                       ),
                     Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: AlignmentConstants.horizontalPadding),
-                        child: getReviews(snapshot.data!)),
+                        child: ReviewSectionWidget(
+                          photographerProfile: snapshot.data,
+                        )),
                     const SizedBox(height: 20),
                   ],
                 ),

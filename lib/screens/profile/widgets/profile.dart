@@ -215,10 +215,9 @@ class _ProfileShowState extends State<ProfileShow> {
                                                 fontSize: 12)),
                                       ],
                                     ),
-                              reviewHeading(),
                               ReviewSectionWidget(
-                                  photographerProfile: snapshot.data!,
-                                  isPhotographer: true),
+                                photographerProfile: snapshot.data!,
+                              ),
                               const SizedBox(
                                 height: 20,
                               )
@@ -287,10 +286,9 @@ class _ProfileShowState extends State<ProfileShow> {
                         height: 20,
                       ),
                       about(profile!.about),
-                      reviewHeading(),
                       ReviewSectionWidget(
-                          photographerProfile: snapshot.data!,
-                          isPhotographer: false),
+                        photographerProfile: snapshot.data!,
+                      ),
                       const SizedBox(
                         height: 20,
                       ),
@@ -408,23 +406,6 @@ class _ProfileShowState extends State<ProfileShow> {
           ),
         ),
       ],
-    );
-  }
-
-  Widget reviewHeading() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        child: Text(
-          'Reviews'.toUpperCase(),
-          style: const TextStyle(
-            fontSize: 16,
-            color: ColorConsts.kBodyTextColor,
-            fontFamily: kFontFamily,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
     );
   }
 }
