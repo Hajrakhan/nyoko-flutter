@@ -66,12 +66,11 @@
     		<key>NSAllowsArbitraryLoadsInWebContent</key>
     		<true/>
 		</dict>
-	<key>NSLocationUsageDescription</key>
-	<string>Nyoko requires location permission to continue </string>
+
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Nyoko will use your location in background</string>
+	<string>We'd like to request access to your location to enhance your booking experience. Your location helps us find nearby photographers available for your photoshoot.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Nyoko is going to use your location for this action</string>
+	<string>To ensure a smooth and convenient photoshoot experience, we kindly request access to your location. Providing your location allows photographers to easily reach your chosen destination and capture beautiful moments. </string>
 
 </dict>
 </plist>
