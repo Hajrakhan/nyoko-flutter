@@ -165,11 +165,10 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                                             .totalReviewsAsUser,
                                         userId: widget.photographerProfile!.id!
                                             .toString(),
-                                        rating: widget.photographerProfile!
-                                            .totalRatingAsUser,
+                                        rating: widget
+                                            .photographerProfile!.totalRating,
                                         totalReviews: widget
-                                            .photographerProfile!
-                                            .totalReviewsAsUser,
+                                            .photographerProfile!.totalReviews,
                                         selectedTab: 1,
                                       ),
                                     ),
