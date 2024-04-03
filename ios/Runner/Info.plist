@@ -66,5 +66,12 @@
     		<key>NSAllowsArbitraryLoadsInWebContent</key>
     		<true/>
 		</dict>
+	<key>NSLocationUsageDescription</key>
+	<string>Nyoko requires location permission to continue </string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Nyoko will use your location in background</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Nyoko is going to use your location for this action</string>
+
 </dict>
 </plist>

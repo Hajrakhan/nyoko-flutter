@@ -60,7 +60,7 @@ class ReviewsProvider with ChangeNotifier {
   }
 
 //get all user reviews
-  Future<List<Review>> fetchAllReviewsByUserId(int id) async {
+  Future<ReviewByUserId?> fetchAllReviewsByUserId(int id) async {
     loading = true;
 
     List<Review>? reviews = [];
@@ -68,10 +68,8 @@ class ReviewsProvider with ChangeNotifier {
         .then((value) => {
               {_reviewsByUserId = value, loading = false}
             });
-    reviews = _reviewsByUserId!.photographer!;
-    reviews = reviews + _reviewsByUserId!.user!;
     notifyListeners();
-    return reviews;
+    return _reviewsByUserId;
   }
 
   // send review

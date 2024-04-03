@@ -36,6 +36,7 @@ class ReviewsScreen extends StatefulWidget {
 }
 
 class _ReviewsScreenState extends State<ReviewsScreen> {
+  ReviewByUserId? allReviews;
   List<Review> reviews = [];
 
   bool loading = true;
@@ -45,8 +46,13 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
         .fetchAllReviewsByUserId(int.parse(widget.userId!))
         .then((value) {
       setState(() {
-        reviews = value;
+        allReviews = value;
         loading = false;
+        if (widget.selectedTab == 0) {
+          reviews = allReviews!.photographer!;
+        } else {
+          reviews = allReviews!.user!;
+        }
       });
     });
     super.initState();
@@ -63,6 +69,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
       {"star": "1", "percentage": "0"},
     ];
 
+    print(reviews);
     for (var i = 0; i < reviews.length; i++) {
       var star = reviews[i].rating.toString();
       var found = false;
@@ -148,6 +155,11 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                           onChange: (index) {
                             setState(() {
                               widget.selectedTab = index;
+                              if (widget.selectedTab == 0) {
+                                reviews = allReviews!.photographer!;
+                              } else {
+                                reviews = allReviews!.user!;
+                              }
                             });
                           },
                           initialIndex: widget.selectedTab!,
