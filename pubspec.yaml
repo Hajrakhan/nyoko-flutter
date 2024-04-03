@@ -35,11 +35,6 @@ dependencies:
   carousel_slider: ^4.2.1
   url_launcher: ^6.1.7
   flutter_spinkit: ^5.1.0
-  google_maps_flutter: ^2.2.3
-  geolocator: ^10.1.0
-  google_places_flutter: ^2.0.6
-  location: ^5.0.3
-  flutter_google_places_sdk: ^0.3.6
   badges: ^3.0.2
   dio: ^4.0.6
   path_provider: ^2.1.1
@@ -51,9 +46,6 @@ dependencies:
   flutter_typeahead: ^4.3.7
   time_range: ^1.1.0
   time_range_picker: ^2.2.0
-  flutter_map: ^5.0.0
-  flutter_polyline_points: ^2.0.0
-  geocoding: ^2.1.1
   google_fonts: ^6.1.0
   zooper_flutter_encoding_utf16: ^0.0.1
   flutter_markdown: ^0.6.14
@@ -75,6 +67,10 @@ dependencies:
   device_calendar: ^4.3.2
   phone_state: ^1.0.3
   infinite_scroll_pagination: ^4.0.0
+  geocoding: ^2.1.1
+  google_maps_flutter: ^2.2.3
+  google_places_flutter: ^2.0.6
+  flutter_google_places_sdk: ^0.3.6
 
 dev_dependencies:
   flutter_test:

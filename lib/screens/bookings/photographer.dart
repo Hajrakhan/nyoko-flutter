@@ -105,11 +105,14 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: AlignmentConstants.horizontalPadding),
                         child: header(snapshot)),
-                    const SizedBox(height: 20),
-                    Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: AlignmentConstants.horizontalPadding),
-                        child: about(snapshot)),
+                    snapshot.data!.about == null
+                        ? SizedBox()
+                        : Padding(
+                            padding: const EdgeInsets.only(
+                                left: AlignmentConstants.horizontalPadding,
+                                right: AlignmentConstants.horizontalPadding,
+                                top: 20),
+                            child: about(snapshot)),
                     const SizedBox(height: 20),
                     if (snapshot.data!.dataVerified == true)
                       Column(
@@ -281,7 +284,9 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                 height: 100,
                 width: 100,
                 child: CachedNetworkImage(
-                  imageUrl: '${snapshot.data?.profilePhoto}',
+                  imageUrl: snapshot.data?.profilePhoto == null
+                      ? 'https://via.placeholder.com/150'
+                      : '${snapshot.data?.profilePhoto}',
                   imageBuilder: (context, imageProvider) => Container(
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
@@ -321,28 +326,33 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     letterSpacing: 1.2,
                   ),
                 ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.location_on_outlined,
-                      size: 16,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    ),
-                    const SizedBox(width: 5),
-                    Flexible(
-                      child: Text(
-                        '${snapshot.data?.homeLocation}',
-                        maxLines: 2,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w600,
+                snapshot.data?.homeLocation == "" ||
+                        snapshot.data?.homeLocation == null
+                    ? SizedBox()
+                    : Padding(
+                        padding: const EdgeInsets.only(top: 10.0),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.location_on_outlined,
+                              size: 16,
+                              color: ColorConsts.kHeadingsAndLogosColor,
+                            ),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                '${snapshot.data?.homeLocation}',
+                                maxLines: 2,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ),
-                  ],
-                ),
                 const SizedBox(height: 8),
                 Row(
                   children: [

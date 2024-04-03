@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-// import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -12,7 +11,6 @@ import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/bookings/map.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
-import 'package:nyoko/screens/photoshoots.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
@@ -889,7 +887,8 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                     'Your request will be automatically rejected if there is no response from the photographer within 24 hours.',
                                 button: 'Go To Photoshoots',
                                 onPressed: () {
-                                  context.pushReplacement('/bottombarnew/1');
+                                  GoRouter.of(context)
+                                      .pushReplacement('/bottombarnew/1');
                                 }));
                       }));
                       // ignore: use_build_context_synchronously

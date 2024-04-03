@@ -269,7 +269,7 @@ class _ProfileShowState extends State<ProfileShow> {
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 EasyLoading.show(status: 'Loading');
-                return SizedBox();
+                return const SizedBox();
               } else if (snapshot.hasData) {
                 EasyLoading.dismiss();
                 return Column(
@@ -376,31 +376,37 @@ class _ProfileShowState extends State<ProfileShow> {
                   letterSpacing: 1.2,
                 ),
               ),
-              const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  const Icon(
-                    Icons.location_on_outlined,
-                    size: 16,
-                    color: ColorConsts.kHeadingsAndLogosColor,
-                  ),
-                  const SizedBox(width: 5),
-                  SizedBox(
-                    width: 180,
-                    child: Text(
-                      location!,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w600,
+              location == ""
+                  ? SizedBox()
+                  : Padding(
+                      padding: const EdgeInsets.only(top: 10.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const Icon(
+                            Icons.location_on_outlined,
+                            size: 16,
+                            color: ColorConsts.kHeadingsAndLogosColor,
+                          ),
+                          const SizedBox(width: 5),
+                          SizedBox(
+                            width: 180,
+                            child: Text(
+                              location!,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                ],
+              SizedBox(
+                height: 10,
               ),
-              const SizedBox(height: 10),
               ratingWidget(rating: rating, totalReviews: totalReviews)
             ],
           ),

@@ -222,8 +222,8 @@ class PhotographerFullProfile {
           ? []
           : List<PortfolioImage>.from(
               json["portfolio_images"]!.map((x) => PortfolioImage.fromMap(x))),
-      totalReviewsAsUser: json["total_reviews_as_user"],
-      totalRatingAsUser: json["total_rating_as_user"]?.toDouble(),
+      totalReviewsAsUser: json["total_reviews_as_user"] ?? 0,
+      totalRatingAsUser: json["total_rating_as_user"]?.toDouble() ?? 0.0,
       reviewsAsUser: json["reviews_as_user"] == null
           ? []
           : List<Review>.from(
