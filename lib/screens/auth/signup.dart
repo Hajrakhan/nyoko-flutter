@@ -254,14 +254,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         if (!_formKey.currentState!.validate()) {
                           return;
                         }
-                        if (!privacy) {
-                          setState(() {
-                            isError = true;
-                            error = 'Please accept the privacy policy';
-                          });
 
-                          return;
-                        }
                         EasyLoading.show(status: 'Creating account...');
                         emailAvailability().then((value) {
                           EasyLoading.dismiss();
