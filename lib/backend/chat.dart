@@ -16,8 +16,15 @@ class ChatController {
             isauthenticated: true);
       }
       if (response.statusCode == 200) {
-        final data = chatMessageModelFromJson(response.body);
-        return data;
+        // final data = chatMessageModelFromJson(response.body);
+        // return data;
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        List<ChatModel> chats = [];
+        for (var i = 0; i < data.length; i++) {
+          ChatModel chat = ChatModel.fromJson(data[i]);
+          chats.add(chat);
+        }
+        return chats;
       } else {
         throw Exception('Failed to load chats');
       }

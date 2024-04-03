@@ -16,6 +16,7 @@ import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
+import 'package:nyoko/screens/profile/widgets/reviewSection.dart';
 import 'package:nyoko/screens/reviews/review.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:provider/provider.dart';
@@ -34,6 +35,7 @@ class ProfileShow extends StatefulWidget {
 
 class _ProfileShowState extends State<ProfileShow> {
   int _currentPage = 0;
+  int selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
@@ -214,13 +216,9 @@ class _ProfileShowState extends State<ProfileShow> {
                                       ],
                                     ),
                               reviewHeading(),
-                              ratingWidget(
-                                  rating: snapshot.data!.totalRating.toString(),
-                                  totalReviews: snapshot.data!.totalReviews),
-                              const SizedBox(
-                                height: 20,
-                              ),
-                              reviewSection(snapshot.data!, true),
+                              ReviewSectionWidget(
+                                  photographerProfile: snapshot.data!,
+                                  isPhotographer: true),
                               const SizedBox(
                                 height: 20,
                               )
@@ -290,13 +288,9 @@ class _ProfileShowState extends State<ProfileShow> {
                       ),
                       about(profile!.about),
                       reviewHeading(),
-                      ratingWidget(
-                          rating: snapshot.data!.totalRatingAsUser.toString(),
-                          totalReviews: snapshot.data!.totalReviewsAsUser),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      reviewSection(snapshot.data!, false),
+                      ReviewSectionWidget(
+                          photographerProfile: snapshot.data!,
+                          isPhotographer: false),
                       const SizedBox(
                         height: 20,
                       ),
@@ -308,168 +302,6 @@ class _ProfileShowState extends State<ProfileShow> {
               }
             }),
       ],
-    );
-  }
-
-  Widget reviewSection(
-      PhotographerFullProfile photographerProfile, bool isPhotographer) {
-    return Container(
-      height: 470,
-      child: ContainedTabBarView(
-          tabs: [
-            SizedBox(
-              width: MediaQuery.of(context).size.width * 0.42,
-              child: const Tab(
-                text: 'As a photographer',
-              ),
-            ),
-            SizedBox(
-              width: MediaQuery.of(context).size.width * 0.46,
-              child: const Tab(
-                text: 'As a user',
-              ),
-            ),
-          ],
-          tabBarProperties: tabBarProperties,
-          views: [
-            photographerProfile.reviews!.isNotEmpty
-                ? ListView.builder(
-                    shrinkWrap: true,
-                    scrollDirection: Axis.vertical,
-                    itemCount: photographerProfile.reviews!.length > 3
-                        ? (3 + 1)
-                        : photographerProfile.reviews!.length,
-                    itemBuilder: (context, i) {
-                      if (photographerProfile.reviews!.length > 3 && i == 3) {
-                        return Padding(
-                          padding: const EdgeInsets.only(top: 10),
-                          child: GestureDetector(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => ReviewsScreen(
-                                      rating: isPhotographer
-                                          ? photographerProfile.totalRating
-                                          : photographerProfile
-                                              .totalRatingAsUser,
-                                      totalReviews: isPhotographer
-                                          ? photographerProfile.totalReviews
-                                          : photographerProfile
-                                              .totalReviewsAsUser,
-                                      userId:
-                                          photographerProfile!.id!.toString()),
-                                ),
-                              );
-                            },
-                            child: Container(
-                              width: double.infinity,
-                              height: 50,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(7),
-                                border: Border.all(
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                  width: 1,
-                                ),
-                              ),
-                              child: const Center(
-                                child: Text(
-                                  'Show all reviews',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: ColorConsts.kTextColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      } else {
-                        return reviewCard(photographerProfile.reviews![i]);
-                      }
-                    })
-                : const Center(
-                    child: Text(
-                      "You don't have any reviews at the moment",
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: ColorConsts.kBodyTextColor,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ),
-            photographerProfile.reviewsAsUser!.isNotEmpty
-                ? ListView.builder(
-                    itemCount: photographerProfile.reviewsAsUser!.length > 3
-                        ? (3 + 1)
-                        : photographerProfile.reviewsAsUser!.length,
-                    itemBuilder: (context, i) {
-                      if (photographerProfile.reviewsAsUser!.length > 3 &&
-                          i == 3) {
-                        return Padding(
-                          padding: const EdgeInsets.only(top: 10),
-                          child: GestureDetector(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => ReviewsScreen(
-                                    userId: photographerProfile!.id!.toString(),
-                                    rating: isPhotographer
-                                        ? photographerProfile.totalRating
-                                        : photographerProfile.totalRatingAsUser,
-                                    totalReviews: isPhotographer
-                                        ? photographerProfile.totalReviews
-                                        : photographerProfile
-                                            .totalReviewsAsUser,
-                                  ),
-                                ),
-                              );
-                            },
-                            child: Container(
-                              width: double.infinity,
-                              height: 50,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(7),
-                                border: Border.all(
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                  width: 1,
-                                ),
-                              ),
-                              child: const Center(
-                                child: Text(
-                                  'Show all reviews',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: ColorConsts.kTextColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      } else {
-                        return reviewCard(
-                            photographerProfile.reviewsAsUser![i]);
-                      }
-                    })
-                : const Center(
-                    child: Text(
-                      "You don't have any reviews at the moment",
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: ColorConsts.kBodyTextColor,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  )
-          ]),
     );
   }
 
@@ -579,28 +411,6 @@ class _ProfileShowState extends State<ProfileShow> {
     );
   }
 
-  Widget ratingWidget({int? totalReviews, String? rating}) {
-    return Row(
-      children: [
-        const Icon(
-          Icons.star_rounded,
-          size: 16,
-          color: ColorConsts.kPendingButtonColor,
-        ),
-        const SizedBox(width: 5),
-        Text(
-          '$rating ($totalReviews)',
-          style: const TextStyle(
-            fontSize: 12,
-            fontFamily: kFontFamily,
-            color: ColorConsts.kHeadingsAndLogosColor,
-            fontWeight: FontWeight.w400,
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget reviewHeading() {
     return Center(
       child: Padding(
@@ -617,4 +427,26 @@ class _ProfileShowState extends State<ProfileShow> {
       ),
     );
   }
+}
+
+Widget ratingWidget({int? totalReviews, String? rating}) {
+  return Row(
+    children: [
+      const Icon(
+        Icons.star_rounded,
+        size: 16,
+        color: ColorConsts.kPendingButtonColor,
+      ),
+      const SizedBox(width: 5),
+      Text(
+        '$rating ($totalReviews)',
+        style: const TextStyle(
+          fontSize: 12,
+          fontFamily: kFontFamily,
+          color: ColorConsts.kHeadingsAndLogosColor,
+          fontWeight: FontWeight.w400,
+        ),
+      ),
+    ],
+  );
 }

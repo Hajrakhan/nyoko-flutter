@@ -10,6 +10,7 @@ import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
+import 'package:nyoko/screens/profile/widgets/profile.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:provider/provider.dart';
 
@@ -17,8 +18,18 @@ class ReviewsScreen extends StatefulWidget {
   //optional user id to get reviews for a specific user
   final String? userId;
   int? totalReviews = 0;
+  int? totalReviewsAsUser;
+  double? ratingAsUser;
   double? rating = 0.0;
-  ReviewsScreen({super.key, this.userId, this.rating, this.totalReviews});
+  int? selectedTab;
+  ReviewsScreen(
+      {super.key,
+      this.totalReviewsAsUser,
+      this.ratingAsUser,
+      this.userId,
+      this.rating,
+      this.totalReviews,
+      this.selectedTab});
 
   @override
   State<ReviewsScreen> createState() => _ReviewsScreenState();
@@ -73,6 +84,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
           .where((element) => element["star"] == star)
           .first["percentage"] = starReviewsPercentage.toStringAsFixed(0);
     }
+    print(widget.rating);
     return Scaffold(
       appBar: AppBar(),
       body: Container(
@@ -95,7 +107,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18),
               child: RatingBar(
-                initialRating: widget.rating!,
+                initialRating: widget.selectedTab == 0
+                    ? widget.rating!
+                    : widget.ratingAsUser!,
                 minRating: 1,
                 direction: Axis.horizontal,
                 allowHalfRating: true,
@@ -114,17 +128,13 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
               ),
             ),
             ratingDivision(reviewsPercentage),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 18,
-              ),
-              child: Text("${widget.totalReviews} Reviews".toUpperCase(),
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: ColorConsts.kBodyTextColor,
-                  )),
-            ),
+            ratingWidget(
+                totalReviews: widget.selectedTab == 0
+                    ? widget.totalReviews
+                    : widget.totalReviewsAsUser,
+                rating: widget.selectedTab == 0
+                    ? widget.rating.toString()
+                    : widget.ratingAsUser.toString()),
             const SizedBox(
               height: 20,
             ),
@@ -135,6 +145,12 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                   : Expanded(
                       flex: 9,
                       child: ContainedTabBarView(
+                          onChange: (index) {
+                            setState(() {
+                              widget.selectedTab = index;
+                            });
+                          },
+                          initialIndex: widget.selectedTab!,
                           tabs: [
                             SizedBox(
                               width: MediaQuery.of(context).size.width * 0.42,
