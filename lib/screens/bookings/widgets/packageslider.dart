@@ -37,17 +37,16 @@ Widget packagesSlider(BuildContext context, List<BookingItem> bookingItem) {
             onPressed: () => {
               //show bottom sheet for package details
               showModalBottomSheet(
+                isScrollControlled: true,
+                context: context,
                 backgroundColor: ColorConsts.kCardsColor,
-                elevation: 50,
+                constraints: BoxConstraints(),
                 shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(20),
-                    topRight: Radius.circular(20),
+                  // <-- SEE HERE
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(20),
                   ),
                 ),
-                isScrollControlled: true,
-                useSafeArea: true,
-                context: context,
                 builder: (context) => PackageDetails(bookingItem: i),
               )
             },

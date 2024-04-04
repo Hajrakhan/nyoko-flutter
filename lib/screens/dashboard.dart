@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/Shimmer/booking_card.dart';
 import 'package:nyoko/Utils/common_functions.dart';
@@ -285,32 +287,32 @@ class _DashboardScreenState extends State<DashboardScreen> {
             children: [
               Expanded(
                 flex: 20,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: ColorConsts.kCardsColor,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(7),
-                    ),
-                    border: Border.all(
-                      color: ColorConsts.kCardsColor,
-                      width: 0,
-                    ),
-                  ),
-                  child: GestureDetector(
-                    onTap: () async {
-                      if (profileP.checklist!.profileCompletionPercentage ==
-                          100) {
-                        await GoRouter.of(context)
-                            .push('/${ProfileScreen.routeName}');
-                      } else {
-                        await GoRouter.of(context)
-                            .push('/${ChecklistScreen.routeName}');
+                child: GestureDetector(
+                  onTap: () async {
+                    if (profileP.checklist!.profileCompletionPercentage ==
+                        100) {
+                      await GoRouter.of(context)
+                          .push('/${ProfileScreen.routeName}');
+                    } else {
+                      await GoRouter.of(context)
+                          .push('/${ChecklistScreen.routeName}');
 
-                        setState(() {});
-                        await Provider.of<ProfileP>(context, listen: false)
-                            .getChecklist();
-                      }
-                    },
+                      setState(() {});
+                      await Provider.of<ProfileP>(context, listen: false)
+                          .getChecklist();
+                    }
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: ColorConsts.kCardsColor,
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(7),
+                      ),
+                      border: Border.all(
+                        color: ColorConsts.kCardsColor,
+                        width: 0,
+                      ),
+                    ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -361,22 +363,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               Expanded(
                 flex: 20,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: ColorConsts.kCardsColor,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(6),
-                    ),
-                    border: Border.all(
+                child: GestureDetector(
+                  onTap: () {
+                    GoRouter.of(context)
+                        .push('/${LeaderBoardScreen.routeName}');
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
                       color: ColorConsts.kCardsColor,
-                      width: 0,
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(6),
+                      ),
+                      border: Border.all(
+                        color: ColorConsts.kCardsColor,
+                        width: 0,
+                      ),
                     ),
-                  ),
-                  child: GestureDetector(
-                    onTap: () {
-                      GoRouter.of(context)
-                          .push('/${LeaderBoardScreen.routeName}');
-                    },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -416,29 +418,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               Expanded(
                 flex: 20,
-                child: Container(
-                    decoration: BoxDecoration(
-                      color: ColorConsts.kCardsColor,
-                      borderRadius: const BorderRadius.all(
-                        Radius.circular(6),
-                      ),
-                      border: Border.all(
+                child: GestureDetector(
+                  onTap: () async {
+                    await GoRouter.of(context)
+                        .push('/${PackagesScreen.routeName}');
+                    setState(() {});
+                    Provider.of<PackageProvider>(context, listen: false)
+                        .getPackages();
+                    Provider.of<LeaderboardProvider>(context, listen: false)
+                        .getLeaderboard();
+                    Provider.of<ProfileP>(context, listen: false)
+                        .getChecklist();
+                  },
+                  child: Container(
+                      decoration: BoxDecoration(
                         color: ColorConsts.kCardsColor,
-                        width: 0,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(6),
+                        ),
+                        border: Border.all(
+                          color: ColorConsts.kCardsColor,
+                          width: 0,
+                        ),
                       ),
-                    ),
-                    child: GestureDetector(
-                      onTap: () async {
-                        await GoRouter.of(context)
-                            .push('/${PackagesScreen.routeName}');
-                        setState(() {});
-                        Provider.of<PackageProvider>(context, listen: false)
-                            .getPackages();
-                        Provider.of<LeaderboardProvider>(context, listen: false)
-                            .getLeaderboard();
-                        Provider.of<ProfileP>(context, listen: false)
-                            .getChecklist();
-                      },
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -466,9 +468,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             height: 20,
                           ),
                         ],
-                      ),
-                    )),
-              ),
+                      )),
+                ),
+              )
             ],
           ),
         );

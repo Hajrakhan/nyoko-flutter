@@ -360,12 +360,12 @@ class _EditProfileState extends State<EditProfile> {
                                                       'Profile Updated Successfully';
                                                 })
                                               }
-                                            else
+                                            else if (value == 500)
                                               {
                                                 setState(() {
                                                   isError = true;
                                                   error =
-                                                      "something went wrong";
+                                                      "Age must be greater than 18";
                                                 })
                                               }
                                           });
