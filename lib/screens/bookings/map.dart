@@ -51,9 +51,6 @@ class _MapScreenState extends State<MapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    //if i have location permission
-    //then show my location
-    //else show the default location
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
@@ -85,7 +82,7 @@ class _MapScreenState extends State<MapScreen> {
                             zoom: 15,
                           ),
                           mapToolbarEnabled: false,
-                          myLocationEnabled: true,
+                          myLocationEnabled: false,
                           myLocationButtonEnabled: false,
                           buildingsEnabled: false,
                           scrollGesturesEnabled: true,

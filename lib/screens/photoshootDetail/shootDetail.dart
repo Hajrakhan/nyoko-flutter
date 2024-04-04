@@ -12,9 +12,7 @@ import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photovault.dart';
@@ -22,8 +20,6 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
-import 'package:nyoko/screens/photoshootDetail/shootDetailPhotographer.dart';
-import 'package:nyoko/screens/photoshootDetail/shootDetailUser.dart';
 import 'package:nyoko/screens/photovault/upload2.dart';
 import 'package:nyoko/screens/photovault/viewPhotos.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
@@ -158,13 +154,16 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                   //location text
                   InkWell(
                     onTap: () {
-                      Navigator.of(context).push(MaterialPageRoute(
-                          builder: (context) => MapViewScreen(
-                                myLocation: LatLng(
-                                    double.parse(booking.selectedBooking!.lat!),
-                                    double.parse(
-                                        booking.selectedBooking!.lng!)),
-                              )));
+                      if (booking.selectedBooking!.lat != "") {
+                        Navigator.of(context).push(MaterialPageRoute(
+                            builder: (context) => MapViewScreen(
+                                  myLocation: LatLng(
+                                      double.parse(
+                                          booking.selectedBooking!.lat!),
+                                      double.parse(
+                                          booking.selectedBooking!.lng!)),
+                                )));
+                      }
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.start,

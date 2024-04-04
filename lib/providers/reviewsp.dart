@@ -1,9 +1,15 @@
 import 'package:flutter/foundation.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/raiting.dart';
+import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/providers/search.dart';
+import 'package:provider/provider.dart';
 
 class ReviewsProvider with ChangeNotifier {
   final List<Review> _reviews = [];
+  List averageAndCount = [];
   ReviewByUserId? _reviewsByUserId;
   bool? loading;
   List<Review> get reviews {
@@ -35,28 +41,14 @@ class ReviewsProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<List> fetchReviewsCountandAvrage(int? id, bool? isPhotographer) async {
-    double avrage = 0.0;
-    int count = 0;
-    await BookingReviwsData.getPhotogrpaherUserReviewsByUserId(id!)
-        .then((value) => {
-              if (isPhotographer == true)
-                {reviews = value.photographer!}
-              else
-                {reviews = value.user!},
-              if (reviews.isNotEmpty)
-                {
-                  for (var i = 0; i < reviews.length; i++)
-                    {
-                      avrage += double.parse(reviews[i].rating.toString()),
-                      count += 1,
-                    },
-                  avrage = avrage / count,
-                }
-            });
-    //round the avrage to 2 decimal places
-    avrage = double.parse(avrage.toStringAsFixed(2));
-    return [avrage, count];
+  Future fetchReviewsCountandAvrage() async {
+    LocalStorage storage = LocalStorage('nyoko');
+    int id = storage.getItem('id');
+    SearchData().getPhotographerProfileById(id).then((value) => {
+          averageAndCount = [value.totalRating, value.totalReviews],
+          print(averageAndCount),
+          notifyListeners()
+        });
   }
 
 //get all user reviews

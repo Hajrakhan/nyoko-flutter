@@ -57,8 +57,6 @@
 	<true/>
 	<key>FlutterDeepLinkingEnabled</key>
 	<true/>
-	<key>NSCalendarsUsageDescription</key>
-	<string>Add your photoshoot to calender </string>
 	<key>NSAppTransportSecurity</key>
 		<dict>
     		<key>NSAllowsArbitraryLoads</key>

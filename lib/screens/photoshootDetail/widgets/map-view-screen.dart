@@ -12,11 +12,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 class MapViewScreen extends StatefulWidget {
   LatLng? myLocation;
-  String? location;
-  bool? isMapDragged;
 
-  MapViewScreen({Key? key, this.myLocation, this.location, this.isMapDragged})
-      : super(key: key);
+  MapViewScreen({
+    Key? key,
+    this.myLocation,
+  }) : super(key: key);
 
   @override
   State<MapViewScreen> createState() => _MapScreenState();
@@ -25,7 +25,6 @@ class MapViewScreen extends StatefulWidget {
 class _MapScreenState extends State<MapViewScreen> {
   Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
   GoogleMapController? mapController;
-  //input field controller
   bool serviceEnabled = false;
 
   //my location
@@ -36,9 +35,7 @@ class _MapScreenState extends State<MapViewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    //if i have location permission
-    //then show my location
-    //else show the default location
+    print(widget.myLocation);
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
@@ -65,7 +62,7 @@ class _MapScreenState extends State<MapViewScreen> {
                             zoom: 15,
                           ),
                           mapToolbarEnabled: false,
-                          myLocationEnabled: true,
+                          myLocationEnabled: false,
                           myLocationButtonEnabled: false,
                           buildingsEnabled: false,
                           scrollGesturesEnabled: false,
@@ -76,9 +73,6 @@ class _MapScreenState extends State<MapViewScreen> {
                             FocusManager.instance.primaryFocus?.unfocus();
                             // Make center of the map as the picked location
                           },
-                          // onCameraMoveStarted: () {
-                          //   isMapDragged = true;
-                          // },
                           onCameraIdle: () async {
                             FocusManager.instance.primaryFocus?.unfocus();
                           },

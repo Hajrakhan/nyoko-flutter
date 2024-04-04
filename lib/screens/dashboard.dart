@@ -39,6 +39,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     Provider.of<PackageProvider>(context, listen: false).getPackages();
     Provider.of<LeaderboardProvider>(context, listen: false).getLeaderboard();
     Provider.of<ProfileP>(context, listen: false).getChecklist();
+
+    Provider.of<ReviewsProvider>(context, listen: false)
+        .fetchReviewsCountandAvrage();
+
     Provider.of<Authentication>(context, listen: false)
         .verifyToken()
         .then((value) => {
@@ -221,25 +225,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                   Consumer<ReviewsProvider>(
                       builder: (context, ReviewsProvider review, child) {
-                    return FutureBuilder(
-                        future: review.fetchReviewsCountandAvrage(
-                            Provider.of<ProfileP>(context).getMyId(), true),
-                        builder: (context, sa) {
-                          return Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text('Rating',
-                                  style: DashboardStyles.statisticBodyStyle()),
-                              sa.data == null
-                                  ? const SizedBox()
-                                  : Text(
-                                      '${sa.data![0]} (${sa.data![1] ?? 0})',
-                                      style:
-                                          DashboardStyles.statisticValueStyle(),
-                                    )
-                            ],
-                          );
-                        });
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Rating',
+                            style: DashboardStyles.statisticBodyStyle()),
+                        review.averageAndCount.isEmpty
+                            ? const SizedBox()
+                            : Text(
+                                '${review.averageAndCount[0]} (${review.averageAndCount[1] ?? 0})',
+                                style: DashboardStyles.statisticValueStyle(),
+                              )
+                      ],
+                    );
                   }),
                   const SizedBox(
                     height: 10,
