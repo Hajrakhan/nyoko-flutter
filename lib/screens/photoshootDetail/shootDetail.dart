@@ -562,7 +562,7 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
               if (snapshot.data!.isNotEmpty) {
                 return Column(
                   children: [
-                    reviewCard(snapshot.data![0]),
+                    reviewCard(snapshot.data![0], true),
                     if (snapshot.data![0].reviewReply != null)
                       Builder(
                         builder: (context) {
@@ -578,7 +578,7 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                               smallHeading(
                                 'PHOTOGRAPHER REVIEW',
                               ),
-                              reviewCard(reply),
+                              reviewCard(reply, true),
                             ],
                           );
                         },
@@ -1219,7 +1219,7 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                           height: 20,
                         ),
                         smallHeading('CLIENT REVIEW'),
-                        reviewCard(snapshot.data![0]),
+                        reviewCard(snapshot.data![0], true),
                         if (snapshot.data![0].reviewReply != null)
                           Builder(builder: (context) {
                             Review reply = snapshot.data![0];
@@ -1233,7 +1233,7 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 smallHeading('YOUR REPLY'),
-                                reviewCard(reply),
+                                reviewCard(reply, true),
                               ],
                             );
                           })

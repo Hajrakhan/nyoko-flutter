@@ -8,7 +8,7 @@ import 'package:readmore/readmore.dart';
 
 import '../../../Utils/consts/color_consts.dart';
 
-Widget reviewCard(Review review) {
+Widget reviewCard(Review review, bool asPhotographer) {
   return Container(
     padding: const EdgeInsets.symmetric(
         horizontal: AlignmentConstants.paddingInsideCards, vertical: 18),
@@ -29,7 +29,9 @@ Widget reviewCard(Review review) {
               children: [
                 CircleAvatar(
                   radius: 35,
-                  backgroundImage: NetworkImage(review.userId!.profilePhoto ??
+                  backgroundImage: NetworkImage((asPhotographer == true
+                          ? review.userId!.profilePhoto
+                          : review.photographerId!.profilePhoto) ??
                       'https://www.pngitem.com/pimgs/m/146-1468479_my-profile-icon-blank-profile-picture-circle-hd.png'),
                 ),
                 const SizedBox(
@@ -42,8 +44,10 @@ Widget reviewCard(Review review) {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Text(
-                        '${review.userId!.firstName} ${review.userId!.lastName}'
-                            .capitalize!,
+                        asPhotographer == true
+                            ? '${review.userId!.firstName} ${review.userId!.lastName}'
+                                .capitalize!
+                            : '${review.photographerId!.firstName} ${review.photographerId!.lastName}',
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

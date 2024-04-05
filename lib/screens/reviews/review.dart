@@ -184,8 +184,10 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                     itemCount: review
                                         .reviewsByUserId!.photographer!.length,
                                     itemBuilder: (context, i) {
-                                      return reviewCard(review
-                                          .reviewsByUserId!.photographer![i]);
+                                      return reviewCard(
+                                          review.reviewsByUserId!
+                                              .photographer![i],
+                                          true);
                                     })
                                 : const Center(
                                     child: Text(
@@ -204,7 +206,8 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                         review.reviewsByUserId!.user!.length,
                                     itemBuilder: (context, i) {
                                       return reviewCard(
-                                          review.reviewsByUserId!.user![i]);
+                                          review.reviewsByUserId!.user![i],
+                                          false);
                                     })
                                 : const Center(
                                     child: Text(

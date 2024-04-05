@@ -125,7 +125,7 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                             );
                           } else {
                             return reviewCard(
-                                widget.photographerProfile!.reviews![i]);
+                                widget.photographerProfile!.reviews![i], true);
                           }
                         })
                     : const Center(
@@ -202,7 +202,8 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                             );
                           } else {
                             return reviewCard(
-                                widget.photographerProfile!.reviewsAsUser![i]);
+                                widget.photographerProfile!.reviewsAsUser![i],
+                                false);
                           }
                         })
                     : const Center(

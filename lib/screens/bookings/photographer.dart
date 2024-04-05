@@ -654,7 +654,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                           ),
                         );
                       } else {
-                        return reviewCard(photographerProfile.reviews![i]);
+                        return reviewCard(
+                            photographerProfile.reviews![i], true);
                       }
                     })
                 : const Center(
@@ -722,7 +723,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                         );
                       } else {
                         return reviewCard(
-                            photographerProfile.reviewsAsUser![i]);
+                            photographerProfile.reviewsAsUser![i], false);
                       }
                     })
                 : const Center(
