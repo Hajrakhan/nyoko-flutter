@@ -36,7 +36,7 @@ class _SearcedScreenState extends State<SearcedScreen> {
   GlobalKey globalKey = GlobalKey();
   final PagingController<int, SearchedUserModel> _pagingController =
       PagingController(firstPageKey: 0);
-  static const _pageSize = 5;
+  static const _pageSize = 7;
   bool? searchIsEmpty = false;
   bool? isLoading;
   @override
