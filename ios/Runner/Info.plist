@@ -64,6 +64,8 @@
     		<key>NSAllowsArbitraryLoadsInWebContent</key>
     		<true/>
 		</dict>
+	 <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Nyoko does not need access to your current location. However, the Google Maps Flutter package requires access to display the user's location. We have disabled this feature within the app.</string>
 
 
 </dict>
