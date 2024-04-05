@@ -16,9 +16,11 @@ Widget imageSliderPP(
           decoration: BoxDecoration(
             borderRadius:
                 BorderRadius.circular(AlignmentConstants.borderRadius),
-            image: const DecorationImage(
+            image: DecorationImage(
               image: CachedNetworkImageProvider(
-                'https://via.placeholder.com/150',
+                portfolio.coverPhoto != null
+                    ? portfolio.coverPhoto!
+                    : 'https://via.placeholder.com/150',
               ),
               fit: BoxFit.cover,
             ),
