@@ -120,22 +120,22 @@ class _EditProfileState extends State<EditProfile> {
                       headingProfile(title: 'Profile Photo*', fontSize: 20),
                       TextButton(
                         onPressed: () async {
-                          bool? temp = await checkForPermissions(context);
-                          if (temp == true) {
-                            ImagePicker()
-                                .pickImage(source: ImageSource.gallery)
-                                .then((value) {
-                              if (value != null) {
-                                EasyLoading.show(status: 'Uploading');
-                                Provider.of<ProfileP>(context, listen: false)
-                                    .uploadProfileImage(value.path)
-                                    .then((value) => {
-                                          if (value == 200)
-                                            {EasyLoading.dismiss()}
-                                        });
-                              }
-                            });
-                          }
+                          // bool? temp = await checkForPermissions(context);
+                          // if (temp == true) {
+                          ImagePicker()
+                              .pickImage(source: ImageSource.gallery)
+                              .then((value) {
+                            if (value != null) {
+                              EasyLoading.show(status: 'Uploading');
+                              Provider.of<ProfileP>(context, listen: false)
+                                  .uploadProfileImage(value.path)
+                                  .then((value) => {
+                                        if (value == 200)
+                                          {EasyLoading.dismiss()}
+                                      });
+                            }
+                          });
+                          // }
                         },
                         child: const Text(
                           'Edit Photo',
