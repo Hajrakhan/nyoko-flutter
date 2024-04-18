@@ -11,6 +11,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/userP.dart';
+import 'package:nyoko/screens/profile/widgets/edit.dart';
 import 'package:nyoko/screens/profile/widgets/p_add_btn.dart';
 import 'package:nyoko/screens/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/widgets/infowidget.dart';
@@ -87,31 +88,33 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                     return PortfolioButton(
                       'Add Portfolio',
                       context,
-                      (() => {
-                            ImagePicker()
-                                .pickMultiImage(
-                                    maxHeight: 1000,
-                                    maxWidth: 1000,
-                                    imageQuality: 100)
-                                .then((value) {
-                              if (value.isNotEmpty) {
-                                EasyLoading.show(status: 'Uploading...');
-                                for (var i = 0; i < value.length; i++) {
-                                  Provider.of<Portfolio_P>(context,
-                                          listen: false)
-                                      .addPortfolioBe(value[i])
-                                      .then((value) => {
-                                            EasyLoading.dismiss(),
-                                            setState(() {
-                                              isError = false;
-                                              error =
-                                                  'Photos updated successfully';
-                                            }),
-                                          });
-                                }
+                      () async {
+                        bool? temp = await checkForPermissions(context);
+                        if (temp == true) {
+                          ImagePicker()
+                              .pickMultiImage(
+                                  maxHeight: 1000,
+                                  maxWidth: 1000,
+                                  imageQuality: 100)
+                              .then((value) {
+                            if (value.isNotEmpty) {
+                              EasyLoading.show(status: 'Uploading...');
+                              for (var i = 0; i < value.length; i++) {
+                                Provider.of<Portfolio_P>(context, listen: false)
+                                    .addPortfolioBe(value[i])
+                                    .then((value) => {
+                                          EasyLoading.dismiss(),
+                                          setState(() {
+                                            isError = false;
+                                            error =
+                                                'Photos updated successfully';
+                                          }),
+                                        });
                               }
-                            })
-                          }),
+                            }
+                          });
+                        }
+                      },
                     );
                   }
                   return GestureDetector(

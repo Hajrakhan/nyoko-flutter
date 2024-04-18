@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
+import 'package:nyoko/screens/profile/widgets/edit.dart';
 import 'package:onboarding/onboarding.dart';
 import 'package:provider/provider.dart';
 
@@ -138,17 +139,20 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   const SizedBox(height: 48),
                   buttonCustom(
                     title: nationalId == '' ? 'Add ID' : 'Next',
-                    onPressed: () {
+                    onPressed: () async {
                       if (nationalId == '') {
-                        ImagePicker()
-                            .pickImage(source: ImageSource.gallery)
-                            .then((value) {
-                          if (value != null) {
-                            setState(() {
-                              nationalId = value.path;
-                            });
-                          }
-                        });
+                        bool? temp = await checkForPermissions(context);
+                        if (temp == true) {
+                          ImagePicker()
+                              .pickImage(source: ImageSource.gallery)
+                              .then((value) {
+                            if (value != null) {
+                              setState(() {
+                                nationalId = value.path;
+                              });
+                            }
+                          });
+                        }
                       } else {
                         setState(() {
                           currentIndex = 1;
@@ -251,16 +255,19 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                             grade: 0,
                             color: ColorConsts.kBodyTextColor,
                           ),
-                          onPressed: () {
-                            ImagePicker()
-                                .pickImage(source: ImageSource.gallery)
-                                .then((value) {
-                              if (value != null) {
-                                setState(() {
-                                  portfolio = value.path;
-                                });
-                              }
-                            });
+                          onPressed: () async {
+                            bool? temp = await checkForPermissions(context);
+                            if (temp == true) {
+                              ImagePicker()
+                                  .pickImage(source: ImageSource.gallery)
+                                  .then((value) {
+                                if (value != null) {
+                                  setState(() {
+                                    portfolio = value.path;
+                                  });
+                                }
+                              });
+                            }
                           },
                         ),
                       ),
@@ -272,15 +279,18 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                         : 'Submit Application',
                     onPressed: () async {
                       if (portfolio == '') {
-                        ImagePicker()
-                            .pickImage(source: ImageSource.gallery)
-                            .then((value) {
-                          if (value != null) {
-                            setState(() {
-                              portfolio = value.path;
-                            });
-                          }
-                        });
+                        bool? temp = await checkForPermissions(context);
+                        if (temp == true) {
+                          ImagePicker()
+                              .pickImage(source: ImageSource.gallery)
+                              .then((value) {
+                            if (value != null) {
+                              setState(() {
+                                portfolio = value.path;
+                              });
+                            }
+                          });
+                        }
                       } else {
                         EasyLoading.show(status: 'Submitting');
                         int status =

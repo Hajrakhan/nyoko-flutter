@@ -14,6 +14,7 @@ import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/screens/photovault/widgets/imageShow.dart';
+import 'package:nyoko/screens/profile/widgets/edit.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
@@ -183,26 +184,31 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
 
   Widget uploadPhotosButton(uploadProvider) {
     return GestureDetector(
-      onTap: () {
+      onTap: () async {
         EasyLoading.show(status: 'Adding Files to Upload');
-        ImagePicker().pickMultiImage(imageQuality: 100).then((value) async => {
-              //check if there is a job with the booking id
-              if (uploadProvider.jobs
-                  .any((element) => element.bookingId == widget.bookingId))
-                {
-                  //add the files to the job
-                  uploadProvider.addFilesToJob(widget.bookingId, value),
-                }
-              else
-                {
-                  //create a new job
-                  uploadProvider.createJob(widget.bookingId),
-                  //add the files to the job
-                  uploadProvider.addFilesToJob(widget.bookingId, value)
-                },
+        bool? temp = await checkForPermissions(context);
+        if (temp == true) {
+          ImagePicker()
+              .pickMultiImage(imageQuality: 100)
+              .then((value) async => {
+                    //check if there is a job with the booking id
+                    if (uploadProvider.jobs.any(
+                        (element) => element.bookingId == widget.bookingId))
+                      {
+                        //add the files to the job
+                        uploadProvider.addFilesToJob(widget.bookingId, value),
+                      }
+                    else
+                      {
+                        //create a new job
+                        uploadProvider.createJob(widget.bookingId),
+                        //add the files to the job
+                        uploadProvider.addFilesToJob(widget.bookingId, value)
+                      },
 
-              await uploadProvider.uploadFiles(widget.bookingId),
-            });
+                    await uploadProvider.uploadFiles(widget.bookingId),
+                  });
+        }
         EasyLoading.dismiss();
       },
       child: SizedBox(
