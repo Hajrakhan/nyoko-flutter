@@ -429,16 +429,14 @@ class _EditProfileState extends State<EditProfile> {
 Future<bool?> checkForPermissions(context) async {
   // Check if permission to access gallery is granted
   PermissionStatus status = await Permission.photos.request();
+  print(status);
   if (status.isGranted || status.isLimited) {
     // Permission is granted, proceed with picking image
     return true;
   } else if (status.isDenied ||
       status.isPermanentlyDenied ||
       status.isRestricted) {
-    // Permission is denied, show a message to the user
-    // You might want to display a snackbar or dialog asking the user to grant permission
-
-    if (Platform.isIOS) {
+    if (!Platform.isIOS) {
       showCupertinoModalPopup<void>(
         context: context,
         builder: (BuildContext context) => CupertinoAlertDialog(
@@ -475,6 +473,46 @@ Future<bool?> checkForPermissions(context) async {
             ),
           ],
         ),
+      );
+    } else {
+      showDialog<void>(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            backgroundColor: ColorConsts.kBackgroundColor,
+            content: const Text(
+              "Nyoko doesn't have access to your photos or videos. To enable access, tap Settings and turn on Photos.",
+              style: TextStyle(
+                fontSize: 14,
+                fontFamily: kFontFamily,
+              ),
+            ),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: const Text(
+                  'Not now',
+                  style: TextStyle(
+                    color: Colors.white, // Adjust the color as needed
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: () {
+                  openAppSettings();
+                },
+                child: const Text(
+                  'Settings',
+                  style: TextStyle(
+                    color: Colors.blue,
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       );
     }
   } else {
