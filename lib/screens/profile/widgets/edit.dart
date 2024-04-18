@@ -475,45 +475,7 @@ Future<bool?> checkForPermissions(context) async {
         ),
       );
     } else {
-      showDialog<void>(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            backgroundColor: ColorConsts.kBackgroundColor,
-            content: const Text(
-              "Nyoko doesn't have access to your photos or videos. To enable access, tap Settings and turn on Photos.",
-              style: TextStyle(
-                fontSize: 14,
-                fontFamily: kFontFamily,
-              ),
-            ),
-            actions: <Widget>[
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child: const Text(
-                  'Not now',
-                  style: TextStyle(
-                    color: Colors.white, // Adjust the color as needed
-                  ),
-                ),
-              ),
-              TextButton(
-                onPressed: () {
-                  openAppSettings();
-                },
-                child: const Text(
-                  'Settings',
-                  style: TextStyle(
-                    color: Colors.blue,
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
-      );
+      return true;
     }
   } else {
     await Permission.photos.request();
