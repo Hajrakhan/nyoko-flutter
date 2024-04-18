@@ -436,7 +436,7 @@ Future<bool?> checkForPermissions(context) async {
   } else if (status.isDenied ||
       status.isPermanentlyDenied ||
       status.isRestricted) {
-    if (!Platform.isIOS) {
+    if (Platform.isIOS) {
       showCupertinoModalPopup<void>(
         context: context,
         builder: (BuildContext context) => CupertinoAlertDialog(

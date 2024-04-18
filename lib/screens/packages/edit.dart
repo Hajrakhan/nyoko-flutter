@@ -114,6 +114,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                               context,
                               () async {
                                 bool? temp = await checkForPermissions(context);
+                                print(temp);
                                 if (temp == true) {
                                   ImagePicker()
                                       .pickImage(source: ImageSource.gallery)
