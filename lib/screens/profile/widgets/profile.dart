@@ -197,8 +197,8 @@ class _ProfileShowState extends State<ProfileShow> {
                                 height: 10,
                               ),
                               snapshot.data!.bookingItems!.isNotEmpty
-                                  ? packagesSlider(
-                                      context, snapshot.data!.bookingItems!)
+                                  ? PackagesSlider(
+                                      bookingItem: snapshot.data!.bookingItems!)
                                   : const Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,

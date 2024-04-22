@@ -141,8 +141,9 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                                       horizontal:
                                           AlignmentConstants.horizontalPadding -
                                               5),
-                                  child: packagesSlider(
-                                      context, snapshot.data!.bookingItems!),
+                                  child: PackagesSlider(
+                                      bookingItem:
+                                          snapshot.data!.bookingItems!),
                                 )
                               : const Center(
                                   child: Text(

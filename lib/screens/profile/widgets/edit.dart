@@ -231,7 +231,7 @@ class _EditProfileState extends State<EditProfile> {
                               obscureText: false,
                               validator: Validators.genderValidation),
                           const SizedBox(
-                            height: 10,
+                            height: 20,
                           ),
                           //home town
                           inputFeild(
