@@ -196,8 +196,7 @@ class _MyAppState extends State<MyApp> {
                 path: HomeScreen.routeName,
                 builder: (_, __) => const HomeScreen()),
             GoRoute(
-                path: LoginScreen.routeName,
-                builder: (_, __) => const LoginScreen()),
+                path: LoginScreen.routeName, builder: (_, __) => LoginScreen()),
             GoRoute(
                 path: ViewPhotosScreen.routeName,
                 builder: (_, __) => const ViewPhotosScreen()),

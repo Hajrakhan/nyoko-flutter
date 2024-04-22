@@ -236,7 +236,11 @@ class _AvailibilityScreenState extends State<AvailibilityScreen> {
                   width: double.infinity,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
+<<<<<<< Updated upstream
                       // primary: ColorConsts.kCardsColor,
+=======
+                      backgroundColor: ColorConsts.kCardsColor,
+>>>>>>> Stashed changes
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 15),
                       shape: RoundedRectangleBorder(
