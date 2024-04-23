@@ -48,11 +48,11 @@ class _SplashScreenState extends State<SplashScreen> {
                 selectedIndex: 0,
               );
             } else {
-              return const LoginScreen();
+              return LoginScreen();
             }
           }
           if (snapshot.hasError) {
-            return const LoginScreen();
+            return LoginScreen();
           }
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Scaffold(
@@ -68,7 +68,7 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
             );
           }
-          return const LoginScreen();
+          return LoginScreen();
         });
   }
 }

@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/error_consts.dart';
+import 'package:nyoko/controller/login_controller.dart';
 import 'package:nyoko/models/login.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/auth/forget_pass.dart';
@@ -19,164 +24,114 @@ import 'package:provider/provider.dart';
 
 import '../../Utils/validators.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends StatelessWidget {
   static const routeName = 'login';
-  const LoginScreen({super.key});
 
-  @override
-  State<LoginScreen> createState() => _LoginScreenState();
-}
-
-class _LoginScreenState extends State<LoginScreen> {
-  TextEditingController emailController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
-  //form key
-  final _formKey = GlobalKey<FormState>();
-  bool showPass = false;
-  String error = '';
-
-  bool errorVisible = false;
-  @override
-  void dispose() {
-    emailController.dispose();
-    passwordController.dispose();
-    super.dispose();
-  }
+  LoginScreen({super.key});
+  LoginController controller = Get.put(LoginController());
 
   @override
   Widget build(BuildContext context) {
-    // ignore: deprecated_member_use
     return Scaffold(
       body: Center(
         child: Container(
-          // width: MediaQuery.of(context).size.width * 0.5,
-          //background image
-
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: SingleChildScrollView(
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text(
-                    'NYOKO',
-                    style: TextStyle(
-                      fontSize: 50,
-                      fontWeight: FontWeight.w700,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 50,
-                  ),
-                  errorVisible
-                      ? const InfoWidget(
-                          content: 'Invalid email or password',
-                          type: 'error',
-                        )
-                      : const SizedBox.shrink(),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      textCustom(title: 'Recieved an invite? '),
-                      linkCustom(
-                          title: 'Sign up here',
-                          onTap: () {
-                            GoRouter.of(context).push(
-                                '/${SignupInvitationCodeScreen.routeName}');
-                          },
-                          underlined: true),
-                    ],
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  inputCustom(
-                      hint: 'Email address',
-                      controller: emailController,
-                      obscureText: false,
-                      keyboardType: TextInputType.emailAddress,
-                      validator: Validators.validateEmail),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  inputCustom(
-                      hint: 'Password',
-                      controller: passwordController,
-                      obscureText: showPass ? false : true,
-                      trailingIcon: GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            showPass = !showPass;
-                          });
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 10),
-                          child: Icon(
-                            showPass ? Icons.visibility : Icons.visibility_off,
-                            color: Colors.grey,
-                            size: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: SingleChildScrollView(
+              child: Obx(() => Form(
+                    key: controller.formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(AppString.appName,
+                            style: AppStyles.appNameStyle()),
+                        const SizedBox(
+                          height: 50,
+                        ),
+                        controller.getError != ""
+                            ? InfoWidget(
+                                content: ErrorTexts.invalidEmailPassword,
+                                type: 'error',
+                              )
+                            : const SizedBox.shrink(),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Container(
+                          height: 60,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Text(AppString.recievedInvite,
+                                  style: AppStyles.smallBodySemiBold(
+                                      ColorConsts.kBodyTextColor)),
+                              GestureDetector(
+                                  onTap: () {
+                                    GoRouter.of(context).push(
+                                        '/${SignupInvitationCodeScreen.routeName}');
+                                  },
+                                  child: Text(AppString.signupHere,
+                                      style:
+                                          AppStyles.smallBodySemiBoldUnderlined(
+                                              ColorConsts
+                                                  .kHeadingsAndLogosColor))),
+                            ],
                           ),
                         ),
-                      ),
-                      keyboardType: TextInputType.visiblePassword,
-                      validator: Validators.passwordValidation),
-                  const SizedBox(
-                    height: 43,
-                  ),
-                  buttonCustom(
-                    title: 'Sign In',
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        //close the keyboard
-                        FocusScope.of(context).unfocus();
-                        EasyLoading.show(status: 'Signing in...');
-                        LoginModel loginModel = LoginModel(
-                          email: emailController.text,
-                          password: passwordController.text,
-                        );
-
-                        Provider.of<Authentication>(context, listen: false)
-                            .login(loginModel)
-                            .then((value) {
-                          if (value == 200) {
-                            EasyLoading.dismiss();
-                            GoRouter.of(context).pushReplacement('/');
-                          }
-                          if (value == 401) {
-                            EasyLoading.dismiss();
-                            setState(() {
-                              errorVisible = true;
-                            });
-                          }
-                          if (value == 500) {
-                            EasyLoading.showError('Server error');
-                          }
-                        });
-                      }
-                    },
-                  ),
-                  const SizedBox(
-                    height: 48,
-                  ),
-                  linkCustom(
-                    title: 'Forgot Password?',
-                    underlined: true,
-                    onTap: () {
-                      GoRouter.of(context)
-                          .push('/${ForgotPassScreen.routeName}');
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        inputCustom(
+                            hint: AppString.emailFeildHint,
+                            controller: controller.emailController.value,
+                            obscureText: false,
+                            keyboardType: TextInputType.emailAddress,
+                            validator: Validators.validateEmail),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        inputCustom(
+                            hint: AppString.passwordFieldHint,
+                            controller: controller.passwordController.value,
+                            obscureText:
+                                controller.showPass.value ? false : true,
+                            trailingIcon: GestureDetector(
+                              onTap: controller.showPassword,
+                              child: Padding(
+                                padding: const EdgeInsets.only(right: 10),
+                                child: Icon(
+                                  controller.showPass.value
+                                      ? Icons.visibility
+                                      : Icons.visibility_off,
+                                  color: Colors.grey,
+                                  size: 20,
+                                ),
+                              ),
+                            ),
+                            keyboardType: TextInputType.visiblePassword,
+                            validator: Validators.passwordValidation),
+                        const SizedBox(
+                          height: 43,
+                        ),
+                        buttonCustom(
+                            title: AppString.signIn,
+                            onPressed: controller.login,
+                            context: context),
+                        const SizedBox(
+                          height: 48,
+                        ),
+                        GestureDetector(
+                          onTap: controller.forgetPassword(),
+                          child: Text(
+                            AppString.forgetPassword,
+                            style: AppStyles.smallBodySemiBoldUnderlined(
+                                ColorConsts.kHeadingsAndLogosColor),
+                          ),
+                        )
+                      ],
+                    ),
+                  )),
+            )),
       ),
     );
   }

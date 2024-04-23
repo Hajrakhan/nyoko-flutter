@@ -7,7 +7,7 @@ Widget textCustom({required String title, int? maxLines, double? fontSize}) {
     title,
     maxLines: maxLines ?? 1,
     style: TextStyle(
-      fontSize: fontSize != null ? fontSize : 14,
+      fontSize: fontSize ?? 14,
       color: ColorConsts.kBodyTextColor,
       fontWeight: FontWeight.w600,
       fontFamily: kFontFamily,

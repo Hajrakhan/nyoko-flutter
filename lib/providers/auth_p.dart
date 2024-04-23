@@ -7,12 +7,6 @@ import 'package:nyoko/models/login.dart';
 import 'package:nyoko/models/signup.dart';
 
 class Authentication with ChangeNotifier {
-  Future<int> login(LoginModel login) async {
-    int status = await Auth.login(login.email, login.password);
-    await Auth.me();
-    return status;
-  }
-
   Future<Response> signUp(SignupModel signup) async {
     Response status = await Auth.signUp(signup);
     return status;

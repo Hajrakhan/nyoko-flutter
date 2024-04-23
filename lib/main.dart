@@ -174,7 +174,6 @@ class _MyAppState extends State<MyApp> {
               path: UploadManagerScreen.routeName,
               builder: (_, __) {
                 Map map = __.extra as Map;
-                print(map['bookingId']);
                 return UploadManagerScreen(
                     bookingStatus: map['bookingStatus'],
                     folderName: map['folderName'] ?? '',
@@ -458,8 +457,6 @@ class _MyAppState extends State<MyApp> {
           iOS: initializationSettingsDarwin,
         ), onDidReceiveNotificationResponse:
             (NotificationResponse notificationResponse) async {
-      print(notificationResponse);
-      print(notificationResponse);
       if (notificationResponse.payload != null) {
         String url = notificationResponse.payload!
             .replaceFirst('https://api.nyoko.com', "");
