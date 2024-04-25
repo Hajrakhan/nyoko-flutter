@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/auth/controller/invite_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';

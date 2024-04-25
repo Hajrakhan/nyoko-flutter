@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:nyoko/Utils/consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 
 class InfoWidget extends StatefulWidget {
   final String? content;
