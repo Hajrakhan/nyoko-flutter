@@ -13,7 +13,6 @@ import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class PhotoshootScreen extends StatefulWidget {
-  static const routeName = 'photoshoots';
   const PhotoshootScreen({super.key});
 
   @override

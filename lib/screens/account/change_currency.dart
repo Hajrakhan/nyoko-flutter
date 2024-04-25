@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/providers/packagesp.dart';
@@ -12,7 +13,6 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ChangeCurrency extends StatefulWidget {
-  static const routeName = 'change_currency';
   const ChangeCurrency({super.key});
 
   @override
@@ -66,7 +66,9 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: InfoWidget(
                             content: error!,
-                            type: isError == true ? 'error' : 'success',
+                            type: isError == true
+                                ? AppString.error
+                                : AppString.success,
                           ),
                         )
                       : const SizedBox.shrink(),

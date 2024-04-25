@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/routes.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/blocked.dart';
@@ -18,7 +19,6 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class AccountScreen extends StatelessWidget {
-  static const routeName = 'account';
   const AccountScreen({super.key});
 
   @override
@@ -61,7 +61,8 @@ class AccountScreen extends StatelessWidget {
                       color: ColorConsts.kBodyTextColor,
                     ),
                     onTap: () {
-                      GoRouter.of(context).push('/${RevenueScreen.routeName}');
+                      GoRouter.of(context)
+                          .push('/${AppRoutes.revenueScreenScreen}');
                     }),
               if (isPhotographer)
                 const Divider(
@@ -75,7 +76,8 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context).push('/${ChangeEmail.routeName}');
+                    GoRouter.of(context)
+                        .push('/${AppRoutes.changeEmailScreen}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -89,7 +91,8 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context).push('/${ChangePassword.routeName}');
+                    GoRouter.of(context)
+                        .push('/${AppRoutes.changepasswordScreen}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -102,7 +105,8 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context).push('/${ChangeUsername.routeName}');
+                    GoRouter.of(context)
+                        .push('/${AppRoutes.changeUsernameScreen}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -115,7 +119,8 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context).push('/${ChangeCurrency.routeName}');
+                    GoRouter.of(context)
+                        .push('/${AppRoutes.changeCurrencyScreen}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -128,7 +133,8 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context).push('/${BlockedUsers.routeName}');
+                    GoRouter.of(context)
+                        .push('/${AppRoutes.blockedUsersScreen}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -141,7 +147,8 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context).push('/${DeleteAccount.routeName}');
+                    GoRouter.of(context)
+                        .push('/${AppRoutes.deleteAccountScreen}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,

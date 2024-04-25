@@ -5,13 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/auth/widgets/button.dart';
+import 'package:nyoko/screens/widgets/button.dart';
 import 'package:nyoko/screens/profile/widgets/cover_image.dart';
 import 'package:nyoko/screens/profile/widgets/heading.dart';
 import 'package:nyoko/screens/profile/widgets/inpurfeild.dart';
@@ -110,7 +111,9 @@ class _EditProfileState extends State<EditProfile> {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: InfoWidget(
                             content: error!,
-                            type: isError == true ? 'error' : 'success',
+                            type: isError == true
+                                ? AppString.error
+                                : AppString.success,
                           ),
                         )
                       : const SizedBox.shrink(),

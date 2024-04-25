@@ -16,7 +16,6 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class MessagingScreen extends StatefulWidget {
-  static const routeName = 'Messages-screen/:id/:chatId';
   final int chatId;
   String? name;
   final int? id;

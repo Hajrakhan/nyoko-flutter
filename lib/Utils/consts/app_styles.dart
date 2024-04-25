@@ -11,16 +11,19 @@ class AppStyles {
         fontWeight: FontWeight.w700,
         color: const Color.fromRGBO(238, 238, 238, 1),
       );
+  static TextStyle headingSemiBold() => const TextStyle(
+      fontSize: 22, fontWeight: FontWeight.w600, fontFamily: kFontFamily);
 
   static TextStyle smallBodySemiBold(Color color) => TextStyle(
         fontSize: 14,
         color: color,
         fontWeight: FontWeight.w600,
         fontFamily: fontFamily,
-        overflow: TextOverflow.ellipsis,
       );
 
-  static TextStyle smallBodySemiBoldUnderlined(Color? color) => TextStyle(
+  static TextStyle smallBodySemiBoldUnderlined(
+          Color? color, bool? underlined) =>
+      TextStyle(
         fontSize: 14,
         decoration: TextDecoration.underline,
         decorationColor: ColorConsts.kHeadingsAndLogosColor,
@@ -30,10 +33,22 @@ class AppStyles {
         overflow: TextOverflow.ellipsis,
       );
 
+  static TextStyle captionSemiBold(Color color) => TextStyle(
+        color: color,
+        fontWeight: FontWeight.w600,
+        fontSize: 12.0,
+      );
+  static TextStyle caption() => const TextStyle(
+        color: ColorConsts.kBodyTextColor,
+        fontSize: 12,
+      );
+
   static TextStyle buttonLarge(Color color) => TextStyle(
         fontSize: 15,
         color: color,
         fontWeight: FontWeight.w800,
         fontFamily: kFontFamily,
       );
+
+  static linkStyle() => const TextStyle(color: Colors.blue);
 }

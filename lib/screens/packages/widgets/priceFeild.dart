@@ -6,6 +6,7 @@ import 'package:nyoko/screens/account/change_currency.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 import '../../../Utils/consts/alignment_consts.dart';
+import '../../../Utils/routes.dart';
 
 Widget priceFeildPkg({
   required String hintText,
@@ -56,7 +57,7 @@ Widget priceFeildPkg({
           child: Center(
             child: InkWell(
               onTap: () {
-                GoRouter.of(context).push('/${ChangeCurrency.routeName}');
+                GoRouter.of(context).push('/${AppRoutes.changeCurrencyScreen}');
               },
               child: Text(
                 currency,

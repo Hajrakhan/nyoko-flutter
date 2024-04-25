@@ -5,7 +5,6 @@ import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class PrivacyPolicy extends StatefulWidget {
-  static String routename = 'privacy-policy';
   const PrivacyPolicy({super.key});
 
   @override

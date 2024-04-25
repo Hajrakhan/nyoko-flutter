@@ -5,7 +5,6 @@ import 'package:nyoko/screens/account/widgets/add_creditcard.dart';
 import 'package:nyoko/screens/account/widgets/paypal_connect.dart';
 
 class PaymentsScreen extends StatefulWidget {
-  static const routeName = 'add_payment';
   const PaymentsScreen({super.key});
 
   @override

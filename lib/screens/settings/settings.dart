@@ -3,30 +3,16 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/routes.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/auth/login.dart';
-import 'package:nyoko/screens/auth/signup.dart';
-import 'package:nyoko/screens/becomeaph/onboarding.dart';
-import 'package:nyoko/screens/common/aboutus.screen.dart';
-import 'package:nyoko/screens/common/contact_us.dart';
-import 'package:nyoko/screens/common/feedback.dart';
-import 'package:nyoko/screens/common/invite.dart';
-import 'package:nyoko/screens/common/privacypolicy.dart';
-import 'package:nyoko/screens/packages.dart';
-import 'package:nyoko/screens/profile/profile.dart';
-import 'package:nyoko/screens/settings/account.dart';
-import 'package:nyoko/screens/settings/bookmarkeduser.dart';
 import 'package:nyoko/screens/settings/widgets/settingTile.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class SettingsScreen extends StatefulWidget {
-  static const routeName = 'settings';
   bool? isLogedIn;
   bool? isPhotographer;
 
@@ -98,8 +84,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 Provider.of<ProfileP>(context, listen: false)
                                     .ableToRequest;
                             if (ableToRequest) {
-                              GoRouter.of(context)
-                                  .push('/${OnboardasPhotographer.routeName}');
+                              GoRouter.of(context).push(
+                                  '/${AppRoutes.onBoardAsPhotographerScreen}');
                             } else {
                               Provider.of<ProfileP>(context, listen: false)
                                   .switchProfile();
@@ -155,55 +141,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         color: ColorConsts.kCardsColor,
                         thickness: 0.5,
                       ),
-                    widget.isLogedIn!
-                        ? settingTile(
-                            title: 'Profile',
-                            icon: const Icon(
-                              Icons.person_outline,
-                              color: ColorConsts.kBodyTextColor,
-                            ),
-                            onTap: () {
-                              GoRouter.of(context)
-                                  .push('/${ProfileScreen.routeName}');
-                            },
-                          )
-                        : settingTile(
-                            title: 'Login',
-                            icon: const Icon(
-                              Icons.login_outlined,
-                              color: ColorConsts.kBodyTextColor,
-                            ),
-                            onTap: () {
-                              GoRouter.of(context)
-                                  .push('/${LoginScreen.routeName}');
-                            },
-                          ),
+                    settingTile(
+                      title: 'Profile',
+                      icon: const Icon(
+                        Icons.person_outline,
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                      onTap: () {
+                        GoRouter.of(context)
+                            .push('/${AppRoutes.profileScreen}');
+                      },
+                    ),
                     //divider
                     const Divider(
                       color: ColorConsts.kCardsColor,
                       thickness: 0.5,
                     ),
-                    widget.isLogedIn!
-                        ? settingTile(
-                            title: 'Account',
-                            icon: const Icon(Icons.settings_outlined,
-                                color: ColorConsts.kBodyTextColor),
-                            onTap: () {
-                              GoRouter.of(context)
-                                  .push('/${AccountScreen.routeName}');
-                            },
-                          )
-                        : settingTile(
-                            title: 'Sign Up',
-                            icon: const Icon(
-                              Icons.app_registration_outlined,
-                              color: ColorConsts.kBodyTextColor,
-                            ),
-                            onTap: () {
-                              GoRouter.of(context)
-                                  .push('/${SignUpScreen.routeName}');
-                            },
-                          ),
+                    settingTile(
+                      title: 'Account',
+                      icon: const Icon(Icons.settings_outlined,
+                          color: ColorConsts.kBodyTextColor),
+                      onTap: () {
+                        GoRouter.of(context)
+                            .push('/${AppRoutes.accountScreen}');
+                      },
+                    ),
 
                     //divider
                     const Divider(
@@ -219,7 +181,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ),
                             onTap: () {
                               GoRouter.of(context)
-                                  .push('/${BookMarkedUserScreen.routeName}');
+                                  .push('/${AppRoutes.bookmarkedUserScreen}');
                             },
                           )
                         : const SizedBox(),
@@ -236,7 +198,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                         onTap: () {
                           GoRouter.of(context)
-                              .push('/${PackagesScreen.routeName}');
+                              .push('/${AppRoutes.packagesScreen}');
                         },
                       ),
 
@@ -250,7 +212,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
                         GoRouter.of(context)
-                            .push('/${FeedBackScreen.routeName}');
+                            .push('/${AppRoutes.feedbackScreen}');
                       },
                     ),
                     const Divider(
@@ -262,7 +224,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: const Icon(Icons.phone_outlined,
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
-                        GoRouter.of(context).push('/${ContactUs.routeName}');
+                        GoRouter.of(context)
+                            .push('/${AppRoutes.contactUsScreen}');
                       },
                     ),
                     const Divider(
@@ -274,7 +237,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: const Icon(Icons.share_outlined,
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
-                        GoRouter.of(context).push('/${InviteScreen.routeName}');
+                        GoRouter.of(context)
+                            .push('/${AppRoutes.sendInviteScreen}');
                       },
                     ),
                     const Divider(
@@ -287,7 +251,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
                         GoRouter.of(context)
-                            .push('/${PrivacyPolicy.routename}');
+                            .push('/${AppRoutes.privacyPolicyScreen}');
                       },
                     ),
 
@@ -301,7 +265,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
                         GoRouter.of(context)
-                            .push('/${TermsAndConditions.routename}');
+                            .push('/${AppRoutes.termsAndConditions}');
                       },
                     ),
                     const Divider(
@@ -319,7 +283,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   .logout()
                                   .then(
                                     (value) => {
-                                      GoRouter.of(context).go('/splash'),
+                                      GoRouter.of(context)
+                                          .go('/${AppRoutes.splashScreen}'),
                                     },
                                   );
                             },

@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/Shimmer/booking_card.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/routes.dart';
 import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/auth_p.dart';
@@ -27,7 +28,6 @@ import 'package:nyoko/screens/profile/profile.dart';
 import 'package:shimmer/shimmer.dart';
 
 class DashboardScreen extends StatefulWidget {
-  static const routeName = 'dashboard';
   const DashboardScreen({super.key});
 
   @override
@@ -292,10 +292,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     if (profileP.checklist!.profileCompletionPercentage ==
                         100) {
                       await GoRouter.of(context)
-                          .push('/${ProfileScreen.routeName}');
+                          .push('/${AppRoutes.profileScreen}');
                     } else {
                       await GoRouter.of(context)
-                          .push('/${ChecklistScreen.routeName}');
+                          .push('/${AppRoutes.checklistScreen}');
 
                       setState(() {});
                       await Provider.of<ProfileP>(context, listen: false)
@@ -366,7 +366,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: GestureDetector(
                   onTap: () {
                     GoRouter.of(context)
-                        .push('/${LeaderBoardScreen.routeName}');
+                        .push('/${AppRoutes.leaderBoardScreen}');
                   },
                   child: Container(
                     decoration: BoxDecoration(
@@ -421,7 +421,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: GestureDetector(
                   onTap: () async {
                     await GoRouter.of(context)
-                        .push('/${PackagesScreen.routeName}');
+                        .push('/${AppRoutes.packagesScreen}');
                     setState(() {});
                     Provider.of<PackageProvider>(context, listen: false)
                         .getPackages();

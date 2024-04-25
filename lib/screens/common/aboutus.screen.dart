@@ -4,7 +4,6 @@ import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class TermsAndConditions extends StatefulWidget {
-  static String routename = 'TermsAndConditions';
   const TermsAndConditions({super.key});
 
   @override

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/validators.dart';
@@ -19,8 +20,6 @@ import 'package:provider/provider.dart';
 // Your imports remain the same...
 
 class DeleteAccount extends StatefulWidget {
-  static const routeName = 'delete_account';
-
   const DeleteAccount({Key? key}) : super(key: key);
 
   @override
@@ -92,7 +91,9 @@ class _DeleteAccountState extends State<DeleteAccount> {
                             // padding: const EdgeInsets.only(bottom: 10),
                             child: InfoWidget(
                               content: error!,
-                              type: isError == true ? 'error' : 'success',
+                              type: isError == true
+                                  ? AppString.error
+                                  : AppString.success,
                             ),
                           )
                         : const SizedBox.shrink(),
@@ -328,7 +329,9 @@ class _DeleteAccountState extends State<DeleteAccount> {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: InfoWidget(
                             content: error1!,
-                            type: isError1 == true ? 'error' : 'success',
+                            type: isError1 == true
+                                ? AppString.error
+                                : AppString.success,
                           ),
                         )
                       : const SizedBox.shrink(),

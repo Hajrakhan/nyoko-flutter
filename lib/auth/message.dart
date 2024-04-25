@@ -1,19 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/screens/auth/widgets/button.dart';
-import 'package:nyoko/screens/auth/widgets/heading.dart';
+import 'package:nyoko/screens/widgets/button.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:nyoko/widgets/topbar.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
-import 'widgets/text.dart';
-
-class MessageScreen extends StatelessWidget {
-  static const routeName = 'message';
+class SuccessMessageScreen extends StatelessWidget {
   final ScreenArguments args;
-  const MessageScreen({super.key, required this.args});
+  const SuccessMessageScreen({super.key, required this.args});
 
   @override
   Widget build(BuildContext context) {
@@ -30,11 +23,11 @@ class MessageScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              headingCustom(title: args.title),
+              ReusedWidgets.headingWidget(args.title),
               const SizedBox(
                 height: 20,
               ),
-              textCustom(title: args.message, maxLines: 8),
+              ReusedWidgets.bodyWidget(title: args.message, maxLines: 8),
               const SizedBox(
                 height: 20,
               ),
@@ -43,7 +36,8 @@ class MessageScreen extends StatelessWidget {
                       padding: const EdgeInsets.only(
                         bottom: 20,
                       ),
-                      child: textCustom(title: args.message2!, maxLines: 8),
+                      child: ReusedWidgets.bodyWidget(
+                          title: args.message2!, maxLines: 8),
                     )
                   : const SizedBox(),
               args.button != null

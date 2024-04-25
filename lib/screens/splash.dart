@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/notification_p.dart';
-import 'package:nyoko/screens/auth/login.dart';
+import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
 
 class SplashScreen extends StatefulWidget {
-  static const String routeName = '/';
-
   const SplashScreen({Key? key}) : super(key: key);
 
   @override

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nyoko/providers/auth_p.dart';
-import 'package:nyoko/screens/auth/signup.dart';
+import 'package:nyoko/auth/screens/signup_screen.dart';
 import 'package:provider/provider.dart';
 
 void main() {

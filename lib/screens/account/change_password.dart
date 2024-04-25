@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/models/updatepassword.dart';
@@ -12,7 +13,6 @@ import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class ChangePassword extends StatefulWidget {
-  static const routeName = 'change_password';
   const ChangePassword({super.key});
 
   @override
@@ -57,7 +57,9 @@ class _ChangePasswordState extends State<ChangePassword> {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: InfoWidget(
                             content: error!,
-                            type: isError == true ? 'error' : 'success',
+                            type: isError == true
+                                ? AppString.error
+                                : AppString.success,
                           ),
                         )
                       : const SizedBox.shrink(),

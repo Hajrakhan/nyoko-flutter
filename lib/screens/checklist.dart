@@ -3,18 +3,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/backend/profile.dart';
+import 'package:nyoko/Utils/routes.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/providers/userP.dart';
-import 'package:nyoko/screens/packages/create.dart';
-import 'package:nyoko/screens/profile/profile.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ChecklistScreen extends StatefulWidget {
-  static const routeName = 'checklist';
-
   const ChecklistScreen({super.key});
 
   @override
@@ -155,7 +149,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     GestureDetector(
                       onTap: () async {
                         await GoRouter.of(context)
-                            .push('/${ProfileScreen.routeName}');
+                            .push('/${AppRoutes.profileScreen}');
 
                         setState(() {});
                         await Provider.of<ProfileP>(context, listen: false)
@@ -197,7 +191,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     GestureDetector(
                       onTap: () async {
                         await GoRouter.of(context)
-                            .push('/${ProfileScreen.routeName}');
+                            .push('/${AppRoutes.profileScreen}');
                         setState(() {});
                         await Provider.of<ProfileP>(context, listen: false)
                             .getChecklist();
@@ -241,7 +235,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     GestureDetector(
                       onTap: () async {
                         await GoRouter.of(context)
-                            .push('/${CreatePkgWidget.routeName}');
+                            .push('/${AppRoutes.createPackageScreen}');
 
                         setState(() {});
                         await Provider.of<ProfileP>(context, listen: false)

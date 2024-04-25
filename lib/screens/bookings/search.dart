@@ -15,7 +15,6 @@ import 'package:shimmer/shimmer.dart';
 
 // ignore: must_be_immutable
 class SearcedScreen extends StatefulWidget {
-  static const routeName = 'searched/:searched';
   String? search;
   SearcedScreen(this.search, {super.key});
 

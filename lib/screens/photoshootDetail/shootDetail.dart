@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/common_functions.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/Utils/validators.dart';
@@ -19,8 +20,8 @@ import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/upload.dart';
-import 'package:nyoko/screens/auth/widgets/button.dart';
-import 'package:nyoko/screens/photovault/upload2.dart';
+import 'package:nyoko/screens/widgets/button.dart';
+import 'package:nyoko/screens/photovault/upload.dart';
 import 'package:nyoko/screens/photovault/viewPhotos.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:path_provider/path_provider.dart';
@@ -30,6 +31,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../Utils/consts/alignment_consts.dart';
 import '../../Utils/consts/consts.dart';
+import '../../Utils/routes.dart';
 import '../../widgets/infowidget.dart';
 import '../bookings/widgets/dispute.dart';
 import 'widgets/ button.dart';
@@ -39,7 +41,6 @@ import 'widgets/statusCard.dart';
 
 // ignore: must_be_immutable
 class ShootDetailScreen extends StatefulWidget {
-  static const routeName = 'photoshoot-details/:id';
   final int bookingId;
   Function()? onPressed;
 
@@ -118,7 +119,9 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: InfoWidget(
                             content: error!,
-                            type: isError == true ? 'error' : 'success',
+                            type: isError == true
+                                ? AppString.error
+                                : AppString.success,
                           ),
                         )
                       : const SizedBox.shrink(),
@@ -384,7 +387,7 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                   child: GestureDetector(
                     onTap: () async {
                       GoRouter.of(context).push(
-                        '/${ViewPhotosScreen.routeName}',
+                        '/${AppRoutes.viewPhotosScreen}',
                       );
                     },
                     child: Container(
@@ -776,7 +779,9 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: InfoWidget(
                             content: error!,
-                            type: isError == true ? 'error' : 'success',
+                            type: isError == true
+                                ? AppString.error
+                                : AppString.success,
                           ),
                         )
                       : const SizedBox.shrink(),
@@ -1125,13 +1130,14 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                       ),
                       color: ColorConsts.kHighlightColor,
                       onPressed: () {
-                        GoRouter.of(context)
-                            .push('/${UploadManagerScreen.routeName}', extra: {
-                          "bookingStatus": bookingStatus,
-                          "folderName": photovault.folderName!.folder ?? '',
-                          "bookingId": int.parse(
-                              photovault.folderName!.folder!.split('/')[1])
-                        });
+                        GoRouter.of(context).push(
+                            '/${'/${AppRoutes.uploadPhotosScreen}'}',
+                            extra: {
+                              "bookingStatus": bookingStatus,
+                              "folderName": photovault.folderName!.folder ?? '',
+                              "bookingId": int.parse(
+                                  photovault.folderName!.folder!.split('/')[1])
+                            });
                       }),
                 );
               });

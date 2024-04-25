@@ -4,7 +4,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/auth/signup.dart';
+import 'package:nyoko/auth/signup_screen.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:provider/provider.dart';

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/routes.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/auth/login.dart';
+import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/dashboard.dart';
@@ -17,7 +18,6 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class BottomBarNew extends StatefulWidget {
-  static const routeName = 'bottombarnew/:selectedIndex';
   int? selectedIndex;
   BottomBarNew({super.key, this.selectedIndex});
 
@@ -103,7 +103,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
                                     .then((value) => {
                                           Navigator.of(context)
                                               .pushReplacementNamed(
-                                                  LoginScreen.routeName)
+                                                  AppRoutes.loginScreen)
                                         })
                               }
                           })

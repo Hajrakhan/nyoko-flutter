@@ -7,6 +7,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/Utils/validators.dart';
@@ -15,7 +16,7 @@ import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/packagesp.dart';
-import 'package:nyoko/screens/auth/widgets/button.dart';
+import 'package:nyoko/screens/widgets/button.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/widgets/cover.dart';
@@ -26,7 +27,6 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class CreatePkgWidget extends StatefulWidget {
-  static const routeName = 'createPkg';
   const CreatePkgWidget({super.key});
 
   @override
@@ -120,8 +120,8 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                       child: InfoWidget(
                                         content: error!,
                                         type: isError == true
-                                            ? 'error'
-                                            : 'success',
+                                            ? AppString.error
+                                            : AppString.success,
                                       ),
                                     )
                                   : const SizedBox.shrink(),

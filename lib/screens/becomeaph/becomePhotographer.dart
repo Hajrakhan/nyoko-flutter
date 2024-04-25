@@ -6,14 +6,13 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/auth/widgets/button.dart';
+import 'package:nyoko/screens/widgets/button.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/profile/widgets/edit.dart';
 import 'package:onboarding/onboarding.dart';
 import 'package:provider/provider.dart';
 
 class BecomePhotographerScreen extends StatefulWidget {
-  static const String routeName = 'become-photographer';
   final Function()? onPressed;
   const BecomePhotographerScreen({super.key, this.onPressed});
 

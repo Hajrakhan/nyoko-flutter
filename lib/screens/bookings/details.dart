@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/common.dart';
@@ -8,7 +9,7 @@ import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/userP.dart';
-import 'package:nyoko/screens/auth/message.dart';
+import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/screens/bookings/map.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
@@ -19,7 +20,6 @@ import 'package:shimmer/shimmer.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class BookingDetailScreen extends StatefulWidget {
-  static const routeName = 'booking-details';
   final Future<PhotographerFullProfile> photographerFUllProfile;
   BookingDetailScreen({Key? key, required this.photographerFUllProfile})
       : super(key: key);
@@ -227,7 +227,8 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                         const EdgeInsets.only(bottom: 10, left: 20, right: 20),
                     child: InfoWidget(
                       content: error!,
-                      type: isError == true ? 'error' : 'success',
+                      type:
+                          isError == true ? AppString.error : AppString.success,
                     ),
                   )
                 : const SizedBox.shrink(),
@@ -878,7 +879,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                       EasyLoading.dismiss();
                       Navigator.of(context)
                           .push(MaterialPageRoute(builder: (context) {
-                        return MessageScreen(
+                        return SuccessMessageScreen(
                             args: ScreenArguments(
                                 title: 'Booking Request Sent',
                                 message:
@@ -892,7 +893,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                                 }));
                       }));
                       // ignore: use_build_context_synchronously
-                      // GoRouter.of(context).push('/${MessageScreen.routeName}',
+                      // GoRouter.of(context).push('/${SuccessMessageScreen.routeName}',
                       //     extra: ScreenArguments(
                       //         title: 'Booking Request Sent',
                       //         message:

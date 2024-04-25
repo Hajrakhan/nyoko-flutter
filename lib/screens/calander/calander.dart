@@ -10,7 +10,6 @@ import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CalenderScreen extends StatefulWidget {
-  static const String routeName = 'calender';
   const CalenderScreen({super.key});
 
   @override

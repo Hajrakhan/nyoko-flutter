@@ -16,8 +16,9 @@ import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../Utils/routes.dart';
+
 class PackagesScreen extends StatefulWidget {
-  static const routeName = 'packages';
   const PackagesScreen({super.key});
 
   @override
@@ -114,7 +115,7 @@ class _PackagesScreenState extends State<PackagesScreen> {
                           } else if (value.packages.length < 4) {
                             return createpkgButton(context, () {
                               GoRouter.of(context)
-                                  .push('/${CreatePkgWidget.routeName}');
+                                  .push('/${AppRoutes.createPackageScreen}');
                             });
                           }
                         }
@@ -172,7 +173,7 @@ class _PackagesScreenState extends State<PackagesScreen> {
                                     '${value.packages[index - 1].catagory?.name}',
                                 onPressed: () async {
                                   await GoRouter.of(context).push(
-                                      '/${ViewPackage.routeName}',
+                                      '/${AppRoutes.viewPackageScreen}',
                                       extra: value.packages[index - 1]);
 
                                   setState(() {});

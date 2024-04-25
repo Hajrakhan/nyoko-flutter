@@ -2,16 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/notifications.dart';
-import 'package:nyoko/models/forgotpass.dart';
-import 'package:nyoko/models/login.dart';
-import 'package:nyoko/models/signup.dart';
 
 class Authentication with ChangeNotifier {
-  Future<Response> signUp(SignupModel signup) async {
-    Response status = await Auth.signUp(signup);
-    return status;
-  }
-
   Future<void> logout() async {
     Notifications().disconnect();
     await Auth.storage.clear();
@@ -30,27 +22,6 @@ class Authentication with ChangeNotifier {
   //verify token
   Future<int> verifyToken() async {
     return await Auth.verifyToken();
-  }
-
-  //check if username is taken
-  Future<int> checkUsername(String username) async {
-    return await Auth.usernameCheck(username);
-  }
-
-  //check if email is taken
-  Future<int> checkEmail(String email) async {
-    return await Auth.emailCheck(email);
-  }
-
-  //forgot password
-  Future<int> forgotPassword(ForgotPassModel fpassm) async {
-    print(fpassm);
-    return await Auth.forgotPassword(fpassm.email);
-  }
-
-  //Verify Invite
-  Future<int> verifyInvite(String invite) async {
-    return await Auth.verifyInvite(invite);
   }
 
   //try auto login

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/routes.dart';
 import 'package:nyoko/Utils/styles/dashboard_styles.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/screens/photoshoots.dart';
@@ -26,7 +27,7 @@ Widget pendinReqBarDesktop(BuildContext context, String count) {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           onPressed: () {
-            GoRouter.of(context).push('/${PhotoshootScreen.routeName}');
+            GoRouter.of(context).push('/${AppRoutes.photoshootsScreen}');
           },
           child: Text('View All', style: DashboardStyles.viewAllStyle())),
     ],

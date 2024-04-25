@@ -7,11 +7,12 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/routes.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/packagesp.dart';
-import 'package:nyoko/screens/auth/widgets/button.dart';
+import 'package:nyoko/screens/widgets/button.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
@@ -23,7 +24,6 @@ import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
 
 class EditPkgWidget extends StatefulWidget {
-  static const routeName = 'editPkg';
   final PackageModel pkg;
   const EditPkgWidget({super.key, required this.pkg});
 
@@ -363,7 +363,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                                       _isLoading = false;
                                     });
                                     GoRouter.of(context)
-                                        .go('/${PackagesScreen.routeName}');
+                                        .go('/${AppRoutes.packagesScreen}');
                                   });
                                 }
                                 if (value == 400) {

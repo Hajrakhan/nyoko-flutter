@@ -1,13 +1,13 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/message_texts.dart';
+import 'package:nyoko/Utils/routes.dart';
 import 'package:nyoko/backend/auth.dart';
-import 'package:nyoko/models/login.dart';
-import 'package:nyoko/providers/auth_p.dart';
-import 'package:nyoko/screens/homescreen.dart';
+import 'package:nyoko/auth/models/login.dart';
+
+import '../../Utils/consts/loading_message.dart';
 
 class LoginController extends GetxController {
   Rx<TextEditingController> emailController = TextEditingController().obs;
@@ -20,20 +20,17 @@ class LoginController extends GetxController {
   String get getError => error.value;
   GlobalKey<FormState> get getFormKey => formKey;
 
-  showPassword() {
-    showPass.value = !showPass.value;
-    print(showPass.value);
-  }
+  showPassword() => showPass.value = !showPass.value;
 
-  forgetPassword() {
-    // GoRouter.of(context)
-    //     .push('/${ForgotPassScreen.routeName}');
-  }
-  Future<void> login() async {
+  signup(context) => GoRouter.of(context).push('/${AppRoutes.inviteScreen}');
+
+  forgetPassword(context) =>
+      GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
+
+  Future<void> login(context) async {
     try {
       if (formKey.currentState!.validate()) {
-        //close the keyboard
-        EasyLoading.show(status: 'Signing in...');
+        EasyLoading.show(status: LoadingMessage.signingIn);
         LoginModel loginModel = LoginModel(
           email: emailController.value.text,
           password: passwordController.value.text,
@@ -43,29 +40,34 @@ class LoginController extends GetxController {
 
         if (status == 200) {
           EasyLoading.dismiss();
-          Get.offAll('/');
+          GoRouter.of(context).pushReplacement('/');
         }
         if (status == 401) {
           EasyLoading.dismiss();
-          error.value = "Invalid Password";
+          error.value = MessageText.invalidPassword;
+          ;
         }
         if (status == 500) {
-          EasyLoading.showError('Server error');
+          EasyLoading.showError(MessageText.internalServerError);
         }
       }
-      print('111');
-      // }
     } catch (e) {
       Get.back();
       showDialog(
           context: Get.context!,
           builder: (context) {
             return SimpleDialog(
-              title: Text('Error'),
-              contentPadding: EdgeInsets.all(20),
+              title: const Text('Error'),
+              contentPadding: const EdgeInsets.all(20),
               children: [Text(e.toString())],
             );
           });
     }
+  }
+
+  @override
+  void dispose() {
+    Get.delete<LoginController>();
+    super.dispose();
   }
 }

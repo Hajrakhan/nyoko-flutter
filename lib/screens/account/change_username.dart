@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -13,7 +14,6 @@ import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class ChangeUsername extends StatefulWidget {
-  static const routeName = 'change_username';
   const ChangeUsername({super.key});
 
   @override
@@ -59,7 +59,9 @@ class _ChangeUsernameState extends State<ChangeUsername> {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: InfoWidget(
                             content: error!,
-                            type: isError == true ? 'error' : 'success',
+                            type: isError == true
+                                ? AppString.error
+                                : AppString.success,
                           ),
                         )
                       : const SizedBox.shrink(),

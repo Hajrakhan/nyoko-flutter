@@ -16,7 +16,6 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class HomeScreen extends StatefulWidget {
-  static const routeName = 'home';
   const HomeScreen({Key? key}) : super(key: key);
   @override
   // ignore: library_private_types_in_public_api

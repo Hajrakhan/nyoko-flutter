@@ -18,7 +18,6 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class BlockedUsers extends StatefulWidget {
-  static const routeName = 'Blocked-users';
   const BlockedUsers({super.key});
 
   @override

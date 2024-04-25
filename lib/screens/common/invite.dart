@@ -2,27 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/invite.dart';
-import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/common_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/auth/message.dart';
+import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
-import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
-import 'package:nyoko/screens/homescreen.dart';
-import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:nyoko/widgets/infowidget.dart';
-import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
+import '../../Utils/routes.dart';
+
 class InviteScreen extends StatefulWidget {
-  static const routeName = 'invite';
   const InviteScreen({super.key});
 
   @override
@@ -71,7 +65,9 @@ class _InviteScreenState extends State<InviteScreen> {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: InfoWidget(
                             content: error!,
-                            type: isError == true ? 'error' : 'success',
+                            type: isError == true
+                                ? AppString.error
+                                : AppString.success,
                           ),
                         )
                       : const SizedBox.shrink(),
@@ -105,7 +101,7 @@ class _InviteScreenState extends State<InviteScreen> {
                                               {
                                                 EasyLoading.dismiss(),
                                                 GoRouter.of(context).push(
-                                                  '/${MessageScreen.routeName}',
+                                                  '/${AppRoutes.successMessageScreen}',
                                                   extra: ScreenArguments(
                                                       message2: null,
                                                       title: 'Invitation sent',
@@ -122,7 +118,7 @@ class _InviteScreenState extends State<InviteScreen> {
                                               {
                                                 EasyLoading.dismiss(),
                                                 GoRouter.of(context).push(
-                                                  '/${MessageScreen.routeName}',
+                                                  '/${AppRoutes.successMessageScreen}',
                                                   extra: ScreenArguments(
                                                       message2: null,
                                                       title:

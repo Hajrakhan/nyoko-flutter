@@ -2,15 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/routes.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/common_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/auth/login.dart';
-import 'package:nyoko/screens/auth/message.dart';
+import 'package:nyoko/auth/screens/login_screen.dart';
+import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/checkbox.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
@@ -23,7 +25,6 @@ import 'package:nyoko/widgets/topbar.dart';
 import 'package:provider/provider.dart';
 
 class FeedBackScreen extends StatefulWidget {
-  static const routeName = 'feedback';
   const FeedBackScreen({super.key});
 
   @override
@@ -47,22 +48,6 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
     _questionController.dispose();
     _detailsController.dispose();
     super.dispose();
-  }
-
-  @override
-  void didChangeDependencies() {
-    bool isLogedin = Provider.of<Authentication>(context).isAuth;
-    if (isLogedin) {
-      isPhotographer = Provider.of<ProfileP>(context).isPhotographer();
-      setState(() {
-        is_loading = false;
-        isPhotographer = isPhotographer;
-      });
-    }
-    if (!isLogedin) {
-      Navigator.of(context).pushReplacementNamed(LoginScreen.routeName);
-    }
-    super.didChangeDependencies();
   }
 
   Widget build(BuildContext context) {
@@ -89,7 +74,9 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                             padding: const EdgeInsets.only(bottom: 10),
                             child: InfoWidget(
                               content: error!,
-                              type: isError == true ? 'error' : 'success',
+                              type: isError == true
+                                  ? AppString.error
+                                  : AppString.success,
                             ),
                           )
                         : const SizedBox.shrink(),
@@ -173,7 +160,7 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                   {
                                                     EasyLoading.dismiss(),
                                                     GoRouter.of(context).push(
-                                                      '/${MessageScreen.routeName}',
+                                                      '/${AppRoutes.successMessageScreen}',
                                                       extra: ScreenArguments(
                                                           message2: null,
                                                           title: 'Thank you',

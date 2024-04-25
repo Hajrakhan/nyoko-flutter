@@ -6,6 +6,7 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/routes.dart';
 import 'package:nyoko/Utils/styles/package_view_style.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
@@ -20,7 +21,6 @@ import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import '../../Utils/consts/color_consts.dart';
 
 class ViewPackage extends StatefulWidget {
-  static const routeName = 'packages-view';
   //get package as argument
   final PackageModel package;
   const ViewPackage({super.key, required this.package});
@@ -165,7 +165,7 @@ class _ViewPackageState extends State<ViewPackage> {
                                       });
                                 } else if (value == 'edit') {
                                   GoRouter.of(context).replace(
-                                      '/${EditPkgWidget.routeName}',
+                                      '/${AppRoutes.editPackageScreen}',
                                       extra: widget.package);
                                 }
                               },

@@ -8,7 +8,7 @@ import 'package:nyoko/models/deliverable%20.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/auth/signup.dart';
+import 'package:nyoko/auth/signup_screen.dart';
 import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/screens/photoshoots.dart';

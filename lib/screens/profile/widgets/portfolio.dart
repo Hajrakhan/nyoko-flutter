@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
@@ -37,7 +38,9 @@ class _PotfolioWidgetState extends State<PotfolioWidget> {
                       padding: const EdgeInsets.only(bottom: 10),
                       child: InfoWidget(
                         content: error!,
-                        type: isError == true ? 'error' : 'success',
+                        type: isError == true
+                            ? AppString.error
+                            : AppString.success,
                       ),
                     )
                   : const SizedBox.shrink(),

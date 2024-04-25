@@ -14,7 +14,6 @@ import 'package:provider/provider.dart';
 
 // ignore: must_be_immutable
 class ProfileScreen extends StatelessWidget {
-  static const routeName = 'profile';
   Function()? onPressed;
   ProfileScreen({super.key, this.onPressed});
   int currentIndex = 4;

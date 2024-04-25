@@ -3,13 +3,13 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/screens/auth/widgets/button.dart';
+import 'package:nyoko/Utils/routes.dart';
+import 'package:nyoko/screens/widgets/button.dart';
 import 'package:nyoko/screens/becomeaph/becomePhotographer.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class OnboardasPhotographer extends StatefulWidget {
-  static const String routeName = 'onboard-as-photographer';
   const OnboardasPhotographer({super.key});
 
   @override
@@ -167,7 +167,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                 title: "Let’s start",
                 onPressed: () {
                   GoRouter.of(context)
-                      .push('/${BecomePhotographerScreen.routeName}');
+                      .push('/${AppRoutes.becomePhotographerScreen}');
                 },
               ),
             ),

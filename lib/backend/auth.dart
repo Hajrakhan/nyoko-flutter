@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:http/http.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/api.dart';
-import 'package:nyoko/models/login.dart';
-import 'package:nyoko/models/signup.dart';
+import 'package:nyoko/auth/models/login.dart';
+import 'package:nyoko/auth/models/signup.dart';
 
 class Auth {
   static final LocalStorage storage = LocalStorage('nyoko');

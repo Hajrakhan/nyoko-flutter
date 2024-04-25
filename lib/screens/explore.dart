@@ -7,14 +7,13 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/search.dart';
-import 'package:nyoko/screens/auth/message.dart';
+import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ExploreScreen extends StatefulWidget {
-  static const routeName = 'explore';
   const ExploreScreen({super.key});
 
   @override

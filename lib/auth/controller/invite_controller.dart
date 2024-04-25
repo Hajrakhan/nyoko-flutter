@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/loading_message.dart';
+import 'package:nyoko/Utils/consts/message_texts.dart';
+import 'package:nyoko/Utils/routes.dart';
+import 'package:nyoko/backend/auth.dart';
+
+class SignupInviteController extends GetxController {
+  Rx<bool> isError = false.obs;
+  final RxList<TextEditingController> otpControllers = List.generate(
+    6,
+    (_) => TextEditingController(),
+  ).obs;
+  final Rx<FocusNode> focusNode1 = FocusNode().obs;
+  final Rx<FocusNode> focusNode2 = FocusNode().obs;
+  final Rx<FocusNode> focusNode3 = FocusNode().obs;
+  final Rx<FocusNode> focusNode4 = FocusNode().obs;
+  final Rx<FocusNode> focusNode5 = FocusNode().obs;
+  final Rx<FocusNode> focusNode6 = FocusNode().obs;
+
+  Rx<TextEditingController> emailController = TextEditingController().obs;
+  Rx<String> error = ''.obs;
+  // final formKey = GlobalKey<FormState>();
+
+  String get getError => error.value;
+  // GlobalKey<FormState> get getFormKey => formKey;
+
+  @override
+  void dispose() {
+    for (var controller in otpControllers.value) {
+      controller.dispose();
+    }
+    focusNode1.value.dispose();
+    focusNode2.value.dispose();
+    focusNode3.value.dispose();
+    focusNode4.value.dispose();
+    focusNode5.value.dispose();
+    focusNode6.value.dispose();
+
+    super.dispose();
+  }
+
+  FocusNode getFocusNode(int index) {
+    switch (index) {
+      case 0:
+        return focusNode1.value;
+      case 1:
+        return focusNode2.value;
+      case 2:
+        return focusNode3.value;
+      case 3:
+        return focusNode4.value;
+      case 4:
+        return focusNode5.value;
+      case 5:
+        return focusNode6.value;
+
+      default:
+        return focusNode1.value;
+    }
+  }
+
+  Future<void> verifyInvite(context) async {
+    isError.value = false;
+    error.value = "";
+    EasyLoading.show(status: LoadingMessage.verifyingInvitationCode);
+    Auth.verifyInvite(
+      otpControllers.map((controller) => controller.text).toList().join(),
+    ).then((value) {
+      if (value == 200) {
+        EasyLoading.dismiss();
+        GoRouter.of(context).pushReplacement('/${AppRoutes.signupScreen}');
+      } else {
+        EasyLoading.dismiss();
+        isError.value = true;
+        error.value = MessageText.emailAlreadyExist;
+      }
+    });
+    EasyLoading.dismiss();
+  }
+}

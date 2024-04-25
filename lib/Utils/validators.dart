@@ -1,14 +1,15 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:nyoko/Utils/consts/message_texts.dart';
 
 class Validators {
   static String? validateEmail(String? value) {
     print(value);
     if (value!.isEmpty || value == '') {
-      return 'Please add your email';
+      return MessageText.emptyEmailField;
     }
     // Check if the entered email is valid using a regular expression
     if (!RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$').hasMatch(value)) {
-      return 'Please add a valid email address';
+      return MessageText.invalidEmail;
     }
 
     return null;

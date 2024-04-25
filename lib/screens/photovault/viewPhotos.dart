@@ -4,13 +4,13 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/routes.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:provider/provider.dart';
 
 class ViewPhotosScreen extends StatefulWidget {
-  static const routeName = 'view-photos-screen';
   const ViewPhotosScreen({
     super.key,
   });
@@ -60,7 +60,7 @@ class _ViewPhotosScreenState extends State<ViewPhotosScreen>
                         itemBuilder: (context, index) {
                           return GestureDetector(
                             onTap: (() => GoRouter.of(context).push(
-                                    '/${ViewPictureScreen.routeName}',
+                                    '/${AppRoutes.viewPictureScreen}',
                                     extra: {
                                       "url": photovault.files[index],
                                       "fromFile": false,

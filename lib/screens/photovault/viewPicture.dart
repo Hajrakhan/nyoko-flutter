@@ -4,7 +4,6 @@ import 'package:shimmer/shimmer.dart';
 import 'dart:io';
 
 class ViewPictureScreen extends StatefulWidget {
-  static const routeName = 'viewPictureScreen';
   final String url;
   final bool? fromFile;
   const ViewPictureScreen({super.key, required this.url, this.fromFile});

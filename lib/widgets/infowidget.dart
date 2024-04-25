@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:nyoko/Utils/consts/app_strings.dart';
 
 class InfoWidget extends StatefulWidget {
   final String? content;
@@ -36,7 +37,7 @@ class _InfoWidgetState extends State<InfoWidget> {
     // Reset _isVisible to true when the widget is updated
     _isVisible = true;
 
-    if (widget.type == 'success') {
+    if (widget.type == AppString.success) {
       Timer(const Duration(seconds: 4), () {
         setState(() {
           _isVisible = false;
@@ -54,14 +55,14 @@ class _InfoWidgetState extends State<InfoWidget> {
       width: MediaQuery.of(context).size.width,
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 30),
       decoration: BoxDecoration(
-        color: widget.type == 'error'
+        color: widget.type == AppString.error
             ? const Color.fromARGB(255, 255, 69, 58).withOpacity(0.22)
             : const Color.fromARGB(255, 52, 199, 89).withOpacity(0.22),
 
         borderRadius: BorderRadius.circular(7),
         //red colour border
         border: Border.all(
-          color: widget.type == 'error'
+          color: widget.type == AppString.error
               ? const Color.fromARGB(255, 255, 69, 58)
               : const Color.fromARGB(255, 52, 199, 89),
           width: 1,
@@ -73,7 +74,7 @@ class _InfoWidgetState extends State<InfoWidget> {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (widget.type == 'error')
+            if (widget.type == AppString.error)
               SvgPicture.asset(
                 'assets/icons/error.svg',
               ),
