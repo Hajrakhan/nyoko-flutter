@@ -8,10 +8,13 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/Utils/routes.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/screens/forget_password_screen.dart';
+import 'package:nyoko/dashboard/screens/home_screen.dart';
+import 'package:nyoko/dashboard/screens/search_screen.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/notifications/notification_screen.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -46,9 +49,7 @@ import 'package:nyoko/screens/becomeaph/becomePhotographer.dart';
 import 'package:nyoko/screens/becomeaph/onboarding.dart';
 import 'package:nyoko/screens/bookings/details.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
-import 'package:nyoko/screens/bookings/search.dart';
 import 'package:nyoko/screens/calander/calander.dart';
-import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/chat/messaging.dart';
 import 'package:nyoko/screens/checklist.dart';
 import 'package:nyoko/screens/common/aboutus.screen.dart';
@@ -56,7 +57,6 @@ import 'package:nyoko/screens/common/contact_us.dart';
 import 'package:nyoko/screens/common/feedback.dart';
 import 'package:nyoko/screens/common/invite.dart';
 import 'package:nyoko/screens/common/privacypolicy.dart';
-import 'package:nyoko/screens/homescreen.dart';
 import 'package:nyoko/screens/leaderboard/leaderboard.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/create.dart';
@@ -70,7 +70,7 @@ import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/settings/account.dart';
 import 'package:nyoko/screens/settings/bookmarkeduser.dart';
 import 'package:nyoko/screens/settings/settings.dart';
-import 'package:nyoko/screens/splash.dart';
+import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -189,8 +189,8 @@ class _MyAppState extends State<MyApp> {
               builder: (context, __) => SplashScreen(),
             ),
             GoRoute(
-                path: AppRoutes.homeScreen,
-                builder: (_, __) => const HomeScreen()),
+                path: AppRoutes.homeScreenUser,
+                builder: (_, __) => HomeScreen()),
             GoRoute(
                 path: AppRoutes.loginScreen, builder: (_, __) => LoginScreen()),
             GoRoute(
@@ -227,7 +227,7 @@ class _MyAppState extends State<MyApp> {
                       avatar: avatar,
                     );
                   } else {
-                    return const NotificationsScreen();
+                    return NotificationsScreen();
                   }
                 }),
 
@@ -281,7 +281,7 @@ class _MyAppState extends State<MyApp> {
 
             //selectedIndex for dashboard is 0
             GoRoute(
-                path: AppRoutes.dashboardScreen,
+                path: AppRoutes.homeScreenPhotographer,
                 builder: (_, __) => BottomBarNew(
                       selectedIndex: 0,
                     )),
@@ -296,7 +296,7 @@ class _MyAppState extends State<MyApp> {
                     )),
             GoRoute(
                 path: AppRoutes.chatsScreen,
-                builder: (_, __) => const NotificationsScreen()),
+                builder: (_, __) => NotificationsScreen()),
             GoRoute(
                 path: AppRoutes.changeCurrencyScreen,
                 builder: (_, __) => const ChangeCurrency()),
@@ -329,7 +329,7 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: AppRoutes.searchScreen,
                 builder: (_, __) =>
-                    SearcedScreen(__.pathParameters['searched'])),
+                    SearchedScreen(search: __.pathParameters['searched'])),
             GoRoute(
                 path: AppRoutes.bookingDetailsScreen,
                 builder: (_, __) {
@@ -374,8 +374,9 @@ class _MyAppState extends State<MyApp> {
                 }),
             GoRoute(
                 path: AppRoutes.searchScreen,
-                builder: (context, __) => SearcedScreen(
-                    ModalRoute.of(context)!.settings.arguments as String)),
+                builder: (context, __) => SearchedScreen(
+                    search:
+                        ModalRoute.of(context)!.settings.arguments as String)),
             //explore page is on index 2 in bottom bar
             GoRoute(
                 path: AppRoutes.exploreScreen,

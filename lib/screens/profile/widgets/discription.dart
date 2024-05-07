@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget discriptionP({required String title}) {

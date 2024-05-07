@@ -4,7 +4,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../../Utils/consts/consts.dart';
+import '../../../Utils/styles/consts.dart';
 
 Widget smallHeading(String text) {
   return Text(

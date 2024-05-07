@@ -5,7 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/models/photogapherProfile.dart' as pkg;
 import 'package:nyoko/models/photogapherProfile.dart';

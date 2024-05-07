@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/routes.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/blocked.dart';

@@ -1,15 +1,21 @@
 import 'dart:convert';
 
 import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/file.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/searched.dart';
-import 'package:nyoko/models/searchedUser.dart';
+import 'package:nyoko/dashboard/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
+import 'package:nyoko/providers/search.dart';
 
 class SearchData {
-  Future<List<SearchedUserModel>> searchUser(String search,
-      {int? pageKey, int? pageSize, String? date}) async {
+  Future<List<SearchedUserModel>> searchUser(
+    String search, {
+    int? pageKey,
+    int? pageSize,
+  }) async {
     try {
       final response;
       if (pageKey != null) {
@@ -23,9 +29,22 @@ class SearchData {
       }
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
+        List<BookmarkedUserModel> bookmarkedUsers =
+            await UserData().getBookmarkUser();
+        List<int> savedUsers =
+            bookmarkedUsers.map((user) => user.bookmarkedUser!.id!).toList();
         List<SearchedUserModel> searched = [];
-        for (var i = 0; i < data.length; i++) {
-          searched.add(SearchedUserModel.fromMap(data[i]));
+        for (var userData in data) {
+          try {
+            SearchedUserModel searchedUser =
+                SearchedUserModel.fromMap(userData);
+            searchedUser.isBookmarked =
+                savedUsers.contains(searchedUser.photographer!.id);
+            searched.add(searchedUser);
+          } catch (e) {
+            print('Error parsing searched user data: $e');
+            // Handle the error or skip the problematic data
+          }
         }
         return searched;
       } else {

@@ -5,7 +5,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/models/chat.dart';
+import 'package:nyoko/notifications/chat_model.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';

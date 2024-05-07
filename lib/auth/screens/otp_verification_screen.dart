@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/screens/widgets/button.dart';
@@ -140,8 +140,7 @@ class OtpVerificationScreen extends StatelessWidget {
                 children: [
                   Text(
                     AppString.otpNotRecieved,
-                    style:
-                        AppStyles.captionSemiBold(ColorConsts.kBodyTextColor),
+                    style: AppStyles.captionSemiBold(),
                   ),
                   TextButton(
                     onPressed: controller.resendOTP,

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/photoshoot/models/bookings.dart';
 
 class BookingP with ChangeNotifier {
   List<BookingModel> _bookings = [];

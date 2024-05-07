@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:nyoko/Utils/api.dart';
-import 'package:nyoko/models/chat.dart';
+import 'package:nyoko/notifications/chat_model.dart';
 import 'package:web_socket_channel/io.dart';
 
 class ChatController {

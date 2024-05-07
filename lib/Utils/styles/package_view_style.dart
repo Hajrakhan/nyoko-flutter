@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 
-import '../consts/consts.dart';
+import 'consts.dart';
 
 class PackageViewStyles {
   static TextStyle packageHeadingStyle() => const TextStyle(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/Shimmer/package_card.dart';
+import 'package:nyoko/Utils/lazyloading/package_card.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/packagesp.dart';
@@ -10,13 +10,13 @@ import 'package:nyoko/screens/packages/view.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/createpackagebtn.dart';
 import 'package:nyoko/widgets/photoshoots/package.dart';
-import 'package:nyoko/widgets/topbar.dart';
+import 'package:nyoko/widgets/Reused_widgets/topbar.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../Utils/routes.dart';
+import '../Utils/consts/routes.dart';
 
 class PackagesScreen extends StatefulWidget {
   const PackagesScreen({super.key});

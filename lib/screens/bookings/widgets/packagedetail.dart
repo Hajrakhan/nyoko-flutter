@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/styles/package_view_style.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 

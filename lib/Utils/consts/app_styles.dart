@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
 
 class AppStyles {
   static String fontFamily = 'Lato';
 
-  static TextStyle appNameStyle() => TextStyle(
+  static TextStyle H1Bold() => TextStyle(
         fontSize: 50,
         fontFamily: fontFamily,
         fontWeight: FontWeight.w700,
@@ -14,10 +14,35 @@ class AppStyles {
   static TextStyle headingSemiBold() => const TextStyle(
       fontSize: 22, fontWeight: FontWeight.w600, fontFamily: kFontFamily);
 
-  static TextStyle smallBodySemiBold(Color color) => TextStyle(
+  static TextStyle body() => const TextStyle(
+        color: ColorConsts.kTextColor,
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+        fontFamily: kFontFamily,
+        letterSpacing: 1,
+      );
+
+  static TextStyle bodyBold({Color color = ColorConsts.kTextColor}) =>
+      TextStyle(
+        color: color,
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        fontFamily: kFontFamily,
+      );
+
+  static TextStyle smallBodySemiBold(Color color,
+          {double letterspacing = 0.0}) =>
+      TextStyle(
+          fontSize: 14,
+          color: color,
+          fontWeight: FontWeight.w600,
+          fontFamily: fontFamily,
+          letterSpacing: letterspacing);
+
+  static TextStyle smallBody(Color color) => TextStyle(
         fontSize: 14,
         color: color,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w400,
         fontFamily: fontFamily,
       );
 
@@ -33,13 +58,17 @@ class AppStyles {
         overflow: TextOverflow.ellipsis,
       );
 
-  static TextStyle captionSemiBold(Color color) => TextStyle(
+  static TextStyle captionSemiBold(
+          {Color color = ColorConsts.kBodyTextColor}) =>
+      TextStyle(
         color: color,
         fontWeight: FontWeight.w600,
         fontSize: 12.0,
       );
-  static TextStyle caption() => const TextStyle(
-        color: ColorConsts.kBodyTextColor,
+
+  static TextStyle caption({Color color = ColorConsts.kBodyTextColor}) =>
+      TextStyle(
+        color: color,
         fontSize: 12,
       );
 

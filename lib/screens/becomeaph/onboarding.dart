@@ -3,7 +3,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/routes.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/screens/widgets/button.dart';
 import 'package:nyoko/screens/becomeaph/becomePhotographer.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';

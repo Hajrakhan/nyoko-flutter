@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/photoshoot/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 
 class PackageProvider with ChangeNotifier {

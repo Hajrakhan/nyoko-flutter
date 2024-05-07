@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
 
 Widget subTitle({required String title}) {
   return Padding(

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/models/searchedUser.dart';
+import 'package:nyoko/dashboard/models/searchedUser.dart';
 import 'package:nyoko/providers/userP.dart';
-import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
+import 'package:nyoko/dashboard/widgets/user_card.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:nyoko/widgets/topbar.dart';
+import 'package:nyoko/widgets/Reused_widgets/topbar.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -118,7 +118,7 @@ class _BookMarkedUserScreenState extends State<BookMarkedUserScreen> {
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: snapshot.data!.length,
                             itemBuilder: (context, index) {
-                              return SearchedUser(
+                              return SearchedUser1(
                                 searched: SearchedUserModel(
                                   isBookmarked: true,
                                   minPrice: 'QAR111',

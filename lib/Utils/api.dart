@@ -18,7 +18,6 @@ class ApiWrapper {
     if (isauthenticated) {
       final LocalStorage storage = LocalStorage('nyoko');
       final token = storage.getItem('token');
-      print(token);
 
       headers = {
         'Content-Type': 'application/json',
@@ -44,7 +43,6 @@ class ApiWrapper {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token'
       };
-      print(token);
     } else {
       headers = {
         'Content-Type': 'application/json',
@@ -137,26 +135,6 @@ class ApiWrapper {
       return await http.delete(Uri.parse(_baseUrl! + _version! + path),
           headers: headers);
     }
-  }
-
-  static Future<http.Response> patch(String path,
-      {Map<String, String>? headers,
-      body,
-      bool isauthenticated = false}) async {
-    if (isauthenticated) {
-      final LocalStorage storage = LocalStorage('nyoko');
-      final token = storage.getItem('token');
-      headers = {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $token'
-      };
-    } else {
-      headers = {
-        'Content-Type': 'application/json',
-      };
-    }
-    return await http.patch(Uri.parse(_baseUrl! + _version! + path),
-        headers: headers, body: body);
   }
 
   //UPDATE PACKAGE WITH MULTIPART //same as create just if the image is null it will not throw an error

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/photoshoot/models/bookings.dart';
 import 'package:nyoko/models/deliverable%20.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';

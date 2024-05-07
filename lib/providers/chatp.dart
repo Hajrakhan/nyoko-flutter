@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/chat.dart';
-import 'package:nyoko/models/chat.dart';
+import 'package:nyoko/notifications/chat_model.dart';
 
 class ChatProvider with ChangeNotifier {
   ChatController chatController = ChatController();
@@ -50,7 +50,7 @@ class ChatProvider with ChangeNotifier {
   //constuctor for getting chats on start
 
   ChatProvider() {
-    getPaginatedChats();
+    // getPaginatedChats();
     // getChats();
   }
   //call this to get chats when consumer is built
@@ -64,24 +64,6 @@ class ChatProvider with ChangeNotifier {
             chatIsLoading = false
           });
       notifyListeners();
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  //call this to get chats when consumer is built
-  //this is called in the consumer dashboard
-  Future<List<ChatModel>> getPaginatedChats(
-      {int? pageKey = 0, int? pageSize = 5}) async {
-    try {
-      chatIsLoading = true;
-      await ChatController.getChats(pageKey, pageSize).then((value) => {
-            chatIsLoading = false,
-            if (chats != value) paginatedChats = value,
-          });
-      notifyListeners();
-
-      return paginatedChats;
     } catch (e) {
       rethrow;
     }

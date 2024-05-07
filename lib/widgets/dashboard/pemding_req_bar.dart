@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/routes.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/styles/dashboard_styles.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/screens/photoshoots.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
+import 'package:nyoko/photoshoot/screens/photoshoots_screen.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 Widget pendinReqBarDesktop(BuildContext context, String count) {
@@ -12,7 +14,9 @@ Widget pendinReqBarDesktop(BuildContext context, String count) {
     children: [
       Row(
         children: [
-          Text('($count)', style: DashboardStyles.pendingRequestsCountStyle()),
+          Text('($count)',
+              style: AppStyles.captionSemiBold(
+                  color: ColorConsts.kHeadingsAndLogosColor)),
           Text(
               ' Active Requests'
                   .split(' ')

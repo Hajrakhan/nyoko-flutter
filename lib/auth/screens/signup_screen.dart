@@ -2,10 +2,10 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/routes.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
@@ -140,8 +140,8 @@ class SignupScreen extends StatelessWidget {
                       ),
                       RichText(
                         text: TextSpan(
-                          style:
-                              AppStyles.captionSemiBold(ColorConsts.kTextColor),
+                          style: AppStyles.captionSemiBold(
+                              color: ColorConsts.kTextColor),
                           children: <TextSpan>[
                             const TextSpan(
                                 text: 'By clicking Sign Up, you agree to our '),

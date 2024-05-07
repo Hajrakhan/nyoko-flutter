@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/routes.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/dashboard/screens/home_screen.dart';
+import 'package:nyoko/explore/screens/explore_screen.dart';
+import 'package:nyoko/notifications/notification_screen.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/screens/calander/calander.dart';
-import 'package:nyoko/screens/chat/chats.dart';
 import 'package:nyoko/screens/dashboard.dart';
-import 'package:nyoko/screens/explore.dart';
-import 'package:nyoko/screens/homescreen.dart';
-import 'package:nyoko/screens/photoshoots.dart';
+import 'package:nyoko/photoshoot/screens/photoshoots_screen.dart';
 import 'package:nyoko/screens/settings/settings.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -31,10 +30,10 @@ class _BottomBarNewState extends State<BottomBarNew> {
 
   List<Widget> _buildScreens() {
     return [
-      const HomeScreen(),
-      const PhotoshootScreen(),
-      const ExploreScreen(),
-      const NotificationsScreen(),
+      HomeScreen(),
+      PhotoshootScreen(),
+      ExploreScreen(),
+      NotificationsScreen(),
       SettingsScreen(
           isPhotographer:
               Provider.of<ProfileP>(context).isVerifiedPhotographer(),
@@ -45,10 +44,10 @@ class _BottomBarNewState extends State<BottomBarNew> {
 
   List<Widget> _buildScreensPhotographer() {
     return [
-      const DashboardScreen(),
-      const PhotoshootScreen(),
+      DashboardScreen(),
+      PhotoshootScreen(),
       const CalenderScreen(),
-      const NotificationsScreen(),
+      NotificationsScreen(),
       SettingsScreen(
           isPhotographer:
               Provider.of<ProfileP>(context).isVerifiedPhotographer(),
@@ -83,7 +82,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
 
   @override
   void initState() {
-    Provider.of<ChatProvider>(context, listen: false).getPaginatedChats();
+    // Provider.of<ChatProvider>(context, listen: false).getPaginatedChats();
 
     _controller = PersistentTabController(initialIndex: widget.selectedIndex!);
     super.initState();
@@ -146,7 +145,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
         backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
         handleAndroidBackButtonPress: true,
         resizeToAvoidBottomInset: false,
-        stateManagement: false,
+        stateManagement: true,
 
         hideNavigationBar: //hide if keyboard is open
             MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,

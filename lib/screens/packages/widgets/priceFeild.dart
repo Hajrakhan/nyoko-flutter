@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 import '../../../Utils/consts/alignment_consts.dart';
-import '../../../Utils/routes.dart';
+import '../../../Utils/consts/routes.dart';
 
 Widget priceFeildPkg({
   required String hintText,

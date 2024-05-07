@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/models/searchedUser.dart';
+import 'package:nyoko/dashboard/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:provider/provider.dart';
@@ -66,10 +66,7 @@ class SearchP with ChangeNotifier {
     _loading = true;
     _searched = [];
     await SearchData()
-        .searchUser(search,
-            date: DateTime.now().toString(),
-            pageKey: pageKey,
-            pageSize: pageSize)
+        .searchUser(search, pageKey: pageKey, pageSize: pageSize)
         .then((value) => {
               _loading = false,
               setSearched(value),
@@ -89,24 +86,13 @@ class SearchP with ChangeNotifier {
 
     savedUsers = await userP.getSavedList();
     await SearchData()
-        .searchUser(search,
-            date: DateTime.now().toString(),
-            pageKey: pageKey,
-            pageSize: pageSize)
+        .searchUser(search, pageKey: pageKey, pageSize: pageSize)
         .then((value) => {
               setInyourAO(value),
               inyourAO = value,
               _loading = false,
             });
     return inyourAO;
-  }
-
-  //get searched photographers bu username retern usermodel list
-  Future<List<UserModel>> getPhotographerByUsername(String search) async {
-    _loading = true;
-    List<UserModel> searched =
-        await SearchData().searchPhotographerUsername(search);
-    return searched;
   }
 
   //retern photographer profile by id

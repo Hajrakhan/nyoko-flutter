@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 
-import '../consts/consts.dart';
+import 'consts.dart';
 
 class DashboardStyles {
   static TextStyle bookingStatusStyle() => const TextStyle(
@@ -37,12 +37,6 @@ class DashboardStyles {
       fontFamily: kFontFamily,
       fontWeight: FontWeight.w400,
       fontSize: 14);
-
-  static TextStyle pendingRequestsCountStyle() => const TextStyle(
-      color: ColorConsts.kHeadingsAndLogosColor,
-      fontFamily: kFontFamily,
-      fontWeight: FontWeight.w600,
-      fontSize: 12);
 
   static TextStyle pendingRequestsStyle() => const TextStyle(
       color: ColorConsts.kBodyTextColor,

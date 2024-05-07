@@ -2,20 +2,20 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/Shimmer/booking_card.dart';
+import 'package:nyoko/photoshoot/widgets/loading_card.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/routes.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/raiting.dart';
-import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/photoshoot/models/bookings.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/widgets/dashboard/pemding_req_bar.dart';
-import 'package:nyoko/widgets/photoshoots/not_found.dart';
-import 'package:nyoko/widgets/photoshoots/request_card.dart';
+import 'package:nyoko/photoshoot/widgets/not_found.dart';
+import 'package:nyoko/photoshoot/widgets/request_card.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/styles/dashboard_styles.dart';
@@ -28,7 +28,7 @@ import 'package:nyoko/screens/profile/profile.dart';
 import 'package:shimmer/shimmer.dart';
 
 class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key});
+  DashboardScreen({super.key});
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -101,7 +101,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemBuilder: (context, index) {
-                              return shimmerBookingCard(context);
+                              return ShimmerBookingCard();
                             },
                           )
                         : Column(
@@ -116,7 +116,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 itemBuilder: (context, index) {
                                   if (index == 0) {
                                     if (pendingRequests.isEmpty) {
-                                      return noRequestFound(1);
+                                      return NoPhotoshoot(index: 1);
                                     }
                                     return Container(
                                       color: Colors.green,

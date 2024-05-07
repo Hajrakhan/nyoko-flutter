@@ -173,28 +173,6 @@ String priceFormatter(int price) {
   return formatter.format(price);
 }
 
-void sendPushNotification(NotificationModel notification) async {
-  final notificationPush = FlutterLocalNotificationsPlugin();
-  notificationPush.show(
-      notification.id,
-      notification.title,
-      notification.description,
-      const NotificationDetails(
-        android: AndroidNotificationDetails('channel id', 'channel name',
-            largeIcon: DrawableResourceAndroidBitmap('app_icon'),
-            importance: Importance.max,
-            priority: Priority.high,
-            ongoing: false,
-            autoCancel: false,
-            playSound: true,
-            enableVibration: true,
-            icon: 'app_icon',
-            styleInformation: BigTextStyleInformation(''),
-            actions: []),
-      ),
-      payload: notification.url);
-}
-
 Future<XFile> testCompressAndGetFile(XFile file, String targetPath) async {
   var result = await FlutterImageCompress.compressAndGetFile(
     file.path,

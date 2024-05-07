@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
 
 Widget nothingFound(String message) => Container(
       padding: const EdgeInsets.only(

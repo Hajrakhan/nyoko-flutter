@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/models/availibility.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:provider/provider.dart';

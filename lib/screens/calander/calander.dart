@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
-import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
+import 'package:nyoko/photoshoot/models/bookings.dart';
 import 'package:nyoko/providers/bookings.dart';
-import 'package:nyoko/widgets/photoshoots/request_card.dart';
+import 'package:nyoko/photoshoot/widgets/request_card.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 

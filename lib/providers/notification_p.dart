@@ -54,36 +54,7 @@ class NotificationProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  //mark all notifications as read
-  Future<void> markAllAsRead() async {
-    //if there are no notifications or no unread notifications pass it
-    if (_notifications.isEmpty) return;
-    if (_notifications.every((element) => element.read == true)) return;
-    for (var i = 0; i < _notifications.length; i++) {
-      _notifications[i].read = true;
-
-      notifyListeners();
-    }
-
-    await Notifications().markAllAsRead();
-  }
-
-  Future<void> markNotificationAsRead(int? id) async {
-    //if there are no notifications or no unread notifications pass it
-    if (_notifications.isEmpty) return;
-    notifications.where((element) => element.id == id).first.read = true;
-    notifyListeners();
-    await Notifications().markNotificationAsRead(id);
-  }
-
   //delete notifications
-  Future<void> deleteNotifications() async {
-    if (_notifications.isEmpty) return;
-    _notifications = [];
-    await Notifications().deleteNotifications();
-
-    notifyListeners();
-  }
 
   NotificationProvider() {
     getNewNotifications();
@@ -99,10 +70,11 @@ class NotificationProvider with ChangeNotifier {
       final notification = NotificationModel.fromMap(data['new_notifications']);
 
       addNotification(notification);
-      sendPushNotification(notification);
+      // sendPushNotification(notification);
       //check for notification type and refresh data
       if (notification.type == 'new_chat') {
         //refresh chats
+
         ChatProvider().getChats();
       } else if (notification.type == 'booking_request_sent') {
         //refresh bookings

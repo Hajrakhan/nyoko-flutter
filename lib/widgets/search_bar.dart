@@ -4,7 +4,7 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget searchBar(
@@ -15,7 +15,7 @@ Widget searchBar(
 }) {
   final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
   Future<FindAutocompletePredictionsResponse> predictions =
-      Future.value(FindAutocompletePredictionsResponse([]));
+      Future.value(const FindAutocompletePredictionsResponse([]));
   return TypeAheadField(
     suggestionsCallback: (pattern) async {
       predictions = places.findAutocompletePredictions(pattern);

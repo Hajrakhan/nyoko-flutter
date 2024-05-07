@@ -6,9 +6,9 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
+import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
-import 'package:nyoko/Utils/routes.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
@@ -33,7 +33,6 @@ import '../../Utils/consts/color_consts.dart';
 // ignore: must_be_immutable
 class PhotographerProfile extends StatefulWidget {
   final int id;
-  String? location;
   List<int>? packagesonSearch;
   PhotographerProfile({
     Key? key,

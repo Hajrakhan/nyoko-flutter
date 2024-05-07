@@ -1,5 +1,5 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:nyoko/Utils/text_consts/message_texts.dart';
+import 'package:nyoko/Utils/consts/text_consts/message_texts.dart';
 
 class Validators {
   static String? validateEmail(String? value) {
