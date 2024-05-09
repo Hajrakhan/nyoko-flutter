@@ -126,11 +126,6 @@ class ProfileP with ChangeNotifier {
   }
 
   //set password
-  Future<int> setPassword(UpdatePasswordModel password) async {
-    int status = await Profile.setPassword(password);
-    notifyListeners();
-    return status;
-  }
 
   //become a photographer
   Future<int> becomePhotographer(String nationalId, String portfolio) async {
@@ -162,14 +157,6 @@ class ProfileP with ChangeNotifier {
     int status = await Profile.updateCurrency(code);
     LocalStorage storage = LocalStorage('nyoko');
     storage.setItem('currency', code);
-    return status;
-  }
-
-  //update username
-  Future updateUsername(String username, String pass) async {
-    dynamic status = await Profile.updateUsername(username, pass);
-    LocalStorage storage = LocalStorage('nyoko');
-    storage.setItem('username', username);
     return status;
   }
 

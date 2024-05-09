@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 
-Widget submitBtnCommon({
-  required String text,
-  required Function() onPressed,
-}) {
+Widget submitBtnCommon({required String text, required Function() onPressed}) {
   return ElevatedButton(
     onPressed: onPressed,
     style: ElevatedButton.styleFrom(
@@ -20,10 +18,7 @@ Widget submitBtnCommon({
     ),
     child: Text(
       text,
-      style: const TextStyle(
-          color: ColorConsts.kBackgroundColor,
-          fontSize: 16,
-          fontWeight: FontWeight.w700),
+      style: AppStyles.bodyBold(color: ColorConsts.kBackgroundColor),
     ),
   );
 }
@@ -46,12 +41,7 @@ Widget cancelBtnCommon({
         side: const BorderSide(color: ColorConsts.kBodyTextColor),
       ),
     ),
-    child: Text(
-      text,
-      style: const TextStyle(
-        color: ColorConsts.kBodyTextColor,
-        fontSize: 16,
-      ),
-    ),
+    child: Text(text,
+        style: AppStyles.bodyBold(color: ColorConsts.kBodyTextColor)),
   );
 }

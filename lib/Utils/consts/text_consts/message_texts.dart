@@ -19,4 +19,8 @@ class MessageText {
   static String resetPasswordLinkSent = 'Password reset link sent';
   static String resetPasswordLinkSentBody =
       "Please check your email for a password reset link. If you don’t see it in your inbox within a few minutes, please check your spam folder.";
+
+  static String emailUpdatedSuccessfully = 'Email updated successfully';
+  static String emailNotUpdated = 'Error updating email';
+  static String emailDoNotMatch = 'Please add same email adress in both fields';
 }

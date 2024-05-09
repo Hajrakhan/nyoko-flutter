@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/consts/text_consts/text_field_hints.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/screens/widgets/button.dart';
@@ -80,7 +81,7 @@ class ResetPassScreen extends StatelessWidget {
                               height: 20,
                             ),
                             ReusedWidgets.inputCustom(
-                                hint: AppString.codeField,
+                                hint: TextFieldHint.codeField,
                                 controller: controller.codeController.value,
                                 obscureText: false,
                                 keyboardType: TextInputType.emailAddress,
@@ -93,7 +94,7 @@ class ResetPassScreen extends StatelessWidget {
                               height: 20,
                             ),
                             ReusedWidgets.inputCustom(
-                                hint: AppString.newPassword,
+                                hint: TextFieldHint.newPassword,
                                 controller: controller.passController.value,
                                 obscureText: true,
                                 keyboardType: TextInputType.emailAddress,
@@ -102,7 +103,7 @@ class ResetPassScreen extends StatelessWidget {
                               height: 20,
                             ),
                             ReusedWidgets.inputCustom(
-                              hint: AppString.confirmPassword,
+                              hint: TextFieldHint.confirmPassword,
                               controller: controller.passController.value,
                               obscureText: true,
                               keyboardType: TextInputType.emailAddress,

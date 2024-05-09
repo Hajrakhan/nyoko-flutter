@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/consts/text_consts/text_field_hints.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
@@ -76,7 +77,7 @@ class SignupScreen extends StatelessWidget {
                         height: 40,
                       ),
                       ReusedWidgets.inputCustom(
-                          hint: AppString.fullnameFieldHint,
+                          hint: TextFieldHint.fullnameFieldHint,
                           controller: controller.nameController.value,
                           obscureText: false,
                           keyboardType: TextInputType.name,
@@ -85,7 +86,7 @@ class SignupScreen extends StatelessWidget {
                         height: 20,
                       ),
                       ReusedWidgets.inputCustom(
-                          hint: AppString.emailFeildHint,
+                          hint: TextFieldHint.emailFeildHint,
                           controller: controller.emailController.value,
                           obscureText: false,
                           keyboardType: TextInputType.emailAddress,
@@ -97,7 +98,7 @@ class SignupScreen extends StatelessWidget {
                       //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
 
                       ReusedWidgets.inputCustom(
-                          hint: AppString.usernameFieldHint,
+                          hint: TextFieldHint.usernameFieldHint,
                           controller: controller.usernameController.value,
                           obscureText: false,
                           keyboardType: TextInputType.name,
@@ -106,12 +107,13 @@ class SignupScreen extends StatelessWidget {
                       const SizedBox(
                         height: 20,
                       ),
-                      Text(AppString.usernameNote, style: AppStyles.caption()),
+                      Text(TextFieldHint.usernameNote,
+                          style: AppStyles.caption()),
                       const SizedBox(
                         height: 20,
                       ),
                       ReusedWidgets.inputCustom(
-                          hint: AppString.passwordFieldHint,
+                          hint: TextFieldHint.passwordFieldHint,
                           controller: controller.passwordController.value,
                           obscureText: controller.showPass.value,
                           trailingIcon: GestureDetector(
@@ -134,7 +136,8 @@ class SignupScreen extends StatelessWidget {
                       ),
 
                       //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
-                      Text(AppString.passwordNote, style: AppStyles.caption()),
+                      Text(TextFieldHint.passwordNote,
+                          style: AppStyles.caption()),
                       const SizedBox(
                         height: 40,
                       ),

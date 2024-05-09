@@ -5,17 +5,8 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/account/blocked.dart';
-import 'package:nyoko/screens/account/change_currency.dart';
-import 'package:nyoko/screens/account/change_email.dart';
-import 'package:nyoko/screens/account/change_password.dart';
-import 'package:nyoko/screens/account/change_username.dart';
-import 'package:nyoko/screens/account/delete_account.dart';
-import 'package:nyoko/screens/account/revenue.dart';
-import 'package:nyoko/screens/common/invite.dart';
 import 'package:nyoko/screens/settings/widgets/settingTile.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class AccountScreen extends StatelessWidget {

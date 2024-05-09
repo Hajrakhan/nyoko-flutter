@@ -61,13 +61,4 @@ class UserP extends ChangeNotifier {
     String currency = storage.getItem('currency') ?? 'USD';
     return currency;
   }
-
-  Future getBlockedUsers() async {
-    isLoading = true;
-    UserData().getBlockedUsers().then((value) {
-      blockedUsers = value;
-      isLoading = false;
-      notifyListeners();
-    });
-  }
 }

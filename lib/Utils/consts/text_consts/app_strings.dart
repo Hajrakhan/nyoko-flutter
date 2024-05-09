@@ -55,18 +55,12 @@ class AppString {
   static String notificationTab2 = "Notifications";
   static String notificationTab3 = "New";
 
-  //field hints
-  static String emailFeildHint = 'Email address';
-  static String passwordFieldHint = 'Password';
-  static String fullnameFieldHint = 'Full Name';
-  static String usernameFieldHint = 'Username';
-  static String codeField = 'Code';
-  static String newPassword = 'New Password';
-  static String confirmPassword = 'Confirm Password';
-  static String usernameNote =
-      'Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Username cannot be less than 8 and greater than 20 characters.';
-  static String passwordNote =
-      "Note: Password should consist of at least 8 characters, including at least one lower case, one upper case, one numeric digit one special character.";
+  //ACCOUNT SETTINGS
+  static String changeEmailHeading = 'Add new email address';
+  static String changePasswordHeading = 'Add new password';
+  static String changeUsernameHeading = 'Add new username';
+  static String accountSettingSubmitButton = 'Submit';
+  static String accountSettingCancelButton = 'Cancel';
 
 //STRING CONSTS
   static String error = 'error';

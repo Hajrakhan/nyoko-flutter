@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
@@ -18,17 +19,18 @@ class ReusedWidgets {
         style: AppStyles.smallBodySemiBold(color));
   }
 
-  static Widget inputCustom(
-      {required String hint,
-      required TextEditingController controller,
-      required bool obscureText,
-      required TextInputType keyboardType,
-      //optional trailing icon
-      Widget? trailingIcon,
-      required String? Function(String?)? validator,
-      Function()? onEditingComplete,
-      String? errorText,
-      bool? readOnly}) {
+  static Widget inputCustom({
+    required String hint,
+    required TextEditingController controller,
+    required bool obscureText,
+    required TextInputType keyboardType,
+    //optional trailing icon
+    Widget? trailingIcon,
+    required String? Function(String?)? validator,
+    Function()? onEditingComplete,
+    String? errorText,
+    bool? readOnly,
+  }) {
     return TextFormField(
       key: Key(hint),
       controller: controller,
@@ -47,24 +49,18 @@ class ReusedWidgets {
       //call the function when out of focus
 
       textInputAction: TextInputAction.next,
-      style: const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
-        fontFamily: kFontFamily,
-        letterSpacing: 1,
-        color: ColorConsts.kHeadingsAndLogosColor,
-        height: 1.2,
-      ),
+      style: AppStyles.bodyBold(color: ColorConsts.kHeadingsAndLogosColor),
       readOnly: readOnly ?? false,
       decoration: InputDecoration(
-        contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+        contentPadding:
+            const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
         //background color of the text field
         fillColor: ColorConsts.kCardsColor,
         filled: true,
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
           borderSide: const BorderSide(
-            color: ColorConsts.kCardsColor,
+            color: ColorConsts.kInputFieldColor,
           ),
         ),
         suffix: trailingIcon,
@@ -84,12 +80,7 @@ class ReusedWidgets {
             color: Colors.red,
           ),
         ),
-        hintStyle: const TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-          fontFamily: kFontFamily,
-          color: ColorConsts.kHeadingsAndLogosColor,
-        ),
+        hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(7),
           borderSide: const BorderSide(

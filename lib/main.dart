@@ -10,6 +10,8 @@ import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/account_settings/screens/change_password_screen.dart';
+import 'package:nyoko/account_settings/screens/change_username_screen.dart';
 import 'package:nyoko/auth/screens/forget_password_screen.dart';
 import 'package:nyoko/dashboard/screens/home_screen.dart';
 import 'package:nyoko/dashboard/screens/search_screen.dart';
@@ -31,11 +33,9 @@ import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/providers/userP.dart';
-import 'package:nyoko/screens/account/blocked.dart';
+import 'package:nyoko/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/screens/account/change_currency.dart';
-import 'package:nyoko/screens/account/change_email.dart';
-import 'package:nyoko/screens/account/change_password.dart';
-import 'package:nyoko/screens/account/change_username.dart';
+import 'package:nyoko/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/screens/account/delete_account.dart';
 import 'package:nyoko/screens/account/payment.dart';
 import 'package:nyoko/screens/account/revenue.dart';
@@ -302,16 +302,16 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => const ChangeCurrency()),
             GoRoute(
                 path: AppRoutes.blockedUsersScreen,
-                builder: (_, __) => const BlockedUsers()),
+                builder: (_, __) => BlockedUsersScreen()),
             GoRoute(
                 path: AppRoutes.changeUsernameScreen,
-                builder: (_, __) => const ChangeUsername()),
+                builder: (_, __) => ChangeUsernameScreen()),
             GoRoute(
                 path: AppRoutes.changepasswordScreen,
-                builder: (_, __) => const ChangePassword()),
+                builder: (_, __) => ChangePassword()),
             GoRoute(
                 path: AppRoutes.changeEmailScreen,
-                builder: (_, __) => const ChangeEmail()),
+                builder: (_, __) => ChangeEmailScreen()),
             GoRoute(
                 path: AppRoutes.addPaymentScreen,
                 builder: (_, __) => const PaymentsScreen()),

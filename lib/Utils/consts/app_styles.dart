@@ -11,8 +11,13 @@ class AppStyles {
         fontWeight: FontWeight.w700,
         color: const Color.fromRGBO(238, 238, 238, 1),
       );
-  static TextStyle headingSemiBold() => const TextStyle(
-      fontSize: 22, fontWeight: FontWeight.w600, fontFamily: kFontFamily);
+  static TextStyle headingSemiBold(
+          {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+      TextStyle(
+          color: color,
+          fontSize: 22,
+          fontWeight: FontWeight.w600,
+          fontFamily: kFontFamily);
 
   static TextStyle body() => const TextStyle(
         color: ColorConsts.kTextColor,

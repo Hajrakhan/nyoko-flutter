@@ -15,4 +15,5 @@ class LoadingMessage {
   static String privacyPolicy = 'Privacy Policy';
 
   static String loading = 'Loading...';
+  static String updatingEmail = 'Changing email';
 }

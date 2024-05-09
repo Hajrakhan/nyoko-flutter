@@ -4,6 +4,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/text_consts/message_texts.dart';
+import 'package:nyoko/Utils/consts/text_consts/text_field_hints.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/screens/widgets/button.dart';
@@ -59,7 +60,7 @@ class LoginScreen extends StatelessWidget {
                           height: 10,
                         ),
                         ReusedWidgets.inputCustom(
-                            hint: AppString.emailFeildHint,
+                            hint: TextFieldHint.emailFeildHint,
                             controller: controller.emailController.value,
                             obscureText: false,
                             keyboardType: TextInputType.emailAddress,
@@ -68,7 +69,7 @@ class LoginScreen extends StatelessWidget {
                           height: 20,
                         ),
                         ReusedWidgets.inputCustom(
-                            hint: AppString.passwordFieldHint,
+                            hint: TextFieldHint.passwordFieldHint,
                             controller: controller.passwordController.value,
                             obscureText:
                                 controller.showPass.value ? false : true,

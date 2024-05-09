@@ -1,0 +1,147 @@
+import 'dart:ffi';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/text_consts/text_field_hints.dart';
+import 'package:nyoko/Utils/validators.dart';
+import 'package:nyoko/account_settings/account_setting_controller.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/models/updatepassword.dart';
+import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/screens/account/widgets/inputfeild.dart';
+import 'package:nyoko/screens/common/widgets/buttons.dart';
+import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/widgets/infowidget.dart';
+import 'package:provider/provider.dart';
+
+class ChangePassword extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    AccountController accountController = Get.put(AccountController());
+
+    return Scaffold(
+      appBar: AppBar(leading: backButton(context)),
+      body: Padding(
+        padding: const EdgeInsets.only(
+            left: AlignmentConstants.horizontalPadding,
+            right: AlignmentConstants.horizontalPadding),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 20),
+              ReusedWidgets.headingWidget(AppString.changePasswordHeading),
+              Obx(
+                () => Column(
+                  children: [
+                    const SizedBox(
+                      height: 40,
+                    ),
+                    accountController.error.value != ""
+                        ? Container(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: InfoWidget(
+                              content: accountController.error.value!,
+                              type: accountController.isError.value == true
+                                  ? AppString.error
+                                  : AppString.success,
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                    ReusedWidgets.inputCustom(
+                        hint: TextFieldHint.currentPassword,
+                        controller: accountController.passwordController,
+                        obscureText:
+                            accountController.showPassword.value ? false : true,
+                        trailingIcon: GestureDetector(
+                          onTap: accountController.onIconClick,
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 5, top: 5),
+                            child: Icon(
+                              accountController.showPassword.value
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                              color: Colors.grey,
+                              size: 20,
+                            ),
+                          ),
+                        ),
+                        keyboardType: TextInputType.visiblePassword,
+                        validator: Validators.passwordValidation),
+                    const SizedBox(height: 20),
+                    ReusedWidgets.inputCustom(
+                        hint: TextFieldHint.newPassword,
+                        controller: accountController.newPasswordController,
+                        obscureText: accountController.showPassword1.value
+                            ? false
+                            : true,
+                        trailingIcon: GestureDetector(
+                          onTap: accountController.onIconClickNewPassword,
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              right: 5,
+                            ),
+                            child: Icon(
+                              accountController.showPassword1.value
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                              color: Colors.grey,
+                              size: 20,
+                            ),
+                          ),
+                        ),
+                        keyboardType: TextInputType.visiblePassword,
+                        validator: Validators.passwordValidation),
+                    const SizedBox(height: 20),
+                    ReusedWidgets.inputCustom(
+                        hint: TextFieldHint.repeatPassword,
+                        controller: accountController.confirmPasswordController,
+                        obscureText: accountController.showPassword2.value
+                            ? false
+                            : true,
+                        trailingIcon: GestureDetector(
+                          onTap: accountController.onIconClickRepeatPassword,
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              right: 5,
+                            ),
+                            child: Icon(
+                              accountController.showPassword2.value
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                              color: Colors.grey,
+                              size: 20,
+                            ),
+                          ),
+                        ),
+                        keyboardType: TextInputType.visiblePassword,
+                        validator: Validators.passwordValidation),
+                    const SizedBox(height: 30),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        cancelBtnCommon(
+                            text: 'Cancel',
+                            onPressed: () =>
+                                accountController.onCancel(context)),
+                        submitBtnCommon(
+                            text: 'Submit',
+                            onPressed: () =>
+                                accountController.onChangePassword(context))
+                      ],
+                    )
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
