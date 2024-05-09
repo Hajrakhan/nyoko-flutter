@@ -37,15 +37,26 @@ Widget inputFeild({
     textInputAction: TextInputAction.next,
     style: const TextStyle(
       fontSize: 16,
-      fontWeight: FontWeight.w600,
+      fontWeight: FontWeight.w500,
       fontFamily: kFontFamily,
       letterSpacing: 1,
       color: ColorConsts.kHeadingsAndLogosColor,
       height: 1.2,
     ),
     decoration: InputDecoration(
+      contentPadding: EdgeInsets.only(left: 20, top: 10, bottom: 10),
+      label: Text(
+        hintText,
+        style: const TextStyle(
+          fontWeight: FontWeight.w600,
+          fontSize: 15,
+          fontFamily: kFontFamily,
+          color: ColorConsts.kBodyTextColor,
+        ),
+      ),
       //background color of the text field
       fillColor: ColorConsts.kCardsColor,
+      floatingLabelBehavior: FloatingLabelBehavior.auto,
       counterStyle: const TextStyle(
         color: ColorConsts.kHeadingsAndLogosColor,
         fontFamily: kFontFamily,
@@ -59,7 +70,6 @@ Widget inputFeild({
           color: ColorConsts.kInputFieldColor,
         ),
       ),
-      hintText: hintText,
       errorText: errorText,
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
@@ -67,14 +77,7 @@ Widget inputFeild({
           color: Colors.red,
         ),
       ),
-      hintStyle: const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
-        fontFamily: kFontFamily,
-        letterSpacing: 1,
-        color: ColorConsts.kHeadingsAndLogosColor,
-        height: 1.2,
-      ),
+
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(

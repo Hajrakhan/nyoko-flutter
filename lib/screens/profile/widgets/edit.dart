@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
@@ -15,6 +18,7 @@ import 'package:nyoko/screens/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/screens/profile/widgets/profilepic.dart';
 import 'package:nyoko/screens/profile/widgets/submit.dart';
 import 'package:nyoko/widgets/infowidget.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 class EditProfile extends StatefulWidget {
@@ -115,21 +119,24 @@ class _EditProfileState extends State<EditProfile> {
                     children: [
                       headingProfile(title: 'Profile Photo*', fontSize: 20),
                       TextButton(
-                        onPressed: (() => {
-                              ImagePicker()
-                                  .pickImage(source: ImageSource.gallery)
-                                  .then((value) {
-                                if (value != null) {
-                                  EasyLoading.show(status: 'Uploading');
-                                  Provider.of<ProfileP>(context, listen: false)
-                                      .uploadProfileImage(value.path)
-                                      .then((value) => {
-                                            if (value == 200)
-                                              {EasyLoading.dismiss()}
-                                          });
-                                }
-                              })
-                            }),
+                        onPressed: () async {
+                          // bool? temp = await checkForPermissions(context);
+                          // if (temp == true) {
+                          ImagePicker()
+                              .pickImage(source: ImageSource.gallery)
+                              .then((value) {
+                            if (value != null) {
+                              EasyLoading.show(status: 'Uploading');
+                              Provider.of<ProfileP>(context, listen: false)
+                                  .uploadProfileImage(value.path)
+                                  .then((value) => {
+                                        if (value == 200)
+                                          {EasyLoading.dismiss()}
+                                      });
+                            }
+                          });
+                          // }
+                        },
                         child: const Text(
                           'Edit Photo',
                           style: TextStyle(
@@ -154,21 +161,24 @@ class _EditProfileState extends State<EditProfile> {
                     children: [
                       headingProfile(title: 'Cover Photo*', fontSize: 20),
                       TextButton(
-                        onPressed: (() => {
-                              ImagePicker()
-                                  .pickImage(source: ImageSource.gallery)
-                                  .then((value) {
-                                if (value != null) {
-                                  EasyLoading.show(status: 'Uploading');
-                                  Provider.of<ProfileP>(context, listen: false)
-                                      .uploadCoverPhoto(value.path)
-                                      .then((value) => {
-                                            if (value == 200)
-                                              {EasyLoading.dismiss()}
-                                          });
-                                }
-                              })
-                            }),
+                        onPressed: () async {
+                          bool? temp = await checkForPermissions(context);
+                          if (temp == true) {
+                            ImagePicker()
+                                .pickImage(source: ImageSource.gallery)
+                                .then((value) {
+                              if (value != null) {
+                                EasyLoading.show(status: 'Uploading');
+                                Provider.of<ProfileP>(context, listen: false)
+                                    .uploadCoverPhoto(value.path)
+                                    .then((value) => {
+                                          if (value == 200)
+                                            {EasyLoading.dismiss()}
+                                        });
+                              }
+                            });
+                          }
+                        },
                         child: const Text(
                           'Edit Photo',
                           style: TextStyle(
@@ -221,7 +231,7 @@ class _EditProfileState extends State<EditProfile> {
                               obscureText: false,
                               validator: Validators.genderValidation),
                           const SizedBox(
-                            height: 10,
+                            height: 20,
                           ),
                           //home town
                           inputFeild(
@@ -413,5 +423,61 @@ class _EditProfileState extends State<EditProfile> {
         ),
       ),
     );
+  }
+}
+
+Future<bool?> checkForPermissions(context) async {
+  // Check if permission to access gallery is granted
+  PermissionStatus status = await Permission.photos.request();
+  print(status);
+  if (status.isGranted || status.isLimited) {
+    // Permission is granted, proceed with picking image
+    return true;
+  } else if (status.isDenied ||
+      status.isPermanentlyDenied ||
+      status.isRestricted) {
+    if (Platform.isIOS) {
+      showCupertinoModalPopup<void>(
+        context: context,
+        builder: (BuildContext context) => CupertinoAlertDialog(
+          content: const Text(
+            "Nyoko doesn't have access to your photos or videos. To enable access, tap Settings and turn on Photos.",
+            style: TextStyle(
+                fontSize: 14,
+                fontFamily: kFontFamily,
+                fontWeight: FontWeight.w500),
+          ),
+          actions: <CupertinoDialogAction>[
+            CupertinoDialogAction(
+              /// This parameter indicates this action is the default,
+              /// and turns the action's text to bold text.
+              isDestructiveAction: true,
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text(
+                'Cancel',
+              ),
+            ),
+            CupertinoDialogAction(
+              textStyle: const TextStyle(
+                color: Colors.blue,
+              ),
+              isDestructiveAction: true,
+              onPressed: () {
+                openAppSettings();
+              },
+              child: const Text(
+                'Settings',
+              ),
+            ),
+          ],
+        ),
+      );
+    } else {
+      return true;
+    }
+  } else {
+    await Permission.photos.request();
   }
 }

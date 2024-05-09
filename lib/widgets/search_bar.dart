@@ -15,7 +15,6 @@ Widget searchBar(
 }) {
   final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
   Future<FindAutocompletePredictionsResponse> predictions =
-      // ignore: prefer_const_constructors
       Future.value(FindAutocompletePredictionsResponse([]));
   return TypeAheadField(
     suggestionsCallback: (pattern) async {

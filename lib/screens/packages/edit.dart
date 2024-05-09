@@ -15,6 +15,7 @@ import 'package:nyoko/screens/auth/widgets/button.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
+import 'package:nyoko/screens/profile/widgets/edit.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/screens/packages/widgets/cover.dart';
 import 'package:provider/provider.dart';
@@ -111,25 +112,32 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                       _selectedImagePath == null
                           ? pkgCoverButton(
                               context,
-                              (() => {
-                                    ImagePicker()
-                                        .pickImage(source: ImageSource.gallery)
-                                        .then((value) {
-                                      setState(() {
-                                        _selectedImagePath = value!.path;
-                                      });
-                                    })
-                                  }),
+                              () async {
+                                bool? temp = await checkForPermissions(context);
+                                print(temp);
+                                if (temp == true) {
+                                  ImagePicker()
+                                      .pickImage(source: ImageSource.gallery)
+                                      .then((value) {
+                                    setState(() {
+                                      _selectedImagePath = value!.path;
+                                    });
+                                  });
+                                }
+                              },
                             )
                           : GestureDetector(
-                              onTap: () => {
-                                ImagePicker()
-                                    .pickImage(source: ImageSource.gallery)
-                                    .then((value) {
-                                  setState(() {
-                                    _selectedImagePath = value!.path;
+                              onTap: () async {
+                                bool? temp = await checkForPermissions(context);
+                                if (temp == true) {
+                                  ImagePicker()
+                                      .pickImage(source: ImageSource.gallery)
+                                      .then((value) {
+                                    setState(() {
+                                      _selectedImagePath = value!.path;
+                                    });
                                   });
-                                })
+                                }
                               },
                               child: Stack(children: [
                                 //math the _selectedImagePath with urlRegEx

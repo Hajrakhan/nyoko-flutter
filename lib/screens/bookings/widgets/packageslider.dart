@@ -1,62 +1,150 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/screens/bookings/widgets/packagedetail.dart';
 import 'package:shimmer/shimmer.dart';
 
-Widget packagesSlider(BuildContext context, List<BookingItem> bookingItem) {
-  return CarouselSlider(
-    options: CarouselOptions(
-      height: 450,
-      viewportFraction: 1,
-      enableInfiniteScroll: false,
-      animateToClosest: false,
-      autoPlay: false,
-      autoPlayInterval: const Duration(seconds: 15),
-      autoPlayAnimationDuration: const Duration(milliseconds: 800),
-      autoPlayCurve: Curves.easeInOutSine,
-      padEnds: true,
-      enlargeCenterPage: false,
-      scrollDirection: Axis.horizontal,
-    ),
-    items: bookingItem.map((i) {
-      return Builder(
-        builder: (BuildContext context) {
-          return packageCardProfile(
-            image: i.coverImage ?? '',
-            title: i.name!.length > 20
-                ? '${i.name!.substring(0, 20)}...'
-                : i.name ?? '',
-            price: i.price ?? '',
-            category: i.catagoryId!.name ?? '',
-            location: i.bookingLocations![0].address ?? '',
-            about: i.description ?? '',
-            onPressed: () => {
-              //show bottom sheet for package details
-              showModalBottomSheet(
-                isScrollControlled: true,
-                context: context,
-                backgroundColor: ColorConsts.kCardsColor,
-                constraints: BoxConstraints(),
-                shape: const RoundedRectangleBorder(
-                  // <-- SEE HERE
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(20),
-                  ),
-                ),
-                builder: (context) => PackageDetails(bookingItem: i),
-              )
+class PackagesSlider extends StatefulWidget {
+  List<BookingItem>? bookingItem;
+
+  PackagesSlider({super.key, this.bookingItem});
+
+  @override
+  State<PackagesSlider> createState() => _PackagesSliderState();
+}
+
+class _PackagesSliderState extends State<PackagesSlider> {
+  int _activePage = 0;
+  PageController controller = PageController();
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          height: 480,
+          child: PageView(
+            onPageChanged: (i) {
+              setState(() {
+                _activePage = i;
+              });
             },
-          );
-        },
-      );
-    }).toList(
-      growable: false,
-    ),
-  );
+            controller: controller,
+            scrollDirection: Axis.horizontal,
+            children: widget.bookingItem!.map((i) {
+              return Builder(
+                builder: (BuildContext context) {
+                  return packageCardProfile(
+                    image: i.coverImage ?? '',
+                    title: i.name!.length > 20
+                        ? '${i.name!.substring(0, 20)}...'
+                        : i.name ?? '',
+                    price: i.price ?? '',
+                    category: i.catagoryId!.name ?? '',
+                    location: i.bookingLocations![0].address ?? '',
+                    about: i.description ?? '',
+                    onPressed: () => {
+                      //show bottom sheet for package details
+                      showModalBottomSheet(
+                        isScrollControlled: true,
+                        context: context,
+                        backgroundColor: ColorConsts.kCardsColor,
+                        constraints: BoxConstraints(),
+                        shape: const RoundedRectangleBorder(
+                          // <-- SEE HERE
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(20),
+                          ),
+                        ),
+                        builder: (context) => PackageDetails(bookingItem: i),
+                      )
+                    },
+                  );
+                },
+              );
+            }).toList(
+              growable: false,
+            ),
+          ),
+        ),
+        Container(
+            padding: EdgeInsets.only(top: 0),
+            color: Colors.black54,
+            child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List<Widget>.generate(
+                    widget.bookingItem!.length,
+                    (index) => Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 5),
+                          child: InkWell(
+                            onTap: () {
+                              controller.animateToPage(index,
+                                  duration: const Duration(milliseconds: 300),
+                                  curve: Curves.easeIn);
+                            },
+                            child: CircleAvatar(
+                              radius: _activePage == index ? 4 : 2,
+                              backgroundColor: _activePage == index
+                                  ? ColorConsts.kTextColor
+                                  : Colors.grey,
+                            ),
+                          ),
+                        )))),
+      ],
+    );
+    // return CarouselSlider(
+    //   options: CarouselOptions(
+    //     height: 450,
+    //     viewportFraction: 1,
+    //     enableInfiniteScroll: false,
+    //     animateToClosest: false,
+    //     autoPlay: false,
+    //     autoPlayInterval: const Duration(seconds: 15),
+    //     autoPlayAnimationDuration: const Duration(milliseconds: 800),
+    //     autoPlayCurve: Curves.easeInOutSine,
+    //     padEnds: true,
+    //     enlargeCenterPage: false,
+    //     scrollDirection: Axis.horizontal,
+    //   ),
+    //   items: bookingItem.map((i) {
+    //     return Builder(
+    //       builder: (BuildContext context) {
+    //         return packageCardProfile(
+    //           image: i.coverImage ?? '',
+    //           title: i.name!.length > 20
+    //               ? '${i.name!.substring(0, 20)}...'
+    //               : i.name ?? '',
+    //           price: i.price ?? '',
+    //           category: i.catagoryId!.name ?? '',
+    //           location: i.bookingLocations![0].address ?? '',
+    //           about: i.description ?? '',
+    //           onPressed: () => {
+    //             //show bottom sheet for package details
+    //             showModalBottomSheet(
+    //               isScrollControlled: true,
+    //               context: context,
+    //               backgroundColor: ColorConsts.kCardsColor,
+    //               constraints: BoxConstraints(),
+    //               shape: const RoundedRectangleBorder(
+    //                 // <-- SEE HERE
+    //                 borderRadius: BorderRadius.vertical(
+    //                   top: Radius.circular(20),
+    //                 ),
+    //               ),
+    //               builder: (context) => PackageDetails(bookingItem: i),
+    //             )
+    //           },
+    //         );
+    //       },
+    //     );
+    //   }).toList(
+    //     growable: false,
+    //   ),
+    // );
+  }
 }
 
 Widget packageCardProfile({
@@ -76,7 +164,7 @@ Widget packageCardProfile({
         border: Border.fromBorderSide(
           BorderSide(
             color: ColorConsts.kCardsColor,
-            width: 1,
+            width: 2,
           ),
         ),
       ),
@@ -86,7 +174,7 @@ Widget packageCardProfile({
           CachedNetworkImage(
             imageUrl: image,
             imageBuilder: (context, imageProvider) => Container(
-              height: 270,
+              height: 300,
               decoration: BoxDecoration(
                 image: DecorationImage(
                   image: imageProvider,
@@ -99,7 +187,7 @@ Widget packageCardProfile({
                 baseColor: Colors.black,
                 highlightColor: Colors.grey,
                 child: const SizedBox(
-                  height: 150,
+                  height: 300,
                   child: Icon(
                     Icons.image,
                     size: 50,
@@ -111,7 +199,7 @@ Widget packageCardProfile({
           ),
           const SizedBox(height: 10),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -136,17 +224,13 @@ Widget packageCardProfile({
               ],
             ),
           ),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Divider(
-              color: ColorConsts.kCardsColor,
-              thickness: 1,
-            ),
+          const Divider(
+            color: ColorConsts.kCardsColor,
+            thickness: 2,
           ),
-          const SizedBox(height: 16),
           //details text 3 line with ellipsis
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.all(10),
             child: Text(
               about,
               maxLines: 3,
