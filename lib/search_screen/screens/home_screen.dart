@@ -7,17 +7,18 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/lazyloading/user.dart';
 import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
-import 'package:nyoko/dashboard/controller/home_controller.dart';
-import 'package:nyoko/dashboard/models/searchedUser.dart';
-import 'package:nyoko/dashboard/widgets/user_card.dart';
+import 'package:nyoko/search_screen/controller/home_controller.dart';
+import 'package:nyoko/search_screen/models/searchedUser.dart';
+import 'package:nyoko/search_screen/widgets/user_card.dart';
 import 'package:nyoko/widgets/search_bar.dart';
 
 class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});
-  HomeController controller = Get.put(HomeController());
 
   @override
   Widget build(BuildContext context) {
+    HomeController controller = Get.put(HomeController());
+
     return Scaffold(
         backgroundColor: ColorConsts.kBackgroundColor,
         body: Container(
@@ -47,11 +48,8 @@ class HomeScreen extends StatelessWidget {
                           return userCardLazyLoading();
                         }, itemBuilder: (context, searched, index) {
                           return GestureDetector(
-                              onTap: () {
-                                GoRouter.of(context).push(
-                                  '/photographer-profile/${searched.photographer!.id ?? 0}',
-                                );
-                              },
+                              onTap: () => controller.openPhotographerProfile(
+                                  context, searched.photographer!.id, searched),
                               child: UserCard(
                                 isBookMarked: controller.pagingController.value
                                     .itemList![index].isBookmarked,

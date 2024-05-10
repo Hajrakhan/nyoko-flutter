@@ -1,27 +1,18 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/models/photogapherProfile.dart' as pkg;
-import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/search.dart';
-import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/profile/widgets/reviewSection.dart';
-import 'package:nyoko/screens/reviews/review.dart';
-import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:provider/provider.dart';
 import 'package:scrollable_clean_calendar/utils/extensions.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShow extends StatefulWidget {

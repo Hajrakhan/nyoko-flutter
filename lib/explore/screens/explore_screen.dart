@@ -1,19 +1,13 @@
-import 'dart:math';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/text_consts/loading_message.dart';
 import 'package:nyoko/explore/controller/explore_controller.dart';
-import 'package:nyoko/providers/search.dart';
-import 'package:nyoko/screens/bookings/photographer.dart';
-import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ExploreScreen extends StatelessWidget {

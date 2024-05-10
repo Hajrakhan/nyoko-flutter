@@ -2,18 +2,17 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/account_settings/account_setting_controller.dart';
-import 'package:nyoko/account_settings/blocked_user_controller.dart';
-import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/providers/userP.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:provider/provider.dart';
 
 class BlockedUsersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    BlockedUserController accountController = Get.put(BlockedUserController());
+    AccountController accountController = Get.put(AccountController());
     accountController.getBlockedUsers();
     return Scaffold(
         appBar: AppBar(
@@ -25,70 +24,67 @@ class BlockedUsersScreen extends StatelessWidget {
                 bottom: 20,
                 left: AlignmentConstants.horizontalPadding,
                 right: AlignmentConstants.horizontalPadding),
-            child: Obx(
-              () => Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 20),
-                  const Text(
-                    'Blocked Accounts',
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 20),
-                  Consumer<UserP>(builder: (context, UserP user, child) {
-                    if (user.isLoading == true) {
-                      return const SizedBox();
-                    } else {
-                      if (user.blockedUsers.isEmpty) {
-                        return Container(
-                          margin: const EdgeInsets.symmetric(vertical: 10),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 20, vertical: 20),
-                          width: double.infinity,
-                          height: 200,
-                          decoration: BoxDecoration(
-                            color: Colors.black,
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: const Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              SizedBox(
-                                height: 20,
-                              ),
-                              Text('No Account Found',
-                                  style: TextStyle(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 20),
+                ReusedWidgets.headingWidget(AppString.blockedAccountHeading),
+                const SizedBox(height: 20),
+                Obx(() {
+                  if (accountController.isLoading.value == true) {
+                    return const SizedBox();
+                  } else {
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (accountController.blockedUsers.isEmpty)
+                          Container(
+                            margin: const EdgeInsets.symmetric(vertical: 10),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 20),
+                            width: double.infinity,
+                            height: 200,
+                            decoration: BoxDecoration(
+                              color: Colors.black,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                Text(AppString.noAccountsFound,
+                                    style: AppStyles.bodyBold(
                                       color: ColorConsts.kHeadingsAndLogosColor,
-                                      fontFamily: 'Poppins',
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 18)),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              Text("You don't have any blocked accounts",
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      color: ColorConsts.kBodyTextColor,
-                                      fontFamily: 'Poppins',
-                                      fontWeight: FontWeight.w400,
-                                      fontSize: 14)),
-                            ],
+                                    )),
+                                const SizedBox(
+                                  height: 10,
+                                ),
+                                Text(AppString.noBlockAccounts,
+                                    textAlign: TextAlign.center,
+                                    style: AppStyles.smallBody(
+                                        ColorConsts.kBodyTextColor)),
+                              ],
+                            ),
                           ),
-                        );
-                      } else {
-                        return Column(
+                        Column(
                           children: [
-                            for (var i = 0; i < user.blockedUsers.length; i++)
+                            for (var i = 0;
+                                i < accountController.blockedUsers.length;
+                                i++)
                               Container(
-                                margin: EdgeInsets.symmetric(vertical: 12),
+                                margin:
+                                    const EdgeInsets.symmetric(vertical: 12),
                                 child: Row(
                                   children: [
                                     ClipOval(
                                       child: CachedNetworkImage(
                                         imageUrl:
-                                            '${user.blockedUsers[i].blockedUser!.profilePhoto}',
+                                            '${accountController.blockedUsers[i].blockedUser!.profilePhoto}',
                                         imageBuilder:
                                             (context, imageProvider) =>
                                                 Container(
@@ -101,7 +97,7 @@ class BlockedUsersScreen extends StatelessWidget {
                                               )),
                                         ),
                                         errorWidget: (context, url, error) =>
-                                            Icon(Icons.error),
+                                            const Icon(Icons.error),
                                         fit: BoxFit.cover,
                                         width: 60,
                                         height: 60,
@@ -115,20 +111,15 @@ class BlockedUsersScreen extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          user.blockedUsers[i].blockedUser!
-                                              .username!,
-                                          style: const TextStyle(
-                                              color: ColorConsts.kTextColor,
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.bold),
-                                        ),
+                                            accountController.blockedUsers[i]
+                                                .blockedUser!.username!,
+                                            style: AppStyles.smallBodySemiBold(
+                                                ColorConsts.kTextColor)),
                                         Text(
-                                          "${user.blockedUsers[i].blockedUser!.firstName!} ${user.blockedUsers[i].blockedUser!.lastName!}",
-                                          style: const TextStyle(
-                                            color: ColorConsts.kBodyTextColor,
-                                            fontSize: 14,
-                                          ),
-                                        ),
+                                            "${accountController.blockedUsers[i].blockedUser!.firstName!} ${accountController.blockedUsers[i].blockedUser!.lastName!}",
+                                            style: AppStyles.smallBody(
+                                              ColorConsts.kBodyTextColor,
+                                            )),
                                       ],
                                     ),
                                     Expanded(
@@ -138,19 +129,11 @@ class BlockedUsersScreen extends StatelessWidget {
                                             MediaQuery.of(context).size.width *
                                                 0.3,
                                         child: TextButton(
-                                          onPressed: () async {
-                                            await UserData()
-                                                .unblockUser(user
-                                                    .blockedUsers[i]
-                                                    .blockedUser!
-                                                    .id!)
-                                                .then((value) {
-                                              if (value == 200) {
-                                                accountController
-                                                    .getBlockedUsers();
-                                              }
-                                            });
-                                          },
+                                          onPressed: () => accountController
+                                              .unBlockAccount(accountController
+                                                  .blockedUsers[i]
+                                                  .blockedUser!
+                                                  .id!),
                                           style: ButtonStyle(
                                             backgroundColor:
                                                 MaterialStateProperty.all(
@@ -168,14 +151,11 @@ class BlockedUsersScreen extends StatelessWidget {
                                                   vertical: 0, horizontal: 15),
                                             ),
                                           ),
-                                          child: const Text(
-                                            'Unblock',
-                                            style: TextStyle(
-                                              color: Colors.black,
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 14,
-                                            ),
-                                          ),
+                                          child: Text('Unblock',
+                                              style:
+                                                  AppStyles.smallBodySemiBold(
+                                                Colors.black,
+                                              )),
                                         ),
                                       ),
                                     ),
@@ -183,13 +163,13 @@ class BlockedUsersScreen extends StatelessWidget {
                                 ),
                               )
                           ],
-                        );
-                      }
-                    }
-                  }),
-                  const SizedBox(height: 20),
-                ],
-              ),
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                    );
+                  }
+                }),
+              ],
             ),
           ),
         ));

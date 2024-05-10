@@ -1,9 +1,7 @@
 import 'dart:convert';
-
-import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/api.dart';
 import 'package:nyoko/models/availibility.dart';
-import 'package:nyoko/models/blocked.dart';
+import 'package:nyoko/account_settings/blocked_model.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/template.dart';
 

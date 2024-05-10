@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/dashboard/models/searchedUser.dart';
+import 'package:nyoko/search_screen/models/searchedUser.dart';
 import 'package:nyoko/providers/userP.dart';
-import 'package:nyoko/dashboard/widgets/user_card.dart';
+import 'package:nyoko/search_screen/widgets/user_card.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/Reused_widgets/topbar.dart';

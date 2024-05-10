@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
 
@@ -20,11 +21,7 @@ Widget nothingFound(String message) => Container(
           children: [
             Text(
               message,
-              style: const TextStyle(
-                color: ColorConsts.kBodyTextColor,
-                fontFamily: kFontFamily,
-                fontSize: 16,
-              ),
+              style: AppStyles.bodyBold(),
               textAlign: TextAlign.center,
             ),
             const SizedBox(

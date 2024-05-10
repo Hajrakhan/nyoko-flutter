@@ -9,9 +9,7 @@ import 'package:nyoko/notifications/chat_model.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/bookings/photographer.dart';
 import 'package:nyoko/screens/chat/widgets/message.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 

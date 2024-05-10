@@ -6,7 +6,10 @@ import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/consts/text_consts/message_texts.dart';
+import 'package:nyoko/account_settings/blocked_model.dart';
 import 'package:nyoko/backend/profile.dart';
+import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/search_screen/controller/home_controller.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -33,6 +36,10 @@ class AccountController extends GetxController {
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController repeatUsernameController =
       TextEditingController();
+
+  //blocked user
+  RxBool isLoading = false.obs;
+  RxList<BlockedModel> blockedUsers = <BlockedModel>[].obs;
 
   bool isPhotographer(context) =>
       Provider.of<ProfileP>(context).isVerifiedPhotographer();
@@ -175,5 +182,29 @@ class AccountController extends GetxController {
     repatEmailController.text = "";
     confirmPasswordController.text = "";
     newPasswordController.text = "";
+  }
+
+  @override
+  void onInit() {
+    getBlockedUsers();
+    super.onInit();
+  }
+
+  Future getBlockedUsers() async {
+    isLoading.value = true;
+    UserData().getBlockedUsers().then((value) {
+      blockedUsers.value = value;
+      isLoading.value = false;
+    });
+  }
+
+  unBlockAccount(int userId) async {
+    await UserData().unblockUser(userId).then((value) {
+      if (value == 200) {
+        HomeController homeController = Get.find();
+        homeController.pagingController.value.refresh();
+        getBlockedUsers();
+      }
+    });
   }
 }

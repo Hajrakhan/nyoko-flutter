@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/dashboard/models/searchedUser.dart';
+import 'package:nyoko/search_screen/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:provider/provider.dart';

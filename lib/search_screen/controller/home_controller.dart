@@ -1,12 +1,11 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/dashboard/models/searchedUser.dart';
+import 'package:nyoko/photogrpaher_profile.dart/photographer_controller.dart';
+import 'package:nyoko/search_screen/models/searchedUser.dart';
 import '../../providers/userP.dart';
 
 class HomeController extends GetxController {
@@ -69,5 +68,14 @@ class HomeController extends GetxController {
       getPhotographerForHomeScreen(pageKey, 'Doha, Qatar');
     });
     super.onInit();
+  }
+
+  openPhotographerProfile(context, id, searched) {
+    ProfileController controller = Get.put(ProfileController(
+        selectedPhotographer: id, searchedUserModel: searched));
+
+    GoRouter.of(context).push(
+      '/photographer-profile/${id ?? 0}',
+    );
   }
 }

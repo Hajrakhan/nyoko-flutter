@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/dashboard/screens/home_screen.dart';
+import 'package:nyoko/search_screen/screens/home_screen.dart';
 import 'package:nyoko/explore/screens/explore_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
 import 'package:nyoko/providers/auth_p.dart';

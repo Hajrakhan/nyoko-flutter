@@ -13,25 +13,24 @@ import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
+import 'package:nyoko/photogrpaher_profile.dart/photographer_controller.dart';
+import 'package:nyoko/photogrpaher_profile.dart/widgets/shimmer.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
-import 'package:nyoko/screens/bookings/details.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
-import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/profile/widgets/reviewSection.dart';
 import 'package:nyoko/screens/reviews/review.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
+import 'package:nyoko/search_screen/controller/home_controller.dart';
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
-
 import '../../Utils/consts/color_consts.dart';
 
-// ignore: must_be_immutable
-class PhotographerProfile extends StatefulWidget {
+class PhotographerProfile extends StatelessWidget {
   final int id;
   List<int>? packagesonSearch;
   PhotographerProfile({
@@ -41,10 +40,58 @@ class PhotographerProfile extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  State<PhotographerProfile> createState() => _PhotographerProfileState();
+  Widget build(BuildContext context) {
+    ProfileController profileController = Get.find();
+    profileController
+        .getPhotographerProfile(profileController.selectedPhotographer);
+    return Obx(() => profileController.loading.value == true
+        ? Scaffold(
+            appBar: AppBar(),
+            body: SingleChildScrollView(child: shimmerEffect(context)))
+        : Scaffold(
+            backgroundColor: ColorConsts.kBackgroundColor,
+            appBar: AppBar(
+              automaticallyImplyLeading: false,
+              backgroundColor: Colors.transparent,
+              elevation: 20,
+              actions: [
+                if (!profileController
+                    .isMe(profileController.selectedPhotographer))
+                  IconButton(
+                      onPressed: () => {},
+                      //  {_showBottomSheet(snapshot.data)},
+                      icon: const Icon(Icons.more_vert)),
+              ],
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back_ios_new),
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+              ),
+            ),
+
+          ));
+
+
+  }
 }
 
-class _PhotographerProfileState extends State<PhotographerProfile> {
+// ignore: must_be_immutable
+class PhotographerProfile1 extends StatefulWidget {
+  final int id;
+  List<int>? packagesonSearch;
+  PhotographerProfile1({
+    Key? key,,
+    
+    required this.id,
+    this.packagesonSearch,
+  }) : super(key: key);
+
+  @override
+  State<PhotographerProfile1> createState() => _PhotographerProfileState();
+}
+
+class _PhotographerProfileState extends State<PhotographerProfile1> {
   DateTime startDateTime = DateTime.now();
   DateTime endDateTime = DateTime.now().add(const Duration(hours: 1));
   final TextEditingController _detailsController = TextEditingController();
@@ -171,108 +218,10 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
           } else {
             return Scaffold(
                 appBar: AppBar(),
-                body: SingleChildScrollView(child: shimmerEffect()));
+                body: SingleChildScrollView(child: shimmerEffect(context)));
           }
         });
   }
-
-  Widget shimmerEffect() => Container(
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        child: Column(
-          children: [
-            Shimmer.fromColors(
-              baseColor: Colors.grey,
-              highlightColor: Colors.white,
-              child: Container(
-                height: 330,
-                width: MediaQuery.of(context).size.width * 0.9,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: ColorConsts.kCardsColor,
-                ),
-              ),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            Shimmer.fromColors(
-              baseColor: Colors.grey,
-              highlightColor: Colors.white,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Container(
-                    height: 100,
-                    width: 100,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      color: ColorConsts.kCardsColor,
-                    ),
-                  ),
-                  const SizedBox(width: 20),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: 200,
-                        height: 20,
-                        color: ColorConsts.kCardsColor,
-                      ),
-                      const SizedBox(height: 10),
-                      Container(
-                        width: 200,
-                        height: 14,
-                        color: ColorConsts.kCardsColor,
-                      ),
-                      const SizedBox(height: 10),
-                      Container(
-                        width: 200,
-                        height: 14,
-                        color: ColorConsts.kCardsColor,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Shimmer.fromColors(
-              baseColor: Colors.grey,
-              highlightColor: Colors.white,
-              child: Column(
-                children: [
-                  Container(
-                    width: double.infinity,
-                    height: 15,
-                    color: ColorConsts.kCardsColor,
-                  ),
-                  const SizedBox(height: 10),
-                  Container(
-                    width: double.infinity,
-                    height: 15,
-                    color: ColorConsts.kCardsColor,
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            Shimmer.fromColors(
-              baseColor: Colors.grey,
-              highlightColor: Colors.white,
-              child: Container(
-                width: double.infinity,
-                height: 20,
-                color: ColorConsts.kCardsColor,
-              ),
-            )
-          ],
-        ),
-      );
 
   Widget header(snapshot) => Row(
         mainAxisAlignment: MainAxisAlignment.start,

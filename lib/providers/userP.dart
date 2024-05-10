@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/availibility.dart';
-import 'package:nyoko/models/blocked.dart';
+import 'package:nyoko/account_settings/blocked_model.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/checklist.dart';
 import 'package:nyoko/models/user.dart';
