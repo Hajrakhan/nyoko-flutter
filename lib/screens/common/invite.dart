@@ -2,23 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/invite.dart';
-import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/common_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/common/widgets/buttons.dart';
-import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
-import 'package:nyoko/screens/homescreen.dart';
-import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:nyoko/widgets/infowidget.dart';
-import 'package:nyoko/widgets/topbar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class InviteScreen extends StatefulWidget {
@@ -104,19 +97,26 @@ class _InviteScreenState extends State<InviteScreen> {
                                             if (value == 201)
                                               {
                                                 EasyLoading.dismiss(),
-                                                GoRouter.of(context).push(
-                                                  '/${MessageScreen.routeName}',
-                                                  extra: ScreenArguments(
-                                                      message2: null,
-                                                      title: 'Invitation sent',
-                                                      message:
-                                                          'Invitation sent successfully.',
-                                                      button: 'Back',
-                                                      onPressed: () {
-                                                        GoRouter.of(context).push(
-                                                            '/bottombarnew/${4}');
-                                                      }),
-                                                )
+                                                PersistentNavBarNavigator.pushNewScreen(
+                                                    context,
+                                                    screen: MessageScreen(
+                                                        args: ScreenArguments(
+                                                            message2: null,
+                                                            title:
+                                                                'Invitation sent',
+                                                            message:
+                                                                'Invitation sent successfully.',
+                                                            button: 'Back',
+                                                            onPressed: () {
+                                                              GoRouter.of(
+                                                                      context)
+                                                                  .push(
+                                                                      '/bottombarnew/${4}');
+                                                            })))
+                                                // GoRouter.of(context).push(
+                                                //   '/${MessageScreen.routeName}',
+                                                //   extra: ,
+                                                // )
                                               }
                                             else
                                               {

@@ -25,6 +25,7 @@ import 'package:nyoko/screens/photovault/viewPhotos.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -72,9 +73,7 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
   Widget build(BuildContext context) {
     return Provider.of<ProfileP>(context).isVerifiedPhotographer() == true
         ? shootDetailPhotographer(onPressed: () {})
-        : shootDetailUser(
-            onPressed: widget.onPressed!,
-          );
+        : shootDetailUser();
   }
 
   Widget shootDetailUser({onPressed}) {
@@ -96,7 +95,7 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
               child: IconButton(
                   icon: const Icon(Icons.arrow_back_ios),
                   onPressed: () {
-                    GoRouter.of(context).pop();
+                    Navigator.of(context).pop();
                   })),
         ),
         body: SingleChildScrollView(child:
@@ -383,9 +382,11 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                 Expanded(
                   child: GestureDetector(
                     onTap: () async {
-                      GoRouter.of(context).push(
-                        '/${ViewPhotosScreen.routeName}',
-                      );
+                      PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: const ViewPhotosScreen());
+                      // GoRouter.of(context).push(
+                      //   '/${ViewPhotosScreen.routeName}',
+                      // );
                     },
                     child: Container(
                       padding: const EdgeInsets.all(10),

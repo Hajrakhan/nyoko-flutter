@@ -17,6 +17,7 @@ import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:nyoko/widgets/topbar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 import '../../Utils/validators.dart';
@@ -173,19 +174,33 @@ class _ContactUsState extends State<ContactUs> {
                                         .contactUs(contactUsModel)
                                         .then((value) => {
                                               EasyLoading.dismiss(),
-                                              GoRouter.of(context).push(
-                                                '/${MessageScreen.routeName}',
-                                                extra: ScreenArguments(
-                                                    message2: null,
-                                                    title: 'Thank you',
-                                                    message:
-                                                        'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
-                                                    button: 'Home',
-                                                    onPressed: () {
-                                                      context.go(
-                                                          '/bottombarnew/0');
-                                                    }),
-                                              )
+                                              PersistentNavBarNavigator
+                                                  .pushNewScreen(context,
+                                                      screen: MessageScreen(
+                                                          args: ScreenArguments(
+                                                              message2: null,
+                                                              title:
+                                                                  'Thank you',
+                                                              message:
+                                                                  'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+                                                              button: 'Home',
+                                                              onPressed: () {
+                                                                context.go(
+                                                                    '/bottombarnew/0');
+                                                              })))
+                                              // GoRouter.of(context).push(
+                                              //   '/${MessageScreen.routeName}',
+                                              //   extra: ScreenArguments(
+                                              //       message2: null,
+                                              //       title: 'Thank you',
+                                              //       message:
+                                              //           'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+                                              //       button: 'Home',
+                                              //       onPressed: () {
+                                              //         context.go(
+                                              //             '/bottombarnew/0');
+                                              //       }),
+                                              // )
                                             });
                                   }
                                 }),

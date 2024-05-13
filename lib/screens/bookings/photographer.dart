@@ -15,6 +15,7 @@ import 'package:nyoko/models/template.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/search.dart';
+import 'package:nyoko/screens/auth/message.dart';
 import 'package:nyoko/screens/bookings/details.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
@@ -23,6 +24,7 @@ import 'package:nyoko/screens/profile/profile.dart';
 import 'package:nyoko/screens/profile/widgets/reviewSection.dart';
 import 'package:nyoko/screens/reviews/review.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
@@ -427,13 +429,17 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
               width: MediaQuery.of(context).size.width,
               child: TextButton(
                 onPressed: () {
-                  GoRouter.of(context).push(
-                    '/${BookingDetailScreen.routeName}',
-                    extra: {
-                      "photographerFUllProfile": Future.value(
-                          snapshot.data as PhotographerFullProfile),
-                    },
-                  );
+                  PersistentNavBarNavigator.pushNewScreen(context,
+                      screen: BookingDetailScreen(
+                          photographerFUllProfile: Future.value(
+                              snapshot.data as PhotographerFullProfile)));
+                  // GoRouter.of(context).push(
+                  //   '/${BookingDetailScreen.routeName}',
+                  //   extra: {
+                  //     "photographerFUllProfile": Future.value(
+                  //         snapshot.data as PhotographerFullProfile),
+                  //   },
+                  // );
                 },
                 style: ButtonStyle(
                   backgroundColor: MaterialStateProperty.all(
@@ -465,14 +471,22 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     .createChat(widget.id, 0)
                     .then((value) => {
                           EasyLoading.dismiss(),
-                          GoRouter.of(context).push(
-                              '/Messages-screen/${widget.id}/${value.chat!.id}',
-                              extra: {
+                          PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: MessageScreen(
+                                  args: {
                                 "name":
                                     ' ${value.chat!.photographerId!.firstName} ${value.chat!.photographerId!.lastName}',
                                 "avatar":
                                     value.chat!.photographerId!.profilePhoto
-                              })
+                              } as ScreenArguments))
+                          // GoRouter.of(context).push(
+                          //     '/Messages-screen/${widget.id}/${value.chat!.id}',
+                          //     extra: {
+                          //       "name":
+                          //           ' ${value.chat!.photographerId!.firstName} ${value.chat!.photographerId!.lastName}',
+                          //       "avatar":
+                          //           value.chat!.photographerId!.profilePhoto
+                          //     })
                         })
               },
               child: RichText(
@@ -1088,12 +1102,12 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
                 Container(
-                  padding: EdgeInsets.only(top: 7),
+                  padding: const EdgeInsets.only(top: 7),
                   width: 40,
-                  child: Divider(thickness: 5, color: ColorConsts.other),
+                  child: const Divider(thickness: 5, color: ColorConsts.other),
                 ),
                 const SizedBox(
-                  height: 40,
+                  height: 20,
                 ),
                 ClipOval(
                   child: CachedNetworkImage(
@@ -1108,8 +1122,8 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                     ),
                     errorWidget: (context, url, error) => Icon(Icons.error),
                     fit: BoxFit.cover,
-                    width: 90,
-                    height: 90,
+                    width: 80,
+                    height: 80,
                   ),
                 ),
                 Container(
@@ -1130,7 +1144,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                       fontFamily: kFontFamily),
                 ),
                 const SizedBox(
-                  height: 15,
+                  height: 14,
                 ),
                 Container(
                   padding: const EdgeInsets.only(top: 15, bottom: 15),
@@ -1161,7 +1175,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.only(top: 15, bottom: 15),
+                  padding: const EdgeInsets.only(top: 14, bottom: 14),
                   child: const Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -1189,7 +1203,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.only(top: 15, bottom: 15),
+                  padding: const EdgeInsets.only(top: 14, bottom: 14),
                   child: const Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -1217,7 +1231,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                   ),
                 ),
                 const SizedBox(
-                  height: 15,
+                  height: 14,
                 ),
                 SizedBox(
                   width: MediaQuery.of(context).size.width * 0.9,
@@ -1262,7 +1276,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                   ),
                 ),
                 const SizedBox(
-                  height: 15,
+                  height: 14,
                 ),
                 InkWell(
                   onTap: () async {
@@ -1288,7 +1302,7 @@ class _PhotographerProfileState extends State<PhotographerProfile> {
                   ),
                 ),
                 const SizedBox(
-                  height: 15,
+                  height: 14,
                 ),
                 const Text(
                   "Your report is anonymous, unless you're reporting an intellectual property infringement.",

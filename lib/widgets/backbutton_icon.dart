@@ -10,6 +10,7 @@ Widget backButton(context, {Function()? onPressed}) => Padding(
           color: const Color.fromRGBO(213, 211, 212, 1),
           onPressed: onPressed ??
               () {
-                GoRouter.of(context).pop();
+                Navigator.pop(context);
+                // GoRouter.of(context).pop();
               }),
     );

@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/Utils/consts/consts.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/common_p.dart';
@@ -15,11 +13,9 @@ import 'package:nyoko/screens/common/widgets/buttons.dart';
 import 'package:nyoko/screens/common/widgets/checkbox.dart';
 import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/common/widgets/input_feilds.dart';
-import 'package:nyoko/screens/homescreen.dart';
-import 'package:nyoko/screens/settings/settings.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/infowidget.dart';
-import 'package:nyoko/widgets/topbar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class FeedBackScreen extends StatefulWidget {
@@ -172,19 +168,41 @@ class _FeedBackScreenState extends State<FeedBackScreen> {
                                                 if (value == 201)
                                                   {
                                                     EasyLoading.dismiss(),
-                                                    GoRouter.of(context).push(
-                                                      '/${MessageScreen.routeName}',
-                                                      extra: ScreenArguments(
-                                                          message2: null,
-                                                          title: 'Thank you',
-                                                          message:
-                                                              'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
-                                                          button: 'Back',
-                                                          onPressed: () {
-                                                            GoRouter.of(context)
-                                                                .pop();
-                                                          }),
-                                                    )
+                                                    // GoRouter.of(context).push(
+                                                    //   '/${MessageScreen.routeName}',
+                                                    //   extra: ScreenArguments(
+                                                    //       message2: null,
+                                                    //       title: 'Thank you',
+                                                    //       message:
+                                                    //           'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+                                                    //       button: 'Back',
+                                                    //       onPressed: () {
+                                                    //         GoRouter.of(context)
+                                                    //             .pop();
+                                                    //       }),
+                                                    // )
+                                                    PersistentNavBarNavigator.pushNewScreen(
+                                                        context,
+                                                        screen: MessageScreen(
+                                                            args:
+                                                                ScreenArguments(
+                                                                    message2:
+                                                                        null,
+                                                                    title:
+                                                                        'Thank you',
+                                                                    message:
+                                                                        'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+                                                                    button:
+                                                                        'Back',
+                                                                    onPressed:
+                                                                        () {
+                                                                      Navigator.of(
+                                                                              context)
+                                                                          .pop();
+                                                                      Navigator.of(
+                                                                              context)
+                                                                          .pop();
+                                                                    })))
                                                   }
                                                 else
                                                   {

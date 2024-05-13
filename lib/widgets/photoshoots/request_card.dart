@@ -8,6 +8,8 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/request_card_styles.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/bookings.dart';
+import 'package:nyoko/screens/photoshootDetail/shootDetail.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
@@ -337,9 +339,14 @@ class _RequestCardState extends State<RequestCard> {
                   onPressed: () async {
                     Provider.of<BookingP>(context, listen: false)
                         .setBooking(widget.booking);
-                    await GoRouter.of(context).push(
-                        '/photoshoot-details/${(widget.key as ValueKey).value}',
-                        extra: {"app": true});
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ShootDetailScreen(
+                          bookingId: (widget.key as ValueKey).value,
+                        ));
+
+                    // await GoRouter.of(context).push(
+                    //     '/photoshoot-details/${(widget.key as ValueKey).value}',
+                    //     extra: {"app": true});
                     setState(() {});
                   },
                   child: Padding(

@@ -10,6 +10,7 @@ import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/screens/bookings/photographer.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:scrollable_clean_calendar/utils/extensions.dart';
 import 'package:shimmer/shimmer.dart';
@@ -48,13 +49,17 @@ class _SearchedUserState extends State<SearchedUser> {
     //a container with rounded corners a background picture and a text with slightlu darken from bottom
     return GestureDetector(
       onTap: () async {
-        GoRouter.of(context).push(
-          '/photographer-profile/${widget.searched.photographer!.id ?? 0}',
-          extra: {
-            "location": widget.location,
-          },
-        );
-        setState(() {});
+        print(widget.searched.photographer!.id);
+        PersistentNavBarNavigator.pushNewScreen(context,
+            screen: PhotographerProfile(id: widget.searched.photographer!.id!));
+
+        // GoRouter.of(context).push(
+        //   '/photographer-profile/${widget.searched.photographer!.id ?? 0}',
+        //   extra: {
+        //     "location": widget.location,
+        //   },
+        // );
+        // setState(() {});
       },
       child: Container(
         height: 290,

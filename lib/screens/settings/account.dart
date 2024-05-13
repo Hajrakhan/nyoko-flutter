@@ -61,7 +61,9 @@ class AccountScreen extends StatelessWidget {
                       color: ColorConsts.kBodyTextColor,
                     ),
                     onTap: () {
-                      GoRouter.of(context).push('/${RevenueScreen.routeName}');
+                      PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: RevenueScreen());
+                      // GoRouter.of(context).push('/${RevenueScreen.routeName}');
                     }),
               if (isPhotographer)
                 const Divider(
@@ -75,7 +77,9 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context).push('/${ChangeEmail.routeName}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ChangeEmail());
+                    // GoRouter.of(context).push('/${ChangeEmail.routeName}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -89,7 +93,9 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context).push('/${ChangePassword.routeName}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ChangePassword());
+                    // GoRouter.of(context).push('/${ChangePassword.routeName}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -102,7 +108,9 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context).push('/${ChangeUsername.routeName}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ChangeUsername());
+                    // GoRouter.of(context).push('/${ChangeUsername.routeName}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -115,7 +123,9 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context).push('/${ChangeCurrency.routeName}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ChangeCurrency());
+                    // GoRouter.of(context).push('/${ChangeCurrency.routeName}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -128,7 +138,9 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context).push('/${BlockedUsers.routeName}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: BlockedUsers());
+                    // GoRouter.of(context).push('/${BlockedUsers.routeName}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,
@@ -141,7 +153,9 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context).push('/${DeleteAccount.routeName}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: DeleteAccount());
+                    // GoRouter.of(context).push('/${DeleteAccount.routeName}');
                   }),
               const Divider(
                 color: ColorConsts.kCardsColor,

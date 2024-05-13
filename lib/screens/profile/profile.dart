@@ -31,7 +31,9 @@ class ProfileScreen extends StatelessWidget {
           centerTitle: false,
           backgroundColor: Colors.transparent,
           elevation: 0,
-          leading: backButton((context)),
+          leading: backButton(context, onPressed: () {
+            Navigator.of(context).pop();
+          }),
         ),
         body: Container(
             padding: const EdgeInsets.only(

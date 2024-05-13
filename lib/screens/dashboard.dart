@@ -1,12 +1,9 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/Shimmer/booking_card.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/models/bookings.dart';
 import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
@@ -15,6 +12,7 @@ import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/widgets/dashboard/pemding_req_bar.dart';
 import 'package:nyoko/widgets/photoshoots/not_found.dart';
 import 'package:nyoko/widgets/photoshoots/request_card.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/styles/dashboard_styles.dart';
@@ -291,11 +289,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   onTap: () async {
                     if (profileP.checklist!.profileCompletionPercentage ==
                         100) {
-                      await GoRouter.of(context)
-                          .push('/${ProfileScreen.routeName}');
+                      await PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: ProfileScreen());
+                      // await GoRouter.of(context)
+                      // .push('/${ProfileScreen.routeName}');
                     } else {
-                      await GoRouter.of(context)
-                          .push('/${ChecklistScreen.routeName}');
+                      await PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: ChecklistScreen());
+                      // await GoRouter.of(context)
+                      // .push('/${ChecklistScreen.routeName}');
 
                       setState(() {});
                       await Provider.of<ProfileP>(context, listen: false)
@@ -365,8 +367,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 flex: 20,
                 child: GestureDetector(
                   onTap: () {
-                    GoRouter.of(context)
-                        .push('/${LeaderBoardScreen.routeName}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: LeaderBoardScreen());
+                    // GoRouter.of(context)
+                    // .push('/${LeaderBoardScreen.routeName}');
                   },
                   child: Container(
                     decoration: BoxDecoration(
@@ -420,8 +424,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 flex: 20,
                 child: GestureDetector(
                   onTap: () async {
-                    await GoRouter.of(context)
-                        .push('/${PackagesScreen.routeName}');
+                    await PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: PackagesScreen());
+                    // await GoRouter.of(context)
+                    // .push('/${PackagesScreen.routeName}');
                     setState(() {});
                     Provider.of<PackageProvider>(context, listen: false)
                         .getPackages();

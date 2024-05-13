@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -12,6 +10,7 @@ import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/screens/bookings/widgets/searchedusr.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/widgets/search_bar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -101,13 +100,14 @@ class _HomeScreenState extends State<HomeScreen> {
             child:
                 Column(mainAxisAlignment: MainAxisAlignment.start, children: [
               Padding(
-                padding: EdgeInsets.only(bottom: 30),
+                padding: const EdgeInsets.only(bottom: 30),
                 child: searchBar(
                   context,
                   controller: controller,
                   hintText: 'Search Location',
                   inSubmit: (value) async => {
                     // controller.text = value,
+                    // Persistent
                     await GoRouter.of(context).push('/searched/$value'),
                     setState(() {})
                   },
