@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 
 Widget settingTile(
@@ -8,7 +9,6 @@ Widget settingTile(
     bool? haveUpdate}) {
   return ListTile(
     onTap: onTap,
-    // ignore: unnecessary_null_comparison
     leading: icon,
     title: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -17,11 +17,8 @@ Widget settingTile(
           child: Text(
             title,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-                color: ColorConsts.kHeadingsAndLogosColor,
-                fontSize: 18,
-                fontFamily: 'Jost',
-                fontWeight: FontWeight.w400),
+            style:
+                AppStyles.bodyLarge(color: ColorConsts.kHeadingsAndLogosColor),
           ),
         ),
         const SizedBox(
@@ -37,15 +34,9 @@ Widget settingTile(
               decoration: BoxDecoration(
                   color: ColorConsts.kCancelButtonColor,
                   borderRadius: BorderRadius.circular(5)),
-              child: const Text(
-                'New',
-                style: TextStyle(
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                  fontSize: 12,
-                  fontFamily: 'Jost',
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              child: Text('New',
+                  style: AppStyles.captionSemiBold(
+                      color: ColorConsts.kHeadingsAndLogosColor)),
             ),
           ),
       ],
@@ -57,3 +48,8 @@ Widget settingTile(
     ),
   );
 }
+
+Widget divider() => const Divider(
+      color: ColorConsts.kCardsColor,
+      thickness: 0.5,
+    );

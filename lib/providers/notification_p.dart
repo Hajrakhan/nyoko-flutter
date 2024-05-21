@@ -111,15 +111,4 @@ class NotificationProvider with ChangeNotifier {
   //function to check if other side of account have new notifications
   // if i am user check if photographer have new notifications
   // if i am photographer check if user have new notifications
-  bool haveNewNotifications() {
-    if (ProfileP().isPhotographer()) {
-      return _notifications
-          .any((element) => element.forRole == 'user' && element.read == false);
-    } else {
-      print(_notifications.any((element) =>
-          element.forRole == 'photographer' && element.read == false));
-      return _notifications.any((element) =>
-          element.forRole == 'photographer' && element.read == false);
-    }
-  }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -6,9 +7,9 @@ import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
-import 'package:nyoko/screens/common/widgets/buttons.dart';
+import 'package:nyoko/settings/widgets/buttons.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
@@ -23,6 +24,7 @@ class DeleteAccount extends StatefulWidget {
 }
 
 class _DeleteAccountState extends State<DeleteAccount> {
+  AuthController authController = Get.find();
   final _formKey = GlobalKey<FormState>();
   String? error;
   bool? isError;
@@ -211,7 +213,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        cancelBtnCommon(
+                        SettingButtons.cancelBtnCommon(
                           text: 'Cancel',
                           onPressed: () {
                             Navigator.of(context).pop();
@@ -376,10 +378,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                               Navigator.of(context).pop();
                               Navigator.of(context).pop();
 
-                              Provider.of<Authentication>(context,
-                                      listen: false)
-                                  .logout()
-                                  .then(
+                              authController.logout().then(
                                     (value) => {
                                       GoRouter.of(context).go('/splash'),
                                     },

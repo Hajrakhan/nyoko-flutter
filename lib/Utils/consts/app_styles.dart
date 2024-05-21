@@ -19,13 +19,35 @@ class AppStyles {
           fontWeight: FontWeight.w600,
           fontFamily: kFontFamily);
 
-  static TextStyle body() => const TextStyle(
-        color: ColorConsts.kTextColor,
-        fontSize: 16,
-        fontWeight: FontWeight.w400,
+  static TextStyle bodyLarge(
+          {Color color = ColorConsts.kBodyTextColor,
+          double lineHeight = 0.0}) =>
+      TextStyle(
         fontFamily: kFontFamily,
-        letterSpacing: 1,
+        fontSize: 18,
+        height: lineHeight,
+        color: color,
+        fontWeight: FontWeight.w400,
       );
+
+  static TextStyle bodyLargeBold(
+          {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+      TextStyle(
+        fontFamily: kFontFamily,
+        fontSize: 18,
+        height: 1.2,
+        color: color,
+        fontWeight: FontWeight.w600,
+      );
+
+  static TextStyle body(
+          {Color color = ColorConsts.kTextColor, double letterSpacing = 0.0}) =>
+      TextStyle(
+          color: color,
+          fontSize: 16,
+          fontWeight: FontWeight.w400,
+          fontFamily: kFontFamily,
+          letterSpacing: letterSpacing);
 
   static TextStyle bodyBold({Color color = ColorConsts.kTextColor}) =>
       TextStyle(
@@ -33,6 +55,20 @@ class AppStyles {
         fontSize: 16,
         fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
+      );
+
+  static TextStyle mediumBody() => const TextStyle(
+        fontSize: 15,
+        fontFamily: kFontFamily,
+        fontWeight: FontWeight.w400,
+        color: ColorConsts.kBodyTextColor,
+      );
+
+  static TextStyle mediumBoldBody() => const TextStyle(
+        fontSize: 15,
+        fontFamily: kFontFamily,
+        fontWeight: FontWeight.w600,
+        color: ColorConsts.kHeadingsAndLogosColor,
       );
 
   static TextStyle smallBodySemiBold(Color color,
@@ -61,6 +97,13 @@ class AppStyles {
         fontFamily: kFontFamily,
         color: color,
         overflow: TextOverflow.ellipsis,
+      );
+
+  static TextStyle captionBold({Color color = ColorConsts.kBodyTextColor}) =>
+      TextStyle(
+        color: color,
+        fontWeight: FontWeight.w700,
+        fontSize: 12.0,
       );
 
   static TextStyle captionSemiBold(

@@ -1,22 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/providers/auth_p.dart';
-import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/settings/widgets/settingTile.dart';
+import 'package:nyoko/account_settings/screens/blocked_users_screen.dart';
+import 'package:nyoko/account_settings/screens/change_email_screen.dart';
+import 'package:nyoko/account_settings/screens/change_password_screen.dart';
+import 'package:nyoko/account_settings/screens/change_username_screen.dart';
+import 'package:nyoko/screens/account/change_currency.dart';
+import 'package:nyoko/screens/account/delete_account.dart';
+import 'package:nyoko/screens/account/revenue.dart';
+import 'package:nyoko/settings/widgets/settingTile.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:provider/provider.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    bool isLogedIn = Provider.of<Authentication>(context).isAuth;
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
+    SettingController settingController = Get.put(SettingController());
     return Scaffold(
       appBar: AppBar(
         leading: backButton((context)),
@@ -33,18 +39,11 @@ class AccountScreen extends StatelessWidget {
               const SizedBox(
                 height: 20,
               ),
-              const Text(
-                'YOUR ACCOUNT',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: ColorConsts.kBodyTextColor,
-                ),
-              ),
+              Text('YOUR ACCOUNT', style: AppStyles.captionBold()),
               const SizedBox(
                 height: 40,
               ),
-              if (isPhotographer)
+              if (settingController.isPhotographer)
                 settingTile(
                     title: 'Revenue',
                     icon: const Icon(
@@ -52,14 +51,10 @@ class AccountScreen extends StatelessWidget {
                       color: ColorConsts.kBodyTextColor,
                     ),
                     onTap: () {
-                      GoRouter.of(context)
-                          .push('/${AppRoutes.revenueScreenScreen}');
+                      PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: const RevenueScreen());
                     }),
-              if (isPhotographer)
-                const Divider(
-                  color: ColorConsts.kCardsColor,
-                  thickness: 0.3,
-                ),
+              if (settingController.isPhotographer) divider(),
               settingTile(
                   title: 'Change Email',
                   icon: const Icon(
@@ -67,13 +62,10 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context)
-                        .push('/${AppRoutes.changeEmailScreen}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ChangeEmailScreen());
                   }),
-              const Divider(
-                color: ColorConsts.kCardsColor,
-                thickness: 0.3,
-              ),
+              divider(),
               settingTile(
                   title: 'Change Password',
                   icon: const Icon(
@@ -82,13 +74,10 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context)
-                        .push('/${AppRoutes.changepasswordScreen}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ChangePassword());
                   }),
-              const Divider(
-                color: ColorConsts.kCardsColor,
-                thickness: 0.3,
-              ),
+              divider(),
               settingTile(
                   title: 'Change Username',
                   icon: const Icon(
@@ -96,13 +85,10 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context)
-                        .push('/${AppRoutes.changeUsernameScreen}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ChangeUsernameScreen());
                   }),
-              const Divider(
-                color: ColorConsts.kCardsColor,
-                thickness: 0.3,
-              ),
+              divider(),
               settingTile(
                   title: 'Change Currency',
                   icon: const Icon(
@@ -110,13 +96,10 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context)
-                        .push('/${AppRoutes.changeCurrencyScreen}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ChangeCurrency());
                   }),
-              const Divider(
-                color: ColorConsts.kCardsColor,
-                thickness: 0.3,
-              ),
+              divider(),
               settingTile(
                   title: 'Blocked',
                   icon: const Icon(
@@ -124,13 +107,10 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context)
-                        .push('/${AppRoutes.blockedUsersScreen}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: BlockedUsersScreen());
                   }),
-              const Divider(
-                color: ColorConsts.kCardsColor,
-                thickness: 0.3,
-              ),
+              divider(),
               settingTile(
                   title: 'Delete Account',
                   icon: const Icon(
@@ -138,13 +118,10 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
-                    GoRouter.of(context)
-                        .push('/${AppRoutes.deleteAccountScreen}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: DeleteAccount());
                   }),
-              const Divider(
-                color: ColorConsts.kCardsColor,
-                thickness: 0.3,
-              ),
+              divider()
             ],
           ),
         ),

@@ -41,7 +41,10 @@ class SuccessMessageScreen extends StatelessWidget {
                     )
                   : const SizedBox(),
               args.button != null
-                  ? buttonCustom(title: args.button!, onPressed: args.onPressed)
+                  ? buttonCustom(
+                      context: context,
+                      title: args.button!,
+                      onPressed: args.onPressed)
                   : const SizedBox(),
             ],
           ),

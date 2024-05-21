@@ -7,7 +7,7 @@ import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/userP.dart';
-import 'package:nyoko/screens/common/widgets/buttons.dart';
+import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -157,12 +157,12 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      cancelBtnCommon(
-                          text: 'Cancel',
+                      SettingButtons.cancelBtnCommon(
+                          text: AppString.accountSettingCancelButton,
                           onPressed: () {
                             Navigator.of(context).pop();
                           }),
-                      submitBtnCommon(
+                      SettingButtons.submitBtnCommon(
                           text: 'Update',
                           onPressed: () {
                             if (selectedValue != null) {

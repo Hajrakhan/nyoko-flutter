@@ -2,15 +2,15 @@ import 'package:badges/badges.dart' as badges;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/booking-detail/view-booking-detail-screen.dart';
+import 'package:nyoko/photoshoot/controller/photoshoots_controller.dart';
 import 'package:nyoko/photoshoot/models/bookings.dart';
-import 'package:nyoko/providers/bookings.dart';
-import 'package:provider/provider.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:shimmer/shimmer.dart';
 
 class RequestCard extends StatelessWidget {
@@ -43,6 +43,7 @@ class RequestCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    PhotoshootController photoshootController = Get.put(PhotoshootController());
     return badges.Badge(
       badgeStyle: const badges.BadgeStyle(
         padding: EdgeInsets.all(5),
@@ -97,12 +98,17 @@ class RequestCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(
                             AlignmentConstants.borderRadius)),
                   ),
-                  onPressed: () async {
-                    Provider.of<BookingP>(context, listen: false)
-                        .setBooking(booking);
-                    await GoRouter.of(context).push(
-                        '/photoshoot-details/${(key as ValueKey).value}',
-                        extra: {"app": true});
+                  onPressed: () {
+                    photoshootController.selectedBooking = booking!.obs;
+
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ViewBookingDetailScreen(
+                          bookingId: (key as ValueKey).value,
+                          onPressed: () {},
+                        ));
+                    // await GoRouter.of(context).push(
+                    //     '/photoshoot-details/${(key as ValueKey).value}',
+                    //     extra: {"app": true});
                   },
                   child: Padding(
                       padding: const EdgeInsets.symmetric(

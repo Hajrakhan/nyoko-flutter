@@ -33,20 +33,12 @@ class UserP extends ChangeNotifier {
   Future<List<int>?> getSavedList() async {
     List<int>? savedUsers = [];
 
-    List<BookmarkedUserModel> response = await getSavedUserData();
-    for (BookmarkedUserModel i in response) {
-      savedUsers!.add(i.bookmarkedUser!.id!);
-    }
+    // List<BookmarkedUserModel> response = await getSavedUserData();
+    // for (BookmarkedUserModel i in response) {
+    //   savedUsers!.add(i.bookmarkedUser!.id!);
+    // }
     //return data
     return savedUsers;
-  }
-
-  //get saved user data
-  Future<List<BookmarkedUserModel>> getSavedUserData() async {
-    List<BookmarkedUserModel> response = await UserData().getBookmarkUser();
-
-    //return data
-    return response;
   }
 
   Future<int> setAvailability(SetAvailibityModel model) async {

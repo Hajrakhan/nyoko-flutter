@@ -19,4 +19,10 @@ class TextFieldHint {
   static String repeatEmail = 'Repeat Email';
 
   static String newUsername = 'New Username';
+  static String firstName = 'First Name';
+  static String lastname = 'Last Name';
+  static String question = 'What is your feedback about?';
+  static String helpQuestion = 'What is your question about?';
+  static String aditionalinformation =
+      'Provide any additional information here';
 }

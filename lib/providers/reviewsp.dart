@@ -67,12 +67,7 @@ class ReviewsProvider with ChangeNotifier {
   // send review
   Future<int> sendReview(CreateReview review) async {
     int status = 0;
-    await BookingReviwsData.postReview(review).then((value) => {
-          if (value == 201)
-            {
-              status = value,
-            }
-        });
+
     return status;
   }
 

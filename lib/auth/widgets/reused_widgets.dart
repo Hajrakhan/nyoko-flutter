@@ -19,23 +19,23 @@ class ReusedWidgets {
         style: AppStyles.smallBodySemiBold(color));
   }
 
-  static Widget inputCustom({
-    required String hint,
-    required TextEditingController controller,
-    required bool obscureText,
-    required TextInputType keyboardType,
-    //optional trailing icon
-    Widget? trailingIcon,
-    required String? Function(String?)? validator,
-    Function()? onEditingComplete,
-    String? errorText,
-    bool? readOnly,
-  }) {
+  static Widget inputCustom(
+      {required String hint,
+      required TextEditingController controller,
+      required bool obscureText,
+      required TextInputType keyboardType,
+      //optional trailing icon
+      Widget? trailingIcon,
+      required String? Function(String?)? validator,
+      Function()? onEditingComplete,
+      String? errorText,
+      bool? readOnly,
+      int maxLines = 1}) {
     return TextFormField(
       key: Key(hint),
       controller: controller,
       textCapitalization: TextCapitalization.sentences,
-
+      maxLines: maxLines,
       obscureText: obscureText,
       keyboardType: keyboardType,
       validator: validator,

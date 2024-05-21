@@ -103,7 +103,7 @@ class _UserCardState extends State<UserCard> {
                   setState(() {
                     widget.isBookMarked = !widget.isBookMarked!;
                   });
-                  widget.onBookmark;
+                  widget.onBookmark!();
                 },
                 child: widget.isBookMarked!
                     ? const Icon(

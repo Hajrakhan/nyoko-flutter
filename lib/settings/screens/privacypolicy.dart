@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-class PrivacyPolicy extends StatefulWidget {
-  const PrivacyPolicy({super.key});
+class PrivacyPolicy extends StatelessWidget {
+  PrivacyPolicy({super.key});
 
-  @override
-  State<PrivacyPolicy> createState() => _PrivacyPolicyState();
-}
-
-class _PrivacyPolicyState extends State<PrivacyPolicy> {
   final controller = WebViewController()
     ..setJavaScriptMode(JavaScriptMode.unrestricted)
     ..setBackgroundColor(ColorConsts.kBackgroundColor)
@@ -23,7 +19,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
         },
       ),
     )
-    ..loadRequest(Uri.parse('https://nyoko.com/privacy-policy'));
+    ..loadRequest(Uri.parse(SettingController().privacyPolicyUrl));
 
   @override
   Widget build(BuildContext context) {

@@ -13,10 +13,10 @@ import 'package:nyoko/photoshoot/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/screens/widgets/button.dart';
-import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
 import 'package:nyoko/screens/profile/widgets/edit.dart';
+import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/screens/packages/widgets/cover.dart';
 import 'package:provider/provider.dart';
@@ -289,7 +289,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                         )),
                       ),
                       const SizedBox(height: 20),
-                      inputFeildCommon(
+                      SettingsReusedWidgets.inputFeildCommon(
                           hintText: 'Title',
                           controller: _titleController,
                           inputType: TextInputType.text,
@@ -310,7 +310,7 @@ class _EditPkgWidgetState extends State<EditPkgWidget> {
                         },
                       ),
                       const SizedBox(height: 20),
-                      inputFeildCommon(
+                      SettingsReusedWidgets.inputFeildCommon(
                           hintText: 'Description',
                           controller: _descriptionController,
                           inputType: TextInputType.text,

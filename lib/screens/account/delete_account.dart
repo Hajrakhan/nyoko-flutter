@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -7,14 +7,11 @@ import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
-import 'package:nyoko/screens/common/widgets/buttons.dart';
-import 'package:nyoko/screens/common/widgets/heading.dart';
-import 'package:nyoko/screens/common/widgets/input_feilds.dart';
+import 'package:nyoko/settings/widgets/buttons.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/infowidget.dart';
-import 'package:badges/badges.dart' as badges;
 import 'package:provider/provider.dart';
 
 // Your imports remain the same...
@@ -27,6 +24,8 @@ class DeleteAccount extends StatefulWidget {
 }
 
 class _DeleteAccountState extends State<DeleteAccount> {
+  AuthController authController = Get.find();
+
   final _formKey = GlobalKey<FormState>();
   String? error;
   bool? isError;
@@ -215,8 +214,8 @@ class _DeleteAccountState extends State<DeleteAccount> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        cancelBtnCommon(
-                          text: 'Cancel',
+                        SettingButtons.cancelBtnCommon(
+                          text: AppString.accountSettingCancelButton,
                           onPressed: () {
                             Navigator.of(context).pop();
                           },
@@ -380,10 +379,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                               Navigator.of(context).pop();
                               Navigator.of(context).pop();
 
-                              Provider.of<Authentication>(context,
-                                      listen: false)
-                                  .logout()
-                                  .then(
+                              authController.logout().then(
                                     (value) => {
                                       GoRouter.of(context).go('/splash'),
                                     },

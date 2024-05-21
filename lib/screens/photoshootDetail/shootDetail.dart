@@ -21,8 +21,6 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/screens/widgets/button.dart';
-import 'package:nyoko/screens/photovault/upload.dart';
-import 'package:nyoko/screens/photovault/viewPhotos.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -37,7 +35,6 @@ import '../bookings/widgets/dispute.dart';
 import 'widgets/ button.dart';
 import 'widgets/map-view-screen.dart';
 import 'widgets/reused-widgets.dart';
-import 'widgets/statusCard.dart';
 
 // ignore: must_be_immutable
 class ShootDetailScreen extends StatefulWidget {
@@ -264,8 +261,9 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                     ),
                   ),
 
-                  statusCard(booking.selectedBooking!.bookingStatus!.name,
-                      '${statusGuidesUser.firstWhere((element) => element['status'] == booking.selectedBooking!.bookingStatus?.name)['description']}'),
+                  // statusCard(booking.selectedBooking!.bookingStatus!.name,
+                  // '${statusGuidesUser.firstWhere((element) => element['status'] == booking.selectedBooking!.bookingStatus?.name)['description']}'),
+
                   if ((booking.selectedBooking!.bookingStatus!.name !=
                               'Withdrawn' &&
                           booking.selectedBooking!.bookingStatus!.name !=
@@ -300,9 +298,9 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                   ),
                   //if booking is withdrawn or cancelled dont show the deliverables
 
-                  Dispute(
-                      // bookingModel: widget.booking,
-                      ),
+                  // Dispute(
+                  // bookingModel: widget.booking,
+                  // ),
                   const SizedBox(
                     height: 40,
                   ),
@@ -920,8 +918,9 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                     ),
                   ),
 
-                  statusCard(booking.selectedBooking!.bookingStatus!.name,
-                      '${statusGuidesPhotographer.firstWhere((element) => element['status'] == booking.selectedBooking!.bookingStatus!.name)['description']}'),
+                  // statusCard(booking.selectedBooking!.bookingStatus!.name,
+                  // '${statusGuidesPhotographer.firstWhere((element) => element['status'] == booking.selectedBooking!.bookingStatus!.name)['description']}'),
+
                   if ((booking.selectedBooking!.bookingStatus!.name !=
                               'Withdrawn' &&
                           booking.selectedBooking!.bookingStatus!.name !=
@@ -946,7 +945,7 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
                   const SizedBox(height: 20),
                   //if booking is withdrawn or cancelled dont show the deliverables
 
-                  Dispute(),
+                  // Dispute(),
                   const SizedBox(
                     height: 40,
                   ),

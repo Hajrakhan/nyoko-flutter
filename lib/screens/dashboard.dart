@@ -13,6 +13,7 @@ import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/widgets/dashboard/pemding_req_bar.dart';
 import 'package:nyoko/photoshoot/widgets/not_found.dart';
 import 'package:nyoko/photoshoot/widgets/request_card.dart';
@@ -45,29 +46,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
     Provider.of<ReviewsProvider>(context, listen: false)
         .fetchReviewsCountandAvrage();
 
-    Provider.of<Authentication>(context, listen: false)
-        .verifyToken()
-        .then((value) => {
-              if (value != 200)
-                {
-                  Provider.of<Authentication>(context, listen: false)
-                      .refreshToken()
-                      .then((value) => {
-                            if (value != 200)
-                              {
-                                Provider.of<Authentication>(context,
-                                        listen: false)
-                                    .logout()
-                              }
-                            else
-                              {
-                                Provider.of<Authentication>(context,
-                                        listen: false)
-                                    .logout()
-                              }
-                          })
-                }
-            });
+    AuthController().verifyToken().then((value) => {
+          if (value != 200)
+            {
+              AuthController().refreshToken().then((value) => {
+                    if (value != 200)
+                      {AuthController().logout()}
+                    else
+                      {AuthController().logout()}
+                  })
+            }
+        });
     super.initState();
   }
 

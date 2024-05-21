@@ -242,4 +242,14 @@ class NotificationController extends GetxController {
         await AnnouncementsData.getAnnouncements(offset: offset, limit: limit);
     announcementsLoading.value = false;
   }
+
+  bool haveNewNotifications() {
+    if (ProfileP().isPhotographer()) {
+      return notifications
+          .any((element) => element.forRole == 'user' && element.read == false);
+    } else {
+      return notifications.any((element) =>
+          element.forRole == 'photographer' && element.read == false);
+    }
+  }
 }

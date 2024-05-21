@@ -69,7 +69,12 @@ class HomeScreen extends StatelessWidget {
                                 onBookmark: () async {
                                   controller.pagingController.value
                                           .itemList![index].isBookmarked =
-                                      await controller.bookmarkUser(index);
+                                      await controller.bookmarkUser(controller
+                                          .pagingController
+                                          .value
+                                          .itemList![index]
+                                          .photographer!
+                                          .id);
                                 },
                                 name:
                                     '${'${controller.pagingController.value.itemList![index].photographer!.firstName}'.capitalize} ${'${controller.pagingController.value.itemList![index].photographer!.lastName}'.capitalize}',

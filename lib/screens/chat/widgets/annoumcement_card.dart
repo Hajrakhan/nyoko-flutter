@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -23,10 +24,12 @@ Widget announcementCard(
     onTap: () => {
       if (url != null)
         {
-          print(url),
-          //open url in browser
+          PersistentNavBarNavigator.pushNewScreen(context,
+              screen: AnnouncementWebView(url: url))
+          // print(url),
+          // //open url in browser
 
-          launchUrl(Uri.parse(url))
+          // launchUrl(Uri.parse(url))
         }
     },
     child: Container(
@@ -151,4 +154,46 @@ Widget announcementCard(
       ),
     ),
   );
+}
+
+class AnnouncementWebView extends StatefulWidget {
+  AnnouncementWebView({super.key, this.url});
+  String? url;
+
+  @override
+  State<AnnouncementWebView> createState() => _AnnouncementWebViewState();
+}
+
+class _AnnouncementWebViewState extends State<AnnouncementWebView> {
+  WebViewController? controller;
+  @override
+  void initState() {
+    // TODO: implement initState
+    controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setBackgroundColor(ColorConsts.kBackgroundColor)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onWebResourceError: (WebResourceError error) {},
+          onNavigationRequest: (NavigationRequest request) {
+            return NavigationDecision.navigate;
+          },
+        ),
+      )
+      ..loadRequest(Uri.parse(widget.url!));
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        leading: backButton(context),
+      ),
+      body: WebViewWidget(
+        controller: controller!,
+        layoutDirection: TextDirection.ltr,
+      ),
+    );
+  }
 }

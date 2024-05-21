@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/search_screen/screens/home_screen.dart';
 import 'package:nyoko/explore/screens/explore_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
@@ -12,7 +13,8 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/dashboard.dart';
 import 'package:nyoko/photoshoot/screens/photoshoots_screen.dart';
-import 'package:nyoko/screens/settings/settings.dart';
+import 'package:nyoko/settings/screens/settings-screen.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
@@ -34,11 +36,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
       PhotoshootScreen(),
       ExploreScreen(),
       NotificationsScreen(),
-      SettingsScreen(
-          isPhotographer:
-              Provider.of<ProfileP>(context).isVerifiedPhotographer(),
-          isAbleToRequest: Provider.of<ProfileP>(context).ableToRequest,
-          isLogedIn: Provider.of<Authentication>(context).isAuth),
+      SettingScreen(),
     ];
   }
 
@@ -48,11 +46,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
       PhotoshootScreen(),
       const CalenderScreen(),
       NotificationsScreen(),
-      SettingsScreen(
-          isPhotographer:
-              Provider.of<ProfileP>(context).isVerifiedPhotographer(),
-          isAbleToRequest: Provider.of<ProfileP>(context).ableToRequest,
-          isLogedIn: Provider.of<Authentication>(context).isAuth),
+      SettingScreen(),
     ];
   }
 
@@ -86,37 +80,29 @@ class _BottomBarNewState extends State<BottomBarNew> {
 
     _controller = PersistentTabController(initialIndex: widget.selectedIndex!);
     super.initState();
-    Provider.of<Authentication>(context, listen: false)
-        .verifyToken()
-        .then((value) => {
-              if (value != 200)
-                {
-                  Provider.of<Authentication>(context, listen: false)
-                      .refreshToken()
-                      .then((value) => {
-                            if (value != 200)
-                              {
-                                Provider.of<Authentication>(context,
-                                        listen: false)
-                                    .logout()
-                                    .then((value) => {
-                                          Navigator.of(context)
-                                              .pushReplacementNamed(
-                                                  AppRoutes.loginScreen)
-                                        })
-                              }
-                          })
-                }
-            });
+    AuthController().verifyToken().then((value) => {
+          if (value != 200)
+            {
+              AuthController().refreshToken().then((value) => {
+                    if (value != 200)
+                      {
+                        AuthController().logout().then((value) => {
+                              Navigator.of(context)
+                                  .pushReplacementNamed(AppRoutes.loginScreen)
+                            })
+                      }
+                  })
+            }
+        });
   }
 
   @override
   Widget build(BuildContext context) {
     bool isPhotographer =
         Provider.of<ProfileP>(context).isVerifiedPhotographer();
-    bool isloggedIn = Provider.of<Authentication>(context).isAuth;
+    bool isloggedIn = AuthController().isAuth;
     bool notificationOnOtherSide =
-        Provider.of<NotificationProvider>(context).haveNewNotifications();
+        NotificationController().haveNewNotifications();
     return Scaffold(
       restorationId: 'bottombarnew',
       body: PersistentTabView(

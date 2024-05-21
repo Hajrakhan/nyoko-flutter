@@ -13,7 +13,7 @@ import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/account/widgets/inputfeild.dart';
-import 'package:nyoko/screens/common/widgets/buttons.dart';
+import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
@@ -125,11 +125,11 @@ class ChangePassword extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        cancelBtnCommon(
+                        SettingButtons.cancelBtnCommon(
                             text: 'Cancel',
                             onPressed: () =>
                                 accountController.onCancel(context)),
-                        submitBtnCommon(
+                        SettingButtons.submitBtnCommon(
                             text: 'Submit',
                             onPressed: () =>
                                 accountController.onChangePassword(context))

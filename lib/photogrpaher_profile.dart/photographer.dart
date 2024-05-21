@@ -1,5 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -7,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/user.dart';
@@ -17,14 +15,14 @@ import 'package:nyoko/photogrpaher_profile.dart/photographer_controller.dart';
 import 'package:nyoko/photogrpaher_profile.dart/widgets/shimmer.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/providers/search.dart';
+import 'package:nyoko/booking-detail/create-booking-screen.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
-import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/profile/widgets/reviewSection.dart';
-import 'package:nyoko/screens/reviews/review.dart';
-import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
-import 'package:nyoko/search_screen/controller/home_controller.dart';
+import 'package:nyoko/search_screen/models/searchedUser.dart';
+import 'package:nyoko/search_screen/screens/home_screen.dart';
+import 'package:nyoko/settings/widgets/reused-widgets.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
@@ -32,18 +30,19 @@ import '../../Utils/consts/color_consts.dart';
 
 class PhotographerProfile extends StatelessWidget {
   final int id;
-  List<int>? packagesonSearch;
+  SearchedUserModel? searchedModelData;
+  final TextEditingController _detailsController = TextEditingController();
+
   PhotographerProfile({
     Key? key,
     required this.id,
-    this.packagesonSearch,
+    this.searchedModelData,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    ProfileController profileController = Get.find();
-    profileController
-        .getPhotographerProfile(profileController.selectedPhotographer);
+    ProfileController profileController = Get.put(ProfileController());
+    profileController.getPhotographerProfileById(id);
     return Obx(() => profileController.loading.value == true
         ? Scaffold(
             appBar: AppBar(),
@@ -55,11 +54,13 @@ class PhotographerProfile extends StatelessWidget {
               backgroundColor: Colors.transparent,
               elevation: 20,
               actions: [
-                if (!profileController
-                    .isMe(profileController.selectedPhotographer))
+                if (!profileController.isMe(id))
                   IconButton(
-                      onPressed: () => {},
-                      //  {_showBottomSheet(snapshot.data)},
+                      onPressed: () => {
+                            _showBottomSheet(
+                                profileController.photographerProfile.value,
+                                context)
+                          },
                       icon: const Icon(Icons.more_vert)),
               ],
               leading: IconButton(
@@ -69,161 +70,97 @@ class PhotographerProfile extends StatelessWidget {
                 },
               ),
             ),
-
-          ));
-
-
-  }
-}
-
-// ignore: must_be_immutable
-class PhotographerProfile1 extends StatefulWidget {
-  final int id;
-  List<int>? packagesonSearch;
-  PhotographerProfile1({
-    Key? key,,
-    
-    required this.id,
-    this.packagesonSearch,
-  }) : super(key: key);
-
-  @override
-  State<PhotographerProfile1> createState() => _PhotographerProfileState();
-}
-
-class _PhotographerProfileState extends State<PhotographerProfile1> {
-  DateTime startDateTime = DateTime.now();
-  DateTime endDateTime = DateTime.now().add(const Duration(hours: 1));
-  final TextEditingController _detailsController = TextEditingController();
-
-  var time = '12:00';
-  //only date
-  var date = DateTime.now().toString().substring(0, 10);
-  String reviewdata = '0.0 (0 reviews)';
-
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder(
-        future: Provider.of<SearchP>(context, listen: false)
-            .getPhotographerProfile(widget.id),
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            return Scaffold(
-              backgroundColor: ColorConsts.kBackgroundColor,
-              appBar: AppBar(
-                automaticallyImplyLeading: false,
-                backgroundColor: Colors.transparent,
-                elevation: 20,
-                actions: [
-                  if (!Provider.of<ProfileP>(context, listen: false)
-                      .isMe(widget.id))
-                    IconButton(
-                        onPressed: () => {_showBottomSheet(snapshot.data)},
-                        icon: Icon(Icons.more_vert)),
-                ],
-                leading: IconButton(
-                  icon: const Icon(Icons.arrow_back_ios_new),
-                  onPressed: () {
-                    // add your back button logic here
-                    Navigator.pop(context);
-                  },
-                ),
-              ),
-              body: SingleChildScrollView(
+            body: SingleChildScrollView(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: AlignmentConstants.horizontalPadding),
+                    child: imageSliderPP(id, context,
+                        profileController.photographerProfile.value),
+                  ),
+                  const SizedBox(
+                    height: 40,
+                  ),
+                  Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: AlignmentConstants.horizontalPadding),
-                      child: imageSliderPP(widget.id, context, snapshot.data!),
-                    ),
-                    const SizedBox(
-                      height: 40,
-                    ),
-                    Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: AlignmentConstants.horizontalPadding),
-                        child: header(snapshot)),
-                    snapshot.data!.about == null
-                        ? SizedBox()
-                        : Padding(
-                            padding: const EdgeInsets.only(
-                                left: AlignmentConstants.horizontalPadding,
-                                right: AlignmentConstants.horizontalPadding,
-                                top: 20),
-                            child: about(snapshot)),
-                    const SizedBox(height: 20),
-                    if (snapshot.data!.dataVerified == true)
-                      Column(
-                        children: [
-                          Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal:
-                                      AlignmentConstants.horizontalPadding),
-                              child: requestABooking(snapshot)),
-                          const SizedBox(height: 20),
-                          Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal:
-                                      AlignmentConstants.horizontalPadding),
-                              child: Text(
-                                'Packages'.toUpperCase(),
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  color: ColorConsts.kBodyTextColor,
-                                  fontFamily: kFontFamily,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              )),
-                          snapshot.data!.bookingItems!.isNotEmpty
-                              ? Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal:
-                                          AlignmentConstants.horizontalPadding -
-                                              5),
-                                  child: PackagesSlider(
-                                      bookingItem:
-                                          snapshot.data!.bookingItems!),
-                                )
-                              : const Center(
-                                  child: Text(
-                                    'This photographer has no packages',
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      color: ColorConsts.kBodyTextColor,
-                                      fontFamily: kFontFamily,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                      child: header(profileController.photographerProfile.value,
+                          context)),
+                  profileController.photographerProfile.value.about == null
+                      ? SizedBox()
+                      : Padding(
+                          padding: const EdgeInsets.only(
+                              left: AlignmentConstants.horizontalPadding,
+                              right: AlignmentConstants.horizontalPadding,
+                              top: 20),
+                          child: about(
+                              profileController.photographerProfile.value)),
+                  const SizedBox(height: 20),
+                  if (profileController
+                          .photographerProfile.value.dataVerified ==
+                      true)
+                    Column(
+                      children: [
+                        Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal:
+                                    AlignmentConstants.horizontalPadding),
+                            child: requestABooking(
+                                profileController.photographerProfile.value,
+                                context)),
+                        const SizedBox(height: 20),
+                        Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal:
+                                    AlignmentConstants.horizontalPadding),
+                            child: Text(
+                              'Packages'.toUpperCase(),
+                              style: const TextStyle(
+                                fontSize: 16,
+                                color: ColorConsts.kBodyTextColor,
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            )),
+                        profileController.photographerProfile.value
+                                .bookingItems!.isNotEmpty
+                            ? Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal:
+                                        AlignmentConstants.horizontalPadding -
+                                            5),
+                                child: PackagesSlider(
+                                    bookingItem: profileController
+                                        .photographerProfile
+                                        .value
+                                        .bookingItems!),
+                              )
+                            : const Center(
+                                child: Text(
+                                  'This photographer has no packages',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    color: ColorConsts.kBodyTextColor,
+                                    fontFamily: kFontFamily,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                        ],
-                      ),
-                    Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: AlignmentConstants.horizontalPadding),
-                        child: ReviewSectionWidget(
-                          photographerProfile: snapshot.data,
-                        )),
-                    const SizedBox(height: 20),
-                  ],
-                ),
-              ),
-            );
-          } else {
-            return Scaffold(
-                appBar: AppBar(),
-                body: SingleChildScrollView(child: shimmerEffect(context)));
-          }
-        });
+                              ),
+                      ],
+                    ),
+                  Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: AlignmentConstants.horizontalPadding),
+                      child: ReviewSectionWidget(
+                          photographerProfile:
+                              profileController.photographerProfile.value)),
+                  const SizedBox(height: 20),
+                ]))));
   }
 
-  Widget header(snapshot) => Row(
+  Widget header(PhotographerFullProfile profile, context) => Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Column(
@@ -232,9 +169,11 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                 height: 100,
                 width: 100,
                 child: CachedNetworkImage(
-                  imageUrl: snapshot.data?.profilePhoto == null
-                      ? 'https://via.placeholder.com/150'
-                      : '${snapshot.data?.profilePhoto}',
+                  imageUrl: searchedModelData != null
+                      ? searchedModelData!.photographer!.profilePhoto!
+                      : profile.profilePhoto == null
+                          ? 'https://via.placeholder.com/150'
+                          : '${profile.profilePhoto}',
                   imageBuilder: (context, imageProvider) => Container(
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
@@ -248,7 +187,13 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
               ),
               SizedBox(height: 10),
               Text(
-                snapshot.data!.dataVerified ? 'Photographer' : 'Member',
+                searchedModelData != null
+                    ? searchedModelData!.photographer!.dataVerified == true
+                        ? 'Photographer'
+                        : 'Member'
+                    : profile.dataVerified == true
+                        ? 'Photographer'
+                        : 'Member',
                 style: const TextStyle(
                   fontSize: 15,
                   color: ColorConsts.kBodyTextColor,
@@ -265,8 +210,10 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${snapshot.data?.firstName} ${snapshot.data?.lastName}'
-                      .capitalize!,
+                  searchedModelData != null
+                      ? '${searchedModelData!.photographer!.firstName} ${searchedModelData!.photographer!.lastName}'
+                          .capitalize!
+                      : '${profile.firstName} ${profile.lastName}'.capitalize!,
                   style: const TextStyle(
                     fontSize: 22,
                     fontFamily: kFontFamily,
@@ -274,9 +221,8 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                     letterSpacing: 1.2,
                   ),
                 ),
-                snapshot.data?.homeLocation == "" ||
-                        snapshot.data?.homeLocation == null
-                    ? SizedBox()
+                profile.homeLocation == "" || profile.homeLocation == null
+                    ? const SizedBox()
                     : Padding(
                         padding: const EdgeInsets.only(top: 10.0),
                         child: Row(
@@ -289,7 +235,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                             const SizedBox(width: 5),
                             Flexible(
                               child: Text(
-                                '${snapshot.data?.homeLocation}',
+                                '${profile.homeLocation}',
                                 maxLines: 2,
                                 style: const TextStyle(
                                   fontSize: 16,
@@ -312,8 +258,8 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                     const SizedBox(width: 5),
                     Text(
                       Provider.of<ProfileP>(context).isPhotographer()
-                          ? '${snapshot.data.totalRatingAsUser} (${snapshot.data.totalReviewsAsUser})'
-                          : '${snapshot.data.totalRating} (${snapshot.data.totalReviews})',
+                          ? '${profile.totalRatingAsUser} (${profile.totalReviewsAsUser})'
+                          : '${profile.totalRating} (${profile.totalReviews})',
                       style: const TextStyle(
                         fontSize: 15,
                         fontFamily: kFontFamily,
@@ -327,7 +273,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
           ),
         ],
       );
-  Widget about(snapshot) => Column(
+  Widget about(PhotographerFullProfile snapshot) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
@@ -341,7 +287,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
           ),
           const SizedBox(height: 5),
           ReadMoreText(
-            '${snapshot.data?.about}',
+            '${snapshot.about}',
             trimLines: 3,
             colorClickableText: ColorConsts.kHeadingsAndLogosColor,
             lessStyle: const TextStyle(
@@ -367,21 +313,89 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
           )
         ],
       );
-  requestABooking(snapshot) => !Provider.of<ProfileP>(context, listen: false)
-          .isMe(widget.id)
-      ? Column(
-          children: [
-            SizedBox(
+  requestABooking(PhotographerFullProfile snapshot, context) =>
+      !Provider.of<ProfileP>(context, listen: false).isMe(id)
+          ? Column(
+              children: [
+                SizedBox(
+                  width: MediaQuery.of(context).size.width,
+                  child: TextButton(
+                    onPressed: () {
+                      PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: CreateBookingScreen(profile: snapshot));
+                    },
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.all(
+                          ColorConsts.kHeadingsAndLogosColor),
+                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(7),
+                        ),
+                      ),
+                      padding: MaterialStateProperty.all(
+                        const EdgeInsets.symmetric(
+                            vertical: 13, horizontal: 40),
+                      ),
+                    ),
+                    child: const Text(
+                      'Request a Booking',
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                InkWell(
+                  onTap: () => {
+                    EasyLoading.showToast('Creating Chat...'),
+                    Provider.of<ChatProvider>(context, listen: false)
+                        .createChat(id, 0)
+                        .then((value) => {
+                              EasyLoading.dismiss(),
+                              GoRouter.of(context).push(
+                                  '/Messages-screen/${id}/${value.chat!.id}',
+                                  extra: {
+                                    "name":
+                                        ' ${value.chat!.photographerId!.firstName} ${value.chat!.photographerId!.lastName}',
+                                    "avatar":
+                                        value.chat!.photographerId!.profilePhoto
+                                  })
+                            })
+                  },
+                  child: RichText(
+                    text: const TextSpan(
+                      text:
+                          'Got an inquiry for the photographer before you book?',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w400,
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                      children: [
+                        TextSpan(
+                          text: ' Send a message instead.',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontFamily: 'Lato, sans-serif',
+                            fontWeight: FontWeight.w600,
+                            color: ColorConsts.kHeadingsAndLogosColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            )
+          : Container(
               width: MediaQuery.of(context).size.width,
               child: TextButton(
                 onPressed: () {
-                  GoRouter.of(context).push(
-                    '/${AppRoutes.bookingDetailsScreen}',
-                    extra: {
-                      "photographerFUllProfile": Future.value(
-                          snapshot.data as PhotographerFullProfile),
-                    },
-                  );
+                  GoRouter.of(context).push('/${AppRoutes.profileScreen}');
                 },
                 style: ButtonStyle(
                   backgroundColor: MaterialStateProperty.all(
@@ -396,7 +410,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                   ),
                 ),
                 child: const Text(
-                  'Request a Booking',
+                  'Edit Profile',
                   style: TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
@@ -404,293 +418,8 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
-            InkWell(
-              onTap: () => {
-                EasyLoading.showToast('Creating Chat...'),
-                Provider.of<ChatProvider>(context, listen: false)
-                    .createChat(widget.id, 0)
-                    .then((value) => {
-                          EasyLoading.dismiss(),
-                          GoRouter.of(context).push(
-                              '/Messages-screen/${widget.id}/${value.chat!.id}',
-                              extra: {
-                                "name":
-                                    ' ${value.chat!.photographerId!.firstName} ${value.chat!.photographerId!.lastName}',
-                                "avatar":
-                                    value.chat!.photographerId!.profilePhoto
-                              })
-                        })
-              },
-              child: RichText(
-                text: const TextSpan(
-                  text: 'Got an inquiry for the photographer before you book?',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontFamily: kFontFamily,
-                    fontWeight: FontWeight.w400,
-                    color: ColorConsts.kBodyTextColor,
-                  ),
-                  children: [
-                    TextSpan(
-                      text: ' Send a message instead.',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontFamily: 'Lato, sans-serif',
-                        fontWeight: FontWeight.w600,
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        )
-      : Container(
-          width: MediaQuery.of(context).size.width,
-          child: TextButton(
-            onPressed: () {
-              GoRouter.of(context).push('/${AppRoutes.profileScreen}');
-            },
-            style: ButtonStyle(
-              backgroundColor:
-                  MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
-              shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(7),
-                ),
-              ),
-              padding: MaterialStateProperty.all(
-                const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
-              ),
-            ),
-            child: const Text(
-              'Edit Profile',
-              style: TextStyle(
-                color: Colors.black,
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
-              ),
-            ),
-          ),
-        );
-  getReviews(PhotographerFullProfile snapshot) {
-    return Column(children: [
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Text(
-          'Reviews'.toUpperCase(),
-          style: const TextStyle(
-            fontSize: 16,
-            color: ColorConsts.kBodyTextColor,
-            fontFamily: kFontFamily,
-            fontWeight: FontWeight.w400,
-          ),
-        ),
-      ),
-      const SizedBox(height: 15),
-      Column(
-        children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.star_rounded,
-                size: 16,
-                color: ColorConsts.kPendingButtonColor,
-              ),
-              const SizedBox(width: 5),
-              Text(
-                Provider.of<ProfileP>(context).isPhotographer()
-                    ? '${snapshot.totalRatingAsUser} (${snapshot.totalReviewsAsUser})'
-                    : '${snapshot.totalRating} (${snapshot.totalReviews})',
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontFamily: kFontFamily,
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-          reviewSection(snapshot,
-              !Provider.of<ProfileP>(context).isVerifiedPhotographer()),
-          SizedBox(
-            height: 40,
-          )
-        ],
-      )
-    ]);
-  }
-
-  Widget reviewSection(
-      PhotographerFullProfile photographerProfile, bool isPhotographer) {
-    return Container(
-      height: 470,
-      child: ContainedTabBarView(
-          tabs: [
-            SizedBox(
-              width: MediaQuery.of(context).size.width * 0.42,
-              child: const Tab(
-                text: 'As a photographer',
-              ),
-            ),
-            SizedBox(
-              width: MediaQuery.of(context).size.width * 0.46,
-              child: const Tab(
-                text: 'As a user',
-              ),
-            ),
-          ],
-          tabBarProperties: tabBarProperties,
-          views: [
-            photographerProfile.reviews!.isNotEmpty
-                ? ListView.builder(
-                    shrinkWrap: true,
-                    scrollDirection: Axis.vertical,
-                    itemCount: photographerProfile.reviews!.length > 3
-                        ? (3 + 1)
-                        : photographerProfile.reviews!.length,
-                    itemBuilder: (context, i) {
-                      if (photographerProfile.reviews!.length > 3 && i == 3) {
-                        return Padding(
-                          padding: const EdgeInsets.only(top: 10),
-                          child: GestureDetector(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => ReviewsScreen(
-                                      rating: isPhotographer
-                                          ? photographerProfile.totalRating
-                                          : photographerProfile
-                                              .totalRatingAsUser,
-                                      totalReviews: isPhotographer
-                                          ? photographerProfile.totalReviews
-                                          : photographerProfile
-                                              .totalReviewsAsUser,
-                                      userId:
-                                          photographerProfile!.id!.toString()),
-                                ),
-                              );
-                            },
-                            child: Container(
-                              width: double.infinity,
-                              height: 50,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(7),
-                                border: Border.all(
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                  width: 1,
-                                ),
-                              ),
-                              child: const Center(
-                                child: Text(
-                                  'Show all reviews',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: ColorConsts.kTextColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      } else {
-                        return reviewCard(
-                            photographerProfile.reviews![i], true);
-                      }
-                    })
-                : const Center(
-                    child: Text(
-                      "User doesn't have any reviews at the moment",
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: ColorConsts.kBodyTextColor,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ),
-            photographerProfile.reviewsAsUser!.isNotEmpty
-                ? ListView.builder(
-                    itemCount: photographerProfile.reviewsAsUser!.length > 3
-                        ? (3 + 1)
-                        : photographerProfile.reviewsAsUser!.length,
-                    itemBuilder: (context, i) {
-                      if (photographerProfile.reviewsAsUser!.length > 3 &&
-                          i == 3) {
-                        return Padding(
-                          padding: const EdgeInsets.only(top: 10),
-                          child: GestureDetector(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => ReviewsScreen(
-                                    userId: photographerProfile!.id!.toString(),
-                                    rating: isPhotographer
-                                        ? photographerProfile.totalRating
-                                        : photographerProfile.totalRatingAsUser,
-                                    totalReviews: isPhotographer
-                                        ? photographerProfile.totalReviews
-                                        : photographerProfile
-                                            .totalReviewsAsUser,
-                                  ),
-                                ),
-                              );
-                            },
-                            child: Container(
-                              width: double.infinity,
-                              height: 50,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(7),
-                                border: Border.all(
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                  width: 1,
-                                ),
-                              ),
-                              child: const Center(
-                                child: Text(
-                                  'Show all reviews',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: ColorConsts.kTextColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      } else {
-                        return reviewCard(
-                            photographerProfile.reviewsAsUser![i], false);
-                      }
-                    })
-                : const Center(
-                    child: Text(
-                      "User doesn't have any reviews at the moment",
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: ColorConsts.kBodyTextColor,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ),
-          ]),
-    );
-  }
-
-  _showBottomSheet(snapshot) {
+            );
+  _showBottomSheet(snapshot, context) {
     return showModalBottomSheet(
         context: context,
         backgroundColor: Colors.transparent,
@@ -722,7 +451,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                     children: [
                       InkWell(
                         onTap: () {
-                          _showBlockBottomSheet(snapshot);
+                          _showBlockBottomSheet(snapshot, context);
                         },
                         child: Container(
                           height: 45,
@@ -744,7 +473,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                       ),
                       InkWell(
                         onTap: () {
-                          _showReportBottomSheet(snapshot);
+                          _showReportBottomSheet(snapshot, context);
                         },
                         child: Container(
                           alignment: Alignment.center,
@@ -791,7 +520,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
         });
   }
 
-  _showReportBottomSheet(PhotographerFullProfile snapshot) {
+  _showReportBottomSheet(PhotographerFullProfile snapshot, context) {
     return showModalBottomSheet(
         context: context,
         backgroundColor: ColorConsts.kCardsColor,
@@ -892,7 +621,8 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                               return Column(
                                 children: [
                                   divider(),
-                                  showOption(snapshot1.data![i], snapshot),
+                                  showOption(
+                                      snapshot1.data![i], snapshot, context),
                                   divider(),
                                 ],
                               );
@@ -917,7 +647,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
     );
   }
 
-  Widget showOption(Template template, snapshot) {
+  Widget showOption(Template template, snapshot, context) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 10),
       child: Row(
@@ -926,7 +656,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
           InkWell(
             onTap: () {
               Navigator.of(context).pop();
-              _showReportTextBoxBottomSheet(template, snapshot);
+              _showReportTextBoxBottomSheet(template, snapshot, context);
             },
             child: Text(template.title!),
           ),
@@ -937,7 +667,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
   }
 
   _showReportSuccessBottomSheet(
-      PhotographerFullProfile snapshot, String s1, String s2) {
+      PhotographerFullProfile snapshot, String s1, String s2, context) {
     return showModalBottomSheet(
         // enableDrag: true,
         // isDismissible: true,
@@ -1006,7 +736,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
         });
   }
 
-  _showBlockBottomSheet(PhotographerFullProfile snapshot) {
+  _showBlockBottomSheet(PhotographerFullProfile snapshot, context) {
     return showModalBottomSheet(
         // enableDrag: true,
         // isDismissible: true,
@@ -1041,7 +771,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                   child: Divider(thickness: 5, color: ColorConsts.other),
                 ),
                 const SizedBox(
-                  height: 40,
+                  height: 20,
                 ),
                 ClipOval(
                   child: CachedNetworkImage(
@@ -1173,16 +903,20 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                     onPressed: () async {
                       await UserData().blockUser(snapshot.id!).then((value) {
                         if (value == 201) {
-                          Navigator.of(context).pop();
-                          Navigator.of(context).pop();
-                          GoRouter.of(context).replace('/bottombarnew/0');
-                          showSnackBar("The user has been blocked.", true);
+                          // Navigator.of(context).pop();
+                          // Navigator.of(context).pop();
+                          // GoRouter.of(context).replace('/bottombarnew/0');
+                          PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: HomeScreen());
+                          showSnackBar(
+                              "The user has been blocked.", true, context);
                         } else {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
                           showSnackBar(
                               "You can't block a user with active bookings. Please resolve your bookings before blocking them.",
-                              false);
+                              false,
+                              context);
                         }
                       });
                     },
@@ -1217,13 +951,14 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                     await UserData().blockUser(snapshot.id!).then((value) {
                       if (value == 201) {
                         Navigator.of(context).pop();
-                        _showReportBottomSheet(snapshot);
+                        _showReportBottomSheet(snapshot, context);
                       } else {
                         Navigator.of(context).pop();
                         Navigator.of(context).pop();
                         showSnackBar(
                             "You can't block a user with active bookings. Please resolve your bookings before blocking them.",
-                            false);
+                            false,
+                            context);
                       }
                     });
                   },
@@ -1255,7 +990,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
         });
   }
 
-  showSnackBar(text, bool success) =>
+  showSnackBar(text, bool success, context) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(
           text,
@@ -1278,9 +1013,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
       ));
 
   _showReportTextBoxBottomSheet(
-    Template template,
-    PhotographerFullProfile snapshot,
-  ) {
+      Template template, PhotographerFullProfile snapshot, context) {
     return showModalBottomSheet(
         // enableDrag: true,
         // isDismissible: true,
@@ -1339,7 +1072,7 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                 const SizedBox(
                   height: 20,
                 ),
-                inputFeildCommon(
+                SettingsReusedWidgets.inputFeildCommon(
                     hintText: 'Share additional details',
                     controller: _detailsController,
                     inputType: TextInputType.text,
@@ -1366,15 +1099,16 @@ class _PhotographerProfileState extends State<PhotographerProfile1> {
                           Navigator.of(context).pop();
 
                           _showReportSuccessBottomSheet(
-                            snapshot,
-                            'Thanks for letting us know',
-                            'Your feedback is important in helping us keep the Nyoko community safe.',
-                          );
+                              snapshot,
+                              'Thanks for letting us know',
+                              'Your feedback is important in helping us keep the Nyoko community safe.',
+                              context);
                         } else {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
 
-                          showSnackBar("You can't report this user", false);
+                          showSnackBar(
+                              "You can't report this user", false, context);
                         }
                       });
                     },

@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -49,39 +50,14 @@ Widget topCard({String? profilePicture, String? name, String? name2}) =>
                     applyHeightToLastDescent: false,
                   ),
                   text: TextSpan(
-                    //package name
-                    text: name,
-
-                    children: [
-                      const TextSpan(
-                        text: ' photoshoot with ',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 18,
-                          height: 1.2,
-                          color: ColorConsts.kBodyTextColor,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      TextSpan(
-                        text: name2,
-                        style: const TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 18,
-                          height: 1.2,
-                          color: ColorConsts.kHeadingsAndLogosColor,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                    style: const TextStyle(
-                      fontFamily: kFontFamily,
-                      fontSize: 18,
-                      height: 1.2,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                      text: name,
+                      children: [
+                        TextSpan(
+                            text: ' photoshoot with ',
+                            style: AppStyles.bodyLarge(lineHeight: 1.2)),
+                        TextSpan(text: name2, style: AppStyles.bodyLargeBold()),
+                      ],
+                      style: AppStyles.bodyLargeBold()),
                 ),
                 const SizedBox(height: 10),
               ],
@@ -124,15 +100,10 @@ Widget dateTimeDurationCard(context,
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    //like Fab 6
-                    date!,
-                    style: const TextStyle(
-                      fontFamily: kFontFamily,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                      //like Fab 6
+                      date!,
+                      style: AppStyles.bodyBold(
+                          color: ColorConsts.kHeadingsAndLogosColor)),
                 ],
               ),
             ),
@@ -155,15 +126,10 @@ Widget dateTimeDurationCard(context,
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    //time
-                    time!,
-                    style: const TextStyle(
-                      fontFamily: kFontFamily,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                      //time
+                      time!,
+                      style: AppStyles.bodyBold(
+                          color: ColorConsts.kHeadingsAndLogosColor)),
                 ],
               ),
             ),
@@ -185,15 +151,9 @@ Widget dateTimeDurationCard(context,
                     color: ColorConsts.kBodyTextColor,
                   ),
                   const SizedBox(height: 10),
-                  Text(
-                    duration!,
-                    style: const TextStyle(
-                      fontFamily: kFontFamily,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  Text(duration!,
+                      style: AppStyles.bodyBold(
+                          color: ColorConsts.kHeadingsAndLogosColor)),
                 ],
               ),
             ),

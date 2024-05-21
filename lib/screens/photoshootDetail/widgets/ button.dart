@@ -10,9 +10,7 @@ Widget actionButton(
     bool disabled = false,
     required Function onPressed}) {
   return ElevatedButton.icon(
-    onPressed: () {
-      onPressed();
-    },
+    onPressed: () async => onPressed(),
     icon: icon,
     label: Text(title,
         style: const TextStyle(

@@ -6,7 +6,7 @@ import 'package:nyoko/Utils/consts/text_consts/text_field_hints.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/account_settings/account_setting_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/screens/common/widgets/buttons.dart';
+import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 
 class ChangeEmailScreen extends StatelessWidget {
@@ -85,11 +85,11 @@ class ChangeEmailScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          cancelBtnCommon(
+                          SettingButtons.cancelBtnCommon(
                               text: AppString.accountSettingCancelButton,
                               onPressed: () =>
                                   accountController.onCancel(context)),
-                          submitBtnCommon(
+                          SettingButtons.submitBtnCommon(
                               text: AppString.accountSettingSubmitButton,
                               onPressed: () =>
                                   accountController.onChangeEmail(context)),

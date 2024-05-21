@@ -97,7 +97,7 @@ class _BeerSliverListState extends State<SearchedScreen> {
                         Text('No Photographers found in ${widget.search}',
                             style: AppStyles.bodyBold()),
                         Text(AppString.otherPhotographers,
-                            style: AppStyles.body()),
+                            style: AppStyles.body(letterSpacing: 1)),
                         const SizedBox(
                           height: 10,
                         ),
@@ -121,7 +121,12 @@ class _BeerSliverListState extends State<SearchedScreen> {
                             onBookmark: () async {
                               controller.pagingController.value.itemList![index]
                                       .isBookmarked =
-                                  await controller.bookmarkUser(index);
+                                  await controller.bookmarkUser(controller
+                                      .pagingController
+                                      .value
+                                      .itemList![index]
+                                      .photographer!
+                                      .id);
                             },
                             name:
                                 '${'${controller.pagingController.value.itemList![index].photographer!.firstName}'.capitalize} ${'${controller.pagingController.value.itemList![index].photographer!.lastName}'.capitalize}',
@@ -149,7 +154,7 @@ class _BeerSliverListState extends State<SearchedScreen> {
                             padding: const EdgeInsets.only(bottom: 10),
                             child: Text(
                                 'Photographers in ${controller.searchController.value.text}',
-                                style: AppStyles.body()),
+                                style: AppStyles.body(letterSpacing: 1)),
                           ),
                         GestureDetector(
                             onTap: () {

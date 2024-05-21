@@ -18,10 +18,8 @@ import 'package:nyoko/search_screen/screens/home_screen.dart';
 import 'package:nyoko/search_screen/screens/search_screen.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
-import 'package:nyoko/providers/auth_p.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
-import 'package:nyoko/providers/common_p.dart';
 import 'package:nyoko/providers/leaderboard.dart';
 import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/notification_p.dart';
@@ -48,15 +46,15 @@ import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/auth/screens/signup_screen.dart';
 import 'package:nyoko/screens/becomeaph/becomePhotographer.dart';
 import 'package:nyoko/screens/becomeaph/onboarding.dart';
-import 'package:nyoko/screens/bookings/details.dart';
+import 'package:nyoko/booking-detail/create-booking-screen.dart';
 import 'package:nyoko/screens/calander/calander.dart';
 import 'package:nyoko/screens/chat/messaging.dart';
 import 'package:nyoko/screens/checklist.dart';
-import 'package:nyoko/screens/common/aboutus.screen.dart';
-import 'package:nyoko/screens/common/contact_us.dart';
-import 'package:nyoko/screens/common/feedback.dart';
-import 'package:nyoko/screens/common/invite.dart';
-import 'package:nyoko/screens/common/privacypolicy.dart';
+import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
+import 'package:nyoko/settings/screens/contact_us.dart';
+import 'package:nyoko/settings/screens/feedback.dart';
+import 'package:nyoko/settings/screens/invite.dart';
+import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/screens/leaderboard/leaderboard.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/create.dart';
@@ -67,9 +65,10 @@ import 'package:nyoko/screens/photovault/upload.dart';
 import 'package:nyoko/screens/photovault/viewPhotos.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/screens/profile/profile.dart';
-import 'package:nyoko/screens/settings/account.dart';
-import 'package:nyoko/screens/settings/bookmarkeduser.dart';
-import 'package:nyoko/screens/settings/settings.dart';
+import 'package:nyoko/settings/screens/account-screen.dart';
+import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
+import 'package:nyoko/settings/screens/settings-screen.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/widgets/bottombarnew.dart';
 import 'package:provider/provider.dart';
@@ -195,7 +194,7 @@ class _MyAppState extends State<MyApp> {
                 path: AppRoutes.loginScreen, builder: (_, __) => LoginScreen()),
             GoRoute(
                 path: AppRoutes.viewPhotosScreen,
-                builder: (_, __) => const ViewPhotosScreen()),
+                builder: (_, __) => ViewPhotosScreen()),
 
             GoRoute(
                 path: AppRoutes.otpScreen,
@@ -233,12 +232,7 @@ class _MyAppState extends State<MyApp> {
 
             GoRoute(
                 path: AppRoutes.settingsScreen,
-                builder: (context, __) => SettingsScreen(
-                    isPhotographer:
-                        Provider.of<ProfileP>(context).isVerifiedPhotographer(),
-                    isAbleToRequest:
-                        Provider.of<ProfileP>(context).ableToRequest,
-                    isLogedIn: Provider.of<Authentication>(context).isAuth)),
+                builder: (context, __) => SettingScreen()),
 
             GoRoute(
                 path: AppRoutes.signupScreen,
@@ -249,14 +243,6 @@ class _MyAppState extends State<MyApp> {
                   return ForgotPasswordScreen();
                 }),
             // ignore: equal_keys_in_map
-            GoRoute(
-                path: AppRoutes.settingsScreen,
-                builder: (context, __) => SettingsScreen(
-                    isPhotographer:
-                        Provider.of<ProfileP>(context).isVerifiedPhotographer(),
-                    isAbleToRequest:
-                        Provider.of<ProfileP>(context).ableToRequest,
-                    isLogedIn: Provider.of<Authentication>(context).isAuth)),
 
             GoRoute(
                 path: AppRoutes.profileScreen,
@@ -274,10 +260,10 @@ class _MyAppState extends State<MyApp> {
                     )),
             GoRoute(
                 path: AppRoutes.feedbackScreen,
-                builder: (_, __) => const FeedBackScreen()),
+                builder: (_, __) => FeedBackScreen()),
             GoRoute(
                 path: AppRoutes.inviteScreen,
-                builder: (_, __) => const InviteScreen()),
+                builder: (_, __) => InviteScreen()),
 
             //selectedIndex for dashboard is 0
             GoRoute(
@@ -346,7 +332,6 @@ class _MyAppState extends State<MyApp> {
                       Map map = __.extra as Map;
                       return PhotographerProfile(
                         id: id,
-                        packagesonSearch: map['packagesonSearch'],
                       );
                     } else {
                       return PhotographerProfile(
@@ -386,13 +371,13 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => const CreatePkgWidget()),
             GoRoute(
                 path: AppRoutes.bookmarkedUserScreen,
-                builder: (_, __) => const BookMarkedUserScreen()),
+                builder: (_, __) => BookMarkedUserScreen()),
             GoRoute(
                 path: AppRoutes.termsAndConditions,
-                builder: (_, __) => const TermsAndConditions()),
+                builder: (_, __) => TermsAndConditions()),
             GoRoute(
                 path: AppRoutes.privacyPolicyScreen,
-                builder: (_, __) => const PrivacyPolicy()),
+                builder: (_, __) => PrivacyPolicy()),
 
             GoRoute(
                 path: AppRoutes.viewPictureScreen,
@@ -488,10 +473,9 @@ class _MyAppState extends State<MyApp> {
       ..dismissOnTap = false;
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => Authentication()),
+        // ChangeNotifierProvider(create: (_) => Authentication()),
         ChangeNotifierProvider(create: (_) => ProfileP()),
         ChangeNotifierProvider(create: (_) => Portfolio_P()),
-        ChangeNotifierProvider(create: (_) => Common_P()),
         ChangeNotifierProvider(create: (_) => BookingP()),
         ChangeNotifierProvider(create: (_) => ChatProvider()),
         ChangeNotifierProvider(create: (_) => SearchP()),

@@ -1,20 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-class TermsAndConditions extends StatefulWidget {
-  const TermsAndConditions({super.key});
+class TermsAndConditions extends StatelessWidget {
+  TermsAndConditions({super.key});
 
-  @override
-  State<TermsAndConditions> createState() => _TermsAndConditionsState();
-}
-
-class _TermsAndConditionsState extends State<TermsAndConditions> {
   final controller = WebViewController()
     ..setJavaScriptMode(JavaScriptMode.unrestricted)
     ..setBackgroundColor(ColorConsts.kBackgroundColor)
-    ..loadRequest(Uri.parse('https://nyoko.com/terms-and-conditions'));
+    ..loadRequest(Uri.parse(SettingController().termsAndConditionsUrl));
 
   @override
   Widget build(BuildContext context) {

@@ -4,8 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/models/bookmark.dart';
+import 'package:nyoko/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/photogrpaher_profile.dart/photographer_controller.dart';
 import 'package:nyoko/search_screen/models/searchedUser.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import '../../providers/userP.dart';
 
 class HomeController extends GetxController {
@@ -15,7 +18,8 @@ class HomeController extends GetxController {
       Rx(PagingController(firstPageKey: 0));
   UserP userP = UserP();
   List<SearchedUserModel>? allSearchedUsers;
-
+  RxList<BookmarkedUserModel> bookmarkedUsers = <BookmarkedUserModel>[].obs;
+  RxBool isLoading = false.obs;
   Future<void> getPhotographerForHomeScreen(
       int pageKey, String searchLocation) async {
     try {
@@ -71,11 +75,16 @@ class HomeController extends GetxController {
   }
 
   openPhotographerProfile(context, id, searched) {
-    ProfileController controller = Get.put(ProfileController(
-        selectedPhotographer: id, searchedUserModel: searched));
+    PersistentNavBarNavigator.pushNewScreen(context,
+        screen: PhotographerProfile(
+          id: id,
+          searchedModelData: searched!,
+        ));
+  }
 
-    GoRouter.of(context).push(
-      '/photographer-profile/${id ?? 0}',
-    );
+  getBookMarkedPhotographers() async {
+    isLoading.value = true;
+    bookmarkedUsers.value = await UserData().getBookmarkUser();
+    isLoading.value = false;
   }
 }

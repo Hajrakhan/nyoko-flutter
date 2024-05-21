@@ -17,11 +17,11 @@ import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/screens/widgets/button.dart';
-import 'package:nyoko/screens/common/widgets/input_feilds.dart';
 import 'package:nyoko/screens/packages.dart';
 import 'package:nyoko/screens/packages/widgets/cover.dart';
 import 'package:nyoko/screens/packages/widgets/priceFeild.dart';
 import 'package:nyoko/screens/profile/widgets/edit.dart';
+import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -293,7 +293,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                 )),
                               ),
                               const SizedBox(height: 20),
-                              inputFeildCommon(
+                              SettingsReusedWidgets.inputFeildCommon(
                                   hintText: 'Title',
                                   controller: _titleController,
                                   maxLength: 100,
@@ -302,7 +302,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                   validator: Validators.titleValidation),
 
                               // const SizedBox(height: 20),
-                              // inputFeildCommon(
+                              // SettingsReusedWidgets.inputFeildCommon(
                               //   hintText: 'Avrage Duration',
                               //   controller: _durationController,
                               //   inputType: TextInputType.number,
@@ -315,7 +315,7 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                               //   },
                               // ),
                               const SizedBox(height: 20),
-                              inputFeildCommon(
+                              SettingsReusedWidgets.inputFeildCommon(
                                   hintText:
                                       'Add a short description of your package here.',
                                   controller: _descriptionController,
@@ -345,23 +345,25 @@ class _CreatePkgWidgetState extends State<CreatePkgWidget> {
                                   ? Padding(
                                       padding:
                                           const EdgeInsets.only(bottom: 20),
-                                      child: inputFeildCommon(
-                                          hintText: 'Location',
-                                          controller: _locationController,
-                                          inputType: TextInputType.text,
-                                          obscureText: false,
-                                          enabled:
-                                              _locationLoading ? false : true,
-                                          onChanged: (value) {
-                                            setState(() {
-                                              predictions = places
-                                                  .findAutocompletePredictions(
-                                                value,
-                                              );
-                                            });
-                                          },
-                                          validator:
-                                              Validators.locationValidation),
+                                      child: SettingsReusedWidgets
+                                          .inputFeildCommon(
+                                              hintText: 'Location',
+                                              controller: _locationController,
+                                              inputType: TextInputType.text,
+                                              obscureText: false,
+                                              enabled: _locationLoading
+                                                  ? false
+                                                  : true,
+                                              onChanged: (value) {
+                                                setState(() {
+                                                  predictions = places
+                                                      .findAutocompletePredictions(
+                                                    value,
+                                                  );
+                                                });
+                                              },
+                                              validator: Validators
+                                                  .locationValidation),
                                     )
                                   : const SizedBox(),
 

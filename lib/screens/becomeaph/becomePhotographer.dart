@@ -7,8 +7,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/widgets/button.dart';
-import 'package:nyoko/screens/common/widgets/heading.dart';
 import 'package:nyoko/screens/profile/widgets/edit.dart';
+import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:onboarding/onboarding.dart';
 import 'package:provider/provider.dart';
 
@@ -73,7 +73,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  headingCommon('Add your ID card'),
+                  SettingsReusedWidgets.headingCommon('Add your ID card'),
                   const SizedBox(height: 27),
                   const Center(
                     child: Text(
@@ -174,7 +174,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  headingCommon('Share your portfolio'),
+                  SettingsReusedWidgets.headingCommon('Share your portfolio'),
                   const SizedBox(height: 27),
                   Center(
                     child: Text(
@@ -324,7 +324,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    headingCommon("We are reviewing your ID"),
+                    SettingsReusedWidgets.headingCommon(
+                        "We are reviewing your ID"),
                     const SizedBox(height: 27),
                     const Text(
                       'Thanks for completing this important step. We will get back to you within 24 hours. ',

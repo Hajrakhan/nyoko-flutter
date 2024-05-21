@@ -6,7 +6,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/screens/widgets/button.dart';
 import 'package:nyoko/screens/becomeaph/becomePhotographer.dart';
-import 'package:nyoko/screens/common/widgets/heading.dart';
+import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class OnboardasPhotographer extends StatefulWidget {
@@ -78,7 +78,8 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
           children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: headingCommon('Become a Photographer'),
+              child:
+                  SettingsReusedWidgets.headingCommon('Become a Photographer'),
             ),
             const SizedBox(height: 27),
             SizedBox(

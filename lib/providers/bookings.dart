@@ -6,10 +6,6 @@ class BookingP with ChangeNotifier {
   List<BookingModel> _bookings = [];
   BookingModel? selectedBooking;
   bool isLoading = false;
-  setBooking(BookingModel? booking) {
-    selectedBooking = booking;
-    notifyListeners();
-  }
 
   BookingModel? get getBooking {
     return selectedBooking;
@@ -207,10 +203,6 @@ class BookingP with ChangeNotifier {
         .then((value) => {selectedBooking = value, isLoading = false});
 
     notifyListeners();
-  }
-
-  Future<int> makeBookingRequest(BookingModel booking) async {
-    return await Bookings().bookPackage(booking);
   }
 
   startDispute() {
