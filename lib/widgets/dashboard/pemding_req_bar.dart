@@ -5,7 +5,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/styles/dashboard_styles.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/photoshoot/screens/photoshoots_screen.dart';
+import 'package:nyoko/bookings/view-bookings/screens/bookings_screen.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 Widget pendinReqBarDesktop(BuildContext context, String count) {

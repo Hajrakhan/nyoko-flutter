@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/booking-detail/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';

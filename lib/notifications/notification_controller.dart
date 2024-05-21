@@ -11,7 +11,7 @@ import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/models/announcement.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/notifications/chat_model.dart';
-import 'package:nyoko/photoshoot/controller/photoshoots_controller.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';

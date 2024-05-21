@@ -11,7 +11,7 @@ import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/photoshoot/models/bookings.dart';
+import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/location.dart';

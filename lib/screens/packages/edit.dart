@@ -9,7 +9,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/photoshoot/models/bookings.dart';
+import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/screens/widgets/button.dart';

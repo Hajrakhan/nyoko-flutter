@@ -1,0 +1,106 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/text_consts/text_field_hints.dart';
+import 'package:nyoko/Utils/validators.dart';
+import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/settings/widgets/buttons.dart';
+import 'package:nyoko/widgets/infowidget.dart';
+
+class ChangeEmailScreen extends StatelessWidget {
+  ChangeEmailScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    AccountController accountController = Get.put(AccountController());
+    return Scaffold(
+      appBar: AppBar(),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.only(
+              left: AlignmentConstants.horizontalPadding,
+              right: AlignmentConstants.horizontalPadding),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 20),
+              ReusedWidgets.headingWidget(
+                AppString.changeEmailHeading,
+              ),
+              Obx(() => Column(
+                    children: [
+                      const SizedBox(
+                        height: 30,
+                      ),
+                      accountController.error.value != ""
+                          ? Container(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: InfoWidget(
+                                content: accountController.error.value,
+                                type: accountController.isError.value == true
+                                    ? AppString.error
+                                    : AppString.success,
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                      ReusedWidgets.inputCustom(
+                          hint: TextFieldHint.currentPassword,
+                          controller: accountController.passwordController,
+                          obscureText: accountController.showPassword.value
+                              ? false
+                              : true,
+                          trailingIcon: GestureDetector(
+                            onTap: accountController.onIconClick,
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 5, top: 5),
+                              child: Icon(
+                                accountController.showPassword.value
+                                    ? Icons.visibility
+                                    : Icons.visibility_off,
+                                color: Colors.grey,
+                                size: 20,
+                              ),
+                            ),
+                          ),
+                          keyboardType: TextInputType.visiblePassword,
+                          validator: Validators.passwordValidation),
+                      const SizedBox(height: 20),
+                      ReusedWidgets.inputCustom(
+                          hint: TextFieldHint.newEmail,
+                          controller: accountController.newEmailController,
+                          obscureText: false,
+                          keyboardType: TextInputType.emailAddress,
+                          validator: Validators.validateEmail),
+                      const SizedBox(height: 20),
+                      ReusedWidgets.inputCustom(
+                          hint: TextFieldHint.repeatEmail,
+                          controller: accountController.repatEmailController,
+                          obscureText: false,
+                          keyboardType: TextInputType.emailAddress,
+                          validator: Validators.validateEmail),
+                      const SizedBox(height: 30),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SettingButtons.cancelBtnCommon(
+                              text: AppString.accountSettingCancelButton,
+                              onPressed: () =>
+                                  accountController.onCancel(context)),
+                          SettingButtons.submitBtnCommon(
+                              text: AppString.accountSettingSubmitButton,
+                              onPressed: () =>
+                                  accountController.onChangeEmail(context)),
+                        ],
+                      )
+                    ],
+                  )),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
