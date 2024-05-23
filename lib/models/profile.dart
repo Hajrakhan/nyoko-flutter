@@ -5,38 +5,38 @@ var now = DateTime.now();
 class ProfileModel {
   int? id;
   String? username;
-  String firstName;
-  String lastName;
-  String gender;
+  String? firstName;
+  String? lastName;
+  String? gender;
   String? profileImage;
   String? coverImage;
-  String languages;
-  DateTime dateBirth;
-  String homeLocation;
-  String phone;
-  String camera;
+  String? languages;
+  DateTime? dateBirth;
+  String? homeLocation;
+  String? phone;
+  String? camera;
   String? email;
   String? role;
   bool? dataVerified;
-  String about;
+  String? about;
 
   ProfileModel({
     this.id,
     this.username,
-    required this.firstName,
-    required this.lastName,
-    required this.gender,
+    this.firstName,
+    this.lastName,
+    this.gender,
     this.profileImage,
     this.coverImage,
-    required this.languages,
-    required this.dateBirth,
-    required this.homeLocation,
-    required this.phone,
-    required this.camera,
+    this.languages,
+    this.dateBirth,
+    this.homeLocation,
+    this.phone,
+    this.camera,
     this.email,
     this.role,
     this.dataVerified,
-    required this.about,
+    this.about,
   });
 
   factory ProfileModel.fromJson(String str) =>
@@ -71,7 +71,7 @@ class ProfileModel {
         "last_name": lastName,
         "gender": gender,
         "languages": languages,
-        "date_birth": dateBirth.toIso8601String(),
+        "date_birth": dateBirth!.toIso8601String(),
         "home_location": homeLocation,
         "phone": phone,
         "camera": camera,

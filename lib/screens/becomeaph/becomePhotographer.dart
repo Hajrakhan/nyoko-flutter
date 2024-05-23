@@ -7,7 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/screens/widgets/button.dart';
-import 'package:nyoko/screens/profile/widgets/edit.dart';
+import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:onboarding/onboarding.dart';
 import 'package:provider/provider.dart';

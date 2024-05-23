@@ -1,7 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
@@ -95,55 +93,6 @@ class _PackagesSliderState extends State<PackagesSlider> {
                         )))),
       ],
     );
-    // return CarouselSlider(
-    //   options: CarouselOptions(
-    //     height: 450,
-    //     viewportFraction: 1,
-    //     enableInfiniteScroll: false,
-    //     animateToClosest: false,
-    //     autoPlay: false,
-    //     autoPlayInterval: const Duration(seconds: 15),
-    //     autoPlayAnimationDuration: const Duration(milliseconds: 800),
-    //     autoPlayCurve: Curves.easeInOutSine,
-    //     padEnds: true,
-    //     enlargeCenterPage: false,
-    //     scrollDirection: Axis.horizontal,
-    //   ),
-    //   items: bookingItem.map((i) {
-    //     return Builder(
-    //       builder: (BuildContext context) {
-    //         return packageCardProfile(
-    //           image: i.coverImage ?? '',
-    //           title: i.name!.length > 20
-    //               ? '${i.name!.substring(0, 20)}...'
-    //               : i.name ?? '',
-    //           price: i.price ?? '',
-    //           category: i.catagoryId!.name ?? '',
-    //           location: i.bookingLocations![0].address ?? '',
-    //           about: i.description ?? '',
-    //           onPressed: () => {
-    //             //show bottom sheet for package details
-    //             showModalBottomSheet(
-    //               isScrollControlled: true,
-    //               context: context,
-    //               backgroundColor: ColorConsts.kCardsColor,
-    //               constraints: BoxConstraints(),
-    //               shape: const RoundedRectangleBorder(
-    //                 // <-- SEE HERE
-    //                 borderRadius: BorderRadius.vertical(
-    //                   top: Radius.circular(20),
-    //                 ),
-    //               ),
-    //               builder: (context) => PackageDetails(bookingItem: i),
-    //             )
-    //           },
-    //         );
-    //       },
-    //     );
-    //   }).toList(
-    //     growable: false,
-    //   ),
-    // );
   }
 }
 

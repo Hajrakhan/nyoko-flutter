@@ -1,47 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/models/currency.dart';
-import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
-class ChangeCurrency extends StatefulWidget {
-  const ChangeCurrency({super.key});
+import 'package:nyoko/settings/profile/profile-controller.dart';
 
-  @override
-  State<ChangeCurrency> createState() => _ChangeCurrencyState();
-}
-
-class _ChangeCurrencyState extends State<ChangeCurrency> {
-  String? selectedValue = "USD";
-  final _dropdownFormKey = GlobalKey<FormState>();
-  final bool _isLoading = false;
-  String? error;
-  bool? isError;
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    Provider.of<UserP>(context, listen: false).getCurrency().then((value) => {
-          setState(() {
-            selectedValue = value;
-          })
-        });
-  }
-
+class ChangeCurrency extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
-
+    ProfileController profileController = Get.find();
+    profileController.getMyCurrency();
     return Scaffold(
       appBar: AppBar(),
       body: SingleChildScrollView(
@@ -58,24 +33,22 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                 'Add new currency',
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
               ),
-              Column(
-                children: [
-                  const SizedBox(height: 40),
-                  error != null
-                      ? Container(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: InfoWidget(
-                            content: error!,
-                            type: isError == true
-                                ? AppString.error
-                                : AppString.success,
-                          ),
-                        )
-                      : const SizedBox.shrink(),
-                  Consumer<ProfileP>(
-                    builder: (context, ProfileP profileP, child) {
-                      return FutureBuilder(
-                        future: profileP.getCurrency(),
+              Obx(() => Column(
+                    children: [
+                      const SizedBox(height: 40),
+                      profileController.error.value != ""
+                          ? Container(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: InfoWidget(
+                                content: profileController.error.value!,
+                                type: profileController.isError.value == true
+                                    ? AppString.error
+                                    : AppString.success,
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                      FutureBuilder(
+                        future: profileController.getCurrency(),
                         builder: (context, snapshot) {
                           List<DropdownMenuItem<String>>? dropdownItems = [];
                           if (snapshot.hasData) {
@@ -123,11 +96,10 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                                 validator: (value) =>
                                     value == null ? "Select a Currency" : null,
                                 dropdownColor: Colors.black,
-                                value: selectedValue,
+                                value: profileController.myCurrency.value,
                                 onChanged: (String? newValue) {
-                                  setState(() {
-                                    selectedValue = newValue!;
-                                  });
+                                  profileController.myCurrency.value =
+                                      newValue!;
                                 },
                                 items: dropdownItems);
                           }
@@ -150,56 +122,24 @@ class _ChangeCurrencyState extends State<ChangeCurrency> {
                                   width:
                                       MediaQuery.of(context).size.width * 0.8));
                         },
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 30),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      SettingButtons.cancelBtnCommon(
-                          text: 'Cancel',
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                          }),
-                      SettingButtons.submitBtnCommon(
-                          text: 'Update',
-                          onPressed: () {
-                            if (selectedValue != null) {
-                              EasyLoading.show(status: 'loading...');
-
-                              Provider.of<ProfileP>(context, listen: false)
-                                  .updateCurrency(selectedValue!)
-                                  .then((value) {
-                                EasyLoading.dismiss();
-                                Provider.of<PackageProvider>(context,
-                                        listen: false)
-                                    .getPackages();
-
-                                if (value == 200) {
-                                  Provider.of<PackageProvider>(context,
-                                          listen: false)
-                                      .setcurrentCurrency(selectedValue!);
-                                  Provider.of<PackageProvider>(context,
-                                          listen: false)
-                                      .getPackages();
-                                  setState(() {
-                                    isError = false;
-                                    error = 'Currency Updated Successfully';
-                                  });
-                                } else {
-                                  setState(() {
-                                    isError = false;
-                                    error = 'Something went wrong';
-                                  });
-                                }
-                              });
-                            }
-                          }),
+                      ),
+                      const SizedBox(height: 30),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SettingButtons.cancelBtnCommon(
+                              text: AppString.accountSettingCancelButton,
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              }),
+                          SettingButtons.submitBtnCommon(
+                              text: 'Update',
+                              onPressed: () =>
+                                  profileController.updateCurrency(context)),
+                        ],
+                      ),
                     ],
-                  ),
-                ],
-              ),
+                  )),
             ],
           ),
         ),

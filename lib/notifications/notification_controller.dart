@@ -16,6 +16,7 @@ import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:provider/provider.dart';
+import 'package:nyoko/settings/profile/profile-controller.dart';
 
 import '../providers/chatp.dart';
 
@@ -67,8 +68,7 @@ class NotificationController extends GetxController {
     }
   }
 
-  bool isPhotographer(context) =>
-      Provider.of<ProfileP>(context).isVerifiedPhotographer();
+  bool isPhotographer(context) => ProfileController().isVerifiedPhotographer;
 
   Future<void> getChats() async {
     try {

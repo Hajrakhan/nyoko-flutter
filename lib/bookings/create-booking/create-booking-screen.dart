@@ -13,6 +13,7 @@ import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/screens/bookings/map.dart';
 import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
+import 'package:nyoko/settings/profile/profile-controller.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -710,7 +711,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Future<String> currency = Provider.of<UserP>(context).getCurrency();
+    Future<String> currency = ProfileController().getMyCurrency();
     return Scaffold(
       appBar: AppBar(),
       body: SingleChildScrollView(

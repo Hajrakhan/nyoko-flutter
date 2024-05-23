@@ -17,6 +17,7 @@ import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
+import 'package:nyoko/settings/profile/profile-controller.dart';
 
 class BottomBarNew extends StatefulWidget {
   int? selectedIndex;
@@ -98,8 +99,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
 
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
+    bool isPhotographer = ProfileController().isVerifiedPhotographer;
     bool isloggedIn = AuthController().isAuth;
     bool notificationOnOtherSide =
         NotificationController().haveNewNotifications();
@@ -266,8 +266,7 @@ class _BottomBarNewState extends State<BottomBarNew> {
                   child: Consumer<ChatProvider>(
                     builder: (context, ChatProvider chatP, child) {
                       bool hasUnseenMessage;
-                      if (Provider.of<ProfileP>(context)
-                          .isVerifiedPhotographer()) {
+                      if (ProfileController().isVerifiedPhotographer) {
                         hasUnseenMessage = chatP.chats.any((e) =>
                             e.message != null
                                 ? e.message!.seen == false &&

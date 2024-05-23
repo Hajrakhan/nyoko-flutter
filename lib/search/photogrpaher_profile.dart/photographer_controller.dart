@@ -6,8 +6,9 @@ import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:provider/provider.dart';
+import 'package:nyoko/settings/profile/profile-controller.dart';
 
-class ProfileController extends GetxController {
+class PhotographerController extends GetxController {
   Rx<PhotographerFullProfile> photographerProfile =
       PhotographerFullProfile().obs;
   SearchedUserModel? searchedUserModel;
@@ -25,7 +26,7 @@ class ProfileController extends GetxController {
   }
 
   bool isPhotographer(context) {
-    return Provider.of<ProfileP>(context).isVerifiedPhotographer();
+    return ProfileController().isVerifiedPhotographer;
   }
 
   bool isMe(int? id, {String? username}) {

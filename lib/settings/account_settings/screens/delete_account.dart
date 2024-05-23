@@ -7,7 +7,7 @@ import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/screens/account/widgets/inputfeild.dart';
+import 'package:nyoko/settings/account_settings/payment/widgets/inputfeild.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';

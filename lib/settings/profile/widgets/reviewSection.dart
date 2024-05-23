@@ -1,38 +1,33 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/screens/profile/widgets/profile.dart';
+import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
 import 'package:nyoko/screens/reviews/review.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 
-class ReviewSectionWidget extends StatefulWidget {
+class ReviewSectionWidget extends StatelessWidget {
   ReviewSectionWidget({
     super.key,
     this.photographerProfile,
   });
   PhotographerFullProfile? photographerProfile;
-
-  @override
-  State<ReviewSectionWidget> createState() => _ReviewSectionWidgetState();
-}
-
-class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
-  int selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
+    ReviewController reviewController = Get.put(ReviewController());
     return Column(
       children: [
         reviewHeading(),
         ratingWidget(
-          rating: selectedIndex == 0
-              ? widget.photographerProfile!.totalRating.toString()
-              : widget.photographerProfile!.totalRatingAsUser.toString(),
-          totalReviews: selectedIndex == 0
-              ? widget.photographerProfile!.totalReviews
-              : widget.photographerProfile!.totalReviewsAsUser,
+          rating: reviewController.selectedIndex.value == 0
+              ? photographerProfile!.totalRating.toString()
+              : photographerProfile!.totalRatingAsUser.toString(),
+          totalReviews: reviewController.selectedIndex.value == 0
+              ? photographerProfile!.totalReviews
+              : photographerProfile!.totalReviewsAsUser,
         ),
         const SizedBox(
           height: 20,
@@ -40,11 +35,9 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
         Container(
           height: 470,
           child: ContainedTabBarView(
-              initialIndex: selectedIndex,
+              initialIndex: reviewController.selectedIndex.value,
               onChange: (index) {
-                setState(() {
-                  selectedIndex = index;
-                });
+                reviewController.selectedIndex.value = index;
               },
               tabs: [
                 SizedBox(
@@ -62,16 +55,15 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
               ],
               tabBarProperties: tabBarProperties,
               views: [
-                widget.photographerProfile!.reviews!.isNotEmpty
+                photographerProfile!.reviews!.isNotEmpty
                     ? ListView.builder(
                         shrinkWrap: true,
                         scrollDirection: Axis.vertical,
-                        itemCount:
-                            widget.photographerProfile!.reviews!.length > 3
-                                ? (3 + 1)
-                                : widget.photographerProfile!.reviews!.length,
+                        itemCount: photographerProfile!.reviews!.length > 3
+                            ? (3 + 1)
+                            : photographerProfile!.reviews!.length,
                         itemBuilder: (context, i) {
-                          if (widget.photographerProfile!.reviews!.length > 3 &&
+                          if (photographerProfile!.reviews!.length > 3 &&
                               i == 3) {
                             return Padding(
                               padding: const EdgeInsets.only(top: 10),
@@ -81,20 +73,17 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) => ReviewsScreen(
-                                          ratingAsUser: widget
-                                              .photographerProfile!
+                                          ratingAsUser: photographerProfile!
                                               .totalRatingAsUser,
-                                          totalReviewsAsUser: widget
-                                              .photographerProfile!
-                                              .totalReviewsAsUser,
-                                          rating: widget
-                                              .photographerProfile!.totalRating,
-                                          totalReviews: widget
-                                              .photographerProfile!
-                                              .totalReviews,
+                                          totalReviewsAsUser:
+                                              photographerProfile!
+                                                  .totalReviewsAsUser,
+                                          rating:
+                                              photographerProfile!.totalRating,
+                                          totalReviews:
+                                              photographerProfile!.totalReviews,
                                           selectedTab: 0,
-                                          userId: widget
-                                              .photographerProfile!.id!
+                                          userId: photographerProfile!.id!
                                               .toString()),
                                     ),
                                   );
@@ -125,7 +114,7 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                             );
                           } else {
                             return reviewCard(
-                                widget.photographerProfile!.reviews![i], true);
+                                photographerProfile!.reviews![i], true);
                           }
                         })
                     : const Center(
@@ -139,17 +128,14 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                           ),
                         ),
                       ),
-                widget.photographerProfile!.reviewsAsUser!.isNotEmpty
+                photographerProfile!.reviewsAsUser!.isNotEmpty
                     ? ListView.builder(
-                        itemCount: widget.photographerProfile!.reviewsAsUser!
-                                    .length >
-                                3
-                            ? (3 + 1)
-                            : widget.photographerProfile!.reviewsAsUser!.length,
+                        itemCount:
+                            photographerProfile!.reviewsAsUser!.length > 3
+                                ? (3 + 1)
+                                : photographerProfile!.reviewsAsUser!.length,
                         itemBuilder: (context, i) {
-                          if (widget.photographerProfile!.reviewsAsUser!
-                                      .length >
-                                  3 &&
+                          if (photographerProfile!.reviewsAsUser!.length > 3 &&
                               i == 3) {
                             return Padding(
                               padding: const EdgeInsets.only(top: 10),
@@ -159,18 +145,16 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) => ReviewsScreen(
-                                        ratingAsUser: widget
-                                            .photographerProfile!
+                                        ratingAsUser: photographerProfile!
                                             .totalRatingAsUser,
-                                        totalReviewsAsUser: widget
-                                            .photographerProfile!
+                                        totalReviewsAsUser: photographerProfile!
                                             .totalReviewsAsUser,
-                                        userId: widget.photographerProfile!.id!
-                                            .toString(),
-                                        rating: widget
-                                            .photographerProfile!.totalRating,
-                                        totalReviews: widget
-                                            .photographerProfile!.totalReviews,
+                                        userId:
+                                            photographerProfile!.id!.toString(),
+                                        rating:
+                                            photographerProfile!.totalRating,
+                                        totalReviews:
+                                            photographerProfile!.totalReviews,
                                         selectedTab: 1,
                                       ),
                                     ),
@@ -202,8 +186,7 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                             );
                           } else {
                             return reviewCard(
-                                widget.photographerProfile!.reviewsAsUser![i],
-                                false);
+                                photographerProfile!.reviewsAsUser![i], false);
                           }
                         })
                     : const Center(
@@ -239,4 +222,8 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
       ),
     );
   }
+}
+
+class ReviewController extends GetxController {
+  RxInt selectedIndex = 0.obs;
 }

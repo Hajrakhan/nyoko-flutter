@@ -36,11 +36,6 @@ class Portfolio_P with ChangeNotifier {
     notifyListeners();
   }
 
-  void removePortfolio(String id) {
-    _portfolio.removeWhere((element) => element.id.toString() == id);
-    notifyListeners();
-  }
-
   void clearPortfolio() {
     _portfolio.clear();
   }
@@ -55,19 +50,6 @@ class Portfolio_P with ChangeNotifier {
   }
 
   //delete the portfolio
-  Future<void> deletePortfolio(int id) async {
-    await Portfolio.deletePortfolio(id).then((value) => {
-          if (value == 200) {removePortfolio(id.toString())}
-        });
-  }
 
   //add the portfolio
-  Future<int> addPortfolioBe(XFile pf) async {
-    var response = await Portfolio.addPortfolio(pf.path);
-    //if the portfolio is added successfully
-    if (response.statusCode == 201) {
-      getPortfolioBe();
-    }
-    return response.statusCode;
-  }
 }

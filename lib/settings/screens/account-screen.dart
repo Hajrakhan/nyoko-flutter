@@ -9,9 +9,9 @@ import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dar
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
-import 'package:nyoko/screens/account/change_currency.dart';
-import 'package:nyoko/screens/account/delete_account.dart';
-import 'package:nyoko/screens/account/revenue.dart';
+import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
+import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
+import 'package:nyoko/settings/account_settings/screens/revenue.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';

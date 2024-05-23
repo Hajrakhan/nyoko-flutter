@@ -7,9 +7,8 @@ import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen.dart';
-import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/settings/profile/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
-import 'package:provider/provider.dart';
 
 class PhotoshootController extends GetxController {
   List<String> get pendingBookingStatus => ["Pending", 'Confirmed'];
@@ -109,7 +108,7 @@ class PhotoshootController extends GetxController {
   }
 
   bool isPhotographer(context) {
-    return Provider.of<ProfileP>(context).isVerifiedPhotographer();
+    return ProfileController().isVerifiedPhotographer;
   }
 
   onRefresh() async {}

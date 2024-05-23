@@ -12,7 +12,7 @@ import 'package:nyoko/settings/account_settings/account_setting_controller.dart'
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/account/widgets/inputfeild.dart';
+import 'package:nyoko/settings/account_settings/payment/widgets/inputfeild.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/infowidget.dart';

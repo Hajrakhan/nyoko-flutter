@@ -12,7 +12,8 @@ import 'package:nyoko/settings/account_settings/account_setting_controller.dart'
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/screens/account/widgets/inputfeild.dart';
+import 'package:nyoko/settings/account_settings/payment/widgets/inputfeild.dart';
+import 'package:nyoko/settings/profile/profile-controller.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/infowidget.dart';
@@ -22,7 +23,8 @@ class ChangeUsernameScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AccountController accountController = Get.put(AccountController());
-
+    ProfileController profileController = Get.put(ProfileController());
+    profileController.getProfile();
     return Scaffold(
       appBar: AppBar(leading: backButton(context)),
       body: Padding(
@@ -42,35 +44,28 @@ class ChangeUsernameScreen extends StatelessWidget {
                     ? Container(
                         padding: const EdgeInsets.only(bottom: 10),
                         child: InfoWidget(
-                          content: accountController.error.value!,
+                          content: accountController.error.value,
                           type: accountController.isError.value == true
                               ? AppString.error
                               : AppString.success,
                         ),
                       )
                     : const SizedBox.shrink(),
-                FutureBuilder(
-                  future: Provider.of<ProfileP>(context).getProfile(),
-                  builder: (context, snapshot) {
-                    if (snapshot.hasData) {
-                      return Text(
-                        'Current Username: ${snapshot.data!.username}',
+                profileController.isLoading.value == false
+                    ? Text(
+                        'Current Username: ${profileController.profile.value.username}',
                         style: const TextStyle(
                           color: ColorConsts.kBodyTextColor,
                           fontSize: 16,
                         ),
-                      );
-                    } else {
-                      return const Text(
+                      )
+                    : const Text(
                         'Current Username: ',
                         style: TextStyle(
                           color: ColorConsts.kBodyTextColor,
                           fontSize: 16,
                         ),
-                      );
-                    }
-                  },
-                ),
+                      ),
                 const SizedBox(height: 20),
                 ReusedWidgets.inputCustom(
                     hint: TextFieldHint.currentPassword,

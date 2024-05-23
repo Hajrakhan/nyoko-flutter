@@ -1,8 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
+import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -26,6 +28,7 @@ class _PortfolioElementState extends State<PortfolioElement> {
   bool is_loading = false;
   @override
   Widget build(BuildContext context) {
+    PortfolioController portfolioController = Get.find();
     return GestureDetector(
       onLongPress: () => {
         setState(() {
@@ -107,9 +110,8 @@ class _PortfolioElementState extends State<PortfolioElement> {
                               setState(() {
                                 is_loading = true;
                               }),
-                              Provider.of<Portfolio_P>(context, listen: false)
+                              portfolioController
                                   .deletePortfolio(
-                                    //convert to int
                                     int.parse(widget.id),
                                   )
                                   .then((value) => {

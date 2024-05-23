@@ -16,7 +16,7 @@ import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/screens/photovault/widgets/imageShow.dart';
-import 'package:nyoko/screens/profile/widgets/edit.dart';
+import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/infowidget.dart';
 import 'package:provider/provider.dart';

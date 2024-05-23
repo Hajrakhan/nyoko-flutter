@@ -7,9 +7,8 @@ import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/providers/auth_p.dart';
+import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
@@ -22,11 +21,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/styles/dashboard_styles.dart';
 import 'package:nyoko/providers/leaderboard.dart';
 import 'package:nyoko/providers/packagesp.dart';
-import 'package:nyoko/screens/checklist.dart';
-import 'package:nyoko/screens/leaderboard/leaderboard.dart';
-import 'package:nyoko/screens/packages.dart';
-import 'package:nyoko/screens/profile/profile.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:nyoko/settings/profile/profile-controller.dart';
 
 class DashboardScreen extends StatefulWidget {
   DashboardScreen({super.key});
@@ -39,7 +35,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     Provider.of<BookingP>(context, listen: false).getBookingsBe();
-    Provider.of<PackageProvider>(context, listen: false).getPackages();
+    PackagesController().getPackages();
+
     Provider.of<LeaderboardProvider>(context, listen: false).getLeaderboard();
     Provider.of<ProfileP>(context, listen: false).getChecklist();
 
@@ -62,8 +59,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isPhotographer =
-        Provider.of<ProfileP>(context).isVerifiedPhotographer();
+    bool isPhotographer = ProfileController().isVerifiedPhotographer;
     List<BookingModel> pendingRequests =
         Provider.of<BookingP>(context).pendingBookings;
     return Scaffold(
@@ -412,8 +408,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     await GoRouter.of(context)
                         .push('/${AppRoutes.packagesScreen}');
                     setState(() {});
-                    Provider.of<PackageProvider>(context, listen: false)
-                        .getPackages();
+                    PackagesController().getPackages();
+
                     Provider.of<LeaderboardProvider>(context, listen: false)
                         .getLeaderboard();
                     Provider.of<ProfileP>(context, listen: false)

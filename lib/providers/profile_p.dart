@@ -19,23 +19,8 @@ class ProfileP with ChangeNotifier {
   bool? isLoading;
   // int? completionStatus;
   ChecklistModel? checklist;
-  Future<ProfileModel> getProfile() async {
-    ProfileModel profile = await Profile.getProfile();
-    return profile;
-  }
 
   //is verified photographer
-  bool isVerifiedPhotographer() {
-    LocalStorage storage = LocalStorage('nyoko');
-    if (storage.getItem('data_verified') != null) {
-      if (storage.getItem('data_verified') &&
-          storage.getItem('role') == 'photographer') {
-        return true;
-      }
-      return false;
-    }
-    return false;
-  }
 
   //current profile type
   bool isPhotographer() {
@@ -112,11 +97,6 @@ class ProfileP with ChangeNotifier {
   }
 
   //update the profile
-  Future<int> updateProfile(ProfileModel profile) async {
-    int status = await Profile.updateProfile(profile);
-    notifyListeners();
-    return status;
-  }
 
   //set email
   Future<int> setEmail(UpdateEmailModel email) async {
@@ -134,42 +114,5 @@ class ProfileP with ChangeNotifier {
     return status;
   }
 
-  // //completionStatus
-  // Future<void> getCompletionStatus() async {
-  //   isLoading = true;
-  //   await Profile.completionStatus().then((value) {
-  //     completionStatus = value;
-
-  //     isLoading = false;
-  //   });
-
-  //   notifyListeners();
-  // }
-
   //get currency
-  Future<List<CurrencyModel>> getCurrency() async {
-    List<CurrencyModel> currency = await Profile.getCurrency();
-    return currency;
-  }
-
-  //update currency
-  Future<int> updateCurrency(String code) async {
-    int status = await Profile.updateCurrency(code);
-    LocalStorage storage = LocalStorage('nyoko');
-    storage.setItem('currency', code);
-    return status;
-  }
-
-  //get all transactions
-  Future<TransactionModel> getTransactions() async {
-    TransactionModel transactions = await TransactionsBe.payments();
-    return transactions;
-  }
-
-  //get my id
-  int getMyId() {
-    LocalStorage storage = LocalStorage('nyoko');
-    int id = storage.getItem('id');
-    return id;
-  }
 }

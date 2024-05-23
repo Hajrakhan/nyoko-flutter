@@ -96,12 +96,12 @@ class SearchP with ChangeNotifier {
   }
 
   //retern photographer profile by id
-  Future<PhotographerFullProfile> getPhotographerProfile(int id) async {
-    print(id);
-    _loading = true;
-    PhotographerFullProfile? searched =
-        await SearchData().getPhotographerProfileById(id);
-    _loading = false;
-    return searched;
-  }
+  // Future<PhotographerFullProfile> getPhotographerProfile(int id) async {
+  //   print(id);
+  //   _loading = true;
+  //   PhotographerFullProfile? searched =
+  //       await SearchData().getPhotographerProfileById(id);
+  //   _loading = false;
+  //   return searched;
+  // }
 }

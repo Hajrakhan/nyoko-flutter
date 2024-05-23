@@ -35,13 +35,6 @@ class PackageProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getPackages() async {
-    getIsLoading = true;
-    packages = await Bookings().getMyPackages();
-    getIsLoading = false;
-    notifyListeners();
-  }
-
   Future<void> getPackageCount() async {
     getIsLoading = true;
     noOfPackage = await Bookings().getMyPackagesCount();
@@ -50,10 +43,6 @@ class PackageProvider with ChangeNotifier {
   }
 
   //get all catagories
-  Future<List<BookingCatagory>> getAllCatagories() async {
-    var response = await Bookings().getCatagories();
-    return response;
-  }
 
   //get catagory by id
   Future<BookingCatagory> getCatagoryById(int id) async {
@@ -61,35 +50,7 @@ class PackageProvider with ChangeNotifier {
     return response;
   }
 
-  //Create a package
-  Future<int> createBookingItem(CreateBookingItem package) async {
-    var response = await Bookings().createnewBookingItem(package);
-    await getPackages();
-    return response;
-  }
-
-  //update a package
-  Future<int> updateBookingItem(Map package) async {
-    //if cover image is a url set it to null
-    // if (package.coverImage.startsWith('http') ?? false) {
-    // package.coverImage = '';
-    // }
-    var response = await Bookings().updateBookingItem(package);
-    return response;
-  }
-
   //delete a package
-  Future<Set<Set<void>>> deleteBookingItem(int id) async {
-    var response = await Bookings().deleteBookingItem(id).then((value) => {
-          if (value == 200)
-            {
-              packages.removeWhere((element) => element.bookingItem?.id == id),
-              notifyListeners()
-            }
-        });
-
-    return response;
-  }
 
   //update bookingitem location
   Future<int> updateBookingItemLocation(

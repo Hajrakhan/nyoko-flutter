@@ -10,6 +10,7 @@ import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/upload.dart';
+import 'package:nyoko/settings/profile/profile-controller.dart';
 import 'package:provider/provider.dart';
 
 class BookingDetailController extends GetxController {
@@ -30,8 +31,7 @@ class BookingDetailController extends GetxController {
     error = "".obs;
   }
 
-  isVerifiedPhotographer(context) =>
-      Provider.of<ProfileP>(context).isVerifiedPhotographer();
+  isVerifiedPhotographer(context) => ProfileController().isVerifiedPhotographer;
 
   Future getDeliverables(bookingId) async {
     isLoading.value = true;

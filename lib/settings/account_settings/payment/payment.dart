@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/screens/account/widgets/add_creditcard.dart';
-import 'package:nyoko/screens/account/widgets/paypal_connect.dart';
+import 'package:nyoko/settings/account_settings/payment/widgets/add_creditcard.dart';
+import 'package:nyoko/settings/account_settings/payment/widgets/paypal_connect.dart';
 
 class PaymentsScreen extends StatefulWidget {
   const PaymentsScreen({super.key});

@@ -21,7 +21,6 @@ import 'package:nyoko/notifications/notification_screen.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/leaderboard.dart';
-import 'package:nyoko/providers/location.dart';
 import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/packagesp.dart';
 import 'package:nyoko/providers/photographer.dart';
@@ -33,11 +32,11 @@ import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
-import 'package:nyoko/screens/account/change_currency.dart';
+import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
-import 'package:nyoko/screens/account/delete_account.dart';
-import 'package:nyoko/screens/account/payment.dart';
-import 'package:nyoko/screens/account/revenue.dart';
+import 'package:nyoko/settings/account_settings/payment/payment.dart';
+import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
+import 'package:nyoko/settings/account_settings/screens/revenue.dart';
 import 'package:nyoko/auth/screens/invitation_screen.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/auth/message.dart';
@@ -56,15 +55,15 @@ import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/screens/leaderboard/leaderboard.dart';
-import 'package:nyoko/screens/packages.dart';
-import 'package:nyoko/screens/packages/create.dart';
-import 'package:nyoko/screens/packages/edit.dart';
-import 'package:nyoko/screens/packages/view.dart';
+import 'package:nyoko/packages/screens/packages-screen.dart';
+import 'package:nyoko/packages/screens/create-package.dart';
+import 'package:nyoko/packages/screens/edit-package.dart';
+import 'package:nyoko/packages/screens/view-package.dart';
 import 'package:nyoko/screens/photoshootDetail/shootDetail.dart';
 import 'package:nyoko/screens/photovault/upload.dart';
 import 'package:nyoko/screens/photovault/viewPhotos.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
-import 'package:nyoko/screens/profile/profile.dart';
+import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/settings/screens/account-screen.dart';
 import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
@@ -273,7 +272,7 @@ class _MyAppState extends State<MyApp> {
                     )),
             GoRoute(
                 path: AppRoutes.packagesScreen,
-                builder: (_, __) => const PackagesScreen()),
+                builder: (_, __) => PackagesScreen()),
             //index is 2 for photoshoots
             GoRoute(
                 path: AppRoutes.photoshootsScreen,
@@ -285,7 +284,7 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => NotificationsScreen()),
             GoRoute(
                 path: AppRoutes.changeCurrencyScreen,
-                builder: (_, __) => const ChangeCurrency()),
+                builder: (_, __) => ChangeCurrency()),
             GoRoute(
                 path: AppRoutes.blockedUsersScreen,
                 builder: (_, __) => BlockedUsersScreen()),
@@ -310,7 +309,7 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: AppRoutes.viewPackageScreen,
                 builder: (_, __) => ViewPackage(
-                      package: __.extra as PackageModel,
+                      index: 0,
                     )),
             GoRoute(
                 path: AppRoutes.searchScreen,
@@ -345,9 +344,7 @@ class _MyAppState extends State<MyApp> {
                 }),
             GoRoute(
                 path: AppRoutes.editPackageScreen,
-                builder: (context, __) => EditPkgWidget(
-                      pkg: __.extra as PackageModel,
-                    )),
+                builder: (context, __) => EditPkgWidget(index: 0)),
             GoRoute(
                 path: AppRoutes.viewPictureScreen,
                 builder: (context, __) {
@@ -368,7 +365,7 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => BottomBarNew(selectedIndex: 2)),
             GoRoute(
                 path: AppRoutes.createPackageScreen,
-                builder: (_, __) => const CreatePkgWidget()),
+                builder: (_, __) => CreatePkgWidget()),
             GoRoute(
                 path: AppRoutes.bookmarkedUserScreen,
                 builder: (_, __) => BookMarkedUserScreen()),
@@ -482,7 +479,6 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => PhotographerProfilrProvider()),
         ChangeNotifierProvider(create: (_) => ReviewsProvider()),
         ChangeNotifierProvider(create: (_) => PackageProvider()),
-        ChangeNotifierProvider(create: (_) => LocationP()),
         ChangeNotifierProvider(create: (_) => UserP()),
         ChangeNotifierProvider(create: (_) => PhotoVaultP()),
         ChangeNotifierProvider(create: (_) => NotificationProvider()),

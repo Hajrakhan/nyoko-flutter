@@ -10,7 +10,7 @@ import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
-import 'package:nyoko/screens/profile/widgets/profile.dart';
+import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
 import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
 import 'package:provider/provider.dart';
 

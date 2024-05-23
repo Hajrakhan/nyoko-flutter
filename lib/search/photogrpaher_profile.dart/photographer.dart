@@ -18,7 +18,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/bookings/create-booking/create-booking-screen.dart';
 import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
 import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
-import 'package:nyoko/screens/profile/widgets/reviewSection.dart';
+import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
@@ -41,7 +41,8 @@ class PhotographerProfile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ProfileController profileController = Get.put(ProfileController());
+    PhotographerController profileController =
+        Get.put(PhotographerController());
     profileController.getPhotographerProfileById(id);
     return Obx(() => profileController.loading.value == true
         ? Scaffold(

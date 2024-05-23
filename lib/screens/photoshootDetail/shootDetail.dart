@@ -11,13 +11,11 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/Utils/validators.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/photovault.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/screens/widgets/button.dart';
@@ -26,12 +24,12 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:nyoko/settings/profile/profile-controller.dart';
 
 import '../../Utils/consts/alignment_consts.dart';
 import '../../Utils/styles/consts.dart';
 import '../../Utils/consts/routes.dart';
 import '../../widgets/infowidget.dart';
-import '../bookings/widgets/dispute.dart';
 import 'widgets/ button.dart';
 import 'widgets/map-view-screen.dart';
 import 'widgets/reused-widgets.dart';
@@ -68,7 +66,7 @@ class _PhotoshootDetailsScreenState extends State<ShootDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Provider.of<ProfileP>(context).isVerifiedPhotographer() == true
+    return ProfileController().isVerifiedPhotographer == true
         ? shootDetailPhotographer(onPressed: () {})
         : shootDetailUser(
             onPressed: widget.onPressed!,

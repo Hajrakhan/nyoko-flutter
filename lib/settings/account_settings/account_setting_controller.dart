@@ -14,6 +14,7 @@ import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:provider/provider.dart';
+import 'package:nyoko/settings/profile/profile-controller.dart';
 
 class AccountController extends GetxController {
   RxBool showPassword = false.obs;
@@ -41,8 +42,7 @@ class AccountController extends GetxController {
   RxBool isLoading = false.obs;
   RxList<BlockedModel> blockedUsers = <BlockedModel>[].obs;
 
-  bool isPhotographer(context) =>
-      Provider.of<ProfileP>(context).isVerifiedPhotographer();
+  bool isPhotographer(context) => ProfileController().isVerifiedPhotographer;
 
   onIconClick() => showPassword.value = !showPassword.value;
   onIconClickNewPassword() => showPassword1.value = !showPassword1.value;

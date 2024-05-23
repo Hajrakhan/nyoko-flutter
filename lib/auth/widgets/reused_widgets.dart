@@ -19,6 +19,24 @@ class ReusedWidgets {
         style: AppStyles.smallBodySemiBold(color));
   }
 
+  static Widget topBar({
+    required String title,
+  }) {
+    return Expanded(
+      flex: 1,
+      child: Container(
+        margin: const EdgeInsets.symmetric(
+          vertical: AlignmentConstants.spaceBetweenCards,
+        ),
+        // ignore: prefer_const_constructors
+        child: Text(
+          title,
+          style: kTitleTextStyle,
+        ),
+      ),
+    );
+  }
+
   static Widget inputCustom(
       {required String hint,
       required TextEditingController controller,

@@ -47,10 +47,4 @@ class UserP extends ChangeNotifier {
   }
 
   //get currency from local storage
-  Future<String> getCurrency() async {
-    LocalStorage storage = LocalStorage('nyoko');
-    await storage.ready;
-    String currency = storage.getItem('currency') ?? 'USD';
-    return currency;
-  }
 }
