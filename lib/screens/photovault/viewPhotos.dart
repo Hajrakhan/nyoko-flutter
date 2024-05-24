@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
@@ -17,7 +18,7 @@ class ViewPhotosScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    BookingDetailController bookingDetailController = Get.find();
+    PhotovaultController photovaultController = Get.find();
     return FlutterEasyLoading(
       child: Scaffold(
           appBar: AppBar(
@@ -35,14 +36,13 @@ class ViewPhotosScreen extends StatelessWidget {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    Text(
-                        '${bookingDetailController.files.length} Images total'),
+                    Text('${photovaultController.files.length} Images total'),
                     const SizedBox(
                       height: 30,
                     ),
                     GridView.builder(
                       physics: const NeverScrollableScrollPhysics(),
-                      itemCount: bookingDetailController.files.length,
+                      itemCount: photovaultController.files.length,
                       shrinkWrap: true,
                       gridDelegate: //auto increase the main axis count
                           const SliverGridDelegateWithMaxCrossAxisExtent(
@@ -56,11 +56,11 @@ class ViewPhotosScreen extends StatelessWidget {
                           onTap: (() => GoRouter.of(context).push(
                                   '/${AppRoutes.viewPictureScreen}',
                                   extra: {
-                                    "url": bookingDetailController.files[index],
+                                    "url": photovaultController.files[index],
                                     "fromFile": false,
                                   })),
                           child: CachedNetworkImage(
-                            imageUrl: bookingDetailController.files[index],
+                            imageUrl: photovaultController.files[index],
                             height: 100,
                             width: 100,
                           ),

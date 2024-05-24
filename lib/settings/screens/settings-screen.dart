@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
@@ -22,6 +23,7 @@ import 'package:nyoko/settings/screens/account-screen.dart';
 import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+import 'package:nyoko/splash/splash_screen.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
@@ -217,8 +219,10 @@ class SettingScreen extends StatelessWidget {
                             onTap: () {
                               AuthController().logout().then(
                                     (value) => {
-                                      GoRouter.of(context)
-                                          .go('/${AppRoutes.splashScreen}'),
+                                      Navigator.pushReplacement(context,
+                                          MaterialPageRoute(builder: (context) {
+                                        return SplashScreen();
+                                      }))
                                     },
                                   );
                             },

@@ -107,9 +107,7 @@ class PhotoshootController extends GetxController {
     pendingBookings.sort((a, b) => b.id!.compareTo(a.id!));
   }
 
-  bool isPhotographer(context) {
-    return ProfileController().isVerifiedPhotographer;
-  }
+  bool get isPhotographer => ProfileController().isVerifiedPhotographer;
 
   onRefresh() async {}
 
@@ -189,12 +187,6 @@ class PhotoshootController extends GetxController {
                     onPressed: () {
                       PersistentNavBarNavigator.pushNewScreen(context,
                           screen: PhotoshootScreen());
-
-                      // PersistentNavBarNavigator.pushNewScreen(context,
-                      //     screen: BottomBarNew(
-                      //       selectedIndex: 1,
-                      //     ));
-                      // context.pushReplacement('/bottombarnew/1');
                     })));
 
         // ignore: use_build_context_synchronously

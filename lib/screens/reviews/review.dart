@@ -1,18 +1,14 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/providers/reviewsp.dart';
+import 'package:nyoko/bookings/reviews/reviews-controller.dart';
 import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
-import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
-import 'package:provider/provider.dart';
+import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
 
 class ReviewsScreen extends StatefulWidget {
   //optional user id to get reviews for a specific user
@@ -36,24 +32,20 @@ class ReviewsScreen extends StatefulWidget {
 }
 
 class _ReviewsScreenState extends State<ReviewsScreen> {
-  ReviewByUserId? allReviews;
-  List<Review> reviews = [];
-
+  ReviewsController reviewController = Get.put(ReviewsController());
   bool loading = true;
   @override
   void initState() {
-    Provider.of<ReviewsProvider>(context, listen: false)
+    reviewController
         .fetchAllReviewsByUserId(int.parse(widget.userId!))
         .then((value) {
-      setState(() {
-        allReviews = value;
-        loading = false;
-        if (widget.selectedTab == 0) {
-          reviews = allReviews!.photographer!;
-        } else {
-          reviews = allReviews!.user!;
-        }
-      });
+      reviewController.allReviews = value;
+      loading = false;
+      if (widget.selectedTab == 0) {
+        reviewController.reviews = reviewController.allReviews!.photographer!;
+      } else {
+        reviewController.reviews = reviewController.allReviews!.user!;
+      }
     });
     super.initState();
   }
@@ -69,9 +61,8 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
       {"star": "1", "percentage": "0"},
     ];
 
-    print(reviews);
-    for (var i = 0; i < reviews.length; i++) {
-      var star = reviews[i].rating.toString();
+    for (var i = 0; i < reviewController.reviews.length; i++) {
+      var star = reviewController.reviews[i].rating.toString();
       var found = false;
       for (var j = 0; j < reviewsPercentage.length; j++) {
         if (reviewsPercentage[j]["star"] == star) {
@@ -82,9 +73,10 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
       if (!found) {
         reviewsPercentage.add({"star": star, "percentage": "0"});
       }
-      var totalReviews = reviews.length;
-      var starReviews =
-          reviews.where((r) => r.rating.toString() == star).toList();
+      var totalReviews = reviewController.reviews.length;
+      var starReviews = reviewController.reviews
+          .where((r) => r.rating.toString() == star)
+          .toList();
       var starReviewsCount = starReviews.length;
       var starReviewsPercentage = (starReviewsCount / totalReviews) * 100;
       reviewsPercentage
@@ -145,85 +137,86 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
             const SizedBox(
               height: 20,
             ),
-            Consumer<ReviewsProvider>(
-                builder: (context, ReviewsProvider review, child) {
-              return review.loading == true
-                  ? SizedBox()
-                  : Expanded(
-                      flex: 9,
-                      child: ContainedTabBarView(
-                          onChange: (index) {
-                            setState(() {
-                              widget.selectedTab = index;
-                              if (widget.selectedTab == 0) {
-                                reviews = allReviews!.photographer!;
-                              } else {
-                                reviews = allReviews!.user!;
-                              }
-                            });
-                          },
-                          initialIndex: widget.selectedTab!,
-                          tabs: [
-                            SizedBox(
-                              width: MediaQuery.of(context).size.width * 0.42,
-                              child: const Tab(
-                                text: 'As a photographer',
-                              ),
+            reviewController.loading == true
+                ? SizedBox()
+                : Expanded(
+                    flex: 9,
+                    child: ContainedTabBarView(
+                        onChange: (index) {
+                          setState(() {
+                            widget.selectedTab = index;
+                            if (widget.selectedTab == 0) {
+                              reviewController.reviews =
+                                  reviewController.allReviews!.photographer!;
+                            } else {
+                              reviewController.reviews =
+                                  reviewController.allReviews!.user!;
+                            }
+                          });
+                        },
+                        initialIndex: widget.selectedTab!,
+                        tabs: [
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.42,
+                            child: const Tab(
+                              text: 'As a photographer',
                             ),
-                            SizedBox(
-                              width: MediaQuery.of(context).size.width * 0.46,
-                              child: const Tab(
-                                text: 'As a user',
-                              ),
+                          ),
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.46,
+                            child: const Tab(
+                              text: 'As a user',
                             ),
-                          ],
-                          tabBarProperties: tabBarProperties,
-                          views: [
-                            review.reviewsByUserId!.photographer!.isNotEmpty
-                                ? ListView.builder(
-                                    itemCount: review
-                                        .reviewsByUserId!.photographer!.length,
-                                    itemBuilder: (context, i) {
-                                      return reviewCard(
-                                          review.reviewsByUserId!
-                                              .photographer![i],
-                                          true);
-                                    })
-                                : const Center(
-                                    child: Text(
-                                      "You don't have any reviews at the moment",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: ColorConsts.kBodyTextColor,
-                                        fontFamily: kFontFamily,
-                                        fontWeight: FontWeight.w400,
-                                      ),
+                          ),
+                        ],
+                        tabBarProperties: tabBarProperties,
+                        views: [
+                          reviewController
+                                  .reviewsByUserId!.photographer!.isNotEmpty
+                              ? ListView.builder(
+                                  itemCount: reviewController
+                                      .reviewsByUserId!.photographer!.length,
+                                  itemBuilder: (context, i) {
+                                    return reviewCard(
+                                        reviewController
+                                            .reviewsByUserId!.photographer![i],
+                                        true);
+                                  })
+                              : const Center(
+                                  child: Text(
+                                    "You don't have any reviews at the moment",
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: ColorConsts.kBodyTextColor,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.w400,
                                     ),
                                   ),
-                            review.reviewsByUserId!.user!.isNotEmpty
-                                ? ListView.builder(
-                                    itemCount:
-                                        review.reviewsByUserId!.user!.length,
-                                    itemBuilder: (context, i) {
-                                      return reviewCard(
-                                          review.reviewsByUserId!.user![i],
-                                          false);
-                                    })
-                                : const Center(
-                                    child: Text(
-                                      "No reviews",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: ColorConsts.kBodyTextColor,
-                                        fontFamily: kFontFamily,
-                                        fontWeight: FontWeight.w400,
-                                      ),
+                                ),
+                          reviewController.reviewsByUserId!.user!.isNotEmpty
+                              ? ListView.builder(
+                                  itemCount: reviewController
+                                      .reviewsByUserId!.user!.length,
+                                  itemBuilder: (context, i) {
+                                    return reviewCard(
+                                        reviewController
+                                            .reviewsByUserId!.user![i],
+                                        false);
+                                  })
+                              : const Center(
+                                  child: Text(
+                                    "No reviews",
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: ColorConsts.kBodyTextColor,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.w400,
                                     ),
-                                  )
-                            // Text('From Photographer')
-                          ]),
-                    );
-            })
+                                  ),
+                                )
+                          // Text('From Photographer')
+                        ]),
+                  )
           ],
         ),
       ),

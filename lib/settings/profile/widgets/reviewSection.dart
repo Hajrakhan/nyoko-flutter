@@ -4,10 +4,11 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
+import 'package:nyoko/bookings/reviews/reviews-controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
 import 'package:nyoko/screens/reviews/review.dart';
-import 'package:nyoko/screens/reviews/widgets/reviewCard.dart';
+import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
 
 class ReviewSectionWidget extends StatelessWidget {
   ReviewSectionWidget({
@@ -17,7 +18,7 @@ class ReviewSectionWidget extends StatelessWidget {
   PhotographerFullProfile? photographerProfile;
   @override
   Widget build(BuildContext context) {
-    ReviewController reviewController = Get.put(ReviewController());
+    ReviewsController reviewController = Get.put(ReviewsController());
     return Column(
       children: [
         reviewHeading(),
@@ -222,8 +223,4 @@ class ReviewSectionWidget extends StatelessWidget {
       ),
     );
   }
-}
-
-class ReviewController extends GetxController {
-  RxInt selectedIndex = 0.obs;
 }

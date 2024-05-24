@@ -7,7 +7,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
-import 'package:nyoko/bookings/booking-detail/booking-detail-screen.dart';
+import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -103,9 +103,8 @@ class RequestCard extends StatelessWidget {
 
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: ViewBookingDetailScreen(
-                          bookingId: (key as ValueKey).value,
-                          onPressed: () {},
-                        ));
+                            bookingId: (key as ValueKey).value,
+                            onPressed: null));
                     // await GoRouter.of(context).push(
                     //     '/photoshoot-details/${(key as ValueKey).value}',
                     //     extra: {"app": true});

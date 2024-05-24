@@ -1,3 +1,4 @@
+import 'dart:ffi';
 import 'dart:io';
 import 'dart:ui';
 import 'package:dotted_border/dotted_border.dart';
@@ -12,14 +13,12 @@ import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/providers/photovault.dart';
-import 'package:nyoko/providers/upload.dart';
-import 'package:nyoko/screens/photovault/viewPicture.dart';
+import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/screens/photovault/widgets/imageShow.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/widgets/backbutton_icon.dart';
 import 'package:nyoko/widgets/infowidget.dart';
-import 'package:provider/provider.dart';
 
 class UploadManagerScreen extends StatefulWidget {
   final int bookingId;
@@ -38,15 +37,16 @@ class UploadManagerScreen extends StatefulWidget {
 class _UploadManagerScreenState extends State<UploadManagerScreen>
     with SingleTickerProviderStateMixin {
   bool? blur = false;
-
+  PhotovaultController photovaultController = Get.find();
+  FilerManagerController filerManagerController =
+      Get.put(FilerManagerController());
   @override
   void initState() {
+    filerManagerController.reset();
     super.initState();
 
-    if (Provider.of<FileUploadProvider>(context, listen: false)
-        .jobs
-        .isNotEmpty) {
-      var jobs = Provider.of<FileUploadProvider>(context, listen: false).jobs;
+    if (filerManagerController.jobs.isNotEmpty) {
+      var jobs = filerManagerController.jobs;
 
       if (jobs.isNotEmpty) {
         Iterable<Job> job = jobs.where(
@@ -61,8 +61,6 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
 
   @override
   Widget build(BuildContext context) {
-    String? error;
-    bool? isError;
     return Scaffold(
         appBar: AppBar(
           title: Text(widget.bookingStatus != 'Confirmed'
@@ -78,114 +76,116 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
               right: AlignmentConstants.horizontalPadding,
             ),
             color: ColorConsts.kBackgroundColor,
-            child: Consumer2<PhotoVaultP, FileUploadProvider>(
-              builder: (context, PhotoVaultP value,
-                  FileUploadProvider uploadProvider, child) {
-                List<Map> allFiles = [];
-                int? pendingPhotos = 0;
-                int? totalPhotos = 0;
-                int? uploaded = 0;
-                Job? job = uploadProvider.jobs.isNotEmpty
-                    ? uploadProvider.jobs.firstWhereOrNull(
-                        (a) => a.bookingId == widget.bookingId)
-                    : null;
-
-                if (job != null) {
-                  // Combine pending, uploaded, and snapshot files into a single list
-
-                  if (job.uploading == true && job.uloadingFile != null) {
-                    allFiles.add({
-                      "isFile": true,
-                      "url": job.uloadingFile!.path,
-                    });
-                  }
-                  allFiles.addAll(job.pendingFiles.map((file) => {
-                        "isFile": true,
-                        "url": file.path,
-                      }));
-
-                  pendingPhotos = uploadProvider.jobs.isNotEmpty
-                      ? (job != null ? job.pendingFiles.length : 0)
-                      : 0;
-                }
-                value.dropboxFile.forEach((element) {
-                  allFiles.add({
-                    "id": element.id,
-                    "isFile": false,
-                    "url": element.file,
-                  });
-                });
-                totalPhotos = allFiles.length;
-                uploaded = (totalPhotos - pendingPhotos) < 0
-                    ? 0
-                    : totalPhotos - pendingPhotos;
-                return SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      // ignore: unnecessary_null_comparison
-                      error != null
-                          ? Container(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: InfoWidget(
-                                content: error!,
-                                type: isError == true
-                                    ? AppString.error
-                                    : AppString.success,
-                              ),
-                            )
-                          : const SizedBox.shrink(),
-                      Text(
-                          '$totalPhotos Images total,$pendingPhotos uploading, $uploaded uploaded'),
-                      const SizedBox(
-                        height: 30,
-                      ),
-                      GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: allFiles.length + 1,
-                        padding: const EdgeInsets.only(top: 10),
-                        gridDelegate: //auto increase the main axis count
-                            const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 300,
-                          childAspectRatio: 1 / 1,
-                          crossAxisSpacing: 20,
-                          mainAxisSpacing: 20,
-                        ),
-                        itemBuilder: (context, index) {
-                          if (index == 0) {
-                            return uploadPhotosButton(uploadProvider);
-                          }
-                          return GestureDetector(
-                            onTap: () {
-                              GoRouter.of(context).push(
-                                  '/${'/${AppRoutes.viewPictureScreen}'}',
-                                  extra: {
-                                    "url": allFiles[index - 1]["url"]!,
-                                    "fromFile": false,
-                                  });
-                            },
-                            child: allFiles[index - 1]["isFile"] == true
-                                ? fileShowWidget(
-                                    url: allFiles[index - 1]['url'],
-                                  )
-                                : ImageShowElement(
-                                    bookingStatus: widget.bookingStatus,
-                                    deliverableId: value.folderName!.id,
-                                    url: allFiles[index - 1]["url"]!,
-                                    thumbnail: '',
-                                    id: allFiles[index - 1]["id"].toString(),
-                                  ),
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                );
-              },
-            )));
+            child: Obx(() => dummy())));
   }
 
-  Widget uploadPhotosButton(uploadProvider) {
+  Widget dummy() {
+    Job? job = filerManagerController.jobs.isNotEmpty
+        ? filerManagerController.jobs
+            .firstWhereOrNull((a) => a.bookingId == widget.bookingId)
+        : null;
+
+    if (job != null) {
+      // Combine pending, uploaded, and snapshot files into a single list
+
+      if (job.uploading == true && job.uloadingFile != null) {
+        filerManagerController.allFiles.add({
+          "isFile": true,
+          "url": job.uloadingFile!.path,
+        });
+      }
+      filerManagerController.allFiles.addAll(job.pendingFiles.map((file) => {
+            "isFile": true,
+            "url": file.path,
+          }));
+
+      filerManagerController.pendingPhotos.value =
+          filerManagerController.jobs.isNotEmpty
+              ? (job != null ? job.pendingFiles.length : 0)
+              : 0;
+    }
+    photovaultController.dropboxFile.forEach((element) {
+      filerManagerController.allFiles.add({
+        "id": element.id,
+        "isFile": false,
+        "url": element.file,
+      });
+    });
+    filerManagerController.totalPhotos.value =
+        filerManagerController.allFiles.length;
+    filerManagerController.uploaded.value =
+        (filerManagerController.totalPhotos -
+                    filerManagerController.pendingPhotos.value) <
+                0
+            ? 0
+            : filerManagerController.totalPhotos.value -
+                filerManagerController.pendingPhotos.value;
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          // ignore: unnecessary_null_comparison
+          filerManagerController.error.value != ""
+              ? Container(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: InfoWidget(
+                    content: filerManagerController.error.value,
+                    type: filerManagerController.isError.value == true
+                        ? AppString.error
+                        : AppString.success,
+                  ),
+                )
+              : const SizedBox.shrink(),
+          Text(
+              '${filerManagerController.totalPhotos.value} Images total,${filerManagerController.pendingPhotos} uploading, ${filerManagerController.uploaded.value} uploaded'),
+          const SizedBox(
+            height: 30,
+          ),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: filerManagerController.allFiles.length + 1,
+            padding: const EdgeInsets.only(top: 10),
+            gridDelegate: //auto increase the main axis count
+                const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 300,
+              childAspectRatio: 1 / 1,
+              crossAxisSpacing: 20,
+              mainAxisSpacing: 20,
+            ),
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return uploadPhotosButton();
+              }
+              return GestureDetector(
+                onTap: () {
+                  GoRouter.of(context)
+                      .push('/${'/${AppRoutes.viewPictureScreen}'}', extra: {
+                    "url": filerManagerController.allFiles[index - 1]["url"]!,
+                    "fromFile": false,
+                  });
+                },
+                child: filerManagerController.allFiles[index - 1]["isFile"] ==
+                        true
+                    ? fileShowWidget(
+                        url: filerManagerController.allFiles[index - 1]['url'],
+                      )
+                    : ImageShowElement(
+                        bookingStatus: widget.bookingStatus,
+                        deliverableId: photovaultController.folderName!.id,
+                        url: filerManagerController.allFiles[index - 1]["url"]!,
+                        thumbnail: '',
+                        id: filerManagerController.allFiles[index - 1]["id"]
+                            .toString(),
+                      ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget uploadPhotosButton() {
     return GestureDetector(
       onTap: () async {
         EasyLoading.show(status: 'Adding Files to Upload');
@@ -195,21 +195,23 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
               .pickMultiImage(imageQuality: 100)
               .then((value) async => {
                     //check if there is a job with the booking id
-                    if (uploadProvider.jobs.any(
+                    if (filerManagerController.jobs.any(
                         (element) => element.bookingId == widget.bookingId))
                       {
                         //add the files to the job
-                        uploadProvider.addFilesToJob(widget.bookingId, value),
+                        filerManagerController.addFilesToJob(
+                            widget.bookingId, value),
                       }
                     else
                       {
                         //create a new job
-                        uploadProvider.createJob(widget.bookingId),
+                        filerManagerController.createJob(widget.bookingId),
                         //add the files to the job
-                        uploadProvider.addFilesToJob(widget.bookingId, value)
+                        filerManagerController.addFilesToJob(
+                            widget.bookingId, value)
                       },
 
-                    await uploadProvider.uploadFiles(widget.bookingId),
+                    await filerManagerController.uploadFiles(widget.bookingId),
                   });
         }
         EasyLoading.dismiss();

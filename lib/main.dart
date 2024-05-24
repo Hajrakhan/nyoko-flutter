@@ -27,7 +27,6 @@ import 'package:nyoko/providers/photographer.dart';
 import 'package:nyoko/providers/photovault.dart';
 import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/providers/reviewsp.dart';
 import 'package:nyoko/providers/search.dart';
 import 'package:nyoko/providers/upload.dart';
 import 'package:nyoko/providers/userP.dart';
@@ -60,7 +59,7 @@ import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/screens/view-package.dart';
 import 'package:nyoko/screens/photoshootDetail/shootDetail.dart';
-import 'package:nyoko/screens/photovault/upload.dart';
+import 'package:nyoko/bookings/photovault/upload.dart';
 import 'package:nyoko/screens/photovault/viewPhotos.dart';
 import 'package:nyoko/screens/photovault/viewPicture.dart';
 import 'package:nyoko/settings/profile/profile-screen.dart';
@@ -315,13 +314,13 @@ class _MyAppState extends State<MyApp> {
                 path: AppRoutes.searchScreen,
                 builder: (_, __) =>
                     SearchedScreen(search: __.pathParameters['searched'])),
-            GoRoute(
-                path: AppRoutes.bookingDetailsScreen,
-                builder: (_, __) {
-                  Map map = __.extra as Map<String, dynamic>;
-                  return BookingDetailScreen(
-                      photographerFUllProfile: map['photographerFUllProfile']);
-                }),
+            // GoRoute(
+            //     path: AppRoutes.bookingDetailsScreen,
+            //     builder: (_, __) {
+            //       Map map = __.extra as Map<String, dynamic>;
+            //       return CreateBookingScreen(
+            //           );
+            //     }),
             GoRoute(
                 path: AppRoutes.photographerProfileScreen,
                 builder: (context, __) {
@@ -382,20 +381,20 @@ class _MyAppState extends State<MyApp> {
                       url: ModalRoute.of(context)!.settings.arguments as String,
                     )),
 
-            GoRoute(
-                path: AppRoutes.photoshootDetailScreen,
-                builder: (context, __) {
-                  return ShootDetailScreen(
-                    bookingId: int.parse(__.pathParameters['id']!),
-                    onPressed: __.extra == null
-                        ? () {
-                            GoRouter.of(context).push('/bottombarnew/${0}');
-                          }
-                        : () {
-                            context.pop();
-                          },
-                  );
-                }),
+            // GoRoute(
+            //     path: AppRoutes.photoshootDetailScreen,
+            //     builder: (context, __) {
+            //       return ShootDetailScreen(
+            //         bookingId: int.parse(__.pathParameters['id']!),
+            //         onPressed: __.extra == null
+            //             ? () {
+            //                 GoRouter.of(context).push('/bottombarnew/${0}');
+            //               }
+            //             : () {
+            //                 context.pop();
+            //               },
+            //       );
+            //     }),
             GoRoute(
                 path: AppRoutes.becomePhotographerScreen,
                 builder: (_, __) => BecomePhotographerScreen(
@@ -477,7 +476,6 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => ChatProvider()),
         ChangeNotifierProvider(create: (_) => SearchP()),
         ChangeNotifierProvider(create: (_) => PhotographerProfilrProvider()),
-        ChangeNotifierProvider(create: (_) => ReviewsProvider()),
         ChangeNotifierProvider(create: (_) => PackageProvider()),
         ChangeNotifierProvider(create: (_) => UserP()),
         ChangeNotifierProvider(create: (_) => PhotoVaultP()),

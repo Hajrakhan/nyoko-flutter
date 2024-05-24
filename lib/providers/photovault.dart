@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/photovault.dart';
+import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/models/deliverable%20.dart';
 import 'package:nyoko/models/dropboxFile.dart';
 import 'package:nyoko/providers/upload.dart';
@@ -79,18 +80,6 @@ class PhotoVaultP with ChangeNotifier {
 
   void addFiles(List<String> value) {
     _files.addAll(value);
-    notifyListeners();
-  }
-
-  Future getDeliverables(bookingId) async {
-    isloading = true;
-    PhotovaultBackend photovaultBackend = PhotovaultBackend();
-    List<DeliverableModel> deliverables = await photovaultBackend.getFolders();
-    _deliverables = deliverables;
-    folderName =
-        deliverables.where((element) => element.booking.id == bookingId).first;
-    await getFiles(bookingId);
-    isloading = false;
     notifyListeners();
   }
 

@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/providers/search.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class ExploreController extends GetxController {
   RxString currentImage = 'assets/explore/${Random().nextInt(19) + 1}.png'.obs;
@@ -14,7 +16,8 @@ class ExploreController extends GetxController {
   }
 
   onSugestionSelected(suggestion, context) {
-    GoRouter.of(context).push('/photographer-profile/${suggestion.id!}');
+    PersistentNavBarNavigator.pushNewScreen(context,
+        screen: PhotographerProfile(id: suggestion.id));
   }
 
   //get searched photographers bu username retern usermodel list

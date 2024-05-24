@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/bookings/reviews/reviews-controller.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
 import 'package:nyoko/Utils/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -11,7 +12,7 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/providers/reviewsp.dart';
+import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/widgets/dashboard/pemding_req_bar.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
@@ -40,8 +41,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     Provider.of<LeaderboardProvider>(context, listen: false).getLeaderboard();
     Provider.of<ProfileP>(context, listen: false).getChecklist();
 
-    Provider.of<ReviewsProvider>(context, listen: false)
-        .fetchReviewsCountandAvrage();
+    ReviewsController().fetchReviewsCountandAvrage();
 
     AuthController().verifyToken().then((value) => {
           if (value != 200)
@@ -210,22 +210,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   const SizedBox(
                     height: 10,
                   ),
-                  Consumer<ReviewsProvider>(
-                      builder: (context, ReviewsProvider review, child) {
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('Rating',
-                            style: DashboardStyles.statisticBodyStyle()),
-                        review.averageAndCount.isEmpty
-                            ? const SizedBox()
-                            : Text(
-                                '${review.averageAndCount[0]} (${review.averageAndCount[1] ?? 0})',
-                                style: DashboardStyles.statisticValueStyle(),
-                              )
-                      ],
-                    );
-                  }),
+                  // Consumer<ReviewsProvider>(
+                  //     builder: (context, ReviewsProvider review, child) {
+                  //   return Row(
+                  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //     children: [
+                  //       Text('Rating',
+                  //           style: DashboardStyles.statisticBodyStyle()),
+                  //       review.averageAndCount.isEmpty
+                  //           ? const SizedBox()
+                  //           : Text(
+                  //               '${review.averageAndCount[0]} (${review.averageAndCount[1] ?? 0})',
+                  //               style: DashboardStyles.statisticValueStyle(),
+                  //             )
+                  //     ],
+                  //   );
+                  // }),
                   const SizedBox(
                     height: 10,
                   ),

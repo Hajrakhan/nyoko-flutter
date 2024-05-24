@@ -12,10 +12,17 @@ class DisputeController extends GetxController {
   final TextEditingController detailsController = TextEditingController();
   PhotoshootController controller = Get.find();
 
+  reset() {
+    error.value = "";
+    isError.value = false;
+    detailsController.text = "";
+  }
+
   Future<bool?> startDispute(context) async {
     if (detailsController.text == "") {
       isError.value = true;
       error.value = "Please fill the details";
+      return null;
     } else {
       int? status = await Bookings().startaDispute(
           id: controller.selectedBooking!.value.id,

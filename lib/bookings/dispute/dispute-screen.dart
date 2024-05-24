@@ -5,7 +5,7 @@ import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/validators.dart';
-import 'package:nyoko/bookings/booking-detail/controller/dispute-controller.dart';
+import 'package:nyoko/bookings/dispute/dispute-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/widgets/infowidget.dart';
@@ -54,6 +54,8 @@ class Dispute extends StatelessWidget {
                       ),
                       InkWell(
                         onTap: () {
+                          disputeController.reset();
+
                           showModalBottomSheet(
                               // enableDrag: true,
                               // isDismissible: true,
@@ -267,7 +269,7 @@ class Dispute extends StatelessWidget {
                                                       ),
                                                     );
                                                   });
-                                            } else {
+                                            } else if (status == false) {
                                               Navigator.of(context).pop();
 
                                               showSnackBar(

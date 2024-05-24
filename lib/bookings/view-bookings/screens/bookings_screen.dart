@@ -90,12 +90,12 @@ class PhotoshootScreen extends StatelessWidget {
                             booking: controller.pendingBookings[index - 1],
                             key: ValueKey(
                                 controller.pendingBookings[index - 1].id),
-                            name: controller.isPhotographer(context)
+                            name: controller.isPhotographer
                                 ? '${controller.pendingBookings[index - 1].user?.firstName}  ${controller.pendingBookings[index - 1].user?.lastName}'
                                 : '${controller.pendingBookings[index - 1].photographer?.firstName}  ${controller.pendingBookings[index - 1].photographer?.lastName}',
                             location:
                                 '${controller.pendingBookings[index - 1].bookingLocation}',
-                            avatar: controller.isPhotographer(context)
+                            avatar: controller.isPhotographer
                                 ? '${controller.pendingBookings[index - 1].user?.profilePhoto}'
                                 : '${controller.pendingBookings[index - 1].photographer?.profilePhoto}',
                             time: CommonFunctions.formatTime(
@@ -107,7 +107,7 @@ class PhotoshootScreen extends StatelessWidget {
                                 '${controller.pendingBookings[index - 1].startDate.year}-${controller.pendingBookings[index - 1].startDate.month}-${controller.pendingBookings[index - 1].startDate.day}',
                             message:
                                 controller.pendingBookings[index - 1].about,
-                            isPhotographer: controller.isPhotographer(context),
+                            isPhotographer: controller.isPhotographer,
                             price:
                                 '${controller.pendingBookings[index - 1].price}',
                             totalPrices:
@@ -136,7 +136,7 @@ class PhotoshootScreen extends StatelessWidget {
                         return RequestCard(
                           booking: controller.pastBookings[index - 1],
                           key: ValueKey(controller.pastBookings[index - 1].id),
-                          name: controller.isPhotographer(context)
+                          name: controller.isPhotographer
                               ? '${controller.pastBookings[index - 1].user?.firstName}  ${controller.pastBookings[index - 1].user?.lastName}'
                               : '${controller.pastBookings[index - 1].photographer?.firstName}  ${controller.pastBookings[index - 1].photographer?.lastName}',
                           location: controller.pastBookings[index - 1]
@@ -144,7 +144,7 @@ class PhotoshootScreen extends StatelessWidget {
                                   ''
                               ? 'No location'
                               : '${controller.pastBookings[index - 1].bookingLocation}',
-                          avatar: controller.isPhotographer(context)
+                          avatar: controller.isPhotographer
                               ? '${controller.pastBookings[index - 1].user?.profilePhoto}'
                               : '${controller.pastBookings[index - 1].photographer?.profilePhoto}',
                           time: CommonFunctions.formatTime(
@@ -157,7 +157,7 @@ class PhotoshootScreen extends StatelessWidget {
                           price: '${controller.pastBookings[index - 1].price}',
                           totalPrices:
                               '${controller.pastBookings[index - 1].priceindigit}',
-                          isPhotographer: controller.isPhotographer(context),
+                          isPhotographer: controller.isPhotographer,
                           status: controller
                               .pastBookings[index - 1].bookingStatus?.name,
                           bookingItem:
@@ -182,7 +182,7 @@ class PhotoshootScreen extends StatelessWidget {
                           booking: controller.cancelledBookings[index - 1],
                           key: ValueKey(
                               controller.cancelledBookings[index - 1].id),
-                          name: controller.isPhotographer(context)
+                          name: controller.isPhotographer
                               ? '${controller.cancelledBookings[index - 1].user?.firstName}  ${controller.cancelledBookings[index - 1].user?.lastName}'
                               : '${controller.cancelledBookings[index - 1].photographer?.firstName}  ${controller.cancelledBookings[index - 1].photographer?.lastName}',
                           location: controller.cancelledBookings[index - 1]
@@ -190,7 +190,7 @@ class PhotoshootScreen extends StatelessWidget {
                                   ''
                               ? 'No location'
                               : '${controller.cancelledBookings[index - 1].bookingLocation}',
-                          avatar: controller.isPhotographer(context)
+                          avatar: controller.isPhotographer
                               ? '${controller.cancelledBookings[index - 1].user?.profilePhoto}'
                               : '${controller.cancelledBookings[index - 1].photographer?.profilePhoto}',
                           time: CommonFunctions.formatTime(
@@ -206,7 +206,7 @@ class PhotoshootScreen extends StatelessWidget {
                               '${controller.cancelledBookings[index - 1].price}',
                           totalPrices:
                               '${controller.cancelledBookings[index - 1].priceindigit}',
-                          isPhotographer: controller.isPhotographer(context),
+                          isPhotographer: controller.isPhotographer,
                           status: controller
                               .cancelledBookings[index - 1].bookingStatus?.name,
                           bookingItem: controller

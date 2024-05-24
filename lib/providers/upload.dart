@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:nyoko/backend/photovault.dart';
+import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/providers/photovault.dart';
 
 class FileUploadProvider with ChangeNotifier {
@@ -183,65 +184,5 @@ class FileUploadProvider with ChangeNotifier {
       setUploadingStatus(bookingId, false);
     }
     setUploadingStatus(bookingId, false);
-  }
-}
-
-//job model
-class Job {
-  int bookingId;
-  bool uploading = false;
-  bool completed = false;
-  XFile? uloadingFile;
-  List<XFile> pendingFiles = [];
-  List<XFile> uploadedFiles = [];
-  List<XFile> failedFiles = [];
-  Job({required this.bookingId});
-
-  //methods
-  //assign a list to pending files
-  void assignPendingFiles(List<XFile> files) {
-    pendingFiles = files;
-  }
-
-  //add a file to pending files
-  void addFileToUpload(XFile file) {
-    pendingFiles.add(file);
-  }
-
-  //remove a file from pending files
-  void removeFileToUpload(XFile file) {
-    pendingFiles.remove(file);
-  }
-
-  //add a file to uploaded files
-  void addFileUploaded(XFile file) {
-    uploadedFiles.add(file);
-  }
-
-  //add a file to failed files
-
-  void addFileFailed(XFile file) {
-    failedFiles.add(file);
-  }
-
-  //add a file to uploading files
-  void addFileUploading(XFile file) {
-    pendingFiles.remove(file);
-    uloadingFile = file;
-  }
-
-  //remove a file from uploading files
-  void removeFileUploading() {
-    uloadingFile = null;
-  }
-
-  //manage the uploading status
-  void setUploadStatus(bool status) {
-    uploading = status;
-  }
-
-  //manage the completed status
-  void setCompletedStatus(bool status) {
-    completed = status;
   }
 }
