@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
+import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:nyoko/search/widgets/user_card.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
@@ -107,37 +108,49 @@ class BookMarkedUserScreen extends StatelessWidget {
                                       itemCount:
                                           homeController.bookmarkedUsers.length,
                                       itemBuilder: (context, index) {
-                                        return Text('1');
-                                        // return UserCard(
-                                        //   coverPhoto: homeController
-                                        //       .bookmarkedUsers[index]
-                                        //       .bookmarkedUser!
-                                        //       .coverPhoto,
-                                        //   isBookMarked: true,
-                                        //   profilePhoto: homeController
-                                        //       .bookmarkedUsers[index]
-                                        //       .bookmarkedUser!
-                                        //       .profilePhoto,
-                                        //   onBookmark: () {
-                                        //     print('23323');
-                                        //     homeController.bookmarkUser(
-                                        //         homeController
-                                        //             .bookmarkedUsers[index]
-                                        //             .bookmarkedUser!
-                                        //             .id);
-                                        //     homeController.bookmarkedUsers
-                                        //         .removeAt(index);
+                                        SearchedUserModel searchedUserModel =
+                                            SearchedUserModel(
+                                                isBookmarked: true,
+                                                photographer: Photographer(
+                                                    firstName: homeController
+                                                        .bookmarkedUsers[index]
+                                                        .bookmarkedUser!
+                                                        .firstName,
+                                                    lastName: homeController
+                                                        .bookmarkedUsers[index]
+                                                        .bookmarkedUser!
+                                                        .lastName,
+                                                    coverPhoto: homeController
+                                                        .bookmarkedUsers[index]
+                                                        .bookmarkedUser!
+                                                        .coverPhoto,
+                                                    profilePhoto: homeController
+                                                        .bookmarkedUsers[index]
+                                                        .bookmarkedUser!
+                                                        .profilePhoto),
+                                                rating: double.parse(
+                                                  homeController
+                                                      .bookmarkedUsers[index]
+                                                      .rating!,
+                                                ),
+                                                minPrice: '21q');
 
-                                        //     homeController.bookmarkedUsers
-                                        //         .refresh();
-                                        //   },
-                                        //   name:
-                                        //       '${'${homeController.bookmarkedUsers[index].bookmarkedUser!.firstName}'.capitalize} ${'${homeController.bookmarkedUsers[index].bookmarkedUser!.lastName}'.capitalize}',
-                                        //   price: "QAR111",
-                                        //   rating: homeController
-                                        //       .bookmarkedUsers[index].rating
-                                        //       .toString(),
-                                        // );
+                                        ;
+                                        return UserCard(
+                                          user: searchedUserModel,
+                                          onBookmark: () {
+                                            homeController.bookmarkUser(
+                                                homeController
+                                                    .bookmarkedUsers[index]
+                                                    .bookmarkedUser!
+                                                    .id);
+                                            homeController.bookmarkedUsers
+                                                .removeAt(index);
+
+                                            homeController.bookmarkedUsers
+                                                .refresh();
+                                          },
+                                        );
                                       },
                                     )
                         ])))));

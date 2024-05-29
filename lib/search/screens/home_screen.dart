@@ -49,21 +49,6 @@ class HomeScreen extends StatelessWidget {
                               onTap: () => controller.openPhotographerProfile(
                                   context, searched.photographer!.id, searched),
                               child: UserCard(
-                                // isBookMarked: controller.pagingController.value
-                                //     .itemList![index].isBookmarked,
-                                // coverPhoto: controller
-                                //         .pagingController
-                                //         .value
-                                //         .itemList![index]
-                                //         .photographer!
-                                //         .coverPhoto ??
-                                //     "https://picsum.photos/250?image=9",
-                                // profilePhoto: controller
-                                //     .pagingController
-                                //     .value
-                                //     .itemList![index]
-                                //     .photographer!
-                                //     .profilePhoto,
                                 onBookmark: () async {
                                   bool? isBookmarked =
                                       await controller.bookmarkUser(controller
@@ -72,24 +57,14 @@ class HomeScreen extends StatelessWidget {
                                           .itemList![index]
                                           .photographer!
                                           .id);
-                                  print(isBookmarked);
-                                  searched.isBookmarked =
-                                      !searched.isBookmarked!;
-                                  controller.pagingController.refresh();
-                                  // controller.pagingController.value
-                                  //         .itemList![index].isBookmarked =
-                                  //     await controller.bookmarkUser(controller
-                                  //         .pagingController
-                                  //         .value
-                                  //         .itemList![index]
-                                  //         .photographer!
-                                  //         .id);
+                                  if (isBookmarked == true) {
+                                    searched.isBookmarked =
+                                        !searched.isBookmarked!;
+                                    controller.pagingController.refresh();
+                                  }
                                 },
                                 user: controller
                                     .pagingController.value.itemList![index],
-                                // name:
-                                // price:
-                                // rating: ,
                               ));
                         })),
                   ))

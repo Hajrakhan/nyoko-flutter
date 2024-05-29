@@ -10,26 +10,10 @@ import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:shimmer/shimmer.dart';
 
 class UserCard extends StatelessWidget {
-  UserCard({super.key, this.user, this.onBookmark
-      // this.coverPhoto,
-      // this.name,
-      // this.onBookmark,
-      // this.onPressed,
-      // this.price,
-      // this.profilePhoto,
-      // this.rating,
-      // this.isBookMarked
-      });
-  // String? profilePhoto;
-  // String? coverPhoto;
-  // String? name;
-  // String? price;
-  // String? rating;
-  // Function()? onPressed;
+  UserCard({super.key, this.user, this.onBookmark});
+
   Function()? onBookmark;
   SearchedUserModel? user;
-
-  // bool? isBookMarked;
 
   HomeController controller = Get.find();
 
@@ -41,7 +25,6 @@ class UserCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 10),
       child: Stack(
         children: [
-          //image
           Positioned(
             left: 0,
             top: 0,
@@ -86,6 +69,7 @@ class UserCard extends StatelessWidget {
                 )),
           ),
           //bookmark sign
+
           Positioned(
             top: 10,
             right: 10,
@@ -167,9 +151,7 @@ class UserCard extends StatelessWidget {
             right: 10,
             child: Row(
               children: [
-                Text(
-                    //total rating and avrage rating
-                    user!.rating.toString() ?? '0.0',
+                Text(user!.rating.toString() ?? '0.0',
                     style: AppStyles.caption(
                         color: ColorConsts.kHeadingsAndLogosColor)),
                 const SizedBox(

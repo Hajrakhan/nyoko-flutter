@@ -155,28 +155,28 @@ class _BeerSliverListState extends State<SearchedScreen> {
                                 style: AppStyles.body(letterSpacing: 1)),
                           ),
                         GestureDetector(
-                          onTap: () {
-                            GoRouter.of(context).push(
-                              '/photographer-profile/${searched.photographer!.id ?? 0}',
-                            );
-                          },
-                          // child: UserCard(
-                          //   isBookMarked: searched.isBookmarked,
-                          //   coverPhoto: searched.photographer!.coverPhoto ??
-                          //       "https://picsum.photos/250?image=9",
-                          //   profilePhoto: searched.photographer!.profilePhoto,
-                          //   onBookmark: () async {
-                          //     controller.pagingController.value
-                          //             .itemList![index].isBookmarked =
-                          //         await controller.bookmarkUser(
-                          //             searched.photographer!.id!);
-                          //   },
-                          //   name:
-                          //       '${'${searched.photographer!.firstName}'.capitalize} ${'${searched.photographer!.lastName}'.capitalize}',
-                          //   price: '${searched.minPrice}',
-                          //   rating: searched.rating.toString(),
-                          // )
-                        ),
+                            onTap: () {
+                              GoRouter.of(context).push(
+                                '/photographer-profile/${searched.photographer!.id ?? 0}',
+                              );
+                            },
+                            child: UserCard(
+                                onBookmark: () async {
+                                  bool? isBookmarked =
+                                      await controller.bookmarkUser(controller
+                                          .pagingController
+                                          .value
+                                          .itemList![index]
+                                          .photographer!
+                                          .id);
+                                  if (isBookmarked == true) {
+                                    searched.isBookmarked =
+                                        !searched.isBookmarked!;
+                                    controller.pagingController.refresh();
+                                  }
+                                },
+                                user: controller
+                                    .pagingController.value.itemList![index])),
                       ],
                     );
                   })),
