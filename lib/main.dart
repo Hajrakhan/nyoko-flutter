@@ -10,6 +10,7 @@ import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/auth/controller/invite_controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
@@ -187,7 +188,11 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => OtpVerificationScreen()),
             GoRoute(
                 path: AppRoutes.inviteScreen,
-                builder: (_, __) => SignupInvitationScreen()),
+                builder: (_, __) {
+                  Get.delete<SignupInviteController>();
+
+                  return SignupInvitationScreen();
+                }),
 
             GoRoute(
                 path: AppRoutes.messageDetailScreen,

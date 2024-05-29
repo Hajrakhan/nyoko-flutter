@@ -8,9 +8,10 @@ import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
-class SignupInvitationScreen extends StatelessWidget {
+class SignupInvitationScreen extends GetView<SignupInviteController> {
   SignupInvitationScreen({super.key});
   SignupInviteController controller = Get.put(SignupInviteController());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -148,5 +149,11 @@ class SignupInvitationScreen extends StatelessWidget {
             ),
           ),
         ));
+  }
+
+  @override
+  void dispose() {
+    print('disponse');
+    Get.delete<SignupInviteController>();
   }
 }

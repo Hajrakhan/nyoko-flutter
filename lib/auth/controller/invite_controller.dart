@@ -28,6 +28,14 @@ class SignupInviteController extends GetxController {
   // GlobalKey<FormState> get getFormKey => formKey;
 
   @override
+  void onInit() {
+    // TODO: implement onInit
+    reset();
+
+    super.onInit();
+  }
+
+  @override
   void dispose() {
     for (var controller in otpControllers.value) {
       controller.dispose();
@@ -62,6 +70,15 @@ class SignupInviteController extends GetxController {
     }
   }
 
+  reset() {
+    isError.value = false;
+    otpControllers.forEach((element) {
+      element.text = "";
+    });
+
+    error = ''.obs;
+  }
+
   Future<void> verifyInvite(context) async {
     isError.value = false;
     error.value = "";
@@ -75,7 +92,7 @@ class SignupInviteController extends GetxController {
       } else {
         EasyLoading.dismiss();
         isError.value = true;
-        error.value = MessageText.emailAlreadyExist;
+        error.value = MessageText.invalidOTP;
       }
     });
     EasyLoading.dismiss();
