@@ -144,6 +144,9 @@ class BookMarkedUserScreen extends StatelessWidget {
                                                     .bookmarkedUsers[index]
                                                     .bookmarkedUser!
                                                     .id);
+                                            homeController
+                                                .pagingController.value
+                                                .refresh();
                                             homeController.bookmarkedUsers
                                                 .removeAt(index);
 

@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -208,6 +209,7 @@ class SettingScreen extends StatelessWidget {
                             onTap: () {
                               AuthController().logout().then(
                                     (value) => {
+                                      Get.delete<LoginController>(),
                                       PersistentNavBarNavigator.pushNewScreen(
                                         context,
                                         screen: SplashScreen(),
@@ -216,10 +218,6 @@ class SettingScreen extends StatelessWidget {
                                         pageTransitionAnimation:
                                             PageTransitionAnimation.cupertino,
                                       )
-                                      // Navigator.pushReplacement(context,
-                                      //     MaterialPageRoute(builder: (context) {
-                                      //   return const SplashScreen();
-                                      // }))
                                     },
                                   );
                             },

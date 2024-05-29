@@ -11,6 +11,7 @@ import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/packages/packages-controller.dart';
+import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 
 class ProfileController extends GetxController {
@@ -187,6 +188,8 @@ class ProfileController extends GetxController {
 
           isError.value = false;
           error.value = 'Currency Updated Successfully';
+          HomeController homeController = Get.find();
+          homeController.pagingController.value.refresh();
         } else {
           isError.value = false;
           error.value = 'Something went wrong';

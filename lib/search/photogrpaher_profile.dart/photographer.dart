@@ -13,6 +13,7 @@ import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
+import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer_controller.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/widgets/shimmer.dart';
 import 'package:nyoko/providers/chatp.dart';
@@ -919,6 +920,8 @@ class PhotographerProfile extends StatelessWidget {
                           // Navigator.of(context).pop();
                           // Navigator.of(context).pop();
                           // GoRouter.of(context).replace('/bottombarnew/0');
+                          HomeController homeController = Get.find();
+                          homeController.pagingController.value.refresh();
                           PersistentNavBarNavigator.pushNewScreen(context,
                               screen: HomeScreen());
                           showSnackBar(
@@ -966,6 +969,8 @@ class PhotographerProfile extends StatelessWidget {
                         Navigator.of(context).pop();
                         _showReportBottomSheet(snapshot, context);
                       } else {
+                        HomeController homeController = Get.find();
+                        homeController.pagingController.value.refresh();
                         Navigator.of(context).pop();
                         Navigator.of(context).pop();
                         showSnackBar(
