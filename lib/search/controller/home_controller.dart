@@ -38,11 +38,12 @@ class HomeController extends GetxController {
   Future<bool?>? bookmarkUser(photographerId) async {
     int? response = await UserData().bookmarkUser(photographerId);
 
-    if (response == 201) {
+    if (response == 200) {
       return true;
-    } else {
-      return false;
     }
+    // else {
+    // return true;
+    // }
   }
 
   Future<List<SearchedUserModel>?> getInyourAO(String search,

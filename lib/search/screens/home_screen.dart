@@ -49,38 +49,47 @@ class HomeScreen extends StatelessWidget {
                               onTap: () => controller.openPhotographerProfile(
                                   context, searched.photographer!.id, searched),
                               child: UserCard(
-                                isBookMarked: controller.pagingController.value
-                                    .itemList![index].isBookmarked,
-                                coverPhoto: controller
-                                        .pagingController
-                                        .value
-                                        .itemList![index]
-                                        .photographer!
-                                        .coverPhoto ??
-                                    "https://picsum.photos/250?image=9",
-                                profilePhoto: controller
-                                    .pagingController
-                                    .value
-                                    .itemList![index]
-                                    .photographer!
-                                    .profilePhoto,
+                                // isBookMarked: controller.pagingController.value
+                                //     .itemList![index].isBookmarked,
+                                // coverPhoto: controller
+                                //         .pagingController
+                                //         .value
+                                //         .itemList![index]
+                                //         .photographer!
+                                //         .coverPhoto ??
+                                //     "https://picsum.photos/250?image=9",
+                                // profilePhoto: controller
+                                //     .pagingController
+                                //     .value
+                                //     .itemList![index]
+                                //     .photographer!
+                                //     .profilePhoto,
                                 onBookmark: () async {
-                                  controller.pagingController.value
-                                          .itemList![index].isBookmarked =
+                                  bool? isBookmarked =
                                       await controller.bookmarkUser(controller
                                           .pagingController
                                           .value
                                           .itemList![index]
                                           .photographer!
                                           .id);
+                                  print(isBookmarked);
+                                  searched.isBookmarked =
+                                      !searched.isBookmarked!;
+                                  controller.pagingController.refresh();
+                                  // controller.pagingController.value
+                                  //         .itemList![index].isBookmarked =
+                                  //     await controller.bookmarkUser(controller
+                                  //         .pagingController
+                                  //         .value
+                                  //         .itemList![index]
+                                  //         .photographer!
+                                  //         .id);
                                 },
-                                name:
-                                    '${'${controller.pagingController.value.itemList![index].photographer!.firstName}'.capitalize} ${'${controller.pagingController.value.itemList![index].photographer!.lastName}'.capitalize}',
-                                price:
-                                    '${controller.pagingController.value.itemList![index].minPrice}',
-                                rating: controller.pagingController.value
-                                    .itemList![index].rating
-                                    .toString(),
+                                user: controller
+                                    .pagingController.value.itemList![index],
+                                // name:
+                                // price:
+                                // rating: ,
                               ));
                         })),
                   ))

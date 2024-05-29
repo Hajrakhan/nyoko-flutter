@@ -6,38 +6,32 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
+import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:shimmer/shimmer.dart';
 
-class UserCard extends StatefulWidget {
-  UserCard(
-      {super.key,
-      this.coverPhoto,
-      this.name,
-      this.onBookmark,
-      this.onPressed,
-      this.price,
-      this.profilePhoto,
-      this.rating,
-      this.isBookMarked});
-  String? profilePhoto;
-  String? coverPhoto;
-  String? name;
-  String? price;
-  String? rating;
-  Function()? onPressed;
+class UserCard extends StatelessWidget {
+  UserCard({super.key, this.user, this.onBookmark
+      // this.coverPhoto,
+      // this.name,
+      // this.onBookmark,
+      // this.onPressed,
+      // this.price,
+      // this.profilePhoto,
+      // this.rating,
+      // this.isBookMarked
+      });
+  // String? profilePhoto;
+  // String? coverPhoto;
+  // String? name;
+  // String? price;
+  // String? rating;
+  // Function()? onPressed;
   Function()? onBookmark;
-  bool? isBookMarked;
+  SearchedUserModel? user;
 
-  @override
-  State<UserCard> createState() => _UserCardState();
-}
+  // bool? isBookMarked;
 
-class _UserCardState extends State<UserCard> {
   HomeController controller = Get.find();
-  @override
-  void initState() {
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +61,7 @@ class _UserCardState extends State<UserCard> {
                   ),
                 ),
                 child: CachedNetworkImage(
-                  imageUrl: widget.coverPhoto!,
+                  imageUrl: user!.photographer!.coverPhoto!,
                   fit: BoxFit.cover,
                   placeholder: (context, url) => Center(
                     child: Shimmer.fromColors(
@@ -96,13 +90,8 @@ class _UserCardState extends State<UserCard> {
             top: 10,
             right: 10,
             child: InkWell(
-                onTap: () async {
-                  setState(() {
-                    widget.isBookMarked = !widget.isBookMarked!;
-                  });
-                  widget.onBookmark!();
-                },
-                child: widget.isBookMarked!
+                onTap: onBookmark,
+                child: user!.isBookmarked! == true
                     ? const Icon(
                         Icons.favorite,
                         size: 30,
@@ -133,9 +122,9 @@ class _UserCardState extends State<UserCard> {
                       width: 1,
                     ),
                     image: DecorationImage(
-                      image: widget.profilePhoto != null
+                      image: user!.photographer!.profilePhoto != null
                           ? CachedNetworkImageProvider(
-                              widget.profilePhoto ?? '',
+                              user!.photographer!.profilePhoto ?? '',
                             )
                           : const CachedNetworkImageProvider(
                               'https://picsum.photos/250?image=9',
@@ -154,14 +143,18 @@ class _UserCardState extends State<UserCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.name!,
+                Text(
+                    '${'${user!.photographer!.firstName}'.capitalize} ${'${user!.photographer!.lastName}'.capitalize}',
                     style: AppStyles.smallBodySemiBold(ColorConsts.kTextColor)),
                 const SizedBox(
                   height: 4,
                 ),
                 Row(
                   children: [
-                    Text(CommonFunctions.formatPrice(widget.price!),
+                    Text(
+                        CommonFunctions.formatPrice(
+                          '${user!.minPrice}',
+                        ),
                         style: AppStyles.captionSemiBold())
                   ],
                 ),
@@ -176,7 +169,7 @@ class _UserCardState extends State<UserCard> {
               children: [
                 Text(
                     //total rating and avrage rating
-                    widget.rating == null ? '0.0' : widget.rating!,
+                    user!.rating.toString() ?? '0.0',
                     style: AppStyles.caption(
                         color: ColorConsts.kHeadingsAndLogosColor)),
                 const SizedBox(

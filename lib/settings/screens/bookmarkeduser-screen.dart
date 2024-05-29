@@ -107,36 +107,37 @@ class BookMarkedUserScreen extends StatelessWidget {
                                       itemCount:
                                           homeController.bookmarkedUsers.length,
                                       itemBuilder: (context, index) {
-                                        return UserCard(
-                                          coverPhoto: homeController
-                                              .bookmarkedUsers[index]
-                                              .bookmarkedUser!
-                                              .coverPhoto,
-                                          isBookMarked: true,
-                                          profilePhoto: homeController
-                                              .bookmarkedUsers[index]
-                                              .bookmarkedUser!
-                                              .profilePhoto,
-                                          onBookmark: () {
-                                            print('23323');
-                                            homeController.bookmarkUser(
-                                                homeController
-                                                    .bookmarkedUsers[index]
-                                                    .bookmarkedUser!
-                                                    .id);
-                                            homeController.bookmarkedUsers
-                                                .removeAt(index);
+                                        return Text('1');
+                                        // return UserCard(
+                                        //   coverPhoto: homeController
+                                        //       .bookmarkedUsers[index]
+                                        //       .bookmarkedUser!
+                                        //       .coverPhoto,
+                                        //   isBookMarked: true,
+                                        //   profilePhoto: homeController
+                                        //       .bookmarkedUsers[index]
+                                        //       .bookmarkedUser!
+                                        //       .profilePhoto,
+                                        //   onBookmark: () {
+                                        //     print('23323');
+                                        //     homeController.bookmarkUser(
+                                        //         homeController
+                                        //             .bookmarkedUsers[index]
+                                        //             .bookmarkedUser!
+                                        //             .id);
+                                        //     homeController.bookmarkedUsers
+                                        //         .removeAt(index);
 
-                                            homeController.bookmarkedUsers
-                                                .refresh();
-                                          },
-                                          name:
-                                              '${'${homeController.bookmarkedUsers[index].bookmarkedUser!.firstName}'.capitalize} ${'${homeController.bookmarkedUsers[index].bookmarkedUser!.lastName}'.capitalize}',
-                                          price: "QAR111",
-                                          rating: homeController
-                                              .bookmarkedUsers[index].rating
-                                              .toString(),
-                                        );
+                                        //     homeController.bookmarkedUsers
+                                        //         .refresh();
+                                        //   },
+                                        //   name:
+                                        //       '${'${homeController.bookmarkedUsers[index].bookmarkedUser!.firstName}'.capitalize} ${'${homeController.bookmarkedUsers[index].bookmarkedUser!.lastName}'.capitalize}',
+                                        //   price: "QAR111",
+                                        //   rating: homeController
+                                        //       .bookmarkedUsers[index].rating
+                                        //       .toString(),
+                                        // );
                                       },
                                     )
                         ])))));

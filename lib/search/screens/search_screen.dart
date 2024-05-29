@@ -99,43 +99,43 @@ class _BeerSliverListState extends State<SearchedScreen> {
                         const SizedBox(
                           height: 10,
                         ),
-                        for (int index = 0;
-                            index <
-                                controller
-                                    .pagingController.value.itemList!.length;
-                            index++)
-                          UserCard(
-                            isBookMarked: controller.pagingController.value
-                                .itemList![index].isBookmarked,
-                            coverPhoto: controller
-                                    .pagingController
-                                    .value
-                                    .itemList![index]
-                                    .photographer!
-                                    .coverPhoto ??
-                                "https://picsum.photos/250?image=9",
-                            profilePhoto: controller.pagingController.value
-                                .itemList![index].photographer!.profilePhoto,
-                            onBookmark: () async {
-                              controller.pagingController.value.itemList![index]
-                                      .isBookmarked =
-                                  await controller.bookmarkUser(controller
-                                      .pagingController
-                                      .value
-                                      .itemList![index]
-                                      .photographer!
-                                      .id);
-                            },
-                            name:
-                                '${'${controller.pagingController.value.itemList![index].photographer!.firstName}'.capitalize} ${'${controller.pagingController.value.itemList![index].photographer!.lastName}'.capitalize}',
-                            price:
-                                '${controller.pagingController.value.itemList![index].minPrice}',
-                            rating: controller
-                                .pagingController.value.itemList![index].rating
-                                .toString(),
+                        // for (int index = 0;
+                        //     index <
+                        //         controller
+                        //             .pagingController.value.itemList!.length;
+                        //     index++)
+                        //   UserCard(
+                        //     isBookMarked: controller.pagingController.value
+                        //         .itemList![index].isBookmarked,
+                        //     coverPhoto: controller
+                        //             .pagingController
+                        //             .value
+                        //             .itemList![index]
+                        //             .photographer!
+                        //             .coverPhoto ??
+                        //         "https://picsum.photos/250?image=9",
+                        //     profilePhoto: controller.pagingController.value
+                        //         .itemList![index].photographer!.profilePhoto,
+                        //     onBookmark: () async {
+                        //       controller.pagingController.value.itemList![index]
+                        //               .isBookmarked =
+                        //           await controller.bookmarkUser(controller
+                        //               .pagingController
+                        //               .value
+                        //               .itemList![index]
+                        //               .photographer!
+                        //               .id);
+                        //     },
+                        //     name:
+                        //         '${'${controller.pagingController.value.itemList![index].photographer!.firstName}'.capitalize} ${'${controller.pagingController.value.itemList![index].photographer!.lastName}'.capitalize}',
+                        //     price:
+                        //         '${controller.pagingController.value.itemList![index].minPrice}',
+                        //     rating: controller
+                        //         .pagingController.value.itemList![index].rating
+                        //         .toString(),
 
-                            // index: index,
-                          )
+                        //     // index: index,
+                        //   )
                       ],
                     );
                   }, firstPageProgressIndicatorBuilder: (context) {
@@ -155,27 +155,28 @@ class _BeerSliverListState extends State<SearchedScreen> {
                                 style: AppStyles.body(letterSpacing: 1)),
                           ),
                         GestureDetector(
-                            onTap: () {
-                              GoRouter.of(context).push(
-                                '/photographer-profile/${searched.photographer!.id ?? 0}',
-                              );
-                            },
-                            child: UserCard(
-                              isBookMarked: searched.isBookmarked,
-                              coverPhoto: searched.photographer!.coverPhoto ??
-                                  "https://picsum.photos/250?image=9",
-                              profilePhoto: searched.photographer!.profilePhoto,
-                              onBookmark: () async {
-                                controller.pagingController.value
-                                        .itemList![index].isBookmarked =
-                                    await controller.bookmarkUser(
-                                        searched.photographer!.id!);
-                              },
-                              name:
-                                  '${'${searched.photographer!.firstName}'.capitalize} ${'${searched.photographer!.lastName}'.capitalize}',
-                              price: '${searched.minPrice}',
-                              rating: searched.rating.toString(),
-                            )),
+                          onTap: () {
+                            GoRouter.of(context).push(
+                              '/photographer-profile/${searched.photographer!.id ?? 0}',
+                            );
+                          },
+                          // child: UserCard(
+                          //   isBookMarked: searched.isBookmarked,
+                          //   coverPhoto: searched.photographer!.coverPhoto ??
+                          //       "https://picsum.photos/250?image=9",
+                          //   profilePhoto: searched.photographer!.profilePhoto,
+                          //   onBookmark: () async {
+                          //     controller.pagingController.value
+                          //             .itemList![index].isBookmarked =
+                          //         await controller.bookmarkUser(
+                          //             searched.photographer!.id!);
+                          //   },
+                          //   name:
+                          //       '${'${searched.photographer!.firstName}'.capitalize} ${'${searched.photographer!.lastName}'.capitalize}',
+                          //   price: '${searched.minPrice}',
+                          //   rating: searched.rating.toString(),
+                          // )
+                        ),
                       ],
                     );
                   })),
