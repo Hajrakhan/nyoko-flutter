@@ -4,13 +4,13 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
+import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
-import 'package:nyoko/settings/profile/profile-controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/settings/profile/tabs/portfolio-tab.dart';
 import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
-import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 
 // ignore: must_be_immutable
 class ProfileScreen extends StatelessWidget {

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -8,9 +7,9 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/settings/screens/contact_us.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
@@ -69,14 +68,12 @@ class SettingScreen extends StatelessWidget {
                             ),
                             onTap: () {
                               var ableToRequest =
-                                  Provider.of<ProfileP>(context, listen: false)
-                                      .ableToRequest;
+                                  ProfileController().ableToRequest;
                               if (ableToRequest) {
                                 GoRouter.of(context).push(
                                     '/${AppRoutes.onBoardAsPhotographerScreen}');
                               } else {
-                                Provider.of<ProfileP>(context, listen: false)
-                                    .switchProfile();
+                                settingController.switchProfile(context);
                               }
                             },
                           )
@@ -88,16 +85,8 @@ class SettingScreen extends StatelessWidget {
                               Icons.toggle_on_outlined,
                               color: ColorConsts.kBodyTextColor,
                             ),
-                            onTap: () {
-                              EasyLoading.show(status: 'Switching');
-                              Provider.of<ProfileP>(context, listen: false)
-                                  .switchProfile()
-                                  .then((value) {
-                                EasyLoading.dismiss();
-                                GoRouter.of(context).pushReplacement('/');
-                              });
-                            },
-                          ),
+                            onTap: () =>
+                                settingController.switchProfile(context)),
                     if (settingController.isLogedIn) divider(),
                     settingTile(
                       title: 'Profile',
@@ -219,10 +208,18 @@ class SettingScreen extends StatelessWidget {
                             onTap: () {
                               AuthController().logout().then(
                                     (value) => {
-                                      Navigator.pushReplacement(context,
-                                          MaterialPageRoute(builder: (context) {
-                                        return SplashScreen();
-                                      }))
+                                      PersistentNavBarNavigator.pushNewScreen(
+                                        context,
+                                        screen: SplashScreen(),
+                                        withNavBar:
+                                            false, // OPTIONAL VALUE. True by default.
+                                        pageTransitionAnimation:
+                                            PageTransitionAnimation.cupertino,
+                                      )
+                                      // Navigator.pushReplacement(context,
+                                      //     MaterialPageRoute(builder: (context) {
+                                      //   return const SplashScreen();
+                                      // }))
                                     },
                                   );
                             },

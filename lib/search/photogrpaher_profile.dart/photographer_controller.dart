@@ -6,7 +6,7 @@ import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:provider/provider.dart';
-import 'package:nyoko/settings/profile/profile-controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class PhotographerController extends GetxController {
   Rx<PhotographerFullProfile> photographerProfile =

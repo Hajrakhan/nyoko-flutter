@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 
 Widget inputFeildSettings({
   required String hintText,
@@ -28,7 +29,7 @@ Widget inputFeildSettings({
     enableSuggestions: true,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
-    style: kInputFieldTextStyle,
+    style: AppStyles.mediumBoldBody(),
     decoration: InputDecoration(
       contentPadding: EdgeInsets.symmetric(
           horizontal: 0, vertical: errorText == null ? 15 : 14),
@@ -60,7 +61,7 @@ Widget inputFeildSettings({
           color: Colors.red,
         ),
       ),
-      hintStyle: kInputFieldTextStyle,
+      hintStyle: AppStyles.mediumBoldBody(),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(

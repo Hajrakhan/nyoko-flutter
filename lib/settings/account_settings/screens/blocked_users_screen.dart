@@ -4,10 +4,10 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 
 class BlockedUsersScreen extends StatelessWidget {
   @override
@@ -58,7 +58,7 @@ class BlockedUsersScreen extends StatelessWidget {
                                   height: 20,
                                 ),
                                 Text(AppString.noAccountsFound,
-                                    style: AppStyles.bodyBold(
+                                    style: AppStyles.bodySemiBold(
                                       color: ColorConsts.kHeadingsAndLogosColor,
                                     )),
                                 const SizedBox(

@@ -2,23 +2,19 @@ import 'dart:convert';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/Utils/consts/text_consts/notification_types.dart';
+import 'package:nyoko/Utils/text_consts/notification_types.dart';
 import 'package:nyoko/backend/announcements.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/models/announcement.dart';
 import 'package:nyoko/models/notification.dart';
-import 'package:nyoko/notifications/chat_model.dart';
+import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/providers/bookings.dart';
-import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:provider/provider.dart';
-import 'package:nyoko/settings/profile/profile-controller.dart';
-
-import '../providers/chatp.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class NotificationController extends GetxController {
   PhotoshootController photoshootController = Get.put(PhotoshootController());
@@ -108,7 +104,7 @@ class NotificationController extends GetxController {
   }
 
   List<NotificationModel> get notifications {
-    if (ProfileP().isPhotographer()) {
+    if (ProfileController().isVerifiedPhotographer) {
       return notificationsList
           .where((notification) => notification.forRole == 'photographer')
           .toList();
@@ -133,7 +129,7 @@ class NotificationController extends GetxController {
       if (notification.type == 'new_chat') {
         //refresh chats
 
-        ChatProvider().getChats();
+        getChats();
       } else if (notification.type == 'booking_request_sent') {
         //refresh bookings
         photoshootController.getBookingsBe();
@@ -227,10 +223,11 @@ class NotificationController extends GetxController {
     if (url.isNotEmpty) {
       RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
       if (regex.hasMatch(url)) {
-        Provider.of<BookingP>(context, listen: false).selectedBooking = null;
+        PhotoshootController photoshootController = Get.find();
+        photoshootController.selectedBooking = null;
       }
-
-      await context.push(url);
+      GoRouter.of(context).push(url, extra: {"app": true});
+      // await Navigator.pushNamed(context, url);
       await getNotifications();
     }
   }
@@ -244,12 +241,34 @@ class NotificationController extends GetxController {
   }
 
   bool haveNewNotifications() {
-    if (ProfileP().isPhotographer()) {
+    if (ProfileController().isVerifiedPhotographer) {
       return notifications
           .any((element) => element.forRole == 'user' && element.read == false);
     } else {
       return notifications.any((element) =>
           element.forRole == 'photographer' && element.read == false);
     }
+  }
+
+  int get newNotificationCount {
+    int notificationcount =
+        notifications.where((element) => element.read == false).toList().length;
+    return notificationcount;
+  }
+
+  bool unseenMessage() {
+    bool hasUnseenMessage;
+    if (ProfileController().isVerifiedPhotographer) {
+      hasUnseenMessage = chats.any((e) => e.message != null
+          ? e.message!.seen == false &&
+              e.message?.userId!.id != e.chat?.photographerId!.id
+          : false);
+    } else {
+      hasUnseenMessage = chats.any((e) => e.message != null
+          ? e.message!.seen == false &&
+              e.message?.userId!.id != e.chat?.userId!.id
+          : false);
+    }
+    return hasUnseenMessage;
   }
 }

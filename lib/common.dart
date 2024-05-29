@@ -1,9 +1,7 @@
 import 'package:flutter_image_compress/flutter_image_compress.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/Utils/api.dart';
-import 'package:nyoko/models/notification.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 
 //refresh the token
 Future<int> refreshToken() async {

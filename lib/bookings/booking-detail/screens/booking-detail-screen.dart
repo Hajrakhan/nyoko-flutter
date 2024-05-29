@@ -6,30 +6,32 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/validators.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/booking-detail/screens/shoot-detail-photographer.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
+import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/bookings/reviews/add-review-screen.dart';
 import 'package:nyoko/bookings/reviews/reviews-controller.dart';
 import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/screens/photoshootDetail/widgets/reused-widgets.dart';
-import 'package:nyoko/screens/photovault/viewPhotos.dart';
-import 'package:nyoko/screens/widgets/button.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
+import 'package:nyoko/bookings/photovault/viewPhotos.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../Utils/consts/alignment_consts.dart';
-import '../../../../Utils/styles/consts.dart';
-import '../../../../widgets/infowidget.dart';
+import '../../../Utils/consts/icons.dart';
+import '../../../Utils/reused-widgets/infowidget.dart';
 
 class ViewBookingDetailScreen extends StatelessWidget {
   final int bookingId;
@@ -37,10 +39,12 @@ class ViewBookingDetailScreen extends StatelessWidget {
 
   ViewBookingDetailScreen({super.key, required this.bookingId, this.onPressed});
   PhotovaultController photovaultController = Get.put(PhotovaultController());
+  FileManagerController fileManagerController =
+      Get.put(FileManagerController());
   BookingDetailController bookingDetailController =
       Get.put(BookingDetailController());
 
-  ReviewsController reviewsController=Get.put(ReviewsController());
+  ReviewsController reviewsController = Get.put(ReviewsController());
   @override
   Widget build(BuildContext context) {
     PhotoshootController photoshootController = Get.put(PhotoshootController());
@@ -119,24 +123,26 @@ class ViewBookingDetailScreen extends StatelessWidget {
                         ],
                       )
                     : const SizedBox()),
-               
                 Obx(() => photoshootController.isLoading.value == true
                     ? const SizedBox()
                     : Column(
-                      children: [
-                         photoshootController.isPhotographer == true
-                    ? actionsPhotographer(bookingId, context)
-                    : actionsUser(bookingId, context),
-                 if (photoshootController.selectedBooking!.value.bookingStatus!.name ==
-                          'Completed' &&
-                      photoshootController.selectedBooking!.value.dispute == false)
-                      addReviewScreen(),
-                        Padding(
+                        children: [
+                          photoshootController.isPhotographer == true
+                              ? actionsPhotographer(bookingId, context)
+                              : actionsUser(bookingId, context),
+                          if (photoshootController.selectedBooking!.value
+                                      .bookingStatus!.name ==
+                                  'Completed' &&
+                              photoshootController
+                                      .selectedBooking!.value.dispute ==
+                                  false)
+                            addReviewScreen(),
+                          Padding(
                             padding: const EdgeInsets.only(top: 20, bottom: 40),
                             child: Dispute(),
                           ),
-                      ],
-                    ))
+                        ],
+                      ))
               ],
             ),
           ),
@@ -151,18 +157,16 @@ class ViewBookingDetailScreen extends StatelessWidget {
                 'Cancelled') &&
         photoshootController.selectedBooking!.value.dispute != true) {
       return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                    padding: const EdgeInsets.only(top: 27, bottom: 27),
-                    child: CommonWidgets.smallHeading('ACTIONS')),
-                actionButtonUser(
-                    photoshootController
-                        .selectedBooking!.value.bookingStatus!.name!,
-                    context)
-              ],
-            
-          );
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+              padding: const EdgeInsets.only(top: 27, bottom: 27),
+              child: CommonWidgets.smallHeading('ACTIONS')),
+          actionButtonUser(
+              photoshootController.selectedBooking!.value.bookingStatus!.name!,
+              context)
+        ],
+      );
     } else {
       return const SizedBox();
     }
@@ -419,7 +423,6 @@ class ViewBookingDetailScreen extends StatelessWidget {
     );
   }
 
-
   Widget addRatingFormUser(bookingid, photgrapherid, context) {
     BookingDetailController bookingDetailController = Get.find();
     return Container(
@@ -515,18 +518,16 @@ class ViewBookingDetailScreen extends StatelessWidget {
                 'Cancelled') &&
         photoshootController.selectedBooking!.value.dispute != true) {
       return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                    padding: const EdgeInsets.only(top: 27, bottom: 27),
-                    child: CommonWidgets.smallHeading('ACTIONS')),
-                getActionButtonphotographeR(
-                    photoshootController
-                        .selectedBooking!.value.bookingStatus!.name!,
-                    context)
-              ],
-            )
-         ;
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+              padding: const EdgeInsets.only(top: 27, bottom: 27),
+              child: CommonWidgets.smallHeading('ACTIONS')),
+          getActionButtonphotographeR(
+              photoshootController.selectedBooking!.value.bookingStatus!.name!,
+              context)
+        ],
+      );
     } else {
       return const SizedBox();
     }

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/announcement.dart';
 
 class AnnouncementsData {

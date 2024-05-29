@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/Utils/consts/text_consts/loading_message.dart';
-import 'package:nyoko/Utils/consts/text_consts/message_texts.dart';
+import 'package:nyoko/Utils/text_consts/loading_message.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/settings/account_settings/blocked_model.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/user.dart';
@@ -14,7 +14,7 @@ import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:provider/provider.dart';
-import 'package:nyoko/settings/profile/profile-controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class AccountController extends GetxController {
   RxBool showPassword = false.obs;
@@ -67,10 +67,7 @@ class AccountController extends GetxController {
               newEmail: newEmailController.text,
               currentPassword: passwordController.text);
           EasyLoading.show(status: LoadingMessage.updatingEmail);
-
-          Provider.of<ProfileP>(context, listen: false)
-              .setEmail(updateEmailModel)
-              .then((value) {
+          Profile.setEmail(updateEmailModel).then((value) {
             EasyLoading.dismiss();
             if (value == 204) {
               isError.value = false;

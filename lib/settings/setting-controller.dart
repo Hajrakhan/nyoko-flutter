@@ -1,13 +1,20 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/auth/message.dart';
+import 'package:nyoko/auth/screens/login_screen.dart';
+import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/common.dart';
+import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/models/contactus.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+import 'package:nyoko/splash/splash_screen.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
@@ -21,8 +28,7 @@ class SettingController extends GetxController {
   String privacyPolicyUrl = 'https://nyoko.com/privacy-policy';
 
   // AuthController authController=Get.find();
-  bool? isAbleToRequest(context) =>
-      Provider.of<ProfileP>(context).ableToRequest;
+  bool? isAbleToRequest(context) => ProfileController().ableToRequest;
 
   //contact us
   final TextEditingController emailController = TextEditingController();
@@ -178,5 +184,18 @@ class SettingController extends GetxController {
       isError.value = true;
       error.value = 'Please fill out all required fields';
     }
+  }
+
+  Future<void> switchProfile(context) async {
+    EasyLoading.show(status: 'Switching');
+    Profile.switchProfile().then((value) async {
+      EasyLoading.dismiss();
+      Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (context) => SplashScreen()));
+      BottombarController bottombarController = Get.put(BottombarController());
+      bottombarController.onUpdated(0);
+      PersistentNavBarNavigator.pushNewScreen(context,
+          withNavBar: false, screen: SplashScreen());
+    });
   }
 }

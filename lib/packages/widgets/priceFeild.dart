@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
-
 import '../../Utils/consts/alignment_consts.dart';
 import '../../Utils/consts/routes.dart';
 
@@ -37,7 +34,7 @@ Widget priceFeildPkg({
     enableSuggestions: true,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
-    style: kInputFieldTextStyle,
+    style: AppStyles.mediumBoldBody(),
     decoration: InputDecoration(
       contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
 
@@ -61,7 +58,7 @@ Widget priceFeildPkg({
               },
               child: Text(
                 currency,
-                style: kInputFieldTextStyle.copyWith(
+                style: AppStyles.mediumBoldBody().copyWith(
                   color: ColorConsts.kHeadingsAndLogosColor,
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -87,7 +84,7 @@ Widget priceFeildPkg({
           color: Colors.red,
         ),
       ),
-      hintStyle: kInputFieldTextStyle,
+      hintStyle: AppStyles.mediumBoldBody(),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(

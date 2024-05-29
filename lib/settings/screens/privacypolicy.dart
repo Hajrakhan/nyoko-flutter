@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/settings/setting-controller.dart';
-import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class PrivacyPolicy extends StatelessWidget {

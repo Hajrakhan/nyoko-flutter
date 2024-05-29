@@ -20,7 +20,7 @@ class SettingButtons {
       ),
       child: Text(
         text,
-        style: AppStyles.bodyBold(color: ColorConsts.kBackgroundColor),
+        style: AppStyles.bodySemiBold(color: ColorConsts.kBackgroundColor),
       ),
     );
   }
@@ -44,7 +44,7 @@ class SettingButtons {
         ),
       ),
       child: Text(text,
-          style: AppStyles.bodyBold(color: ColorConsts.kBodyTextColor)),
+          style: AppStyles.bodySemiBold(color: ColorConsts.kBodyTextColor)),
     );
   }
 }

@@ -1,14 +1,11 @@
 import 'dart:convert';
 
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookmark.dart';
-import 'package:nyoko/models/file.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/models/searched.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
-import 'package:nyoko/providers/search.dart';
 
 class SearchData {
   Future<List<SearchedUserModel>> searchUser(

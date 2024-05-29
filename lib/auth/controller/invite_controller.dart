@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/text_consts/loading_message.dart';
-import 'package:nyoko/Utils/consts/text_consts/message_texts.dart';
+import 'package:nyoko/Utils/text_consts/loading_message.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/auth.dart';
 

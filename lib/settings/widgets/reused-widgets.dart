@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 
 class SettingsReusedWidgets {
   static Widget checkboxCommon({
@@ -75,7 +76,7 @@ class SettingsReusedWidgets {
       enableSuggestions: true,
       cursorColor: ColorConsts.kHeadingsAndLogosColor,
       textInputAction: TextInputAction.next,
-      style: kInputFieldTextStyle,
+      style: AppStyles.mediumBoldBody(),
       decoration: InputDecoration(
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
@@ -114,7 +115,7 @@ class SettingsReusedWidgets {
             color: borderColor ?? Colors.red,
           ),
         ),
-        hintStyle: kInputFieldTextStyle,
+        hintStyle: AppStyles.mediumBoldBody(),
       ),
     );
   }

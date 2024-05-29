@@ -14,7 +14,7 @@ import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/account_settings/screens/revenue.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:nyoko/settings/setting-controller.dart';
-import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class AccountScreen extends StatelessWidget {

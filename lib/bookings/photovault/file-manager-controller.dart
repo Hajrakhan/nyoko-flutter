@@ -1,9 +1,9 @@
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/backend/photovault.dart';
-import 'package:nyoko/providers/photovault.dart';
+import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 
-class FilerManagerController extends GetxController {
+class FileManagerController extends GetxController {
   //this is a provider for file uploads it will have Queue of jobs to be uploaded which will be uploaded in the background
   //A job is simmply diffrent for diffrent booking ids
   //A job will have a list of files to be uploaded
@@ -142,7 +142,8 @@ class FilerManagerController extends GetxController {
         List.from(job.pendingFiles); // Create a copy of the list
     try {
       // Loop through the files and upload them
-      PhotoVaultP photoVaultP = PhotoVaultP();
+      PhotovaultController photovaultController =
+          Get.put(PhotovaultController());
       for (XFile file in pendingFiles) {
         // Upload the file
         // Add the file to uploading files
@@ -162,7 +163,7 @@ class FilerManagerController extends GetxController {
         // removeFileUploading(bookingId, file);
         setUploadingStatus(bookingId, false);
 
-        photoVaultP.getFiles(bookingId);
+        photovaultController.getFiles(bookingId);
 
         // Send a notification for the upload progress
       }

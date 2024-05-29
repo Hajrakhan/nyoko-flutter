@@ -6,17 +6,14 @@ import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/photographer_controller.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
-import '../../providers/userP.dart';
 
 class HomeController extends GetxController {
   Rx<TextEditingController> searchController = TextEditingController().obs;
   Rx<int> pageSize = 8.obs;
   Rx<PagingController<int, SearchedUserModel>> pagingController =
       Rx(PagingController(firstPageKey: 0));
-  UserP userP = UserP();
   List<SearchedUserModel>? allSearchedUsers;
   RxList<BookmarkedUserModel> bookmarkedUsers = <BookmarkedUserModel>[].obs;
   RxBool isLoading = false.obs;

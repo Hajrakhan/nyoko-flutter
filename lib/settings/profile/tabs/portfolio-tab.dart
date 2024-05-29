@@ -1,18 +1,14 @@
-import 'dart:io';
 import 'dart:ui';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
-import 'package:nyoko/widgets/infowidget.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class PotfolioWidget extends StatelessWidget {
   const PotfolioWidget({super.key});

@@ -2,10 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
-import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PortfolioElement extends StatefulWidget {

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/backend/chat.dart';
-import 'package:nyoko/notifications/chat_model.dart';
+import 'package:nyoko/models/chat_model.dart';
 
 class ChatProvider with ChangeNotifier {
   ChatController chatController = ChatController();

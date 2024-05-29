@@ -3,12 +3,12 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/lazyloading/user.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/search/widgets/user-lazy-loading.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:nyoko/search/widgets/user_card.dart';
-import 'package:nyoko/widgets/search_bar.dart';
+import 'package:nyoko/search/widgets/search_bar.dart';
 
 class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});

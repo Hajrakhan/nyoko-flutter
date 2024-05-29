@@ -2,11 +2,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/models/portfolio.dart';
-import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
-import 'package:nyoko/settings/profile/profile-controller.dart';
+import 'package:nyoko/packages/widgets/packageslider.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
 import 'package:transparent_image/transparent_image.dart';
 
@@ -81,15 +81,10 @@ class ProfileShow extends StatelessWidget {
                 children: [
                   //if you are a photographer
                   ProfileController().isVerifiedPhotographer
-                      ? Text(
-                          'Packages'.toUpperCase(),
-                          style: const TextStyle(
-                            fontSize: 16,
+                      ? Text('Packages'.toUpperCase(),
+                          style: AppStyles.bodyBold(
                             color: ColorConsts.kBodyTextColor,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        )
+                          ))
                       : const SizedBox(),
                   const SizedBox(
                     height: 10,

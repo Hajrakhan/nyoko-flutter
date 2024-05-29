@@ -3,14 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/Utils/common_functions.dart';
+import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/photoshoot_detail_action_text.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
+import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/screens/photoshootDetail/widgets/map-view-screen.dart';
+import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
 
 class CommonWidgets {
   static PhotoshootController photoshootController = Get.find();
@@ -97,7 +96,7 @@ class CommonWidgets {
                     const SizedBox(height: 10),
                     Text(
                         '${monthNameShort(photoshootController.selectedBooking!.value.startDate.month)} ${photoshootController.selectedBooking!.value.startDate.day}',
-                        style: AppStyles.bodyBold(
+                        style: AppStyles.bodySemiBold(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   ],
                 ),
@@ -127,7 +126,7 @@ class CommonWidgets {
                                 .selectedBooking!.value.startDate.hour,
                             photoshootController
                                 .selectedBooking!.value.startDate.minute),
-                        style: AppStyles.bodyBold(
+                        style: AppStyles.bodySemiBold(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   ],
                 ),
@@ -152,7 +151,7 @@ class CommonWidgets {
                     const SizedBox(height: 10),
                     Text(
                         '${(photoshootController.selectedBooking!.value!.startDate.difference(photoshootController.selectedBooking!.value!.endDate).inHours * -1)} ${photoshootController.selectedBooking!.value!.startDate.difference(photoshootController.selectedBooking!.value!.endDate).inHours * -1 == 1 ? 'hour' : 'hours'}',
-                        style: AppStyles.bodyBold(
+                        style: AppStyles.bodySemiBold(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   ],
                 ),

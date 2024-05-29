@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/Utils/validators.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/reviews/reviews-controller.dart';
 import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/screens/photoshootDetail/widgets/reused-widgets.dart';
-import 'package:nyoko/screens/widgets/button.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
 
 class addReviewScreen extends StatelessWidget {
   addReviewScreen({super.key});
@@ -172,11 +173,8 @@ class addReviewScreen extends StatelessWidget {
               validator: Validators.reviewValidation,
               decoration: InputDecoration(
                 hintText: 'Write a review',
-                hintStyle: const TextStyle(
-                  fontFamily: kFontFamily,
-                  fontSize: 16,
+                hintStyle: AppStyles.bodySemiBold(
                   color: ColorConsts.kBodyTextColor,
-                  fontWeight: FontWeight.w600,
                 ),
                 fillColor: ColorConsts.kCardsColor,
                 filled: true,

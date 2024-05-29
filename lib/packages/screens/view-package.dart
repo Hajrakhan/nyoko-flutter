@@ -6,15 +6,10 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/styles/package_view_style.dart';
-import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/models/location.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
-import 'package:provider/provider.dart';
-
 import '../../Utils/consts/color_consts.dart';
 
 class ViewPackage extends StatelessWidget {
@@ -86,8 +81,7 @@ class ViewPackage extends StatelessWidget {
                                           .toString()
                                           .capitalize ??
                                       "",
-                                  style:
-                                      PackageViewStyles.packageHeadingStyle()),
+                                  style: AppStyles.headingSemiBold()),
                             ),
                             PopupMenuButton<String>(
                               //theme settings
@@ -178,7 +172,7 @@ class ViewPackage extends StatelessWidget {
                         ),
                         //heading for package details
                         Text('Package Details',
-                            style: PackageViewStyles.packageSubHeadingStyle()),
+                            style: AppStyles.mediumBoldBody()),
                         const SizedBox(
                           height: AlignmentConstants.spaceBetweenCards,
                         ),
@@ -186,12 +180,11 @@ class ViewPackage extends StatelessWidget {
                             packagesController
                                     .packages[index].bookingItem?.description ??
                                 "",
-                            style: PackageViewStyles.packageBodyStyle()),
+                            style: AppStyles.mediumBody()),
                         const SizedBox(
                           height: AlignmentConstants.spaceBetweenCards,
                         ),
-                        Text('Price',
-                            style: PackageViewStyles.packageSubHeadingStyle()),
+                        Text('Price', style: AppStyles.mediumBoldBody()),
                         const SizedBox(
                           height: AlignmentConstants.spaceBetweenCards,
                         ),
@@ -199,7 +192,7 @@ class ViewPackage extends StatelessWidget {
                             packagesController
                                     .packages[index].bookingItem?.price ??
                                 "",
-                            style: PackageViewStyles.packageBodyStyle()),
+                            style: AppStyles.mediumBody()),
                         const SizedBox(
                           height: AlignmentConstants.spaceBetweenCards,
                         ),
@@ -212,8 +205,7 @@ class ViewPackage extends StatelessWidget {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text('Location',
-                                        style: PackageViewStyles
-                                            .packageSubHeadingStyle()),
+                                        style: AppStyles.mediumBoldBody()),
                                     //add location button
                                     InkWell(
                                       onTap: () {

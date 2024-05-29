@@ -1,22 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/providers/userP.dart';
-import 'package:nyoko/auth/message.dart';
-import 'package:nyoko/screens/bookings/map.dart';
-import 'package:nyoko/screens/bookings/widgets/timerangepick.dart';
-import 'package:nyoko/settings/profile/profile-controller.dart';
-import 'package:nyoko/widgets/infowidget.dart';
-import 'package:provider/provider.dart';
-import 'package:shimmer/shimmer.dart';
+import 'package:nyoko/bookings/create-booking/widgets/map.dart';
+import 'package:nyoko/bookings/create-booking/widgets/timerangepick.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -347,7 +339,7 @@ class CreateBookingScreen extends StatelessWidget {
                   Obx(() => photoshootController.currency.value != ""
                       ? Text(
                           '${photoshootController.currency.value} ${(photoshootController.startDateTime.value.difference(photoshootController.endDateTime.value).inHours * double.parse(photoshootController.selectedPkg?.priceindigits ?? '0.0')).abs().round()}',
-                          style: AppStyles.bodyBold())
+                          style: AppStyles.bodySemiBold())
                       : SizedBox())
                 ],
               ),

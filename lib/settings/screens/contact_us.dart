@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
-import 'package:nyoko/Utils/consts/text_consts/text_field_hints.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/settings/setting-controller.dart';
-import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:nyoko/widgets/infowidget.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
-import '../../Utils/validators.dart';
+import '../../Utils/functions/validators.dart';
 
 class ContactUs extends StatelessWidget {
   Function()? onPressed;

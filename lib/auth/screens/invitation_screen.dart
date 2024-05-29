@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/auth/controller/invite_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/screens/widgets/button.dart';
-import 'package:nyoko/widgets/infowidget.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class SignupInvitationScreen extends StatelessWidget {
   SignupInvitationScreen({super.key});

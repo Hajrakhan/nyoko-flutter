@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 
 Widget storageConected(BuildContext context, String storageName, String email) {
   return Container(

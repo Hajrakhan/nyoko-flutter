@@ -1,13 +1,13 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
+import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/bookings/reviews/reviews-controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
-import 'package:nyoko/screens/reviews/review.dart';
+import 'package:nyoko/settings/profile/widgets/review.dart';
 import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
 
 class ReviewSectionWidget extends StatelessWidget {
@@ -99,16 +99,9 @@ class ReviewSectionWidget extends StatelessWidget {
                                       width: 1,
                                     ),
                                   ),
-                                  child: const Center(
-                                    child: Text(
-                                      'Show all reviews',
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        color: ColorConsts.kTextColor,
-                                        fontFamily: kFontFamily,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
+                                  child: Center(
+                                    child: Text('Show all reviews',
+                                        style: AppStyles.bodyBold()),
                                   ),
                                 ),
                               ),
@@ -118,16 +111,11 @@ class ReviewSectionWidget extends StatelessWidget {
                                 photographerProfile!.reviews![i], true);
                           }
                         })
-                    : const Center(
-                        child: Text(
-                          "You don't have any reviews at the moment",
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: ColorConsts.kBodyTextColor,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
+                    : Center(
+                        child: Text("You don't have any reviews at the moment",
+                            style: AppStyles.captionLightBold(
+                              color: ColorConsts.kBodyTextColor,
+                            )),
                       ),
                 photographerProfile!.reviewsAsUser!.isNotEmpty
                     ? ListView.builder(
@@ -171,16 +159,9 @@ class ReviewSectionWidget extends StatelessWidget {
                                       width: 1,
                                     ),
                                   ),
-                                  child: const Center(
-                                    child: Text(
-                                      'Show all reviews',
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        color: ColorConsts.kTextColor,
-                                        fontFamily: kFontFamily,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
+                                  child: Center(
+                                    child: Text('Show all reviews',
+                                        style: AppStyles.bodyBold()),
                                   ),
                                 ),
                               ),
@@ -190,16 +171,10 @@ class ReviewSectionWidget extends StatelessWidget {
                                 photographerProfile!.reviewsAsUser![i], false);
                           }
                         })
-                    : const Center(
-                        child: Text(
-                          "You don't have any reviews at the moment",
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: ColorConsts.kBodyTextColor,
-                            fontFamily: kFontFamily,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
+                    : Center(
+                        child: Text("You don't have any reviews at the moment",
+                            style: AppStyles.captionLightBold(
+                                color: ColorConsts.kBodyTextColor)),
                       )
               ]),
         ),
@@ -211,15 +186,10 @@ class ReviewSectionWidget extends StatelessWidget {
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        child: Text(
-          'Reviews'.toUpperCase(),
-          style: const TextStyle(
-            fontSize: 16,
-            color: ColorConsts.kBodyTextColor,
-            fontFamily: kFontFamily,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        child: Text('Reviews'.toUpperCase(),
+            style: AppStyles.bodyBold(
+              color: ColorConsts.kBodyTextColor,
+            )),
       ),
     );
   }

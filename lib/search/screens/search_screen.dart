@@ -4,16 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/Utils/lazyloading/user.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/search/widgets/user-lazy-loading.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:nyoko/search/widgets/user_card.dart';
-import 'package:nyoko/screens/chat/widgets/reusedWidgets.dart';
-import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:nyoko/widgets/search_bar.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/search/widgets/search_bar.dart';
 
 class SearchedScreen extends StatefulWidget {
   SearchedScreen({super.key, this.search});
@@ -95,7 +93,7 @@ class _BeerSliverListState extends State<SearchedScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('No Photographers found in ${widget.search}',
-                            style: AppStyles.bodyBold()),
+                            style: AppStyles.bodySemiBold()),
                         Text(AppString.otherPhotographers,
                             style: AppStyles.body(letterSpacing: 1)),
                         const SizedBox(

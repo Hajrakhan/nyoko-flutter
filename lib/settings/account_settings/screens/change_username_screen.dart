@@ -4,19 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/text_consts/text_field_hints.dart';
-import 'package:nyoko/Utils/validators.dart';
+import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/account_settings/payment/widgets/inputfeild.dart';
-import 'package:nyoko/settings/profile/profile-controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
-import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:nyoko/widgets/infowidget.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:provider/provider.dart';
 
 class ChangeUsernameScreen extends StatelessWidget {

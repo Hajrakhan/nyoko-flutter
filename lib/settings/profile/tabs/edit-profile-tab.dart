@@ -6,20 +6,18 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/text_consts/text_field_hints.dart';
-import 'package:nyoko/Utils/validators.dart';
+import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/settings/profile/profile-controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/cover_image.dart';
-import 'package:nyoko/settings/profile/widgets/heading.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/profilepic.dart';
-import 'package:nyoko/widgets/infowidget.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
@@ -57,7 +55,16 @@ class EditProfile extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  headingProfile(title: 'Profile Photo*', fontSize: 20),
+                  const Text(
+                    'Profile Photo*',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontFamily: kFontFamily,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1,
+                    ),
+                  ),
                   TextButton(
                     onPressed: () async {
                       // bool? temp = await checkForPermissions(context);
@@ -67,7 +74,7 @@ class EditProfile extends StatelessWidget {
                           .then((value) {
                         if (value != null) {
                           EasyLoading.show(status: 'Uploading');
-                          Provider.of<ProfileP>(context, listen: false)
+                          profileController
                               .uploadProfileImage(value.path)
                               .then((value) => {
                                     if (value == 200) {EasyLoading.dismiss()}
@@ -98,7 +105,16 @@ class EditProfile extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  headingProfile(title: 'Cover Photo*', fontSize: 20),
+                  const Text(
+                    'Cover Photo*',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontFamily: kFontFamily,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1,
+                    ),
+                  ),
                   TextButton(
                     onPressed: () async {
                       bool? temp = await checkForPermissions(context);
@@ -108,7 +124,7 @@ class EditProfile extends StatelessWidget {
                             .then((value) {
                           if (value != null) {
                             EasyLoading.show(status: 'Uploading');
-                            Provider.of<ProfileP>(context, listen: false)
+                            profileController
                                 .uploadCoverPhoto(value.path)
                                 .then((value) => {
                                       if (value == 200) {EasyLoading.dismiss()}

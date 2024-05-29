@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 

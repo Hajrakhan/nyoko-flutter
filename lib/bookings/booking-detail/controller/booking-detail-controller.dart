@@ -5,7 +5,7 @@ import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/settings/profile/profile-controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class BookingDetailController extends GetxController {
   //Rating

@@ -1,71 +1,45 @@
-import 'dart:ffi';
 import 'dart:io';
 import 'dart:ui';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
-import 'package:nyoko/screens/photovault/widgets/imageShow.dart';
-import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
-import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:nyoko/widgets/infowidget.dart';
+import 'package:nyoko/bookings/photovault/imageShow.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
-class UploadManagerScreen extends StatefulWidget {
+class UploadManagerScreen extends StatelessWidget {
   final int bookingId;
   final String folderName;
   final String bookingStatus;
-  const UploadManagerScreen(
+  UploadManagerScreen(
       {super.key,
       required this.bookingId,
       required this.folderName,
       required this.bookingStatus});
 
-  @override
-  State<UploadManagerScreen> createState() => _UploadManagerScreenState();
-}
-
-class _UploadManagerScreenState extends State<UploadManagerScreen>
-    with SingleTickerProviderStateMixin {
   bool? blur = false;
   PhotovaultController photovaultController = Get.find();
-  FilerManagerController filerManagerController =
-      Get.put(FilerManagerController());
-  @override
-  void initState() {
-    filerManagerController.reset();
-    super.initState();
-
-    if (filerManagerController.jobs.isNotEmpty) {
-      var jobs = filerManagerController.jobs;
-
-      if (jobs.isNotEmpty) {
-        Iterable<Job> job = jobs.where(
-          (element) => element.bookingId == widget.bookingId,
-        );
-        if (job.isNotEmpty) {
-          job.first.uploadedFiles = [];
-        }
-      }
-    }
-  }
+  FileManagerController filerManagerController =
+      Get.put(FileManagerController());
 
   @override
   Widget build(BuildContext context) {
+    filerManagerController.reset();
+    photovaultController.setVariables(bookingId);
     return Scaffold(
         appBar: AppBar(
-          title: Text(widget.bookingStatus != 'Confirmed'
-              ? 'Edit Photos'
-              : 'Upload Photos'),
+          title: Text(
+              bookingStatus != 'Confirmed' ? 'Edit Photos' : 'Upload Photos'),
           centerTitle: false,
           leading: backButton(context),
         ),
@@ -80,46 +54,6 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
   }
 
   Widget dummy() {
-    Job? job = filerManagerController.jobs.isNotEmpty
-        ? filerManagerController.jobs
-            .firstWhereOrNull((a) => a.bookingId == widget.bookingId)
-        : null;
-
-    if (job != null) {
-      // Combine pending, uploaded, and snapshot files into a single list
-
-      if (job.uploading == true && job.uloadingFile != null) {
-        filerManagerController.allFiles.add({
-          "isFile": true,
-          "url": job.uloadingFile!.path,
-        });
-      }
-      filerManagerController.allFiles.addAll(job.pendingFiles.map((file) => {
-            "isFile": true,
-            "url": file.path,
-          }));
-
-      filerManagerController.pendingPhotos.value =
-          filerManagerController.jobs.isNotEmpty
-              ? (job != null ? job.pendingFiles.length : 0)
-              : 0;
-    }
-    photovaultController.dropboxFile.forEach((element) {
-      filerManagerController.allFiles.add({
-        "id": element.id,
-        "isFile": false,
-        "url": element.file,
-      });
-    });
-    filerManagerController.totalPhotos.value =
-        filerManagerController.allFiles.length;
-    filerManagerController.uploaded.value =
-        (filerManagerController.totalPhotos -
-                    filerManagerController.pendingPhotos.value) <
-                0
-            ? 0
-            : filerManagerController.totalPhotos.value -
-                filerManagerController.pendingPhotos.value;
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -135,8 +69,10 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                   ),
                 )
               : const SizedBox.shrink(),
-          Text(
-              '${filerManagerController.totalPhotos.value} Images total,${filerManagerController.pendingPhotos} uploading, ${filerManagerController.uploaded.value} uploaded'),
+          Obx(
+            () => Text(
+                '${filerManagerController.totalPhotos.value} Images total,${filerManagerController.pendingPhotos} uploading, ${filerManagerController.uploaded.value} uploaded'),
+          ),
           const SizedBox(
             height: 30,
           ),
@@ -154,7 +90,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
             ),
             itemBuilder: (context, index) {
               if (index == 0) {
-                return uploadPhotosButton();
+                return uploadPhotosButton(context);
               }
               return GestureDetector(
                 onTap: () {
@@ -168,9 +104,9 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
                         true
                     ? fileShowWidget(
                         url: filerManagerController.allFiles[index - 1]['url'],
-                      )
+                        context: context)
                     : ImageShowElement(
-                        bookingStatus: widget.bookingStatus,
+                        bookingStatus: bookingStatus,
                         deliverableId: photovaultController.folderName!.id,
                         url: filerManagerController.allFiles[index - 1]["url"]!,
                         thumbnail: '',
@@ -185,37 +121,9 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
     );
   }
 
-  Widget uploadPhotosButton() {
+  Widget uploadPhotosButton(context) {
     return GestureDetector(
-      onTap: () async {
-        EasyLoading.show(status: 'Adding Files to Upload');
-        bool? temp = await checkForPermissions(context);
-        if (temp == true) {
-          ImagePicker()
-              .pickMultiImage(imageQuality: 100)
-              .then((value) async => {
-                    //check if there is a job with the booking id
-                    if (filerManagerController.jobs.any(
-                        (element) => element.bookingId == widget.bookingId))
-                      {
-                        //add the files to the job
-                        filerManagerController.addFilesToJob(
-                            widget.bookingId, value),
-                      }
-                    else
-                      {
-                        //create a new job
-                        filerManagerController.createJob(widget.bookingId),
-                        //add the files to the job
-                        filerManagerController.addFilesToJob(
-                            widget.bookingId, value)
-                      },
-
-                    await filerManagerController.uploadFiles(widget.bookingId),
-                  });
-        }
-        EasyLoading.dismiss();
-      },
+      onTap: () => photovaultController.uploadImages(context, bookingId),
       child: SizedBox(
         width: double.infinity,
         child: DottedBorder(
@@ -253,9 +161,7 @@ class _UploadManagerScreenState extends State<UploadManagerScreen>
     );
   }
 
-  Widget fileShowWidget({
-    String? url,
-  }) {
+  Widget fileShowWidget({String? url, context}) {
     String filename = url!.split('/').last;
 
     if (filename.contains('?')) {

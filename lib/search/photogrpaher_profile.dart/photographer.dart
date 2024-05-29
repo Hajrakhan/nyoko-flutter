@@ -5,19 +5,22 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/validators.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
+import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer_controller.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/widgets/shimmer.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/bookings/create-booking/create-booking-screen.dart';
-import 'package:nyoko/screens/bookings/widgets/packageslider.dart';
-import 'package:nyoko/screens/bookings/widgets/picturecarasul.dart';
+import 'package:nyoko/packages/widgets/packageslider.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/widgets/picturecarasul.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
@@ -258,7 +261,7 @@ class PhotographerProfile extends StatelessWidget {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      Provider.of<ProfileP>(context).isPhotographer()
+                      ProfileController().isVerifiedPhotographer
                           ? '${profile.totalRatingAsUser} (${profile.totalReviewsAsUser})'
                           : '${profile.totalRating} (${profile.totalReviews})',
                       style: const TextStyle(
@@ -365,6 +368,13 @@ class PhotographerProfile extends StatelessWidget {
                                         value.chat!.photographerId!.profilePhoto
                                   })
                             })
+                    // PersistentNavBarNavigator.pushNewScreen(context,
+                    //     screen: MessagingScreen(
+                    //       chatId: id,
+                    //       name:
+                    //           ' ${searchedModelData!.photographer!.firstName} ${searchedModelData!.photographer!.lastName}',
+                    //       avatar: searchedModelData!.photographer!.profilePhoto,
+                    //     ))
                   },
                   child: RichText(
                     text: const TextSpan(

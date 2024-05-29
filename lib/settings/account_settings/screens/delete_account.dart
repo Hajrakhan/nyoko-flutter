@@ -2,17 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
-import 'package:nyoko/Utils/validators.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/settings/account_settings/payment/widgets/inputfeild.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:nyoko/widgets/infowidget.dart';
-import 'package:provider/provider.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 // Your imports remain the same...
 
@@ -36,22 +35,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
   String deleteText =
       "When you delete your Nyoko account, you won't be able to retrieve it in the future. Your profile will be permanently deleted.";
   final TextEditingController _passController = TextEditingController();
-  TextStyle style1 = const TextStyle(
-      fontSize: 16,
-      fontWeight: FontWeight.w700,
-      color: ColorConsts.kTextColor,
-      fontFamily: kFontFamily);
-  TextStyle style2 = const TextStyle(
-      fontSize: 12,
-      fontWeight: FontWeight.w400,
-      color: ColorConsts.kTextColor,
-      fontFamily: kFontFamily);
-  TextStyle style3 = const TextStyle(
-    fontSize: 12,
-    color: ColorConsts.kBodyTextColor,
-    fontFamily: kFontFamily,
-    overflow: TextOverflow.ellipsis,
-  );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -118,10 +102,11 @@ class _DeleteAccountState extends State<DeleteAccount> {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Deactivate account', style: style1),
+                                Text('Deactivate account',
+                                    style: AppStyles.bodyBold()),
                                 Text(
                                   'Deactivating account is temporary.',
-                                  style: style2,
+                                  style: AppStyles.captionLightBold(),
                                 ),
                                 SizedBox(
                                   width:
@@ -129,7 +114,8 @@ class _DeleteAccountState extends State<DeleteAccount> {
                                   child: Text(deactivateText,
                                       maxLines: 8,
                                       overflow: TextOverflow.ellipsis,
-                                      style: style3),
+                                      style: AppStyles.caption(
+                                          color: ColorConsts.kBodyTextColor)),
                                 ),
                               ],
                             ),
@@ -175,10 +161,11 @@ class _DeleteAccountState extends State<DeleteAccount> {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Delete account', style: style1),
+                                Text('Delete account',
+                                    style: AppStyles.bodyBold()),
                                 Text(
                                   'Deleting account is permanent.',
-                                  style: style2,
+                                  style: AppStyles.captionLightBold(),
                                 ),
                                 Container(
                                   width:
@@ -186,7 +173,8 @@ class _DeleteAccountState extends State<DeleteAccount> {
                                   child: Text(deleteText,
                                       maxLines: 8,
                                       overflow: TextOverflow.ellipsis,
-                                      style: style3),
+                                      style: AppStyles.caption(
+                                          color: ColorConsts.kBodyTextColor)),
                                 ),
                               ],
                             ),
@@ -310,7 +298,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                         _selectedValue == 1
                             ? 'Are you sure you want to deactivate this account?'
                             : 'Are you sure you want to delete this account?',
-                        style: style1,
+                        style: AppStyles.bodyBold(),
                       )),
                   Text(
                     '${_selectedValue == 1 ? deactivateText : deleteText} Please enter your password below to perform this action.',

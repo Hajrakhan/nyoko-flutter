@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
-import 'package:nyoko/Utils/common_functions.dart';
+import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/tab_bar_properties.dart';
-import 'package:nyoko/Utils/styles/dashboard_styles.dart';
+import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
@@ -231,7 +230,7 @@ class PhotoshootScreen extends StatelessWidget {
               style: AppStyles.captionSemiBold(
                   color: ColorConsts.kHeadingsAndLogosColor),
             ),
-            Text(title, style: DashboardStyles.pendingRequestsStyle()),
+            Text(title, style: AppStyles.captionSemiBold()),
           ],
         ),
       );

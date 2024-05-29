@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/screens/widgets/button.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 
 class SuccessMessageScreen extends StatelessWidget {
   final ScreenArguments args;

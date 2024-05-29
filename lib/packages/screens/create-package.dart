@@ -3,28 +3,23 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
-import 'package:nyoko/Utils/validators.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/models/location.dart';
-import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/providers/packagesp.dart';
-import 'package:nyoko/screens/widgets/button.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/packages/widgets/cover.dart';
 import 'package:nyoko/packages/widgets/priceFeild.dart';
-import 'package:nyoko/settings/profile/profile-controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
-import 'package:nyoko/widgets/infowidget.dart';
-import 'package:provider/provider.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:shimmer/shimmer.dart';
 
 class CreatePkgWidget extends StatelessWidget {

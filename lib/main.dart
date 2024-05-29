@@ -7,29 +7,19 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
 import 'package:nyoko/auth/screens/forget_password_screen.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/search/screens/search_screen.dart';
-import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
-import 'package:nyoko/providers/bookings.dart';
 import 'package:nyoko/providers/chatp.dart';
-import 'package:nyoko/providers/leaderboard.dart';
-import 'package:nyoko/providers/notification_p.dart';
-import 'package:nyoko/providers/packagesp.dart';
-import 'package:nyoko/providers/photographer.dart';
-import 'package:nyoko/providers/photovault.dart';
-import 'package:nyoko/providers/portfolio_p.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/providers/search.dart';
-import 'package:nyoko/providers/upload.dart';
-import 'package:nyoko/providers/userP.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
@@ -42,33 +32,31 @@ import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/auth/screens/signup_screen.dart';
-import 'package:nyoko/screens/becomeaph/becomePhotographer.dart';
-import 'package:nyoko/screens/becomeaph/onboarding.dart';
-import 'package:nyoko/bookings/create-booking/create-booking-screen.dart';
-import 'package:nyoko/screens/calander/calander.dart';
-import 'package:nyoko/screens/chat/messaging.dart';
-import 'package:nyoko/screens/checklist.dart';
+import 'package:nyoko/becomeaph/becomePhotographer.dart';
+import 'package:nyoko/becomeaph/onboarding.dart';
+import 'package:nyoko/bookings/calender/calander.dart';
+import 'package:nyoko/notifications/messages/messaging.dart';
+import 'package:nyoko/dashboard/screens/checklist.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/settings/screens/contact_us.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
-import 'package:nyoko/screens/leaderboard/leaderboard.dart';
+import 'package:nyoko/dashboard/screens/leaderboard.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/screens/view-package.dart';
-import 'package:nyoko/screens/photoshootDetail/shootDetail.dart';
 import 'package:nyoko/bookings/photovault/upload.dart';
-import 'package:nyoko/screens/photovault/viewPhotos.dart';
-import 'package:nyoko/screens/photovault/viewPicture.dart';
+import 'package:nyoko/bookings/photovault/viewPhotos.dart';
+import 'package:nyoko/bookings/photovault/viewPicture.dart';
 import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/settings/screens/account-screen.dart';
 import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
-import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
-import 'package:nyoko/widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
@@ -381,20 +369,24 @@ class _MyAppState extends State<MyApp> {
                       url: ModalRoute.of(context)!.settings.arguments as String,
                     )),
 
-            // GoRoute(
-            //     path: AppRoutes.photoshootDetailScreen,
-            //     builder: (context, __) {
-            //       return ShootDetailScreen(
-            //         bookingId: int.parse(__.pathParameters['id']!),
-            //         onPressed: __.extra == null
-            //             ? () {
-            //                 GoRouter.of(context).push('/bottombarnew/${0}');
-            //               }
-            //             : () {
-            //                 context.pop();
-            //               },
-            //       );
-            //     }),
+            GoRoute(
+                path: AppRoutes.photoshootDetailScreen,
+                builder: (context, __) {
+                  return ViewBookingDetailScreen(
+                    bookingId: int.parse(__.pathParameters['id']!),
+                    onPressed: __.extra == null
+                        ? () {
+                            BottombarController bottomBarController =
+                                Get.put(BottombarController());
+                            bottomBarController.onreset();
+                            PersistentNavBarNavigator.pushNewScreen(context,
+                                screen: BottomBarNew());
+                          }
+                        : () {
+                            context.pop();
+                          },
+                  );
+                }),
             GoRoute(
                 path: AppRoutes.becomePhotographerScreen,
                 builder: (_, __) => BecomePhotographerScreen(
@@ -461,7 +453,7 @@ class _MyAppState extends State<MyApp> {
       ..userInteractions = false
       ..progressWidth = 20.0
       ..indicatorColor = Colors.white
-      ..errorWidget = const Icon(
+      ..infoWidget = const Icon(
         Icons.close_rounded,
         color: Colors.red,
         size: 100.0,
@@ -469,19 +461,8 @@ class _MyAppState extends State<MyApp> {
       ..dismissOnTap = false;
     return MultiProvider(
       providers: [
-        // ChangeNotifierProvider(create: (_) => Authentication()),
         ChangeNotifierProvider(create: (_) => ProfileP()),
-        ChangeNotifierProvider(create: (_) => Portfolio_P()),
-        ChangeNotifierProvider(create: (_) => BookingP()),
         ChangeNotifierProvider(create: (_) => ChatProvider()),
-        ChangeNotifierProvider(create: (_) => SearchP()),
-        ChangeNotifierProvider(create: (_) => PhotographerProfilrProvider()),
-        ChangeNotifierProvider(create: (_) => PackageProvider()),
-        ChangeNotifierProvider(create: (_) => UserP()),
-        ChangeNotifierProvider(create: (_) => PhotoVaultP()),
-        ChangeNotifierProvider(create: (_) => NotificationProvider()),
-        ChangeNotifierProvider(create: (_) => LeaderboardProvider()),
-        ChangeNotifierProvider(create: (_) => FileUploadProvider()),
       ],
       child: GetMaterialApp.router(
         debugShowCheckedModeBanner: false,

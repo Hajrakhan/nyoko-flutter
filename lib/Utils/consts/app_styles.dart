@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
+
+const String kFontFamily = 'Lato';
 
 class AppStyles {
-  static String fontFamily = 'Lato';
-
-  static TextStyle H1Bold() => TextStyle(
+  static TextStyle H1Bold() => const TextStyle(
         fontSize: 50,
-        fontFamily: fontFamily,
+        fontFamily: kFontFamily,
         fontWeight: FontWeight.w700,
-        color: const Color.fromRGBO(238, 238, 238, 1),
+        color: Color.fromRGBO(238, 238, 238, 1),
       );
   static TextStyle headingSemiBold(
           {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
@@ -48,8 +47,13 @@ class AppStyles {
           fontWeight: FontWeight.w400,
           fontFamily: kFontFamily,
           letterSpacing: letterSpacing);
-
   static TextStyle bodyBold({Color color = ColorConsts.kTextColor}) =>
+      TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+          color: color,
+          fontFamily: kFontFamily);
+  static TextStyle bodySemiBold({Color color = ColorConsts.kTextColor}) =>
       TextStyle(
         color: color,
         fontSize: 16,
@@ -77,14 +81,14 @@ class AppStyles {
           fontSize: 14,
           color: color,
           fontWeight: FontWeight.w600,
-          fontFamily: fontFamily,
+          fontFamily: kFontFamily,
           letterSpacing: letterspacing);
 
   static TextStyle smallBody(Color color) => TextStyle(
         fontSize: 14,
         color: color,
         fontWeight: FontWeight.w400,
-        fontFamily: fontFamily,
+        fontFamily: kFontFamily,
       );
 
   static TextStyle smallBodySemiBoldUnderlined(
@@ -119,6 +123,14 @@ class AppStyles {
         color: color,
         fontSize: 12,
       );
+  static TextStyle captionLightBold({
+    Color color = ColorConsts.kTextColor,
+  }) =>
+      TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w400,
+          color: color,
+          fontFamily: kFontFamily);
 
   static TextStyle buttonLarge(Color color) => TextStyle(
         fontSize: 15,

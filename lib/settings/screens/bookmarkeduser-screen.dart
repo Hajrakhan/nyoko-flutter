@@ -4,7 +4,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/widgets/user_card.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
-import 'package:nyoko/widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:shimmer/shimmer.dart';
 
 class BookMarkedUserScreen extends StatelessWidget {

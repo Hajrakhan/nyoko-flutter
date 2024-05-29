@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/models/transection.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/account_settings/payment/widgets/income/withdrawcard.dart';
-import 'package:nyoko/settings/profile/profile-controller.dart';
-import 'package:nyoko/widgets/backbutton_icon.dart';
-import 'package:provider/provider.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:shimmer/shimmer.dart';
 
 class RevenueScreen extends StatelessWidget {

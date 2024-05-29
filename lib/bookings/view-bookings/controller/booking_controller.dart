@@ -7,7 +7,8 @@ import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen.dart';
-import 'package:nyoko/settings/profile/profile-controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class PhotoshootController extends GetxController {
@@ -185,8 +186,10 @@ class PhotoshootController extends GetxController {
                         'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
                     button: 'Go To Photoshoots',
                     onPressed: () {
+                      BottombarController bottombarController = Get.find();
+                      bottombarController.onUpdated(1);
                       PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: PhotoshootScreen());
+                          withNavBar: false, screen: BottomBarNew());
                     })));
 
         // ignore: use_build_context_synchronously
@@ -197,8 +200,12 @@ class PhotoshootController extends GetxController {
   }
 
   Future<void> getBookingByIdBe(id) async {
+    EasyLoading.show(status: 'Loading');
+
     isLoading.value = true;
-    await Bookings().getBookingById(id).then(
-        (value) => {selectedBooking!.value = value!, isLoading.value = false});
+    BookingModel? bookingModel = await Bookings().getBookingById(id);
+    selectedBooking = bookingModel!.obs;
+    isLoading.value = false;
+    EasyLoading.dismiss();
   }
 }

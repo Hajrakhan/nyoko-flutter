@@ -1,16 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
-import 'package:get/get_rx/get_rx.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/locations.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/providers/packagesp.dart';
-import 'package:provider/provider.dart';
 
 class PackagesController extends GetxController {
   RxList<PackageModel> packages = <PackageModel>[].obs;

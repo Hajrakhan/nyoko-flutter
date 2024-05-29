@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 
 class ReusedWidgets {
   static Widget headingWidget(String title) =>
@@ -28,11 +28,16 @@ class ReusedWidgets {
         margin: const EdgeInsets.symmetric(
           vertical: AlignmentConstants.spaceBetweenCards,
         ),
-        // ignore: prefer_const_constructors
-        child: Text(
-          title,
-          style: kTitleTextStyle,
-        ),
+        child: Text(title,
+            style: const TextStyle(
+              fontFamily: kFontFamily,
+              fontSize: 24,
+              fontWeight: FontWeight.w700,
+              //capitalize all letters
+
+              letterSpacing: 2,
+              color: ColorConsts.kHeadingsAndLogosColor,
+            )),
       ),
     );
   }
@@ -67,7 +72,7 @@ class ReusedWidgets {
       //call the function when out of focus
 
       textInputAction: TextInputAction.next,
-      style: AppStyles.bodyBold(color: ColorConsts.kHeadingsAndLogosColor),
+      style: AppStyles.bodySemiBold(color: ColorConsts.kHeadingsAndLogosColor),
       readOnly: readOnly ?? false,
       decoration: InputDecoration(
         contentPadding:

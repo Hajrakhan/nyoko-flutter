@@ -2,30 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/styles/consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
-import 'package:nyoko/bookings/reviews/reviews-controller.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/providers/photovault.dart';
-import 'package:nyoko/providers/upload.dart';
-import 'package:nyoko/screens/photoshootDetail/widgets/reused-widgets.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/photovault/upload.dart';
-import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
-import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
-import 'package:provider/provider.dart';
 
 Widget deliverPhotos(bookingId, context) {
-  PhotoshootController photoshootController = Get.find();
+  FileManagerController filerManagerController = Get.find();
   PhotovaultController photovaultController = Get.find();
   BookingDetailController bookingDetailController = Get.find();
 
-  var jobs = Provider.of<FileUploadProvider>(context, listen: false).jobs;
+  var jobs = filerManagerController.jobs;
   bool isUploading = false;
   if (jobs.isNotEmpty) {
     Job? job = jobs.firstWhereOrNull((a) => a.bookingId == bookingId);
@@ -46,7 +39,7 @@ Widget deliverPhotos(bookingId, context) {
             ? () {}
             : () {
                 EasyLoading.show(status: 'Please wait...');
-                Provider.of<PhotoVaultP>(context, listen: false)
+                photovaultController
                     .getDownloadLink(bookingId)
                     .then((value) => {
                           bookingDetailController
@@ -80,14 +73,7 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
   return photovaultController.isLoading.value == true
       ? uploadButtonShimmer(context)
       : photovaultController.deliverables.isEmpty
-          ? const Text(
-              'No deliverables found',
-              style: TextStyle(
-                fontFamily: kFontFamily,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            )
+          ? Text('No deliverables found', style: AppStyles.bodySemiBold())
           : FutureBuilder(
               future: photovaultController.getFiles(bookingId),
               builder: (context, snapshot) {

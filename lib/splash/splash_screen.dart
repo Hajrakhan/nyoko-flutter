@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
-import 'package:nyoko/providers/chatp.dart';
-import 'package:nyoko/providers/notification_p.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/widgets/bottombarnew.dart';
-import 'package:provider/provider.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -20,6 +17,9 @@ class _SplashScreenState extends State<SplashScreen> {
   AuthController controller = Get.put(AuthController());
   NotificationController notificationController =
       Get.put(NotificationController());
+
+  BottombarController bottombarController = Get.put(BottombarController());
+
   @override
   void initState() {
     _checkLoginStatus();
@@ -31,8 +31,7 @@ class _SplashScreenState extends State<SplashScreen> {
     if (isloggedIn == true) {
       // Provider.of<ChatProvider>(context, listen: false).getChats();
       notificationController.fetchAllNotifications();
-      Provider.of<NotificationProvider>(context, listen: false)
-          .getNotifications();
+      notificationController.getNotifications();
       return 1;
     } else {
       return 0;
@@ -46,6 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
         builder: (context, AsyncSnapshot<int> snapshot) {
           if (snapshot.hasData) {
             if (snapshot.data == 1) {
+              // bottombarController.onUpdated(0);
               return BottomBarNew(
                 selectedIndex: 0,
               );

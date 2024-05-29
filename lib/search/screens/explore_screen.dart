@@ -5,8 +5,8 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/text_consts/app_strings.dart';
-import 'package:nyoko/Utils/consts/text_consts/loading_message.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/search/controller/explore_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -134,7 +134,7 @@ class ExploreScreen extends StatelessWidget {
                             children: [
                               Text(
                                   '${suggestion.firstName} ${suggestion.lastName}',
-                                  style: AppStyles.bodyBold(
+                                  style: AppStyles.bodySemiBold(
                                     color: ColorConsts.kHeadingsAndLogosColor,
                                   )),
                               Text(suggestion.username ?? '',

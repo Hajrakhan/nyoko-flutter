@@ -2,8 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/currency.dart';
+import 'package:nyoko/models/dashboard-data.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
@@ -158,6 +159,17 @@ class Profile {
         'message': response.body.toString()
       };
     } catch (e, s) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<DashbaordData?> getDashboardData() async {
+    try {
+      final response =
+          await ApiWrapper.get('/user/dashboard', isauthenticated: true);
+      DashbaordData dashbaordData = dashbaordDataFromJson(response.body);
+      return dashbaordData;
+    } catch (e) {
       throw Exception(e);
     }
   }
