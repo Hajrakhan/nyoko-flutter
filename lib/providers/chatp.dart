@@ -28,7 +28,6 @@ class ChatProvider with ChangeNotifier {
     // If message ID is not present, add it to the beginning of the list
     if (!isMessagePresent) {
       _messages.insert(0, message);
-      notifyListeners();
     }
   }
 

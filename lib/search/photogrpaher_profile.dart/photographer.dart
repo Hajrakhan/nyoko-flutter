@@ -354,27 +354,29 @@ class PhotographerProfile extends StatelessWidget {
                 const SizedBox(height: 20),
                 InkWell(
                   onTap: () => {
-                    EasyLoading.showToast('Creating Chat...'),
+                    // EasyLoading.showToast('Creating Chat...'),
                     Provider.of<ChatProvider>(context, listen: false)
                         .createChat(id, 0)
                         .then((value) => {
                               EasyLoading.dismiss(),
-                              GoRouter.of(context).push(
-                                  '/Messages-screen/${id}/${value.chat!.id}',
-                                  extra: {
-                                    "name":
-                                        ' ${value.chat!.photographerId!.firstName} ${value.chat!.photographerId!.lastName}',
-                                    "avatar":
-                                        value.chat!.photographerId!.profilePhoto
-                                  })
-                            })
-                    // PersistentNavBarNavigator.pushNewScreen(context,
-                    //     screen: MessagingScreen(
-                    //       chatId: id,
-                    //       name:
-                    //           ' ${searchedModelData!.photographer!.firstName} ${searchedModelData!.photographer!.lastName}',
-                    //       avatar: searchedModelData!.photographer!.profilePhoto,
-                    //     ))
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  withNavBar: false,
+                                  screen: MessagingScreen(
+                                    chatId: value.chat!.id,
+                                    name:
+                                        ' ${searchedModelData!.photographer!.firstName} ${searchedModelData!.photographer!.lastName}',
+                                    avatar: searchedModelData!
+                                        .photographer!.profilePhoto,
+                                  ))
+                              // GoRouter.of(context).push(
+                              //     '/Messages-screen/${id}/${value.chat!.id}',
+                              //     extra: {
+                              //       "name":
+                              //           ' ${value.chat!.photographerId!.firstName} ${value.chat!.photographerId!.lastName}',
+                              //       "avatar":
+                              //           value.chat!.photographerId!.profilePhoto
+                              //     })
+                            }),
                   },
                   child: RichText(
                     text: const TextSpan(

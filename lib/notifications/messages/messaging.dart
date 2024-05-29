@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
@@ -7,6 +8,7 @@ import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/user.dart';
+import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
@@ -38,6 +40,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
   final FocusNode _focusNode = FocusNode(
     canRequestFocus: true,
   );
+  MessagingController chatController = Get.put(MessagingController());
   @override
   void initState() {
     //if name and avatar missing, call user API
@@ -47,9 +50,9 @@ class _MessagingScreenState extends State<MessagingScreen> {
     }
 
     super.initState();
-    Provider.of<ChatProvider>(context, listen: false)
-        .connectToChat(widget.chatId);
-    Provider.of<ChatProvider>(context, listen: false).seen(widget.chatId);
+    chatController
+        .connectToChat(widget.chatId)
+        .then((value) => chatController.seen(widget.chatId));
   }
 
   Future<void> _fetchUserData() async {
@@ -66,221 +69,230 @@ class _MessagingScreenState extends State<MessagingScreen> {
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
-      onWillPop: () async {
-        Provider.of<ChatProvider>(context, listen: false).disconnectFromChat();
-        return true;
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.black,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back_ios),
-            onPressed: widget.onPressed ??
-                () {
-                  Provider.of<ChatProvider>(context, listen: false)
-                      .disconnectFromChat();
-                  Navigator.of(context).pop();
-                },
-          ),
-          excludeHeaderSemantics: true,
-          title:
-              Consumer<ChatProvider>(builder: (context, ChatProvider chat, _) {
-            return GestureDetector(
-              onTap: () {
-                GoRouter.of(context).push('/photographer-profile/${widget.id}');
-              },
-              child: Row(
-                children: [
-                  widget.avatar != null && widget.avatar != ''
-                      ? CircleAvatar(
-                          radius: 20,
-                          backgroundImage: NetworkImage(widget.avatar!),
-                        )
-                      : const Icon(
-                          Icons.person,
-                          size: 40,
+        onWillPop: () async {
+          chatController.disconnectFromChat();
+          return true;
+        },
+        child: Obx(
+          () => Scaffold(
+            appBar: AppBar(
+              backgroundColor: Colors.black,
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back_ios),
+                onPressed: widget.onPressed ??
+                    () {
+                      chatController.disconnectFromChat();
+                      Navigator.of(context).pop();
+                    },
+              ),
+              excludeHeaderSemantics: true,
+              title: Consumer<ChatProvider>(
+                  builder: (context, ChatProvider chat, _) {
+                return GestureDetector(
+                  onTap: () {
+                    GoRouter.of(context)
+                        .push('/photographer-profile/${widget.id}');
+                  },
+                  child: Row(
+                    children: [
+                      widget.avatar != null && widget.avatar != ''
+                          ? CircleAvatar(
+                              radius: 20,
+                              backgroundImage: NetworkImage(widget.avatar!),
+                            )
+                          : const Icon(
+                              Icons.person,
+                              size: 40,
+                            ),
+                      const SizedBox(
+                        width: 10,
+                      ),
+                      Text(
+                        widget.name ?? 'Chat',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
                         ),
-                  const SizedBox(
-                    width: 10,
+                      ),
+                    ],
                   ),
-                  Text(
-                    widget.name ?? 'Chat',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                );
+              }),
+              elevation: 10,
+            ),
+            body: Container(
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.width,
+              padding: const EdgeInsets.all(8),
+              color: ColorConsts.kBackgroundColor,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Expanded(
+                      child:
+                          // Consumer<ChatProvider>(
+                          //   builder: (context, ChatProvider chat, child) {
+                          chatController.chatIsLoading.value == true
+                              ?
+                              //shimmer effect on whole screen in form of a listview
+                              ListView.builder(
+                                  itemCount: 10,
+                                  itemBuilder: (context, index) {
+                                    return Shimmer.fromColors(
+                                      baseColor: Colors.grey[300]!,
+                                      highlightColor: Colors.grey[100]!,
+                                      child: Container(
+                                        margin:
+                                            const EdgeInsets.only(bottom: 10),
+                                        child: Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Container(
+                                              width: 40,
+                                              height: 40,
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(40),
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              width: 8,
+                                            ),
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Container(
+                                                    width: double.infinity,
+                                                    height: 8,
+                                                    color: Colors.white,
+                                                  ),
+                                                  const SizedBox(
+                                                    height: 8,
+                                                  ),
+                                                  Container(
+                                                    width: double.infinity,
+                                                    height: 8,
+                                                    color: Colors.white,
+                                                  ),
+                                                  const SizedBox(
+                                                    height: 8,
+                                                  ),
+                                                  Container(
+                                                    width: 40,
+                                                    height: 8,
+                                                    color: Colors.white,
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                )
+                              : ListView.builder(
+                                  controller: _scrollController,
+                                  itemCount: chatController.messages.length,
+                                  reverse: true,
+                                  itemBuilder: (context, index) {
+                                    return MessageTile(
+                                        isRead: chatController
+                                                .messages[index].seen ??
+                                            false,
+                                        time: timeAgo(chatController
+                                            .messages[index].created),
+                                        profileImageUrl:
+                                            '${chatController.messages[index].userId!.profilePhoto}',
+                                        message: chatController
+                                                .messages[index].message ??
+                                            '',
+                                        isMe: Provider.of<ProfileP>(context,
+                                                listen: false)
+                                            .isMe(null,
+                                                username: chatController
+                                                    .messages[index]
+                                                    .userId
+                                                    ?.username));
+                                  },
+                                )),
+                  Container(
+                    decoration: const BoxDecoration(
+                      color: ColorConsts.kInputFieldColor,
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(10),
+                      ),
                     ),
+                    child: Row(
+                      children: [
+                        const SizedBox(
+                          width: 20,
+                        ),
+                        Expanded(
+                          flex: 1,
+                          child: TextFormField(
+                              textCapitalization: TextCapitalization.sentences,
+                              controller: _messageController,
+                              readOnly: isLoading,
+                              autofocus: true,
+                              maxLines: 3,
+                              minLines: 1,
+                              maxLength: 1000,
+                              focusNode: _focusNode,
+                              //send on enter
+                              // onFieldSubmitted: (value) {
+                              //   //dont close keyboard
+                              //   Message message = Message(
+                              //     message: _messageController.text,
+                              //     seen: false,
+                              //     chatId: widget.chatId,
+                              //     seenByUser: false,
+                              //   );
+                              //   _messageController.clear();
+                              //   _focusNode.requestFocus();
+                              //   Provider.of<ChatProvider>(context, listen: false)
+                              //       .sendMessage(message);
+                              // },
+                              style: const TextStyle(color: Colors.white),
+                              decoration: const InputDecoration(
+                                hintText: 'Type a message',
+                                hintStyle: TextStyle(color: Colors.white),
+                                //border radius
+                                border: InputBorder.none,
+                                //counter text
+                                counterText: '',
+                              ),
+                              validator: Validators.messageValidation),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.send, color: Colors.white),
+                          onPressed: () async {
+                            Message message = Message(
+                              message: _messageController.text,
+                              seen: false,
+                              chatId: widget.chatId,
+                              seenByUser: false,
+                            );
+
+                            _messageController.clear();
+                            _focusNode.requestFocus();
+                            await chatController.sendMessage(message);
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 20,
                   ),
                 ],
               ),
-            );
-          }),
-          elevation: 10,
-        ),
-        body: Container(
-          height: MediaQuery.of(context).size.height,
-          width: MediaQuery.of(context).size.width,
-          padding: const EdgeInsets.all(8),
-          color: ColorConsts.kBackgroundColor,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Expanded(
-                child: Consumer<ChatProvider>(
-                  builder: (context, ChatProvider chat, child) {
-                    if (chat.messages.isEmpty) {
-                      //shimmer effect on whole screen in form of a listview
-                      return ListView.builder(
-                        itemCount: 10,
-                        itemBuilder: (context, index) {
-                          return Shimmer.fromColors(
-                            baseColor: Colors.grey[300]!,
-                            highlightColor: Colors.grey[100]!,
-                            child: Container(
-                              margin: const EdgeInsets.only(bottom: 10),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    width: 40,
-                                    height: 40,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(40),
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 8,
-                                  ),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Container(
-                                          width: double.infinity,
-                                          height: 8,
-                                          color: Colors.white,
-                                        ),
-                                        const SizedBox(
-                                          height: 8,
-                                        ),
-                                        Container(
-                                          width: double.infinity,
-                                          height: 8,
-                                          color: Colors.white,
-                                        ),
-                                        const SizedBox(
-                                          height: 8,
-                                        ),
-                                        Container(
-                                          width: 40,
-                                          height: 8,
-                                          color: Colors.white,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      );
-                    }
-                    return ListView.builder(
-                      controller: _scrollController,
-                      itemCount: chat.messages.length,
-                      reverse: true,
-                      itemBuilder: (context, index) {
-                        return MessageTile(
-                            isRead: chat.messages[index].seen ?? false,
-                            time: timeAgo(chat.messages[index].created),
-                            profileImageUrl:
-                                '${chat.messages[index].userId!.profilePhoto}',
-                            message: chat.messages[index].message ?? '',
-                            isMe: Provider.of<ProfileP>(context, listen: false)
-                                .isMe(null,
-                                    username:
-                                        chat.messages[index].userId?.username));
-                      },
-                    );
-                  },
-                ),
-              ),
-              Container(
-                decoration: const BoxDecoration(
-                  color: ColorConsts.kInputFieldColor,
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(10),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    const SizedBox(
-                      width: 20,
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: TextFormField(
-                          textCapitalization: TextCapitalization.sentences,
-                          controller: _messageController,
-                          readOnly: isLoading,
-                          autofocus: true,
-                          maxLines: 3,
-                          minLines: 1,
-                          maxLength: 1000,
-                          focusNode: _focusNode,
-                          //send on enter
-                          // onFieldSubmitted: (value) {
-                          //   //dont close keyboard
-                          //   Message message = Message(
-                          //     message: _messageController.text,
-                          //     seen: false,
-                          //     chatId: widget.chatId,
-                          //     seenByUser: false,
-                          //   );
-                          //   _messageController.clear();
-                          //   _focusNode.requestFocus();
-                          //   Provider.of<ChatProvider>(context, listen: false)
-                          //       .sendMessage(message);
-                          // },
-                          style: const TextStyle(color: Colors.white),
-                          decoration: const InputDecoration(
-                            hintText: 'Type a message',
-                            hintStyle: TextStyle(color: Colors.white),
-                            //border radius
-                            border: InputBorder.none,
-                            //counter text
-                            counterText: '',
-                          ),
-                          validator: Validators.messageValidation),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.send, color: Colors.white),
-                      onPressed: () async {
-                        Message message = Message(
-                          message: _messageController.text,
-                          seen: false,
-                          chatId: widget.chatId,
-                          seenByUser: false,
-                        );
-
-                        _messageController.clear();
-                        _focusNode.requestFocus();
-                        await Provider.of<ChatProvider>(context, listen: false)
-                            .sendMessage(message);
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-            ],
+            ),
           ),
-        ),
-      ),
-    );
+        ));
   }
 }

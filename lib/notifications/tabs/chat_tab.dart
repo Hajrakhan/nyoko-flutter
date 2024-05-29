@@ -72,16 +72,17 @@ class ChatTab extends StatelessWidget {
                     } else {
                       id = chats.chat!.photographerId!.id;
                     }
-                    // PersistentNavBarNavigator.pushNewScreen(context,
-                    //     screen: MessagingScreen(
-                    //       chatId: chats.chat!.id,
-                    //       name: title,
-                    //       avatar: profilePhoto,
-                    //     ));
-                    GoRouter.of(context).push(
-                        '/Messages-screen/$id/${chats.chat!.id}',
-                        extra: {"name": title, "avatar": profilePhoto});
-                    notificationController.pagingController.refresh();
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        withNavBar: false,
+                        screen: MessagingScreen(
+                          chatId: chats.chat!.id,
+                          name: title,
+                          avatar: profilePhoto,
+                        ));
+                    // GoRouter.of(context).push(
+                    //     '/Messages-screen/$id/${chats.chat!.id}',
+                    //     extra: {"name": title, "avatar": profilePhoto});
+                    // notificationController.pagingController.refresh();
                   });
             })));
   }
