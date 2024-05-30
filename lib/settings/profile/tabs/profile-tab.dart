@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/models/portfolio.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -30,6 +32,18 @@ class ProfileShow extends StatelessWidget {
             const SizedBox(
               height: 20,
             ),
+            profileController.error.value != ""
+                ? Container(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: InfoWidget(
+                      content: profileController.error.value,
+                      type: profileController.isError.value == true
+                          ? AppString.error
+                          : AppString.success,
+                    ),
+                  )
+                : const SizedBox.shrink(),
+
             profileController.isLoading.value == true
                 ? Container(
                     height: 200,

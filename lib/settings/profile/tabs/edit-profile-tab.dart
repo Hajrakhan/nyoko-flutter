@@ -41,17 +41,6 @@ class EditProfile extends StatelessWidget {
                   const SizedBox(
                     height: 30,
                   ),
-                  profileController.error.value != ""
-                      ? Container(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: InfoWidget(
-                            content: profileController.error.value,
-                            type: profileController.isError.value == true
-                                ? AppString.error
-                                : AppString.success,
-                          ),
-                        )
-                      : const SizedBox.shrink(),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [

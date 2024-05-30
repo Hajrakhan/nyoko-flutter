@@ -17,12 +17,10 @@ class ProfileScreen extends StatelessWidget {
   Function()? onPressed;
   ProfileScreen({super.key, this.onPressed});
   int currentIndex = 4;
+  ProfileController profileController = Get.put(ProfileController());
+
   @override
   Widget build(BuildContext context) {
-    ProfileController profileController = Get.put(ProfileController());
-
-    profileController.getFullProfile();
-
     bool isVefiedPhotographer = profileController.isVerifiedPhotographer;
     return Scaffold(
         appBar: AppBar(

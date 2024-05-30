@@ -40,6 +40,12 @@ class ProfileController extends GetxController {
   TextEditingController bioController = TextEditingController();
   TextEditingController cameraController = TextEditingController();
   RxString myCurrency = "".obs;
+  @override
+  void onInit() {
+    getFullProfile();
+
+    super.onInit();
+  }
 
   DateTime? selectedDate;
   getProfile() async {
@@ -130,7 +136,8 @@ class ProfileController extends GetxController {
               {
                 //alert
                 isError.value = false,
-                error.value = 'Profile Updated Successfully'
+                error.value = 'Profile Updated Successfully',
+                getFullProfile()
               }
             else if (value == 500)
               {
