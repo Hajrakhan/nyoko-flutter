@@ -27,7 +27,7 @@ class ChatTab extends StatelessWidget {
           notificationController.pagingController.refresh();
           chatRefreshController.refreshCompleted();
         },
-        child: PagedListView<int, ChatModel>(
+        child: Obx(() => PagedListView<int, ChatModel>(
             pagingController: notificationController.pagingController.value,
             builderDelegate: PagedChildBuilderDelegate<ChatModel>(
                 noItemsFoundIndicatorBuilder: (context) {
@@ -43,15 +43,13 @@ class ChatTab extends StatelessWidget {
             }, firstPageErrorIndicatorBuilder: (context) {
               return chatLazyLoading();
             }, itemBuilder: (context, chats, index) {
-              String? profilePhoto = isPhotographer
-                  ? chats.chat?.userId?.profilePhoto
-                  : chats.chat?.photographerId?.profilePhoto;
-              String title = isPhotographer
-                  ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                  : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}';
               return chatTile(
-                  image: profilePhoto,
-                  title: title,
+                  image: isPhotographer
+                      ? chats.chat?.userId?.profilePhoto
+                      : chats.chat?.photographerId?.profilePhoto,
+                  title: isPhotographer
+                      ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
+                      : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
                   time: timeAgo(chats.message?.created),
                   subtitle: chats.message?.message ?? '',
                   isSeen: isPhotographer
@@ -76,15 +74,19 @@ class ChatTab extends StatelessWidget {
                         withNavBar: false,
                         screen: MessagingScreen(
                           chatId: chats.chat!.id,
-                          name: title,
-                          avatar: profilePhoto,
+                          name: isPhotographer
+                              ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
+                              : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
+                          avatar: isPhotographer
+                              ? chats.chat?.userId?.profilePhoto
+                              : chats.chat?.photographerId?.profilePhoto,
                         ));
                     // GoRouter.of(context).push(
                     //     '/Messages-screen/$id/${chats.chat!.id}',
                     //     extra: {"name": title, "avatar": profilePhoto});
                     // notificationController.pagingController.refresh();
                   });
-            })));
+            }))));
   }
 
   Widget chatLazyLoading() {

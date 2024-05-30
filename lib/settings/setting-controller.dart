@@ -10,6 +10,7 @@ import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/models/contactus.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
+import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -192,6 +193,9 @@ class SettingController extends GetxController {
       EasyLoading.dismiss();
       BottombarController bottombarController = Get.find();
       bottombarController.onUpdated(0);
+      NotificationController notificationController = Get.find();
+      notificationController.pagingController.value.refresh();
+      // NotificationC
       PersistentNavBarNavigator.pushNewScreen(context,
           withNavBar: false, screen: SplashScreen());
     });
