@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/search.dart';
@@ -13,6 +14,7 @@ import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
+import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
 class ProfileController extends GetxController {
   final formKey = GlobalKey<FormState>();
@@ -43,6 +45,7 @@ class ProfileController extends GetxController {
   getProfile() async {
     isProfileLoadin.value = true;
     profile.value = await Profile.getProfile();
+    profile.refresh();
     isProfileLoadin.value = false;
   }
 
@@ -203,14 +206,32 @@ class ProfileController extends GetxController {
     return status;
   }
 
-  Future<int> uploadCoverPhoto(String image) async {
-    int status = await Profile.updateCoverPhoto(image);
-    return status;
+  uploadCoverPhoto(context) async {
+    bool? temp = await checkForPermissions(context);
+    if (temp == true) {
+      ImagePicker().pickImage(source: ImageSource.gallery).then((value) {
+        if (value != null) {
+          EasyLoading.show(status: 'Uploading');
+          Profile.updateCoverPhoto(value.path).then((value) async => {
+                if (value == 200) {getProfile(), EasyLoading.dismiss()}
+              });
+        }
+      });
+    }
   }
 
-  Future<int> uploadProfileImage(String image) async {
-    int status = await Profile.updateProfileImage(image);
-    return status;
+  uploadProfileImage(context) async {
+    bool? temp = await checkForPermissions(context);
+    if (temp == true) {
+      ImagePicker().pickImage(source: ImageSource.gallery).then((value) {
+        if (value != null) {
+          EasyLoading.show(status: 'Uploading');
+          Profile.updateProfileImage(value.path).then((value) => {
+                if (value == 200) {getProfile(), EasyLoading.dismiss()}
+              });
+        }
+      });
+    }
   }
 
   bool get ableToRequest {

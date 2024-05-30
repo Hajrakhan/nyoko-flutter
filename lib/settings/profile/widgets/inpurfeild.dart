@@ -45,7 +45,7 @@ Widget inputFeild({
       height: 1.2,
     ),
     decoration: InputDecoration(
-      contentPadding: EdgeInsets.only(left: 20, top: 10, bottom: 10),
+      contentPadding: const EdgeInsets.only(left: 20, top: 20, bottom: 10),
       label: Text(
         hintText,
         style: const TextStyle(
