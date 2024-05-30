@@ -190,9 +190,7 @@ class SettingController extends GetxController {
     EasyLoading.show(status: 'Switching');
     Profile.switchProfile().then((value) async {
       EasyLoading.dismiss();
-      Navigator.pushReplacement(
-          context, MaterialPageRoute(builder: (context) => SplashScreen()));
-      BottombarController bottombarController = Get.put(BottombarController());
+      BottombarController bottombarController = Get.find();
       bottombarController.onUpdated(0);
       PersistentNavBarNavigator.pushNewScreen(context,
           withNavBar: false, screen: SplashScreen());

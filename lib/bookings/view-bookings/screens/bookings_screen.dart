@@ -20,8 +20,6 @@ class PhotoshootScreen extends StatelessWidget {
   PhotoshootScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    controller.getBookingsBe();
-
     final tabWidth = [
       MediaQuery.of(context).size.width * 0.29,
       MediaQuery.of(context).size.width * 0.28,

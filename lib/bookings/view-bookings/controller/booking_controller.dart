@@ -201,11 +201,11 @@ class PhotoshootController extends GetxController {
 
   Future<void> getBookingByIdBe(id) async {
     isLoading.value = true;
-
-    EasyLoading.show(status: 'Loading1');
-
+    EasyLoading.show(status: 'Loading');
     BookingModel? bookingModel = await Bookings().getBookingById(id);
+    print('loading');
     selectedBooking = bookingModel!.obs;
+    selectedBooking!.refresh();
     isLoading.value = false;
     EasyLoading.dismiss();
   }

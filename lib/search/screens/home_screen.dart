@@ -12,11 +12,10 @@ import 'package:nyoko/search/widgets/search_bar.dart';
 
 class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});
+  HomeController controller = Get.put(HomeController());
 
   @override
   Widget build(BuildContext context) {
-    HomeController controller = Get.put(HomeController());
-
     return Scaffold(
         backgroundColor: ColorConsts.kBackgroundColor,
         body: Container(

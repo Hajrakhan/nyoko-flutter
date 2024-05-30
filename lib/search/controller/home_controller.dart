@@ -59,15 +59,9 @@ class HomeController extends GetxController {
 
   @override
   void onInit() {
-    // bool ispr = Provider.of<ProfileP>(context, listen: false).isPhotographer();
-
-    // if (ispr) {
-    //   WidgetsBinding.instance.addPostFrameCallback((_) {
-    //     Navigator.pushReplacement(
-    //         context, MaterialPageRoute(builder: (context) => HomeScreen()));
-    //   });
     pagingController.value.addPageRequestListener((pageKey) {
       getPhotographerForHomeScreen(pageKey, 'Doha, Qatar');
+      print('hii');
     });
     super.onInit();
   }

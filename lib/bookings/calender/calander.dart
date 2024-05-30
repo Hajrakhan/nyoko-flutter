@@ -4,7 +4,6 @@ import 'package:intl/intl.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
@@ -25,9 +24,10 @@ class _CalenderScreenState extends State<CalenderScreen> {
   DateTime _rangeStart = DateTime.now();
   DateTime _rangeEnd = DateTime.now();
   final CalendarFormat _calendarFormat = CalendarFormat.month;
+  PhotoshootController photoshootController = Get.put(PhotoshootController());
+
   @override
   void initState() {
-    // TODO: implement initState
     setState(() {
       _date = DateTime.now();
       _rangeStart = DateTime.now();
@@ -39,7 +39,6 @@ class _CalenderScreenState extends State<CalenderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    PhotoshootController photoshootController = Get.put(PhotoshootController());
     List<BookingModel> bookings = photoshootController.pendingBookings;
     return Scaffold(
       body: SafeArea(

@@ -23,13 +23,13 @@ import 'dashboard-controller.dart';
 
 class DashboardScreen extends StatelessWidget {
   DashboardScreen({super.key});
-  DashboardController dashboardCOntroller = Get.put(DashboardController());
+  DashboardController dashboardCOntroller = Get.find();
   PhotoshootController photoshootController = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    dashboardCOntroller.getDashboardData();
-    photoshootController.getBookingsBe();
+    // dashboardCOntroller.getDashboardData();
+    // photoshootController.getBookingsBe();
     return Scaffold(
         body: SingleChildScrollView(
             child: Obx(() => Container(

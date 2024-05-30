@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/dashboard/dashboard.dart';
@@ -19,6 +20,7 @@ class BottombarController extends GetxController {
   RxInt selectedIndex = 0.obs;
   PersistentTabController controller = PersistentTabController(initialIndex: 0);
   DashboardController dashboardController = Get.put(DashboardController());
+  PhotoshootController photoshootController = Get.put(PhotoshootController());
   NotificationController notificationController =
       Get.put(NotificationController());
   @override
@@ -29,8 +31,13 @@ class BottombarController extends GetxController {
 
   onUpdated(int index) {
     if (ProfileController().isVerifiedPhotographer && index == 0) {
+      photoshootController.getBookingsBe();
       dashboardController.getDashboardData();
+    } else if (index == 1 ||
+        (ProfileController().isVerifiedPhotographer && index == 2)) {
+      photoshootController.getBookingsBe();
     }
+
     controller.index = index;
     selectedIndex.value = index;
   }
