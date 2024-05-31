@@ -37,6 +37,10 @@ class PhotovaultController extends GetxController {
           "url": job.uloadingFile!.path,
         });
       }
+      filerManagerController.allFiles.addAll(job.uploadedFiles.map((file) => {
+            "isFile": true,
+            "url": file.path,
+          }));
       filerManagerController.allFiles.addAll(job.pendingFiles.map((file) => {
             "isFile": true,
             "url": file.path,
@@ -63,6 +67,8 @@ class PhotovaultController extends GetxController {
             ? 0
             : filerManagerController.totalPhotos.value -
                 filerManagerController.pendingPhotos.value;
+    print('total photos is ${filerManagerController.totalPhotos.value}');
+    print('uploading photos is ${filerManagerController.uploaded.value}');
   }
 
   Future getDeliverables(bookingId) async {

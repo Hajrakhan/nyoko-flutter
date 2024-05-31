@@ -18,11 +18,12 @@ class _SplashScreenState extends State<SplashScreen> {
   NotificationController notificationController =
       Get.put(NotificationController());
 
-  BottombarController bottombarController = Get.put(BottombarController());
+  late BottombarController bottombarController;
 
   @override
   void initState() {
     _checkLoginStatus();
+
     super.initState();
   }
 
@@ -30,6 +31,7 @@ class _SplashScreenState extends State<SplashScreen> {
     bool? isloggedIn = await controller.tryAutoLogin();
     if (isloggedIn == true) {
       // Provider.of<ChatProvider>(context, listen: false).getChats();
+      bottombarController = Get.put(BottombarController());
       notificationController.fetchAllNotifications();
       notificationController.getNotifications();
       return 1;

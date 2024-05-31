@@ -27,6 +27,10 @@ class BottombarController extends GetxController {
   void onInit() {
     notificationController.getChats();
     notificationController.getNewNotifications();
+    if (ProfileController().isVerifiedPhotographer == true) {
+      dashboardController.getDashboardData();
+      photoshootController.getBookingsBe();
+    }
   }
 
   onUpdated(int index) {

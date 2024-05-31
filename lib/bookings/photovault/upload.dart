@@ -50,75 +50,78 @@ class UploadManagerScreen extends StatelessWidget {
               right: AlignmentConstants.horizontalPadding,
             ),
             color: ColorConsts.kBackgroundColor,
-            child: Obx(() => dummy())));
-  }
+            child: Obx(() => SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      // ignore: unnecessary_null_comparison
+                      filerManagerController.error.value != ""
+                          ? Container(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: InfoWidget(
+                                content: filerManagerController.error.value,
+                                type:
+                                    filerManagerController.isError.value == true
+                                        ? AppString.error
+                                        : AppString.success,
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                      Text(
+                          '${filerManagerController.allFiles.length} Images total,${filerManagerController.pendingPhotos} uploading, ${filerManagerController.uploaded.value} uploaded'),
 
-  Widget dummy() {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          // ignore: unnecessary_null_comparison
-          filerManagerController.error.value != ""
-              ? Container(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: InfoWidget(
-                    content: filerManagerController.error.value,
-                    type: filerManagerController.isError.value == true
-                        ? AppString.error
-                        : AppString.success,
-                  ),
-                )
-              : const SizedBox.shrink(),
-          Obx(
-            () => Text(
-                '${filerManagerController.totalPhotos.value} Images total,${filerManagerController.pendingPhotos} uploading, ${filerManagerController.uploaded.value} uploaded'),
-          ),
-          const SizedBox(
-            height: 30,
-          ),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: filerManagerController.allFiles.length + 1,
-            padding: const EdgeInsets.only(top: 10),
-            gridDelegate: //auto increase the main axis count
-                const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 300,
-              childAspectRatio: 1 / 1,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 20,
-            ),
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return uploadPhotosButton(context);
-              }
-              return GestureDetector(
-                onTap: () {
-                  GoRouter.of(context)
-                      .push('/${'/${AppRoutes.viewPictureScreen}'}', extra: {
-                    "url": filerManagerController.allFiles[index - 1]["url"]!,
-                    "fromFile": false,
-                  });
-                },
-                child: filerManagerController.allFiles[index - 1]["isFile"] ==
-                        true
-                    ? fileShowWidget(
-                        url: filerManagerController.allFiles[index - 1]['url'],
-                        context: context)
-                    : ImageShowElement(
-                        bookingStatus: bookingStatus,
-                        deliverableId: photovaultController.folderName!.id,
-                        url: filerManagerController.allFiles[index - 1]["url"]!,
-                        thumbnail: '',
-                        id: filerManagerController.allFiles[index - 1]["id"]
-                            .toString(),
+                      const SizedBox(
+                        height: 30,
                       ),
-              );
-            },
-          ),
-        ],
-      ),
-    );
+                      GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: filerManagerController.allFiles.length + 1,
+                        padding: const EdgeInsets.only(top: 10),
+                        gridDelegate: //auto increase the main axis count
+                            const SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 300,
+                          childAspectRatio: 1 / 1,
+                          crossAxisSpacing: 20,
+                          mainAxisSpacing: 20,
+                        ),
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            return uploadPhotosButton(context);
+                          }
+                          return GestureDetector(
+                            onTap: () {
+                              GoRouter.of(context).push(
+                                  '/${'/${AppRoutes.viewPictureScreen}'}',
+                                  extra: {
+                                    "url": filerManagerController
+                                        .allFiles[index - 1]["url"]!,
+                                    "fromFile": false,
+                                  });
+                            },
+                            child: filerManagerController.allFiles[index - 1]
+                                        ["isFile"] ==
+                                    true
+                                ? fileShowWidget(
+                                    url: filerManagerController
+                                        .allFiles[index - 1]['url'],
+                                    context: context)
+                                : ImageShowElement(
+                                    bookingStatus: bookingStatus,
+                                    deliverableId:
+                                        photovaultController.folderName!.id,
+                                    url: filerManagerController
+                                        .allFiles[index - 1]["url"]!,
+                                    thumbnail: '',
+                                    id: filerManagerController
+                                        .allFiles[index - 1]["id"]
+                                        .toString(),
+                                  ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ))));
   }
 
   Widget uploadPhotosButton(context) {

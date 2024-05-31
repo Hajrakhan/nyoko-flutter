@@ -73,36 +73,32 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
       ? uploadButtonShimmer(context)
       : photovaultController.deliverables.isEmpty
           ? Text('No deliverables found', style: AppStyles.bodySemiBold())
-          : FutureBuilder(
-              future: photovaultController.getFiles(bookingId),
-              builder: (context, snapshot) {
-                return SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  child: CommonWidgets.actionButton(
-                      fill: false,
-                      title: bookingStatus != 'Confirmed'
-                          ? 'Edit Photos'
-                          : 'Upload Photos',
-                      icon: SvgPicture.asset(
-                        'assets/icons/upload.svg',
-                        height: 20,
-                        fit: BoxFit.fitWidth,
-                        allowDrawingOutsideViewBox: true,
-                      ),
-                      color: ColorConsts.kHighlightColor,
-                      onPressed: () {
-                        PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: UploadManagerScreen(
-                              bookingStatus: bookingStatus,
-                              bookingId: int.parse(photovaultController
-                                  .folderName!.folder!
-                                  .split('/')[1]),
-                              folderName:
-                                  photovaultController.folderName!.folder ?? '',
-                            ));
-                      }),
-                );
-              });
+          : SizedBox(
+              width: MediaQuery.of(context).size.width,
+              child: CommonWidgets.actionButton(
+                  fill: false,
+                  title: bookingStatus != 'Confirmed'
+                      ? 'Edit Photos'
+                      : 'Upload Photos',
+                  icon: SvgPicture.asset(
+                    'assets/icons/upload.svg',
+                    height: 20,
+                    fit: BoxFit.fitWidth,
+                    allowDrawingOutsideViewBox: true,
+                  ),
+                  color: ColorConsts.kHighlightColor,
+                  onPressed: () {
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: UploadManagerScreen(
+                          bookingStatus: bookingStatus,
+                          bookingId: int.parse(photovaultController
+                              .folderName!.folder!
+                              .split('/')[1]),
+                          folderName:
+                              photovaultController.folderName!.folder ?? '',
+                        ));
+                  }),
+            );
 }
 
 //   if (photovault.deliverables

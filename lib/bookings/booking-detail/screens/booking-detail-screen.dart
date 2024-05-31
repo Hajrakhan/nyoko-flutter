@@ -15,7 +15,6 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/booking-detail/screens/shoot-detail-photographer.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/bookings/reviews/add-review-screen.dart';
 import 'package:nyoko/bookings/reviews/reviews-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -44,8 +43,10 @@ class ViewBookingDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     PhotoshootController photoshootController = Get.put(PhotoshootController());
-    photovaultController.getDeliverables(bookingId);
     bookingDetailController.reset();
+
+    photovaultController.getDeliverables(bookingId);
+    photovaultController.getFiles(bookingId);
 
     return Scaffold(
         appBar: getAppBar(context),
@@ -99,8 +100,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                       .value
                                       .user!
                                       .profilePhoto,
-                                  name:
-                                      photoshootController.selectedBooking!.value.bookingItemId?.name,
+                                  name: photoshootController.selectedBooking!
+                                      .value.bookingItemId?.name,
                                   name2: photoshootController.selectedBooking!.value.user!.firstName! + photoshootController.selectedBooking!.value.user!.lastName!),
 
                           CommonWidgets.dateTimeDurationCard(context),

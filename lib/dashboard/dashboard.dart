@@ -8,6 +8,7 @@ import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/models/dashboard-data.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/dashboard/screens/checklist.dart';
 import 'package:nyoko/dashboard/screens/leaderboard.dart';
@@ -23,13 +24,10 @@ import 'dashboard-controller.dart';
 
 class DashboardScreen extends StatelessWidget {
   DashboardScreen({super.key});
-  DashboardController dashboardCOntroller = Get.find();
-  PhotoshootController photoshootController = Get.find();
+  DashboardController dashboardCOntroller = Get.put(DashboardController());
 
   @override
   Widget build(BuildContext context) {
-    // dashboardCOntroller.getDashboardData();
-    // photoshootController.getBookingsBe();
     return Scaffold(
         body: SingleChildScrollView(
             child: Obx(() => Container(
@@ -45,7 +43,8 @@ class DashboardScreen extends StatelessWidget {
                     width: double.infinity,
                     color: ColorConsts.kCardsColor,
                   ),
-                  photoshootController.isLoading.value == true
+                  dashboardCOntroller.photoshootController.isLoading.value ==
+                          true
                       ? ListView.builder(
                           itemCount: 3,
                           padding: EdgeInsets.zero,
@@ -59,18 +58,21 @@ class DashboardScreen extends StatelessWidget {
                           children: [
                             pendinReqBarDesktop(
                                 context,
-                                photoshootController.pendingBookings.length
+                                dashboardCOntroller
+                                    .photoshootController.pendingBookings.length
                                     .toString()),
                             ListView.builder(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
-                              itemCount:
-                                  photoshootController.pendingBookings.length +
-                                      1,
+                              itemCount: dashboardCOntroller
+                                      .photoshootController
+                                      .pendingBookings
+                                      .length +
+                                  1,
                               padding: EdgeInsets.zero,
                               itemBuilder: (context, index) {
                                 if (index == 0) {
-                                  if (photoshootController
+                                  if (dashboardCOntroller.photoshootController
                                       .pendingBookings.isEmpty) {
                                     return NoPhotoshoot(index: 1);
                                   }
@@ -81,49 +83,63 @@ class DashboardScreen extends StatelessWidget {
                                 }
 
                                 return RequestCard(
-                                  booking: photoshootController
+                                  booking: dashboardCOntroller
+                                      .photoshootController
                                       .pendingBookings[index - 1],
-                                  key: ValueKey(photoshootController
-                                      .pendingBookings[index - 1].id),
+                                  key: ValueKey(dashboardCOntroller
+                                      .photoshootController
+                                      .pendingBookings[index - 1]
+                                      .id),
                                   name:
-                                      '${photoshootController.pendingBookings[index - 1].user!.firstName}  ${photoshootController.pendingBookings[index - 1].user!.lastName}',
-                                  location: photoshootController
+                                      '${dashboardCOntroller.photoshootController.pendingBookings[index - 1].user!.firstName}  ${dashboardCOntroller.photoshootController.pendingBookings[index - 1].user!.lastName}',
+                                  location: dashboardCOntroller
+                                              .photoshootController
                                               .pendingBookings[index - 1]
                                               .bookingLocation ==
                                           ''
                                       ? 'No location'
-                                      : '${photoshootController.pendingBookings[index - 1].bookingLocation}',
+                                      : '${dashboardCOntroller.photoshootController.pendingBookings[index - 1].bookingLocation}',
                                   totalPrices:
-                                      '${photoshootController.pendingBookings[index - 1].priceindigit}',
-                                  avatar: photoshootController
+                                      '${dashboardCOntroller.photoshootController.pendingBookings[index - 1].priceindigit}',
+                                  avatar: dashboardCOntroller
+                                          .photoshootController
                                           .pendingBookings[index - 1]
                                           .user!
                                           .profilePhoto ??
                                       'https://via.placeholder.com/150',
                                   time: CommonFunctions.formatTime(
-                                      photoshootController
+                                      dashboardCOntroller
+                                          .photoshootController
                                           .pendingBookings[index - 1]
                                           .startDate
                                           .hour,
-                                      photoshootController
+                                      dashboardCOntroller
+                                          .photoshootController
                                           .pendingBookings[index - 1]
                                           .startDate
                                           .minute),
                                   date:
-                                      '${photoshootController.pendingBookings[index - 1].startDate.year}-${photoshootController.pendingBookings[index - 1].startDate.month}-${photoshootController.pendingBookings[index - 1].startDate.day}',
-                                  message: photoshootController
-                                      .pendingBookings[index - 1].about,
-                                  price: photoshootController
-                                          .pendingBookings[index - 1].price ??
+                                      '${dashboardCOntroller.photoshootController.pendingBookings[index - 1].startDate.year}-${dashboardCOntroller.photoshootController.pendingBookings[index - 1].startDate.month}-${dashboardCOntroller.photoshootController.pendingBookings[index - 1].startDate.day}',
+                                  message: dashboardCOntroller
+                                      .photoshootController
+                                      .pendingBookings[index - 1]
+                                      .about,
+                                  price: dashboardCOntroller
+                                          .photoshootController
+                                          .pendingBookings[index - 1]
+                                          .price ??
                                       "",
                                   isPhotographer: ProfileController()
                                       .isVerifiedPhotographer,
-                                  status: photoshootController
+                                  status: dashboardCOntroller
+                                      .photoshootController
                                       .pendingBookings[index - 1]
                                       .bookingStatus
                                       ?.name,
-                                  bookingItem: photoshootController
-                                      .pendingBookings[index - 1].bookingItemId,
+                                  bookingItem: dashboardCOntroller
+                                      .photoshootController
+                                      .pendingBookings[index - 1]
+                                      .bookingItemId,
                                 );
                               },
                             ),
@@ -133,218 +149,218 @@ class DashboardScreen extends StatelessWidget {
   }
 
   Widget topGridDesktop(context) {
-    if (dashboardCOntroller.isLoading.value == true) {
-      return Row(
-        children: [
-          shimmerLoaderTopGrid(),
-          shimmerLoaderTopGrid(),
-          shimmerLoaderTopGrid()
-        ],
-      );
-    } else {
-      return Container(
-        padding: const EdgeInsets.symmetric(
-            vertical: AlignmentConstants.spaceBetweenCards),
-        child: Row(
-          children: [
-            Expanded(
-              flex: 20,
-              child: GestureDetector(
-                onTap: () async {
-                  if (dashboardCOntroller
-                          .dashbaordData.value!.profileCompletion ==
-                      100) {
-                    await PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: ProfileScreen());
-                    dashboardCOntroller.getDashboardData();
-                  } else {
-                    await PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: ChecklistScreen());
-                    dashboardCOntroller.getDashboardData();
-                  }
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: ColorConsts.kCardsColor,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(7),
-                    ),
-                    border: Border.all(
-                      color: ColorConsts.kCardsColor,
-                      width: 0,
-                    ),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      FittedBox(
-                          fit: BoxFit.fitWidth,
-                          child: Text(
-                            'Profile',
-                            style: AppStyles.mediumBoldBody(),
-                          )),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      dashboardCOntroller
-                                  .dashbaordData.value!.profileCompletion ==
-                              100
-                          ? SvgPicture.asset(
-                              'assets/icons/dashboard_checklist.svg',
-                              height: 32,
-                              color: Colors.green,
-                            )
-                          : const Icon(
-                              Icons.incomplete_circle,
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                              size: 32,
-                            ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Text(
-                          dashboardCOntroller
-                                      .dashbaordData.value!.profileCompletion !=
-                                  null
-                              ? '${dashboardCOntroller.dashbaordData.value!.profileCompletion}% '
-                              : '0% ',
-                          style: AppStyles.smallBody(
-                            ColorConsts.kHeadingsAndLogosColor,
-                          )),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const Expanded(
-              flex: 1,
-              child: SizedBox(),
-            ),
-            Expanded(
-              flex: 20,
-              child: GestureDetector(
-                onTap: () async {
-                  await PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: LeaderBoardScreen());
-                  dashboardCOntroller.getDashboardData();
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: ColorConsts.kCardsColor,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(6),
-                    ),
-                    border: Border.all(
-                      color: ColorConsts.kCardsColor,
-                      width: 0,
-                    ),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Text(
-                        'Rank',
-                        style: AppStyles.mediumBoldBody(),
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      SvgPicture.asset(
-                        'assets/icons/dashboard_rank.svg',
-                        height: 32,
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Text(
-                          dashboardCOntroller.dashbaordData.value!.ranking !=
-                                  null
-                              ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
-                              : '0',
-                          style: AppStyles.smallBody(
-                            ColorConsts.kHeadingsAndLogosColor,
-                          )),
-                      const SizedBox(
-                        height: 18,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const Expanded(
-              flex: 1,
-              child: SizedBox(),
-            ),
-            Expanded(
-              flex: 20,
-              child: GestureDetector(
-                onTap: () async {
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: PackagesScreen());
-                  dashboardCOntroller.getDashboardData();
-                },
-                child: Container(
-                    decoration: BoxDecoration(
-                      color: ColorConsts.kCardsColor,
-                      borderRadius: const BorderRadius.all(
-                        Radius.circular(6),
-                      ),
-                      border: Border.all(
+    return Obx(() => dashboardCOntroller.isLoading.value == true
+        ? Row(
+            children: [
+              shimmerLoaderTopGrid(),
+              shimmerLoaderTopGrid(),
+              shimmerLoaderTopGrid()
+            ],
+          )
+        : Container(
+            padding: const EdgeInsets.symmetric(
+                vertical: AlignmentConstants.spaceBetweenCards),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 20,
+                  child: GestureDetector(
+                    onTap: () async {
+                      if (dashboardCOntroller
+                              .dashbaordData.value!.profileCompletion ==
+                          100) {
+                        await PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: ProfileScreen());
+                        dashboardCOntroller.getDashboardData();
+                      } else {
+                        await PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: ChecklistScreen());
+                        dashboardCOntroller.getDashboardData();
+                      }
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
                         color: ColorConsts.kCardsColor,
-                        width: 0,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(7),
+                        ),
+                        border: Border.all(
+                          color: ColorConsts.kCardsColor,
+                          width: 0,
+                        ),
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          FittedBox(
+                              fit: BoxFit.fitWidth,
+                              child: Text(
+                                'Profile',
+                                style: AppStyles.mediumBoldBody(),
+                              )),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          dashboardCOntroller
+                                      .dashbaordData.value!.profileCompletion ==
+                                  100
+                              ? SvgPicture.asset(
+                                  'assets/icons/dashboard_checklist.svg',
+                                  height: 32,
+                                  color: Colors.green,
+                                )
+                              : const Icon(
+                                  Icons.incomplete_circle,
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  size: 32,
+                                ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                              dashboardCOntroller.dashbaordData.value!
+                                          .profileCompletion !=
+                                      null
+                                  ? '${dashboardCOntroller.dashbaordData.value!.profileCompletion}% '
+                                  : '0% ',
+                              style: AppStyles.smallBody(
+                                ColorConsts.kHeadingsAndLogosColor,
+                              )),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                        ],
                       ),
                     ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const SizedBox(
-                          height: 20,
+                  ),
+                ),
+                const Expanded(
+                  flex: 1,
+                  child: SizedBox(),
+                ),
+                Expanded(
+                  flex: 20,
+                  child: GestureDetector(
+                    onTap: () async {
+                      await PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: LeaderBoardScreen());
+                      dashboardCOntroller.getDashboardData();
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: ColorConsts.kCardsColor,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(6),
                         ),
-                        Text(
-                          'Packages',
-                          style: AppStyles.mediumBoldBody(),
+                        border: Border.all(
+                          color: ColorConsts.kCardsColor,
+                          width: 0,
                         ),
-                        const SizedBox(
-                          height: 20,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                            'Rank',
+                            style: AppStyles.mediumBoldBody(),
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          SvgPicture.asset(
+                            'assets/icons/dashboard_rank.svg',
+                            height: 32,
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                              dashboardCOntroller
+                                          .dashbaordData.value!.ranking !=
+                                      null
+                                  ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
+                                  : '0',
+                              style: AppStyles.smallBody(
+                                ColorConsts.kHeadingsAndLogosColor,
+                              )),
+                          const SizedBox(
+                            height: 18,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const Expanded(
+                  flex: 1,
+                  child: SizedBox(),
+                ),
+                Expanded(
+                  flex: 20,
+                  child: GestureDetector(
+                    onTap: () async {
+                      PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: PackagesScreen());
+                      dashboardCOntroller.getDashboardData();
+                    },
+                    child: Container(
+                        decoration: BoxDecoration(
+                          color: ColorConsts.kCardsColor,
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(6),
+                          ),
+                          border: Border.all(
+                            color: ColorConsts.kCardsColor,
+                            width: 0,
+                          ),
                         ),
-                        SvgPicture.asset(
-                          'assets/icons/dashboard_box.svg',
-                          height: 32,
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        Text(
-                            dashboardCOntroller.dashbaordData.value!.packages!
-                                .toString(),
-                            style: AppStyles.smallBody(
-                              ColorConsts.kHeadingsAndLogosColor,
-                            )),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                      ],
-                    )),
-              ),
-            )
-          ],
-        ),
-      );
-    }
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Text(
+                              'Packages',
+                              style: AppStyles.mediumBoldBody(),
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            SvgPicture.asset(
+                              'assets/icons/dashboard_box.svg',
+                              height: 32,
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Text(
+                                dashboardCOntroller
+                                    .dashbaordData.value!.packages!
+                                    .toString(),
+                                style: AppStyles.smallBody(
+                                  ColorConsts.kHeadingsAndLogosColor,
+                                )),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                          ],
+                        )),
+                  ),
+                )
+              ],
+            ),
+          ));
   }
 
   Widget shimmerLoaderTopGrid() => Expanded(

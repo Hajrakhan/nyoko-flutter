@@ -1,12 +1,14 @@
 import 'package:get/get.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/transactions.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/dashboard-data.dart';
 import 'package:nyoko/models/topten.dart';
 
 class DashboardController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool toptenLoading = false.obs;
+  PhotoshootController photoshootController = Get.find();
 
   Rx<DashbaordData?> dashbaordData = DashbaordData().obs;
   Rx<TopTenModel> topTenModel = TopTenModel().obs;
@@ -15,7 +17,6 @@ class DashboardController extends GetxController {
     isLoading.value = true;
     DashbaordData? dashbaordData1 = await Profile.getDashboardData();
     dashbaordData = dashbaordData1.obs;
-    print('hey');
     isLoading.value = false;
   }
 

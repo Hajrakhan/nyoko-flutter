@@ -27,6 +27,13 @@ class PhotoshootController extends GetxController {
     "Withdrawn",
     "Refunded "
   ];
+  @override
+  void onInit() {
+    getBookingsBe();
+    location.value = "";
+
+    super.onInit();
+  }
 
   RxList<BookingModel> bookings = <BookingModel>[].obs;
 
@@ -47,13 +54,6 @@ class PhotoshootController extends GetxController {
   var selectedPkg;
   RxString currency = "".obs;
   Rx<TextEditingController> descriptionController = TextEditingController().obs;
-
-  @override
-  void onInit() {
-    location.value = "";
-    getBookingsBe();
-    super.onInit();
-  }
 
   reset() {
     location.value = "";
