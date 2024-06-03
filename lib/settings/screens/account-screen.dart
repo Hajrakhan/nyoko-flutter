@@ -5,6 +5,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
@@ -51,6 +52,8 @@ class AccountScreen extends StatelessWidget {
                       color: ColorConsts.kBodyTextColor,
                     ),
                     onTap: () {
+                      Get.delete<AccountController>();
+
                       PersistentNavBarNavigator.pushNewScreen(context,
                           screen: const RevenueScreen());
                     }),
@@ -62,6 +65,7 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
+                    Get.delete<AccountController>();
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: ChangeEmailScreen());
                   }),
@@ -74,6 +78,8 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
+                    Get.delete<AccountController>();
+
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: ChangePassword());
                   }),
@@ -85,6 +91,8 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
+                    Get.delete<AccountController>();
+
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: ChangeUsernameScreen());
                   }),
@@ -96,6 +104,8 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
+                    Get.delete<AccountController>();
+
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: ChangeCurrency());
                   }),
@@ -107,6 +117,8 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
+                    Get.delete<AccountController>();
+
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: BlockedUsersScreen());
                   }),
@@ -118,6 +130,8 @@ class AccountScreen extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   ),
                   onTap: () {
+                    Get.delete<AccountController>();
+
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: DeleteAccount());
                   }),
