@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
 
@@ -26,8 +27,10 @@ class LoginController extends GetxController {
 
   signup(context) => GoRouter.of(context).push('/${AppRoutes.inviteScreen}');
 
-  forgetPassword(context) =>
-      GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
+  forgetPassword(context) {
+    Get.delete<ResetPasswordController>();
+    GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
+  }
 
   Future<void> login(context) async {
     try {

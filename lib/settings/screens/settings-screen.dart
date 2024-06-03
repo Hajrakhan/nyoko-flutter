@@ -212,32 +212,9 @@ class SettingScreen extends StatelessWidget {
                             onTap: () {
                               AuthController().logout().then(
                                     (value) => {
-                                      // Get.delete<LoginController>(),
-                                      // PersistentNavBarNavigator.pushNewScreen(
-                                      //   context,
-                                      //   screen: SplashScreen(),
-                                      //   withNavBar:
-                                      //       false, // OPTIONAL VALUE. True by default.
-                                      //   pageTransitionAnimation:
-                                      //       PageTransitionAnimation.cupertino,
-                                      // )
-                                      // bottombarController.onreset(),
-                                      // Navigator.of(context).pushAndRemoveUntil(
-                                      //   CupertinoPageRoute(
-                                      //     builder: (BuildContext context) {
-                                      //       return SplashScreen();
-                                      //     },
-                                      //   ),
-                                      //   (_) => false,
-                                      // )
-                                      // Navigator.of(context,
-                                      //         rootNavigator: false)
-                                      //     .pushReplacement(MaterialPageRoute(
-                                      //         builder: (context) =>
-                                      //             new LoginScreen()))
+                                      Get.delete<LoginController>(),
                                       Navigator.of(context)
                                           .popUntil((route) => route.isFirst),
-
                                       PersistentNavBarNavigator.pushNewScreen(
                                         context,
                                         withNavBar: false,

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 
 class SignupInviteController extends GetxController {
@@ -84,6 +85,7 @@ class SignupInviteController extends GetxController {
       otpControllers.map((controller) => controller.text).toList().join(),
     ).then((value) {
       if (value == 200) {
+        Get.delete<SignupController>();
         EasyLoading.dismiss();
         GoRouter.of(context).pushReplacement('/${AppRoutes.signupScreen}');
       } else {

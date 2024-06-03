@@ -1,7 +1,6 @@
 import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_options.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -18,12 +17,12 @@ import 'package:nyoko/models/template.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer_controller.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/widgets/shimmer.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/bookings/create-booking/create-booking-screen.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/widgets/picturecarasul.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/widgets/shimmer.dart';
+import 'package:nyoko/search/widgets/user-lazy-loading.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
@@ -51,32 +50,36 @@ class PhotographerProfile extends StatelessWidget {
     PhotographerController profileController =
         Get.put(PhotographerController());
     profileController.getPhotographerProfileById(id);
-    return Scaffold(
-        backgroundColor: ColorConsts.kBackgroundColor,
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          backgroundColor: Colors.transparent,
-          elevation: 20,
-          actions: [
-            if (!profileController.isMe(id))
-              IconButton(
-                  onPressed: () => {
-                        _showBottomSheet(
-                            profileController.photographerProfile.value,
-                            context)
-                      },
-                  icon: const Icon(Icons.more_vert)),
-          ],
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back_ios_new),
-            onPressed: () {
-              Navigator.pop(context);
-            },
-          ),
-        ),
-        body: SingleChildScrollView(
-            child: Obx(() =>
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return Obx(() => searchedModelData == null &&
+            profileController.loading.value == true
+        ? shimmerEffect(context)
+        : Scaffold(
+            backgroundColor: ColorConsts.kBackgroundColor,
+            appBar: AppBar(
+              automaticallyImplyLeading: false,
+              backgroundColor: Colors.transparent,
+              elevation: 20,
+              actions: [
+                if (!profileController.isMe(id))
+                  IconButton(
+                      onPressed: () => {
+                            _showBottomSheet(
+                                profileController.photographerProfile.value,
+                                context)
+                          },
+                      icon: const Icon(Icons.more_vert)),
+              ],
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back_ios_new),
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+              ),
+            ),
+            body: SingleChildScrollView(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                   Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: AlignmentConstants.horizontalPadding),
@@ -532,10 +535,13 @@ class PhotographerProfile extends StatelessWidget {
                                   withNavBar: false,
                                   screen: MessagingScreen(
                                     chatId: value.chat!.id,
-                                    name:
-                                        ' ${searchedModelData!.photographer!.firstName} ${searchedModelData!.photographer!.lastName}',
-                                    avatar: searchedModelData!
-                                        .photographer!.profilePhoto,
+                                    name: searchedModelData == null
+                                        ? ' ${snapshot.firstName} ${snapshot.lastName}'
+                                        : ' ${searchedModelData!.photographer!.firstName} ${searchedModelData!.photographer!.lastName}',
+                                    avatar: searchedModelData == null
+                                        ? snapshot.profilePhoto
+                                        : searchedModelData!
+                                            .photographer!.profilePhoto,
                                   ))
                               // GoRouter.of(context).push(
                               //     '/Messages-screen/${id}/${value.chat!.id}',

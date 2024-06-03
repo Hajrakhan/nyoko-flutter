@@ -4,7 +4,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 
 Widget buttonCustom(
-    {required String title, required Function()? onPressed, context}) {
+    {required String title, required Function()? onPressed, required context}) {
   return SizedBox(
     width: double.infinity,
     height: 46,

@@ -29,7 +29,7 @@ class AppString {
   static String forgetPassword = 'Forgot Password?';
   static String forgotPasswordBody =
       'Enter your email address below, and we will send you a code to reset your password.';
-  static String forgotPasswordButton = 'send';
+  static String forgotPasswordButton = 'Send';
 
   static String resetPasswordHeading = 'Reset Password';
   static String resetPasswordBody =
