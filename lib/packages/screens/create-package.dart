@@ -30,11 +30,8 @@ class CreatePkgWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    PackagesController packagesController = Get.find();
-    ProfileController profileController = Get.put(ProfileController());
-    profileController.getMyCurrency();
-    packagesController.resetControllers();
-    packagesController.getAllCatagories();
+    PackagesController packagesController = Get.put(PackagesController());
+
     return Scaffold(
         appBar: AppBar(),
         body: Obx(
@@ -251,7 +248,8 @@ class CreatePkgWidget extends StatelessWidget {
                               controller: packagesController.priceController,
                               inputType: TextInputType.number,
                               obscureText: false,
-                              currency: profileController.myCurrency.value,
+                              currency: packagesController
+                                  .profileController.myCurrency.value,
                               context: context,
                               validator: Validators.priceValidation),
 
@@ -283,8 +281,9 @@ class CreatePkgWidget extends StatelessWidget {
                                 )
                               : const SizedBox(),
 
-                          packagesController
-                                  .predictions.value.predictions.isNotEmpty
+                          packagesController.predictions.value.predictions
+                                      .isNotEmpty &&
+                                  packagesController.locations.isEmpty
                               ? ListView.builder(
                                   shrinkWrap: true,
                                   itemCount: packagesController

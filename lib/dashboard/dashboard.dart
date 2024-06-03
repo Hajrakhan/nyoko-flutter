@@ -308,7 +308,7 @@ class DashboardScreen extends StatelessWidget {
                   flex: 20,
                   child: GestureDetector(
                     onTap: () async {
-                      PersistentNavBarNavigator.pushNewScreen(context,
+                      await PersistentNavBarNavigator.pushNewScreen(context,
                           screen: PackagesScreen());
                       dashboardCOntroller.getDashboardData();
                     },

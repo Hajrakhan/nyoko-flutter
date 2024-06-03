@@ -155,7 +155,7 @@ class BottomBarNew extends StatelessWidget {
               backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
               handleAndroidBackButtonPress: true,
               resizeToAvoidBottomInset: false,
-              stateManagement: true,
+              stateManagement: false,
 
               hideNavigationBar: //hide if keyboard is open
                   MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,

@@ -121,65 +121,73 @@ class ReviewSectionWidget extends StatelessWidget {
                                     )),
                           )
                     : SizedBox(),
-                photographerProfile!.reviewsAsUser!.isNotEmpty
-                    ? ListView.builder(
-                        itemCount:
-                            photographerProfile!.reviewsAsUser!.length > 3
-                                ? (3 + 1)
-                                : photographerProfile!.reviewsAsUser!.length,
-                        itemBuilder: (context, i) {
-                          if (photographerProfile!.reviewsAsUser!.length > 3 &&
-                              i == 3) {
-                            return Padding(
-                              padding: const EdgeInsets.only(top: 10),
-                              child: GestureDetector(
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => ReviewsScreen(
-                                        ratingAsUser: photographerProfile!
-                                            .totalRatingAsUser,
-                                        totalReviewsAsUser: photographerProfile!
-                                            .totalReviewsAsUser,
-                                        userId:
-                                            photographerProfile!.id!.toString(),
-                                        rating:
-                                            photographerProfile!.totalRating,
-                                        totalReviews:
-                                            photographerProfile!.totalReviews,
-                                        selectedTab: 1,
+                photographerProfile!.reviewsAsUser == null
+                    ? SizedBox()
+                    : photographerProfile!.reviewsAsUser!.isNotEmpty
+                        ? ListView.builder(
+                            itemCount:
+                                photographerProfile!.reviewsAsUser!.length > 3
+                                    ? (3 + 1)
+                                    : photographerProfile!
+                                        .reviewsAsUser!.length,
+                            itemBuilder: (context, i) {
+                              if (photographerProfile!.reviewsAsUser!.length >
+                                      3 &&
+                                  i == 3) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(top: 10),
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => ReviewsScreen(
+                                            ratingAsUser: photographerProfile!
+                                                .totalRatingAsUser,
+                                            totalReviewsAsUser:
+                                                photographerProfile!
+                                                    .totalReviewsAsUser,
+                                            userId: photographerProfile!.id!
+                                                .toString(),
+                                            rating: photographerProfile!
+                                                .totalRating,
+                                            totalReviews: photographerProfile!
+                                                .totalReviews,
+                                            selectedTab: 1,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    child: Container(
+                                      width: double.infinity,
+                                      height: 50,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(7),
+                                        border: Border.all(
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor,
+                                          width: 1,
+                                        ),
+                                      ),
+                                      child: Center(
+                                        child: Text('Show all reviews',
+                                            style: AppStyles.bodyBold()),
                                       ),
                                     ),
-                                  );
-                                },
-                                child: Container(
-                                  width: double.infinity,
-                                  height: 50,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(7),
-                                    border: Border.all(
-                                      color: ColorConsts.kHeadingsAndLogosColor,
-                                      width: 1,
-                                    ),
                                   ),
-                                  child: Center(
-                                    child: Text('Show all reviews',
-                                        style: AppStyles.bodyBold()),
-                                  ),
-                                ),
-                              ),
-                            );
-                          } else {
-                            return reviewCard(
-                                photographerProfile!.reviewsAsUser![i], false);
-                          }
-                        })
-                    : Center(
-                        child: Text("You don't have any reviews at the moment",
-                            style: AppStyles.captionLightBold(
-                                color: ColorConsts.kBodyTextColor)),
-                      )
+                                );
+                              } else {
+                                return reviewCard(
+                                    photographerProfile!.reviewsAsUser![i],
+                                    false);
+                              }
+                            })
+                        : Center(
+                            child: Text(
+                                "You don't have any reviews at the moment",
+                                style: AppStyles.captionLightBold(
+                                    color: ColorConsts.kBodyTextColor)),
+                          )
               ]),
         ),
       ],

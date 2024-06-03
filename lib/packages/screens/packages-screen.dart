@@ -86,10 +86,8 @@ class PackagesScreen extends StatelessWidget {
                                   } else if (packagesController
                                           .packages.length <
                                       4) {
-                                    packagesController.predictions.value =
-                                        FindAutocompletePredictionsResponse([]);
-
                                     return createpkgButton(context, () {
+                                      packagesController.resetControllers();
                                       PersistentNavBarNavigator.pushNewScreen(
                                           context,
                                           screen: CreatePkgWidget());

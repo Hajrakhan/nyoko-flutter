@@ -7,8 +7,10 @@ import 'package:nyoko/backend/locations.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class PackagesController extends GetxController {
+  RxBool locationSelected = false.obs;
   RxList<PackageModel> packages = <PackageModel>[].obs;
   // int? noOfPackage;
   RxBool isLoading = false.obs;
@@ -42,19 +44,15 @@ class PackagesController extends GetxController {
 
   Rx<FindAutocompletePredictionsResponse> predictions =
       const FindAutocompletePredictionsResponse([]).obs;
+  ProfileController profileController = Get.put(ProfileController());
 
-  resetControllers() {
-    titleController.text = "";
-    selectedCategory = null;
-    priceController.text = "";
-    selectedImagePath.value = "";
-    durationController.text = "";
-    photoController.text = "";
-    descriptionController.text = "";
-    error.value = "";
-    isError.value = false;
-    locationIds = [];
-    locations.value = [];
+  @override
+  void onInit() {
+    // TODO: implement onInit
+    profileController.getMyCurrency();
+    getAllCatagories();
+
+    super.onInit();
   }
 
   Future<void> getPackages() async {
@@ -78,6 +76,23 @@ class PackagesController extends GetxController {
 
   getLocations(index) {
     return location;
+  }
+
+  resetControllers() {
+    predictions.value = const FindAutocompletePredictionsResponse([]);
+    predictions.refresh();
+
+    titleController.text = "";
+    selectedCategory = null;
+    priceController.text = "";
+    selectedImagePath.value = "";
+    durationController.text = "";
+    photoController.text = "";
+    descriptionController.text = "";
+    error.value = "";
+    isError.value = false;
+    locationIds = [];
+    locations.value = [];
   }
 
   initializeEditPackage(index) async {
@@ -195,6 +210,9 @@ class PackagesController extends GetxController {
       areaLevel2: suggestion.secondaryText,
       country: suggestion.secondaryText.trim().split(',').last,
     );
+    predictions.value = const FindAutocompletePredictionsResponse([]);
+    predictions.refresh();
+
     addLocation(location1).then((value) {
       packages[index].location![0].address = value.address;
       location[0].address = value.address!;
@@ -233,6 +251,8 @@ class PackagesController extends GetxController {
       locationIds.add(value.id!);
       EasyLoading.dismiss();
       isError.value = false;
+      locationSelected.value = true;
+
       error.value = 'Location added successfully';
     });
   }
@@ -240,6 +260,7 @@ class PackagesController extends GetxController {
   deleteLocation(LocationsModel e) {
     locations.remove(e);
     locationIds.remove(e.id);
+    locationSelected.value = false;
     location.refresh();
   }
 
