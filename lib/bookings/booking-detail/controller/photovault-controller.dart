@@ -19,10 +19,7 @@ class PhotovaultController extends GetxController {
   setVariables(bookingId) {
     filerManagerController.allFiles.value = [];
     filerManagerController.pendingPhotos.value = 0;
-    filerManagerController.totalPhotos.value = 0;
     filerManagerController.uploaded.value = 0;
-    // pendingPhotos = [];
-    // dropboxFile = [];
     Job? job = filerManagerController.jobs.isNotEmpty
         ? filerManagerController.jobs
             .firstWhereOrNull((a) => a.bookingId == bookingId)
@@ -58,17 +55,15 @@ class PhotovaultController extends GetxController {
         "url": element.file,
       });
     }
-    filerManagerController.totalPhotos.value =
-        filerManagerController.allFiles.length;
     filerManagerController.uploaded.value =
-        (filerManagerController.totalPhotos -
+        (filerManagerController.allFiles.length -
                     filerManagerController.pendingPhotos.value) <
                 0
             ? 0
-            : filerManagerController.totalPhotos.value -
+            : filerManagerController.allFiles.length -
                 filerManagerController.pendingPhotos.value;
-    print('total photos is ${filerManagerController.totalPhotos.value}');
-    print('uploading photos is ${filerManagerController.uploaded.value}');
+
+    filerManagerController.allFiles.refresh();
   }
 
   Future getDeliverables(bookingId) async {
@@ -85,7 +80,6 @@ class PhotovaultController extends GetxController {
     isLoading.value = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     dropboxFile = await photovaultBackend.getPictures(bookingId);
-    FileManagerController filerManagerController = FileManagerController();
     if (filerManagerController.jobs.isNotEmpty) {
       Iterable<Job> job = filerManagerController.jobs.where(
         (element) => element.bookingId == bookingId,
@@ -94,7 +88,6 @@ class PhotovaultController extends GetxController {
         job.first.uploadedFiles = [];
       }
     }
-
     files = dropboxFile.map((e) => e.file ?? '').toList();
 
     isLoading.value = false;
@@ -108,12 +101,8 @@ class PhotovaultController extends GetxController {
   }
 
   Future<void> deleteFile(int deliverableId, int? fileId) async {
-    await PhotovaultBackend.deleteFile(deliverableId, fileId).then((value) => {
-          if (value == 200)
-            {
-              // removePortfolio(id.toString())
-            }
-        });
+    await PhotovaultBackend.deleteFile(deliverableId, fileId)
+        .then((value) => {if (value == 200) {}});
   }
 
   uploadImages(context, bookingId) async {
@@ -141,8 +130,8 @@ class PhotovaultController extends GetxController {
               },
 
             await fileManagerController.uploadFiles(bookingId),
-            setVariables(bookingId),
           });
+      setVariables(bookingId);
     }
     EasyLoading.dismiss();
   }
