@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
@@ -85,6 +86,9 @@ class PackagesScreen extends StatelessWidget {
                                   } else if (packagesController
                                           .packages.length <
                                       4) {
+                                    packagesController.predictions.value =
+                                        FindAutocompletePredictionsResponse([]);
+
                                     return createpkgButton(context, () {
                                       PersistentNavBarNavigator.pushNewScreen(
                                           context,

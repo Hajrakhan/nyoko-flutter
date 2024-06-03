@@ -77,7 +77,6 @@ class PhotovaultController extends GetxController {
   }
 
   Future<void> getFiles(int bookingId) async {
-    isLoading.value = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     dropboxFile = await photovaultBackend.getPictures(bookingId);
     if (filerManagerController.jobs.isNotEmpty) {
@@ -89,8 +88,6 @@ class PhotovaultController extends GetxController {
       }
     }
     files = dropboxFile.map((e) => e.file ?? '').toList();
-
-    isLoading.value = false;
   }
 
   //get download link

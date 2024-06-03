@@ -13,6 +13,7 @@ import 'package:nyoko/settings/account_settings/screens/change_username_screen.d
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/account_settings/screens/revenue.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
@@ -105,6 +106,7 @@ class AccountScreen extends StatelessWidget {
                   ),
                   onTap: () {
                     Get.delete<AccountController>();
+                    Get.delete<ProfileController>();
 
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: ChangeCurrency());

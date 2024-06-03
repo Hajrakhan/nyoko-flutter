@@ -87,35 +87,35 @@ class UploadManagerScreen extends StatelessWidget {
                           if (index == 0) {
                             return uploadPhotosButton(context);
                           }
-                          return GestureDetector(
-                            onTap: () {
-                              GoRouter.of(context).push(
-                                  '/${'/${AppRoutes.viewPictureScreen}'}',
-                                  extra: {
-                                    "url": filerManagerController
-                                        .allFiles[index - 1]["url"]!,
-                                    "fromFile": false,
-                                  });
-                            },
-                            child: filerManagerController.allFiles[index - 1]
-                                        ["isFile"] ==
-                                    true
-                                ? fileShowWidget(
-                                    url: filerManagerController
-                                        .allFiles[index - 1]['url'],
-                                    context: context)
-                                : ImageShowElement(
-                                    bookingStatus: bookingStatus,
-                                    deliverableId:
-                                        photovaultController.folderName!.id,
-                                    url: filerManagerController
-                                        .allFiles[index - 1]["url"]!,
-                                    thumbnail: '',
-                                    id: filerManagerController
-                                        .allFiles[index - 1]["id"]
-                                        .toString(),
-                                  ),
-                          );
+                          return Obx(() => GestureDetector(
+                                onTap: () {
+                                  GoRouter.of(context).push(
+                                      '/${'/${AppRoutes.viewPictureScreen}'}',
+                                      extra: {
+                                        "url": filerManagerController
+                                            .allFiles[index - 1]["url"]!,
+                                        "fromFile": false,
+                                      });
+                                },
+                                child: filerManagerController
+                                            .allFiles[index - 1]["isFile"] ==
+                                        true
+                                    ? fileShowWidget(
+                                        url: filerManagerController
+                                            .allFiles[index - 1]['url'],
+                                        context: context)
+                                    : ImageShowElement(
+                                        bookingStatus: bookingStatus,
+                                        deliverableId:
+                                            photovaultController.folderName!.id,
+                                        url: filerManagerController
+                                            .allFiles[index - 1]["url"]!,
+                                        thumbnail: '',
+                                        id: filerManagerController
+                                            .allFiles[index - 1]["id"]
+                                            .toString(),
+                                      ),
+                              ));
                         },
                       ),
                     ],

@@ -224,6 +224,7 @@ class PackagesController extends GetxController {
           .last,
     );
     predictions.value = const FindAutocompletePredictionsResponse([]);
+    predictions.refresh();
 
     locationLoading.value = true;
     addLocation(location).then((value) {
@@ -268,6 +269,7 @@ class PackagesController extends GetxController {
       );
       EasyLoading.show(status: 'Creating package');
       Bookings().createnewBookingItem(bookingItem).then((value) {
+        getPackages();
         EasyLoading.dismiss();
         if (value == 201) {
           EasyLoading.showSuccess('Package created successfully');

@@ -99,6 +99,7 @@ class SettingScreen extends StatelessWidget {
                         color: ColorConsts.kBodyTextColor,
                       ),
                       onTap: () {
+                        Get.delete<ProfileController>();
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: ProfileScreen());
                       },
