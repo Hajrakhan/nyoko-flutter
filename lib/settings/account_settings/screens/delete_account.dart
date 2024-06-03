@@ -6,12 +6,15 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/settings/account_settings/payment/widgets/inputfeild.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/splash/splash_screen.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 // Your imports remain the same...
 
@@ -365,10 +368,16 @@ class _DeleteAccountState extends State<DeleteAccount> {
                             if (value == 200) {
                               Navigator.of(context).pop();
                               Navigator.of(context).pop();
-
-                              authController.logout().then(
+                              AuthController().logout().then(
                                     (value) => {
-                                      GoRouter.of(context).go('/splash'),
+                                      Get.delete<LoginController>(),
+                                      Navigator.of(context)
+                                          .popUntil((route) => route.isFirst),
+                                      PersistentNavBarNavigator.pushNewScreen(
+                                        context,
+                                        withNavBar: false,
+                                        screen: SplashScreen(),
+                                      )
                                     },
                                   );
                             } else if (value == 403) {
