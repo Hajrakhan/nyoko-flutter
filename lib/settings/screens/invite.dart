@@ -7,7 +7,6 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
-import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
@@ -52,7 +51,7 @@ class InviteScreen extends StatelessWidget {
                       : const SizedBox.shrink(),
                   ReusedWidgets.inputCustom(
                       hint: TextFieldHint.emailFeildHint,
-                      controller: settingController.detailsController,
+                      controller: settingController.emailController,
                       obscureText: false,
                       trailingIcon: null,
                       keyboardType: TextInputType.text,

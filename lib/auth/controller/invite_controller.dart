@@ -22,10 +22,7 @@ class SignupInviteController extends GetxController {
 
   Rx<TextEditingController> emailController = TextEditingController().obs;
   Rx<String> error = ''.obs;
-  // final formKey = GlobalKey<FormState>();
-
   String get getError => error.value;
-  // GlobalKey<FormState> get getFormKey => formKey;
 
   @override
   void onInit() {
