@@ -72,7 +72,7 @@ class BottomBarNew extends StatelessWidget {
       PhotoshootScreen(),
       const CalenderScreen(),
       NotificationsScreen(),
-      const SettingScreen(),
+      SettingScreen(),
     ];
   }
 
@@ -104,7 +104,7 @@ class BottomBarNew extends StatelessWidget {
   // void initState() {
   //   // Provider.of<ChatProvider>(context, listen: false).getPaginatedChats();
 
-  //   // _controller =
+  //   // _controller =;
   //   super.initState();
   //   AuthController().verifyToken().then((value) => {
   //         if (value != 200)

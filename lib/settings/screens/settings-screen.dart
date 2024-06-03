@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -7,7 +8,9 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -28,7 +31,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class SettingScreen extends StatelessWidget {
-  const SettingScreen({super.key});
+  SettingScreen({super.key});
   final bool isSwitching = false;
 
   @override
@@ -209,14 +212,36 @@ class SettingScreen extends StatelessWidget {
                             onTap: () {
                               AuthController().logout().then(
                                     (value) => {
-                                      Get.delete<LoginController>(),
+                                      // Get.delete<LoginController>(),
+                                      // PersistentNavBarNavigator.pushNewScreen(
+                                      //   context,
+                                      //   screen: SplashScreen(),
+                                      //   withNavBar:
+                                      //       false, // OPTIONAL VALUE. True by default.
+                                      //   pageTransitionAnimation:
+                                      //       PageTransitionAnimation.cupertino,
+                                      // )
+                                      // bottombarController.onreset(),
+                                      // Navigator.of(context).pushAndRemoveUntil(
+                                      //   CupertinoPageRoute(
+                                      //     builder: (BuildContext context) {
+                                      //       return SplashScreen();
+                                      //     },
+                                      //   ),
+                                      //   (_) => false,
+                                      // )
+                                      // Navigator.of(context,
+                                      //         rootNavigator: false)
+                                      //     .pushReplacement(MaterialPageRoute(
+                                      //         builder: (context) =>
+                                      //             new LoginScreen()))
+                                      Navigator.of(context)
+                                          .popUntil((route) => route.isFirst),
+
                                       PersistentNavBarNavigator.pushNewScreen(
                                         context,
+                                        withNavBar: false,
                                         screen: SplashScreen(),
-                                        withNavBar:
-                                            false, // OPTIONAL VALUE. True by default.
-                                        pageTransitionAnimation:
-                                            PageTransitionAnimation.cupertino,
                                       )
                                     },
                                   );
