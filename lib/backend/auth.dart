@@ -76,7 +76,7 @@ class Auth {
         storage.setItem('access', login.token);
         return response.statusCode;
       } else {
-        return response.statusCode;
+        throw Exception('Email already exists');
       }
     } catch (e, s) {
       throw Exception(e);
