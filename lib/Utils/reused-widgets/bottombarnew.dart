@@ -26,8 +26,8 @@ class BottombarController extends GetxController {
   @override
   void onInit() {
     notificationController.getChats();
-    notificationController.getNewNotifications();
-    if (ProfileController().isVerifiedPhotographer == true) {
+    // notificationController.getNewNotifications();
+    ifProfileController().isVerifiedPhotographer == true) {
       dashboardController.getDashboardData();
       photoshootController.getBookingsBe();
     }
@@ -40,6 +40,8 @@ class BottombarController extends GetxController {
     } else if (index == 1 ||
         (ProfileController().isVerifiedPhotographer && index == 2)) {
       photoshootController.getBookingsBe();
+    } else if (index == 3) {
+      notificationController.pagingController.value.refresh();
     }
 
     controller.index = index;

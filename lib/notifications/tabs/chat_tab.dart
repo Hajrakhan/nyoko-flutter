@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -73,6 +72,9 @@ class ChatTab extends StatelessWidget {
                     PersistentNavBarNavigator.pushNewScreen(context,
                         withNavBar: false,
                         screen: MessagingScreen(
+                          id: isPhotographer
+                              ? chats.chat!.userId!.id!
+                              : chats.chat!.photographerId!.id!,
                           chatId: chats.chat!.id,
                           name: isPhotographer
                               ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'

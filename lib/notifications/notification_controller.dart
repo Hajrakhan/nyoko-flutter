@@ -34,6 +34,8 @@ class NotificationController extends GetxController {
 
   @override
   void onInit() {
+    pagingController.value.itemList = [];
+
     pagingController.value.addPageRequestListener((pageKey) {
       _fetchPage(pageKey);
     });
@@ -162,7 +164,12 @@ class NotificationController extends GetxController {
   }
 
   void addNotification(NotificationModel notification) {
-    notificationsList.insert(0, notification);
+    print(
+        notificationsList.contains((element) => element.id != notification.id));
+    if (!notificationsList
+        .contains((element) => element.id != notification.id)) {
+      notificationsList.insert(0, notification);
+    }
   }
 
   void sendPushNotification(NotificationModel notification) async {
