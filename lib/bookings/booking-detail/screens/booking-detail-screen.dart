@@ -256,9 +256,6 @@ class ViewBookingDetailScreen extends StatelessWidget {
                 onTap: () async {
                   PersistentNavBarNavigator.pushNewScreen(context,
                       screen: ViewPhotosScreen());
-                  // GoRouter.of(context).push(
-                  //   '/${AppRoutes.viewPhotosScreen}',
-                  // );
                 },
                 child: Container(
                   padding: const EdgeInsets.all(10),

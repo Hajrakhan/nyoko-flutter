@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/search.dart';
@@ -15,6 +16,7 @@ import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class ProfileController extends GetxController {
   final formKey = GlobalKey<FormState>();
@@ -34,7 +36,7 @@ class ProfileController extends GetxController {
   TextEditingController lastName = TextEditingController();
   TextEditingController gender = TextEditingController();
   TextEditingController homeAdress = TextEditingController();
-  TextEditingController dobController = TextEditingController();
+  Rx<TextEditingController> dobController = TextEditingController().obs;
   TextEditingController phoneController = TextEditingController();
   TextEditingController languageController = TextEditingController();
   TextEditingController bioController = TextEditingController();
@@ -91,7 +93,7 @@ class ProfileController extends GetxController {
     lastName.text = profile.value.lastName!;
     gender.text = profile.value.gender!;
     homeAdress.text = profile.value.homeLocation!;
-    dobController.text =
+    dobController.value.text =
         '${profile.value.dateBirth!.day} ${monthName(profile.value.dateBirth!.month!)} ${profile.value.dateBirth!.year}';
     selectedDate = profile.value.dateBirth;
     phoneController.text = profile.value.phone!;
@@ -105,7 +107,7 @@ class ProfileController extends GetxController {
     lastName.dispose();
     gender.dispose();
     homeAdress.dispose();
-    dobController.dispose();
+    dobController.value.dispose();
     phoneController.dispose();
     languageController.dispose();
     bioController.dispose();
@@ -113,41 +115,46 @@ class ProfileController extends GetxController {
   }
 
   editProfile(context) {
-    FocusScope.of(context).unfocus();
-
-    ProfileModel profileModel = ProfileModel(
-      firstName: firstName.text,
-      lastName: lastName.text,
-      gender: gender.text,
-      homeLocation: homeAdress.text,
-      dateBirth: selectedDate ??
-          DateTime.now().subtract(const Duration(days: 18 * 365)),
-      phone: phoneController.text,
-      languages: languageController.text,
-      about: bioController.text,
-      camera: cameraController.text,
-    );
-    if (formKey.currentState!.validate()) {
-      EasyLoading.show(status: 'Updating');
-
-      Profile.updateProfile(profileModel).then((value) => {
-            EasyLoading.dismiss(),
-            if (value == 200)
-              {
-                //alert
-                isError.value = false,
-                error.value = 'Profile Updated Successfully',
-                getFullProfile()
-              }
-            else if (value == 500)
-              {
-                isError.value = true,
-                error.value = "Age must be greater than 18"
-              }
-          });
-    } else {
+    if (!isAdult(selectedDate!)) {
+      error.value = 'Age must be greater then 18';
       isError.value = true;
-      error.value = "something went wrong";
+    } else {
+      FocusScope.of(context).unfocus();
+
+      ProfileModel profileModel = ProfileModel(
+        firstName: firstName.text,
+        lastName: lastName.text,
+        gender: gender.text,
+        homeLocation: homeAdress.text,
+        dateBirth: selectedDate ??
+            DateTime.now().subtract(const Duration(days: 18 * 365)),
+        phone: phoneController.text,
+        languages: languageController.text,
+        about: bioController.text,
+        camera: cameraController.text,
+      );
+      if (formKey.currentState!.validate()) {
+        EasyLoading.show(status: 'Updating');
+
+        Profile.updateProfile(profileModel).then((value) => {
+              EasyLoading.dismiss(),
+              if (value == 200)
+                {
+                  //alert
+                  isError.value = false,
+                  error.value = 'Profile Updated Successfully',
+                  getProfile()
+                }
+              else if (value == 500)
+                {
+                  isError.value = true,
+                  error.value = "Age must be greater than 18"
+                }
+            });
+      } else {
+        isError.value = true;
+        error.value = "something went wrong";
+      }
     }
   }
 
@@ -251,5 +258,17 @@ class ProfileController extends GetxController {
       return true;
     }
     return true;
+  }
+
+  bool isAdult(DateTime birthDate) {
+    DateTime today = DateTime.now();
+
+    int yearDiff = today.year - birthDate.year;
+    int monthDiff = today.month - birthDate.month;
+    int dayDiff = today.day - birthDate.day;
+
+    return yearDiff > 18 ||
+        yearDiff == 18 && monthDiff > 0 ||
+        yearDiff == 18 && monthDiff == 0 && dayDiff >= 0;
   }
 }
