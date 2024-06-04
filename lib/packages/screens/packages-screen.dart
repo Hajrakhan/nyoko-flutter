@@ -261,34 +261,33 @@ class PackagesScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                Expanded(
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          const Icon(
-                            Icons.location_on_outlined,
-                            size: 17,
-                            color: ColorConsts.kCancelButtonColor,
-                          ),
-                          const SizedBox(width: 3),
-                          Expanded(
-                            child: Text(
-                              location,
-                              maxLines: 2,
-                              // textAlign: TextAlign.end,
-                              style: const TextStyle(
-                                  color: ColorConsts.kBodyTextColor,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  fontFamily: kFontFamily,
-                                  overflow: TextOverflow.ellipsis),
-                            ),
-                          ),
-                        ]),
+                Container(
+                  width: 150,
+                  margin: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      const Icon(
+                        Icons.location_on_outlined,
+                        size: 17,
+                        color: ColorConsts.kCancelButtonColor,
+                      ),
+                      const SizedBox(width: 3),
+                      Text(
+                        location.length > 15
+                            ? '${location.substring(0, 15)}...'
+                            : location,
+                        style: const TextStyle(
+                            color: ColorConsts.kBodyTextColor,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            fontFamily: kFontFamily,
+                            overflow: TextOverflow.ellipsis),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
                   ),
-                ),
+                )
               ],
             ),
             const SizedBox(height: 10),
