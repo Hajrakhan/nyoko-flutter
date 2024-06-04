@@ -70,7 +70,6 @@ class HomeController extends GetxController {
     PersistentNavBarNavigator.pushNewScreen(context,
         screen: PhotographerProfile(
           id: id,
-          searchedModelData: searched!,
         ));
   }
 

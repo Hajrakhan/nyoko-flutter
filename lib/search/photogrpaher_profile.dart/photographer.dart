@@ -22,10 +22,8 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/bookings/create-booking/create-booking-screen.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/widgets/shimmer.dart';
-import 'package:nyoko/search/widgets/user-lazy-loading.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
-import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -36,13 +34,11 @@ import '../../../Utils/consts/color_consts.dart';
 
 class PhotographerProfile extends StatelessWidget {
   final int id;
-  SearchedUserModel? searchedModelData;
   final TextEditingController _detailsController = TextEditingController();
 
   PhotographerProfile({
     Key? key,
     required this.id,
-    this.searchedModelData,
   }) : super(key: key);
 
   @override
@@ -50,8 +46,7 @@ class PhotographerProfile extends StatelessWidget {
     PhotographerController profileController =
         Get.put(PhotographerController());
     profileController.getPhotographerProfileById(id);
-    return Obx(() => searchedModelData == null &&
-            profileController.loading.value == true
+    return Obx(() => profileController.loading.value == true
         ? shimmerEffect(context)
         : Scaffold(
             backgroundColor: ColorConsts.kBackgroundColor,
@@ -345,11 +340,9 @@ class PhotographerProfile extends StatelessWidget {
                 height: 100,
                 width: 100,
                 child: CachedNetworkImage(
-                  imageUrl: searchedModelData != null
-                      ? searchedModelData!.photographer!.profilePhoto!
-                      : profile.profilePhoto == null
-                          ? 'https://via.placeholder.com/150'
-                          : '${profile.profilePhoto}',
+                  imageUrl: profile.profilePhoto == null
+                      ? 'https://via.placeholder.com/150'
+                      : '${profile.profilePhoto}',
                   imageBuilder: (context, imageProvider) => Container(
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
@@ -363,13 +356,7 @@ class PhotographerProfile extends StatelessWidget {
               ),
               SizedBox(height: 10),
               Text(
-                searchedModelData != null
-                    ? searchedModelData!.photographer!.dataVerified == true
-                        ? 'Photographer'
-                        : 'Member'
-                    : profile.dataVerified == true
-                        ? 'Photographer'
-                        : 'Member',
+                profile.dataVerified == true ? 'Photographer' : 'Member',
                 style: const TextStyle(
                   fontSize: 15,
                   color: ColorConsts.kBodyTextColor,
@@ -386,10 +373,7 @@ class PhotographerProfile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  searchedModelData != null
-                      ? '${searchedModelData!.photographer!.firstName} ${searchedModelData!.photographer!.lastName}'
-                          .capitalize!
-                      : '${profile.firstName} ${profile.lastName}'.capitalize!,
+                  '${profile.firstName} ${profile.lastName}'.capitalize!,
                   style: const TextStyle(
                     fontSize: 22,
                     fontFamily: kFontFamily,
@@ -534,15 +518,10 @@ class PhotographerProfile extends StatelessWidget {
                               PersistentNavBarNavigator.pushNewScreen(context,
                                   withNavBar: false,
                                   screen: MessagingScreen(
-                                    chatId: value.chat!.id,
-                                    name: searchedModelData == null
-                                        ? ' ${snapshot.firstName} ${snapshot.lastName}'
-                                        : ' ${searchedModelData!.photographer!.firstName} ${searchedModelData!.photographer!.lastName}',
-                                    avatar: searchedModelData == null
-                                        ? snapshot.profilePhoto
-                                        : searchedModelData!
-                                            .photographer!.profilePhoto,
-                                  ))
+                                      chatId: value.chat!.id,
+                                      name:
+                                          ' ${snapshot.firstName} ${snapshot.lastName}',
+                                      avatar: snapshot.profilePhoto))
                               // GoRouter.of(context).push(
                               //     '/Messages-screen/${id}/${value.chat!.id}',
                               //     extra: {
