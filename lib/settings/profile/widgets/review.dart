@@ -1,5 +1,6 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -36,6 +37,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
   bool loading = true;
   @override
   void initState() {
+    EasyLoading.show(status: 'Loading');
     reviewController
         .fetchAllReviewsByUserId(int.parse(widget.userId!))
         .then((value) {
@@ -46,6 +48,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
       } else {
         reviewController.reviews = reviewController.allReviews!.user!;
       }
+      EasyLoading.dismiss();
     });
     super.initState();
   }
@@ -83,7 +86,6 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
           .where((element) => element["star"] == star)
           .first["percentage"] = starReviewsPercentage.toStringAsFixed(0);
     }
-    print(widget.rating);
     return Scaffold(
       appBar: AppBar(),
       body: Container(
@@ -137,7 +139,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
             const SizedBox(
               height: 20,
             ),
-            reviewController.loading == true
+            Obx(() => reviewController.loading.value == true
                 ? SizedBox()
                 : Expanded(
                     flex: 9,
@@ -207,7 +209,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                 )
                           // Text('From Photographer')
                         ]),
-                  )
+                  ))
           ],
         ),
       ),

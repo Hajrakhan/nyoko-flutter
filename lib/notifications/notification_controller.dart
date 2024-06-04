@@ -31,6 +31,7 @@ class NotificationController extends GetxController {
   //Announcements controller
   RxList<AnnouncementModel> announcements = <AnnouncementModel>[].obs;
   RxBool announcementsLoading = false.obs;
+  var channel;
 
   @override
   void onInit() {
@@ -118,9 +119,7 @@ class NotificationController extends GetxController {
   }
 
   Future<void> getNewNotifications() async {
-    final channel = await Notifications().getNewNotifications();
-    //listen to new notifications event
-
+    await Notifications().getNewNotifications();
     channel.stream.listen((event) {
       final data = json.decode(event);
       final notification = NotificationModel.fromMap(data['new_notifications']);
@@ -164,8 +163,6 @@ class NotificationController extends GetxController {
   }
 
   void addNotification(NotificationModel notification) {
-    print(
-        notificationsList.contains((element) => element.id != notification.id));
     if (!notificationsList
         .contains((element) => element.id != notification.id)) {
       notificationsList.insert(0, notification);
