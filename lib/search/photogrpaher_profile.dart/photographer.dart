@@ -12,6 +12,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
@@ -481,6 +482,7 @@ class PhotographerProfile extends StatelessWidget {
                   width: MediaQuery.of(context).size.width,
                   child: TextButton(
                     onPressed: () {
+                      Get.delete<PhotoshootController>();
                       PersistentNavBarNavigator.pushNewScreen(context,
                           screen: CreateBookingScreen(profile: snapshot));
                     },
@@ -518,6 +520,7 @@ class PhotographerProfile extends StatelessWidget {
                               PersistentNavBarNavigator.pushNewScreen(context,
                                   withNavBar: false,
                                   screen: MessagingScreen(
+                                      id: snapshot.id,
                                       chatId: value.chat!.id,
                                       name:
                                           ' ${snapshot.firstName} ${snapshot.lastName}',

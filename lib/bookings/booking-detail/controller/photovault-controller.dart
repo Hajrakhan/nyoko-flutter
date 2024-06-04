@@ -35,7 +35,7 @@ class PhotovaultController extends GetxController {
         });
       }
       filerManagerController.allFiles.addAll(job.uploadedFiles.map((file) => {
-            "isFile": true,
+            "isFile": false,
             "url": file.path,
           }));
       filerManagerController.allFiles.addAll(job.pendingFiles.map((file) => {
@@ -45,6 +45,7 @@ class PhotovaultController extends GetxController {
 
       filerManagerController.pendingPhotos.value =
           filerManagerController.jobs.isNotEmpty
+              // ignore: unnecessary_null_comparison
               ? (job != null ? job.pendingFiles.length : 0)
               : 0;
     }

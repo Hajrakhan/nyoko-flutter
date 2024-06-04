@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/common.dart';
 import 'package:nyoko/backend/profile.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/contactus.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
@@ -185,7 +186,9 @@ class SettingController extends GetxController {
 
   Future<void> switchProfile(context) async {
     EasyLoading.show(status: 'Switching');
+
     Profile.switchProfile().then((value) async {
+      Get.delete<PhotoshootController>();
       EasyLoading.dismiss();
       BottombarController bottombarController = Get.find();
       bottombarController.onUpdated(0);

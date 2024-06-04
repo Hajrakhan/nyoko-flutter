@@ -6,7 +6,8 @@ import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/bookings/view-bookings/screens/bookings_screen.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
+
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -51,7 +52,8 @@ class PhotoshootController extends GetxController {
   RxBool isToday = true.obs;
   RxString location = "".obs;
   Rx<LatLng> myLocation = const LatLng(25.270192, 51.528550).obs;
-  var selectedPkg;
+  Rx<BookingItem>? selectedPkg = BookingItem().obs;
+  RxDouble price = 0.0.obs;
   RxString currency = "".obs;
   Rx<TextEditingController> descriptionController = TextEditingController().obs;
 
@@ -66,6 +68,7 @@ class PhotoshootController extends GetxController {
     myLocation = const LatLng(25.270192, 51.528550).obs;
     currency = "".obs;
     descriptionController.value.text = "";
+    selectedPkg = null;
   }
 
   Future<void> getBookingsBe() async {
@@ -167,7 +170,7 @@ class PhotoshootController extends GetxController {
             endDateTime.value.day, endDateTime.value.hour),
         bookingLocation: location.value,
         bookingItemId: BookingItemBookingModel(
-          id: selectedPkg.id,
+          id: selectedPkg!.value.id,
         ),
         about: descriptionController.value.text,
         lat: myLocation.value.latitude.toString(),

@@ -11,6 +11,7 @@ import 'package:nyoko/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:nyoko/packages/packages-controller.dart';
 
 class CreateBookingScreen extends StatelessWidget {
   CreateBookingScreen({super.key, required this.profile});
@@ -19,7 +20,6 @@ class CreateBookingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    photoshootController.reset();
     photoshootController.getCurrency();
     return Scaffold(
       appBar: AppBar(),
@@ -336,11 +336,13 @@ class CreateBookingScreen extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  Obx(() => photoshootController.currency.value != ""
+                  Obx(() => photoshootController.selectedPkg != null &&
+                          photoshootController.currency.value != ""
                       ? Text(
-                          '${photoshootController.currency.value} ${(photoshootController.startDateTime.value.difference(photoshootController.endDateTime.value).inHours * double.parse(photoshootController.selectedPkg?.priceindigits ?? '0.0')).abs().round()}',
+                          '${photoshootController.currency.value} ${(photoshootController.startDateTime.value.difference(photoshootController.endDateTime.value).inHours * double.parse(photoshootController.selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
                           style: AppStyles.bodySemiBold())
-                      : SizedBox())
+                      : Text('${photoshootController.currency.value} 0',
+                          style: AppStyles.bodySemiBold()))
                 ],
               ),
             ),
@@ -654,7 +656,8 @@ class CreateBookingScreen extends StatelessWidget {
                             [],
                       ],
                       onChanged: (value) {
-                        photoshootController.selectedPkg = value!;
+                        photoshootController.selectedPkg!.value =
+                            value as BookingItem;
                       },
                     ),
                   )
