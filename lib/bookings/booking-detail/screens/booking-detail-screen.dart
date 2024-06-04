@@ -40,9 +40,10 @@ class ViewBookingDetailScreen extends StatelessWidget {
       Get.put(BookingDetailController());
 
   ReviewsController reviewsController = Get.put(ReviewsController());
+  PhotoshootController photoshootController = Get.find();
+
   @override
   Widget build(BuildContext context) {
-    PhotoshootController photoshootController = Get.put(PhotoshootController());
     bookingDetailController.reset();
 
     photovaultController.getDeliverables(bookingId);
@@ -146,6 +147,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
     PhotoshootController photoshootController = Get.find();
     if ((photoshootController.selectedBooking!.value.bookingStatus!.name !=
                 'Withdrawn' &&
+            photoshootController.selectedBooking!.value.bookingStatus!.name !=
+                'Confirmed' &&
             photoshootController.selectedBooking!.value.bookingStatus!.name !=
                 'Cancelled') &&
         photoshootController.selectedBooking!.value.dispute != true) {

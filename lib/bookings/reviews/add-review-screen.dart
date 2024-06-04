@@ -68,7 +68,7 @@ class addReviewScreen extends StatelessWidget {
             return addRatingFormUser(bookingId, photographerId, context);
           }
         }
-        return reviewLazyLoadin(); //show loading
+        return reviewLazyLoadin();
       },
     );
   }

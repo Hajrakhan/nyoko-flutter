@@ -225,11 +225,11 @@ class NotificationController extends GetxController {
     }
     String url = notification.url!.replaceFirst('https://api.nyoko.com', "");
     if (url.isNotEmpty) {
-      RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
-      if (regex.hasMatch(url)) {
-        PhotoshootController photoshootController = Get.find();
-        photoshootController.selectedBooking = null;
-      }
+      // RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
+      // if (regex.hasMatch(url)) {
+      //   PhotoshootController photoshootController = Get.find();
+
+      // }
       GoRouter.of(context).push(url, extra: {"app": true});
       // await Navigator.pushNamed(context, url);
       await getNotifications();

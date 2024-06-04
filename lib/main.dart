@@ -379,7 +379,9 @@ class _MyAppState extends State<MyApp> {
                 path: AppRoutes.photoshootDetailScreen,
                 builder: (context, __) {
                   int bookingId = int.parse(__.pathParameters['id']!);
-                  PhotoshootController photoshootController = Get.find();
+                  PhotoshootController photoshootController =
+                      Get.put(PhotoshootController());
+                  photoshootController.selectedBooking = null;
                   photoshootController.getBookingByIdBe(bookingId);
 
                   return ViewBookingDetailScreen(
