@@ -15,11 +15,12 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class PhotoshootScreen extends StatelessWidget {
   PhotoshootController controller = Get.find();
-  final RefreshController chatRefreshController =
+  RefreshController chatRefreshController =
       RefreshController(initialRefresh: false);
   PhotoshootScreen({super.key});
   @override
   Widget build(BuildContext context) {
+    chatRefreshController = RefreshController(initialRefresh: false);
     final tabWidth = [
       MediaQuery.of(context).size.width * 0.29,
       MediaQuery.of(context).size.width * 0.28,
@@ -56,15 +57,15 @@ class PhotoshootScreen extends StatelessWidget {
             chatRefreshController.refreshCompleted();
           },
           child: ContainedTabBarView(
-            onChange: (int index) {
-              if (index == 0) {
-                controller.getPendingBookingsAndSet();
-              } else if (index == 1) {
-                controller.getPastBookingsAndSet();
-              } else if (index == 2) {
-                controller.getCancelledBookingsAndSet();
-              }
-            },
+            //       onChange: (int index) {
+            //         if (index == 0) {
+            //           controller.getPendingBookingsAndSet();
+            //         } else if (index == 1) {
+            //           controller.getPastBookingsAndSet();
+            //         } else if (index == 2) {
+            //           controller.getCancelledBookingsAndSet();
+            //         }
+            //       },
             tabs: tabList,
             tabBarProperties: tabBarProperties,
             views: [
