@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/widgets/user-lazy-loading.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/backend/search.dart';
@@ -12,6 +13,7 @@ import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:nyoko/search/widgets/user_card.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/search/widgets/search_bar.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class SearchedScreen extends StatefulWidget {
   SearchedScreen({super.key, this.search});
@@ -105,26 +107,39 @@ class _BeerSliverListState extends State<SearchedScreen> {
                                     controller.pagingController.value.itemList!
                                         .length;
                                 index++)
-                              UserCard(
-                                  onBookmark: () async {
-                                    bool? isBookmarked =
-                                        await controller.bookmarkUser(controller
-                                            .pagingController
-                                            .value
-                                            .itemList![index]
-                                            .photographer!
-                                            .id);
-                                    if (isBookmarked == true) {
-                                      controller.pagingController.value
-                                              .itemList![index].isBookmarked =
-                                          !controller.pagingController.value
-                                              .itemList![index].isBookmarked!;
-                                      controller.pagingController.refresh();
-                                    }
-                                    setState(() {});
-                                  },
-                                  user: controller
-                                      .pagingController.value.itemList![index])
+                              GestureDetector(
+                                onTap: () {
+                                  PersistentNavBarNavigator.pushNewScreen(
+                                      context,
+                                      screen: PhotographerProfile(
+                                          id: controller
+                                              .pagingController
+                                              .value
+                                              .itemList![index]
+                                              .photographer!
+                                              .id!));
+                                },
+                                child: UserCard(
+                                    onBookmark: () async {
+                                      bool? isBookmarked = await controller
+                                          .bookmarkUser(controller
+                                              .pagingController
+                                              .value
+                                              .itemList![index]
+                                              .photographer!
+                                              .id);
+                                      if (isBookmarked == true) {
+                                        controller.pagingController.value
+                                                .itemList![index].isBookmarked =
+                                            !controller.pagingController.value
+                                                .itemList![index].isBookmarked!;
+                                        controller.pagingController.refresh();
+                                      }
+                                      setState(() {});
+                                    },
+                                    user: controller.pagingController.value
+                                        .itemList![index]),
+                              )
 
                             // index: index,
                           ],
@@ -147,9 +162,13 @@ class _BeerSliverListState extends State<SearchedScreen> {
                               ),
                             GestureDetector(
                                 onTap: () {
-                                  GoRouter.of(context).push(
-                                    '/photographer-profile/${searched.photographer!.id ?? 0}',
-                                  );
+                                  PersistentNavBarNavigator.pushNewScreen(
+                                      context,
+                                      screen: PhotographerProfile(
+                                          id: searched.photographer!.id!));
+                                  // GoRouter.of(context).push(
+                                  //   '/photographer-profile/${searched.photographer!.id ?? 0}',
+                                  // );
                                 },
                                 child: UserCard(
                                     onBookmark: () async {
