@@ -63,127 +63,115 @@ class _BeerSliverListState extends State<SearchedScreen> {
         }),
       ),
       backgroundColor: ColorConsts.kBackgroundColor,
-      body: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Column(
-          children: [
-            searchBar(
-              context,
-              controller: controller.searchController.value,
-              hintText: controller.searchController.value.text,
-              inSubmit: (value) async {
-                _pagingController.addPageRequestListener((pageKey) {
-                  fetchPage(pageKey);
-                });
+      body: Obx(() => Container(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(
+              children: [
+                searchBar(
+                  context,
+                  controller: controller.searchController.value,
+                  hintText: controller.searchController.value.text,
+                  inSubmit: (value) async {
+                    _pagingController.addPageRequestListener((pageKey) {
+                      fetchPage(pageKey);
+                    });
 
-                _pagingController.refresh();
-              },
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Expanded(
-              child: PagedListView<int, SearchedUserModel>(
-                  // padding: const EdgeInsets.all(0),
-                  pagingController: _pagingController,
-                  builderDelegate: PagedChildBuilderDelegate<SearchedUserModel>(
-                      noItemsFoundIndicatorBuilder: (context) {
-                    return Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('No Photographers found in ${widget.search}',
-                            style: AppStyles.bodySemiBold()),
-                        Text(AppString.otherPhotographers,
-                            style: AppStyles.body(letterSpacing: 1)),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        // for (int index = 0;
-                        //     index <
-                        //         controller
-                        //             .pagingController.value.itemList!.length;
-                        //     index++)
-                        //   UserCard(
-                        //     isBookMarked: controller.pagingController.value
-                        //         .itemList![index].isBookmarked,
-                        //     coverPhoto: controller
-                        //             .pagingController
-                        //             .value
-                        //             .itemList![index]
-                        //             .photographer!
-                        //             .coverPhoto ??
-                        //         "https://picsum.photos/250?image=9",
-                        //     profilePhoto: controller.pagingController.value
-                        //         .itemList![index].photographer!.profilePhoto,
-                        //     onBookmark: () async {
-                        //       controller.pagingController.value.itemList![index]
-                        //               .isBookmarked =
-                        //           await controller.bookmarkUser(controller
-                        //               .pagingController
-                        //               .value
-                        //               .itemList![index]
-                        //               .photographer!
-                        //               .id);
-                        //     },
-                        //     name:
-                        //         '${'${controller.pagingController.value.itemList![index].photographer!.firstName}'.capitalize} ${'${controller.pagingController.value.itemList![index].photographer!.lastName}'.capitalize}',
-                        //     price:
-                        //         '${controller.pagingController.value.itemList![index].minPrice}',
-                        //     rating: controller
-                        //         .pagingController.value.itemList![index].rating
-                        //         .toString(),
-
-                        //     // index: index,
-                        //   )
-                      ],
-                    );
-                  }, firstPageProgressIndicatorBuilder: (context) {
-                    return userCardLazyLoading();
-                  }, firstPageErrorIndicatorBuilder: (context) {
-                    return userCardLazyLoading();
-                  }, itemBuilder: (context, searched, index) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        if (index == 0)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: Text(
-                                'Photographers in ${controller.searchController.value.text}',
+                    _pagingController.refresh();
+                  },
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                Expanded(
+                  child: PagedListView<int, SearchedUserModel>(
+                      // padding: const EdgeInsets.all(0),
+                      pagingController: _pagingController,
+                      builderDelegate:
+                          PagedChildBuilderDelegate<SearchedUserModel>(
+                              noItemsFoundIndicatorBuilder: (context) {
+                        return Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('No Photographers found in ${widget.search}',
+                                style: AppStyles.bodySemiBold()),
+                            Text(AppString.otherPhotographers,
                                 style: AppStyles.body(letterSpacing: 1)),
-                          ),
-                        GestureDetector(
-                            onTap: () {
-                              GoRouter.of(context).push(
-                                '/photographer-profile/${searched.photographer!.id ?? 0}',
-                              );
-                            },
-                            child: UserCard(
-                                onBookmark: () async {
-                                  bool? isBookmarked =
-                                      await controller.bookmarkUser(controller
-                                          .pagingController
-                                          .value
-                                          .itemList![index]
-                                          .photographer!
-                                          .id);
-                                  if (isBookmarked == true) {
-                                    searched.isBookmarked =
-                                        !searched.isBookmarked!;
-                                    controller.pagingController.refresh();
-                                  }
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            for (int index = 0;
+                                index <
+                                    controller.pagingController.value.itemList!
+                                        .length;
+                                index++)
+                              UserCard(
+                                  onBookmark: () async {
+                                    bool? isBookmarked =
+                                        await controller.bookmarkUser(controller
+                                            .pagingController
+                                            .value
+                                            .itemList![index]
+                                            .photographer!
+                                            .id);
+                                    if (isBookmarked == true) {
+                                      controller.pagingController.value
+                                              .itemList![index].isBookmarked =
+                                          !controller.pagingController.value
+                                              .itemList![index].isBookmarked!;
+                                      controller.pagingController.refresh();
+                                    }
+                                    setState(() {});
+                                  },
+                                  user: controller
+                                      .pagingController.value.itemList![index])
+
+                            // index: index,
+                          ],
+                        );
+                      }, firstPageProgressIndicatorBuilder: (context) {
+                        return userCardLazyLoading();
+                      }, firstPageErrorIndicatorBuilder: (context) {
+                        return userCardLazyLoading();
+                      }, itemBuilder: (context, searched, index) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            if (index == 0)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 10),
+                                child: Text(
+                                    'Photographers in ${controller.searchController.value.text}',
+                                    style: AppStyles.body(letterSpacing: 1)),
+                              ),
+                            GestureDetector(
+                                onTap: () {
+                                  GoRouter.of(context).push(
+                                    '/photographer-profile/${searched.photographer!.id ?? 0}',
+                                  );
                                 },
-                                user: controller
-                                    .pagingController.value.itemList![index])),
-                      ],
-                    );
-                  })),
-            )
-          ],
-        ),
-      ));
+                                child: UserCard(
+                                    onBookmark: () async {
+                                      bool? isBookmarked =
+                                          await controller.bookmarkUser(
+                                              searched.photographer!.id);
+                                      if (isBookmarked == true) {
+                                        searched.isBookmarked =
+                                            !searched.isBookmarked!;
+                                        // _pagingController.refresh();
+                                      }
+                                      setState(() {});
+                                    },
+                                    user: _pagingController
+                                        .value.itemList![index])),
+                          ],
+                        );
+                      })),
+                )
+              ],
+            ),
+          )));
   @override
   void dispose() {
     // TODO: implement dispose
