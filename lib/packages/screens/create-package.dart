@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -16,7 +15,6 @@ import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/packages/widgets/cover.dart';
 import 'package:nyoko/packages/widgets/priceFeild.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
@@ -248,10 +246,11 @@ class CreatePkgWidget extends StatelessWidget {
                               controller: packagesController.priceController,
                               inputType: TextInputType.number,
                               obscureText: false,
-                              currency: packagesController
-                                  .profileController.myCurrency.value,
                               context: context,
-                              validator: Validators.priceValidation),
+                              validator: Validators.priceValidation,
+                              currency: packagesController
+                                  .profileController.selectedCurrency.value,
+                              onTap: () {}),
 
                           const SizedBox(height: 20),
                           //A feild to search for a location

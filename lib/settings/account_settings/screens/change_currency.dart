@@ -96,10 +96,9 @@ class ChangeCurrency extends StatelessWidget {
                                 validator: (value) =>
                                     value == null ? "Select a Currency" : null,
                                 dropdownColor: Colors.black,
-                                value: profileController.myCurrency.value,
+                                value: profileController.selectedCurrency.value,
                                 onChanged: (String? newValue) {
-                                  profileController.myCurrency.value =
-                                      newValue!;
+                                  profileController.currency.value = newValue!;
                                 },
                                 items: dropdownItems);
                           }

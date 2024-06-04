@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:get/get_rx/get_rx.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:localstorage/localstorage.dart';
@@ -41,7 +42,9 @@ class ProfileController extends GetxController {
   TextEditingController languageController = TextEditingController();
   TextEditingController bioController = TextEditingController();
   TextEditingController cameraController = TextEditingController();
-  RxString myCurrency = "".obs;
+  RxString selectedCurrency = "".obs;
+  RxString currency = "".obs;
+
   @override
   void onInit() {
     getFullProfile();
@@ -184,25 +187,27 @@ class ProfileController extends GetxController {
     return currency;
   }
 
-  getMyCurrency() async {
+  Future<String>? getMyCurrency() async {
     LocalStorage storage = LocalStorage('nyoko');
     await storage.ready;
     String currency = storage.getItem('currency') ?? 'USD';
-    myCurrency.value = currency;
+    selectedCurrency.value = currency;
+    return currency;
   }
 
   updateCurrency(context) {
-    if (myCurrency.value != "") {
+    if (currency.value != "") {
       EasyLoading.show(status: 'loading...');
 
-      Profile.updateCurrency(myCurrency.value!).then((value) {
+      Profile.updateCurrency(currency.value).then((value) {
         EasyLoading.dismiss();
         PackagesController().getPackages();
 
         if (value == 200) {
+          selectedCurrency.value = currency.value;
+          selectedCurrency.refresh();
           LocalStorage storage = LocalStorage('nyoko');
-          storage.setItem('currency', myCurrency.value);
-
+          storage.setItem('currency', currency.value);
           isError.value = false;
           error.value = 'Currency Updated Successfully';
           HomeController homeController = Get.find();
