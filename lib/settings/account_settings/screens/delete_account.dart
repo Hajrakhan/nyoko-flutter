@@ -381,11 +381,11 @@ class _DeleteAccountState extends State<DeleteAccount> {
                                     },
                                   );
 
-                              authController.logout().then(
-                                    (value) => {
-                                      GoRouter.of(context).go('/splash'),
-                                    },
-                                  );
+                              // authController.logout().then(
+                              //       (value) => {
+                              //         GoRouter.of(context).go('/splash'),
+                              //       },
+                              // );
                             } else if (value == 403) {
                               Navigator.of(context).pop();
                               showSnackBar(

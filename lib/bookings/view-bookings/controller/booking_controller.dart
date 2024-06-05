@@ -199,7 +199,9 @@ class PhotoshootController extends GetxController {
 
         // ignore: use_build_context_synchronously
       } else {
-        EasyLoading.showError('Booking request failed');
+        isError.value = true;
+        error.value = "This Slot is not available";
+        // EasyLoading.showError('Booking request failed');
       }
     }
   }

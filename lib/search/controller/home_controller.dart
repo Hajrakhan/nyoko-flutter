@@ -7,6 +7,7 @@ import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
+import 'package:nyoko/search/screens/search_screen.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class HomeController extends GetxController {
@@ -55,7 +56,10 @@ class HomeController extends GetxController {
   }
 
   searchByLocation(value, context) =>
-      GoRouter.of(context).push('/searched/$value');
+      PersistentNavBarNavigator.pushNewScreen(context,
+          screen: SearchedScreen(
+            search: value,
+          )); // GoRouter.of(context).push('/searched/$value');
 
   @override
   void onInit() {
