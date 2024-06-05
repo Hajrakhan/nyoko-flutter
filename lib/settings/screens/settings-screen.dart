@@ -214,10 +214,12 @@ class SettingScreen extends StatelessWidget {
                             onTap: () {
                               AuthController().logout().then(
                                     (value) => {
-                                      Get.delete<LoginController>(),
-                                      Get.delete<PhotoshootController>(),
-                                      Get.delete<NotificationController>(),
+                                      // Get.delete<LoginController>(),
+                                      // Get.delete<PhotoshootController>(),
+                                      // Get.delete<NotificationController>(),
                                       Get.delete<ProfileController>(),
+                                      Get.delete<NotificationController>(),
+                                      Get.deleteAll(),
                                       Navigator.of(context)
                                           .popUntil((route) => route.isFirst),
                                       PersistentNavBarNavigator.pushNewScreen(

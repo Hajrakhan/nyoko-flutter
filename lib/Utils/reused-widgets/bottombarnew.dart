@@ -41,7 +41,11 @@ class BottombarController extends GetxController {
         (ProfileController().isVerifiedPhotographer && index == 2)) {
       photoshootController.getBookingsBe();
     } else if (index == 3) {
-      notificationController.pagingController.value.refresh();
+      // notificationController.pagingController.value.itemList = [];
+      print('hey');
+      // notificationController.pagingController.value.refresh();
+
+      // notificationController.pagingController.value.refresh();
     }
 
     controller.index = index;
@@ -283,14 +287,15 @@ class BottomBarNew extends StatelessWidget {
                 )
               ],
             ),
-            Positioned(
+            Obx(() => Positioned(
                 top: 0,
                 right: 0,
                 child: bottombarController
                                 .notificationController.newNotificationCount >
                             0 ||
                         bottombarController.notificationController
-                            .unseenMessage()
+                                .hasUnseenMessages.value ==
+                            true
                     ? Container(
                         padding: const EdgeInsets.all(1),
                         decoration: BoxDecoration(
@@ -302,7 +307,7 @@ class BottomBarNew extends StatelessWidget {
                           minHeight: 9,
                         ),
                       )
-                    : const SizedBox())
+                    : const SizedBox()))
           ],
         ),
         activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,

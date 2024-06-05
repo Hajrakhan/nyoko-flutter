@@ -70,11 +70,9 @@ class NotificationsScreen extends StatelessWidget {
                   ),
                 ],
                 onChange: (index) {
-                  notificationController.pagingController.value.itemList = [];
-
-                  if (index == 0) {
-                    notificationController.pagingController.value.refresh();
-                  }
+                  // if (index == 0) {
+                  //   pagingController.value.refresh();
+                  // }
                 },
                 tabBarProperties: tabBarProperties,
                 views: [ChatTab(), NotificationTab(), AnnouncementsTab()],

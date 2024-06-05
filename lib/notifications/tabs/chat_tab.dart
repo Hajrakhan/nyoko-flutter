@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
@@ -12,22 +13,56 @@ import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class ChatTab extends StatelessWidget {
+class ChatTab extends StatefulWidget {
   ChatTab({super.key});
+
+  @override
+  State<ChatTab> createState() => _ChatTabState();
+}
+
+class _ChatTabState extends State<ChatTab> {
   final RefreshController chatRefreshController = RefreshController();
   NotificationController notificationController = Get.find();
+  static const _pageSize = 5;
+  Rx<PagingController<int, ChatModel>> pagingController =
+      Rx(PagingController(firstPageKey: 0));
+  @override
+  void initState() {
+    pagingController.value.addPageRequestListener((pageKey) {
+      _fetchPage(pageKey);
+    });
+    super.initState();
+  }
+
+  Future<void> _fetchPage(int pageKey) async {
+    try {
+      List<ChatModel> newItems =
+          await ChatController.getChats(pageKey, _pageSize);
+
+      final isLastPage = newItems.length < _pageSize;
+      if (isLastPage) {
+        pagingController.value.appendLastPage(newItems);
+      } else {
+        final nextPageKey = pageKey + newItems.length;
+        pagingController.value.appendPage(newItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController.value.error = error;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     bool? isPhotographer = notificationController.isPhotographer(context);
+
     return SmartRefresher(
         controller: chatRefreshController,
         onRefresh: () async {
-          notificationController.pagingController.refresh();
+          pagingController.refresh();
           chatRefreshController.refreshCompleted();
         },
         child: Obx(() => PagedListView<int, ChatModel>(
-            pagingController: notificationController.pagingController.value,
+            pagingController: pagingController.value,
             builderDelegate: PagedChildBuilderDelegate<ChatModel>(
                 noItemsFoundIndicatorBuilder: (context) {
               return Container(

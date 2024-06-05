@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ffi';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
@@ -21,9 +22,6 @@ class NotificationController extends GetxController {
   //Chat variables
   ChatController chatController = ChatController();
   List<ChatModel> chats = [];
-  Rx<PagingController<int, ChatModel>> pagingController =
-      Rx(PagingController(firstPageKey: 0));
-  static const _pageSize = 5;
 
   //Notification variables
   RxList<NotificationModel> notificationsList = <NotificationModel>[].obs;
@@ -32,40 +30,13 @@ class NotificationController extends GetxController {
   RxList<AnnouncementModel> announcements = <AnnouncementModel>[].obs;
   RxBool announcementsLoading = false.obs;
   var channel;
-
-  @override
-  void onInit() {
-    print('onn i itt');
-    pagingController.value.itemList = [];
-
-    pagingController.value.addPageRequestListener((pageKey) {
-      _fetchPage(pageKey);
-    });
-    super.onInit();
-  }
+  RxBool hasUnseenMessages = false.obs;
 
   fetchAllNotifications() async {
     getChats();
     getNotifications();
     getNewNotifications();
     fetchAnnouncements(offset: 0, limit: 10);
-  }
-
-  Future<void> _fetchPage(int pageKey) async {
-    try {
-      List<ChatModel> newItems =
-          await ChatController.getChats(pageKey, _pageSize);
-
-      final isLastPage = newItems.length < _pageSize;
-      if (isLastPage) {
-        pagingController.value.appendLastPage(newItems);
-      } else {
-        final nextPageKey = pageKey + newItems.length;
-        pagingController.value.appendPage(newItems, nextPageKey);
-      }
-    } catch (error) {
-      pagingController.value.error = error;
-    }
   }
 
   bool isPhotographer(context) => ProfileController().isVerifiedPhotographer;
@@ -261,19 +232,17 @@ class NotificationController extends GetxController {
     return notificationcount;
   }
 
-  bool unseenMessage() {
-    bool hasUnseenMessage;
+  unseenMessage() {
     if (ProfileController().isVerifiedPhotographer) {
-      hasUnseenMessage = chats.any((e) => e.message != null
+      hasUnseenMessages.value = chats.any((e) => e.message != null
           ? e.message!.seen == false &&
               e.message?.userId!.id != e.chat?.photographerId!.id
           : false);
     } else {
-      hasUnseenMessage = chats.any((e) => e.message != null
+      hasUnseenMessages.value = chats.any((e) => e.message != null
           ? e.message!.seen == false &&
               e.message?.userId!.id != e.chat?.userId!.id
           : false);
     }
-    return hasUnseenMessage;
   }
 }

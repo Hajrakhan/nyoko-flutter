@@ -193,7 +193,6 @@ class SettingController extends GetxController {
       BottombarController bottombarController = Get.find();
       bottombarController.onUpdated(0);
       NotificationController notificationController = Get.find();
-      notificationController.pagingController.value.refresh();
       // NotificationC
       PersistentNavBarNavigator.pushNewScreen(context,
           withNavBar: false, screen: SplashScreen());

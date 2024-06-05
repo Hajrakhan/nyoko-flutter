@@ -344,13 +344,15 @@ class DashboardScreen extends StatelessWidget {
                             const SizedBox(
                               height: 20,
                             ),
-                            Text(
-                                dashboardCOntroller
-                                    .dashbaordData.value!.packages!
-                                    .toString(),
-                                style: AppStyles.smallBody(
-                                  ColorConsts.kHeadingsAndLogosColor,
-                                )),
+                            dashboardCOntroller.dashbaordData.value != null
+                                ? Text(
+                                    dashboardCOntroller
+                                        .dashbaordData.value!.packages!
+                                        .toString(),
+                                    style: AppStyles.smallBody(
+                                      ColorConsts.kHeadingsAndLogosColor,
+                                    ))
+                                : SizedBox(),
                             const SizedBox(
                               height: 20,
                             ),
