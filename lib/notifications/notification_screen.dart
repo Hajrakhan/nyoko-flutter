@@ -70,6 +70,8 @@ class NotificationsScreen extends StatelessWidget {
                   ),
                 ],
                 onChange: (index) {
+                  notificationController.pagingController.value.itemList = [];
+
                   if (index == 0) {
                     notificationController.pagingController.value.refresh();
                   }

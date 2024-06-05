@@ -115,24 +115,24 @@ class ViewBookingDetailScreen extends StatelessWidget {
                           CommonWidgets.statusCard(),
                         ],
                       ),
-                      //               Column(
-                      //                 children: [
-                      //                   photoshootController.isPhotographer == true
-                      //                       ? actionsPhotographer(bookingId, context)
-                      //                       : actionsUser(bookingId, context),
-                      //                   if (bookingDetailController.selectedBooking!.value
-                      //                               .bookingStatus!.name ==
-                      //                           'Completed' &&
-                      //                       bookingDetailController
-                      //                               .selectedBooking!.value.dispute ==
-                      //                           false)
-                      //                     addReviewScreen(),
-                      //                   Padding(
-                      //                     padding: const EdgeInsets.only(top: 20, bottom: 40),
-                      //                     child: Dispute(),
-                      //                   ),
-                      //   ],
-                      // )
+                      Column(
+                        children: [
+                          photoshootController.isPhotographer == true
+                              ? actionsPhotographer(bookingId, context)
+                              : actionsUser(bookingId, context),
+                          if (bookingDetailController.selectedBooking!.value
+                                      .bookingStatus!.name ==
+                                  'Completed' &&
+                              bookingDetailController
+                                      .selectedBooking!.value.dispute ==
+                                  false)
+                            addReviewScreen(),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 20, bottom: 40),
+                            child: Dispute(),
+                          ),
+                        ],
+                      )
                     ],
                   )),
           ),

@@ -35,6 +35,7 @@ class NotificationController extends GetxController {
 
   @override
   void onInit() {
+    print('onn i itt');
     pagingController.value.itemList = [];
 
     pagingController.value.addPageRequestListener((pageKey) {
