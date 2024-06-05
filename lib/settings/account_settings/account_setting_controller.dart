@@ -148,7 +148,7 @@ class AccountController extends GetxController {
       LocalStorage storage;
       Profile.updateUsername(
         usernameController.text,
-        repeatUsernameController.text,
+        passwordController.text,
       ).then((value) => {
             EasyLoading.dismiss(),
             if (value['status'] == 200)

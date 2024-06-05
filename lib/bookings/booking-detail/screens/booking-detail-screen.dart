@@ -3,13 +3,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/shoot-detail-photographer.dart';
@@ -25,7 +23,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../../../../Utils/consts/alignment_consts.dart';
 import '../../../Utils/reused-widgets/infowidget.dart';
 
@@ -45,10 +42,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bookingDetailController.reset();
-
     photovaultController.getDeliverables(bookingId);
     photovaultController.getFiles(bookingId);
-
     return Scaffold(
         appBar: getAppBar(context),
         body: SingleChildScrollView(
@@ -60,7 +55,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
             ),
             child: Obx(() => photoshootController.isLoading.value == true ||
                     photoshootController.selectedBooking == null
-                ? SizedBox()
+                ? const SizedBox()
                 : Column(
                     children: [
                       Column(
@@ -159,7 +154,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
               padding: const EdgeInsets.only(top: 27, bottom: 27),
               child: CommonWidgets.smallHeading('ACTIONS')),
           actionButtonUser(
-              photoshootController.selectedBooking!.value.bookingStatus!.name!,
+              photoshootController.selectedBooking!.value.bookingStatus!.name,
               context)
         ],
       );
@@ -415,7 +410,6 @@ class ViewBookingDetailScreen extends StatelessWidget {
                   : onPressed)),
     );
   }
-
 
   Widget actionsPhotographer(int bookingId, context) {
     PhotoshootController photoshootController = Get.find();
