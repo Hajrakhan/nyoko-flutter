@@ -476,19 +476,19 @@ class CreateBookingScreen extends StatelessWidget {
                         const SizedBox(height: 10),
                         GestureDetector(
                             onTap: () {
-                              DateTime(
-                                  photoshootController.startDateTime.value.year,
-                                  photoshootController
-                                      .startDateTime.value.month,
-                                  photoshootController.startDateTime.value.day,
-                                  0,
-                                  00);
-                              photoshootController.endDateTime.value = DateTime(
-                                  photoshootController.endDateTime.value.year,
-                                  photoshootController.endDateTime.value.month,
-                                  photoshootController.endDateTime.value.day,
-                                  0,
-                                  00);
+                              // DateTime(
+                              //     photoshootController.startDateTime.value.year,
+                              //     photoshootController
+                              //         .startDateTime.value.month,
+                              //     photoshootController.startDateTime.value.day,
+                              //     0,
+                              //     00);
+                              // photoshootController.endDateTime.value = DateTime(
+                              //     photoshootController.endDateTime.value.year,
+                              //     photoshootController.endDateTime.value.month,
+                              //     photoshootController.endDateTime.value.day,
+                              //     0,
+                              //     00);
                               showDialog(
                                 useSafeArea: true,
                                 context: context,
@@ -542,8 +542,9 @@ class CreateBookingScreen extends StatelessWidget {
                                               photoshootController
                                                   .startDateTime.value.year)
                                       .toList();
+
                                   return TimeRangePickCustom(
-                                    busyHours: [],
+                                    busyHours: busyHoursList,
                                     selectedDate:
                                         photoshootController.isToday.value
                                             ? DateTime.now()

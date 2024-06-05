@@ -189,6 +189,8 @@ class PhotoshootController extends GetxController {
                         'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
                     button: 'Go To Photoshoots',
                     onPressed: () {
+                      PhotoshootController photoshootController = Get.find();
+                      photoshootController.getBookingsBe();
                       BottombarController bottombarController = Get.find();
                       bottombarController.onUpdated(1);
                       PersistentNavBarNavigator.pushNewScreen(context,
