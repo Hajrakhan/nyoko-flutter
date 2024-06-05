@@ -5,6 +5,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/bookings.dart';
+import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 
@@ -19,7 +20,6 @@ class PhotoshootController extends GetxController {
     "Completed",
     "Delivered",
   ];
-  Rx<BookingModel>? selectedBooking;
 
   List<String> cancelledBookingStatus = [
     "Cancelled",
@@ -200,17 +200,5 @@ class PhotoshootController extends GetxController {
         EasyLoading.showError('Booking request failed');
       }
     }
-  }
-
-  Future<void> getBookingByIdBe(id) async {
-    print('loading');
-    isLoading.value = true;
-    EasyLoading.show(status: 'Loading');
-    BookingModel? bookingModel = await Bookings().getBookingById(id);
-    print('loading');
-    selectedBooking = bookingModel!.obs;
-    selectedBooking!.refresh();
-    isLoading.value = false;
-    EasyLoading.dismiss();
   }
 }

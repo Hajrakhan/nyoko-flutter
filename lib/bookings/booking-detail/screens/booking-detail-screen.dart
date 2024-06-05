@@ -33,15 +33,13 @@ class ViewBookingDetailScreen extends StatelessWidget {
   ViewBookingDetailScreen({super.key, required this.bookingId, this.onPressed});
   PhotovaultController photovaultController = Get.put(PhotovaultController());
 
-  BookingDetailController bookingDetailController =
-      Get.put(BookingDetailController());
+  BookingDetailController bookingDetailController = Get.find();
 
   ReviewsController reviewsController = Get.put(ReviewsController());
   PhotoshootController photoshootController = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    bookingDetailController.reset();
     photovaultController.getDeliverables(bookingId);
     photovaultController.getFiles(bookingId);
     return Scaffold(
@@ -53,8 +51,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding,
             ),
-            child: Obx(() => photoshootController.isLoading.value == true ||
-                    photoshootController.selectedBooking == null
+            child: Obx(() => bookingDetailController.isLoading.value == true ||
+                    bookingDetailController.selectedBooking == null
                 ? const SizedBox()
                 : Column(
                     children: [
@@ -76,29 +74,32 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                   ),
                                 )
                               : const SizedBox.shrink(),
-                          // booking details card
+                          //                   // booking details card
                           photoshootController.isPhotographer == false
                               ? CommonWidgets.topCard(
-                                  profilePicture: photoshootController
+                                  profilePicture: bookingDetailController
                                       .selectedBooking!
                                       .value
                                       .photographer
                                       ?.profilePhoto,
-                                  name: photoshootController.selectedBooking!
+                                  name: bookingDetailController.selectedBooking!
                                       .value.bookingItemId?.name,
-                                  name2: photoshootController.selectedBooking!
-                                          .value!.photographer!.firstName! +
-                                      photoshootController.selectedBooking!
+                                  name2: bookingDetailController
+                                          .selectedBooking!
+                                          .value!
+                                          .photographer!
+                                          .firstName! +
+                                      bookingDetailController.selectedBooking!
                                           .value.photographer!.lastName!)
                               : CommonWidgets.topCard(
-                                  profilePicture: photoshootController
+                                  profilePicture: bookingDetailController
                                       .selectedBooking!
                                       .value
                                       .user!
                                       .profilePhoto,
-                                  name: photoshootController.selectedBooking!
-                                      .value.bookingItemId?.name,
-                                  name2: photoshootController.selectedBooking!.value.user!.firstName! + photoshootController.selectedBooking!.value.user!.lastName!),
+                                  name:
+                                      bookingDetailController.selectedBooking!.value.bookingItemId?.name,
+                                  name2: bookingDetailController.selectedBooking!.value.user!.firstName! + bookingDetailController.selectedBooking!.value.user!.lastName!),
 
                           CommonWidgets.dateTimeDurationCard(context),
                           //devider line
@@ -114,24 +115,24 @@ class ViewBookingDetailScreen extends StatelessWidget {
                           CommonWidgets.statusCard(),
                         ],
                       ),
-                      Column(
-                        children: [
-                          photoshootController.isPhotographer == true
-                              ? actionsPhotographer(bookingId, context)
-                              : actionsUser(bookingId, context),
-                          if (photoshootController.selectedBooking!.value
-                                      .bookingStatus!.name ==
-                                  'Completed' &&
-                              photoshootController
-                                      .selectedBooking!.value.dispute ==
-                                  false)
-                            addReviewScreen(),
-                          Padding(
-                            padding: const EdgeInsets.only(top: 20, bottom: 40),
-                            child: Dispute(),
-                          ),
-                        ],
-                      )
+                      //               Column(
+                      //                 children: [
+                      //                   photoshootController.isPhotographer == true
+                      //                       ? actionsPhotographer(bookingId, context)
+                      //                       : actionsUser(bookingId, context),
+                      //                   if (bookingDetailController.selectedBooking!.value
+                      //                               .bookingStatus!.name ==
+                      //                           'Completed' &&
+                      //                       bookingDetailController
+                      //                               .selectedBooking!.value.dispute ==
+                      //                           false)
+                      //                     addReviewScreen(),
+                      //                   Padding(
+                      //                     padding: const EdgeInsets.only(top: 20, bottom: 40),
+                      //                     child: Dispute(),
+                      //                   ),
+                      //   ],
+                      // )
                     ],
                   )),
           ),
@@ -140,13 +141,15 @@ class ViewBookingDetailScreen extends StatelessWidget {
 
   Widget actionsUser(int bookingId, context) {
     PhotoshootController photoshootController = Get.find();
-    if ((photoshootController.selectedBooking!.value.bookingStatus!.name !=
+    if ((bookingDetailController.selectedBooking!.value.bookingStatus!.name !=
                 'Withdrawn' &&
-            photoshootController.selectedBooking!.value.bookingStatus!.name !=
+            bookingDetailController
+                    .selectedBooking!.value.bookingStatus!.name !=
                 'Confirmed' &&
-            photoshootController.selectedBooking!.value.bookingStatus!.name !=
+            bookingDetailController
+                    .selectedBooking!.value.bookingStatus!.name !=
                 'Cancelled') &&
-        photoshootController.selectedBooking!.value.dispute != true) {
+        bookingDetailController.selectedBooking!.value.dispute != true) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -154,7 +157,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
               padding: const EdgeInsets.only(top: 27, bottom: 27),
               child: CommonWidgets.smallHeading('ACTIONS')),
           actionButtonUser(
-              photoshootController.selectedBooking!.value.bookingStatus!.name,
+              bookingDetailController
+                  .selectedBooking!.value.bookingStatus!.name,
               context)
         ],
       );
@@ -412,12 +416,12 @@ class ViewBookingDetailScreen extends StatelessWidget {
   }
 
   Widget actionsPhotographer(int bookingId, context) {
-    PhotoshootController photoshootController = Get.find();
-    if ((photoshootController.selectedBooking!.value.bookingStatus!.name !=
+    if ((bookingDetailController.selectedBooking!.value.bookingStatus!.name !=
                 'Withdrawn' &&
-            photoshootController.selectedBooking!.value.bookingStatus!.name !=
+            bookingDetailController
+                    .selectedBooking!.value.bookingStatus!.name !=
                 'Cancelled') &&
-        photoshootController.selectedBooking!.value.dispute != true) {
+        bookingDetailController.selectedBooking!.value.dispute != true) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -425,7 +429,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
               padding: const EdgeInsets.only(top: 27, bottom: 27),
               child: CommonWidgets.smallHeading('ACTIONS')),
           getActionButtonphotographeR(
-              photoshootController.selectedBooking!.value.bookingStatus!.name!,
+              bookingDetailController
+                  .selectedBooking!.value.bookingStatus!.name!,
               context)
         ],
       );

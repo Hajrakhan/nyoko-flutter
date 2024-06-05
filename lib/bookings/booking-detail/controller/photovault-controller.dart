@@ -13,6 +13,7 @@ class PhotovaultController extends GetxController {
   List<DropboxFileModel> dropboxFile = [];
   DeliverableModel? folderName;
   RxBool isLoading = false.obs;
+
   FileManagerController filerManagerController =
       Get.put(FileManagerController());
 

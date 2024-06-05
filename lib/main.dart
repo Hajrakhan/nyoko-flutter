@@ -11,6 +11,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/invite_controller.dart';
+import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
@@ -379,9 +380,10 @@ class _MyAppState extends State<MyApp> {
                 path: AppRoutes.photoshootDetailScreen,
                 builder: (context, __) {
                   int bookingId = int.parse(__.pathParameters['id']!);
-                  PhotoshootController photoshootController =
-                      Get.put(PhotoshootController());
-                  photoshootController.selectedBooking = null;
+                  Get.delete<BookingDetailController>();
+                  BookingDetailController photoshootController =
+                      Get.put(BookingDetailController());
+
                   photoshootController.getBookingByIdBe(bookingId);
 
                   return ViewBookingDetailScreen(

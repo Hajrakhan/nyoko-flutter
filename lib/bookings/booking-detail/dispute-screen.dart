@@ -5,13 +5,13 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-controller.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class Dispute extends StatelessWidget {
-  PhotoshootController controller = Get.put(PhotoshootController());
+  BookingDetailController controller = Get.find();
   DisputeController disputeController = Get.put(DisputeController());
   @override
   Widget build(BuildContext context) {

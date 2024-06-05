@@ -11,6 +11,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -214,6 +215,9 @@ class SettingScreen extends StatelessWidget {
                               AuthController().logout().then(
                                     (value) => {
                                       Get.delete<LoginController>(),
+                                      Get.delete<PhotoshootController>(),
+                                      Get.delete<NotificationController>(),
+                                      Get.delete<ProfileController>(),
                                       Navigator.of(context)
                                           .popUntil((route) => route.isFirst),
                                       PersistentNavBarNavigator.pushNewScreen(

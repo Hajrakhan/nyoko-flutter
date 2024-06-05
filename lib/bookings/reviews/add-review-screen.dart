@@ -16,17 +16,19 @@ import 'package:nyoko/Utils/reused-widgets/button.dart';
 
 class addReviewScreen extends StatelessWidget {
   addReviewScreen({super.key});
+  BookingDetailController bookingDetailController = Get.find();
   PhotoshootController photoshootController = Get.find();
+
   ReviewsController reviewsController = Get.put(ReviewsController());
   @override
   Widget build(BuildContext context) {
     return photoshootController.isPhotographer
         ? reviewSectionPhotographer(
-            'Completed', photoshootController.selectedBooking!.value.id!)
+            'Completed', bookingDetailController.selectedBooking!.value.id!)
         : reviewSectionUser(
             'Completed',
-            photoshootController.selectedBooking!.value.id!,
-            photoshootController.selectedBooking!.value.photographer!.id!);
+            bookingDetailController.selectedBooking!.value.id!,
+            bookingDetailController.selectedBooking!.value.photographer!.id!);
   }
 
   Widget reviewSectionUser(String currentStatus, bookingId, photographerId) {
@@ -74,13 +76,11 @@ class addReviewScreen extends StatelessWidget {
   }
 
   Widget reviewSectionPhotographer(String currentStatus, bookingId) {
-    PhotoshootController photoshootController = Get.find();
-    ReviewsController reviewController = Get.put(ReviewsController());
-    if (photoshootController.selectedBooking!.value.bookingStatus!.name ==
+    if (bookingDetailController.selectedBooking!.value.bookingStatus!.name ==
             'Completed' &&
-        photoshootController.selectedBooking!.value.dispute == false) {
+        bookingDetailController.selectedBooking!.value.dispute == false) {
       return FutureBuilder(
-        future: reviewController.fetchReviewsByBookingId(bookingId),
+        future: reviewsController.fetchReviewsByBookingId(bookingId),
         builder: (context, snapshot) {
           if (!snapshot.hasData) {
             return Container();
