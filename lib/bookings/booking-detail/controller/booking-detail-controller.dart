@@ -36,6 +36,30 @@ class BookingDetailController extends GetxController {
     ratingSelected.value = int.parse(rating.toString().split('.').first);
   }
 
+  onRatingReply(reviewId) {
+    if (ratingSelected.value == 0) {
+      error.value = "Please select a rating";
+      isError.value = true;
+    } else {
+      BookingReviwsData.replyToReview(
+        reviewId: reviewId,
+        reply: reviewController.text,
+        photographerRating: ratingSelected.value,
+      ).then((value) {
+        if (value == 201) {
+          //show a snackbar
+          error.value = 'Review added Successfully';
+          isError.value = false;
+          reviewController.clear();
+        } else {
+          //show a snackbar
+          error.value = 'Failed to add review';
+          isError.value = true;
+        }
+      });
+    }
+  }
+
   onRatingSubmit() {
     if (ratingSelected.value == 0) {
       error.value = "Please select a rating";

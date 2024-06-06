@@ -88,7 +88,7 @@ class addReviewScreen extends StatelessWidget {
           if (snapshot.hasData) {
             if (snapshot.data!.isNotEmpty) {
               if (snapshot.data![0].reviewReply == null) {
-                return addRatingFormPhotographer(snapshot.data![0].id);
+                return addRatingFormPhotographer(snapshot.data![0].id, context);
               } else {
                 return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -214,140 +214,87 @@ class addReviewScreen extends StatelessWidget {
     );
   }
 
-  Widget addRatingFormPhotographer(int? id) {
-    return Container();
-//     return Container(
-//       width: double.infinity,
-//       decoration: BoxDecoration(
-//         borderRadius: BorderRadius.circular(10),
-//       ),
-//       margin: const EdgeInsets.only(top: 10),
-//       padding: const EdgeInsets.symmetric(vertical: 10),
-//       child: Column(
-//         mainAxisAlignment: MainAxisAlignment.start,
-//         crossAxisAlignment: CrossAxisAlignment.start,
-//         children: [
-//           //ask user to review the photoshoot
-//           smallHeading(
-//             'RATE & REVIEW THE CLIENT',
-//           ),
-//           const SizedBox(height: 20),
-//           RatingBar.builder(
-//             initialRating: 0,
-//             minRating: 1,
-//             direction: Axis.horizontal,
-//             allowHalfRating: true,
-//             itemCount: 5,
-//             itemSize: 30,
-//             unratedColor: const Color(0xffFF9500),
-//             itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
-//             itemBuilder: (context, index) => Icon(
-//               index < ratingSelected
-//                   ? Icons.star_rounded // Use filled star for rated items
-//                   : Icons.star_border_rounded,
-//               color: const Color(0xffFF9500),
-//             ),
-//             onRatingUpdate: (rating) {
-//               setState(() {
-//                 ratingSelected = int.parse(rating.toString().split('.').first);
-//               });
-//             },
-//           ),
-//           const SizedBox(height: 20),
-//           Form(
-//             key: formKey,
-//             child: TextFormField(
-//               textCapitalization: TextCapitalization.sentences,
-//               controller: reviewController,
-//               cursorColor: ColorConsts.kHeadingsAndLogosColor,
-//               validator: Validators.reviewValidation,
-//               decoration: InputDecoration(
-//                 hintText: 'Write a review',
-//                 hintStyle: const TextStyle(
-//                   fontFamily: kFontFamily,
-//                   fontSize: 16,
-//                   color: ColorConsts.kBodyTextColor,
-//                   fontWeight: FontWeight.w600,
-//                 ),
-//                 fillColor: ColorConsts.kCardsColor,
-//                 filled: true,
-//                 border: OutlineInputBorder(
-//                   borderRadius: BorderRadius.circular(10),
-//                   borderSide: const BorderSide(
-//                     color: ColorConsts.kCardsColor,
-//                   ),
-//                 ),
-//                 enabledBorder: OutlineInputBorder(
-//                   borderRadius: BorderRadius.circular(10),
-//                   borderSide: const BorderSide(
-//                     color: ColorConsts.kCardsColor,
-//                   ),
-//                 ),
-//                 focusedBorder: OutlineInputBorder(
-//                   borderRadius: BorderRadius.circular(10),
-//                   borderSide: const BorderSide(
-//                     color: ColorConsts.kBodyTextColor,
-//                   ),
-//                 ),
-//               ),
-//               textInputAction: TextInputAction.done,
-//               maxLines: 5,
-//               minLines: 3,
-//             ),
-//           ),
-//           const SizedBox(height: 30),
-//           buttonCustom(
-//             title: 'Submit',
-//             onPressed: () {
-//               //validate the form
-//               formKey.currentState!.validate();
-//               //submit the review
-//               if (ratingSelected == 0) {
-//                 ScaffoldMessenger.of(context).showSnackBar(
-//                   const SnackBar(
-//                     content: Text(
-//                       'Please select a rating',
-//                       style: TextStyle(
-//                         fontFamily: kFontFamily,
-//                         fontSize: 16,
-//                         fontWeight: FontWeight.w600,
-//                       ),
-//                     ),
-//                   ),
-//                 );
-//                 return;
-//               }
+  Widget addRatingFormPhotographer(int? id, context) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+      ),
+      margin: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          //ask user to review the photoshoot
+          CommonWidgets.smallHeading(
+            'RATE & REVIEW THE CLIENT',
+          ),
+          const SizedBox(height: 20),
+          RatingBar.builder(
+            initialRating: 0,
+            minRating: 1,
+            direction: Axis.horizontal,
+            allowHalfRating: true,
+            itemCount: 5,
+            itemSize: 30,
+            unratedColor: const Color(0xffFF9500),
+            itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
+            itemBuilder: (context, index) => Icon(
+              index < bookingDetailController.ratingSelected.value
+                  ? Icons.star_rounded // Use filled star for rated items
+                  : Icons.star_border_rounded,
+              color: const Color(0xffFF9500),
+            ),
+            onRatingUpdate: bookingDetailController.onRatingUpdate,
+          ),
+          const SizedBox(height: 20),
+          TextFormField(
+            textCapitalization: TextCapitalization.sentences,
+            controller: bookingDetailController.reviewController,
+            cursorColor: ColorConsts.kHeadingsAndLogosColor,
+            validator: Validators.reviewValidation,
+            decoration: InputDecoration(
+              hintText: 'Write a review',
+              hintStyle: const TextStyle(
+                fontFamily: kFontFamily,
+                fontSize: 16,
+                color: ColorConsts.kBodyTextColor,
+                fontWeight: FontWeight.w600,
+              ),
+              fillColor: ColorConsts.kCardsColor,
+              filled: true,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(
+                  color: ColorConsts.kCardsColor,
+                ),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(
+                  color: ColorConsts.kCardsColor,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(
+                  color: ColorConsts.kBodyTextColor,
+                ),
+              ),
+            ),
+            textInputAction: TextInputAction.done,
+            maxLines: 5,
+            minLines: 3,
+          ),
+          const SizedBox(height: 30),
 
-//               Provider.of<ReviewsProvider>(context, listen: false)
-//                   .replyReview(
-//                 id!,
-//                 reviewController.text,
-//                 ratingSelected,
-//               )
-//                   .then((value) {
-//                 if (value == 200) {
-//                   //show a snackbar
-//                   setState(() {
-//                     error = 'Review added Successfully';
-//                     isError = false;
-//                   });
-//                   Provider.of<ReviewsProvider>(context, listen: false)
-//                       .refreshReviews();
-//                   //clear the form
-//                   reviewController.clear();
-//                 } else {
-//                   //show a snackbar
-//                   setState(() {
-//                     error = 'Failed to add review';
-//                     isError = true;
-//                   });
-//                 }
-//               });
-//             },
-//           ),
-// //
-//         ],
-//       ),
-//     );
+          buttonCustom(
+              context: context,
+              title: 'Submit',
+              onPressed: () => bookingDetailController.onRatingReply(id))
+        ],
+      ),
+    );
   }
 }
