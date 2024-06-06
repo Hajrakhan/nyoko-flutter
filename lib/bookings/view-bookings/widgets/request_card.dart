@@ -103,8 +103,7 @@ class RequestCard extends StatelessWidget {
                     Get.delete<BookingDetailController>();
                     BookingDetailController bookingDetailController =
                         Get.put(BookingDetailController());
-                    bookingDetailController.selectedBooking = booking!.obs;
-
+                    bookingDetailController.setSelectedBooking(booking!);
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: ViewBookingDetailScreen(
                             bookingId: (key as ValueKey).value,

@@ -3,6 +3,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/raiting.dart';
+import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -17,15 +18,24 @@ class BookingDetailController extends GetxController {
   PhotoshootController photoshootController = Get.find();
   Rx<BookingModel>? selectedBooking;
   Rx<bool> isLoading = false.obs;
+  PhotovaultController photovaultController = Get.put(PhotovaultController());
 
   reset() {
     isError.value = false;
     error.value = "";
   }
 
+  setSelectedBooking(BookingModel booking) {
+    selectedBooking = booking.obs;
+
+    photovaultController.getDeliverables(selectedBooking!.value.id);
+    photovaultController.getFiles(selectedBooking!.value.id!);
+  }
+
   @override
   void onInit() {
     // TODO: implement onInit
+
     reset();
     super.onInit();
   }
@@ -86,12 +96,10 @@ class BookingDetailController extends GetxController {
   }
 
   Future<void> getBookingByIdBe(id) async {
-    print('loading');
     isLoading.value = true;
     EasyLoading.show(status: 'Loading');
     BookingModel? bookingModel = await Bookings().getBookingById(id);
-    print('loading');
-    selectedBooking = bookingModel!.obs;
+    setSelectedBooking(bookingModel!);
     selectedBooking!.refresh();
     isLoading.value = false;
     EasyLoading.dismiss();

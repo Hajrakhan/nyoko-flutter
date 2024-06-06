@@ -32,7 +32,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
   Function()? onPressed;
 
   ViewBookingDetailScreen({super.key, required this.bookingId, this.onPressed});
-  PhotovaultController photovaultController = Get.put(PhotovaultController());
+  PhotovaultController photovaultController = Get.find();
 
   BookingDetailController bookingDetailController = Get.find();
 
@@ -41,8 +41,6 @@ class ViewBookingDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    photovaultController.getDeliverables(bookingId);
-    photovaultController.getFiles(bookingId);
     return Scaffold(
         appBar: getAppBar(context),
         body: SingleChildScrollView(
@@ -533,12 +531,6 @@ class ViewBookingDetailScreen extends StatelessWidget {
     PhotovaultController photovaultController = Get.find();
     BookingDetailController bookingDetailController = Get.find();
 
-    var jobs = filerManagerController.jobs;
-    bool isUploading = false;
-    if (jobs.isNotEmpty) {
-      Job? job = jobs.firstWhereOrNull((a) => a.bookingId == bookingId);
-      isUploading = job != null ? job.uploading : false;
-    }
     return SizedBox(
       width: MediaQuery.of(context).size.width,
       child: CommonWidgets.actionButton(
@@ -550,36 +542,62 @@ class ViewBookingDetailScreen extends StatelessWidget {
             allowDrawingOutsideViewBox: true,
           ),
           color: Colors.green.withOpacity(0.8),
-          onPressed: isUploading == true
-              ? () {}
-              : () {
-                  EasyLoading.show(status: 'Please wait...');
-                  photovaultController
-                      .getDownloadLink(bookingId)
-                      .then((value) => {
-                            bookingDetailController
-                                .updateBookingStatus(status: 'Delivered')
-                                .then((value) => {
-                                      EasyLoading.dismiss(),
-                                      if (value == 400)
-                                        {
-                                          bookingDetailController
-                                              .isError.value = true,
-                                          bookingDetailController.error.value =
-                                              'Please upload images before marking the job as done'
-                                        }
-                                      else
-                                        {
-                                          photovaultController
-                                              .getDeliverables(bookingId),
-                                          bookingDetailController
-                                              .isError.value = false,
-                                          bookingDetailController.error.value =
-                                              "",
-                                        }
-                                    })
-                          });
-                }),
+          onPressed: () {
+            if (filerManagerController.jobs.isEmpty ||
+                filerManagerController.jobs
+                        .firstWhereOrNull((a) => a.bookingId == bookingId) ==
+                    null) {
+              scaffoldMessage(
+                  'Please upload images before marking the job as done',
+                  context);
+            } else if (filerManagerController.jobs
+                    .firstWhereOrNull((a) => a.bookingId == bookingId)!
+                    .uploading ==
+                true) {
+              scaffoldMessage('Images Uploading', context);
+            } else {
+              EasyLoading.show(status: 'Please wait...');
+              photovaultController.getDownloadLink(bookingId).then((value) => {
+                    bookingDetailController
+                        .updateBookingStatus(status: 'Delivered')
+                        .then((value) => {
+                              EasyLoading.dismiss(),
+                              if (value == 400)
+                                {
+                                  bookingDetailController.isError.value = true,
+                                  bookingDetailController.error.value =
+                                      'Please upload images before marking the job as done'
+                                }
+                              else
+                                {
+                                  photovaultController
+                                      .getDeliverables(bookingId),
+                                  bookingDetailController.isError.value = false,
+                                  bookingDetailController.error.value = "",
+                                }
+                            })
+                  });
+            }
+          }),
     );
+  }
+
+  scaffoldMessage(String text, context) {
+    return ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(
+        text,
+        style: const TextStyle(
+          fontFamily: 'lato',
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: Color.fromARGB(255, 238, 238, 238),
+        ),
+      ),
+      backgroundColor: const Color.fromARGB(255, 255, 69, 58),
+      dismissDirection: DismissDirection.up,
+      behavior: SnackBarBehavior.floating,
+      margin: EdgeInsets.only(
+          bottom: MediaQuery.of(context).size.height - 80, left: 10, right: 10),
+    ));
   }
 }

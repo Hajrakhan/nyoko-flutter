@@ -109,6 +109,7 @@ class PhotoshootController extends GetxController {
             pendingBookingStatus.contains(element.bookingStatus?.name))
         .toList();
     pendingBookings.sort((a, b) => b.id!.compareTo(a.id!));
+    pendingBookings.refresh();
   }
 
   bool get isPhotographer => ProfileController().isVerifiedPhotographer;
