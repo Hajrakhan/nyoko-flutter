@@ -182,10 +182,8 @@ class PhotographerProfile extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius:
                   BorderRadius.circular(AlignmentConstants.borderRadius),
-              image: const DecorationImage(
-                image: CachedNetworkImageProvider(
-                  'https://via.placeholder.com/150',
-                ),
+              image: DecorationImage(
+                image: CachedNetworkImageProvider("${portfolio.coverPhoto}"),
                 fit: BoxFit.cover,
               ),
             ),
