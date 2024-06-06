@@ -99,8 +99,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                       .value
                                       .user!
                                       .profilePhoto,
-                                  name:
-                                      photoshootController.selectedBooking!.value.bookingItemId?.name,
+                                  name: photoshootController.selectedBooking!
+                                      .value.bookingItemId?.name,
                                   name2: photoshootController.selectedBooking!.value.user!.firstName! + photoshootController.selectedBooking!.value.user!.lastName!),
 
                           CommonWidgets.dateTimeDurationCard(context),

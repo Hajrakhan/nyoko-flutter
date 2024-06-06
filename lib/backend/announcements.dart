@@ -20,7 +20,7 @@ class AnnouncementsData {
       } else {
         throw Exception('Failed to load announcements');
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
