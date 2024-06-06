@@ -1,7 +1,7 @@
 import 'package:nyoko/models/contactus.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 
 class CommonFunctinalities {
   static Future<int> contactUs(ContactUsModel contactUsModel) async {

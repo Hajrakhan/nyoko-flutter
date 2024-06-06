@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:nyoko/Utils/api.dart';
-import 'package:nyoko/models/chat.dart';
+import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/models/chat_model.dart';
 import 'package:web_socket_channel/io.dart';
 
 class ChatController {
@@ -112,6 +112,7 @@ class ChatController {
       throw Exception(e);
     }
   }
+
   // //create chat
   // static Future<ChatModel> createChat(int id) async {
   //   final response = await ApiWrapper.post('/chat/', body: {'id': id});

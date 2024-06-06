@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:web_socket_channel/io.dart';
 

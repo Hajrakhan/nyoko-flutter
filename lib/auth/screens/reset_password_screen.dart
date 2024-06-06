@@ -1,0 +1,131 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
+import 'package:nyoko/auth/controller/reset_password_controller.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+
+class ResetPassScreen extends StatelessWidget {
+  String code;
+  Function()? onPressed;
+  ResetPassScreen({super.key, required this.code, this.onPressed});
+
+  ResetPasswordController controller = Get.put(ResetPasswordController());
+
+  @override
+  Widget build(BuildContext context) {
+    controller.codeController.value.text = code;
+    return Scaffold(
+      body: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: SingleChildScrollView(
+          child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: SingleChildScrollView(
+                child: Obx(
+                  () => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      const SizedBox(
+                        height: 50,
+                      ),
+                      GestureDetector(
+                        onTap: onPressed ??
+                            () {
+                              context.push(AppRoutes.splash);
+                            },
+                        child: const Icon(
+                          Icons.arrow_back_ios,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 50,
+                      ),
+                      Form(
+                        key: controller.formKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            ReusedWidgets.headingWidget(
+                                AppString.resetPasswordHeading),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            ReusedWidgets.bodyWidget(
+                              maxLines: 2,
+                              title: AppString.resetPasswordBody,
+                            ),
+                            controller.iserr == true
+                                ? Container(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 10, top: 10),
+                                    child: InfoWidget(
+                                      content: controller.error.value,
+                                      type: controller.iserr.value == true
+                                          ? AppString.error
+                                          : AppString.success,
+                                    ),
+                                  )
+                                : const SizedBox.shrink(),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            ReusedWidgets.inputCustom(
+                                hint: TextFieldHint.codeField,
+                                controller: controller.codeController.value,
+                                obscureText: false,
+                                keyboardType: TextInputType.emailAddress,
+                                validator: (value) {
+                                  if (value!.isEmpty) {}
+                                  return null;
+                                },
+                                readOnly: true),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            ReusedWidgets.inputCustom(
+                                hint: TextFieldHint.newPassword,
+                                controller: controller.passController.value,
+                                obscureText: true,
+                                keyboardType: TextInputType.emailAddress,
+                                validator: Validators.passwordValidation),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            ReusedWidgets.inputCustom(
+                              hint: TextFieldHint.confirmPassword,
+                              controller: controller.passController.value,
+                              obscureText: true,
+                              keyboardType: TextInputType.emailAddress,
+                              validator: Validators.passwordValidation,
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            buttonCustom(
+                                context: context,
+                                title: AppString.resetPasswordButton,
+                                onPressed: () =>
+                                    controller.resetPassword(context)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )),
+        ),
+      ),
+    );
+  }
+}

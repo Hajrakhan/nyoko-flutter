@@ -1,0 +1,70 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+
+class ViewPhotosScreen extends StatelessWidget {
+  ViewPhotosScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    PhotovaultController photovaultController = Get.find();
+    return FlutterEasyLoading(
+      child: Scaffold(
+          appBar: AppBar(
+            title: const Text('View Photos'),
+            centerTitle: false,
+            // leading: backButton(context),
+          ),
+          body: Container(
+              padding: const EdgeInsets.only(
+                top: 20,
+                left: AlignmentConstants.horizontalPadding,
+                right: AlignmentConstants.horizontalPadding,
+              ),
+              color: ColorConsts.kBackgroundColor,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Text('${photovaultController.files.length} Images total'),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    GridView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: photovaultController.files.length,
+                      shrinkWrap: true,
+                      gridDelegate: //auto increase the main axis count
+                          const SliverGridDelegateWithMaxCrossAxisExtent(
+                        maxCrossAxisExtent: 300,
+                        childAspectRatio: 1 / 1,
+                        crossAxisSpacing: 20,
+                        mainAxisSpacing: 20,
+                      ),
+                      itemBuilder: (context, index) {
+                        return GestureDetector(
+                          onTap: (() => GoRouter.of(context).push(
+                                  '/${AppRoutes.viewPictureScreen}',
+                                  extra: {
+                                    "url": photovaultController.files[index],
+                                    "fromFile": false,
+                                  })),
+                          child: CachedNetworkImage(
+                            imageUrl: photovaultController.files[index],
+                            height: 100,
+                            width: 100,
+                          ),
+                        );
+                      },
+                    )
+                  ],
+                ),
+              ))),
+    );
+  }
+}
