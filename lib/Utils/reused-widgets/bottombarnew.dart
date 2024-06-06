@@ -27,7 +27,6 @@ class BottombarController extends GetxController {
   onUpdated(int index) {
     if (ProfileController().isVerifiedPhotographer && index == 0) {
       print("fethcing");
-
       photoshootController.getBookingsBe();
       // dashboardController.getDashboardData();
     } else if (index == 1 ||
@@ -156,7 +155,7 @@ class BottomBarNew extends StatelessWidget {
               backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
               handleAndroidBackButtonPress: true,
               resizeToAvoidBottomInset: false,
-              stateManagement: false,
+              stateManagement: true, popAllScreensOnTapAnyTabs: true,
 
               hideNavigationBar: //hide if keyboard is open
                   MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,

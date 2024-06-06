@@ -49,7 +49,7 @@ class DashboardScreen extends StatelessWidget {
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
-                            return ShimmerBookingCard();
+                            return const ShimmerBookingCard();
                           },
                         )
                       : Column(
