@@ -161,7 +161,7 @@ class FileManagerController extends GetxController {
         // removeFileUploading(bookingId, file);
         setUploadingStatus(bookingId, false);
 
-        photovaultController.getFiles(bookingId);
+        // photovaultController.getFiles(bookingId);
         photovaultController.setVariables(bookingId);
 
         // Send a notification for the upload progress

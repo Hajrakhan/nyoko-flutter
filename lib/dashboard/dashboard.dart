@@ -344,7 +344,8 @@ class DashboardScreen extends StatelessWidget {
                             const SizedBox(
                               height: 20,
                             ),
-                            dashboardCOntroller.dashbaordData.value != null
+                            dashboardCOntroller.dashbaordData.value!.packages !=
+                                    null
                                 ? Text(
                                     dashboardCOntroller
                                         .dashbaordData.value!.packages!

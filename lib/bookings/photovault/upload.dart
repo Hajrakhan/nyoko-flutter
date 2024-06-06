@@ -103,6 +103,8 @@ class UploadManagerScreen extends StatelessWidget {
                                     ? fileShowWidget(
                                         url: filerManagerController
                                             .allFiles[index - 1]['url'],
+                                        isLoading: filerManagerController
+                                            .allFiles[index - 1]['isLoading'],
                                         context: context)
                                     : ImageShowElement(
                                         bookingStatus: bookingStatus,
@@ -163,7 +165,7 @@ class UploadManagerScreen extends StatelessWidget {
     );
   }
 
-  Widget fileShowWidget({String? url, context}) {
+  Widget fileShowWidget({String? url, context, required bool isLoading}) {
     String filename = url!.split('/').last;
 
     if (filename.contains('?')) {
@@ -183,90 +185,97 @@ class UploadManagerScreen extends StatelessWidget {
               "url": url,
               "fromFile": true,
             })),
-        child: Stack(
-          children: [
-            ImageFiltered(
-              imageFilter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
-              child: Container(
-                decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(7),
-                    border: Border.all(
-                      width: 1.0, // Specify the width of the border
-                    )),
-                child: Image.file(
-                  File(url),
-                  height: 130,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-            Positioned(
-              left: 9,
-              right: 9,
-              bottom: 40,
-              child: Column(
+        child: isLoading == false
+            ? Image.file(
+                File(url),
+                height: 130,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              )
+            : Stack(
                 children: [
-                  const Text(
-                    '533kb/2mb',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        fontSize: 11,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w700,
-                        color: ColorConsts.kBackgroundColor),
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 50,
-                        decoration: const BoxDecoration(
-                            color: ColorConsts.kBackgroundColor,
-                            borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(
-                                    AlignmentConstants.borderRadius),
-                                bottomLeft: Radius.circular(
-                                    AlignmentConstants.borderRadius))),
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 4,
-                        ),
+                  ImageFiltered(
+                    imageFilter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(7),
+                          border: Border.all(
+                            width: 1.0, // Specify the width of the border
+                          )),
+                      child: Image.file(
+                        File(url),
+                        height: 130,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
                       ),
-                      Container(
-                        width: 50,
-                        decoration: BoxDecoration(
-                            color: ColorConsts.kBodyTextColor,
-                            borderRadius: const BorderRadius.only(
-                                bottomRight: Radius.circular(
-                                    AlignmentConstants.borderRadius),
-                                topRight: Radius.circular(
-                                    AlignmentConstants.borderRadius)),
-                            border:
-                                Border.all(color: ColorConsts.kBodyTextColor)),
-                        padding: const EdgeInsets.symmetric(vertical: 3),
-                      )
-                    ],
+                    ),
                   ),
+                  Positioned(
+                    left: 9,
+                    right: 9,
+                    bottom: 40,
+                    child: Column(
+                      children: [
+                        const Text(
+                          '533kb/2mb',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 11,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w700,
+                              color: ColorConsts.kBackgroundColor),
+                        ),
+                        const SizedBox(
+                          height: 5,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 50,
+                              decoration: const BoxDecoration(
+                                  color: ColorConsts.kBackgroundColor,
+                                  borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(
+                                          AlignmentConstants.borderRadius),
+                                      bottomLeft: Radius.circular(
+                                          AlignmentConstants.borderRadius))),
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 4,
+                              ),
+                            ),
+                            Container(
+                              width: 50,
+                              decoration: BoxDecoration(
+                                  color: ColorConsts.kBodyTextColor,
+                                  borderRadius: const BorderRadius.only(
+                                      bottomRight: Radius.circular(
+                                          AlignmentConstants.borderRadius),
+                                      topRight: Radius.circular(
+                                          AlignmentConstants.borderRadius)),
+                                  border: Border.all(
+                                      color: ColorConsts.kBodyTextColor)),
+                              padding: const EdgeInsets.symmetric(vertical: 3),
+                            )
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                      bottom: 0,
+                      left: 0,
+                      child: Text(
+                        url.split('/').last,
+                        style: const TextStyle(
+                          overflow: TextOverflow.ellipsis,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                          fontFamily: kFontFamily,
+                        ),
+                      ))
                 ],
-              ),
-            ),
-            Positioned(
-                bottom: 0,
-                left: 0,
-                child: Text(
-                  url.split('/').last,
-                  style: const TextStyle(
-                    overflow: TextOverflow.ellipsis,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w500,
-                    fontFamily: kFontFamily,
-                  ),
-                ))
-          ],
-        ));
+              ));
   }
 }

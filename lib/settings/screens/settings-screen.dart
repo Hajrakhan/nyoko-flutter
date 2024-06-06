@@ -214,9 +214,10 @@ class SettingScreen extends StatelessWidget {
                             onTap: () {
                               AuthController().logout().then(
                                     (value) => {
-                                      // Get.delete<LoginController>(),
-                                      // Get.delete<PhotoshootController>(),
-                                      // Get.delete<NotificationController>(),
+                                      Get.delete<LoginController>(),
+                                      Get.delete<PhotoshootController>(),
+                                      Get.delete<NotificationController>(),
+                                      Get.delete<BottombarController>(),
                                       Get.delete<ProfileController>(),
                                       Get.delete<NotificationController>(),
                                       Get.deleteAll(),

@@ -20,18 +20,9 @@ class BottombarController extends GetxController {
   RxInt selectedIndex = 0.obs;
   PersistentTabController controller = PersistentTabController(initialIndex: 0);
   DashboardController dashboardController = Get.put(DashboardController());
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
+  PhotoshootController photoshootController = Get.find();
   NotificationController notificationController =
       Get.put(NotificationController());
-  @override
-  void onInit() {
-    notificationController.getChats();
-    // notificationController.getNewNotifications();
-    if (ProfileController().isVerifiedPhotographer == true) {
-      dashboardController.getDashboardData();
-      photoshootController.getBookingsBe();
-    }
-  }
 
   onUpdated(int index) {
     if (ProfileController().isVerifiedPhotographer && index == 0) {

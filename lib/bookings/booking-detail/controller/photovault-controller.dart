@@ -31,16 +31,19 @@ class PhotovaultController extends GetxController {
 
       if (job.uploading == true && job.uloadingFile != null) {
         filerManagerController.allFiles.add({
+          "isLoading": true,
           "isFile": true,
           "url": job.uloadingFile!.path,
         });
       }
       filerManagerController.allFiles.addAll(job.uploadedFiles.map((file) => {
-            "isFile": false,
+            "isLoading": false,
+            "isFile": true,
             "url": file.path,
           }));
       filerManagerController.allFiles.addAll(job.pendingFiles.map((file) => {
             "isFile": true,
+            "isLoading": true,
             "url": file.path,
           }));
 
@@ -64,6 +67,8 @@ class PhotovaultController extends GetxController {
             ? 0
             : filerManagerController.allFiles.length -
                 filerManagerController.pendingPhotos.value;
+
+    print(filerManagerController.allFiles.value);
 
     filerManagerController.allFiles.refresh();
   }
@@ -105,30 +110,28 @@ class PhotovaultController extends GetxController {
   }
 
   uploadImages(context, bookingId) async {
-    FileManagerController fileManagerController =
-        Get.put(FileManagerController());
     EasyLoading.show(status: 'Adding Files to Upload');
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
       ImagePicker().pickMultiImage(imageQuality: 100).then((value) async => {
             //check if there is a job with the booking id
-            if (fileManagerController.jobs
+            if (filerManagerController.jobs
                 .any((element) => element.bookingId == bookingId))
               {
                 //add the files to the job
-                fileManagerController.addFilesToJob(bookingId, value),
+                filerManagerController.addFilesToJob(bookingId, value),
                 setVariables(bookingId),
               }
             else
               {
                 //create a new job
-                fileManagerController.createJob(bookingId),
+                filerManagerController.createJob(bookingId),
                 //add the files to the job
-                fileManagerController.addFilesToJob(bookingId, value),
+                filerManagerController.addFilesToJob(bookingId, value),
                 setVariables(bookingId),
               },
 
-            await fileManagerController.uploadFiles(bookingId),
+            await filerManagerController.uploadFiles(bookingId),
           });
       setVariables(bookingId);
     }
