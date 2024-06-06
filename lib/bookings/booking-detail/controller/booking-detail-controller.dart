@@ -122,6 +122,12 @@ class BookingDetailController extends GetxController {
       selectedBooking!.refresh();
 
       photoshootController.getPendingBookingsAndSet();
+      photoshootController.getPastBookingsAndSet();
+      photoshootController.getCancelledBookingsAndSet();
+
+      photoshootController.pastBookings.refresh;
+      photoshootController.cancelledBookings.refresh;
+      photoshootController.pendingBookings.refresh;
     }
     return response;
   }

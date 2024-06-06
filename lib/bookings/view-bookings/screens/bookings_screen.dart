@@ -14,12 +14,13 @@ import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class PhotoshootScreen extends StatelessWidget {
-  PhotoshootController controller = Get.find();
   RefreshController chatRefreshController =
       RefreshController(initialRefresh: false);
   PhotoshootScreen({super.key});
   @override
   Widget build(BuildContext context) {
+    PhotoshootController controller = Get.find();
+
     chatRefreshController = RefreshController(initialRefresh: false);
     final tabWidth = [
       MediaQuery.of(context).size.width * 0.29,

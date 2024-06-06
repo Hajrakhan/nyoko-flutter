@@ -73,9 +73,12 @@ class PhotoshootController extends GetxController {
 
   Future<void> getBookingsBe() async {
     isLoading.value = true;
+    pendingBookings.value = [];
+    print("fethcing1");
     await Bookings().getBookings().then((value) => {
           bookings.value = value,
           getPendingBookingsAndSet(),
+          print("fethcing2"),
           isLoading.value = false,
           getCancelledBookingsAndSet(),
           getPastBookingsAndSet()
@@ -101,6 +104,7 @@ class PhotoshootController extends GetxController {
         .toList();
     cancelledBookings.sort((a, b) => b.id!.compareTo(a.id!));
     isLoading.value = false;
+    cancelledBookings.refresh();
   }
 
   getPendingBookingsAndSet() {

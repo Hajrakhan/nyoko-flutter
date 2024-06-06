@@ -11,6 +11,7 @@ import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controll
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class CommonWidgets {
   static Widget topCard({String? profilePicture, String? name, String? name2}) {
@@ -360,8 +361,11 @@ class CommonWidgets {
           ),
           const SizedBox(height: 27),
           Text(
-            '${statusGuidesUser.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
-                .capitalize!,
+            ProfileController().isVerifiedPhotographer
+                ? '${statusGuidesPhotographer.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
+                    .capitalize!
+                : '${statusGuidesUser.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
+                    .capitalize!,
             style: const TextStyle(
               fontFamily: kFontFamily,
               color: ColorConsts.kHeadingsAndLogosColor,

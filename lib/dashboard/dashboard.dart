@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/models/dashboard-data.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/dashboard/screens/checklist.dart';
 import 'package:nyoko/dashboard/screens/leaderboard.dart';
@@ -28,6 +26,7 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    PhotoshootController photoshootController = Get.find();
     return Scaffold(
         body: SingleChildScrollView(
             child: Obx(() => Container(
@@ -43,8 +42,7 @@ class DashboardScreen extends StatelessWidget {
                     width: double.infinity,
                     color: ColorConsts.kCardsColor,
                   ),
-                  dashboardCOntroller.photoshootController.isLoading.value ==
-                          true
+                  photoshootController.isLoading.value == true
                       ? ListView.builder(
                           itemCount: 3,
                           padding: EdgeInsets.zero,
@@ -58,21 +56,18 @@ class DashboardScreen extends StatelessWidget {
                           children: [
                             pendinReqBarDesktop(
                                 context,
-                                dashboardCOntroller
-                                    .photoshootController.pendingBookings.length
+                                photoshootController.pendingBookings.length
                                     .toString()),
                             ListView.builder(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
-                              itemCount: dashboardCOntroller
-                                      .photoshootController
-                                      .pendingBookings
-                                      .length +
-                                  1,
+                              itemCount:
+                                  photoshootController.pendingBookings.length +
+                                      1,
                               padding: EdgeInsets.zero,
                               itemBuilder: (context, index) {
                                 if (index == 0) {
-                                  if (dashboardCOntroller.photoshootController
+                                  if (photoshootController
                                       .pendingBookings.isEmpty) {
                                     return NoPhotoshoot(index: 1);
                                   }
@@ -83,63 +78,49 @@ class DashboardScreen extends StatelessWidget {
                                 }
 
                                 return RequestCard(
-                                  booking: dashboardCOntroller
-                                      .photoshootController
+                                  booking: photoshootController
                                       .pendingBookings[index - 1],
-                                  key: ValueKey(dashboardCOntroller
-                                      .photoshootController
-                                      .pendingBookings[index - 1]
-                                      .id),
+                                  key: ValueKey(photoshootController
+                                      .pendingBookings[index - 1].id),
                                   name:
-                                      '${dashboardCOntroller.photoshootController.pendingBookings[index - 1].user!.firstName}  ${dashboardCOntroller.photoshootController.pendingBookings[index - 1].user!.lastName}',
-                                  location: dashboardCOntroller
-                                              .photoshootController
+                                      '${photoshootController.pendingBookings[index - 1].user!.firstName}  ${photoshootController.pendingBookings[index - 1].user!.lastName}',
+                                  location: photoshootController
                                               .pendingBookings[index - 1]
                                               .bookingLocation ==
                                           ''
                                       ? 'No location'
-                                      : '${dashboardCOntroller.photoshootController.pendingBookings[index - 1].bookingLocation}',
+                                      : '${photoshootController.pendingBookings[index - 1].bookingLocation}',
                                   totalPrices:
-                                      '${dashboardCOntroller.photoshootController.pendingBookings[index - 1].priceindigit}',
-                                  avatar: dashboardCOntroller
-                                          .photoshootController
+                                      '${photoshootController.pendingBookings[index - 1].priceindigit}',
+                                  avatar: photoshootController
                                           .pendingBookings[index - 1]
                                           .user!
                                           .profilePhoto ??
                                       'https://via.placeholder.com/150',
                                   time: CommonFunctions.formatTime(
-                                      dashboardCOntroller
-                                          .photoshootController
+                                      photoshootController
                                           .pendingBookings[index - 1]
                                           .startDate
                                           .hour,
-                                      dashboardCOntroller
-                                          .photoshootController
+                                      photoshootController
                                           .pendingBookings[index - 1]
                                           .startDate
                                           .minute),
                                   date:
-                                      '${dashboardCOntroller.photoshootController.pendingBookings[index - 1].startDate.year}-${dashboardCOntroller.photoshootController.pendingBookings[index - 1].startDate.month}-${dashboardCOntroller.photoshootController.pendingBookings[index - 1].startDate.day}',
-                                  message: dashboardCOntroller
-                                      .photoshootController
-                                      .pendingBookings[index - 1]
-                                      .about,
-                                  price: dashboardCOntroller
-                                          .photoshootController
-                                          .pendingBookings[index - 1]
-                                          .price ??
+                                      '${photoshootController.pendingBookings[index - 1].startDate.year}-${photoshootController.pendingBookings[index - 1].startDate.month}-${photoshootController.pendingBookings[index - 1].startDate.day}',
+                                  message: photoshootController
+                                      .pendingBookings[index - 1].about,
+                                  price: photoshootController
+                                          .pendingBookings[index - 1].price ??
                                       "",
                                   isPhotographer: ProfileController()
                                       .isVerifiedPhotographer,
-                                  status: dashboardCOntroller
-                                      .photoshootController
+                                  status: photoshootController
                                       .pendingBookings[index - 1]
                                       .bookingStatus
                                       ?.name,
-                                  bookingItem: dashboardCOntroller
-                                      .photoshootController
-                                      .pendingBookings[index - 1]
-                                      .bookingItemId,
+                                  bookingItem: photoshootController
+                                      .pendingBookings[index - 1].bookingItemId,
                                 );
                               },
                             ),
@@ -514,7 +495,9 @@ class DashboardScreen extends StatelessWidget {
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             onPressed: () {
-              GoRouter.of(context).push('/${AppRoutes.photoshootsScreen}');
+              BottombarController bottombarController = Get.find();
+              bottombarController.onUpdated(1);
+              // GoRouter.of(context).push('/${AppRoutes.photoshootsScreen}');
             },
             child: Text('View All',
                 style: AppStyles.smallBodySemiBoldUnderlined(

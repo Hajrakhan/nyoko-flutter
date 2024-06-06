@@ -8,7 +8,6 @@ import 'package:nyoko/models/topten.dart';
 class DashboardController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool toptenLoading = false.obs;
-  PhotoshootController photoshootController = Get.find();
 
   Rx<DashbaordData?> dashbaordData = DashbaordData().obs;
   Rx<TopTenModel> topTenModel = TopTenModel().obs;

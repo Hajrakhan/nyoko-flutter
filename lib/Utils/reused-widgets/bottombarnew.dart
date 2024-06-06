@@ -26,10 +26,14 @@ class BottombarController extends GetxController {
 
   onUpdated(int index) {
     if (ProfileController().isVerifiedPhotographer && index == 0) {
+      print("fethcing");
+
       photoshootController.getBookingsBe();
-      dashboardController.getDashboardData();
+      // dashboardController.getDashboardData();
     } else if (index == 1 ||
         (ProfileController().isVerifiedPhotographer && index == 2)) {
+      print("fethcing");
+
       photoshootController.getBookingsBe();
     } else if (index == 3) {
       // notificationController.pagingController.value.itemList = [];
