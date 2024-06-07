@@ -1,4 +1,6 @@
 // ignore: must_be_immutable
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -292,83 +294,12 @@ class ViewBookingDetailScreen extends StatelessWidget {
                 true)
               Expanded(
                 child: GestureDetector(
-                  onTap: () async {
-                    print('on top');
-                    var dio = Dio();
-                    var downloadLink = photovaultController.deliverables
-                        .where((element) => element.booking.id == bookingid)
-                        .first
-                        .downloadLink;
-                    launchUrl(Uri.parse(downloadLink!));
-                    //filename as booking id and current date wit extension of .zip
-                    var fileName =
-                        '${bookingid.toString()}_${DateTime.now().toString()}.zip';
-                    //get external storage directory
-                    var dir = await getTemporaryDirectory();
-                    debugPrint(dir.path);
-                    //create path to save file
-                    var filePath = '${dir.path}/$fileName';
-                    final notificationPush = FlutterLocalNotificationsPlugin();
-                    //ask for storage permission if not granted already
-                    if (await Permission.storage.request().isGranted) {
-                      //download file
-                      debugPrint(downloadLink);
-                      await dio.download(downloadLink, filePath,
-                          onReceiveProgress: (rec, total) {
-                        print(rec);
-                        print(total);
-                        //show local notification
-                        final int progress = ((rec / total) * 100).toInt();
-
-                        notificationPush.show(
-                          0,
-                          'Downloading file',
-                          'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                          NotificationDetails(
-                            android: AndroidNotificationDetails(
-                              'channel id',
-                              'channel NAME',
-                              priority: Priority.low,
-                              playSound: false,
-                              importance: Importance.low,
-                              ongoing: true,
-                              //show progress bar
-                              showProgress: true,
-                              progress: progress,
-                              maxProgress: 100,
-                            ),
-                          ),
-                        );
-                        if (progress == 100) {
-                          //dismiss notification when download is complete
-                          notificationPush.cancel(0);
-                          //send notification to user for download complete
-                          notificationPush.show(
-                            0,
-                            'Download complete',
-                            'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                            NotificationDetails(
-                              android: AndroidNotificationDetails(
-                                'channel id',
-                                'channel NAME',
-                                priority: Priority.high,
-                                importance: Importance.max,
-                                ongoing: false,
-                                //show progress bar
-                                showProgress: false,
-                                progress: progress,
-                                maxProgress: 100,
-                              ),
-                            ),
-                          );
-                        }
-                      });
-                      //move file to downloads folder
-                    } else {
-                      //if permission is not granted
-                      print('Permission not granted');
-                    }
-                  },
+                  onTap: () => Platform.isIOS?
+                  
+                  photovaultController.downloadImagesIOS(bookingid):
+                  photovaultController.downloadImages(bookingid)
+                  
+                  ,
                   child: Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
