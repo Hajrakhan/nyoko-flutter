@@ -13,13 +13,11 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/invite_controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
 import 'package:nyoko/auth/screens/forget_password_screen.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
-import 'package:nyoko/search/screens/search_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -219,7 +217,7 @@ class _MyAppState extends State<MyApp> {
                       avatar: avatar,
                     );
                   } else {
-                    return NotificationsScreen();
+                    return NotificationsScreenPhotographer();
                   }
                 }),
 
@@ -275,7 +273,7 @@ class _MyAppState extends State<MyApp> {
                     )),
             GoRoute(
                 path: AppRoutes.chatsScreen,
-                builder: (_, __) => NotificationsScreen()),
+                builder: (_, __) => NotificationsScreenPhotographer()),
             GoRoute(
                 path: AppRoutes.changeCurrencyScreen,
                 builder: (_, __) => ChangeCurrency()),
@@ -305,10 +303,6 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => ViewPackage(
                       index: 0,
                     )),
-            GoRoute(
-                path: AppRoutes.searchScreen,
-                builder: (_, __) =>
-                    SearchedScreen(search: __.pathParameters['searched'])),
             // GoRoute(
             //     path: AppRoutes.bookingDetailsScreen,
             //     builder: (_, __) {
@@ -348,12 +342,6 @@ class _MyAppState extends State<MyApp> {
                     fromFile: map["fromFile"],
                   );
                 }),
-            GoRoute(
-                path: AppRoutes.searchScreen,
-                builder: (context, __) => SearchedScreen(
-                    search:
-                        ModalRoute.of(context)!.settings.arguments as String)),
-            //explore page is on index 2 in bottom bar
             GoRoute(
                 path: AppRoutes.exploreScreen,
                 builder: (_, __) => BottomBarNew(selectedIndex: 2)),

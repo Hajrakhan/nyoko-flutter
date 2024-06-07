@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
-import 'package:nyoko/search/screens/search_screen.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class HomeController extends GetxController {
@@ -54,12 +52,6 @@ class HomeController extends GetxController {
     allSearchedUsers = searchedList;
     return searchedList;
   }
-
-  searchByLocation(value, context) =>
-      PersistentNavBarNavigator.pushNewScreen(context,
-          screen: SearchedScreen(
-            search: value,
-          )); // GoRouter.of(context).push('/searched/$value');
 
   @override
   void onInit() {

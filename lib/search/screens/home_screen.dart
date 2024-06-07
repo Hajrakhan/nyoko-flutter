@@ -4,6 +4,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
+import 'package:nyoko/search/widgets/search_photographer.dart';
 import 'package:nyoko/search/widgets/user-lazy-loading.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
@@ -27,12 +28,8 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.only(bottom: 30),
-                child: searchBar(context,
-                    controller: controller.searchController.value,
-                    hintText: AppString.searchLocation,
-                    inSubmit: (value) async =>
-                        controller.searchByLocation(value, context)),
+                padding: const EdgeInsets.only(bottom: 20),
+                child: searchPhotographer(context),
               ),
               Obx(() => Expanded(
                     child: PagedListView<int, SearchedUserModel>(

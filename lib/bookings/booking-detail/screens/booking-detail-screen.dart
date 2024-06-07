@@ -293,6 +293,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   onTap: () async {
+                    print('on top');
                     var dio = Dio();
                     var downloadLink = photovaultController.deliverables
                         .where((element) => element.booking.id == bookingid)
@@ -314,6 +315,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
                       debugPrint(downloadLink);
                       await dio.download(downloadLink, filePath,
                           onReceiveProgress: (rec, total) {
+                        print(rec);
+                        print(total);
                         //show local notification
                         final int progress = ((rec / total) * 100).toInt();
 
@@ -325,8 +328,9 @@ class ViewBookingDetailScreen extends StatelessWidget {
                             android: AndroidNotificationDetails(
                               'channel id',
                               'channel NAME',
-                              priority: Priority.high,
-                              importance: Importance.min,
+                              priority: Priority.low,
+                              playSound: false,
+                              importance: Importance.low,
                               ongoing: true,
                               //show progress bar
                               showProgress: true,

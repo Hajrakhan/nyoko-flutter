@@ -80,4 +80,12 @@ class AppString {
 
   //SCREEN NAMES
   static const inbox = 'Inbox';
+
+  //bottom bar
+  static const String home = 'Home';
+  static const String bookings = 'Bookings';
+  static const String notifications = 'Notifications';
+  static const String profile = 'Profile';
+  static const String calender = 'Calender';
+  static const String bottombarnew = 'bottombarnew';
 }
