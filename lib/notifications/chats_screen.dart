@@ -20,7 +20,7 @@ class ChatsScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ReusedWidgets.topBar(title: "Chats"),
+            ReusedWidgets.topBar(title: "Inbox"),
             Expanded(
               flex: 9,
               child: ChatTab(),

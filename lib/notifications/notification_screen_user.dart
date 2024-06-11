@@ -10,8 +10,6 @@ import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/notifications/tabs/annoucements_tab.dart';
 import 'package:nyoko/notifications/tabs/notification_tab.dart';
-import 'package:nyoko/notifications/tabs/chat_tab.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class NotificationsScreenUser extends StatelessWidget {
@@ -31,7 +29,7 @@ class NotificationsScreenUser extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ReusedWidgets.topBar(title: AppString.inbox),
+            ReusedWidgets.topBar(title: "Notifications"),
             Expanded(
               flex: 9,
               child: ContainedTabBarView(
