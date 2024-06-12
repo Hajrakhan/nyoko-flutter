@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:http/http.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/functions/api.dart';
@@ -33,6 +32,7 @@ class Auth {
   }
 
   //sign up
+  // TODO: Not Tested in Integration Tests
   static Future<Response> signUp(SignupModel signup) async {
     try {
       final name = signup.fullName.split(' ');
@@ -63,22 +63,21 @@ class Auth {
   //refresh token
   static Future<int> refreshToken() async {
     try {
+      String refreshToken = storage.getItem('refresh');
       final response = await ApiWrapper.post(
         '/auth/jwt/refresh',
         body: {
-          'refresh': storage.getItem('refresh'),
+          'refresh': refreshToken,
         },
       );
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        data['refresh'] = storage.getItem('refresh');
-        final login = LoginModel.fromJson(data);
-        storage.setItem('access', login.token);
+        storage.setItem('token', data['access']);
         return response.statusCode;
       } else {
-        return response.statusCode;
+        throw Exception('Token Refresh Failed');
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -99,7 +98,7 @@ class Auth {
         await Auth.refreshToken();
       }
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -109,7 +108,7 @@ class Auth {
     try {
       final response = await ApiWrapper.get('/user/check/username/$username');
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -119,7 +118,7 @@ class Auth {
     try {
       final response = await ApiWrapper.get('/user/check/email/$email');
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -134,7 +133,7 @@ class Auth {
         },
       );
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -161,12 +160,13 @@ class Auth {
             json.decode(utf8.decode(response.bodyBytes))['currency']['code']);
       }
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
 
   //verify email
+  // TODO: Not Tested in Integration Tests
   static Future<int> verifyEmail(String email, String otp) async {
     try {
       final response = await ApiWrapper.post(
@@ -177,12 +177,13 @@ class Auth {
         },
       );
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
 
   // /resend_activation/
+  // TODO: Not Tested in Integration Tests
   static Future<Response> resendActivation(String email) async {
     try {
       final response = await ApiWrapper.post(
@@ -192,7 +193,7 @@ class Auth {
         },
       );
       return response;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -207,8 +208,12 @@ class Auth {
         },
       );
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
+  }
+
+  static Future<void> logout() async {
+    storage.clear();
   }
 }

@@ -21,7 +21,7 @@ class Portfolio {
         return portfolio;
       }
       return [];
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -32,7 +32,7 @@ class Portfolio {
       var response = await ApiWrapper.delete('/user/portfolio/?id=$id',
           isauthenticated: true);
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }

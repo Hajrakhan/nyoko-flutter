@@ -21,7 +21,7 @@ class Profile {
         return profile!;
       }
       return profile!;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -35,8 +35,7 @@ class Profile {
       } else {
         storage.setItem('role', 'photographer');
       }
-      return Future.value(true);
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -47,7 +46,7 @@ class Profile {
       final response = await ApiWrapper.put('/user/profile/',
           isauthenticated: true, body: profile.toMap());
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -58,7 +57,7 @@ class Profile {
       final response = await ApiWrapper.multipart('/user/profilepic/',
           isauthenticated: true, body: {'profile_photo': image});
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -69,7 +68,7 @@ class Profile {
       final response = await ApiWrapper.multipart('/user/cover/',
           isauthenticated: true, body: {'cover_photo': image});
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -80,7 +79,7 @@ class Profile {
       final response = await ApiWrapper.post('/auth/users/set_email/',
           isauthenticated: true, body: email.toMap());
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -91,7 +90,7 @@ class Profile {
       final response = await ApiWrapper.post('/auth/users/set_password/',
           isauthenticated: true, body: password.toMap());
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -107,7 +106,7 @@ class Profile {
 
       debugPrint(response.statusCode.toString());
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -128,7 +127,7 @@ class Profile {
         return data;
       }
       return [];
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -142,7 +141,7 @@ class Profile {
       final response = await ApiWrapper.post('/user/update/currency/',
           isauthenticated: true, body: {'currency': code});
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -158,7 +157,7 @@ class Profile {
         'status': response.statusCode,
         'message': response.body.toString()
       };
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
