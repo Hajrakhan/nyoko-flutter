@@ -71,6 +71,11 @@ class ProfileScreen extends StatelessWidget {
                       ),
                   ],
                   tabBarProperties: tabBarProperties,
+                  onChange: (index) {
+                    if (index == 1) {
+                      profileController.initializeController();
+                    }
+                  },
                   views: [
                     ProfileShow(),
                     EditProfile(),

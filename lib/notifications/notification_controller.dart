@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ffi';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
@@ -21,9 +22,6 @@ class NotificationController extends GetxController {
   //Chat variables
   ChatController chatController = ChatController();
   List<ChatModel> chats = [];
-  Rx<PagingController<int, ChatModel>> pagingController =
-      Rx(PagingController(firstPageKey: 0));
-  static const _pageSize = 5;
 
   //Notification variables
   RxList<NotificationModel> notificationsList = <NotificationModel>[].obs;
@@ -31,37 +29,14 @@ class NotificationController extends GetxController {
   //Announcements controller
   RxList<AnnouncementModel> announcements = <AnnouncementModel>[].obs;
   RxBool announcementsLoading = false.obs;
-
-  @override
-  void onInit() {
-    pagingController.value.addPageRequestListener((pageKey) {
-      _fetchPage(pageKey);
-    });
-    super.onInit();
-  }
+  var channel;
+  RxBool hasUnseenMessages = false.obs;
 
   fetchAllNotifications() async {
     getChats();
     getNotifications();
     getNewNotifications();
     fetchAnnouncements(offset: 0, limit: 10);
-  }
-
-  Future<void> _fetchPage(int pageKey) async {
-    try {
-      List<ChatModel> newItems =
-          await ChatController.getChats(pageKey, _pageSize);
-
-      final isLastPage = newItems.length < _pageSize;
-      if (isLastPage) {
-        pagingController.value.appendLastPage(newItems);
-      } else {
-        final nextPageKey = pageKey + newItems.length;
-        pagingController.value.appendPage(newItems, nextPageKey);
-      }
-    } catch (error) {
-      pagingController.value.error = error;
-    }
   }
 
   bool isPhotographer(context) => ProfileController().isVerifiedPhotographer;
@@ -116,9 +91,7 @@ class NotificationController extends GetxController {
   }
 
   Future<void> getNewNotifications() async {
-    final channel = await Notifications().getNewNotifications();
-    //listen to new notifications event
-
+    await Notifications().getNewNotifications();
     channel.stream.listen((event) {
       final data = json.decode(event);
       final notification = NotificationModel.fromMap(data['new_notifications']);
@@ -162,7 +135,10 @@ class NotificationController extends GetxController {
   }
 
   void addNotification(NotificationModel notification) {
-    notificationsList.insert(0, notification);
+    if (!notificationsList
+        .contains((element) => element.id != notification.id)) {
+      notificationsList.insert(0, notification);
+    }
   }
 
   void sendPushNotification(NotificationModel notification) async {
@@ -221,11 +197,11 @@ class NotificationController extends GetxController {
     }
     String url = notification.url!.replaceFirst('https://api.nyoko.com', "");
     if (url.isNotEmpty) {
-      RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
-      if (regex.hasMatch(url)) {
-        PhotoshootController photoshootController = Get.find();
-        photoshootController.selectedBooking = null;
-      }
+      // RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
+      // if (regex.hasMatch(url)) {
+      //   PhotoshootController photoshootController = Get.find();
+
+      // }
       GoRouter.of(context).push(url, extra: {"app": true});
       // await Navigator.pushNamed(context, url);
       await getNotifications();
@@ -256,19 +232,17 @@ class NotificationController extends GetxController {
     return notificationcount;
   }
 
-  bool unseenMessage() {
-    bool hasUnseenMessage;
+  unseenMessage() {
     if (ProfileController().isVerifiedPhotographer) {
-      hasUnseenMessage = chats.any((e) => e.message != null
+      hasUnseenMessages.value = chats.any((e) => e.message != null
           ? e.message!.seen == false &&
               e.message?.userId!.id != e.chat?.photographerId!.id
           : false);
     } else {
-      hasUnseenMessage = chats.any((e) => e.message != null
+      hasUnseenMessages.value = chats.any((e) => e.message != null
           ? e.message!.seen == false &&
               e.message?.userId!.id != e.chat?.userId!.id
           : false);
     }
-    return hasUnseenMessage;
   }
 }

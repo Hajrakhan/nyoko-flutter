@@ -12,7 +12,8 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationTab extends StatelessWidget {
   NotificationTab({super.key});
-  final RefreshController notificationRefreshController = RefreshController();
+  final RefreshController notificationRefreshController =
+      RefreshController(initialRefresh: true);
   final NotificationController notificationController = Get.find();
   @override
   Widget build(BuildContext context) {
@@ -53,7 +54,14 @@ class NotificationTab extends StatelessWidget {
                         itemBuilder: (context, index) {
                           return notificationTile(
                               notificationController.notifications[index],
-                              context);
+                              context, () {
+                            notificationController.onTapNotification(
+                                notificationController.notifications[index],
+                                context);
+                            notificationController.notifications[index].read =
+                                true;
+                            notificationController.notificationsList.refresh();
+                          });
                         },
                       ),
                     )
@@ -104,10 +112,10 @@ class NotificationTab extends StatelessWidget {
           ),
         ),
       );
-  Widget notificationTile(NotificationModel notification, context) => InkWell(
-        onTap: () {
-          notificationController.onTapNotification(notification, context);
-        },
+  Widget notificationTile(
+          NotificationModel notification, context, Function() onTap) =>
+      InkWell(
+        onTap: onTap,
         child: Container(
           margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
           padding: const EdgeInsets.all(10),

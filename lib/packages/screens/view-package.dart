@@ -24,6 +24,7 @@ class ViewPackage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     PackagesController packagesController = Get.find();
+
     packagesController.location.value =
         packagesController.packages[index].location!;
     return Scaffold(
@@ -144,6 +145,7 @@ class ViewPackage extends StatelessWidget {
                                         Navigator.pop(context),
                                       });
                                 } else if (value == 'edit') {
+                                  packagesController.resetControllers();
                                   PersistentNavBarNavigator.pushNewScreen(
                                       context,
                                       screen: EditPkgWidget(index: index));

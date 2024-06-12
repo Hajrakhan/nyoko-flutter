@@ -135,7 +135,7 @@ class AccountController extends GetxController {
     if (usernameController.text.isEmpty) {
       isError.value = true;
       error.value = 'Please add your username';
-    } else if (repeatUsernameController.text.isEmpty) {
+    } else if (passwordController.text.isEmpty) {
       isError.value = true;
       error.value = 'Please add your password';
     } else if (!usernameRegex.hasMatch(usernameController.text)) {
@@ -148,7 +148,7 @@ class AccountController extends GetxController {
       LocalStorage storage;
       Profile.updateUsername(
         usernameController.text,
-        repeatUsernameController.text,
+        passwordController.text,
       ).then((value) => {
             EasyLoading.dismiss(),
             if (value['status'] == 200)

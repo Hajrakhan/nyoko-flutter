@@ -12,6 +12,8 @@ import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -90,8 +92,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
                   builder: (context, ChatProvider chat, _) {
                 return GestureDetector(
                   onTap: () {
-                    GoRouter.of(context)
-                        .push('/photographer-profile/${widget.id}');
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: PhotographerProfile(id: widget.id!));
                   },
                   child: Row(
                     children: [

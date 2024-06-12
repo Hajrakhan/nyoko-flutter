@@ -11,6 +11,7 @@ import 'package:nyoko/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:nyoko/packages/packages-controller.dart';
 
 class CreateBookingScreen extends StatelessWidget {
   CreateBookingScreen({super.key, required this.profile});
@@ -19,7 +20,6 @@ class CreateBookingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    photoshootController.reset();
     photoshootController.getCurrency();
     return Scaffold(
       appBar: AppBar(),
@@ -336,11 +336,13 @@ class CreateBookingScreen extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  Obx(() => photoshootController.currency.value != ""
+                  Obx(() => photoshootController.selectedPkg != null &&
+                          photoshootController.currency.value != ""
                       ? Text(
-                          '${photoshootController.currency.value} ${(photoshootController.startDateTime.value.difference(photoshootController.endDateTime.value).inHours * double.parse(photoshootController.selectedPkg?.priceindigits ?? '0.0')).abs().round()}',
+                          '${photoshootController.currency.value} ${(photoshootController.startDateTime.value.difference(photoshootController.endDateTime.value).inHours * double.parse(photoshootController.selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
                           style: AppStyles.bodySemiBold())
-                      : SizedBox())
+                      : Text('${photoshootController.currency.value} 0',
+                          style: AppStyles.bodySemiBold()))
                 ],
               ),
             ),
@@ -474,19 +476,19 @@ class CreateBookingScreen extends StatelessWidget {
                         const SizedBox(height: 10),
                         GestureDetector(
                             onTap: () {
-                              DateTime(
-                                  photoshootController.startDateTime.value.year,
-                                  photoshootController
-                                      .startDateTime.value.month,
-                                  photoshootController.startDateTime.value.day,
-                                  0,
-                                  00);
-                              photoshootController.endDateTime.value = DateTime(
-                                  photoshootController.endDateTime.value.year,
-                                  photoshootController.endDateTime.value.month,
-                                  photoshootController.endDateTime.value.day,
-                                  0,
-                                  00);
+                              // DateTime(
+                              //     photoshootController.startDateTime.value.year,
+                              //     photoshootController
+                              //         .startDateTime.value.month,
+                              //     photoshootController.startDateTime.value.day,
+                              //     0,
+                              //     00);
+                              // photoshootController.endDateTime.value = DateTime(
+                              //     photoshootController.endDateTime.value.year,
+                              //     photoshootController.endDateTime.value.month,
+                              //     photoshootController.endDateTime.value.day,
+                              //     0,
+                              //     00);
                               showDialog(
                                 useSafeArea: true,
                                 context: context,
@@ -540,8 +542,9 @@ class CreateBookingScreen extends StatelessWidget {
                                               photoshootController
                                                   .startDateTime.value.year)
                                       .toList();
+
                                   return TimeRangePickCustom(
-                                    busyHours: [],
+                                    busyHours: busyHoursList,
                                     selectedDate:
                                         photoshootController.isToday.value
                                             ? DateTime.now()
@@ -654,7 +657,8 @@ class CreateBookingScreen extends StatelessWidget {
                             [],
                       ],
                       onChanged: (value) {
-                        photoshootController.selectedPkg = value!;
+                        photoshootController.selectedPkg!.value =
+                            value as BookingItem;
                       },
                     ),
                   )

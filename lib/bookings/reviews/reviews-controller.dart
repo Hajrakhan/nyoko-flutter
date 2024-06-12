@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:get/get_rx/get_rx.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/backend/search.dart';
@@ -8,7 +9,7 @@ class ReviewsController extends GetxController {
   List<Review> reviews = [];
   List averageAndCount = [];
   ReviewByUserId? _reviewsByUserId;
-  bool? loading;
+  RxBool loading = false.obs;
   ReviewByUserId? allReviews;
   RxInt selectedIndex = 0.obs;
 
@@ -37,10 +38,10 @@ class ReviewsController extends GetxController {
 
 //get all user reviews
   Future<ReviewByUserId?> fetchAllReviewsByUserId(int id) async {
-    loading = true;
+    loading.value = true;
     await BookingReviwsData.getPhotogrpaherUserReviewsByUserId(id)
         .then((value) => {
-              {_reviewsByUserId = value, loading = false}
+              {_reviewsByUserId = value, loading.value = false}
             });
     return _reviewsByUserId;
   }
@@ -48,11 +49,6 @@ class ReviewsController extends GetxController {
   // send review
   Future<int> sendReview(CreateReview review) async {
     int status = 0;
-    return status;
-  }
-
-  Future<int> replyReview(int id, String reply, int rating) async {
-    int status = await BookingReviwsData.replyToReview(id, reply, rating);
     return status;
   }
 

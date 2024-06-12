@@ -91,8 +91,7 @@ class ChangeUsernameScreen extends StatelessWidget {
                 ReusedWidgets.inputCustom(
                     hint: TextFieldHint.newUsername,
                     controller: accountController.usernameController,
-                    obscureText:
-                        accountController.showPassword1.value ? false : true,
+                    obscureText: false,
                     keyboardType: TextInputType.emailAddress,
                     validator: Validators.passwordValidation),
                 const SizedBox(height: 30),

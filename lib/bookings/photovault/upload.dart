@@ -9,7 +9,6 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
@@ -50,75 +49,80 @@ class UploadManagerScreen extends StatelessWidget {
               right: AlignmentConstants.horizontalPadding,
             ),
             color: ColorConsts.kBackgroundColor,
-            child: Obx(() => dummy())));
-  }
+            child: Obx(() => SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      // ignore: unnecessary_null_comparison
+                      filerManagerController.error.value != ""
+                          ? Container(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: InfoWidget(
+                                content: filerManagerController.error.value,
+                                type:
+                                    filerManagerController.isError.value == true
+                                        ? AppString.error
+                                        : AppString.success,
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                      Text(
+                          '${filerManagerController.allFiles.length} Images total,${filerManagerController.pendingPhotos} uploading, ${filerManagerController.uploaded.value} uploaded'),
 
-  Widget dummy() {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          // ignore: unnecessary_null_comparison
-          filerManagerController.error.value != ""
-              ? Container(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: InfoWidget(
-                    content: filerManagerController.error.value,
-                    type: filerManagerController.isError.value == true
-                        ? AppString.error
-                        : AppString.success,
-                  ),
-                )
-              : const SizedBox.shrink(),
-          Obx(
-            () => Text(
-                '${filerManagerController.totalPhotos.value} Images total,${filerManagerController.pendingPhotos} uploading, ${filerManagerController.uploaded.value} uploaded'),
-          ),
-          const SizedBox(
-            height: 30,
-          ),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: filerManagerController.allFiles.length + 1,
-            padding: const EdgeInsets.only(top: 10),
-            gridDelegate: //auto increase the main axis count
-                const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 300,
-              childAspectRatio: 1 / 1,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 20,
-            ),
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return uploadPhotosButton(context);
-              }
-              return GestureDetector(
-                onTap: () {
-                  GoRouter.of(context)
-                      .push('/${'/${AppRoutes.viewPictureScreen}'}', extra: {
-                    "url": filerManagerController.allFiles[index - 1]["url"]!,
-                    "fromFile": false,
-                  });
-                },
-                child: filerManagerController.allFiles[index - 1]["isFile"] ==
-                        true
-                    ? fileShowWidget(
-                        url: filerManagerController.allFiles[index - 1]['url'],
-                        context: context)
-                    : ImageShowElement(
-                        bookingStatus: bookingStatus,
-                        deliverableId: photovaultController.folderName!.id,
-                        url: filerManagerController.allFiles[index - 1]["url"]!,
-                        thumbnail: '',
-                        id: filerManagerController.allFiles[index - 1]["id"]
-                            .toString(),
+                      const SizedBox(
+                        height: 30,
                       ),
-              );
-            },
-          ),
-        ],
-      ),
-    );
+                      GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: filerManagerController.allFiles.length + 1,
+                        padding: const EdgeInsets.only(top: 10),
+                        gridDelegate: //auto increase the main axis count
+                            const SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 300,
+                          childAspectRatio: 1 / 1,
+                          crossAxisSpacing: 20,
+                          mainAxisSpacing: 20,
+                        ),
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            return uploadPhotosButton(context);
+                          }
+                          return Obx(() => GestureDetector(
+                                onTap: () {
+                                  GoRouter.of(context).push(
+                                      '/${'/${AppRoutes.viewPictureScreen}'}',
+                                      extra: {
+                                        "url": filerManagerController
+                                            .allFiles[index - 1]["url"]!,
+                                        "fromFile": false,
+                                      });
+                                },
+                                child: filerManagerController
+                                            .allFiles[index - 1]["isFile"] ==
+                                        true
+                                    ? fileShowWidget(
+                                        url: filerManagerController
+                                            .allFiles[index - 1]['url'],
+                                        isLoading: filerManagerController
+                                            .allFiles[index - 1]['isLoading'],
+                                        context: context)
+                                    : ImageShowElement(
+                                        bookingStatus: bookingStatus,
+                                        deliverableId:
+                                            photovaultController.folderName!.id,
+                                        url: filerManagerController
+                                            .allFiles[index - 1]["url"]!,
+                                        thumbnail: '',
+                                        id: filerManagerController
+                                            .allFiles[index - 1]["id"]
+                                            .toString(),
+                                      ),
+                              ));
+                        },
+                      ),
+                    ],
+                  ),
+                ))));
   }
 
   Widget uploadPhotosButton(context) {
@@ -161,7 +165,7 @@ class UploadManagerScreen extends StatelessWidget {
     );
   }
 
-  Widget fileShowWidget({String? url, context}) {
+  Widget fileShowWidget({String? url, context, required bool isLoading}) {
     String filename = url!.split('/').last;
 
     if (filename.contains('?')) {
@@ -181,90 +185,97 @@ class UploadManagerScreen extends StatelessWidget {
               "url": url,
               "fromFile": true,
             })),
-        child: Stack(
-          children: [
-            ImageFiltered(
-              imageFilter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
-              child: Container(
-                decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(7),
-                    border: Border.all(
-                      width: 1.0, // Specify the width of the border
-                    )),
-                child: Image.file(
-                  File(url),
-                  height: 130,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-            Positioned(
-              left: 9,
-              right: 9,
-              bottom: 40,
-              child: Column(
+        child: isLoading == false
+            ? Image.file(
+                File(url),
+                height: 130,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              )
+            : Stack(
                 children: [
-                  const Text(
-                    '533kb/2mb',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        fontSize: 11,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w700,
-                        color: ColorConsts.kBackgroundColor),
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 50,
-                        decoration: const BoxDecoration(
-                            color: ColorConsts.kBackgroundColor,
-                            borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(
-                                    AlignmentConstants.borderRadius),
-                                bottomLeft: Radius.circular(
-                                    AlignmentConstants.borderRadius))),
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 4,
-                        ),
+                  ImageFiltered(
+                    imageFilter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(7),
+                          border: Border.all(
+                            width: 1.0, // Specify the width of the border
+                          )),
+                      child: Image.file(
+                        File(url),
+                        height: 130,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
                       ),
-                      Container(
-                        width: 50,
-                        decoration: BoxDecoration(
-                            color: ColorConsts.kBodyTextColor,
-                            borderRadius: const BorderRadius.only(
-                                bottomRight: Radius.circular(
-                                    AlignmentConstants.borderRadius),
-                                topRight: Radius.circular(
-                                    AlignmentConstants.borderRadius)),
-                            border:
-                                Border.all(color: ColorConsts.kBodyTextColor)),
-                        padding: const EdgeInsets.symmetric(vertical: 3),
-                      )
-                    ],
+                    ),
                   ),
+                  Positioned(
+                    left: 9,
+                    right: 9,
+                    bottom: 40,
+                    child: Column(
+                      children: [
+                        const Text(
+                          '533kb/2mb',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 11,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w700,
+                              color: ColorConsts.kBackgroundColor),
+                        ),
+                        const SizedBox(
+                          height: 5,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 50,
+                              decoration: const BoxDecoration(
+                                  color: ColorConsts.kBackgroundColor,
+                                  borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(
+                                          AlignmentConstants.borderRadius),
+                                      bottomLeft: Radius.circular(
+                                          AlignmentConstants.borderRadius))),
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 4,
+                              ),
+                            ),
+                            Container(
+                              width: 50,
+                              decoration: BoxDecoration(
+                                  color: ColorConsts.kBodyTextColor,
+                                  borderRadius: const BorderRadius.only(
+                                      bottomRight: Radius.circular(
+                                          AlignmentConstants.borderRadius),
+                                      topRight: Radius.circular(
+                                          AlignmentConstants.borderRadius)),
+                                  border: Border.all(
+                                      color: ColorConsts.kBodyTextColor)),
+                              padding: const EdgeInsets.symmetric(vertical: 3),
+                            )
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                      bottom: 0,
+                      left: 0,
+                      child: Text(
+                        url.split('/').last,
+                        style: const TextStyle(
+                          overflow: TextOverflow.ellipsis,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                          fontFamily: kFontFamily,
+                        ),
+                      ))
                 ],
-              ),
-            ),
-            Positioned(
-                bottom: 0,
-                left: 0,
-                child: Text(
-                  url.split('/').last,
-                  style: const TextStyle(
-                    overflow: TextOverflow.ellipsis,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w500,
-                    fontFamily: kFontFamily,
-                  ),
-                ))
-          ],
-        ));
+              ));
   }
 }

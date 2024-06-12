@@ -1,15 +1,15 @@
 // ignore: must_be_immutable
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/shoot-detail-photographer.dart';
@@ -26,7 +26,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../../../../Utils/consts/alignment_consts.dart';
 import '../../../Utils/reused-widgets/infowidget.dart';
 
@@ -35,18 +34,15 @@ class ViewBookingDetailScreen extends StatelessWidget {
   Function()? onPressed;
 
   ViewBookingDetailScreen({super.key, required this.bookingId, this.onPressed});
-  PhotovaultController photovaultController = Get.put(PhotovaultController());
+  PhotovaultController photovaultController = Get.find();
 
-  BookingDetailController bookingDetailController =
-      Get.put(BookingDetailController());
+  BookingDetailController bookingDetailController = Get.find();
 
   ReviewsController reviewsController = Get.put(ReviewsController());
+  PhotoshootController photoshootController = Get.find();
+
   @override
   Widget build(BuildContext context) {
-    PhotoshootController photoshootController = Get.put(PhotoshootController());
-    photovaultController.getDeliverables(bookingId);
-    bookingDetailController.reset();
-
     return Scaffold(
         appBar: getAppBar(context),
         body: SingleChildScrollView(
@@ -56,9 +52,9 @@ class ViewBookingDetailScreen extends StatelessWidget {
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding,
             ),
-            child: Obx(() => photoshootController.isLoading.value == true ||
-                    photoshootController.selectedBooking == null
-                ? SizedBox()
+            child: Obx(() => bookingDetailController.isLoading.value == true ||
+                    bookingDetailController.selectedBooking == null
+                ? const SizedBox()
                 : Column(
                     children: [
                       Column(
@@ -79,29 +75,34 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                   ),
                                 )
                               : const SizedBox.shrink(),
-                          // booking details card
+                          //                   // booking details card
                           photoshootController.isPhotographer == false
                               ? CommonWidgets.topCard(
-                                  profilePicture: photoshootController
+                                  profilePicture: bookingDetailController
                                       .selectedBooking!
                                       .value
                                       .photographer
                                       ?.profilePhoto,
-                                  name: photoshootController.selectedBooking!
+                                  name: bookingDetailController.selectedBooking!
                                       .value.bookingItemId?.name,
-                                  name2: photoshootController.selectedBooking!
-                                          .value!.photographer!.firstName! +
-                                      photoshootController.selectedBooking!
+                                  name2: bookingDetailController
+                                          .selectedBooking!
+                                          .value!
+                                          .photographer!
+                                          .firstName! +
+                                      bookingDetailController.selectedBooking!
                                           .value.photographer!.lastName!)
                               : CommonWidgets.topCard(
-                                  profilePicture: photoshootController
+                                  profilePicture: bookingDetailController
                                       .selectedBooking!
                                       .value
                                       .user!
                                       .profilePhoto,
-                                  name: photoshootController.selectedBooking!
-                                      .value.bookingItemId?.name,
-                                  name2: photoshootController.selectedBooking!.value.user!.firstName! + photoshootController.selectedBooking!.value.user!.lastName!),
+
+                                  name:
+                                      bookingDetailController.selectedBooking!.value.bookingItemId?.name,
+                                  name2: bookingDetailController.selectedBooking!.value.user!.firstName! + bookingDetailController.selectedBooking!.value.user!.lastName!),
+
 
                           CommonWidgets.dateTimeDurationCard(context),
                           //devider line
@@ -122,10 +123,10 @@ class ViewBookingDetailScreen extends StatelessWidget {
                           photoshootController.isPhotographer == true
                               ? actionsPhotographer(bookingId, context)
                               : actionsUser(bookingId, context),
-                          if (photoshootController.selectedBooking!.value
+                          if (bookingDetailController.selectedBooking!.value
                                       .bookingStatus!.name ==
                                   'Completed' &&
-                              photoshootController
+                              bookingDetailController
                                       .selectedBooking!.value.dispute ==
                                   false)
                             addReviewScreen(),
@@ -143,11 +144,15 @@ class ViewBookingDetailScreen extends StatelessWidget {
 
   Widget actionsUser(int bookingId, context) {
     PhotoshootController photoshootController = Get.find();
-    if ((photoshootController.selectedBooking!.value.bookingStatus!.name !=
+    if ((bookingDetailController.selectedBooking!.value.bookingStatus!.name !=
                 'Withdrawn' &&
-            photoshootController.selectedBooking!.value.bookingStatus!.name !=
+            bookingDetailController
+                    .selectedBooking!.value.bookingStatus!.name !=
+                'Confirmed' &&
+            bookingDetailController
+                    .selectedBooking!.value.bookingStatus!.name !=
                 'Cancelled') &&
-        photoshootController.selectedBooking!.value.dispute != true) {
+        bookingDetailController.selectedBooking!.value.dispute != true) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -155,7 +160,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
               padding: const EdgeInsets.only(top: 27, bottom: 27),
               child: CommonWidgets.smallHeading('ACTIONS')),
           actionButtonUser(
-              photoshootController.selectedBooking!.value.bookingStatus!.name!,
+              bookingDetailController
+                  .selectedBooking!.value.bookingStatus!.name,
               context)
         ],
       );
@@ -255,9 +261,6 @@ class ViewBookingDetailScreen extends StatelessWidget {
                 onTap: () async {
                   PersistentNavBarNavigator.pushNewScreen(context,
                       screen: ViewPhotosScreen());
-                  // GoRouter.of(context).push(
-                  //   '/${AppRoutes.viewPhotosScreen}',
-                  // );
                 },
                 child: Container(
                   padding: const EdgeInsets.all(10),
@@ -293,79 +296,12 @@ class ViewBookingDetailScreen extends StatelessWidget {
                 true)
               Expanded(
                 child: GestureDetector(
-                  onTap: () async {
-                    var dio = Dio();
-                    var downloadLink = photovaultController.deliverables
-                        .where((element) => element.booking.id == bookingid)
-                        .first
-                        .downloadLink;
-                    launchUrl(Uri.parse(downloadLink!));
-                    //filename as booking id and current date wit extension of .zip
-                    var fileName =
-                        '${bookingid.toString()}_${DateTime.now().toString()}.zip';
-                    //get external storage directory
-                    var dir = await getTemporaryDirectory();
-                    debugPrint(dir.path);
-                    //create path to save file
-                    var filePath = '${dir.path}/$fileName';
-                    final notificationPush = FlutterLocalNotificationsPlugin();
-                    //ask for storage permission if not granted already
-                    if (await Permission.storage.request().isGranted) {
-                      //download file
-                      debugPrint(downloadLink);
-                      await dio.download(downloadLink, filePath,
-                          onReceiveProgress: (rec, total) {
-                        //show local notification
-                        final int progress = ((rec / total) * 100).toInt();
-
-                        notificationPush.show(
-                          0,
-                          'Downloading file',
-                          'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                          NotificationDetails(
-                            android: AndroidNotificationDetails(
-                              'channel id',
-                              'channel NAME',
-                              priority: Priority.high,
-                              importance: Importance.min,
-                              ongoing: true,
-                              //show progress bar
-                              showProgress: true,
-                              progress: progress,
-                              maxProgress: 100,
-                            ),
-                          ),
-                        );
-                        if (progress == 100) {
-                          //dismiss notification when download is complete
-                          notificationPush.cancel(0);
-                          //send notification to user for download complete
-                          notificationPush.show(
-                            0,
-                            'Download complete',
-                            'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                            NotificationDetails(
-                              android: AndroidNotificationDetails(
-                                'channel id',
-                                'channel NAME',
-                                priority: Priority.high,
-                                importance: Importance.max,
-                                ongoing: false,
-                                //show progress bar
-                                showProgress: false,
-                                progress: progress,
-                                maxProgress: 100,
-                              ),
-                            ),
-                          );
-                        }
-                      });
-                      //move file to downloads folder
-                    } else {
-                      //if permission is not granted
-                      print('Permission not granted');
-                    }
-                  },
+                  onTap: () => Platform.isIOS?
+                  
+                  photovaultController.downloadImagesIOS(bookingid):
+                  photovaultController.downloadImages(bookingid)
+                  
+                  ,
                   child: Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
@@ -415,100 +351,13 @@ class ViewBookingDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget addRatingFormUser(bookingid, photgrapherid, context) {
-    BookingDetailController bookingDetailController = Get.find();
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-      ),
-      margin: const EdgeInsets.only(top: 10),
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          //ask user to review the photoshoot
-          CommonWidgets.smallHeading(
-            'RATE & REVIEW THE CLIENT',
-          ),
-          const SizedBox(height: 20),
-          RatingBar.builder(
-              initialRating: 0,
-              minRating: 1,
-              direction: Axis.horizontal,
-              allowHalfRating: true,
-              itemCount: 5,
-              itemSize: 30,
-              unratedColor: const Color(0xffFF9500),
-              itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
-              itemBuilder: (context, index) => Icon(
-                    index < bookingDetailController.ratingSelected.value
-                        ? Icons.star_rounded // Use filled star for rated items
-                        : Icons.star_border_rounded,
-                    color: const Color(0xffFF9500),
-                  ),
-              onRatingUpdate: bookingDetailController.onRatingUpdate),
-          const SizedBox(height: 20),
-          Container(
-            child: TextFormField(
-              textCapitalization: TextCapitalization.sentences,
-              controller: bookingDetailController.reviewController,
-              cursorColor: ColorConsts.kHeadingsAndLogosColor,
-              validator: Validators.reviewValidation,
-              decoration: InputDecoration(
-                hintText: 'Write a review',
-                hintStyle: const TextStyle(
-                  fontFamily: kFontFamily,
-                  fontSize: 16,
-                  color: ColorConsts.kBodyTextColor,
-                  fontWeight: FontWeight.w600,
-                ),
-                fillColor: ColorConsts.kCardsColor,
-                filled: true,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: const BorderSide(
-                    color: ColorConsts.kCardsColor,
-                  ),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: const BorderSide(
-                    color: ColorConsts.kCardsColor,
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: const BorderSide(
-                    color: ColorConsts.kBodyTextColor,
-                  ),
-                ),
-              ),
-              textInputAction: TextInputAction.done,
-              maxLines: 5,
-              minLines: 3,
-            ),
-          ),
-          const SizedBox(height: 30),
-          buttonCustom(
-              context: context,
-              title: 'Submit',
-              onPressed: bookingDetailController.onRatingSubmit),
-
-          //
-        ],
-      ),
-    );
-  }
-
   Widget actionsPhotographer(int bookingId, context) {
-    PhotoshootController photoshootController = Get.find();
-    if ((photoshootController.selectedBooking!.value.bookingStatus!.name !=
+    if ((bookingDetailController.selectedBooking!.value.bookingStatus!.name !=
                 'Withdrawn' &&
-            photoshootController.selectedBooking!.value.bookingStatus!.name !=
+            bookingDetailController
+                    .selectedBooking!.value.bookingStatus!.name !=
                 'Cancelled') &&
-        photoshootController.selectedBooking!.value.dispute != true) {
+        bookingDetailController.selectedBooking!.value.dispute != true) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -516,7 +365,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
               padding: const EdgeInsets.only(top: 27, bottom: 27),
               child: CommonWidgets.smallHeading('ACTIONS')),
           getActionButtonphotographeR(
-              photoshootController.selectedBooking!.value.bookingStatus!.name!,
+              bookingDetailController
+                  .selectedBooking!.value.bookingStatus!.name!,
               context)
         ],
       );
@@ -611,5 +461,80 @@ class ViewBookingDetailScreen extends StatelessWidget {
     } else {
       return const SizedBox();
     }
+  }
+
+  Widget deliverPhotos(bookingId, context) {
+    FileManagerController filerManagerController = Get.find();
+    PhotovaultController photovaultController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
+
+    return SizedBox(
+      width: MediaQuery.of(context).size.width,
+      child: CommonWidgets.actionButton(
+          title: 'Deliver Photos',
+          icon: SvgPicture.asset(
+            'assets/icons/deliver.svg',
+            height: 20,
+            fit: BoxFit.fitWidth,
+            allowDrawingOutsideViewBox: true,
+          ),
+          color: Colors.green.withOpacity(0.8),
+          onPressed: () {
+            if (filerManagerController.jobs.isEmpty ||
+                filerManagerController.jobs
+                        .firstWhereOrNull((a) => a.bookingId == bookingId) ==
+                    null) {
+              scaffoldMessage(
+                  'Please upload images before marking the job as done',
+                  context);
+            } else if (filerManagerController.jobs
+                    .firstWhereOrNull((a) => a.bookingId == bookingId)!
+                    .uploading ==
+                true) {
+              scaffoldMessage('Images Uploading', context);
+            } else {
+              EasyLoading.show(status: 'Please wait...');
+              photovaultController.getDownloadLink(bookingId).then((value) => {
+                    bookingDetailController
+                        .updateBookingStatus(status: 'Delivered')
+                        .then((value) => {
+                              EasyLoading.dismiss(),
+                              if (value == 400)
+                                {
+                                  bookingDetailController.isError.value = true,
+                                  bookingDetailController.error.value =
+                                      'Please upload images before marking the job as done'
+                                }
+                              else
+                                {
+                                  photovaultController
+                                      .getDeliverables(bookingId),
+                                  bookingDetailController.isError.value = false,
+                                  bookingDetailController.error.value = "",
+                                }
+                            })
+                  });
+            }
+          }),
+    );
+  }
+
+  scaffoldMessage(String text, context) {
+    return ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(
+        text,
+        style: const TextStyle(
+          fontFamily: 'lato',
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: Color.fromARGB(255, 238, 238, 238),
+        ),
+      ),
+      backgroundColor: const Color.fromARGB(255, 255, 69, 58),
+      dismissDirection: DismissDirection.up,
+      behavior: SnackBarBehavior.floating,
+      margin: EdgeInsets.only(
+          bottom: MediaQuery.of(context).size.height - 80, left: 10, right: 10),
+    ));
   }
 }

@@ -113,6 +113,7 @@ class ResetPassScreen extends StatelessWidget {
                               height: 20,
                             ),
                             buttonCustom(
+                                context: context,
                                 title: AppString.resetPasswordButton,
                                 onPressed: () =>
                                     controller.resetPassword(context)),

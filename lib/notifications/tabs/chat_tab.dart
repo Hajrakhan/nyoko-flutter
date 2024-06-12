@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
@@ -13,22 +13,56 @@ import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class ChatTab extends StatelessWidget {
+class ChatTab extends StatefulWidget {
   ChatTab({super.key});
+
+  @override
+  State<ChatTab> createState() => _ChatTabState();
+}
+
+class _ChatTabState extends State<ChatTab> {
   final RefreshController chatRefreshController = RefreshController();
   NotificationController notificationController = Get.find();
+  static const _pageSize = 5;
+  Rx<PagingController<int, ChatModel>> pagingController =
+      Rx(PagingController(firstPageKey: 0));
+  @override
+  void initState() {
+    pagingController.value.addPageRequestListener((pageKey) {
+      _fetchPage(pageKey);
+    });
+    super.initState();
+  }
+
+  Future<void> _fetchPage(int pageKey) async {
+    try {
+      List<ChatModel> newItems =
+          await ChatController.getChats(pageKey, _pageSize);
+
+      final isLastPage = newItems.length < _pageSize;
+      if (isLastPage) {
+        pagingController.value.appendLastPage(newItems);
+      } else {
+        final nextPageKey = pageKey + newItems.length;
+        pagingController.value.appendPage(newItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController.value.error = error;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     bool? isPhotographer = notificationController.isPhotographer(context);
+
     return SmartRefresher(
         controller: chatRefreshController,
         onRefresh: () async {
-          notificationController.pagingController.refresh();
+          pagingController.refresh();
           chatRefreshController.refreshCompleted();
         },
-        child: PagedListView<int, ChatModel>(
-            pagingController: notificationController.pagingController.value,
+        child: Obx(() => PagedListView<int, ChatModel>(
+            pagingController: pagingController.value,
             builderDelegate: PagedChildBuilderDelegate<ChatModel>(
                 noItemsFoundIndicatorBuilder: (context) {
               return Container(
@@ -43,15 +77,13 @@ class ChatTab extends StatelessWidget {
             }, firstPageErrorIndicatorBuilder: (context) {
               return chatLazyLoading();
             }, itemBuilder: (context, chats, index) {
-              String? profilePhoto = isPhotographer
-                  ? chats.chat?.userId?.profilePhoto
-                  : chats.chat?.photographerId?.profilePhoto;
-              String title = isPhotographer
-                  ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                  : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}';
               return chatTile(
-                  image: profilePhoto,
-                  title: title,
+                  image: isPhotographer
+                      ? chats.chat?.userId?.profilePhoto
+                      : chats.chat?.photographerId?.profilePhoto,
+                  title: isPhotographer
+                      ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
+                      : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
                   time: timeAgo(chats.message?.created),
                   subtitle: chats.message?.message ?? '',
                   isSeen: isPhotographer
@@ -75,16 +107,23 @@ class ChatTab extends StatelessWidget {
                     PersistentNavBarNavigator.pushNewScreen(context,
                         withNavBar: false,
                         screen: MessagingScreen(
+                          id: isPhotographer
+                              ? chats.chat!.userId!.id!
+                              : chats.chat!.photographerId!.id!,
                           chatId: chats.chat!.id,
-                          name: title,
-                          avatar: profilePhoto,
+                          name: isPhotographer
+                              ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
+                              : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
+                          avatar: isPhotographer
+                              ? chats.chat?.userId?.profilePhoto
+                              : chats.chat?.photographerId?.profilePhoto,
                         ));
                     // GoRouter.of(context).push(
                     //     '/Messages-screen/$id/${chats.chat!.id}',
                     //     extra: {"name": title, "avatar": profilePhoto});
                     // notificationController.pagingController.refresh();
                   });
-            })));
+            }))));
   }
 
   Widget chatLazyLoading() {

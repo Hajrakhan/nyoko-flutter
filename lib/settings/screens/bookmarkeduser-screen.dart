@@ -3,9 +3,11 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/widgets/user_card.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:shimmer/shimmer.dart';
 
 class BookMarkedUserScreen extends StatelessWidget {
@@ -110,49 +112,62 @@ class BookMarkedUserScreen extends StatelessWidget {
                                       itemBuilder: (context, index) {
                                         SearchedUserModel searchedUserModel =
                                             SearchedUserModel(
-                                                isBookmarked: true,
-                                                photographer: Photographer(
-                                                    firstName: homeController
-                                                        .bookmarkedUsers[index]
-                                                        .bookmarkedUser!
-                                                        .firstName,
-                                                    lastName: homeController
-                                                        .bookmarkedUsers[index]
-                                                        .bookmarkedUser!
-                                                        .lastName,
-                                                    coverPhoto: homeController
-                                                        .bookmarkedUsers[index]
-                                                        .bookmarkedUser!
-                                                        .coverPhoto,
-                                                    profilePhoto: homeController
-                                                        .bookmarkedUsers[index]
-                                                        .bookmarkedUser!
-                                                        .profilePhoto),
-                                                rating: double.parse(
-                                                  homeController
-                                                      .bookmarkedUsers[index]
-                                                      .rating!,
-                                                ),
-                                                minPrice: '21q');
+                                          minPrice:
+                                              "${homeController.bookmarkedUsers[index].currency} ${homeController.bookmarkedUsers[index].price}",
+                                          isBookmarked: true,
+                                          photographer: Photographer(
+                                              firstName: homeController
+                                                  .bookmarkedUsers[index]
+                                                  .bookmarkedUser!
+                                                  .firstName,
+                                              lastName: homeController
+                                                  .bookmarkedUsers[index]
+                                                  .bookmarkedUser!
+                                                  .lastName,
+                                              coverPhoto: homeController
+                                                  .bookmarkedUsers[index]
+                                                  .bookmarkedUser!
+                                                  .coverPhoto,
+                                              profilePhoto: homeController
+                                                  .bookmarkedUsers[index]
+                                                  .bookmarkedUser!
+                                                  .profilePhoto),
+                                          rating: double.parse(
+                                            homeController
+                                                .bookmarkedUsers[index].rating!,
+                                          ),
+                                        );
 
                                         ;
-                                        return UserCard(
-                                          user: searchedUserModel,
-                                          onBookmark: () {
-                                            homeController.bookmarkUser(
-                                                homeController
-                                                    .bookmarkedUsers[index]
-                                                    .bookmarkedUser!
-                                                    .id);
-                                            homeController
-                                                .pagingController.value
-                                                .refresh();
-                                            homeController.bookmarkedUsers
-                                                .removeAt(index);
-
-                                            homeController.bookmarkedUsers
-                                                .refresh();
+                                        return GestureDetector(
+                                          onTap: () {
+                                            PersistentNavBarNavigator
+                                                .pushNewScreen(context,
+                                                    screen: PhotographerProfile(
+                                                        id: homeController
+                                                            .bookmarkedUsers[
+                                                                index]
+                                                            .bookmarkedUser!
+                                                            .id!));
                                           },
+                                          child: UserCard(
+                                            user: searchedUserModel,
+                                            onBookmark: () {
+                                              homeController.bookmarkUser(
+                                                  homeController
+                                                      .bookmarkedUsers[index]
+                                                      .bookmarkedUser!
+                                                      .id);
+                                              homeController
+                                                  .pagingController.value
+                                                  .refresh();
+                                              homeController.bookmarkedUsers
+                                                  .removeAt(index);
+
+                                              homeController.bookmarkedUsers
+                                                  .refresh();
+                                            },
+                                          ),
                                         );
                                       },
                                     )

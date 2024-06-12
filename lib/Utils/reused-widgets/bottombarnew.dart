@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/dashboard/dashboard.dart';
+import 'package:nyoko/notifications/chats_screen.dart';
+import 'package:nyoko/notifications/notification_screen_user.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/search/screens/explore_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
@@ -20,22 +23,26 @@ class BottombarController extends GetxController {
   RxInt selectedIndex = 0.obs;
   PersistentTabController controller = PersistentTabController(initialIndex: 0);
   DashboardController dashboardController = Get.put(DashboardController());
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
+  PhotoshootController photoshootController = Get.find();
   NotificationController notificationController =
       Get.put(NotificationController());
-  @override
-  void onInit() {
-    notificationController.getChats();
-    notificationController.getNewNotifications();
-  }
 
   onUpdated(int index) {
     if (ProfileController().isVerifiedPhotographer && index == 0) {
+      print("fethcing");
       photoshootController.getBookingsBe();
-      dashboardController.getDashboardData();
+      // dashboardController.getDashboardData();
     } else if (index == 1 ||
         (ProfileController().isVerifiedPhotographer && index == 2)) {
+      print("fethcing");
+
       photoshootController.getBookingsBe();
+    } else if (index == 3) {
+      // notificationController.pagingController.value.itemList = [];
+      print('hey');
+      // notificationController.pagingController.value.refresh();
+
+      // notificationController.pagingController.value.refresh();
     }
 
     controller.index = index;
@@ -56,8 +63,8 @@ class BottomBarNew extends StatelessWidget {
     return [
       HomeScreen(),
       PhotoshootScreen(),
-      ExploreScreen(),
-      NotificationsScreen(),
+      ChatsScreen(),
+      NotificationsScreenUser(),
       SettingScreen(),
     ];
   }
@@ -67,18 +74,19 @@ class BottomBarNew extends StatelessWidget {
       DashboardScreen(),
       PhotoshootScreen(),
       const CalenderScreen(),
-      NotificationsScreen(),
-      const SettingScreen(),
+      NotificationsScreenPhotographer(),
+      SettingScreen(),
+      
     ];
   }
 
   List<PersistentBottomNavBarItem> _navBarsItems(bool notificationOnOtherSide) {
     return [
-      customNavBarItem('assets/icons/home.svg', "Home", 0, false),
-      customNavBarItem('assets/icons/photoshoot.svg', "Bookings", 1, false),
-      customNavBarItem('assets/icons/explore.svg', "Explore", 2, false),
-      customNavBarInbox(),
-      customNavBarItem('assets/icons/profile.svg', "Profile", 4,
+      customNavBarItem(AppIcons.homeIcon, "Home", 0, false),
+      customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
+      customNavBarInbox(2),
+      customNavBarItem(AppIcons.notificationsIcon, "Notifications", 3, false),
+      customNavBarItem(AppIcons.profileIcon, "Profile", 4,
           notificationOnOtherSide == true ? true : false),
     ];
   }
@@ -87,11 +95,11 @@ class BottomBarNew extends StatelessWidget {
     bool notificationOnOtherSide,
   ) {
     return [
-      customNavBarItem('assets/icons/dashboard.svg', "Home", 0, false),
-      customNavBarItem('assets/icons/photoshoot.svg', "Bookings", 1, false),
-      customNavBarItem('assets/icons/calender.svg', "Calender", 2, false),
-      customNavBarInbox(),
-      customNavBarItem('assets/icons/profile.svg', "Profile", 4,
+      customNavBarItem(AppIcons.dashboardIcon, "Home", 0, false),
+      customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
+      customNavBarItem(AppIcons.calenderIcon, "Calender", 2, false),
+      customNavBarInbox(3),
+      customNavBarItem(AppIcons.profileIcon, "Profile", 4,
           notificationOnOtherSide == true ? true : false),
     ];
   }
@@ -100,7 +108,7 @@ class BottomBarNew extends StatelessWidget {
   // void initState() {
   //   // Provider.of<ChatProvider>(context, listen: false).getPaginatedChats();
 
-  //   // _controller =
+  //   // _controller =;
   //   super.initState();
   //   AuthController().verifyToken().then((value) => {
   //         if (value != 200)
@@ -124,7 +132,6 @@ class BottomBarNew extends StatelessWidget {
     //   bottombarController.onUpdated(selectedIndex!);
     // }
     bool isPhotographer = ProfileController().isVerifiedPhotographer;
-    bool isloggedIn = AuthController().isAuth;
     bool notificationOnOtherSide =
         NotificationController().haveNewNotifications();
 
@@ -139,19 +146,15 @@ class BottomBarNew extends StatelessWidget {
               onItemSelected: (index) => bottombarController.onUpdated(index),
               screens: isPhotographer
                   ? _buildScreensPhotographer()
-                  : isloggedIn
-                      ? _buildScreens()
-                      : _buildScreens(),
+                  : _buildScreens(),
               items: isPhotographer
                   ? _navBarsItemsPhotographer(notificationOnOtherSide)
-                  : isloggedIn
-                      ? _navBarsItems(notificationOnOtherSide)
-                      : _navBarsItems(notificationOnOtherSide),
+                  : _navBarsItems(notificationOnOtherSide),
               confineInSafeArea: true,
               backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
               handleAndroidBackButtonPress: true,
               resizeToAvoidBottomInset: false,
-              stateManagement: true,
+              stateManagement: true, popAllScreensOnTapAnyTabs: true,
 
               hideNavigationBar: //hide if keyboard is open
                   MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,
@@ -213,7 +216,7 @@ class BottomBarNew extends StatelessWidget {
                     color: bottombarController.selectedIndex == indexNo
                         ? ColorConsts.kHeadingsAndLogosColor
                         : ColorConsts.otherGrey,
-                    fontSize: 12,
+                    fontSize: indexNo == 3 ? 11 : 12,
                     fontWeight: FontWeight.w500,
                   ),
                 )
@@ -244,7 +247,8 @@ class BottomBarNew extends StatelessWidget {
         inactiveColorSecondary: ColorConsts.otherGrey,
       );
 
-  PersistentBottomNavBarItem customNavBarInbox() => PersistentBottomNavBarItem(
+  PersistentBottomNavBarItem customNavBarInbox(int index) =>
+      PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: Stack(
           children: [
@@ -257,7 +261,7 @@ class BottomBarNew extends StatelessWidget {
                   fit: BoxFit.fitWidth,
                   allowDrawingOutsideViewBox: true,
                   colorFilter: ColorFilter.mode(
-                      bottombarController.selectedIndex.value == 3
+                      bottombarController.selectedIndex.value == index
                           ? ColorConsts.kHeadingsAndLogosColor
                           : ColorConsts.otherGrey,
                       BlendMode.srcATop),
@@ -268,7 +272,7 @@ class BottomBarNew extends StatelessWidget {
                 Text(
                   "Inbox",
                   style: TextStyle(
-                    color: bottombarController.selectedIndex.value == 3
+                    color: bottombarController.selectedIndex.value == index
                         ? ColorConsts.kHeadingsAndLogosColor
                         : ColorConsts.otherGrey,
                     fontSize: 12,
@@ -277,14 +281,15 @@ class BottomBarNew extends StatelessWidget {
                 )
               ],
             ),
-            Positioned(
+            Obx(() => Positioned(
                 top: 0,
                 right: 0,
                 child: bottombarController
                                 .notificationController.newNotificationCount >
                             0 ||
                         bottombarController.notificationController
-                            .unseenMessage()
+                                .hasUnseenMessages.value ==
+                            true
                     ? Container(
                         padding: const EdgeInsets.all(1),
                         decoration: BoxDecoration(
@@ -296,7 +301,7 @@ class BottomBarNew extends StatelessWidget {
                           minHeight: 9,
                         ),
                       )
-                    : const SizedBox())
+                    : const SizedBox()))
           ],
         ),
         activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,

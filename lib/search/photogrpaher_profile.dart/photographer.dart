@@ -1,4 +1,7 @@
+import 'dart:ui';
+
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -6,24 +9,22 @@ import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer_controller.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/widgets/shimmer.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/bookings/create-booking/create-booking-screen.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/widgets/picturecarasul.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/widgets/shimmer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
-import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -34,13 +35,11 @@ import '../../../Utils/consts/color_consts.dart';
 
 class PhotographerProfile extends StatelessWidget {
   final int id;
-  SearchedUserModel? searchedModelData;
   final TextEditingController _detailsController = TextEditingController();
 
   PhotographerProfile({
     Key? key,
     required this.id,
-    this.searchedModelData,
   }) : super(key: key);
 
   @override
@@ -49,9 +48,7 @@ class PhotographerProfile extends StatelessWidget {
         Get.put(PhotographerController());
     profileController.getPhotographerProfileById(id);
     return Obx(() => profileController.loading.value == true
-        ? Scaffold(
-            appBar: AppBar(),
-            body: SingleChildScrollView(child: shimmerEffect(context)))
+        ? shimmerEffect(context)
         : Scaffold(
             backgroundColor: ColorConsts.kBackgroundColor,
             appBar: AppBar(
@@ -80,11 +77,23 @@ class PhotographerProfile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: AlignmentConstants.horizontalPadding),
-                    child: imageSliderPP(id, context,
-                        profileController.photographerProfile.value),
-                  ),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: AlignmentConstants.horizontalPadding),
+                      child: profileController.loading.value == true
+                          ? Shimmer.fromColors(
+                              baseColor: Colors.grey,
+                              highlightColor: Colors.white,
+                              child: Container(
+                                height: 330,
+                                width: MediaQuery.of(context).size.width * 0.9,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  color: ColorConsts.kCardsColor,
+                                ),
+                              ),
+                            )
+                          : imageSliderPP(id, context,
+                              profileController.photographerProfile.value)),
                   const SizedBox(
                     height: 40,
                   ),
@@ -94,7 +103,7 @@ class PhotographerProfile extends StatelessWidget {
                       child: header(profileController.photographerProfile.value,
                           context)),
                   profileController.photographerProfile.value.about == null
-                      ? SizedBox()
+                      ? const SizedBox()
                       : Padding(
                           padding: const EdgeInsets.only(
                               left: AlignmentConstants.horizontalPadding,
@@ -165,6 +174,162 @@ class PhotographerProfile extends StatelessWidget {
                 ]))));
   }
 
+  Widget imageSliderPP(
+      int id, BuildContext context, PhotographerFullProfile portfolio) {
+    return portfolio.portfolioImages!.isEmpty
+        ? Container(
+            height: 200,
+            decoration: BoxDecoration(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+              image: DecorationImage(
+                image: CachedNetworkImageProvider("${portfolio.coverPhoto}"),
+                fit: BoxFit.cover,
+              ),
+            ),
+          )
+        : CarouselSlider(
+            options: CarouselOptions(
+              aspectRatio: 16 / 9,
+              animateToClosest: false,
+              viewportFraction: 1.0,
+              autoPlay: true,
+              height: 330,
+              autoPlayInterval: const Duration(seconds: 4),
+              autoPlayAnimationDuration: const Duration(milliseconds: 300),
+              autoPlayCurve: Curves.fastOutSlowIn,
+              enlargeCenterPage: true,
+              scrollDirection: Axis.horizontal,
+            ),
+            items: portfolio.portfolioImages?.map((i) {
+              return Builder(
+                builder: (BuildContext context) {
+                  return Container(
+                    width: MediaQuery.of(context).size.width,
+                    margin: const EdgeInsets.symmetric(horizontal: 5.0),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: GestureDetector(
+                      onTap: () {
+                        showDialog(
+                            barrierColor: Colors.black.withOpacity(0.6),
+                            context: context,
+                            builder: (context) {
+                              int? _currentIndex = portfolio.portfolioImages!
+                                  .indexWhere((element) => element.id == i.id);
+
+                              return StatefulBuilder(
+                                  builder: (context, setState) {
+                                return Stack(
+                                  children: [
+                                    BackdropFilter(
+                                      filter: ImageFilter.blur(
+                                          sigmaX: 5.0, sigmaY: 5.0),
+                                      child: AlertDialog(
+                                        insetPadding: const EdgeInsets.only(
+                                            left: 21,
+                                            right: 21,
+                                            bottom: 120,
+                                            top: 10),
+                                        contentPadding: const EdgeInsets.all(0),
+                                        content: Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            Positioned(
+                                              child: CachedNetworkImage(
+                                                imageUrl: portfolio
+                                                        ?.portfolioImages![
+                                                            _currentIndex!]
+                                                        .file ??
+                                                    '',
+                                                fit: BoxFit.fill,
+                                                height: 400,
+                                                width: MediaQuery.of(context)
+                                                        .size
+                                                        .width *
+                                                    0.95,
+                                              ),
+                                            ),
+                                            Positioned(
+                                              left: 0,
+                                              child: IconButton(
+                                                icon: const Icon(
+                                                  Icons.arrow_back_ios,
+                                                  size: 20,
+                                                  color: ColorConsts
+                                                      .kHeadingsAndLogosColor,
+                                                ),
+                                                onPressed: () {
+                                                  setState(() {
+                                                    _currentIndex =
+                                                        ((_currentIndex! - 1) %
+                                                            (portfolio
+                                                                .portfolioImages!
+                                                                .length));
+                                                  });
+                                                },
+                                              ),
+                                            ),
+                                            Positioned(
+                                              right: 0,
+                                              child: IconButton(
+                                                icon: const Icon(
+                                                  Icons.arrow_forward_ios,
+                                                  size: 20,
+                                                  color: ColorConsts
+                                                      .kHeadingsAndLogosColor,
+                                                ),
+                                                onPressed: () {
+                                                  setState(() {
+                                                    _currentIndex =
+                                                        ((_currentIndex! + 1) %
+                                                            (portfolio
+                                                                .portfolioImages!
+                                                                .length));
+                                                  });
+                                                },
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              });
+                            });
+                      },
+                      child: CachedNetworkImage(
+                        imageUrl: i.file ?? '',
+                        useOldImageOnUrlChange: true,
+                        fit: BoxFit.fitHeight,
+                        placeholder: (context, url) => Center(
+                          child: Shimmer.fromColors(
+                            baseColor: Colors.grey,
+                            highlightColor: Colors.black,
+                            child: Container(
+                              height: 300,
+                              width: MediaQuery.of(context).size.width,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ),
+                        ),
+                        errorWidget: (context, url, error) =>
+                            const Icon(Icons.error),
+                        //retry the image loading
+                      ),
+                    ),
+                  );
+                },
+              );
+            }).toList(),
+          );
+  }
+
   Widget header(PhotographerFullProfile profile, context) => Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
@@ -174,11 +339,9 @@ class PhotographerProfile extends StatelessWidget {
                 height: 100,
                 width: 100,
                 child: CachedNetworkImage(
-                  imageUrl: searchedModelData != null
-                      ? searchedModelData!.photographer!.profilePhoto!
-                      : profile.profilePhoto == null
-                          ? 'https://via.placeholder.com/150'
-                          : '${profile.profilePhoto}',
+                  imageUrl: profile.profilePhoto == null
+                      ? 'https://via.placeholder.com/150'
+                      : '${profile.profilePhoto}',
                   imageBuilder: (context, imageProvider) => Container(
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
@@ -192,13 +355,7 @@ class PhotographerProfile extends StatelessWidget {
               ),
               SizedBox(height: 10),
               Text(
-                searchedModelData != null
-                    ? searchedModelData!.photographer!.dataVerified == true
-                        ? 'Photographer'
-                        : 'Member'
-                    : profile.dataVerified == true
-                        ? 'Photographer'
-                        : 'Member',
+                profile.dataVerified == true ? 'Photographer' : 'Member',
                 style: const TextStyle(
                   fontSize: 15,
                   color: ColorConsts.kBodyTextColor,
@@ -215,10 +372,7 @@ class PhotographerProfile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  searchedModelData != null
-                      ? '${searchedModelData!.photographer!.firstName} ${searchedModelData!.photographer!.lastName}'
-                          .capitalize!
-                      : '${profile.firstName} ${profile.lastName}'.capitalize!,
+                  '${profile.firstName} ${profile.lastName}'.capitalize!,
                   style: const TextStyle(
                     fontSize: 22,
                     fontFamily: kFontFamily,
@@ -326,6 +480,7 @@ class PhotographerProfile extends StatelessWidget {
                   width: MediaQuery.of(context).size.width,
                   child: TextButton(
                     onPressed: () {
+                      Get.delete<PhotoshootController>();
                       PersistentNavBarNavigator.pushNewScreen(context,
                           screen: CreateBookingScreen(profile: snapshot));
                     },
@@ -363,12 +518,11 @@ class PhotographerProfile extends StatelessWidget {
                               PersistentNavBarNavigator.pushNewScreen(context,
                                   withNavBar: false,
                                   screen: MessagingScreen(
-                                    chatId: value.chat!.id,
-                                    name:
-                                        ' ${searchedModelData!.photographer!.firstName} ${searchedModelData!.photographer!.lastName}',
-                                    avatar: searchedModelData!
-                                        .photographer!.profilePhoto,
-                                  ))
+                                      id: snapshot.id,
+                                      chatId: value.chat!.id,
+                                      name:
+                                          ' ${snapshot.firstName} ${snapshot.lastName}',
+                                      avatar: snapshot.profilePhoto))
                               // GoRouter.of(context).push(
                               //     '/Messages-screen/${id}/${value.chat!.id}',
                               //     extra: {

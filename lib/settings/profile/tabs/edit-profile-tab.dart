@@ -2,24 +2,20 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/cover_image.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/profilepic.dart';
-import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:provider/provider.dart';
 
 class EditProfile extends StatelessWidget {
   const EditProfile({
@@ -29,7 +25,6 @@ class EditProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ProfileController profileController = Get.find();
-    profileController.initializeController();
     return GestureDetector(
         onTap: (() => FocusScope.of(context).unfocus()),
         child: SingleChildScrollView(
@@ -41,6 +36,17 @@ class EditProfile extends StatelessWidget {
                   const SizedBox(
                     height: 30,
                   ),
+                  profileController.error.value != ""
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: profileController.error.value,
+                            type: profileController.isError.value == true
+                                ? AppString.error
+                                : AppString.success,
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -169,9 +175,10 @@ class EditProfile extends StatelessWidget {
                                 lastDate: DateTime(2101),
                               );
                               if (picked != null) {
-                                profileController.dobController.text =
+                                profileController.dobController.value.text =
                                     '${picked.day} ${monthName(picked.month)} ${picked.year}';
                                 profileController.selectedDate = picked;
+
                                 // Update the other controllers here with values from snapshot.data
                                 // firstName.text = snapshot.data!.firstName;
                                 // lastName.text = snapshot.data!.lastName;
@@ -189,7 +196,7 @@ class EditProfile extends StatelessWidget {
 
                             child: inputFeild(
                               hintText: 'Date of Birth',
-                              controller: profileController.dobController,
+                              controller: profileController.dobController.value,
                               inputType: TextInputType.datetime,
                               obscureText: false,
                               validator: Validators.dobValidation,

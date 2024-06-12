@@ -11,18 +11,15 @@ import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/notifications/tabs/annoucements_tab.dart';
 import 'package:nyoko/notifications/tabs/notification_tab.dart';
 import 'package:nyoko/notifications/tabs/chat_tab.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:shimmer/shimmer.dart';
 
-class NotificationsScreen extends StatelessWidget {
+class NotificationsScreenPhotographer extends StatelessWidget {
   NotificationController notificationController = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    final tabWidth = [
-      MediaQuery.of(context).size.width * 0.28,
-      MediaQuery.of(context).size.width * 0.39,
-      MediaQuery.of(context).size.width * 0.21,
-    ];
+    double width = MediaQuery.of(context).size.width;
 
     return Scaffold(
       body: Container(
@@ -36,53 +33,53 @@ class NotificationsScreen extends StatelessWidget {
           children: [
             ReusedWidgets.topBar(title: AppString.inbox),
             Expanded(
-              flex: 9,
-              child: ContainedTabBarView(
-                tabs: [
-                  SizedBox(
-                    width: tabWidth[0],
-                    child: getTab(
-                      AppString.notificationTab1,
-                      notificationController.chats.isNotEmpty
-                          ? notificationController.getUnreadMessages(context) >
-                              0
-                          : false,
-                      '${notificationController.getUnreadMessages(context)}',
+                flex: 9,
+                child: ContainedTabBarView(
+                  tabs: [
+                    getChatTab(width * 0.28, context),
+                    getNotificationTab(width * 0.39),
+                    SizedBox(
+                      width: width * 0.21,
+                      child: Tab(text: AppString.notificationTab3),
                     ),
-                  ),
-                  Obx(() => SizedBox(
-                        width: tabWidth[1],
-                        child: getTab(
-                          AppString.notificationTab2,
-                          notificationController.notifications.isNotEmpty
-                              ? notificationController.notifications
-                                      .map((e) => e.read == false ? 1 : 0)
-                                      .reduce(
-                                          (value, element) => value + element) >
-                                  0
-                              : false,
-                          '${notificationController.notifications.isNotEmpty ? notificationController.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
-                        ),
-                      )),
-                  SizedBox(
-                    width: tabWidth[2],
-                    child: Tab(text: AppString.notificationTab3),
-                  ),
-                ],
-                onChange: (index) {
-                  if (index == 0) {
-                    notificationController.pagingController.value.refresh();
-                  }
-                },
-                tabBarProperties: tabBarProperties,
-                views: [ChatTab(), NotificationTab(), AnnouncementsTab()],
-              ),
-            ),
+                  ],
+                  tabBarProperties: tabBarProperties,
+                  views: [
+                    ChatTab(),
+                    NotificationTab(),
+                    AnnouncementsTab(),
+                  ],
+                )),
           ],
         ),
       ),
     );
   }
+
+  getNotificationTab(tabWidth) => Obx(() => SizedBox(
+        width: tabWidth,
+        child: getTab(
+          AppString.notificationTab2,
+          notificationController.notifications.isNotEmpty
+              ? notificationController.notifications
+                      .map((e) => e.read == false ? 1 : 0)
+                      .reduce((value, element) => value + element) >
+                  0
+              : false,
+          '${notificationController.notifications.isNotEmpty ? notificationController.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
+        ),
+      ));
+
+  getChatTab(double tabWidth, context) => SizedBox(
+        width: tabWidth,
+        child: getTab(
+          AppString.notificationTab1,
+          notificationController.chats.isNotEmpty
+              ? notificationController.getUnreadMessages(context) > 0
+              : false,
+          '${notificationController.getUnreadMessages(context)}',
+        ),
+      );
 
   Widget getTab(title, bool showBadge, String text) => Tab(
         child: badges.Badge(

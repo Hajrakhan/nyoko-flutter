@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
@@ -54,9 +53,6 @@ class HomeController extends GetxController {
     return searchedList;
   }
 
-  searchByLocation(value, context) =>
-      GoRouter.of(context).push('/searched/$value');
-
   @override
   void onInit() {
     pagingController.value.addPageRequestListener((pageKey) {
@@ -70,7 +66,6 @@ class HomeController extends GetxController {
     PersistentNavBarNavigator.pushNewScreen(context,
         screen: PhotographerProfile(
           id: id,
-          searchedModelData: searched!,
         ));
   }
 

@@ -141,6 +141,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   ),
                   const SizedBox(height: 48),
                   buttonCustom(
+                    context: context,
                     title: nationalId == '' ? 'Add ID' : 'Next',
                     onPressed: () async {
                       if (nationalId == '') {
@@ -277,6 +278,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     ),
                   const SizedBox(height: 48),
                   buttonCustom(
+                    context: context,
                     title: portfolio == ''
                         ? 'Add Portfolio'
                         : 'Submit Application',
@@ -354,6 +356,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     ),
                     const SizedBox(height: 48),
                     buttonCustom(
+                      context: context,
                       title: 'Done',
                       onPressed: () async {
                         //pop two screens

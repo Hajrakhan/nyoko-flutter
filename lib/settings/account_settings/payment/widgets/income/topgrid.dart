@@ -38,7 +38,7 @@ Widget topGridIcome() {
                 height: 20,
               ),
               SvgPicture.asset(
-                roundedTickIcon,
+                AppIcons.roundedTickIcon,
                 height: 32,
                 color: ColorConsts.kHeadingsAndLogosColor,
               ),
@@ -85,7 +85,7 @@ Widget topGridIcome() {
                 height: 20,
               ),
               SvgPicture.asset(
-                rankingIcon,
+                AppIcons.rankingIcon,
                 height: 32,
                 color: ColorConsts.kHeadingsAndLogosColor,
               ),
@@ -136,7 +136,7 @@ Widget topGridIcome() {
                 height: 20,
               ),
               SvgPicture.asset(
-                checklistsIcon,
+                AppIcons.checklistsIcon,
                 height: 32,
                 color: ColorConsts.kHeadingsAndLogosColor,
               ),

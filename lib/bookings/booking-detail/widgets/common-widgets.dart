@@ -7,63 +7,66 @@ import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
+import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class CommonWidgets {
-  static PhotoshootController photoshootController = Get.find();
+  static Widget topCard({String? profilePicture, String? name, String? name2}) {
+    BookingDetailController bookingDetailController = Get.find();
 
-  static Widget topCard(
-          {String? profilePicture, String? name, String? name2}) =>
-      Container(
-        padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
-        decoration: BoxDecoration(
-          color: ColorConsts.kCardsColor,
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            CircleAvatar(
-              radius: 40,
-              backgroundImage: CachedNetworkImageProvider(profilePicture!),
-            ),
-            const SizedBox(width: 11),
-            Flexible(
-              fit: FlexFit.loose,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  RichText(
-                    maxLines: 3,
-                    textHeightBehavior: const TextHeightBehavior(
-                      applyHeightToFirstAscent: false,
-                      applyHeightToLastDescent: false,
-                    ),
-                    text: TextSpan(
-                        text: name,
-                        children: [
-                          TextSpan(
-                              text: ' photoshoot with ',
-                              style: AppStyles.bodyLarge(lineHeight: 1.2)),
-                          TextSpan(
-                              text: name2, style: AppStyles.bodyLargeBold()),
-                        ],
-                        style: AppStyles.bodyLargeBold()),
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
+      decoration: BoxDecoration(
+        color: ColorConsts.kCardsColor,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            radius: 40,
+            backgroundImage: CachedNetworkImageProvider(profilePicture!),
+          ),
+          const SizedBox(width: 11),
+          Flexible(
+            fit: FlexFit.loose,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                RichText(
+                  maxLines: 3,
+                  textHeightBehavior: const TextHeightBehavior(
+                    applyHeightToFirstAscent: false,
+                    applyHeightToLastDescent: false,
                   ),
-                  const SizedBox(height: 10),
-                ],
-              ),
+                  text: TextSpan(
+                      text: name,
+                      children: [
+                        TextSpan(
+                            text: ' photoshoot with ',
+                            style: AppStyles.bodyLarge(lineHeight: 1.2)),
+                        TextSpan(text: name2, style: AppStyles.bodyLargeBold()),
+                      ],
+                      style: AppStyles.bodyLargeBold()),
+                ),
+                const SizedBox(height: 10),
+              ],
             ),
-          ],
-        ),
-      );
+          ),
+        ],
+      ),
+    );
+  }
 
   static Widget dateTimeDurationCard(
     context,
   ) {
+    BookingDetailController bookingDetailController = Get.find();
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,7 +98,7 @@ class CommonWidgets {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                        '${monthNameShort(photoshootController.selectedBooking!.value.startDate.month)} ${photoshootController.selectedBooking!.value.startDate.day}',
+                        '${monthNameShort(bookingDetailController.selectedBooking!.value.startDate.month)} ${bookingDetailController.selectedBooking!.value.startDate.day}',
                         style: AppStyles.bodySemiBold(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   ],
@@ -122,9 +125,9 @@ class CommonWidgets {
                     Text(
                         //time
                         CommonFunctions.formatTime(
-                            photoshootController
+                            bookingDetailController
                                 .selectedBooking!.value.startDate.hour,
-                            photoshootController
+                            bookingDetailController
                                 .selectedBooking!.value.startDate.minute),
                         style: AppStyles.bodySemiBold(
                             color: ColorConsts.kHeadingsAndLogosColor)),
@@ -150,7 +153,7 @@ class CommonWidgets {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                        '${(photoshootController.selectedBooking!.value!.startDate.difference(photoshootController.selectedBooking!.value!.endDate).inHours * -1)} ${photoshootController.selectedBooking!.value!.startDate.difference(photoshootController.selectedBooking!.value!.endDate).inHours * -1 == 1 ? 'hour' : 'hours'}',
+                        '${(bookingDetailController.selectedBooking!.value!.startDate.difference(bookingDetailController.selectedBooking!.value!.endDate).inHours * -1)} ${bookingDetailController.selectedBooking!.value!.startDate.difference(bookingDetailController.selectedBooking!.value!.endDate).inHours * -1 == 1 ? 'hour' : 'hours'}',
                         style: AppStyles.bodySemiBold(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   ],
@@ -164,6 +167,8 @@ class CommonWidgets {
   }
 
   static Widget smallHeading(String text) {
+    BookingDetailController bookingDetailController = Get.find();
+
     return Text(
       text,
       style: const TextStyle(
@@ -176,117 +181,136 @@ class CommonWidgets {
     );
   }
 
-  static Widget locationWidget(context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-              padding: const EdgeInsets.only(bottom: 27),
-              child: smallHeading('LOCATION')),
-          //location text
-          InkWell(
-            onTap: () {
-              Navigator.of(context).push(MaterialPageRoute(
-                  builder: (context) => MapViewScreen(
-                        myLocation: LatLng(
-                            double.parse(photoshootController
-                                .selectedBooking!.value.lat!),
-                            double.parse(photoshootController
-                                .selectedBooking!.value.lng!)),
-                      )));
-            },
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const Icon(
-                  Icons.location_on_outlined,
-                  size: 20,
-                  color: ColorConsts.kCancelButtonColor,
-                ),
-                const SizedBox(width: 10),
-                SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.8,
-                  child: Text(
-                    photoshootController
-                            .selectedBooking!.value.bookingLocation ??
-                        'No location provided by the client',
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 4,
-                    style: const TextStyle(
-                      fontFamily: kFontFamily,
-                      fontSize: 16,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                )
-              ],
-            ),
-          ),
-        ],
-      );
+  static Widget locationWidget(context) {
+    BookingDetailController bookingDetailController = Get.find();
 
-  static Widget dividerLine() => Padding(
-        padding: const EdgeInsets.only(top: 27, bottom: 27),
-        child: Container(
-          height: 1,
-          width: double.infinity,
-          color: ColorConsts.kBodyTextColor.withOpacity(0.2),
-        ),
-      );
-
-  static Widget description() => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-              padding: const EdgeInsets.only(bottom: 27),
-              child: CommonWidgets.smallHeading('DESCRIPTION')),
-          //description text
-          Text(
-            photoshootController.selectedBooking!.value!.about,
-            style: const TextStyle(
-              fontFamily: kFontFamily,
-              fontSize: 16,
-              color: ColorConsts.kHeadingsAndLogosColor,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-        ],
-      );
-
-  static Widget paymentMethod() => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
             padding: const EdgeInsets.only(bottom: 27),
-            child: CommonWidgets.smallHeading('PAYMENT METHOD'),
-          ),
-          Row(
+            child: smallHeading('LOCATION')),
+        //location text
+        InkWell(
+          onTap: () {
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => MapViewScreen(
+                      myLocation: LatLng(
+                          double.parse(bookingDetailController
+                              .selectedBooking!.value.lat!),
+                          double.parse(bookingDetailController
+                              .selectedBooking!.value.lng!)),
+                    )));
+          },
+          child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // a little icon and text card for payment method
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Row(
-                  children: [
-                    Icon(Icons.payments_outlined,
-                        color: ColorConsts.kAcceptButtonColor.withOpacity(0.5)),
-                    const SizedBox(width: 10),
-                    const Text('Cash ',
-                        style: TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          color: ColorConsts.kHeadingsAndLogosColor,
-                          fontWeight: FontWeight.w400,
-                        )),
-                  ],
-                ),
+              const Icon(
+                Icons.location_on_outlined,
+                size: 20,
+                color: ColorConsts.kCancelButtonColor,
               ),
+              const SizedBox(width: 10),
+              SizedBox(
+                width: MediaQuery.of(context).size.width * 0.8,
+                child: Text(
+                  bookingDetailController
+                          .selectedBooking!.value.bookingLocation ??
+                      'No location provided by the client',
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 4,
+                  style: const TextStyle(
+                    fontFamily: kFontFamily,
+                    fontSize: 16,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              )
             ],
           ),
-        ],
-      );
+        ),
+      ],
+    );
+  }
+
+  static Widget dividerLine() {
+    BookingDetailController bookingDetailController = Get.find();
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 27, bottom: 27),
+      child: Container(
+        height: 1,
+        width: double.infinity,
+        color: ColorConsts.kBodyTextColor.withOpacity(0.2),
+      ),
+    );
+  }
+
+  static Widget description() {
+    BookingDetailController bookingDetailController = Get.find();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+            padding: const EdgeInsets.only(bottom: 27),
+            child: CommonWidgets.smallHeading('DESCRIPTION')),
+        //description text
+        Text(
+          bookingDetailController.selectedBooking!.value!.about,
+          style: const TextStyle(
+            fontFamily: kFontFamily,
+            fontSize: 16,
+            color: ColorConsts.kHeadingsAndLogosColor,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+      ],
+    );
+  }
+
+  static Widget paymentMethod() {
+    BookingDetailController bookingDetailController = Get.find();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 27),
+          child: CommonWidgets.smallHeading('PAYMENT METHOD'),
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            // a little icon and text card for payment method
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(
+                children: [
+                  Icon(Icons.payments_outlined,
+                      color: ColorConsts.kAcceptButtonColor.withOpacity(0.5)),
+                  const SizedBox(width: 10),
+                  const Text('Cash ',
+                      style: TextStyle(
+                        fontFamily: kFontFamily,
+                        fontSize: 16,
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                        fontWeight: FontWeight.w400,
+                      )),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   static Widget statusCard() {
+    BookingDetailController bookingDetailController = Get.find();
+
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -314,19 +338,19 @@ class CommonWidgets {
                   SvgPicture.asset(
                     'assets/icons/sucess.svg',
                     height: 10,
-                    color: getColor(photoshootController
+                    color: getColor(bookingDetailController
                         .selectedBooking!.value.bookingStatus!.name),
                     width: 10,
                   ),
                   const SizedBox(width: 5),
                   Text(
-                    photoshootController
+                    bookingDetailController
                         .selectedBooking!.value.bookingStatus!.name
                         .toUpperCase(),
                     style: TextStyle(
                       fontFamily: kFontFamily,
                       fontSize: 12,
-                      color: getColor(photoshootController
+                      color: getColor(bookingDetailController
                           .selectedBooking!.value.bookingStatus!.name),
                       fontWeight: FontWeight.w400,
                     ),
@@ -337,8 +361,11 @@ class CommonWidgets {
           ),
           const SizedBox(height: 27),
           Text(
-            '${statusGuidesUser.firstWhere((element) => element['status'] == photoshootController.selectedBooking!.value.bookingStatus?.name)['description']}'
-                .capitalize!,
+            ProfileController().isVerifiedPhotographer
+                ? '${statusGuidesPhotographer.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
+                    .capitalize!
+                : '${statusGuidesUser.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
+                    .capitalize!,
             style: const TextStyle(
               fontFamily: kFontFamily,
               color: ColorConsts.kHeadingsAndLogosColor,

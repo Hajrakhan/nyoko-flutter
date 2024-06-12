@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
@@ -23,13 +22,11 @@ import 'dashboard-controller.dart';
 
 class DashboardScreen extends StatelessWidget {
   DashboardScreen({super.key});
-  DashboardController dashboardCOntroller = Get.find();
-  PhotoshootController photoshootController = Get.find();
+  DashboardController dashboardCOntroller = Get.put(DashboardController());
 
   @override
   Widget build(BuildContext context) {
-    // dashboardCOntroller.getDashboardData();
-    // photoshootController.getBookingsBe();
+    PhotoshootController photoshootController = Get.find();
     return Scaffold(
         body: SingleChildScrollView(
             child: Obx(() => Container(
@@ -52,7 +49,7 @@ class DashboardScreen extends StatelessWidget {
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
-                            return ShimmerBookingCard();
+                            return const ShimmerBookingCard();
                           },
                         )
                       : Column(
@@ -133,218 +130,221 @@ class DashboardScreen extends StatelessWidget {
   }
 
   Widget topGridDesktop(context) {
-    if (dashboardCOntroller.isLoading.value == true) {
-      return Row(
-        children: [
-          shimmerLoaderTopGrid(),
-          shimmerLoaderTopGrid(),
-          shimmerLoaderTopGrid()
-        ],
-      );
-    } else {
-      return Container(
-        padding: const EdgeInsets.symmetric(
-            vertical: AlignmentConstants.spaceBetweenCards),
-        child: Row(
-          children: [
-            Expanded(
-              flex: 20,
-              child: GestureDetector(
-                onTap: () async {
-                  if (dashboardCOntroller
-                          .dashbaordData.value!.profileCompletion ==
-                      100) {
-                    await PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: ProfileScreen());
-                    dashboardCOntroller.getDashboardData();
-                  } else {
-                    await PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: ChecklistScreen());
-                    dashboardCOntroller.getDashboardData();
-                  }
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: ColorConsts.kCardsColor,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(7),
-                    ),
-                    border: Border.all(
-                      color: ColorConsts.kCardsColor,
-                      width: 0,
-                    ),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      FittedBox(
-                          fit: BoxFit.fitWidth,
-                          child: Text(
-                            'Profile',
-                            style: AppStyles.mediumBoldBody(),
-                          )),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      dashboardCOntroller
-                                  .dashbaordData.value!.profileCompletion ==
-                              100
-                          ? SvgPicture.asset(
-                              'assets/icons/dashboard_checklist.svg',
-                              height: 32,
-                              color: Colors.green,
-                            )
-                          : const Icon(
-                              Icons.incomplete_circle,
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                              size: 32,
-                            ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Text(
-                          dashboardCOntroller
-                                      .dashbaordData.value!.profileCompletion !=
-                                  null
-                              ? '${dashboardCOntroller.dashbaordData.value!.profileCompletion}% '
-                              : '0% ',
-                          style: AppStyles.smallBody(
-                            ColorConsts.kHeadingsAndLogosColor,
-                          )),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const Expanded(
-              flex: 1,
-              child: SizedBox(),
-            ),
-            Expanded(
-              flex: 20,
-              child: GestureDetector(
-                onTap: () async {
-                  await PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: LeaderBoardScreen());
-                  dashboardCOntroller.getDashboardData();
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: ColorConsts.kCardsColor,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(6),
-                    ),
-                    border: Border.all(
-                      color: ColorConsts.kCardsColor,
-                      width: 0,
-                    ),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Text(
-                        'Rank',
-                        style: AppStyles.mediumBoldBody(),
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      SvgPicture.asset(
-                        'assets/icons/dashboard_rank.svg',
-                        height: 32,
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Text(
-                          dashboardCOntroller.dashbaordData.value!.ranking !=
-                                  null
-                              ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
-                              : '0',
-                          style: AppStyles.smallBody(
-                            ColorConsts.kHeadingsAndLogosColor,
-                          )),
-                      const SizedBox(
-                        height: 18,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const Expanded(
-              flex: 1,
-              child: SizedBox(),
-            ),
-            Expanded(
-              flex: 20,
-              child: GestureDetector(
-                onTap: () async {
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: PackagesScreen());
-                  dashboardCOntroller.getDashboardData();
-                },
-                child: Container(
-                    decoration: BoxDecoration(
-                      color: ColorConsts.kCardsColor,
-                      borderRadius: const BorderRadius.all(
-                        Radius.circular(6),
-                      ),
-                      border: Border.all(
+    return Obx(() => dashboardCOntroller.isLoading.value == true
+        ? Row(
+            children: [
+              shimmerLoaderTopGrid(),
+              shimmerLoaderTopGrid(),
+              shimmerLoaderTopGrid()
+            ],
+          )
+        : Container(
+            padding: const EdgeInsets.symmetric(
+                vertical: AlignmentConstants.spaceBetweenCards),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 20,
+                  child: GestureDetector(
+                    onTap: () async {
+                      if (dashboardCOntroller
+                              .dashbaordData.value!.profileCompletion ==
+                          100) {
+                        await PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: ProfileScreen());
+                        dashboardCOntroller.getDashboardData();
+                      } else {
+                        await PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: ChecklistScreen());
+                        dashboardCOntroller.getDashboardData();
+                      }
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
                         color: ColorConsts.kCardsColor,
-                        width: 0,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(7),
+                        ),
+                        border: Border.all(
+                          color: ColorConsts.kCardsColor,
+                          width: 0,
+                        ),
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          FittedBox(
+                              fit: BoxFit.fitWidth,
+                              child: Text(
+                                'Profile',
+                                style: AppStyles.mediumBoldBody(),
+                              )),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          dashboardCOntroller
+                                      .dashbaordData.value!.profileCompletion ==
+                                  100
+                              ? SvgPicture.asset(
+                                  'assets/icons/dashboard_checklist.svg',
+                                  height: 32,
+                                  color: Colors.green,
+                                )
+                              : const Icon(
+                                  Icons.incomplete_circle,
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  size: 32,
+                                ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                              dashboardCOntroller.dashbaordData.value!
+                                          .profileCompletion !=
+                                      null
+                                  ? '${dashboardCOntroller.dashbaordData.value!.profileCompletion}% '
+                                  : '0% ',
+                              style: AppStyles.smallBody(
+                                ColorConsts.kHeadingsAndLogosColor,
+                              )),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                        ],
                       ),
                     ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const SizedBox(
-                          height: 20,
+                  ),
+                ),
+                const Expanded(
+                  flex: 1,
+                  child: SizedBox(),
+                ),
+                Expanded(
+                  flex: 20,
+                  child: GestureDetector(
+                    onTap: () async {
+                      await PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: LeaderBoardScreen());
+                      dashboardCOntroller.getDashboardData();
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: ColorConsts.kCardsColor,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(6),
                         ),
-                        Text(
-                          'Packages',
-                          style: AppStyles.mediumBoldBody(),
+                        border: Border.all(
+                          color: ColorConsts.kCardsColor,
+                          width: 0,
                         ),
-                        const SizedBox(
-                          height: 20,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                            'Rank',
+                            style: AppStyles.mediumBoldBody(),
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          SvgPicture.asset(
+                            'assets/icons/dashboard_rank.svg',
+                            height: 32,
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                              dashboardCOntroller
+                                          .dashbaordData.value!.ranking !=
+                                      null
+                                  ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
+                                  : '0',
+                              style: AppStyles.smallBody(
+                                ColorConsts.kHeadingsAndLogosColor,
+                              )),
+                          const SizedBox(
+                            height: 18,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const Expanded(
+                  flex: 1,
+                  child: SizedBox(),
+                ),
+                Expanded(
+                  flex: 20,
+                  child: GestureDetector(
+                    onTap: () async {
+                      await PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: PackagesScreen());
+                      dashboardCOntroller.getDashboardData();
+                    },
+                    child: Container(
+                        decoration: BoxDecoration(
+                          color: ColorConsts.kCardsColor,
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(6),
+                          ),
+                          border: Border.all(
+                            color: ColorConsts.kCardsColor,
+                            width: 0,
+                          ),
                         ),
-                        SvgPicture.asset(
-                          'assets/icons/dashboard_box.svg',
-                          height: 32,
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        Text(
-                            dashboardCOntroller.dashbaordData.value!.packages!
-                                .toString(),
-                            style: AppStyles.smallBody(
-                              ColorConsts.kHeadingsAndLogosColor,
-                            )),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                      ],
-                    )),
-              ),
-            )
-          ],
-        ),
-      );
-    }
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Text(
+                              'Packages',
+                              style: AppStyles.mediumBoldBody(),
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            SvgPicture.asset(
+                              'assets/icons/dashboard_box.svg',
+                              height: 32,
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            dashboardCOntroller.dashbaordData.value!.packages !=
+                                    null
+                                ? Text(
+                                    dashboardCOntroller
+                                        .dashbaordData.value!.packages!
+                                        .toString(),
+                                    style: AppStyles.smallBody(
+                                      ColorConsts.kHeadingsAndLogosColor,
+                                    ))
+                                : SizedBox(),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                          ],
+                        )),
+                  ),
+                )
+              ],
+            ),
+          ));
   }
 
   Widget shimmerLoaderTopGrid() => Expanded(
@@ -495,7 +495,9 @@ class DashboardScreen extends StatelessWidget {
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             onPressed: () {
-              GoRouter.of(context).push('/${AppRoutes.photoshootsScreen}');
+              BottombarController bottombarController = Get.find();
+              bottombarController.onUpdated(1);
+              // GoRouter.of(context).push('/${AppRoutes.photoshootsScreen}');
             },
             child: Text('View All',
                 style: AppStyles.smallBodySemiBoldUnderlined(

@@ -17,12 +17,10 @@ class FileManagerController extends GetxController {
   RxString error = "".obs;
   RxList<Map> allFiles = <Map>[].obs;
   RxInt pendingPhotos = 0.obs;
-  RxInt totalPhotos = 0.obs;
   RxInt uploaded = 0.obs;
   reset() {
     allFiles.value = [];
     pendingPhotos.value = 0;
-    totalPhotos.value = 0;
     uploaded.value = 0;
   }
 
@@ -163,7 +161,8 @@ class FileManagerController extends GetxController {
         // removeFileUploading(bookingId, file);
         setUploadingStatus(bookingId, false);
 
-        photovaultController.getFiles(bookingId);
+        // photovaultController.getFiles(bookingId);
+        photovaultController.setVariables(bookingId);
 
         // Send a notification for the upload progress
       }

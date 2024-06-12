@@ -61,7 +61,9 @@ class BookingReviwsData {
 
   //reply to review
   static Future<int> replyToReview(
-      int reviewId, String reply, int photographerRating) async {
+      {required int reviewId,
+      required String reply,
+      required int photographerRating}) async {
     try {
       final response = await ApiWrapper.post('/review/reply',
           isauthenticated: true,

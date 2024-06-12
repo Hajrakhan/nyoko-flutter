@@ -12,12 +12,14 @@ import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/packages/widgets/priceFeild.dart';
+import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/packages/widgets/cover.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:shimmer/shimmer.dart';
 
 class EditPkgWidget extends StatelessWidget {
@@ -38,6 +40,7 @@ class EditPkgWidget extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
             leading: backButton(context, onPressed: () {
+          Navigator.of(context).pop();
           Navigator.of(context).pop();
         })),
         body: SingleChildScrollView(
@@ -266,9 +269,21 @@ class EditPkgWidget extends StatelessWidget {
                                 controller: packagesController.priceController,
                                 inputType: TextInputType.number,
                                 obscureText: false,
-                                currency: profileController.myCurrency.value,
                                 context: context,
-                                validator: Validators.priceValidation),
+                                validator: Validators.priceValidation,
+                                currency:
+                                    profileController.selectedCurrency.value,
+                                onTap: () async {
+                                  Get.delete<ProfileController>();
+                                  await PersistentNavBarNavigator.pushNewScreen(
+                                      context,
+                                      screen: ChangeCurrency());
+                                  PackagesController packagesController =
+                                      Get.find();
+                                  profileController.getMyCurrency();
+
+                                  packagesController.getPackages();
+                                }),
                             const SizedBox(height: 20),
                             SettingsReusedWidgets.inputFeildCommon(
                                 hintText: 'Description',

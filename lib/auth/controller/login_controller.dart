@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
 
@@ -13,6 +15,7 @@ class LoginController extends GetxController {
   Rx<TextEditingController> emailController = TextEditingController().obs;
   Rx<TextEditingController> passwordController = TextEditingController().obs;
   Rx<bool> showPass = false.obs;
+  BottombarController bottombarController = Get.put(BottombarController());
   Rx<String> error = ''.obs;
   final formKey = GlobalKey<FormState>();
 
@@ -24,8 +27,10 @@ class LoginController extends GetxController {
 
   signup(context) => GoRouter.of(context).push('/${AppRoutes.inviteScreen}');
 
-  forgetPassword(context) =>
-      GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
+  forgetPassword(context) {
+    Get.delete<ResetPasswordController>();
+    GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
+  }
 
   Future<void> login(context) async {
     try {
@@ -39,6 +44,7 @@ class LoginController extends GetxController {
         await Auth.me();
 
         if (status == 200) {
+          bottombarController.onreset();
           EasyLoading.dismiss();
           GoRouter.of(context).pushReplacement('/');
         }

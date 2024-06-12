@@ -64,6 +64,9 @@ class SignupController extends GetxController {
         if (value == 406) {
           isError.value = false;
           error.value = "";
+          otpControllers.forEach((element) {
+            element.text = "";
+          });
           Navigator.of(context)
               .push(MaterialPageRoute(builder: (BuildContext context) {
             return OtpVerificationScreen();

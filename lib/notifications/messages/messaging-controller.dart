@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_rx/get_rx.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/models/chat_model.dart';
 
@@ -17,7 +16,6 @@ class MessagingController extends GetxController {
 
   Future<void> connectToChat(int id) async {
     chatIsLoading.value = true;
-    print('connecting');
 
     try {
       messages.value = [];
