@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -72,12 +73,22 @@ class SignupController extends GetxController {
             return OtpVerificationScreen();
           }));
         } else if (value != 200) {
+          FirebaseAnalytics.instance
+              .logSignUp(signUpMethod: 'email', parameters: {
+            'email': emailController.value.text,
+            'username': usernameController.value.text,
+            'name': nameController.value.text,
+          });
           isError.value = true;
           error.value = MessageText.emailAlreadyExist;
           return;
         } else {
           Auth.usernameCheck(usernameController.value.text).then((value) {
             if (value != 200) {
+              FirebaseAnalytics.instance
+                  .logEvent(name: 'UsernameCheck', parameters: {
+                'username': usernameController.value.text,
+              });
               isError.value = true;
               error.value = MessageText.usernameAlreadyExist;
               return;
