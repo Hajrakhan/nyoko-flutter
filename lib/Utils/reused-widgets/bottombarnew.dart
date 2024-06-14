@@ -76,7 +76,6 @@ class BottomBarNew extends StatelessWidget {
       const CalenderScreen(),
       NotificationsScreenPhotographer(),
       SettingScreen(),
-      
     ];
   }
 
@@ -85,7 +84,8 @@ class BottomBarNew extends StatelessWidget {
       customNavBarItem(AppIcons.homeIcon, "Home", 0, false),
       customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
       customNavBarInbox(2),
-      customNavBarItem(AppIcons.notificationsIcon, "Notifications", 3, false),
+      customNavBarNotification(3),
+      // customNavBarItem(, "Notifications", 3, false),
       customNavBarItem(AppIcons.profileIcon, "Profile", 4,
           notificationOnOtherSide == true ? true : false),
     ];
@@ -248,6 +248,126 @@ class BottomBarNew extends StatelessWidget {
       );
 
   PersistentBottomNavBarItem customNavBarInbox(int index) =>
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: Stack(
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  'assets/icons/inbox.svg',
+                  height: 26,
+                  fit: BoxFit.fitWidth,
+                  allowDrawingOutsideViewBox: true,
+                  colorFilter: ColorFilter.mode(
+                      bottombarController.selectedIndex.value == index
+                          ? ColorConsts.kHeadingsAndLogosColor
+                          : ColorConsts.otherGrey,
+                      BlendMode.srcATop),
+                ),
+                const SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  "Inbox",
+                  style: TextStyle(
+                    color: bottombarController.selectedIndex.value == index
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                )
+              ],
+            ),
+            Obx(() => Positioned(
+                top: 0,
+                right: 0,
+                child: bottombarController
+                            .notificationController.hasUnseenMessages.value ==
+                        true
+                    ? Container(
+                        padding: const EdgeInsets.all(1),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        constraints: const BoxConstraints(
+                          minWidth: 9,
+                          minHeight: 9,
+                        ),
+                      )
+                    : const SizedBox()))
+          ],
+        ),
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
+      );
+
+  PersistentBottomNavBarItem customNavBarNotification(int index) =>
+      PersistentBottomNavBarItem(
+        contentPadding: 0,
+        icon: Stack(
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  AppIcons.notificationsIcon,
+                  height: 26,
+                  fit: BoxFit.fitWidth,
+                  allowDrawingOutsideViewBox: true,
+                  colorFilter: ColorFilter.mode(
+                      bottombarController.selectedIndex.value == index
+                          ? ColorConsts.kHeadingsAndLogosColor
+                          : ColorConsts.otherGrey,
+                      BlendMode.srcATop),
+                ),
+                const SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  "Notifications",
+                  style: TextStyle(
+                    color: bottombarController.selectedIndex.value == index
+                        ? ColorConsts.kHeadingsAndLogosColor
+                        : ColorConsts.otherGrey,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                  ),
+                )
+              ],
+            ),
+            Obx(() => Positioned(
+                top: 0,
+                right: 0,
+                child: bottombarController
+                            .notificationController.newNotificationCount >
+                        0
+                    ? Container(
+                        padding: const EdgeInsets.all(1),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        constraints: const BoxConstraints(
+                          minWidth: 9,
+                          minHeight: 9,
+                        ),
+                      )
+                    : const SizedBox()))
+          ],
+        ),
+        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorPrimary: ColorConsts.otherGrey,
+        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
+        inactiveColorSecondary: ColorConsts.otherGrey,
+      );
+
+  PersistentBottomNavBarItem customNavBarInboxPhotographer(int index) =>
       PersistentBottomNavBarItem(
         contentPadding: 0,
         icon: Stack(
