@@ -60,7 +60,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
   Future<void> _fetchUserData() async {
     await UserData().getUserData(widget.id!).then((value) {
       setState(() {
-        final data = UserModel.fromJson(value);
+        final data = value;
         widget.name = '${data.firstName} ${data.lastName}';
         widget.avatar = data.profilePhoto;
         EasyLoading.dismiss();

@@ -39,9 +39,10 @@ class Bookings {
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         // BookingModel? bookings;
-        List<BookingModel> bookings = bookingModelFromJson(response.body);
 
-        return bookings[0];
+        BookingModel booking = BookingModel.fromMap(data);
+
+        return booking;
       } else {
         return null;
       }
@@ -202,7 +203,7 @@ class Bookings {
     try {
       final response = await ApiWrapper.get(
           '/booking/bookingItem/photographer/$id/',
-          isauthenticated: false);
+          isauthenticated: true);
       // 2. If the response is successful, decode the JSON data and store it in a variable.
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
