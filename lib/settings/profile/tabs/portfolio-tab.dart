@@ -1,0 +1,228 @@
+import 'dart:ui';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
+import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+
+class PotfolioWidget extends StatelessWidget {
+  const PotfolioWidget({super.key});
+  @override
+  Widget build(BuildContext context) {
+    PortfolioController portfolioController = Get.find();
+
+    return SingleChildScrollView(
+        child: Obx(
+      () => Column(
+        children: [
+          portfolioController.error.value != ""
+              ? Container(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: InfoWidget(
+                    content: portfolioController.error.value,
+                    type: portfolioController.isError.value == true
+                        ? AppString.error
+                        : AppString.success,
+                  ),
+                )
+              : const SizedBox.shrink(),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: portfolioController.portfolio.length + 1,
+            padding: const EdgeInsets.only(top: 10),
+            gridDelegate: //auto increase the main axis count
+                const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 300,
+              childAspectRatio: 1 / 1,
+              crossAxisSpacing: 20,
+              mainAxisSpacing: 20,
+            ),
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                //if the porttfolio is more then 10 do not show the add button
+                if (portfolioController.portfolio.length >= 10) {
+                  return Container(
+                    height: 200,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: ColorConsts.kCardsColor,
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
+                      //dash border
+                      border: Border.all(
+                          color: ColorConsts.kCardsColor,
+                          width: 2,
+                          style: BorderStyle.solid),
+                    ),
+                    child: const Center(
+                      child: Text(
+                        'You can upload only 10 photos on your portfolio.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: ColorConsts.kBodyTextColor,
+                          fontSize: 12,
+                          fontFamily: kFontFamily,
+                        ),
+                      ),
+                    ),
+                  );
+                }
+                return TextButton(
+                  onPressed: () async =>
+                      portfolioController.uploadPortfolio(context),
+                  child: Container(
+                    height: 200,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: ColorConsts.kCardsColor,
+                      borderRadius: BorderRadius.circular(20),
+                      //dash border
+                      border: Border.all(
+                          color: ColorConsts.kCardsColor,
+                          width: 2,
+                          style: BorderStyle.solid),
+                    ),
+                    child: const Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.add_box_outlined,
+                          color: ColorConsts.kBodyTextColor,
+                          size: 50,
+                        ),
+                        Text(
+                          'Add Portfolio',
+                          style: TextStyle(
+                            color: ColorConsts.kBodyTextColor,
+                            fontSize: 16,
+                            fontFamily: kFontFamily,
+                          ),
+                        ),
+                        Center(
+                          child: Text(
+                            'Add a new photo by clicking here ',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: ColorConsts.kBodyTextColor,
+                              fontSize: 12,
+                              fontFamily: kFontFamily,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }
+              return GestureDetector(
+                onTap: () {
+                  showDialog(
+                      barrierColor: Colors.black.withOpacity(0.6),
+                      context: context,
+                      builder: (context) {
+                        int? _currentIndex = portfolioController.portfolio
+                            .indexWhere((element) =>
+                                element.id ==
+                                portfolioController.portfolio[index - 1].id);
+
+                        return StatefulBuilder(builder: (context, setState) {
+                          return Stack(
+                            children: [
+                              BackdropFilter(
+                                filter:
+                                    ImageFilter.blur(sigmaX: 5.0, sigmaY: 5.0),
+                                child: AlertDialog(
+                                  insetPadding: const EdgeInsets.only(
+                                      left: 21,
+                                      right: 21,
+                                      bottom: 120,
+                                      top: 10),
+                                  contentPadding: const EdgeInsets.all(0),
+                                  content: Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      Positioned(
+                                        child: Container(
+                                          width: 300,
+                                          height: 350,
+                                          color: ColorConsts.kBackgroundColor,
+                                          child: CachedNetworkImage(
+                                            imageUrl: portfolioController
+                                                .portfolio[_currentIndex!].file,
+                                            fit: BoxFit
+                                                .contain, // Use BoxFit.contain to center and prevent stretching
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                0.95,
+                                          ),
+                                        ),
+                                      ),
+                                      Positioned(
+                                        left: 0,
+                                        child: IconButton(
+                                          icon: const Icon(
+                                            Icons.arrow_back_ios,
+                                            size: 20,
+                                            color: ColorConsts
+                                                .kHeadingsAndLogosColor,
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              _currentIndex =
+                                                  ((_currentIndex! - 1) %
+                                                      portfolioController
+                                                          .portfolio.length);
+                                            });
+                                          },
+                                        ),
+                                      ),
+                                      Positioned(
+                                        right: 0,
+                                        child: IconButton(
+                                          icon: const Icon(
+                                            Icons.arrow_forward_ios,
+                                            size: 20,
+                                            color: ColorConsts
+                                                .kHeadingsAndLogosColor,
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              _currentIndex =
+                                                  ((_currentIndex! + 1) %
+                                                      portfolioController
+                                                          .portfolio.length);
+                                            });
+                                          },
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        });
+                      });
+                },
+                child: PortfolioElement(
+                  url: portfolioController.portfolio[index - 1].file,
+                  thumbnail:
+                      portfolioController.portfolio[index - 1].thumbnail ?? '',
+                  id: portfolioController.portfolio[index - 1].id.toString(),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    ));
+  }
+}

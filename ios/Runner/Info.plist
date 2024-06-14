@@ -6,6 +6,8 @@
 	<false/>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Nyoko requires access to your photo library in order to upload photoshoot and portfolio images.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Nyoko requires acess to your photo library to save images of photoshoot in your photos</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -64,6 +66,20 @@
     		<key>NSAllowsArbitraryLoadsInWebContent</key>
     		<true/>
 		</dict>
+	<key>UIBackgroundModes</key>
+<array>
+	<string>processing</string>
+
+	<!-- If you need periodic tasks in iOS 13+ you need to enable Background Fetch as well -->
+	<string>fetch</string>
+</array>
+<key>BGTaskSchedulerPermittedIdentifiers</key>
+<array>
+	<string>task-identifier</string>
+
+	<!-- Register a periodic task in iOS 13+ -->
+	<string>be.tramckrijte.workmanagerExample.iOSBackgroundAppRefresh</string>
+</array>
 
 
 </dict>

@@ -1,6 +1,4 @@
-import 'dart:convert';
-
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/topten.dart';
 import 'package:nyoko/models/transection.dart';
 

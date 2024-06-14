@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+
+Widget buttonCustom(
+    {required String title, required Function()? onPressed, required context}) {
+  return SizedBox(
+    width: double.infinity,
+    height: 46,
+    child: ElevatedButton(
+      onPressed: () => {FocusScope.of(context).unfocus(), onPressed!()},
+      style: ElevatedButton.styleFrom(
+        backgroundColor: ColorConsts.kPrimaryButtonColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+        ),
+      ),
+      child: Text(title,
+          style: AppStyles.buttonLarge(ColorConsts.kCommonContainerColor)),
+    ),
+  );
+}

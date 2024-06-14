@@ -3,7 +3,7 @@
 //     final packageModel = packageModelFromMap(jsonString);
 
 import 'dart:convert';
-import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 
 class PackageModel {
   PackageModel({

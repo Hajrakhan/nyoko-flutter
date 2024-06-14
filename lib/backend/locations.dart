@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/location.dart';
 
 class LocationData {
@@ -15,7 +15,7 @@ class LocationData {
       } else {
         throw Exception(utf8.decode(response.bodyBytes));
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }

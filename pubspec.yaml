@@ -14,11 +14,15 @@ dependencies:
 
   cupertino_icons: ^1.0.2
   flutter_svg: ^2.0.7
+  open_file: ^3.0.0
   flutter_dotenv: ^5.0.2
   http: ^1.1.0
   localstorage: ^4.0.0+1
   transparent_image: ^2.0.1
   provider: ^6.1.1
+  photo_view: ^0.15.0
+  gal: ^2.3.0
+  image_gallery_saver: ^2.0.3
   contained_tab_bar_view: ^0.8.0
   shimmer: ^3.0.0
   intl: ^0.18.0
@@ -26,7 +30,10 @@ dependencies:
   permission_handler: ^11.0.0
   cached_network_image: ^3.2.3
   lottie: ^3.1.0
-  workmanager: ^0.5.1
+  workmanager:
+    git:
+      url: https://github.com/absar/flutter_workmanager.git
+      ref: ios-bg-tasks-enh-final
   flutter_local_notifications: ^15.1.1
   webview_flutter: ^4.7.0
   web_socket_channel: ^2.2.0
@@ -59,13 +66,13 @@ dependencies:
   google_places_flutter: ^2.0.6
   flutter_google_places_sdk: ^0.3.6
   get:  ^4.6.6
+  mockito: ^5.4.4
 
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^2.0.0
-  mockito: ^5.0.0
 
 flutter:
   uses-material-design: true

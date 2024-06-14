@@ -33,5 +33,6 @@ class ColorConsts {
 //  static const Color kCardsColor = Color.fromARGB(85, 87, 87, 87);
 //  static const Color kPortfolioButtonIconColor = Color.fromARGB(255, 167, 167, 167);
   static const Color kCommonContainerColor = Color(0xFF1A1A1A);
+
 // fonts
 }

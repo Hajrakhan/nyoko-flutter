@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:web_socket_channel/io.dart';
 
 class Notifications {
-  Future<IOWebSocketChannel> _channel =
+  final Future<IOWebSocketChannel> _channel =
       WebSocketWrapper.connect('/ws/notifications/');
   //get all notifications
   Future<List<NotificationModel>> getNotifications() async {
@@ -24,7 +24,7 @@ class Notifications {
       } else {
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -39,7 +39,7 @@ class Notifications {
       } else {
         return false;
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -71,7 +71,7 @@ class Notifications {
       } else {
         return false;
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -80,7 +80,7 @@ class Notifications {
   Future<IOWebSocketChannel> getNewNotifications() async {
     try {
       return _channel;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -89,7 +89,7 @@ class Notifications {
   Future<void> disconnect() async {
     try {
       await _channel.then((value) => value.sink.close());
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
