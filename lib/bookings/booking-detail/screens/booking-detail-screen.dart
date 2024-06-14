@@ -294,12 +294,11 @@ class ViewBookingDetailScreen extends StatelessWidget {
                 true)
               Expanded(
                 child: GestureDetector(
-                  onTap: () => Platform.isIOS?
-                  
-                  photovaultController.downloadImagesIOS(bookingid):
-                  photovaultController.downloadImages(bookingid)
-                  
-                  ,
+                  onTap: () => Platform.isIOS
+                      ? photovaultController.startBackgroundDownload(
+                          bookingid,
+                        )
+                      : photovaultController.downloadImages(bookingid),
                   child: Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
@@ -341,11 +340,10 @@ class ViewBookingDetailScreen extends StatelessWidget {
           padding: const EdgeInsets.only(left: 10),
           child: IconButton(
               icon: const Icon(Icons.arrow_back_ios),
-              onPressed: onPressed == null
-                  ? () {
-                      Navigator.of(context).pop();
-                    }
-                  : onPressed)),
+              onPressed: onPressed ??
+                  () {
+                    Navigator.of(context).pop();
+                  })),
     );
   }
 
@@ -360,7 +358,9 @@ class ViewBookingDetailScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-              padding: const EdgeInsets.only(top: 27, bottom: 27),
+              padding: const EdgeInsets.only(
+                top: 27,
+              ),
               child: CommonWidgets.smallHeading('ACTIONS')),
           getActionButtonphotographeR(
               bookingDetailController
@@ -380,6 +380,9 @@ class ViewBookingDetailScreen extends StatelessWidget {
         width: MediaQuery.of(context).size.width,
         child: Row(
           children: [
+            SizedBox(
+              height: 27,
+            ),
             Expanded(
               child: CommonWidgets.actionButton(
                   title: 'Accept',
@@ -437,6 +440,9 @@ class ViewBookingDetailScreen extends StatelessWidget {
     if (bookingStatus == 'Confirmed') {
       return Column(
         children: [
+          const SizedBox(
+            height: 10,
+          ),
           uploadPhotosButton(bookingStatus, bookingId, context),
           const SizedBox(
             height: 10,
@@ -448,14 +454,24 @@ class ViewBookingDetailScreen extends StatelessWidget {
     if (bookingStatus == 'Delivered') {
       return Column(
         children: [
+          const SizedBox(
+            height: 27,
+          ),
           uploadPhotosButton(bookingStatus, bookingId, context),
         ],
       );
     }
     if (bookingStatus == 'Completed') {
-      return SizedBox(
-          width: MediaQuery.of(context).size.width,
-          child: uploadPhotosButton(bookingStatus, bookingId, context));
+      return Column(
+        children: [
+          SizedBox(
+            height: 27,
+          ),
+          SizedBox(
+              width: MediaQuery.of(context).size.width,
+              child: uploadPhotosButton(bookingStatus, bookingId, context)),
+        ],
+      );
     } else {
       return const SizedBox();
     }
