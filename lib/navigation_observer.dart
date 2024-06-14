@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+
+class GlobalRouteObserver extends NavigatorObserver {
+  @override
+  void didPush(Route route, Route? previousRoute) {
+    _logRouteChange('Pushed', route, previousRoute);
+    super.didPush(route, previousRoute);
+  }
+
+  @override
+  void didPop(Route route, Route? previousRoute) {
+    super.didPop(route, previousRoute);
+    _logRouteChange('Popped', route, previousRoute);
+  }
+
+  @override
+  void didRemove(Route route, Route? previousRoute) {
+    super.didRemove(route, previousRoute);
+    _logRouteChange('Removed', route, previousRoute);
+  }
+
+  @override
+  void didReplace({Route? newRoute, Route? oldRoute}) {
+    super.didReplace(newRoute: newRoute, oldRoute: oldRoute);
+    _logRouteChange('Replaced', newRoute, oldRoute);
+  }
+
+  void _logRouteChange(String action, Route? route, Route? previousRoute) {
+    print('$action route: ${route?.settings.name}');
+    if (previousRoute != null) {
+      print('Previous route: ${previousRoute.settings.name}');
+    }
+  }
+}

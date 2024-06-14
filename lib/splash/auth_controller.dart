@@ -5,6 +5,7 @@ import 'package:nyoko/backend/notifications.dart';
 import '../backend/auth.dart';
 
 class AuthController extends GetxController {
+  int? userId;
   //try auto login
   Future<bool> tryAutoLogin() async {
     if (await Auth.verifyToken() == 200) {
@@ -23,6 +24,11 @@ class AuthController extends GetxController {
   Future<void> logout() async {
     Notifications().disconnect();
     await Auth.storage.clear();
+  }
+
+  int get getUserId {
+    LocalStorage storage = LocalStorage('nyoko');
+    return storage.getItem('user_id');
   }
 
   bool get isAuth {
@@ -50,4 +56,6 @@ class AuthController extends GetxController {
     }
     return false;
   }
+
+  //user id
 }

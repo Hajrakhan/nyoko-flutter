@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
@@ -155,7 +156,7 @@ class DashboardScreen extends StatelessWidget {
                         dashboardCOntroller.getDashboardData();
                       } else {
                         await PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: ChecklistScreen());
+                            screen: const ChecklistScreen());
                         dashboardCOntroller.getDashboardData();
                       }
                     },
