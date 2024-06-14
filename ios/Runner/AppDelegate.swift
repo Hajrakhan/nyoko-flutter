@@ -2,7 +2,7 @@ import UIKit
 import Flutter
 import GoogleMaps
 import flutter_local_notifications
-
+import workmanager
 @UIApplicationMain
 @objc class AppDelegate: FlutterAppDelegate {
   override func application(
@@ -14,6 +14,10 @@ import flutter_local_notifications
             UNUserNotificationCenter.current().delegate = self as UNUserNotificationCenterDelegate
           }
       GMSServices.provideAPIKey("AIzaSyC2UOPeXFXjmQ68ahaVaFsjH6t6WLnx8og")
+
+      WorkmanagerPlugin.registerPeriodicTask(withIdentifier: "be.tramckrijte.workmanagerExample.iOSBackgroundAppRefresh", frequency: NSNumber(value: 20 * 60))
+
+
       FlutterLocalNotificationsPlugin.setPluginRegistrantCallback { (registry) in
           GeneratedPluginRegistrant.register(with: registry)
         }
