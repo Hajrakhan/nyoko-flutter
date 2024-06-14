@@ -342,8 +342,8 @@ class BottomBarNew extends StatelessWidget {
               ],
             ),
             Obx(() => Positioned(
-                top: 0,
-                right: 0,
+                top: 5,
+                right: 10,
                 child: bottombarController
                             .notificationController.newNotificationCount >
                         0
