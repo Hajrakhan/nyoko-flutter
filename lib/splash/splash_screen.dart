@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -58,6 +59,8 @@ class _SplashScreenState extends State<SplashScreen> {
         builder: (context, AsyncSnapshot<int> snapshot) {
           if (snapshot.hasData) {
             if (snapshot.data == 1) {
+              FirebaseAnalytics.instance
+                  .setUserId(id: controller.userId.toString());
               // bottombarController.onUpdated(0);
               return BottomBarNew(
                 selectedIndex: 0,

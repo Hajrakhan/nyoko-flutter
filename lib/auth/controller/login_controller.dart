@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -18,7 +19,7 @@ class LoginController extends GetxController {
   BottombarController bottombarController = Get.put(BottombarController());
   Rx<String> error = ''.obs;
   final formKey = GlobalKey<FormState>();
-
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   bool get isObsecure => showPass.value;
   String get getError => error.value;
   GlobalKey<FormState> get getFormKey => formKey;
@@ -44,6 +45,7 @@ class LoginController extends GetxController {
         await Auth.me();
 
         if (status == 200) {
+          analytics.logLogin(loginMethod: "email");
           bottombarController.onreset();
           EasyLoading.dismiss();
           GoRouter.of(context).pushReplacement('/');

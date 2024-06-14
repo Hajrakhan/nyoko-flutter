@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -23,11 +24,16 @@ class BottombarController extends GetxController {
   RxInt selectedIndex = 0.obs;
   PersistentTabController controller = PersistentTabController(initialIndex: 0);
   DashboardController dashboardController = Get.put(DashboardController());
+  FirebaseAnalytics instance = FirebaseAnalytics.instance;
   PhotoshootController photoshootController = Get.find();
   NotificationController notificationController =
       Get.put(NotificationController());
 
   onUpdated(int index) {
+    instance.logEvent(name: 'TabChnage', parameters: {
+      'index': index,
+      'screen': _screenName(index),
+    });
     if (ProfileController().isVerifiedPhotographer && index == 0) {
       print("fethcing");
       photoshootController.getBookingsBe();
@@ -47,6 +53,40 @@ class BottombarController extends GetxController {
 
     controller.index = index;
     selectedIndex.value = index;
+  }
+
+  _screenName(int index) {
+    if (ProfileController().isVerifiedPhotographer) {
+      switch (index) {
+        case 0:
+          return 'Dashboard';
+        case 1:
+          return 'Bookings';
+        case 2:
+          return 'Calender';
+        case 3:
+          return 'Notifications';
+        case 4:
+          return 'Profile';
+        default:
+          return 'Dashboard';
+      }
+    } else {
+      switch (index) {
+        case 0:
+          return 'Home';
+        case 1:
+          return 'Bookings';
+        case 2:
+          return 'Inbox';
+        case 3:
+          return 'Notifications';
+        case 4:
+          return 'Profile';
+        default:
+          return 'Home';
+      }
+    }
   }
 
   onreset() {
@@ -144,6 +184,7 @@ class BottomBarNew extends StatelessWidget {
               margin: const EdgeInsets.all(0),
               bottomScreenMargin: 70,
               onItemSelected: (index) => bottombarController.onUpdated(index),
+
               screens: isPhotographer
                   ? _buildScreensPhotographer()
                   : _buildScreens(),
