@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "757625573314",
+    "project_id": "nyoko-c6c4d",
+    "storage_bucket": "nyoko-c6c4d.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:757625573314:android:6634d5f828175ac6f8d05b",
+        "android_client_info": {
+          "package_name": "nyoko.nyoko"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC0E6dFD7xqT08aPmpizjYqgleRmQlyBBc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

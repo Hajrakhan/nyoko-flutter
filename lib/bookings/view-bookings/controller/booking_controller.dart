@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -182,6 +183,11 @@ class PhotoshootController extends GetxController {
       EasyLoading.dismiss();
 
       if (status == 201) {
+        FirebaseAnalytics.instance
+            .logEvent(name: 'booking_request_sent', parameters: {
+          'package_id': selectedPkg!.value.id,
+          'location': location.value,
+        });
         PersistentNavBarNavigator.pushNewScreen(context,
             screen: SuccessMessageScreen(
                 args: ScreenArguments(

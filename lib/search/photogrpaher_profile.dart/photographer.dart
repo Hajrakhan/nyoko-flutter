@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -480,6 +481,9 @@ class PhotographerProfile extends StatelessWidget {
                   width: MediaQuery.of(context).size.width,
                   child: TextButton(
                     onPressed: () {
+                      FirebaseAnalytics.instance.logEvent(
+                          name: 'RequestBooking',
+                          parameters: {'photographerId': snapshot.id});
                       Get.delete<PhotoshootController>();
                       PersistentNavBarNavigator.pushNewScreen(context,
                           screen: CreateBookingScreen(profile: snapshot));

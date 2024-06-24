@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -55,6 +56,9 @@ class _MessagingScreenState extends State<MessagingScreen> {
     chatController
         .connectToChat(widget.chatId)
         .then((value) => chatController.seen(widget.chatId));
+    FirebaseAnalytics.instance.logEvent(name: 'MessagingScreen', parameters: {
+      'chatId': widget.chatId,
+    });
   }
 
   Future<void> _fetchUserData() async {

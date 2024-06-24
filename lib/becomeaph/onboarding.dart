@@ -1,5 +1,6 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -46,6 +47,8 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
   @override
   void initState() {
     currentIndex = 0;
+    FirebaseAnalytics.instance
+        .logScreenView(screenName: 'OnboardasPhotographer');
     super.initState();
   }
 
