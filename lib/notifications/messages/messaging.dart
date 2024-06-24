@@ -95,6 +95,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                 return GestureDetector(
                   onTap: () {
                     PersistentNavBarNavigator.pushNewScreen(context,
+                        withNavBar: true,
                         screen: PhotographerProfile(id: widget.id!));
                   },
                   child: Row(
@@ -290,9 +291,9 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(
-                    height: 20,
-                  ),
+                  // const SizedBox(
+                  //   height: 20,
+                  // ),
                 ],
               ),
             ),

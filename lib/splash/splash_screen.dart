@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -23,11 +25,15 @@ class _SplashScreenState extends State<SplashScreen> {
       Get.put(NotificationController());
   DashboardController dashboardController = Get.put(DashboardController());
   PhotoshootController photoshootController = Get.put(PhotoshootController());
+  Timer? timer;
 
   late BottombarController bottombarController;
 
   @override
   void initState() {
+    timer = Timer.periodic(Duration(seconds: 15),
+        (Timer t) => notificationController.unseenMessage());
+
     _checkLoginStatus();
 
     super.initState();
@@ -88,5 +94,12 @@ class _SplashScreenState extends State<SplashScreen> {
           }
           return LoginScreen();
         });
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    timer?.cancel();
+    super.dispose();
   }
 }

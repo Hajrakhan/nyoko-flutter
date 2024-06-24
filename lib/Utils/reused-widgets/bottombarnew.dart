@@ -11,12 +11,10 @@ import 'package:nyoko/dashboard/dashboard.dart';
 import 'package:nyoko/notifications/chats_screen.dart';
 import 'package:nyoko/notifications/notification_screen_user.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
-import 'package:nyoko/search/screens/explore_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
 import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
-import 'package:nyoko/splash/auth_controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
@@ -35,17 +33,13 @@ class BottombarController extends GetxController {
       'screen': _screenName(index),
     });
     if (ProfileController().isVerifiedPhotographer && index == 0) {
-      print("fethcing");
       photoshootController.getBookingsBe();
       // dashboardController.getDashboardData();
     } else if (index == 1 ||
         (ProfileController().isVerifiedPhotographer && index == 2)) {
-      print("fethcing");
-
       photoshootController.getBookingsBe();
     } else if (index == 3) {
       // notificationController.pagingController.value.itemList = [];
-      print('hey');
       // notificationController.pagingController.value.refresh();
 
       // notificationController.pagingController.value.refresh();
@@ -179,6 +173,7 @@ class BottomBarNew extends StatelessWidget {
         restorationId: 'bottombarnew',
         body: Obx(() => PersistentTabView(
               context,
+
               controller: bottombarController.controller,
               padding: const NavBarPadding.all(0),
               margin: const EdgeInsets.all(0),
@@ -195,11 +190,12 @@ class BottomBarNew extends StatelessWidget {
               backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
               handleAndroidBackButtonPress: true,
               resizeToAvoidBottomInset: false,
+              hideNavigationBarWhenKeyboardShows: true,
               stateManagement: true, popAllScreensOnTapAnyTabs: true,
 
               hideNavigationBar: //hide if keyboard is open
                   MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,
-              hideNavigationBarWhenKeyboardShows: true,
+
               decoration: const NavBarDecoration(
                 colorBehindNavBar: ColorConsts.kBackgroundColor,
                 border: Border(

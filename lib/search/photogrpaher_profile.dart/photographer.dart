@@ -520,7 +520,6 @@ class PhotographerProfile extends StatelessWidget {
                         .then((value) => {
                               EasyLoading.dismiss(),
                               PersistentNavBarNavigator.pushNewScreen(context,
-                                  withNavBar: false,
                                   screen: MessagingScreen(
                                       id: snapshot.id,
                                       chatId: value.chat!.id,
