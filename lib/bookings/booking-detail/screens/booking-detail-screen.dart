@@ -98,11 +98,9 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                       .value
                                       .user!
                                       .profilePhoto,
-
                                   name:
                                       bookingDetailController.selectedBooking!.value.bookingItemId?.name,
                                   name2: bookingDetailController.selectedBooking!.value.user!.firstName! + bookingDetailController.selectedBooking!.value.user!.lastName!),
-
 
                           CommonWidgets.dateTimeDurationCard(context),
                           //devider line
@@ -297,9 +295,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   onTap: () => Platform.isIOS
-                      ? photovaultController.startBackgroundDownload(
-                          bookingid,
-                        )
+                      ? photovaultController.downloadImagesIOS(bookingid, null)
                       : photovaultController.downloadImages(bookingid),
                   child: Container(
                     padding: const EdgeInsets.all(10),

@@ -172,29 +172,23 @@ class PhotovaultController extends GetxController {
     });
     // dropboxFile = await photovaultBackend.getPictures(bookingId, token: token);
     var dio = Dio();
+    // Check for access premission
+
     notify(
         text1: 'Downloading started',
         progress: 1,
         text2: 'Downloading files',
         sound: true);
-    final requestGranted = await Gal.requestAccess(toAlbum: true);
+    // final requestGranted = await Gal.requestAccess(toAlbum: true);
     for (int i = 0; i < dropboxFile.length; i++) {
       try {
-        downloadAndSaveToGallery(dropboxFile[i].file!);
-        // try {
-        //   final result = await ImageGallerySaver.saveImage(
-        //       Uint8List.fromList(response.data),
-        //       quality: 100,
-        //       name: dropboxFile[i].name);
-        //   print('Save result: $result');
-        // } catch (e) {
-        //   print('Error saving image $i: $e');
-        // }
+        await downloadAndSaveToGallery(dropboxFile[i].file!);
+
         notify(
             text1: 'Downloading files',
             progress: i + 1,
-            text2: 'Downloaded $i of ${dropboxFile.length}',
-            sound: i == dropboxFile.length ? true : false);
+            text2: 'Downloaded ${i + 1} of ${dropboxFile.length}',
+            sound: i == dropboxFile.length - 1 ? true : false);
       } catch (e, stackTrace) {
         print("Error saving image: $e");
         print(stackTrace);
@@ -214,10 +208,13 @@ class PhotovaultController extends GetxController {
   Future<void> downloadAndSaveToGallery(String url) async {
     var response = await Dio()
         .get(url, options: Options(responseType: ResponseType.bytes));
+
     try {
       Uint8List imageData = Uint8List.fromList(response.data);
       var result = await Gal.putImageBytes(imageData);
-    } catch (e) {}
+    } catch (e) {
+      print(e);
+    }
   }
 
   notify({String? text1, String? text2, int? progress, bool? sound}) {
@@ -423,7 +420,9 @@ class PhotovaultController extends GetxController {
     }
   }
 
-  void startBackgroundDownload(int bookingId) {
+  void startBackgroundDownload(int bookingId) async {
+    final hasAccess = await Gal.hasAccess();
+    print(hasAccess);
     final LocalStorage storage = LocalStorage('nyoko');
     final token = storage.getItem('token');
     Workmanager()

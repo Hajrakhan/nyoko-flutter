@@ -6,7 +6,7 @@ class AppString {
   static String signInButton = 'Sign in';
 
   //INVITE
-  static String addInviteCode = 'Your invite code';
+  static String addInviteCode = 'Your Invite Code';
   static String addInivteCodebody =
       'To get started. enter the 6-digit invite code sent to your email address.';
 
