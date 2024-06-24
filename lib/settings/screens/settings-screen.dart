@@ -11,6 +11,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
+import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -75,8 +76,8 @@ class SettingScreen extends StatelessWidget {
                               var ableToRequest =
                                   ProfileController().ableToRequest;
                               if (ableToRequest) {
-                                GoRouter.of(context).push(
-                                    '/${AppRoutes.onBoardAsPhotographerScreen}');
+                                PersistentNavBarNavigator.pushNewScreen(context,
+                                    screen: OnboardasPhotographer());
                               } else {
                                 settingController.switchProfile(context);
                               }

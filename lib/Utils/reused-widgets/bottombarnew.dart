@@ -34,7 +34,7 @@ class BottombarController extends GetxController {
     });
     if (ProfileController().isVerifiedPhotographer && index == 0) {
       photoshootController.getBookingsBe();
-      // dashboardController.getDashboardData();
+      dashboardController.getDashboardData();
     } else if (index == 1 ||
         (ProfileController().isVerifiedPhotographer && index == 2)) {
       photoshootController.getBookingsBe();

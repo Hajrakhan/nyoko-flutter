@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/locations.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -17,6 +18,9 @@ class PackagesController extends GetxController {
   Rx<String> error = ''.obs;
   Rx<bool> isError = false.obs;
   //edit package
+  DashboardController dashboardController = Get.find();
+  ProfileController profileContreoller = Get.find();
+
   final titleController = TextEditingController();
   final priceController = TextEditingController();
   final durationController = TextEditingController();
@@ -69,6 +73,8 @@ class PackagesController extends GetxController {
                 {
                   packages.removeAt(index),
                   packages.refresh(),
+                  profileContreoller.getFullProfile(),
+                  dashboardController.getDashboardData(),
                   Navigator.pop(context)
                 }
             });
@@ -138,10 +144,10 @@ class PackagesController extends GetxController {
   }
 
   updatePackage(context, index) {
-    EasyLoading.show(
-      status: 'Updating Package...',
-    );
     if (formKey.currentState!.validate()) {
+      EasyLoading.show(
+        status: 'Updating Package...',
+      );
       durationController.text.isEmpty
           ? durationController.text = '60'
           : durationController.text;
@@ -161,15 +167,17 @@ class PackagesController extends GetxController {
       if (bookingItemToBeUpdated.coverImage!.startsWith('http')) {
         bookingItem.removeWhere((key, value) => key == 'cover_image');
       }
-      Bookings().updateBookingItem(bookingItem).then((value) {
-        EasyLoading.dismiss();
+      EasyLoading.dismiss();
 
+      Bookings().updateBookingItem(bookingItem).then((value) {
         if (value == 200) {
           PackagesController().getPackages().then((value) {
             isLoading.value = false;
             isError.value = false;
             error.value = 'Package updated';
             getPackages();
+            profileContreoller.getFullProfile();
+            dashboardController.getDashboardData();
             Navigator.of(context).pop();
             Navigator.of(context).pop();
           });
@@ -290,8 +298,12 @@ class PackagesController extends GetxController {
       );
       EasyLoading.show(status: 'Creating package');
       Bookings().createnewBookingItem(bookingItem).then((value) {
+        dashboardController.getDashboardData();
+
         getPackages();
         EasyLoading.dismiss();
+        profileContreoller.getFullProfile();
+        dashboardController.getDashboardData();
         if (value == 201) {
           EasyLoading.showSuccess('Package created successfully');
           Navigator.of(context).pop();

@@ -31,8 +31,11 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
-    timer = Timer.periodic(Duration(seconds: 15),
-        (Timer t) => notificationController.unseenMessage());
+    timer = Timer.periodic(Duration(seconds: 30), (Timer t) {
+      notificationController.unseenMessage();
+
+      print('getitng dara');
+    });
 
     _checkLoginStatus();
 

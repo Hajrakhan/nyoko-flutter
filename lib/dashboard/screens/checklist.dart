@@ -9,6 +9,8 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -153,8 +155,8 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
                     GestureDetector(
                       onTap: () async {
-                        await GoRouter.of(context)
-                            .push('/${AppRoutes.profileScreen}');
+                        await PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: ProfileScreen());
 
                         setState(() {});
                         await Provider.of<ProfileP>(context, listen: false)
@@ -195,8 +197,11 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
                     GestureDetector(
                       onTap: () async {
-                        await GoRouter.of(context)
-                            .push('/${AppRoutes.profileScreen}');
+                        // await GoRouter.of(context)
+
+                        await PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: ProfileScreen());
+                        //     .push('/${AppRoutes.profileScreen}');
                         setState(() {});
                         await Provider.of<ProfileP>(context, listen: false)
                             .getChecklist();

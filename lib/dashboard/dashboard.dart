@@ -151,6 +151,8 @@ class DashboardScreen extends StatelessWidget {
                       if (dashboardCOntroller
                               .dashbaordData.value!.profileCompletion ==
                           100) {
+                        Get.delete<ProfileController>();
+
                         await PersistentNavBarNavigator.pushNewScreen(context,
                             screen: ProfileScreen());
                         dashboardCOntroller.getDashboardData();
