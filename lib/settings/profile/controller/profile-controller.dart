@@ -9,6 +9,7 @@ import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/transactions.dart';
 import 'package:nyoko/common.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/profile.dart';
@@ -195,13 +196,15 @@ class ProfileController extends GetxController {
     return currency;
   }
 
-  updateCurrency(context) {
+  updateCurrency(context) async {
     if (currency.value != "") {
       EasyLoading.show(status: 'loading...');
 
-      Profile.updateCurrency(currency.value).then((value) {
+      Profile.updateCurrency(currency.value).then((value) async {
         EasyLoading.dismiss();
         PackagesController().getPackages();
+        DashboardController dashboardController = Get.find();
+        await dashboardController.getDashboardData();
 
         if (value == 200) {
           selectedCurrency.value = currency.value;

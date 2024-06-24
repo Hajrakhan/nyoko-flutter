@@ -291,9 +291,9 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       ],
                     ),
                   ),
-                  // const SizedBox(
-                  //   height: 20,
-                  // ),
+                  const SizedBox(
+                    height: 20,
+                  ),
                 ],
               ),
             ),
