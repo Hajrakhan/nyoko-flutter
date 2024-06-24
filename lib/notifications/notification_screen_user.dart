@@ -67,17 +67,6 @@ class NotificationsScreenUser extends StatelessWidget {
         ),
       ));
 
-  getChatTab(double tabWidth, context) => SizedBox(
-        width: tabWidth,
-        child: getTab(
-          AppString.notificationTab1,
-          notificationController.chats.isNotEmpty
-              ? notificationController.getUnreadMessages(context) > 0
-              : false,
-          '${notificationController.getUnreadMessages(context)}',
-        ),
-      );
-
   Widget getTab(title, bool showBadge, String text) => Tab(
         child: badges.Badge(
           position: badges.BadgePosition.topEnd(

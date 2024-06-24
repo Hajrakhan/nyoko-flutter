@@ -71,15 +71,22 @@ class NotificationsScreenPhotographer extends StatelessWidget {
       ));
 
   getChatTab(double tabWidth, context) => SizedBox(
-        width: tabWidth,
-        child: getTab(
+      width: tabWidth,
+      child: Obx(() {
+        int num = notificationController.chats.isNotEmpty
+            ? notificationController.chats
+                .map((e) => e.message?.seen == false &&
+                        e.message?.userId!.id != e.chat?.photographerId!.id
+                    ? 1
+                    : 0)
+                .reduce((value, element) => value + element)
+            : 0;
+        return getTab(
           AppString.notificationTab1,
-          notificationController.chats.isNotEmpty
-              ? notificationController.getUnreadMessages(context) > 0
-              : false,
-          '${notificationController.getUnreadMessages(context)}',
-        ),
-      );
+          notificationController.chats.isNotEmpty ? num > 0 : false,
+          num.toString(),
+        );
+      }));
 
   Widget getTab(title, bool showBadge, String text) => Tab(
         child: badges.Badge(

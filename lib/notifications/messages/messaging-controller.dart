@@ -4,12 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/models/chat_model.dart';
+import 'package:nyoko/notifications/notification_controller.dart';
 
 class MessagingController extends GetxController {
   ChatController chatController = ChatController();
   List<ChatModel> chats = [];
   List<ChatModel> paginatedChats = [];
-
+  NotificationController notififcationController = Get.find();
   int? unreadMessageLength;
   RxList<Message> messages = <Message>[].obs;
   RxBool chatIsLoading = false.obs;
@@ -62,9 +63,11 @@ class MessagingController extends GetxController {
   Future<void> seen(int id) async {
     try {
       await chatController.markChatAsRead(id);
-      chats[chats.indexWhere((element) => element.chat!.id == id)]
+      notififcationController.chats
+          .firstWhere((element) => element.chat!.id == id)
           .message!
           .seen = true;
+      notififcationController.chats.refresh();
     } catch (e) {
       rethrow;
     }
@@ -93,7 +96,7 @@ class MessagingController extends GetxController {
       chatIsLoading.value = true;
       await ChatController.getChats(null, null).then((value) => {
             chatIsLoading.value = false,
-            if (chats != value) chats = value,
+            if (notififcationController.chats != value) chats = value,
             chatIsLoading.value = false
           });
     } catch (e) {

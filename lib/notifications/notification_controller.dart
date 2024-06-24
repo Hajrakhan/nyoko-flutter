@@ -21,7 +21,7 @@ class NotificationController extends GetxController {
   PhotoshootController photoshootController = Get.put(PhotoshootController());
   //Chat variables
   ChatController chatController = ChatController();
-  List<ChatModel> chats = [];
+  RxList<ChatModel> chats = <ChatModel>[].obs;
 
   //Notification variables
   RxList<NotificationModel> notificationsList = <NotificationModel>[].obs;
@@ -44,34 +44,34 @@ class NotificationController extends GetxController {
   Future<void> getChats() async {
     try {
       await ChatController.getChats(null, null).then((value) => {
-            if (chats != value) chats = value,
+            if (chats != value) chats.value = value,
           });
     } catch (e) {
       rethrow;
     }
   }
 
-  int getUnreadMessages(context) {
-    int unreadMessages = 0;
-    if (chats.isNotEmpty) {
-      if (isPhotographer(context)) {
-        unreadMessages = chats
-            .map((e) => e.message?.seen == false &&
-                    e.message?.userId!.id != e.chat?.photographerId!.id
-                ? 1
-                : 0)
-            .reduce((value, element) => value + element);
-      } else {
-        unreadMessages = chats
-            .map((e) => e.message?.seen == false &&
-                    e.message?.userId!.id != e.chat?.userId!.id
-                ? 1
-                : 0)
-            .reduce((value, element) => value + element);
-      }
-    }
-    return unreadMessages;
-  }
+  // int getUnreadMessages(context) {
+  //   int unreadMessages = 0;
+  //   if (chats.isNotEmpty) {
+  //     if (isPhotographer(context)) {
+  //       unreadMessages = chats
+  //           .map((e) => e.message?.seen == false &&
+  //                   e.message?.userId!.id != e.chat?.photographerId!.id
+  //               ? 1
+  //               : 0)
+  //           .reduce((value, element) => value + element);
+  //     } else {
+  //       unreadMessages = chats
+  //           .map((e) => e.message?.seen == false &&
+  //                   e.message?.userId!.id != e.chat?.userId!.id
+  //               ? 1
+  //               : 0)
+  //           .reduce((value, element) => value + element);
+  //     }
+  //   }
+  //   return unreadMessages;
+  // }
 
   //NOTIFICATIONS
   Future<void> getNotifications() async {

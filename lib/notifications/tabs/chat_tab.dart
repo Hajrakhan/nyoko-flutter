@@ -104,6 +104,9 @@ class _ChatTabState extends State<ChatTab> {
                     } else {
                       id = chats.chat!.photographerId!.id;
                     }
+                    setState(() {
+                      chats.message!.seen = true;
+                    });
                     PersistentNavBarNavigator.pushNewScreen(context,
                         withNavBar: false,
                         screen: MessagingScreen(
