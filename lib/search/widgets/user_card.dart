@@ -43,30 +43,32 @@ class UserCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                child: CachedNetworkImage(
-                  imageUrl: user!.photographer!.coverPhoto!,
-                  fit: BoxFit.cover,
-                  placeholder: (context, url) => Center(
-                    child: Shimmer.fromColors(
-                      baseColor: Colors.black,
-                      highlightColor: Colors.grey,
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 20),
-                        height: 200,
-                      ),
-                    ),
-                  ),
-                  errorWidget: (context, s, url) => Center(
-                    child: Shimmer.fromColors(
-                      baseColor: Colors.black,
-                      highlightColor: Colors.grey,
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 20),
-                        height: 200,
-                      ),
-                    ),
-                  ),
-                )),
+                child: user!.photographer!.coverPhoto == null
+                    ? SizedBox()
+                    : CachedNetworkImage(
+                        imageUrl: user!.photographer!.coverPhoto!,
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) => Center(
+                          child: Shimmer.fromColors(
+                            baseColor: Colors.black,
+                            highlightColor: Colors.grey,
+                            child: Container(
+                              margin: const EdgeInsets.only(bottom: 20),
+                              height: 200,
+                            ),
+                          ),
+                        ),
+                        errorWidget: (context, s, url) => Center(
+                          child: Shimmer.fromColors(
+                            baseColor: Colors.black,
+                            highlightColor: Colors.grey,
+                            child: Container(
+                              margin: const EdgeInsets.only(bottom: 20),
+                              height: 200,
+                            ),
+                          ),
+                        ),
+                      )),
           ),
           //bookmark sign
 
