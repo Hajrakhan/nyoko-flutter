@@ -20,13 +20,13 @@ class PackagesController extends GetxController {
   //edit package
   DashboardController dashboardController = Get.find();
 
-  final titleController = TextEditingController();
-  final priceController = TextEditingController();
-  final durationController = TextEditingController();
+  Rx<TextEditingController> titleController = TextEditingController().obs;
+  Rx<TextEditingController> priceController = TextEditingController().obs;
+  Rx<TextEditingController> durationController = TextEditingController().obs;
 
-  final photoController = TextEditingController();
-  final descriptionController = TextEditingController();
-  final locationController = TextEditingController();
+  Rx<TextEditingController> photoController = TextEditingController().obs;
+  Rx<TextEditingController> descriptionController = TextEditingController().obs;
+  Rx<TextEditingController> locationController = TextEditingController().obs;
 
   RxBool locationLoading = false.obs;
 
@@ -87,20 +87,27 @@ class PackagesController extends GetxController {
     predictions.value = const FindAutocompletePredictionsResponse([]);
     predictions.refresh();
 
-    titleController.text = "";
+    titleController.value.text = "";
     selectedCategory = null;
-    priceController.text = "";
+    priceController.value.text = "";
     selectedImagePath.value = "";
-    durationController.text = "";
-    photoController.text = "";
-    descriptionController.text = "";
+    durationController.value.text = "";
+    photoController.value.text = "";
+    descriptionController.value.text = "";
     error.value = "";
     isError.value = false;
     locationIds = [];
     locations.value = [];
   }
 
+  resetErrors() {
+    error.value = "";
+    isError.value = false;
+  }
+
   initializeEditPackage(index) async {
+    isLoading.value = true;
+
     var localprice = packages[index].bookingItem?.price = double.parse(
             packages[index]
                 .bookingItem!
@@ -108,15 +115,14 @@ class PackagesController extends GetxController {
                 .toString()
                 .replaceAll(RegExp('[^0-9.]'), ''))
         .toString();
-    isLoading.value = true;
 
-    titleController.text =
+    titleController.value.text =
         '${packages[index].bookingItem?.name}'.capitalize ?? '';
-    priceController.text = localprice ?? '';
-    durationController.text =
+    priceController.value.text = localprice ?? '';
+    durationController.value.text =
         packages[index].bookingItem?.time.toString() ?? '';
-    photoController.text = packages[index].bookingItem?.photos ?? '';
-    descriptionController.text =
+    photoController.value.text = packages[index].bookingItem?.photos ?? '';
+    descriptionController.value.text =
         '${packages[index].bookingItem?.description}'.capitalize ?? '';
     selectedImagePath.value = packages[index].bookingItem?.coverImage ?? "";
     await getAllCatagories();
@@ -128,11 +134,11 @@ class PackagesController extends GetxController {
     bookingItemToBeUpdated = UpdateBookingItem(
       id: packages[index].bookingItem!.id ?? 0,
       catagoryId: packages[index].bookingItem!.catagoryId ?? 0,
-      name: titleController.text,
-      price: priceController.text,
-      time: int.parse(durationController.text),
-      photos: photoController.text,
-      description: descriptionController.text,
+      name: titleController.value.text,
+      price: priceController.value.text,
+      time: int.parse(durationController.value.text),
+      photos: photoController.value.text,
+      description: descriptionController.value.text,
       coverImage: selectedImagePath.value,
     );
   }
@@ -147,18 +153,18 @@ class PackagesController extends GetxController {
       EasyLoading.show(
         status: 'Updating Package...',
       );
-      durationController.text.isEmpty
-          ? durationController.text = '60'
-          : durationController.text;
+      durationController.value.text.isEmpty
+          ? durationController.value.text = '60'
+          : durationController.value.text;
       bookingItemToBeUpdated = UpdateBookingItem(
         id: packages[index].bookingItem!.id ?? 0,
-        name: titleController.text,
-        description: descriptionController.text,
-        time: int.parse(durationController.text),
+        name: titleController.value.text,
+        description: descriptionController.value.text,
+        time: int.parse(durationController.value.text),
         catagoryId: selectedCategory!.value.id,
-        price: priceController.text,
+        price: priceController.value.text,
         coverImage: selectedImagePath.value,
-        photos: photoController.text,
+        photos: photoController.value.text,
       );
       Map bookingItem;
       bookingItem = bookingItemToBeUpdated.toMap();
@@ -232,7 +238,7 @@ class PackagesController extends GetxController {
   onLocationSelected(context, index) {
     EasyLoading.show(status: 'Adding location');
 
-    locationController.text = '';
+    locationController.value.text = '';
     LocationsModel location = LocationsModel(
       name: predictions.value.predictions[index].primaryText,
       googlePlaceId: predictions.value.predictions[index].placeId,
@@ -282,18 +288,18 @@ class PackagesController extends GetxController {
         EasyLoading.showError('Please select a cover image');
         return;
       }
-      durationController.text.isEmpty
-          ? durationController.text = '60'
-          : durationController.text;
+      durationController.value.text.isEmpty
+          ? durationController.value.text = '60'
+          : durationController.value.text;
       CreateBookingItem bookingItem = CreateBookingItem(
-        name: titleController.text,
-        description: descriptionController.text,
+        name: titleController.value.text,
+        description: descriptionController.value.text,
         locations: locationIds,
-        time: int.parse(durationController.text),
+        time: int.parse(durationController.value.text),
         catagoryId: selectedCategory!.value.id,
         coverImage: selectedImagePath.value,
-        price: priceController.text,
-        photos: photoController.text,
+        price: priceController.value.text,
+        photos: photoController.value.text,
       );
       EasyLoading.show(status: 'Creating package');
       Bookings().createnewBookingItem(bookingItem).then((value) {
