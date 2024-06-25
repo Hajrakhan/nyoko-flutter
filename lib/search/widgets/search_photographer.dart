@@ -8,11 +8,11 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
-import 'package:nyoko/search/controller/explore_controller.dart';
+import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget searchPhotographer(context) {
-  ExploreController exploreController = Get.put(ExploreController());
+  HomeController exploreController = Get.put(HomeController());
 
   return TypeAheadField(
       suggestionsCallback: (pattern) async {

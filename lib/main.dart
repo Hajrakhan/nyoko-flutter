@@ -106,7 +106,6 @@ Future<void> main() async {
   );
   await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
 
-
   Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
 
   Workmanager().registerPeriodicTask(
@@ -336,15 +335,18 @@ class _MyAppState extends State<MyApp> {
                     if (__.extra != null) {
                       Map map = __.extra as Map;
                       return PhotographerProfile(
+                        fromChat: false,
                         id: id,
                       );
                     } else {
                       return PhotographerProfile(
+                        fromChat: false,
                         id: id,
                       );
                     }
                   } else {
                     return PhotographerProfile(
+                        fromChat: false,
                         id: ModalRoute.of(context)!.settings.arguments as int);
                   }
                 }),

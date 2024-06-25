@@ -14,7 +14,6 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -28,7 +27,6 @@ import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/widgets/shimmer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
-import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -38,10 +36,12 @@ import '../../../Utils/consts/color_consts.dart';
 
 class PhotographerProfile extends StatelessWidget {
   final int id;
+  bool? fromChat;
   final TextEditingController _detailsController = TextEditingController();
 
   PhotographerProfile({
     Key? key,
+    required this.fromChat,
     required this.id,
   }) : super(key: key);
 
@@ -1082,9 +1082,12 @@ class PhotographerProfile extends StatelessWidget {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
-                          bottombarController.onUpdated(0);
+                          if (fromChat! == true) {
+                            Navigator.of(context).pop();
+                          }
                           chatControllerGetx.pagingController.value.refresh();
                           homeController.pagingController.value.refresh();
+                          bottombarController.onUpdated(0);
 
                           // PersistentNavBarNavigator.pushNewScreen(context,
                           //     screen: HomeScreen());

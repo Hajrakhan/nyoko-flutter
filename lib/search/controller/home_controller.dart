@@ -4,6 +4,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookmark.dart';
+import 'package:nyoko/models/user.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -64,6 +65,7 @@ class HomeController extends GetxController {
   openPhotographerProfile(context, id, searched) {
     PersistentNavBarNavigator.pushNewScreen(context,
         screen: PhotographerProfile(
+          fromChat: false,
           id: id,
         ));
   }
@@ -72,5 +74,20 @@ class HomeController extends GetxController {
     isLoading.value = true;
     bookmarkedUsers.value = await UserData().getBookmarkUser();
     isLoading.value = false;
+  }
+
+  onSugestionSelected(UserModel suggestion, context) {
+    PersistentNavBarNavigator.pushNewScreen(context,
+        screen: PhotographerProfile(
+          id: suggestion.id!,
+          fromChat: false,
+        ));
+  }
+
+  //get searched photographers bu username retern usermodel list
+  Future<List<UserModel>> getPhotographerByUsername(String search) async {
+    List<UserModel> searched =
+        await SearchData().searchPhotographerUsername(search);
+    return searched;
   }
 }

@@ -96,7 +96,10 @@ class _MessagingScreenState extends State<MessagingScreen> {
                   onTap: () {
                     PersistentNavBarNavigator.pushNewScreen(context,
                         withNavBar: true,
-                        screen: PhotographerProfile(id: widget.id!));
+                        screen: PhotographerProfile(
+                          id: widget.id!,
+                          fromChat: true,
+                        ));
                   },
                   child: Row(
                     children: [
