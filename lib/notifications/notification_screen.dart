@@ -7,16 +7,16 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/notifications/tabs/annoucements_tab.dart';
 import 'package:nyoko/notifications/tabs/notification_tab.dart';
 import 'package:nyoko/notifications/tabs/chat_tab.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class NotificationsScreenPhotographer extends StatelessWidget {
   NotificationController notificationController = Get.find();
-
+  ChatControllerGetx chatControllerGetx = Get.find();
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
@@ -73,8 +73,8 @@ class NotificationsScreenPhotographer extends StatelessWidget {
   getChatTab(double tabWidth, context) => SizedBox(
       width: tabWidth,
       child: Obx(() {
-        int num = notificationController.chats.isNotEmpty
-            ? notificationController.chats
+        int num = chatControllerGetx.chats.isNotEmpty
+            ? chatControllerGetx.chats
                 .map((e) => e.message?.seen == false &&
                         e.message?.userId!.id != e.chat?.photographerId!.id
                     ? 1
@@ -83,7 +83,7 @@ class NotificationsScreenPhotographer extends StatelessWidget {
             : 0;
         return getTab(
           AppString.notificationTab1,
-          notificationController.chats.isNotEmpty ? num > 0 : false,
+          chatControllerGetx.chats.isNotEmpty ? num > 0 : false,
           num.toString(),
         );
       }));

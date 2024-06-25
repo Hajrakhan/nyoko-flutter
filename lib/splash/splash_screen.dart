@@ -20,11 +20,12 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   DateTime? currentBackPressTime;
+  PhotoshootController photoshootController = Get.put(PhotoshootController());
+
   AuthController controller = Get.put(AuthController());
   NotificationController notificationController =
       Get.put(NotificationController());
   DashboardController dashboardController = Get.put(DashboardController());
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
   Timer? timer;
 
   late BottombarController bottombarController;
@@ -50,7 +51,7 @@ class _SplashScreenState extends State<SplashScreen> {
       notificationController.fetchAllNotifications();
       notificationController.getNotifications();
       photoshootController.getBookingsBe();
-      notificationController.getChats();
+      notificationController.chatControllerGetx.getChats();
 
       if (ProfileController().isVerifiedPhotographer) {
         dashboardController.getDashboardData();

@@ -44,7 +44,7 @@ class RequestCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    PhotoshootController photoshootController = Get.put(PhotoshootController());
+    PhotoshootController photoshootController = Get.find();
     return badges.Badge(
       badgeStyle: const badges.BadgeStyle(
         padding: EdgeInsets.all(5),

@@ -24,7 +24,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
   DateTime _rangeStart = DateTime.now();
   DateTime _rangeEnd = DateTime.now();
   final CalendarFormat _calendarFormat = CalendarFormat.month;
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
+  PhotoshootController photoshootController = Get.find();
 
   @override
   void initState() {

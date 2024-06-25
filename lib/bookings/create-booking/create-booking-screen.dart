@@ -11,12 +11,11 @@ import 'package:nyoko/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/packages/packages-controller.dart';
 
 class CreateBookingScreen extends StatelessWidget {
   CreateBookingScreen({super.key, required this.profile});
   final PhotographerFullProfile profile;
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
+  PhotoshootController photoshootController = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -520,16 +519,19 @@ class CreateBookingScreen extends StatelessWidget {
                                       }
                                     }
 
-                                    //       // Add each hour between startDateTime and endDateTime to busyHoursList
+                                    // Add each hour between startDateTime and endDateTime to busyHoursList
                                     DateTime currentHour = currentStartDateTime;
                                     while (currentHour
-                                        .isBefore(currentEndDateTime)) {
+                                            .isBefore(currentEndDateTime) ||
+                                        currentHour.isAtSameMomentAs(
+                                            currentEndDateTime)) {
                                       busyHoursList.add(currentHour);
                                       currentHour = currentHour
                                           .add(const Duration(hours: 1));
                                     }
                                   }
-                                  // //for in between hours and only chose the current day selected
+
+                                  // For in between hours and only chose the current day selected
                                   busyHoursList = busyHoursList
                                       .where((element) =>
                                           element.day ==
@@ -553,7 +555,6 @@ class CreateBookingScreen extends StatelessWidget {
                                     onDateRangeSelected: photoshootController
                                         .onDateRangeSelected,
                                   );
-                                  //make the startDateTime and endDateTime to be the same day and on 12:00 am
                                 },
                               );
                             },

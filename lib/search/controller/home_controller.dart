@@ -57,7 +57,6 @@ class HomeController extends GetxController {
   void onInit() {
     pagingController.value.addPageRequestListener((pageKey) {
       getPhotographerForHomeScreen(pageKey, 'Doha, Qatar');
-      print('hii');
     });
     super.onInit();
   }

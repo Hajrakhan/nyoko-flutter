@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/dashboard/dashboard.dart';
 import 'package:nyoko/notifications/chats_screen.dart';
@@ -26,6 +27,7 @@ class BottombarController extends GetxController {
   PhotoshootController photoshootController = Get.find();
   NotificationController notificationController =
       Get.put(NotificationController());
+  ChatControllerGetx chatController = Get.find();
 
   onUpdated(int index) {
     instance.logEvent(name: 'TabChnage', parameters: {
@@ -38,11 +40,9 @@ class BottombarController extends GetxController {
     } else if (index == 1 ||
         (ProfileController().isVerifiedPhotographer && index == 2)) {
       photoshootController.getBookingsBe();
-    } else if (index == 3) {
-      // notificationController.pagingController.value.itemList = [];
-      // notificationController.pagingController.value.refresh();
-
-      // notificationController.pagingController.value.refresh();
+    } else if (index == 2 ||
+        (ProfileController().isVerifiedPhotographer && index == 3)) {
+      chatController.pagingController.value.refresh();
     }
 
     controller.index = index;

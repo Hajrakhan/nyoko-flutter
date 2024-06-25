@@ -129,11 +129,13 @@ class BlockedUsersScreen extends StatelessWidget {
                                             MediaQuery.of(context).size.width *
                                                 0.3,
                                         child: TextButton(
-                                          onPressed: () => accountController
-                                              .unBlockAccount(accountController
-                                                  .blockedUsers[i]
-                                                  .blockedUser!
-                                                  .id!),
+                                          onPressed: () =>
+                                              accountController.unBlockAccount(
+                                                  accountController
+                                                      .blockedUsers[i]
+                                                      .blockedUser!
+                                                      .id!,
+                                                  context),
                                           style: ButtonStyle(
                                             backgroundColor:
                                                 MaterialStateProperty.all(

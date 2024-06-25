@@ -12,10 +12,12 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer_controller.dart';
@@ -484,7 +486,7 @@ class PhotographerProfile extends StatelessWidget {
                       FirebaseAnalytics.instance.logEvent(
                           name: 'RequestBooking',
                           parameters: {'photographerId': snapshot.id});
-                      Get.delete<PhotoshootController>();
+                      // Get.delete<PhotoshootController>();
                       PersistentNavBarNavigator.pushNewScreen(context,
                           screen: CreateBookingScreen(profile: snapshot));
                     },
@@ -1074,13 +1076,18 @@ class PhotographerProfile extends StatelessWidget {
                     onPressed: () async {
                       await UserData().blockUser(snapshot.id!).then((value) {
                         if (value == 201) {
-                          // Navigator.of(context).pop();
-                          // Navigator.of(context).pop();
-                          // GoRouter.of(context).replace('/bottombarnew/0');
                           HomeController homeController = Get.find();
+                          ChatControllerGetx chatControllerGetx = Get.find();
+                          BottombarController bottombarController = Get.find();
+                          Navigator.of(context).pop();
+                          Navigator.of(context).pop();
+                          Navigator.of(context).pop();
+                          bottombarController.onUpdated(0);
+                          chatControllerGetx.pagingController.value.refresh();
                           homeController.pagingController.value.refresh();
-                          PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: HomeScreen());
+
+                          // PersistentNavBarNavigator.pushNewScreen(context,
+                          //     screen: HomeScreen());
                           showSnackBar(
                               "The user has been blocked.", true, context);
                         } else {
@@ -1122,7 +1129,9 @@ class PhotographerProfile extends StatelessWidget {
                 InkWell(
                   onTap: () async {
                     await UserData().blockUser(snapshot.id!).then((value) {
+                      ChatControllerGetx chatControllerGetx = Get.find();
                       if (value == 201) {
+                        chatControllerGetx.pagingController.refresh();
                         Navigator.of(context).pop();
                         _showReportBottomSheet(snapshot, context);
                       } else {
