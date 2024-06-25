@@ -94,16 +94,12 @@ class UploadManagerScreen extends StatelessWidget {
                                   PersistentNavBarNavigator.pushNewScreen(
                                       context,
                                       screen: ViewPictureScreen(
-                                        url: photovaultController.files[index],
-                                        fromFile: false,
+                                        url: filerManagerController
+                                            .allFiles[index - 1]['url'],
+                                        fromFile: filerManagerController
+                                            .allFiles
+                                            .value[index - 1]["isFile"],
                                       ));
-                                  // GoRouter.of(context).push(
-                                  //     '/${'/${AppRoutes.viewPictureScreen}'}',
-                                  //     extra: {
-                                  //       "url": filerManagerController
-                                  //           .allFiles[index - 1]["url"]!,
-                                  //       "fromFile": false,
-                                  //     });
                                 },
                                 child: filerManagerController
                                             .allFiles[index - 1]["isFile"] ==
