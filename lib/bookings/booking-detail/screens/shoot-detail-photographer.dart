@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/photovault/upload.dart';
+import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 Widget uploadPhotosButton(bookingStatus, bookingId, context) {
+  final formKey = GlobalKey<FormState>();
   PhotovaultController photovaultController = Get.find();
-  TextEditingController link = TextEditingController();
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,8 +33,8 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
           Expanded(
             child: GestureDetector(
               onTap: () async {
-                final TextEditingController linkController =
-                    TextEditingController();
+                photovaultController.link.value.text = "";
+
                 showModalBottomSheet(
                     // enableDrag: true,
                     // isDismissible: true,
@@ -58,114 +61,143 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
                             left: 20,
                             right: 20),
                         width: MediaQuery.of(context).size.width,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            Center(
-                              child: Container(
-                                alignment: Alignment.center,
-                                padding: EdgeInsets.only(top: 7),
-                                width: 40,
-                                child: const Divider(
-                                    thickness: 5, color: ColorConsts.other),
-                              ),
-                            ),
-                            Container(
-                                padding:
-                                    const EdgeInsets.only(top: 20, bottom: 5),
-                                child: const Text(
-                                  'Attach a link',
-                                  style: TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.bold,
-                                      fontFamily: kFontFamily),
-                                )),
-                            const Text(
-                              "Attach a link to photos here",
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: ColorConsts.kBodyTextColor,
-                                fontFamily: kFontFamily,
-                              ),
-                            ),
-                            const SizedBox(
-                              height: 15,
-                            ),
-                            SettingsReusedWidgets.inputFeildCommon(
-                                hintText: 'Add a link here',
-                                controller: link,
-                                inputType: TextInputType.text,
-                                obscureText: false,
-                                maxLines: 1,
-                                validator: Validators.detailValidation,
-                                borderColor: ColorConsts.darkGrey),
-                            const SizedBox(
-                              height: 20,
-                            ),
-                            Row(
-                              children: [
-                                ElevatedButton(
-                                  onPressed: () {
-                                    Navigator.of(context).pop();
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 10,
-                                      horizontal: 52,
-                                    ),
-                                    backgroundColor: Colors.transparent,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(
-                                          AlignmentConstants.borderRadius),
-                                      side: const BorderSide(
-                                          color: ColorConsts.kBodyTextColor),
-                                    ),
+                        child: Form(
+                            key: formKey,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                Center(
+                                  child: Container(
+                                    alignment: Alignment.center,
+                                    padding: EdgeInsets.only(top: 7),
+                                    width: 40,
+                                    child: const Divider(
+                                        thickness: 5, color: ColorConsts.other),
                                   ),
-                                  child: Text("Cancel",
-                                      style: AppStyles.bodySemiBold(
-                                          color: ColorConsts.kBodyTextColor)),
+                                ),
+                                Container(
+                                    padding: const EdgeInsets.only(
+                                        top: 20, bottom: 5),
+                                    child: const Text(
+                                      'Attach a link',
+                                      style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold,
+                                          fontFamily: kFontFamily),
+                                    )),
+                                const Text(
+                                  "Attach a link to photos here",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: ColorConsts.kBodyTextColor,
+                                    fontFamily: kFontFamily,
+                                  ),
                                 ),
                                 const SizedBox(
-                                  width: 10,
+                                  height: 15,
                                 ),
-                                Expanded(
-                                  child: TextButton(
-                                    onPressed: () async {},
-                                    style: ButtonStyle(
-                                      backgroundColor:
-                                          MaterialStateProperty.all(ColorConsts
-                                              .kHeadingsAndLogosColor),
-                                      shape: MaterialStateProperty.all<
-                                          RoundedRectangleBorder>(
-                                        RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(7),
+                                SettingsReusedWidgets.inputFeildCommon(
+                                    hintText: 'Add a link here',
+                                    controller: photovaultController.link.value,
+                                    inputType: TextInputType.text,
+                                    obscureText: false,
+                                    maxLines: 1,
+                                    validator: Validators.attachALinkValidation,
+                                    borderColor: ColorConsts.darkGrey),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                Row(
+                                  children: [
+                                    ElevatedButton(
+                                      onPressed: () {
+                                        Navigator.of(context).pop();
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 10,
+                                          horizontal: 52,
+                                        ),
+                                        backgroundColor: Colors.transparent,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
+                                          side: const BorderSide(
+                                              color:
+                                                  ColorConsts.kBodyTextColor),
                                         ),
                                       ),
-                                      padding: MaterialStateProperty.all(
-                                        const EdgeInsets.symmetric(
-                                            vertical: 10, horizontal: 25),
+                                      child: Text("Cancel",
+                                          style: AppStyles.bodySemiBold(
+                                              color:
+                                                  ColorConsts.kBodyTextColor)),
+                                    ),
+                                    const SizedBox(
+                                      width: 10,
+                                    ),
+                                    Expanded(
+                                      child: TextButton(
+                                        onPressed: () async {
+                                          if (formKey.currentState!
+                                              .validate()) {
+                                            EasyLoading.show(
+                                                status: 'Adding Link');
+                                            int status = await Bookings()
+                                                .attachALink(
+                                                    bookingId,
+                                                    photovaultController
+                                                        .link.value.text);
+                                            EasyLoading.dismiss();
+                                            if (status == 200) {
+                                              Navigator.pop(context);
+                                              showSnackBar(
+                                                  "Link successfully attached, now you can deliver the booking",
+                                                  true,
+                                                  context);
+                                            } else {
+                                              showSnackBar(
+                                                  "Failed to attach Link. Try again later!!!",
+                                                  false,
+                                                  context);
+                                            }
+                                          }
+                                        },
+                                        style: ButtonStyle(
+                                          backgroundColor:
+                                              MaterialStateProperty.all(
+                                                  ColorConsts
+                                                      .kHeadingsAndLogosColor),
+                                          shape: MaterialStateProperty.all<
+                                              RoundedRectangleBorder>(
+                                            RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(7),
+                                            ),
+                                          ),
+                                          padding: MaterialStateProperty.all(
+                                            const EdgeInsets.symmetric(
+                                                vertical: 10, horizontal: 25),
+                                          ),
+                                        ),
+                                        child: const Text(
+                                          'Submit',
+                                          style: TextStyle(
+                                            color: Colors.black,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 16,
+                                          ),
+                                        ),
                                       ),
                                     ),
-                                    child: const Text(
-                                      'Submit',
-                                      style: TextStyle(
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16,
-                                      ),
-                                    ),
-                                  ),
+                                  ],
+                                ),
+                                const SizedBox(
+                                  height: 40,
                                 ),
                               ],
-                            ),
-                            const SizedBox(
-                              height: 40,
-                            ),
-                          ],
-                        ),
+                            )),
                       );
                     });
               },

@@ -137,97 +137,91 @@ class _MessagingScreenState extends State<MessagingScreen> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Expanded(
-                      child:
-                          // Consumer<ChatProvider>(
-                          //   builder: (context, ChatProvider chat, child) {
-                          chatController.chatIsLoading.value == true
-                              ?
-                              //shimmer effect on whole screen in form of a listview
-                              ListView.builder(
-                                  itemCount: 10,
-                                  itemBuilder: (context, index) {
-                                    return Shimmer.fromColors(
-                                      baseColor: Colors.grey[300]!,
-                                      highlightColor: Colors.grey[100]!,
-                                      child: Container(
-                                        margin:
-                                            const EdgeInsets.only(bottom: 10),
-                                        child: Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Container(
-                                              width: 40,
-                                              height: 40,
-                                              decoration: BoxDecoration(
-                                                color: Colors.white,
-                                                borderRadius:
-                                                    BorderRadius.circular(40),
-                                              ),
-                                            ),
-                                            const SizedBox(
-                                              width: 8,
-                                            ),
-                                            Expanded(
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Container(
-                                                    width: double.infinity,
-                                                    height: 8,
-                                                    color: Colors.white,
-                                                  ),
-                                                  const SizedBox(
-                                                    height: 8,
-                                                  ),
-                                                  Container(
-                                                    width: double.infinity,
-                                                    height: 8,
-                                                    color: Colors.white,
-                                                  ),
-                                                  const SizedBox(
-                                                    height: 8,
-                                                  ),
-                                                  Container(
-                                                    width: 40,
-                                                    height: 8,
-                                                    color: Colors.white,
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ],
+                      child: chatController.chatIsLoading.value == true
+                          ? ListView.builder(
+                              itemCount: 10,
+                              itemBuilder: (context, index) {
+                                return Shimmer.fromColors(
+                                  baseColor: Colors.grey[300]!,
+                                  highlightColor: Colors.grey[100]!,
+                                  child: Container(
+                                    margin: const EdgeInsets.only(bottom: 10),
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Container(
+                                          width: 40,
+                                          height: 40,
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius:
+                                                BorderRadius.circular(40),
+                                          ),
                                         ),
-                                      ),
-                                    );
-                                  },
-                                )
-                              : ListView.builder(
-                                  controller: _scrollController,
-                                  itemCount: chatController.messages.length,
-                                  reverse: true,
-                                  itemBuilder: (context, index) {
-                                    return MessageTile(
-                                        isRead: chatController
-                                                .messages[index].seen ??
+                                        const SizedBox(
+                                          width: 8,
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Container(
+                                                width: double.infinity,
+                                                height: 8,
+                                                color: Colors.white,
+                                              ),
+                                              const SizedBox(
+                                                height: 8,
+                                              ),
+                                              Container(
+                                                width: double.infinity,
+                                                height: 8,
+                                                color: Colors.white,
+                                              ),
+                                              const SizedBox(
+                                                height: 8,
+                                              ),
+                                              Container(
+                                                width: 40,
+                                                height: 8,
+                                                color: Colors.white,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            )
+                          : ListView.builder(
+                              controller: _scrollController,
+                              itemCount: chatController.messages.length,
+                              reverse: true,
+                              itemBuilder: (context, index) {
+                                return MessageTile(
+                                    isRead:
+                                        chatController.messages[index].seen ??
                                             false,
-                                        time: timeAgo(chatController
-                                            .messages[index].created),
-                                        profileImageUrl:
-                                            '${chatController.messages[index].userId!.profilePhoto}',
-                                        message: chatController
-                                                .messages[index].message ??
-                                            '',
-                                        isMe: Provider.of<ProfileP>(context,
-                                                listen: false)
-                                            .isMe(null,
-                                                username: chatController
-                                                    .messages[index]
-                                                    .userId
-                                                    ?.username));
-                                  },
-                                )),
+                                    time: timeAgo(
+                                        chatController.messages[index].created),
+                                    profileImageUrl:
+                                        '${chatController.messages[index].userId!.profilePhoto}',
+                                    message: chatController
+                                            .messages[index].message ??
+                                        '',
+                                    isMe: Provider.of<ProfileP>(context,
+                                            listen: false)
+                                        .isMe(null,
+                                            username: chatController
+                                                .messages[index]
+                                                .userId
+                                                ?.username));
+                              },
+                            )),
                   Container(
                     decoration: const BoxDecoration(
                       color: ColorConsts.kInputFieldColor,

@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -112,7 +113,12 @@ class _PortfolioElementState extends State<PortfolioElement> {
                                     int.parse(widget.id),
                                   )
                                   .then((value) => {
+                                        showSnackBar(
+                                            "Photo deleted!", true, context),
                                         setState(() {
+                                          portfolioController.isError.value =
+                                              false;
+                                          portfolioController.error.value = "";
                                           is_loading = false;
                                           is_selected = false;
                                         }),

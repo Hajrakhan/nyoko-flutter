@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'dart:io';
 import 'dart:async';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -21,9 +22,10 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:workmanager/workmanager.dart';
 
 class PhotovaultController extends GetxController {
+  Rx<TextEditingController> link = TextEditingController().obs;
+
   List<DeliverableModel> deliverables = [];
   List<String> files = [];
-  RxString link = "".obs;
   List<DropboxFileModel> dropboxFile = [];
   DeliverableModel? folderName;
 

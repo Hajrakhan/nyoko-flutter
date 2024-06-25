@@ -147,6 +147,16 @@ class Validators {
     return null;
   }
 
+  static String? attachALinkValidation(value) {
+    if (value.isEmpty) {
+      return 'Please attach a link to photos';
+    } else if (!Uri.parse(value).isAbsolute) {
+      return 'Please attach a valid link';
+    }
+
+    return null;
+  }
+
   static String? messageValidation(value) {
     if (value == null || value.trim().isEmpty) {
       return 'Please add a message';

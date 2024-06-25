@@ -284,6 +284,17 @@ class Bookings {
     }
   }
 
+  Future<int> attachALink(int bookingId, String link) async {
+    try {
+      final response = await ApiWrapper.post('/files/external-link/',
+          body: {'booking_id': bookingId, 'link': link}, isauthenticated: true);
+      debugPrint(utf8.decode(response.bodyBytes));
+      return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   ///booking/availability/2/2023-03-14
   ///get availability of a photographer
   ///booking/availability/{photographer_id}/{date}

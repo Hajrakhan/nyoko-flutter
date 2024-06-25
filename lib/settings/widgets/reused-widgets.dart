@@ -84,15 +84,29 @@ class SettingsReusedWidgets {
             color: borderColor ?? ColorConsts.kCardsColor,
           ),
         ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderSide: BorderSide(
+            color: borderColor ?? ColorConsts.kCardsColor,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderSide: BorderSide(
+            color: Colors.red,
+          ),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderSide: BorderSide(
+            color: Colors.red,
+          ),
+        ),
         contentPadding: EdgeInsets.symmetric(
             horizontal: 0, vertical: errorText == null ? 16 : 14),
         prefix: const Padding(padding: EdgeInsets.only(left: 20.0)),
         isDense: true,
-        // contentPadding: const EdgeInsets.only(left: 20, top: 15, bottom: 15),
-
-        //background color of the text field
         fillColor: ColorConsts.kCardsColor,
-        //max length of the text field
         counterStyle: const TextStyle(
           color: ColorConsts.kBodyTextColor,
           fontFamily: kFontFamily,
@@ -100,21 +114,8 @@ class SettingsReusedWidgets {
           fontSize: 15,
         ),
         filled: true,
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-          borderSide: BorderSide(
-            color: borderColor ?? ColorConsts.kCardsColor,
-          ),
-        ),
-
         hintText: hintText,
         errorText: errorText,
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-          borderSide: BorderSide(
-            color: borderColor ?? Colors.red,
-          ),
-        ),
         hintStyle: AppStyles.mediumBoldBody(),
       ),
     );
