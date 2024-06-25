@@ -115,11 +115,16 @@ class BlockedUsersScreen extends StatelessWidget {
                                                 .blockedUser!.username!,
                                             style: AppStyles.smallBodySemiBold(
                                                 ColorConsts.kTextColor)),
-                                        Text(
-                                            "${accountController.blockedUsers[i].blockedUser!.firstName!} ${accountController.blockedUsers[i].blockedUser!.lastName!}",
-                                            style: AppStyles.smallBody(
-                                              ColorConsts.kBodyTextColor,
-                                            )),
+                                        Container(
+                                          width: 130,
+                                          child: Text(
+                                              'kahjesta not recieving emails',
+                                              overflow: TextOverflow.ellipsis,
+                                              // "${accountController.blockedUsers[i].blockedUser!.firstName!} ${accountController.blockedUsers[i].blockedUser!.lastName!}",
+                                              style: AppStyles.smallBody(
+                                                ColorConsts.kBodyTextColor,
+                                              )),
+                                        )
                                       ],
                                     ),
                                     Expanded(
