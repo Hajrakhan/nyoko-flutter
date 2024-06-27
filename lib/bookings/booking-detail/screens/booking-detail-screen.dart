@@ -295,7 +295,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   onTap: () => Platform.isIOS
-                      ? photovaultController.downloadImagesIOS(bookingid, null)
+                      ? photovaultController.downloadImagesIOS(bookingid)
                       : photovaultController.downloadImages(bookingid),
                   child: Container(
                     padding: const EdgeInsets.all(10),

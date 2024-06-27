@@ -18,7 +18,7 @@ import 'package:nyoko/settings/profile/widgets/profilepic.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class EditProfile extends StatelessWidget {
-  const EditProfile({
+  EditProfile({
     super.key,
   });
 
@@ -50,16 +50,7 @@ class EditProfile extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Profile Photo*',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1,
-                        ),
-                      ),
+                      textfieldHeading('Profile Photo', true),
                       TextButton(
                         onPressed: () =>
                             profileController.uploadProfileImage(context),
@@ -67,7 +58,7 @@ class EditProfile extends StatelessWidget {
                           'Edit Photo',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 16,
+                            fontSize: 14,
                           ),
                         ),
                       ),
@@ -85,16 +76,7 @@ class EditProfile extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Cover Photo*',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1,
-                        ),
-                      ),
+                      textfieldHeading('Cover Photo', true),
                       TextButton(
                         onPressed: () =>
                             profileController.uploadCoverPhoto(context),
@@ -102,7 +84,7 @@ class EditProfile extends StatelessWidget {
                           'Edit Photo',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 16,
+                            fontSize: 14,
                           ),
                         ),
                       ),
@@ -122,48 +104,117 @@ class EditProfile extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          inputFeild(
-                              hintText: TextFieldHint.firstName,
+                          inputField(
+                              title: "First Name",
+                              hintText: "Enter your first name",
+                              showCounter: true,
                               controller: profileController.firstName,
                               inputType: TextInputType.name,
                               maxLength: 30,
                               obscureText: false,
-                              validator: Validators.validateFirstName),
+                              validator: Validators.validateFirstName,
+                              required: true),
 
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          inputFeild(
-                              hintText: TextFieldHint.lastname,
+                          inputField(
+                              title: "Last Name",
+                              hintText: "Enter your last name",
                               controller: profileController.lastName,
                               maxLength: 30,
                               inputType: TextInputType.name,
                               obscureText: false,
-                              validator: Validators.validateLastName),
-                          const SizedBox(
-                            height: 10,
+                              validator: Validators.validateLastName,
+                              required: true),
+
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                "Gender",
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: kFontFamily,
+                                  color: ColorConsts.kBodyTextColor,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              DropdownButtonFormField(
+                                isExpanded: true,
+                                dropdownColor: ColorConsts.kCardsColor,
+                                value: profileController.gender.value == ""
+                                    ? null
+                                    : profileController.gender.value,
+                                menuMaxHeight: 300,
+                                alignment: Alignment.centerLeft,
+                                decoration: InputDecoration(
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
+                                    borderSide: const BorderSide(
+                                      color: ColorConsts.kInputFieldColor,
+                                    ),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: const BorderSide(
+                                        color: ColorConsts.kCardsColor,
+                                        width: 2),
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
+                                  ),
+                                  contentPadding: const EdgeInsets.symmetric(
+                                      vertical: 10, horizontal: 20),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
+                                  ),
+                                  filled: true,
+                                  fillColor: ColorConsts.kCardsColor,
+                                ),
+                                borderRadius: BorderRadius.circular(6),
+                                iconSize: 30,
+                                iconEnabledColor: ColorConsts.kBodyTextColor,
+                                hint: const Text(
+                                  'Select Gender',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                items: profileController.genderOptions
+                                    .map((e) => DropdownMenuItem(
+                                          value: e,
+                                          child: Text(
+                                            e,
+                                            style: const TextStyle(
+                                              fontSize: 15,
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ))
+                                    .toList(),
+                                onChanged: (value) {
+                                  profileController.gender.value = (value!);
+                                },
+                              ),
+                            ],
                           ),
-                          //gender
-                          inputFeild(
-                              hintText: 'Gender',
-                              controller: profileController.gender,
-                              inputType: TextInputType.text,
-                              obscureText: false,
-                              validator: Validators.genderValidation),
+
                           const SizedBox(
                             height: 20,
                           ),
                           //home town
-                          inputFeild(
-                              hintText: 'Home Address',
+                          inputField(
+                              title: 'Home Address',
+                              hintText: "Enter your home address",
                               controller: profileController.homeAdress,
                               maxLength: 100,
                               inputType: TextInputType.text,
                               obscureText: false,
-                              validator: Validators.addressValidation),
-                          const SizedBox(
-                            height: 10,
-                          ),
+                              validator: Validators.addressValidation,
+                              required: true),
+
                           //dob
                           GestureDetector(
                             // Inside the GestureDetector for Date of Birth
@@ -176,61 +227,52 @@ class EditProfile extends StatelessWidget {
                               );
                               if (picked != null) {
                                 profileController.dobController.value.text =
-                                    '${picked.day} ${monthName(picked.month)} ${picked.year}';
+                                    '${monthName(picked.month)} ${picked.day}, ${picked.year}';
                                 profileController.selectedDate = picked;
-
-                                // Update the other controllers here with values from snapshot.data
-                                // firstName.text = snapshot.data!.firstName;
-                                // lastName.text = snapshot.data!.lastName;
-                                // gender.text = snapshot.data!.gender;
-                                // homeAdress.text =
-                                //     snapshot.data!.homeLocation;
-                                // phoneController.text = snapshot.data!.phone;
-                                // languageController.text =
-                                //     snapshot.data!.languages;
-                                // bioController.text = snapshot.data!.about;
-                                // cameraController.text =
-                                //     snapshot.data!.camera;
                               }
                             },
 
-                            child: inputFeild(
-                              hintText: 'Date of Birth',
-                              controller: profileController.dobController.value,
-                              inputType: TextInputType.datetime,
-                              obscureText: false,
-                              validator: Validators.dobValidation,
-                              enabled: false,
-                            ),
+                            child: inputField(
+                                title: "Date of Birth",
+                                hintText: 'Enter your Date of Birth',
+                                controller:
+                                    profileController.dobController.value,
+                                inputType: TextInputType.datetime,
+                                obscureText: false,
+                                validator: Validators.dobValidation,
+                                enabled: false,
+                                required: false),
                           ),
 
                           const SizedBox(
                             height: 20,
                           ),
                           //phone
-                          inputFeild(
-                              hintText: 'Phone',
+                          inputField(
+                              title: "Phone Number",
+                              hintText: 'Enter your Phone number',
                               maxLength: 15,
                               controller: profileController.phoneController,
                               inputType: TextInputType.phone,
                               obscureText: false,
-                              validator: Validators.phoneValidation),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          //language
-                          inputFeild(
-                              hintText: 'Languages',
+                              validator: Validators.phoneValidation,
+                              required: false),
+
+                          inputField(
+                              title: "Languages",
+                              hintText: 'Enter your Preferred langugaes',
                               controller: profileController.languageController,
                               inputType: TextInputType.text,
                               obscureText: false,
-                              validator: Validators.languageValidation),
+                              validator: Validators.languageValidation,
+                              required: false),
                           const SizedBox(
-                            height: 10,
+                            height: 20,
                           ),
-                          //bio
-                          inputFeild(
-                              hintText: 'About you',
+                          inputField(
+                              title: "About you",
+                              hintText: 'Enter your details here',
+                              showCounter: true,
                               controller: profileController.bioController,
                               context: context,
                               maxLines: 3,
@@ -238,18 +280,28 @@ class EditProfile extends StatelessWidget {
                               maxLength: 500,
                               inputType: TextInputType.text,
                               obscureText: false,
+                              required: true,
                               validator: Validators.bioValidation),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          //camera
-                          inputFeild(
+
+                          inputField(
+                              title: "Camera",
                               hintText: 'Camera',
                               controller: profileController.cameraController,
                               inputType: TextInputType.text,
                               maxLength: 30,
                               obscureText: false,
-                              validator: Validators.cameraValidation),
+                              validator: Validators.cameraValidation,
+                              required: false),
+                          inputField(
+                              title: "Other Equipment",
+                              hintText: 'Name other equipments that you own',
+                              controller:
+                                  profileController.otherEquipmentController,
+                              inputType: TextInputType.text,
+                              maxLength: 30,
+                              obscureText: false,
+                              validator: Validators.cameraValidation,
+                              required: false),
                           const SizedBox(
                             height: 20,
                           ),

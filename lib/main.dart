@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -65,6 +67,7 @@ import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:firebase_core/firebase_core.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:workmanager/workmanager.dart';
@@ -76,8 +79,8 @@ void callbackDispatcher() {
     print(task);
     if (task == fetchBackground) {
       if (inputData != null && inputData.containsKey('bookingId')) {
-        await PhotovaultController()
-            .downloadImagesIOS(inputData['bookingId'], inputData['token']);
+        await PhotovaultController().downloadImagesIOSAndSaveToGallery(
+            inputData['bookingId'], inputData['token']);
       } else {
         print('BookingId not found in inputData');
       }
@@ -448,6 +451,12 @@ class _MyAppState extends State<MyApp> {
         ), onDidReceiveNotificationResponse:
             (NotificationResponse notificationResponse) async {
       if (notificationResponse.payload != null) {
+        if (notificationResponse.payload == 'files') {
+          if (Platform.isIOS) {
+            String _url = "photos-redirect://";
+            launchUrl(Uri.parse(_url));
+          }
+        }
         String url = notificationResponse.payload!
             .replaceFirst('https://api.nyoko.com', "");
         GoRouter.of(navigatorKey.currentContext!).push(url);

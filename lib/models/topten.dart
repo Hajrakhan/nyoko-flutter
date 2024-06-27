@@ -7,23 +7,17 @@ String topTenModelToJson(TopTenModel data) => json.encode(data.toJson());
 
 class TopTenModel {
   int? rank;
-  int? amount;
-  String? currency;
-  String? symbol;
+  int? completedBookings;
   List<Datum>? data;
   TopTenModel({
     this.rank,
-    this.amount,
-    this.currency,
-    this.symbol,
+    this.completedBookings,
     this.data,
   });
 
   factory TopTenModel.fromJson(Map<String, dynamic> json) => TopTenModel(
         rank: json["rank"],
-        amount: json["amount"],
-        currency: json["currency"],
-        symbol: json["symbol"],
+        completedBookings: json["completed_bookings"],
         data: json["data"] == null
             ? []
             : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
@@ -31,9 +25,6 @@ class TopTenModel {
 
   Map<String, dynamic> toJson() => {
         "rank": rank,
-        "amount": amount,
-        "currency": currency,
-        "symbol": symbol,
         "data": data == null
             ? []
             : List<dynamic>.from(data!.map((x) => x.toJson())),
@@ -48,20 +39,17 @@ class Datum {
   String? photographerLastName;
   String? photographerPhone;
   String? photographerEmail;
-  int? photographerCurrency;
-  int? revenue;
+  int? completedBookings;
 
-  Datum({
-    this.photographer,
-    this.photographerId,
-    this.photographerUsername,
-    this.photographerFirstName,
-    this.photographerLastName,
-    this.photographerPhone,
-    this.photographerEmail,
-    this.photographerCurrency,
-    this.revenue,
-  });
+  Datum(
+      {this.photographer,
+      this.photographerId,
+      this.photographerUsername,
+      this.photographerFirstName,
+      this.photographerLastName,
+      this.photographerPhone,
+      this.photographerEmail,
+      this.completedBookings});
 
   factory Datum.fromJson(Map<String, dynamic> json) => Datum(
         photographer: json["photographer"],
@@ -71,8 +59,7 @@ class Datum {
         photographerLastName: json["photographerLastName"] ?? "",
         photographerPhone: json["photographerPhone"],
         photographerEmail: json["photographerEmail"],
-        photographerCurrency: json["photographerCurrency"],
-        revenue: json["revenue"],
+        completedBookings: json["completed_bookings"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -83,7 +70,5 @@ class Datum {
         "photographerLastName": photographerLastName,
         "photographerPhone": photographerPhone,
         "photographerEmail": photographerEmail,
-        "photographerCurrency": photographerCurrency,
-        "revenue": revenue,
       };
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -16,6 +17,7 @@ import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
+import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -36,15 +38,18 @@ class ProfileController extends GetxController {
   //Edit profile
   TextEditingController firstName = TextEditingController();
   TextEditingController lastName = TextEditingController();
-  TextEditingController gender = TextEditingController();
+  RxString gender = "".obs;
   TextEditingController homeAdress = TextEditingController();
   Rx<TextEditingController> dobController = TextEditingController().obs;
   TextEditingController phoneController = TextEditingController();
   TextEditingController languageController = TextEditingController();
   TextEditingController bioController = TextEditingController();
   TextEditingController cameraController = TextEditingController();
+  TextEditingController otherEquipmentController = TextEditingController();
+
   RxString selectedCurrency = "".obs;
   RxString currency = "".obs;
+  final List<String> genderOptions = ['Male', 'Female', 'Prefer not to say'];
 
   @override
   void onInit() {
@@ -82,9 +87,9 @@ class ProfileController extends GetxController {
         .then((value) => {
               photographerProfile.value = value,
             });
-    if (isVerifiedPhotographer == true) {
-      await getPortfolio();
-    }
+    // if (isVerifiedPhotographer == true) {
+    await getPortfolio();
+    // }
     isLoading.value = false;
   }
 
@@ -95,10 +100,13 @@ class ProfileController extends GetxController {
   initializeController() {
     firstName.text = profile.value.firstName!;
     lastName.text = profile.value.lastName!;
-    gender.text = profile.value.gender!;
+    gender.value = genderOptions.contains(profile.value.gender)
+        ? profile.value.gender!
+        : "";
+
     homeAdress.text = profile.value.homeLocation!;
     dobController.value.text =
-        '${profile.value.dateBirth!.day} ${monthName(profile.value.dateBirth!.month!)} ${profile.value.dateBirth!.year}';
+        '${monthName(profile.value.dateBirth!.month!)} ${profile.value.dateBirth!.day}, ${profile.value.dateBirth!.year}';
     selectedDate = profile.value.dateBirth;
     phoneController.text = profile.value.phone!;
     languageController.text = profile.value.languages!;
@@ -109,7 +117,7 @@ class ProfileController extends GetxController {
   reset() {
     firstName.dispose();
     lastName.dispose();
-    gender.dispose();
+    gender.value = "";
     homeAdress.dispose();
     dobController.value.dispose();
     phoneController.dispose();
@@ -126,17 +134,17 @@ class ProfileController extends GetxController {
       FocusScope.of(context).unfocus();
 
       ProfileModel profileModel = ProfileModel(
-        firstName: firstName.text,
-        lastName: lastName.text,
-        gender: gender.text,
-        homeLocation: homeAdress.text,
-        dateBirth: selectedDate ??
-            DateTime.now().subtract(const Duration(days: 18 * 365)),
-        phone: phoneController.text,
-        languages: languageController.text,
-        about: bioController.text,
-        camera: cameraController.text,
-      );
+          firstName: firstName.text,
+          lastName: lastName.text,
+          gender: gender.value,
+          homeLocation: homeAdress.text,
+          dateBirth: selectedDate ??
+              DateTime.now().subtract(const Duration(days: 18 * 365)),
+          phone: phoneController.text,
+          languages: languageController.text,
+          about: bioController.text,
+          camera: cameraController.text,
+          equipment: otherEquipmentController.text);
       if (formKey.currentState!.validate()) {
         EasyLoading.show(status: 'Updating');
 
@@ -236,7 +244,18 @@ class ProfileController extends GetxController {
         if (value != null) {
           EasyLoading.show(status: 'Uploading');
           Profile.updateCoverPhoto(value.path).then((value) async => {
-                if (value == 200) {getProfile(), EasyLoading.dismiss()}
+                if (value == 200)
+                  {
+                    getProfile(),
+                    EasyLoading.dismiss(),
+                    showSnackBar("Cover Photo Updated", true, context)
+                  }
+                else
+                  {
+                    EasyLoading.dismiss(),
+                    showSnackBar("Failed to update cover photo. Try again!!!",
+                        false, context)
+                  }
               });
         }
       });
@@ -250,7 +269,18 @@ class ProfileController extends GetxController {
         if (value != null) {
           EasyLoading.show(status: 'Uploading');
           Profile.updateProfileImage(value.path).then((value) => {
-                if (value == 200) {getProfile(), EasyLoading.dismiss()}
+                if (value == 200)
+                  {
+                    getProfile(),
+                    EasyLoading.dismiss(),
+                    showSnackBar("Profile Photo Updated", true, context)
+                  }
+                else
+                  {
+                    EasyLoading.dismiss(),
+                    showSnackBar("Failed to update profile photo. Try again!!!",
+                        false, context)
+                  }
               });
         }
       });

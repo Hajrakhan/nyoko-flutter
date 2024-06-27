@@ -3,12 +3,10 @@ import 'dart:io';
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:gal/gal.dart';
 import 'package:get/get.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/photovault.dart';
@@ -30,7 +28,7 @@ class PhotovaultController extends GetxController {
   DeliverableModel? folderName;
 
   RxBool isLoading = false.obs;
-  final notificationPush = FlutterLocalNotificationsPlugin();
+  late FlutterLocalNotificationsPlugin notificationPush;
   String downloadImage =
       "https://ucee38c67402d5c0a083fdeba4a7.dl.dropboxusercontent.com/cd/0/inline/CUvOhRo1IvD6-JXXsjsR0nMYEDdo7KSLAnqtnNPZAgOsJLaCTZsyXHaSRfz69T9BGLLovKRwThgDoNGam6xyK_KPKKWnmtuVLTzWB2SZ9jUB5kLmbkG7v2mfnSQj0J0CUmPHwN5vB1iGanePcXDfAH_F/file#";
   FileManagerController filerManagerController =
@@ -161,64 +159,6 @@ class PhotovaultController extends GetxController {
     EasyLoading.dismiss();
   }
 
-  Future<void> downloadImagesIOS(bookingId, token) async {
-    // await dotenv.load(fileName: '.env');
-    // PhotovaultBackend photovaultBackend = PhotovaultBackend();
-    notificationPush.initialize(const InitializationSettings(),
-        onDidReceiveNotificationResponse:
-            (NotificationResponse notificationResponse) async {
-      if (Platform.isIOS) {
-        String _url = "photos-redirect://";
-        launchUrl(Uri.parse(_url));
-      }
-    });
-    // dropboxFile = await photovaultBackend.getPictures(bookingId, token: token);
-    var dio = Dio();
-    // Check for access premission
-
-    notify(
-        text1: 'Downloading started',
-        progress: 1,
-        text2: 'Downloading files',
-        sound: true);
-    // final requestGranted = await Gal.requestAccess(toAlbum: true);
-    for (int i = 0; i < dropboxFile.length; i++) {
-      try {
-        await downloadAndSaveToGallery(dropboxFile[i].file!);
-
-        notify(
-            text1: 'Downloading files',
-            progress: i + 1,
-            text2: 'Downloaded ${i + 1} of ${dropboxFile.length}',
-            sound: i == dropboxFile.length - 1 ? true : false);
-      } catch (e, stackTrace) {
-        print("Error saving image: $e");
-        print(stackTrace);
-      }
-    }
-  }
-
-  downloadOneImage(String dropboxFile) async {
-    await downloadAndSaveToGallery(dropboxFile);
-    notify(
-        text1: 'Downloaded',
-        progress: 100,
-        text2: 'Download Successful',
-        sound: true);
-  }
-
-  Future<void> downloadAndSaveToGallery(String url) async {
-    var response = await Dio()
-        .get(url, options: Options(responseType: ResponseType.bytes));
-
-    try {
-      Uint8List imageData = Uint8List.fromList(response.data);
-      var result = await Gal.putImageBytes(imageData);
-    } catch (e) {
-      print(e);
-    }
-  }
-
   notify({String? text1, String? text2, int? progress, bool? sound}) {
     return notificationPush.show(
         0,
@@ -241,40 +181,52 @@ class PhotovaultController extends GetxController {
             maxProgress: files.length + 1,
           ),
         ),
-        payload: '123');
+        payload: 'files');
   }
 
-  downloadImagesIOS12(bookingid) async {
+  downloadImagesIOS(bookingid) async {
+    // notificationPush.initialize(const InitializationSettings(),
+    //     onDidReceiveNotificationResponse:
+    //         (NotificationResponse notificationResponse) async {
+    //   if (Platform.isIOS) {
+    //     String _url = "photos-redirect://";
+    //     launchUrl(Uri.parse(_url));
+    //   }
+    // });
     var dio = Dio();
     var downloadLink = deliverables
         .where((element) => element.booking.id == bookingid)
         .first
         .downloadLink;
-    Set<int> milestones = {0, 25, 50, 75};
     launchUrl(Uri.parse(downloadLink!));
     var fileName = '${bookingid.toString()}_${DateTime.now().toString()}.zip';
     var dir = await getApplicationDocumentsDirectory();
     var filePath = '${dir.path}/$fileName';
     if (await Permission.storage.request().isGranted) {
+      notify(
+          text1: 'Downloading started',
+          progress: 1,
+          text2: 'Downloading files',
+          sound: true);
+      DateTime time1 = DateTime.now();
       await dio.download(downloadLink, filePath,
           onReceiveProgress: (rec, total) {
         //show local notification
         final int progress = ((rec / total) * 100).toInt();
 
-        if (milestones.contains(progress)) {
-          if (progress == 0) {
-            showNotification(
-              progress: 1,
-              rec: rec,
-              total: total,
-              sound: true,
-            );
-          } else {
-            showNotification(
-                progress: progress, rec: rec, total: total, sound: false);
-          }
-          milestones.remove(progress);
-        } else if (progress == 100) {
+        DateTime time2 = DateTime.now();
+        print(time2.difference(time1).inSeconds);
+        if (time2.difference(time1).inSeconds > 5) {
+          print("notifying");
+          time1 = time2;
+          notify(
+              text1: 'Downloading',
+              text2:
+                  'Downloaded $progress% (${rec! ~/ 1024}KB / ${total! ~/ 1024}KB)',
+              sound: false,
+              progress: progress);
+        }
+        if (progress == 100) {
           successNotification(
               filePath: filePath,
               text: 'Download complete',
@@ -319,32 +271,7 @@ class PhotovaultController extends GetxController {
           maxProgress: 100,
         ),
       ),
-      payload: filePath,
-    );
-  }
-
-  showNotification({int? progress, int? rec, int? total, bool? sound}) {
-    return notificationPush.show(
-      0,
-      'Downloading files',
-      'Downloaded $progress% (${rec! ~/ 1024}KB / ${total! ~/ 1024}KB)',
-      NotificationDetails(
-        iOS: DarwinNotificationDetails(
-          presentSound: sound!,
-        ),
-        android: AndroidNotificationDetails(
-          'channel id',
-          'channel NAME',
-          priority: Priority.low,
-          playSound: false,
-          importance: Importance.low,
-          ongoing: true,
-          //show progress bar
-          showProgress: true,
-          progress: progress!,
-          maxProgress: 100,
-        ),
-      ),
+      payload: 'files',
     );
   }
 
@@ -434,5 +361,63 @@ class PhotovaultController extends GetxController {
             ),
             initialDelay: Duration.zero,
             inputData: {"bookingId": bookingId, 'token': token});
+  }
+
+  Future<void> downloadImagesIOSAndSaveToGallery(bookingId, token) async {
+    // await dotenv.load(fileName: '.env');
+    // PhotovaultBackend photovaultBackend = PhotovaultBackend();
+    notificationPush.initialize(const InitializationSettings(),
+        onDidReceiveNotificationResponse:
+            (NotificationResponse notificationResponse) async {
+      if (Platform.isIOS) {
+        String _url = "photos-redirect://";
+        launchUrl(Uri.parse(_url));
+      }
+    });
+    // dropboxFile = await photovaultBackend.getPictures(bookingId, token: token);
+    var dio = Dio();
+    // Check for access premission
+
+    notify(
+        text1: 'Downloading started',
+        progress: 1,
+        text2: 'Downloading files',
+        sound: true);
+    // final requestGranted = await Gal.requestAccess(toAlbum: true);
+    for (int i = 0; i < dropboxFile.length; i++) {
+      try {
+        await downloadAndSaveToGallery(dropboxFile[i].file!);
+
+        notify(
+            text1: 'Downloading files',
+            progress: i + 1,
+            text2: 'Downloaded ${i + 1} of ${dropboxFile.length}',
+            sound: i == dropboxFile.length - 1 ? true : false);
+      } catch (e, stackTrace) {
+        print("Error saving image: $e");
+        print(stackTrace);
+      }
+    }
+  }
+
+  downloadOneImage(String dropboxFile) async {
+    await downloadAndSaveToGallery(dropboxFile);
+    notify(
+        text1: 'Downloaded',
+        progress: 100,
+        text2: 'Download Successful',
+        sound: true);
+  }
+
+  Future<void> downloadAndSaveToGallery(String url) async {
+    var response = await Dio()
+        .get(url, options: Options(responseType: ResponseType.bytes));
+
+    try {
+      Uint8List imageData = Uint8List.fromList(response.data);
+      var result = await Gal.putImageBytes(imageData);
+    } catch (e) {
+      print(e);
+    }
   }
 }
