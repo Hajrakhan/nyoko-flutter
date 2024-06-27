@@ -58,7 +58,6 @@ class CreateBookingScreen extends StatelessWidget {
                     )
                   ]),
             ),
-
             Obx(
               () => photoshootController.error.value != ""
                   ? Container(
@@ -74,10 +73,7 @@ class CreateBookingScreen extends StatelessWidget {
                   : const SizedBox.shrink(),
             ),
 
-            // // first section for date and time picker with package
             dateAndTimePicker(context),
-            // //second section for locatin
-            // //Same layout as the first section but just column no nesting of rows
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 20),
               width: double.infinity,

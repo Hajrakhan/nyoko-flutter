@@ -196,13 +196,16 @@ class AccountController extends GetxController {
     });
   }
 
-  unBlockAccount(int userId, context) async {
+  unBlockAccount(int userId, index, context) async {
     await UserData().unblockUser(userId).then((value) {
       if (value == 200) {
         showSnackBar("The user has been unblocked.", true, context);
         HomeController homeController = Get.find();
         homeController.pagingController.value.refresh();
-        getBlockedUsers();
+
+        blockedUsers.removeAt(index);
+        print(blockedUsers.length);
+        blockedUsers.refresh();
       } else {
         showSnackBar(
             "Failed to unblock user. Try again later!", false, context);

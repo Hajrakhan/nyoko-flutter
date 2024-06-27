@@ -11,7 +11,10 @@ class ChatController {
     try {
       final Response response;
       if (pageKey == null) {
-        response = await ApiWrapper.get('/chat/', isauthenticated: true);
+        response = await ApiWrapper.get(
+          '/chat/',
+          isauthenticated: true,
+        );
       } else {
         response = await ApiWrapper.get('/chat/$pageSize/$pageKey/',
             isauthenticated: true);

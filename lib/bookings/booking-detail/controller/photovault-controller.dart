@@ -28,7 +28,6 @@ class PhotovaultController extends GetxController {
   DeliverableModel? folderName;
 
   RxBool isLoading = false.obs;
-  late FlutterLocalNotificationsPlugin notificationPush;
   String downloadImage =
       "https://ucee38c67402d5c0a083fdeba4a7.dl.dropboxusercontent.com/cd/0/inline/CUvOhRo1IvD6-JXXsjsR0nMYEDdo7KSLAnqtnNPZAgOsJLaCTZsyXHaSRfz69T9BGLLovKRwThgDoNGam6xyK_KPKKWnmtuVLTzWB2SZ9jUB5kLmbkG7v2mfnSQj0J0CUmPHwN5vB1iGanePcXDfAH_F/file#";
   FileManagerController filerManagerController =
@@ -159,7 +158,15 @@ class PhotovaultController extends GetxController {
     EasyLoading.dismiss();
   }
 
-  notify({String? text1, String? text2, int? progress, bool? sound}) {
+  notify({
+    String? text1,
+    String? text2,
+    int? progress,
+    bool? sound,
+    required String filePath,
+  }) {
+    final notificationPush = FlutterLocalNotificationsPlugin();
+
     return notificationPush.show(
         0,
         text1,
@@ -181,18 +188,10 @@ class PhotovaultController extends GetxController {
             maxProgress: files.length + 1,
           ),
         ),
-        payload: 'files');
+        payload: filePath);
   }
 
   downloadImagesIOS(bookingid) async {
-    // notificationPush.initialize(const InitializationSettings(),
-    //     onDidReceiveNotificationResponse:
-    //         (NotificationResponse notificationResponse) async {
-    //   if (Platform.isIOS) {
-    //     String _url = "photos-redirect://";
-    //     launchUrl(Uri.parse(_url));
-    //   }
-    // });
     var dio = Dio();
     var downloadLink = deliverables
         .where((element) => element.booking.id == bookingid)
@@ -204,6 +203,7 @@ class PhotovaultController extends GetxController {
     var filePath = '${dir.path}/$fileName';
     if (await Permission.storage.request().isGranted) {
       notify(
+          filePath: filePath,
           text1: 'Downloading started',
           progress: 1,
           text2: 'Downloading files',
@@ -215,25 +215,22 @@ class PhotovaultController extends GetxController {
         final int progress = ((rec / total) * 100).toInt();
 
         DateTime time2 = DateTime.now();
-        print(time2.difference(time1).inSeconds);
         if (time2.difference(time1).inSeconds > 5) {
-          print("notifying");
           time1 = time2;
           notify(
               text1: 'Downloading',
               text2:
                   'Downloaded $progress% (${rec! ~/ 1024}KB / ${total! ~/ 1024}KB)',
               sound: false,
-              progress: progress);
+              progress: progress,
+              filePath: filePath);
         }
         if (progress == 100) {
-          successNotification(
+          notify(
               filePath: filePath,
-              text: 'Download complete',
+              text1: 'Download complete',
               progress: progress,
               text2: 'You can view your photos by clicking here',
-              rec: rec,
-              total: total,
               sound: true);
         }
       });
@@ -243,36 +240,6 @@ class PhotovaultController extends GetxController {
       //if permission is not granted
       print('Permission not granted');
     }
-  }
-
-  successNotification(
-      {String? text,
-      String? text2,
-      int? progress,
-      int? rec,
-      int? total,
-      required String filePath,
-      bool? sound}) {
-    return notificationPush.show(
-      0,
-      text,
-      text2,
-      NotificationDetails(
-        iOS: const DarwinNotificationDetails(presentSound: true),
-        android: AndroidNotificationDetails(
-          'channel id',
-          'channel NAME',
-          priority: Priority.high,
-          importance: Importance.max,
-          ongoing: false,
-          //show progress bar
-          showProgress: false,
-          progress: progress!,
-          maxProgress: 100,
-        ),
-      ),
-      payload: 'files',
-    );
   }
 
   downloadImages(bookingid) async {
@@ -366,14 +333,7 @@ class PhotovaultController extends GetxController {
   Future<void> downloadImagesIOSAndSaveToGallery(bookingId, token) async {
     // await dotenv.load(fileName: '.env');
     // PhotovaultBackend photovaultBackend = PhotovaultBackend();
-    notificationPush.initialize(const InitializationSettings(),
-        onDidReceiveNotificationResponse:
-            (NotificationResponse notificationResponse) async {
-      if (Platform.isIOS) {
-        String _url = "photos-redirect://";
-        launchUrl(Uri.parse(_url));
-      }
-    });
+
     // dropboxFile = await photovaultBackend.getPictures(bookingId, token: token);
     var dio = Dio();
     // Check for access premission
@@ -382,7 +342,8 @@ class PhotovaultController extends GetxController {
         text1: 'Downloading started',
         progress: 1,
         text2: 'Downloading files',
-        sound: true);
+        sound: true,
+        filePath: 'gallery');
     // final requestGranted = await Gal.requestAccess(toAlbum: true);
     for (int i = 0; i < dropboxFile.length; i++) {
       try {
@@ -390,6 +351,7 @@ class PhotovaultController extends GetxController {
 
         notify(
             text1: 'Downloading files',
+            filePath: 'gallery',
             progress: i + 1,
             text2: 'Downloaded ${i + 1} of ${dropboxFile.length}',
             sound: i == dropboxFile.length - 1 ? true : false);
@@ -403,6 +365,7 @@ class PhotovaultController extends GetxController {
   downloadOneImage(String dropboxFile) async {
     await downloadAndSaveToGallery(dropboxFile);
     notify(
+        filePath: 'photos-redirect://',
         text1: 'Downloaded',
         progress: 100,
         text2: 'Download Successful',

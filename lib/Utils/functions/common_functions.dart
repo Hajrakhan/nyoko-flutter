@@ -1,3 +1,5 @@
+import 'dart:io';
+
 class CommonFunctions {
   static String formatTime(int? hour, int? minute) {
     // Pad the hour and minute with leading zeros if necessary
@@ -32,4 +34,13 @@ class CommonFunctions {
         start.month == end.month &&
         start.day == end.day;
   }
+}
+
+Future<bool> isFilePath(String path) async {
+  final file = File(path);
+  return await file.exists();
+}
+
+bool isAppLink(String url) {
+  return url.startsWith('https://api.nyoko.com');
 }

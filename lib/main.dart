@@ -13,6 +13,7 @@ import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/auth/controller/invite_controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
@@ -62,6 +63,7 @@ import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:open_file_manager/open_file_manager.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -451,15 +453,28 @@ class _MyAppState extends State<MyApp> {
         ), onDidReceiveNotificationResponse:
             (NotificationResponse notificationResponse) async {
       if (notificationResponse.payload != null) {
-        if (notificationResponse.payload == 'files') {
-          if (Platform.isIOS) {
-            String _url = "photos-redirect://";
-            launchUrl(Uri.parse(_url));
-          }
+        print(notificationResponse.payload);
+
+        /// if payload is file path or not
+
+        if (await isFilePath(notificationResponse.payload!)) {
+          openFileManager(
+            androidConfig: AndroidConfig(
+              folderType: FolderType.recent,
+            ),
+            iosConfig: IosConfig(
+              // Path is case-sensitive here.
+              subFolderPath: notificationResponse.payload!,
+            ),
+          );
+        } else if (notificationResponse.payload == 'photos-redirect://') {
+          String _url = "photos-redirect://";
+          launchUrl(Uri.parse(_url));
+        } else if (isAppLink(notificationResponse.payload!)) {
+          String url = notificationResponse.payload!
+              .replaceFirst('https://api.nyoko.com', "");
+          GoRouter.of(navigatorKey.currentContext!).push(url);
         }
-        String url = notificationResponse.payload!
-            .replaceFirst('https://api.nyoko.com', "");
-        GoRouter.of(navigatorKey.currentContext!).push(url);
       }
     });
     super.initState();
