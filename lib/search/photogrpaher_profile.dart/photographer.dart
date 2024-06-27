@@ -827,21 +827,20 @@ class PhotographerProfile extends StatelessWidget {
   }
 
   Widget showOption(Template template, snapshot, context, bool blockAsWell) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 10),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          InkWell(
-            onTap: () {
-              Navigator.of(context).pop();
-              _showReportTextBoxBottomSheet(
-                  template, snapshot, context, blockAsWell);
-            },
-            child: Text(template.title!),
-          ),
-          Icon(Icons.chevron_right, color: ColorConsts.kBodyTextColor)
-        ],
+    return InkWell(
+      onTap: () {
+        Navigator.of(context).pop();
+        _showReportTextBoxBottomSheet(template, snapshot, context, blockAsWell);
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(template.title!),
+            Icon(Icons.chevron_right, color: ColorConsts.kBodyTextColor)
+          ],
+        ),
       ),
     );
   }
