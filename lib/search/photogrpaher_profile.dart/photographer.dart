@@ -651,7 +651,7 @@ class PhotographerProfile extends StatelessWidget {
                       ),
                       InkWell(
                         onTap: () {
-                          _showReportBottomSheet(snapshot, context);
+                          _showReportBottomSheet(snapshot, context, false);
                         },
                         child: Container(
                           alignment: Alignment.center,
@@ -698,7 +698,8 @@ class PhotographerProfile extends StatelessWidget {
         });
   }
 
-  _showReportBottomSheet(PhotographerFullProfile snapshot, context) {
+  _showReportBottomSheet(
+      PhotographerFullProfile snapshot, context, bool blockAsWell) {
     return showModalBottomSheet(
         context: context,
         backgroundColor: ColorConsts.kCardsColor,
@@ -799,8 +800,8 @@ class PhotographerProfile extends StatelessWidget {
                               return Column(
                                 children: [
                                   divider(),
-                                  showOption(
-                                      snapshot1.data![i], snapshot, context),
+                                  showOption(snapshot1.data![i], snapshot,
+                                      context, blockAsWell),
                                   divider(),
                                 ],
                               );
@@ -825,7 +826,7 @@ class PhotographerProfile extends StatelessWidget {
     );
   }
 
-  Widget showOption(Template template, snapshot, context) {
+  Widget showOption(Template template, snapshot, context, bool blockAsWell) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 10),
       child: Row(
@@ -834,7 +835,8 @@ class PhotographerProfile extends StatelessWidget {
           InkWell(
             onTap: () {
               Navigator.of(context).pop();
-              _showReportTextBoxBottomSheet(template, snapshot, context);
+              _showReportTextBoxBottomSheet(
+                  template, snapshot, context, blockAsWell);
             },
             child: Text(template.title!),
           ),
@@ -1136,23 +1138,8 @@ class PhotographerProfile extends StatelessWidget {
                 ),
                 InkWell(
                   onTap: () async {
-                    await UserData().blockUser(snapshot.id!).then((value) {
-                      ChatControllerGetx chatControllerGetx = Get.find();
-                      if (value == 201) {
-                        chatControllerGetx.pagingController.refresh();
-                        Navigator.of(context).pop();
-                        _showReportBottomSheet(snapshot, context);
-                      } else {
-                        HomeController homeController = Get.find();
-                        homeController.pagingController.value.refresh();
-                        Navigator.of(context).pop();
-                        Navigator.of(context).pop();
-                        showSnackBar(
-                            "You can't block a user with active bookings. Please resolve your bookings before blocking them.",
-                            false,
-                            context);
-                      }
-                    });
+                    Navigator.of(context).pop();
+                    _showReportBottomSheet(snapshot, context, true);
                   },
                   child: const Text(
                     'Block and report',
@@ -1204,8 +1191,8 @@ class PhotographerProfile extends StatelessWidget {
             right: 10),
       ));
 
-  _showReportTextBoxBottomSheet(
-      Template template, PhotographerFullProfile snapshot, context) {
+  _showReportTextBoxBottomSheet(Template template,
+      PhotographerFullProfile snapshot, context, bool blockAsWell) {
     return showModalBottomSheet(
         // enableDrag: true,
         // isDismissible: true,
@@ -1285,16 +1272,53 @@ class PhotographerProfile extends StatelessWidget {
                               title: template.title,
                               templateId: template.id,
                               detail: _detailsController.text)
-                          .then((value) {
+                          .then((value) async {
                         if (value == 201) {
-                          Navigator.of(context).pop();
-                          Navigator.of(context).pop();
+                          if (blockAsWell) {
+                            await UserData()
+                                .blockUser(snapshot.id!)
+                                .then((value) {
+                              ChatControllerGetx chatControllerGetx =
+                                  Get.find();
+                              if (value == 201) {
+                                HomeController homeController = Get.find();
+                                ChatControllerGetx chatControllerGetx =
+                                    Get.find();
+                                BottombarController bottombarController =
+                                    Get.find();
+                                Navigator.of(context).pop();
+                                Navigator.of(context).pop();
+                                Navigator.of(context).pop();
+                                if (fromChat! == true) {
+                                  Navigator.of(context).pop();
+                                }
+                                chatControllerGetx.pagingController.value
+                                    .refresh();
+                                homeController.pagingController.value.refresh();
+                                bottombarController.onUpdated(0);
 
-                          _showReportSuccessBottomSheet(
-                              snapshot,
-                              'Thanks for letting us know',
-                              'Your feedback is important in helping us keep the Nyoko community safe.',
-                              context);
+                                // PersistentNavBarNavigator.pushNewScreen(context,
+                                //     screen: HomeScreen());
+                                showSnackBar("The user has been blocked.", true,
+                                    context);
+                              } else {
+                                Navigator.of(context).pop();
+                                Navigator.of(context).pop();
+                                showSnackBar(
+                                    "You can't block a user with active bookings. Please resolve your bookings before blocking them.",
+                                    false,
+                                    context);
+                              }
+                            });
+                          } else {
+                            Navigator.of(context).pop();
+                            Navigator.of(context).pop();
+                            _showReportSuccessBottomSheet(
+                                snapshot,
+                                'Thanks for letting us know',
+                                'Your feedback is important in helping us keep the Nyoko community safe.',
+                                context);
+                          }
                         } else {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
