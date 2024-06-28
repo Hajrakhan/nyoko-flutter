@@ -492,10 +492,10 @@ class ViewBookingDetailScreen extends StatelessWidget {
           ),
           color: Colors.green.withOpacity(0.8),
           onPressed: () {
-            if (filerManagerController.jobs.isEmpty ||
+            if (photovaultController.link.value.text =="" && (filerManagerController.jobs.isEmpty ||
                 filerManagerController.jobs
-                        .firstWhereOrNull((a) => a.bookingId == bookingId) ==
-                    null) {
+                        .firstWhereOrNull((a) => a.bookingId == bookingId ) ==
+                    null)) {
               scaffoldMessage(
                   'Please upload images before marking the job as done',
                   context);

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
@@ -16,10 +17,12 @@ class CreateBookingScreen extends StatelessWidget {
   CreateBookingScreen({super.key, required this.profile});
   final PhotographerFullProfile profile;
   PhotoshootController photoshootController = Get.find();
+  CreateBookingController createBookingController =
+      Get.put(CreateBookingController());
 
   @override
   Widget build(BuildContext context) {
-    photoshootController.getCurrency();
+    createBookingController.getCurrency();
     return Scaffold(
       appBar: AppBar(),
       body: SingleChildScrollView(
@@ -59,13 +62,13 @@ class CreateBookingScreen extends StatelessWidget {
                   ]),
             ),
             Obx(
-              () => photoshootController.error.value != ""
+              () => createBookingController.error.value != ""
                   ? Container(
                       padding: const EdgeInsets.only(
                           bottom: 10, left: 20, right: 20),
                       child: InfoWidget(
-                        content: photoshootController.error.value,
-                        type: photoshootController.isError.value == true
+                        content: createBookingController.error.value,
+                        type: createBookingController.isError.value == true
                             ? AppString.error
                             : AppString.success,
                       ),
@@ -112,17 +115,18 @@ class CreateBookingScreen extends StatelessWidget {
                                         MaterialPageRoute(
                                             builder: (context) => MapScreen(
                                                   myLocation:
-                                                      photoshootController
+                                                      createBookingController
                                                           .myLocation.value,
                                                   isMapDragged:
-                                                      photoshootController
+                                                      createBookingController
                                                                   .location
                                                                   .value ==
                                                               ""
                                                           ? true
                                                           : false,
-                                                  location: photoshootController
-                                                      .location.value,
+                                                  location:
+                                                      createBookingController
+                                                          .location.value,
                                                   onLocationSelected:
                                                       (value, _myLocation) {
                                                     String lat = _myLocation
@@ -131,9 +135,9 @@ class CreateBookingScreen extends StatelessWidget {
                                                     String lng = _myLocation
                                                         .longitude
                                                         .toString();
-                                                    photoshootController
+                                                    createBookingController
                                                         .location.value = value;
-                                                    photoshootController
+                                                    createBookingController
                                                             .myLocation.value =
                                                         LatLng(
                                                             double.parse(lat
@@ -152,9 +156,10 @@ class CreateBookingScreen extends StatelessWidget {
                                                 )));
                                   },
                                   child: Text(
-                                    photoshootController.location.value == ""
+                                    createBookingController.location.value == ""
                                         ? 'Select Location'
-                                        : photoshootController.location.value,
+                                        : createBookingController
+                                            .location.value,
                                     style: const TextStyle(
                                       fontSize: 16,
                                       color: ColorConsts.kHeadingsAndLogosColor,
@@ -199,8 +204,8 @@ class CreateBookingScreen extends StatelessWidget {
                         //text input for description maxlines 5
                         TextFormField(
                           textInputAction: TextInputAction.done,
-                          controller:
-                              photoshootController.descriptionController.value,
+                          controller: createBookingController
+                              .descriptionController.value,
                           textCapitalization: TextCapitalization.sentences,
                           maxLines: 5,
                           // validator: (value) {
@@ -286,7 +291,8 @@ class CreateBookingScreen extends StatelessWidget {
               width: MediaQuery.of(context).size.width,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: TextButton(
-                onPressed: () => photoshootController.createPhotoshoot(context),
+                onPressed: () =>
+                    createBookingController.createPhotoshoot(context),
                 style: ButtonStyle(
                   backgroundColor: MaterialStateProperty.all(
                       ColorConsts.kHeadingsAndLogosColor),
@@ -331,12 +337,12 @@ class CreateBookingScreen extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  Obx(() => photoshootController.selectedPkg != null &&
-                          photoshootController.currency.value != ""
+                  Obx(() => createBookingController.selectedPkg != null &&
+                          createBookingController.currency.value != ""
                       ? Text(
-                          '${photoshootController.currency.value} ${(photoshootController.startDateTime.value.difference(photoshootController.endDateTime.value).inHours * double.parse(photoshootController.selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
+                          '${createBookingController.currency.value} ${(createBookingController.startDateTime.value.difference(createBookingController.endDateTime.value).inHours * double.parse(createBookingController.selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
                           style: AppStyles.bodySemiBold())
-                      : Text('${photoshootController.currency.value} 0',
+                      : Text('${createBookingController.currency.value} 0',
                           style: AppStyles.bodySemiBold()))
                 ],
               ),
@@ -350,38 +356,107 @@ class CreateBookingScreen extends StatelessWidget {
   }
 
   Widget header() {
-    return Container(
-      padding: const EdgeInsets.all(27),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 40,
-            backgroundImage: NetworkImage(profile.profilePhoto ?? ''),
-          ),
-          const SizedBox(
-            width: 10,
-          ),
-          Flexible(
-            child: RichText(
-              text: TextSpan(
-                text: 'Select a Photoshoot with \n',
-                style: AppStyles.mediumBody(),
-                children: [
-                  TextSpan(
-                      text:
-                          '${profile.firstName ?? ''} ${profile.lastName ?? ''}',
-                      style: AppStyles.mediumBoldBody()),
-                ],
-              ),
+    return Obx(() => Container(
+        padding: const EdgeInsets.all(27),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 40,
+              backgroundImage: NetworkImage(profile.profilePhoto ?? ''),
             ),
-          ),
-        ],
-      ),
-    );
+            const SizedBox(
+              width: 10,
+            ),
+            Flexible(
+              child: createBookingController.selectedPkg != null
+                  ? RichText(
+                      text: TextSpan(
+                        text: createBookingController.selectedPkg!.value!.name,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w600,
+                          color: ColorConsts.kHeadingsAndLogosColor,
+                        ),
+                        children: [
+                          const TextSpan(
+                            text: ' Photoshoot with ',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w400,
+                              color: ColorConsts.kBodyTextColor,
+                            ),
+                          ),
+                          const TextSpan(
+                            text: '\n',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w400,
+                              color: ColorConsts.kBodyTextColor,
+                            ),
+                          ),
+                          TextSpan(
+                            text:
+                                '${profile.firstName ?? ''} ${profile.lastName ?? ''}',
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w600,
+                              color: ColorConsts.kHeadingsAndLogosColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : RichText(
+                      text: TextSpan(
+                        text: 'Select a Photoshoot with \n',
+                        style: AppStyles.mediumBody(),
+                        children: [
+                          TextSpan(
+                              text:
+                                  '${profile.firstName ?? ''} ${profile.lastName ?? ''}',
+                              style: AppStyles.mediumBoldBody()),
+                        ],
+                      ),
+                    ),
+            ),
+          ],
+        )));
+
+    // return Container(
+    //   padding: const EdgeInsets.all(27),
+    //   child: Row(
+    //     children: [
+    //       CircleAvatar(
+    //         radius: 40,
+    //         backgroundImage: NetworkImage(profile.profilePhoto ?? ''),
+    //       ),
+    //       const SizedBox(
+    //         width: 10,
+    //       ),
+    //       Flexible(
+    //         child: RichText(
+    //           text: TextSpan(
+    //             text: 'Select a Photoshoot with \n',
+    //             style: AppStyles.mediumBody(),
+    //             children: [
+    //               TextSpan(
+    //                   text:
+    //                       '${profile.firstName ?? ''} ${profile.lastName ?? ''}',
+    //                   style: AppStyles.mediumBoldBody()),
+    //             ],
+    //           ),
+    //         ),
+    //       ),
+    //     ],
+    //   ),
+    // );
   }
 
   Widget dateAndTimePicker(context) {
-    PhotoshootController photoshootController = Get.find();
     return Obx(
       () => Container(
         margin: const EdgeInsets.only(top: 10, bottom: 10, left: 20, right: 20),
@@ -420,8 +495,8 @@ class CreateBookingScreen extends StatelessWidget {
                             onTap: () => {
                               showDatePicker(
                                   context: context,
-                                  initialDate:
-                                      photoshootController.startDateTime.value,
+                                  initialDate: createBookingController
+                                      .startDateTime.value,
                                   firstDate: DateTime.now(),
                                   lastDate: DateTime(2050),
                                   initialEntryMode:
@@ -432,11 +507,11 @@ class CreateBookingScreen extends StatelessWidget {
 
                                   //avoid selecting past dates
                                   ).then((value) {
-                                photoshootController.onDateChanged(value!);
+                                createBookingController.onDateChanged(value!);
                               })
                             },
                             child: Text(
-                                '${dateTimeConverterWhole(photoshootController.startDateTime.value, round: true, dateOnly: true)} ',
+                                '${dateTimeConverterWhole(createBookingController.startDateTime.value, round: true, dateOnly: true)} ',
                                 style: AppStyles.smallBodySemiBold(
                                   ColorConsts.kHeadingsAndLogosColor,
                                 )),
@@ -472,16 +547,16 @@ class CreateBookingScreen extends StatelessWidget {
                         GestureDetector(
                             onTap: () {
                               // DateTime(
-                              //     photoshootController.startDateTime.value.year,
-                              //     photoshootController
+                              //     createBookingController.startDateTime.value.year,
+                              //     createBookingController
                               //         .startDateTime.value.month,
-                              //     photoshootController.startDateTime.value.day,
+                              //     createBookingController.startDateTime.value.day,
                               //     0,
                               //     00);
-                              // photoshootController.endDateTime.value = DateTime(
-                              //     photoshootController.endDateTime.value.year,
-                              //     photoshootController.endDateTime.value.month,
-                              //     photoshootController.endDateTime.value.day,
+                              // createBookingController.endDateTime.value = DateTime(
+                              //     createBookingController.endDateTime.value.year,
+                              //     createBookingController.endDateTime.value.month,
+                              //     createBookingController.endDateTime.value.day,
                               //     0,
                               //     00);
                               showDialog(
@@ -531,31 +606,31 @@ class CreateBookingScreen extends StatelessWidget {
                                   busyHoursList = busyHoursList
                                       .where((element) =>
                                           element.day ==
-                                              photoshootController
+                                              createBookingController
                                                   .startDateTime.value.day &&
                                           element.month ==
-                                              photoshootController
+                                              createBookingController
                                                   .startDateTime.value.month &&
                                           element.year ==
-                                              photoshootController
+                                              createBookingController
                                                   .startDateTime.value.year)
                                       .toList();
 
                                   return TimeRangePickCustom(
                                     busyHours: busyHoursList,
                                     selectedDate:
-                                        photoshootController.isToday.value
+                                        createBookingController.isToday.value
                                             ? DateTime.now()
-                                            : photoshootController
+                                            : createBookingController
                                                 .startDateTime.value,
-                                    onDateRangeSelected: photoshootController
+                                    onDateRangeSelected: createBookingController
                                         .onDateRangeSelected,
                                   );
                                 },
                               );
                             },
                             child: Text(
-                                '${dateTimeConverterWhole(photoshootController.startDateTime.value, timeOnly: true, round: true)} - ${dateTimeConverterWhole(photoshootController.endDateTime.value, timeOnly: true, round: true)}',
+                                '${dateTimeConverterWhole(createBookingController.startDateTime.value, timeOnly: true, round: true)} - ${dateTimeConverterWhole(createBookingController.endDateTime.value, timeOnly: true, round: true)}',
                                 style: AppStyles.smallBodySemiBold(
                                   ColorConsts.kHeadingsAndLogosColor,
                                 ))),
@@ -654,7 +729,7 @@ class CreateBookingScreen extends StatelessWidget {
                             [],
                       ],
                       onChanged: (value) {
-                        photoshootController.selectedPkg!.value =
+                        createBookingController.selectedPkg!.value =
                             value as BookingItem;
                       },
                     ),
