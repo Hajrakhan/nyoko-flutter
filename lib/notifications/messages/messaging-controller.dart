@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/notification_controller.dart';
 
 class MessagingController extends GetxController {
   ChatController chatController = ChatController();
@@ -31,7 +30,7 @@ class MessagingController extends GetxController {
           final data = json.decode(event);
           for (var i = 0; i < data['messages_past'].length; i++) {
             final message = Message.fromJson(data['messages_past'][i]);
-            messages.value.add(message);
+            messages.add(message);
           }
           chatIsLoading.value = false;
         } catch (e) {
@@ -77,7 +76,6 @@ class MessagingController extends GetxController {
 
   Future<void> sendMessage(Message message) async {
     try {
-      print('sending message');
       Message messageSent = await chatController.sendMessage(message);
       int chatId = messageSent.chatId!;
 
@@ -88,19 +86,6 @@ class MessagingController extends GetxController {
       // messageSent;
       //add message to the list of messages
       addMessage(messageSent);
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  Future<void> getChats() async {
-    try {
-      chatIsLoading.value = true;
-      await ChatController.getChats(null, null).then((value) => {
-            chatIsLoading.value = false,
-            if (chatControllerGetx.chats != value) chats = value,
-            chatIsLoading.value = false
-          });
     } catch (e) {
       rethrow;
     }

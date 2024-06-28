@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+
 List<ChatModel> chatMessageModelFromJson(String str) =>
     List<ChatModel>.from(json.decode(str).map((x) => ChatModel.fromJson(x)));
 
@@ -162,16 +164,17 @@ class ErId {
 }
 
 class Message {
-  Message({
-    this.id,
-    this.chatId,
-    this.userId,
-    this.seen,
-    this.seenByUser,
-    this.message,
-    this.created,
-    this.updated,
-  });
+  Message(
+      {this.id,
+      this.chatId,
+      this.userId,
+      this.seen,
+      this.seenByUser,
+      this.message,
+      this.created,
+      this.updated,
+      this.bookingModel,
+      this.type});
 
   int? id;
   int? chatId;
@@ -181,13 +184,17 @@ class Message {
   String? message;
   DateTime? created;
   DateTime? updated;
-
+  BookingModel? bookingModel;
+  String? type;
   String toJson() => json.encode(toMap());
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
         id: json["id"],
+        type: json["type"],
         chatId: json["chat_id"],
         userId: json["user_id"] == null ? null : ErId.fromMap(json["user_id"]),
+        bookingModel:
+            json["data"] == null ? null : BookingModel.fromMap(json["data"]),
         seen: json["seen"],
         seenByUser: json["seen_by_user"],
         message: json["message"],

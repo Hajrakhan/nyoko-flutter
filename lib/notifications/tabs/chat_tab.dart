@@ -3,12 +3,10 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
-import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/notifications/widgets/chattile.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -60,7 +58,9 @@ class _ChatTabState extends State<ChatTab> {
                       ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
                       : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
                   time: timeAgo(chats.message?.created),
-                  subtitle: chats.message?.message ?? '',
+                  subtitle: chats.message!.type == 'booking'
+                      ? chats.message!.bookingModel!.about!
+                      : chats.message?.message ?? '',
                   isSeen: isPhotographer
                       ? (chats.message?.seen == false &&
                               chats.message?.userId!.id !=

@@ -8,10 +8,14 @@ import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
+import 'package:nyoko/notifications/widgets/booking_tile.dart';
 import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
+import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -129,6 +133,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
               elevation: 10,
             ),
             body: Container(
+              
               height: MediaQuery.of(context).size.height,
               width: MediaQuery.of(context).size.width,
               padding: const EdgeInsets.all(8),
@@ -202,24 +207,41 @@ class _MessagingScreenState extends State<MessagingScreen> {
                               itemCount: chatController.messages.length,
                               reverse: true,
                               itemBuilder: (context, index) {
-                                return MessageTile(
-                                    isRead:
-                                        chatController.messages[index].seen ??
+                                return chatController.messages[index].type == "booking"
+                                    ? BookingTile(
+                                        profileImageUrl:
+                                            '${chatController.messages[index].userId!.profilePhoto}',
+                                        endTime: chatController.messages[index]
+                                            .bookingModel!.endDate,
+                                        price:
+                                            '${chatController.messages[index].bookingModel!.price}',
+                                        message: chatController.messages[index]
+                                            .bookingModel!.about,
+                                        date: chatController.messages[index]
+                                            .bookingModel!.startDate,
+                                        isMe: Provider.of<ProfileP>(context, listen: false)
+                                            .isMe(null,
+                                                username: chatController
+                                                    .messages[index]
+                                                    .userId
+                                                    ?.username),
+                                        isPhotographer: true)
+                                    : MessageTile(
+                                        isRead: chatController.messages[index].seen ??
                                             false,
-                                    time: timeAgo(
-                                        chatController.messages[index].created),
-                                    profileImageUrl:
-                                        '${chatController.messages[index].userId!.profilePhoto}',
-                                    message: chatController
-                                            .messages[index].message ??
-                                        '',
-                                    isMe: Provider.of<ProfileP>(context,
-                                            listen: false)
-                                        .isMe(null,
-                                            username: chatController
-                                                .messages[index]
-                                                .userId
-                                                ?.username));
+                                        time: timeAgo(chatController
+                                            .messages[index].created),
+                                        profileImageUrl:
+                                            '${chatController.messages[index].userId!.profilePhoto}',
+                                        message: chatController
+                                                .messages[index].message ??
+                                            '',
+                                        isMe: Provider.of<ProfileP>(context, listen: false)
+                                            .isMe(null,
+                                                username: chatController
+                                                    .messages[index]
+                                                    .userId
+                                                    ?.username));
                               },
                             )),
                   Container(
