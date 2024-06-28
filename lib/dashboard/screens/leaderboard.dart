@@ -122,7 +122,7 @@ class LeaderBoardScreen extends StatelessWidget {
                                     Expanded(
                                       flex: 1,
                                       child: Text(
-                                        '${index + 1}',
+                                        '${dashboardController.topTenModel.value.data![index].rank}',
                                         textAlign: TextAlign.center,
                                         style: const TextStyle(
                                           color: ColorConsts

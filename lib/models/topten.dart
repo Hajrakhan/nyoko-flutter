@@ -40,6 +40,7 @@ class Datum {
   String? photographerPhone;
   String? photographerEmail;
   int? completedBookings;
+  int? rank;
 
   Datum(
       {this.photographer,
@@ -47,20 +48,21 @@ class Datum {
       this.photographerUsername,
       this.photographerFirstName,
       this.photographerLastName,
+      this.rank,
       this.photographerPhone,
       this.photographerEmail,
       this.completedBookings});
 
   factory Datum.fromJson(Map<String, dynamic> json) => Datum(
-        photographer: json["photographer"],
-        photographerId: json["photographerId"],
-        photographerUsername: json["photographerUsername"],
-        photographerFirstName: json["photographerFirstName"] ?? "",
-        photographerLastName: json["photographerLastName"] ?? "",
-        photographerPhone: json["photographerPhone"],
-        photographerEmail: json["photographerEmail"],
-        completedBookings: json["completed_bookings"],
-      );
+      photographer: json["photographer"],
+      photographerId: json["photographerId"],
+      photographerUsername: json["photographerUsername"],
+      photographerFirstName: json["photographerFirstName"] ?? "",
+      photographerLastName: json["photographerLastName"] ?? "",
+      photographerPhone: json["photographerPhone"],
+      photographerEmail: json["photographerEmail"],
+      completedBookings: json["completed_bookings"],
+      rank: json["rank"]);
 
   Map<String, dynamic> toJson() => {
         "photographer": photographer,
