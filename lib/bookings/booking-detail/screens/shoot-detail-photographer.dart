@@ -8,7 +8,6 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
-import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/photovault/upload.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
@@ -18,6 +17,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 Widget uploadPhotosButton(bookingStatus, bookingId, context) {
   final formKey = GlobalKey<FormState>();
   PhotovaultController photovaultController = Get.find();
+  TextEditingController link = TextEditingController();
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -33,7 +33,7 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
           Expanded(
             child: GestureDetector(
               onTap: () async {
-                photovaultController.link.value.text = "";
+                link.text = "";
 
                 showModalBottomSheet(
                     // enableDrag: true,
@@ -100,7 +100,7 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
                                 ),
                                 SettingsReusedWidgets.inputFeildCommon(
                                     hintText: 'Add a link here',
-                                    controller: photovaultController.link.value,
+                                    controller: link,
                                     inputType: TextInputType.text,
                                     obscureText: false,
                                     maxLines: 1,
@@ -146,12 +146,12 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
                                                 status: 'Adding Link');
                                             int status = await Bookings()
                                                 .attachALink(
-                                                    bookingId,
-                                                    photovaultController
-                                                        .link.value.text);
+                                                    bookingId, link.text);
                                             EasyLoading.dismiss();
                                             if (status == 200) {
-                                              Navigator.pop(context);
+                                              photovaultController.link.value =
+                                                  link.text;
+                                              Navigator.of(context).pop();
                                               showSnackBar(
                                                   "Link successfully attached, now you can deliver the booking",
                                                   true,

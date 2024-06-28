@@ -14,6 +14,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
@@ -487,10 +488,7 @@ class PhotographerProfile extends StatelessWidget {
                       FirebaseAnalytics.instance.logEvent(
                           name: 'RequestBooking',
                           parameters: {'photographerId': snapshot.id});
-                      // Get.delete<PhotoshootController>();
-                      PhotoshootController photoshootController = Get.find();
-                      photoshootController.error.value = "";
-                      photoshootController.isError.value = false;
+                      Get.delete<CreateBookingController>();
 
                       PersistentNavBarNavigator.pushNewScreen(context,
                           screen: CreateBookingScreen(profile: snapshot));

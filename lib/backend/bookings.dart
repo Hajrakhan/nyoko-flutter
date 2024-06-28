@@ -52,9 +52,22 @@ class Bookings {
   }
 
   //book a package
-  Future<int> bookPackage(BookingModel booking) async {
+  Future<int> bookPackage(
+    BookingModel booking,
+  ) async {
     try {
       final response = await ApiWrapper.post('/booking/',
+          body: booking.toMap(), isauthenticated: true);
+      return response.statusCode;
+    } catch (e) {
+      debugPrint(e.toString());
+      throw Exception(e);
+    }
+  }
+
+  Future<int> revisePackage(BookingModel booking) async {
+    try {
+      final response = await ApiWrapper.put('/booking/',
           body: booking.toMap(), isauthenticated: true);
       return response.statusCode;
     } catch (e) {

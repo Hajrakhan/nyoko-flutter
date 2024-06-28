@@ -14,6 +14,8 @@ import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controll
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/shoot-detail-photographer.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
+import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/bookings/create-booking/revise-booking.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/bookings/reviews/add-review-screen.dart';
@@ -173,21 +175,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
     BookingDetailController bookingDetailController = Get.find();
 
     if (bookingStatus == 'Pending') {
-      return SizedBox(
-          width: MediaQuery.of(context).size.width,
-          child: CommonWidgets.actionButton(
-              title: 'Withdraw Booking Request',
-              icon: SvgPicture.asset(
-                'assets/icons/withdraw.svg',
-                height: 20,
-                width: 20,
-                color: ColorConsts.kCancelButtonColor,
-              ),
-              color: ColorConsts.kCancelButtonColor,
-              onPressed: () {
-                bookingDetailController.updateBookingStatus(
-                    status: 'Withdrawn');
-              }));
+      return withdrawOrRevise(context);
     }
 
     if (bookingStatus == 'Delivered') {
@@ -198,6 +186,53 @@ class ViewBookingDetailScreen extends StatelessWidget {
     } else {
       return const SizedBox();
     }
+  }
+
+  Widget withdrawOrRevise(context) {
+    return SizedBox(
+      width: MediaQuery.of(context).size.width,
+      child: Column(
+        children: [
+          SizedBox(
+              width: MediaQuery.of(context).size.width,
+              child: CommonWidgets.actionButton(
+                  title: 'Withdraw Booking Request',
+                  icon: SvgPicture.asset(
+                    'assets/icons/withdraw.svg',
+                    height: 20,
+                    width: 20,
+                    color: ColorConsts.kCancelButtonColor,
+                  ),
+                  color: ColorConsts.kCancelButtonColor,
+                  onPressed: () {
+                    bookingDetailController.updateBookingStatus(
+                        status: 'Withdrawn');
+                  })),
+          SizedBox(
+            height: 10,
+          ),
+          SizedBox(
+              width: MediaQuery.of(context).size.width,
+              child: CommonWidgets.actionButton(
+                  title: 'Revise Booking Request',
+                  icon: const Icon(
+                    Icons.edit,
+                    color: ColorConsts.kExtraColor,
+                  ),
+                  color: ColorConsts.kExtraColor,
+                  onPressed: () {
+                    CreateBookingController createBookingController =
+                        Get.put(CreateBookingController());
+                    createBookingController.initialize(
+                        bookingDetailController.selectedBooking!.value);
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ReviseBookingScreen(
+                            bookingModel: bookingDetailController
+                                .selectedBooking!.value));
+                  })),
+        ],
+      ),
+    );
   }
 
   Widget deliveredActionButtons(bookingId, context) {
@@ -492,9 +527,31 @@ class ViewBookingDetailScreen extends StatelessWidget {
           ),
           color: Colors.green.withOpacity(0.8),
           onPressed: () {
-            if (photovaultController.link.value.text =="" && (filerManagerController.jobs.isEmpty ||
+            if (photovaultController.link.value != "") {
+              EasyLoading.show(status: 'Please wait...');
+              photovaultController.getDownloadLink(bookingId).then((value) => {
+                    bookingDetailController
+                        .updateBookingStatus(status: 'Delivered')
+                        .then((value) => {
+                              EasyLoading.dismiss(),
+                              if (value == 400)
+                                {
+                                  bookingDetailController.isError.value = true,
+                                  bookingDetailController.error.value =
+                                      'Please upload images before marking the job as done'
+                                }
+                              else
+                                {
+                                  photovaultController
+                                      .getDeliverables(bookingId),
+                                  bookingDetailController.isError.value = false,
+                                  bookingDetailController.error.value = "",
+                                }
+                            })
+                  });
+            } else if ((filerManagerController.jobs.isEmpty ||
                 filerManagerController.jobs
-                        .firstWhereOrNull((a) => a.bookingId == bookingId ) ==
+                        .firstWhereOrNull((a) => a.bookingId == bookingId) ==
                     null)) {
               scaffoldMessage(
                   'Please upload images before marking the job as done',
