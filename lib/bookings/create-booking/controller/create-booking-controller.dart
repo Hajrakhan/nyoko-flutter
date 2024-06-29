@@ -34,17 +34,18 @@ class CreateBookingController extends GetxController {
     super.onInit();
   }
 
-  initialize(BookingModel bookingModel) {
+  initialize(BookingModel bookingModel) async {
     isError.value = false;
     error.value = "";
-    profileController.getPhotographerProfileById(bookingModel.photographer!.id);
+    await profileController
+        .getPhotographerProfileById(bookingModel.photographer!.id);
     startDateTime.value = bookingModel.startDate;
     endDateTime.value = bookingModel.endDate;
     if (profileController.loading.value == false) {
-      selectedPkg = profileController.photographerProfile.value.bookingItems!
+      selectedPkg!.value = profileController
+          .photographerProfile.value.bookingItems!
           .where((element) => element.id == bookingModel.bookingItemId!.id)
-          .first
-          .obs;
+          .first;
     }
     location.value = bookingModel.bookingLocation!;
     descriptionController.value.text = bookingModel.about!;
@@ -185,7 +186,7 @@ class CreateBookingController extends GetxController {
       );
       EasyLoading.dismiss();
 
-      if (status == 201) {
+      if (status == 200) {
         FirebaseAnalytics.instance
             .logEvent(name: 'booking_request_sent', parameters: {
           'package_id': selectedPkg!.value.id,
@@ -194,9 +195,9 @@ class CreateBookingController extends GetxController {
         PersistentNavBarNavigator.pushNewScreen(context,
             screen: SuccessMessageScreen(
                 args: ScreenArguments(
-                    title: 'Booking Request Sent',
+                    title: 'Booking Request Revised',
                     message:
-                        'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+                        'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
                     message2:
                         'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
                     button: 'Go To Photoshoots',

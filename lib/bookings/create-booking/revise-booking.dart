@@ -497,6 +497,7 @@ class ReviseBookingScreen extends StatelessWidget {
                         Obx(
                           () => GestureDetector(
                             onTap: () => {
+                              print('hi'),
                               showDatePicker(
                                   context: context,
                                   initialDate: createBookingController
@@ -507,12 +508,10 @@ class ReviseBookingScreen extends StatelessWidget {
                                       DatePickerEntryMode.calendar,
                                   builder: (context, child) {
                                     return child!;
-                                  }
-
-                                  //avoid selecting past dates
-                                  ).then((value) {
+                                  }).then((value) {
                                 createBookingController.onDateChanged(value!);
-                              })
+                              }),
+                              print('hi'),
                             },
                             child: Text(
                                 '${dateTimeConverterWhole(createBookingController.startDateTime.value, round: true, dateOnly: true)} ',
@@ -672,81 +671,89 @@ class ReviseBookingScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  SizedBox(
-                    width: double.infinity,
-                    child: DropdownButtonFormField(
-                      isExpanded: true,
-                      dropdownColor: ColorConsts.kCardsColor.withOpacity(0.9),
-                      value: null,
-                      decoration: const InputDecoration(
-                        border: InputBorder.none,
-                      ),
-                      borderRadius: BorderRadius.circular(6),
-                      hint: const Text(
-                        'Select Package',
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: ColorConsts.kHeadingsAndLogosColor,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      selectedItemBuilder: (context) {
-                        return createBookingController.profileController
-                            .photographerProfile.value.bookingItems!
-                            .map((e) => Text(
-                                  '${e.name} - ${e.price}/hr',
-                                  maxLines: 1,
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ))
-                            .toList();
-                      },
-                      items: [
-                        ...createBookingController.profileController
-                                .photographerProfile.value.bookingItems
-                                ?.map((e) => DropdownMenuItem(
-                                      value: e,
-                                      child: Container(
-                                        padding: const EdgeInsets.all(12),
-                                        decoration: BoxDecoration(
-                                          color: ColorConsts.kCardsColor,
-                                          borderRadius:
-                                              BorderRadius.circular(6),
+                  Obx(() => createBookingController
+                              .profileController.loading.value ==
+                          true
+                      ? SizedBox()
+                      : SizedBox(
+                          width: double.infinity,
+                          child: DropdownButtonFormField(
+                            isExpanded: true,
+                            dropdownColor:
+                                ColorConsts.kCardsColor.withOpacity(0.9),
+                            value: createBookingController.selectedPkg!.value,
+                            decoration: const InputDecoration(
+                              border: InputBorder.none,
+                            ),
+                            borderRadius: BorderRadius.circular(6),
+                            hint: const Text(
+                              'Select Package',
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            selectedItemBuilder: (context) {
+                              return createBookingController.profileController
+                                  .photographerProfile.value.bookingItems!
+                                  .map((e) => Text(
+                                        '${e.name} - ${e.price}/hr',
+                                        maxLines: 1,
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor,
+                                          fontWeight: FontWeight.w600,
                                         ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Flexible(
-                                              child: Text(
-                                                '  ${e.name}',
-                                                overflow: TextOverflow.ellipsis,
+                                      ))
+                                  .toList();
+                            },
+                            items: [
+                              ...createBookingController.profileController
+                                      .photographerProfile.value.bookingItems
+                                      ?.map((e) => DropdownMenuItem(
+                                            value: e,
+                                            child: Container(
+                                              padding: const EdgeInsets.all(12),
+                                              decoration: BoxDecoration(
+                                                color: ColorConsts.kCardsColor,
+                                                borderRadius:
+                                                    BorderRadius.circular(6),
+                                              ),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Flexible(
+                                                    child: Text(
+                                                      '  ${e.name}',
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                    ),
+                                                  ),
+                                                  Text('${e.price}/hr'),
+                                                ],
                                               ),
                                             ),
-                                            Text('${e.price}/hr'),
-                                          ],
-                                        ),
-                                      ),
-                                    ))
-                                .toList() ??
-                            [],
-                      ],
-                      onChanged: (value) {
-                        createBookingController.selectedPkg!.value =
-                            value as BookingItem;
+                                          ))
+                                      .toList() ??
+                                  [],
+                            ],
+                            onChanged: (value) {
+                              createBookingController.selectedPkg!.value =
+                                  value as BookingItem;
 
-                        print(createBookingController.selectedPkg!.value);
-                      },
-                    ),
-                  )
+                              print(createBookingController.selectedPkg!.value);
+                            },
+                          ),
+                        ))
                 ],
               ),
             ),

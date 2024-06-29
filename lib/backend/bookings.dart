@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:flutter/rendering.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
@@ -67,6 +66,7 @@ class Bookings {
 
   Future<int> revisePackage(BookingModel booking) async {
     try {
+      print(booking.toMap());
       final response = await ApiWrapper.put('/booking/',
           body: booking.toMap(), isauthenticated: true);
       return response.statusCode;
