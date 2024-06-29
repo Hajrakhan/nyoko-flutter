@@ -33,7 +33,7 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
           Expanded(
             child: GestureDetector(
               onTap: () async {
-                link.text = "";
+                link.text = photovaultController.link.value;
 
                 showModalBottomSheet(
                     // enableDrag: true,
