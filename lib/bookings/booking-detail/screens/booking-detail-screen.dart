@@ -274,9 +274,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
       }
 
       //if there is no deliverables with this booking id then show empty container
-      if (photovaultController.deliverables
-          .where((element) => element.booking.id == bookingid)
-          .isEmpty) {
+      if (photovaultController.folderName == null) {
         return const Text(
           'There is a error with this booking please contact support',
           style: TextStyle(
@@ -289,44 +287,41 @@ class ViewBookingDetailScreen extends StatelessWidget {
       } else {
         return Row(
           children: [
-            Expanded(
-              child: GestureDetector(
-                onTap: () async {
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: ViewPhotosScreen());
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(10),
-                  margin: const EdgeInsets.only(right: 10),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                          AlignmentConstants.borderRadius),
-                      border: Border.all(
-                          color: ColorConsts.kHighlightColor, width: 0.9)),
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.visibility,
-                          color: ColorConsts.kHighlightColor, size: 15),
-                      SizedBox(
-                        width: 10,
-                      ),
-                      Text('View Photos',
-                          style: TextStyle(
-                            fontFamily: kFontFamily,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          )),
-                    ],
+            if (photovaultController.folderName!.totalFiles! > 0)
+              Expanded(
+                child: GestureDetector(
+                  onTap: () async {
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ViewPhotosScreen());
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    margin: const EdgeInsets.only(right: 10),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius),
+                        border: Border.all(
+                            color: ColorConsts.kHighlightColor, width: 0.9)),
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.visibility,
+                            color: ColorConsts.kHighlightColor, size: 15),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Text('View Photos',
+                            style: TextStyle(
+                              fontFamily: kFontFamily,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            )),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            if (photovaultController.deliverables
-                    .where((element) => element.booking.id == bookingid)
-                    .first
-                    .downloadable ==
-                true)
+            if (photovaultController.folderName!.downloadable == true)
               Expanded(
                 child: GestureDetector(
                   onTap: () => Platform.isIOS
@@ -339,16 +334,16 @@ class ViewBookingDetailScreen extends StatelessWidget {
                             AlignmentConstants.borderRadius),
                         border: Border.all(
                             color: const Color(0xff34C759), width: 0.9)),
-                    child: const Row(
+                    child:  Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.download,
+                      const  Icon(Icons.download,
                             color: Color(0xff34C759), size: 15),
-                        SizedBox(
+                      const  SizedBox(
                           width: 10,
                         ),
-                        Text('Download',
-                            style: TextStyle(
+                        Text(photovaultController.folderName!.totalFiles! >0?'Download':'Download photos',
+                            style:const TextStyle(
                               fontFamily: kFontFamily,
                               fontSize: 16,
                               fontWeight: FontWeight.w600,

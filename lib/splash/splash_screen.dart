@@ -7,6 +7,7 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
+import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
@@ -25,7 +26,8 @@ class _SplashScreenState extends State<SplashScreen> {
   AuthController controller = Get.put(AuthController());
   NotificationController notificationController =
       Get.put(NotificationController());
-  DashboardController dashboardController = Get.put(DashboardController());
+
+  late DashboardController dashboardController;
   Timer? timer;
 
   late BottombarController bottombarController;
@@ -54,7 +56,10 @@ class _SplashScreenState extends State<SplashScreen> {
       notificationController.chatControllerGetx.getChats();
 
       if (ProfileController().isVerifiedPhotographer) {
+        dashboardController = Get.put(DashboardController());
         dashboardController.getDashboardData();
+      } else {
+        // homeController =
       }
       return 1;
     } else {

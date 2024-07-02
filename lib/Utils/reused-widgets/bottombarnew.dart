@@ -11,6 +11,7 @@ import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/dashboard/dashboard.dart';
 import 'package:nyoko/notifications/chats_screen.dart';
 import 'package:nyoko/notifications/notification_screen_user.dart';
+import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
 import 'package:nyoko/bookings/calender/calander.dart';
@@ -43,6 +44,12 @@ class BottombarController extends GetxController {
     } else if (index == 2 ||
         (ProfileController().isVerifiedPhotographer && index == 3)) {
       chatController.pagingController.value.refresh();
+    } else if ((!ProfileController().isVerifiedPhotographer) && index == 0) {
+      HomeController homeController = Get.find();
+
+      if (homeController.pagingController.value.itemList!.isEmpty) {
+        homeController.pagingController.value.refresh();
+      }
     }
 
     controller.index = index;
