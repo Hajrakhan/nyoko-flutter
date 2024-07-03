@@ -18,14 +18,12 @@ import 'package:nyoko/auth/controller/invite_controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
-import 'package:nyoko/navigation_observer.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
 import 'package:nyoko/auth/screens/forget_password_screen.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
-import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
@@ -508,7 +506,6 @@ class _MyAppState extends State<MyApp> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ProfileP()),
-        ChangeNotifierProvider(create: (_) => ChatProvider()),
       ],
       child: GetMaterialApp.router(
         debugShowCheckedModeBanner: false,

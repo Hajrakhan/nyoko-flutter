@@ -25,12 +25,15 @@ class MessagingController extends GetxController {
       chat.stream
           .where((event) => event != 'messages_past')
           .listen((event) async {
+        print('hey');
         //listen to new messages
         try {
           final data = json.decode(event);
           for (var i = 0; i < data['messages_past'].length; i++) {
             final message = Message.fromJson(data['messages_past'][i]);
-            messages.add(message);
+            if (!messages.any((msg) => msg.id == message.id)) {
+              messages.add(message);
+            }
           }
           chatIsLoading.value = false;
         } catch (e) {

@@ -6,7 +6,6 @@ import 'package:nyoko/models/checklist.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
-import 'package:nyoko/providers/chatp.dart';
 
 class ProfileP with ChangeNotifier {
   bool? isLoading;

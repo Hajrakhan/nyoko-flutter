@@ -145,6 +145,9 @@ class ViewPackage extends StatelessWidget {
                                         Navigator.pop(context),
                                       });
                                 } else if (value == 'edit') {
+                                  packagesController.error.value = "";
+                                  packagesController.isError.value = false;
+
                                   packagesController
                                       .initializeEditPackage(index);
                                   PersistentNavBarNavigator.pushNewScreen(

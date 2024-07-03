@@ -8,6 +8,7 @@ class ChatControllerGetx extends GetxController {
   Rx<PagingController<int, ChatModel>> pagingController =
       Rx(PagingController(firstPageKey: 0));
   RxList<ChatModel> chats = <ChatModel>[].obs;
+  ChatController chatController = ChatController();
 
   @override
   void onInit() {
@@ -41,6 +42,20 @@ class ChatControllerGetx extends GetxController {
       await ChatController.getChats(null, null).then((value) => {
             if (chats != value) chats.value = value,
           });
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ChatModel> createChat(int id, int u) async {
+    try {
+      ChatModel chat = await chatController.createChat(id, u);
+      //if not already in chats
+      if (chats.indexWhere((element) => element.chat!.id == chat.chat!.id) ==
+          -1) {
+        chats.add(chat);
+      }
+      return chat;
     } catch (e) {
       rethrow;
     }

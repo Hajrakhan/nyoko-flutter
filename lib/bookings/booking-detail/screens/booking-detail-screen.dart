@@ -334,16 +334,19 @@ class ViewBookingDetailScreen extends StatelessWidget {
                             AlignmentConstants.borderRadius),
                         border: Border.all(
                             color: const Color(0xff34C759), width: 0.9)),
-                    child:  Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                      const  Icon(Icons.download,
+                        const Icon(Icons.download,
                             color: Color(0xff34C759), size: 15),
-                      const  SizedBox(
+                        const SizedBox(
                           width: 10,
                         ),
-                        Text(photovaultController.folderName!.totalFiles! >0?'Download':'Download photos',
-                            style:const TextStyle(
+                        Text(
+                            photovaultController.folderName!.totalFiles! > 0
+                                ? 'Download'
+                                : 'Download photos',
+                            style: const TextStyle(
                               fontFamily: kFontFamily,
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -598,7 +601,9 @@ class ViewBookingDetailScreen extends StatelessWidget {
       dismissDirection: DismissDirection.up,
       behavior: SnackBarBehavior.floating,
       margin: EdgeInsets.only(
-          bottom: MediaQuery.of(context).size.height - 80, left: 10, right: 10),
+          bottom: MediaQuery.of(context).size.height - 130,
+          left: 10,
+          right: 10),
     ));
   }
 }

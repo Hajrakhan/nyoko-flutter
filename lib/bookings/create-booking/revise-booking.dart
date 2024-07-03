@@ -309,7 +309,7 @@ class ReviseBookingScreen extends StatelessWidget {
                   ),
                 ),
                 child: const Text(
-                  'Revise a Booking',
+                  'Send Revision Request',
                   style: TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,

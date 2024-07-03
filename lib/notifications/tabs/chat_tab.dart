@@ -36,6 +36,7 @@ class _ChatTabState extends State<ChatTab> {
         },
         child: Obx(() => PagedListView<int, ChatModel>(
             pagingController: chatControllerGetx.pagingController.value,
+            padding: const EdgeInsets.only(top: 10),
             builderDelegate: PagedChildBuilderDelegate<ChatModel>(
                 noItemsFoundIndicatorBuilder: (context) {
               return Container(
