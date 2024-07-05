@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
-import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/settings/profile/tabs/portfolio-tab.dart';
@@ -45,41 +44,51 @@ class ProfileScreen extends StatelessWidget {
                 return ContainedTabBarView(
                   tabs: [
                     SizedBox(
-                      width: isVefiedPhotographer
-                          ? MediaQuery.of(context).size.width * 0.29
-                          : MediaQuery.of(context).size.width * 0.44,
+                      width:
+                          // isVefiedPhotographer
+                          //     ?
+                          MediaQuery.of(context).size.width * 0.29,
+                      //     : MediaQuery.of(context).size.width * 0.44,
                       child: const Tab(
                         text: 'Profile',
                       ),
                     ),
                     SizedBox(
-                      width: isVefiedPhotographer
-                          ? MediaQuery.of(context).size.width * 0.29
-                          : MediaQuery.of(context).size.width * 0.44,
+                      width:
+                          // isVefiedPhotographer
+                          //     ?
+                          MediaQuery.of(context).size.width * 0.29,
+                      //     : MediaQuery.of(context).size.width * 0.44,
                       child: const Tab(
                         text: 'Edit Profile',
                       ),
                     ),
-                    if (isVefiedPhotographer)
-                      SizedBox(
-                        width: isVefiedPhotographer
-                            ? MediaQuery.of(context).size.width * 0.30
-                            : MediaQuery.of(context).size.width * 0.45,
-                        child: const Tab(
-                          text: 'Portfolio',
-                        ),
+                    // if (isVefiedPhotographer)
+                    SizedBox(
+                      width:
+                          // isVefiedPhotographer
+                          // ?
+                          MediaQuery.of(context).size.width * 0.30,
+                      //     : MediaQuery.of(context).size.width * 0.45,
+                      child: const Tab(
+                        text: 'Portfolio',
                       ),
+                    ),
                   ],
                   tabBarProperties: tabBarProperties,
                   onChange: (index) {
                     if (index == 1) {
+                      profileController.error.value = "";
+                      profileController.isError.value = false;
+
                       profileController.initializeController();
                     }
                   },
                   views: [
                     ProfileShow(),
                     EditProfile(),
-                    if (isVefiedPhotographer) const PotfolioWidget(),
+                    // if (isVefiedPhotographer)
+                    const PotfolioWidget(),
                   ],
                   tabBarViewProperties: const TabBarViewProperties(),
                 );

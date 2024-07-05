@@ -34,7 +34,7 @@ class EditPkgWidget extends StatelessWidget {
     ProfileController profileController = Get.put(ProfileController());
     packagesController.initializeEditPackage(index);
     profileController.getMyCurrency();
-
+    print(packagesController.titleController.value.text);
     return Form(
       key: packagesController.formKey,
       child: Scaffold(
@@ -257,7 +257,8 @@ class EditPkgWidget extends StatelessWidget {
                             const SizedBox(height: 20),
                             SettingsReusedWidgets.inputFeildCommon(
                                 hintText: 'Title',
-                                controller: packagesController.titleController,
+                                controller:
+                                    packagesController.titleController.value,
                                 inputType: TextInputType.text,
                                 obscureText: false,
                                 validator: Validators.titleValidation),
@@ -266,7 +267,8 @@ class EditPkgWidget extends StatelessWidget {
 
                             priceFeildPkg(
                                 hintText: 'Price per hour',
-                                controller: packagesController.priceController,
+                                controller:
+                                    packagesController.priceController.value,
                                 inputType: TextInputType.number,
                                 obscureText: false,
                                 context: context,
@@ -287,8 +289,8 @@ class EditPkgWidget extends StatelessWidget {
                             const SizedBox(height: 20),
                             SettingsReusedWidgets.inputFeildCommon(
                                 hintText: 'Description',
-                                controller:
-                                    packagesController.descriptionController,
+                                controller: packagesController
+                                    .descriptionController.value,
                                 inputType: TextInputType.text,
                                 obscureText: false,
                                 maxLines: 8,

@@ -10,10 +10,15 @@ class ApiWrapper {
   static final String? _version = dotenv.env['API_VERSION'];
 
   static Future<http.Response> get(String path,
-      {Map<String, String>? headers, bool isauthenticated = false}) async {
+      {Map<String, String>? headers,
+      bool isauthenticated = false,
+      String? token1}) async {
+    final String? baseUrl = dotenv.env['BASE_URL'];
+    final String? version = dotenv.env['API_VERSION'];
+
     if (isauthenticated) {
       final LocalStorage storage = LocalStorage('nyoko');
-      final token = storage.getItem('token');
+      final token = token1 ?? storage.getItem('token');
 
       headers = {
         'Content-Type': 'application/json',
@@ -24,7 +29,7 @@ class ApiWrapper {
         'Content-Type': 'application/json',
       };
     }
-    return await http.get(Uri.parse(_baseUrl! + _version! + path),
+    return await http.get(Uri.parse(baseUrl! + version! + path),
         headers: headers);
   }
 

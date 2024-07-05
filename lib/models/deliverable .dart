@@ -70,7 +70,6 @@ class Booking {
     required this.id,
     required this.photographer,
     required this.user,
-    required this.paymentStatus,
     required this.startDate,
     required this.endDate,
     this.bookingItemId,
@@ -81,7 +80,6 @@ class Booking {
   int id;
   Photographer photographer;
   UserModel user;
-  bool paymentStatus;
   DateTime startDate;
   DateTime endDate;
   BookingItemBookingModel? bookingItemId;
@@ -96,7 +94,6 @@ class Booking {
         id: json["id"],
         photographer: Photographer.fromJson(json["photographer"]),
         user: UserModel.fromMap(json["user"]),
-        paymentStatus: json["payment_status"],
         startDate: DateTime.parse(json["start_date"]),
         endDate: DateTime.parse(json["end_date"]),
         bookingItemId: BookingItemBookingModel.fromMap(json["bookingItem_id"]),
@@ -108,7 +105,6 @@ class Booking {
         "id": id,
         "photographer": photographer,
         "user": user,
-        "payment_status": paymentStatus,
         "start_date": startDate.toIso8601String(),
         "end_date": endDate.toIso8601String(),
         "bookingItem_id": bookingItemId,

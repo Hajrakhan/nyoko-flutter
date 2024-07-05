@@ -4,12 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/models/chat_model.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 
 class MessagingController extends GetxController {
   ChatController chatController = ChatController();
   List<ChatModel> chats = [];
   List<ChatModel> paginatedChats = [];
-
+  ChatControllerGetx chatControllerGetx = Get.find();
   int? unreadMessageLength;
   RxList<Message> messages = <Message>[].obs;
   RxBool chatIsLoading = false.obs;
@@ -19,16 +20,20 @@ class MessagingController extends GetxController {
 
     try {
       messages.value = [];
+      messages.refresh();
       final chat = await chatController.connectToChat(id);
       chat.stream
           .where((event) => event != 'messages_past')
           .listen((event) async {
+        print('hey');
         //listen to new messages
         try {
           final data = json.decode(event);
           for (var i = 0; i < data['messages_past'].length; i++) {
             final message = Message.fromJson(data['messages_past'][i]);
-            messages.value.add(message);
+            if (!messages.any((msg) => msg.id == message.id)) {
+              messages.add(message);
+            }
           }
           chatIsLoading.value = false;
         } catch (e) {
@@ -62,9 +67,11 @@ class MessagingController extends GetxController {
   Future<void> seen(int id) async {
     try {
       await chatController.markChatAsRead(id);
-      chats[chats.indexWhere((element) => element.chat!.id == id)]
+      chatControllerGetx.chats
+          .firstWhere((element) => element.chat!.id == id)
           .message!
           .seen = true;
+      chatControllerGetx.chats.refresh();
     } catch (e) {
       rethrow;
     }
@@ -72,7 +79,6 @@ class MessagingController extends GetxController {
 
   Future<void> sendMessage(Message message) async {
     try {
-      print('sending message');
       Message messageSent = await chatController.sendMessage(message);
       int chatId = messageSent.chatId!;
 
@@ -83,19 +89,6 @@ class MessagingController extends GetxController {
       // messageSent;
       //add message to the list of messages
       addMessage(messageSent);
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  Future<void> getChats() async {
-    try {
-      chatIsLoading.value = true;
-      await ChatController.getChats(null, null).then((value) => {
-            chatIsLoading.value = false,
-            if (chats != value) chats = value,
-            chatIsLoading.value = false
-          });
     } catch (e) {
       rethrow;
     }

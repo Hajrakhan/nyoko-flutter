@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:http/src/response.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:web_socket_channel/io.dart';
@@ -8,11 +9,14 @@ class ChatController {
   late IOWebSocketChannel channel;
   static Future<List<ChatModel>> getChats(pageKey, pageSize) async {
     try {
-      final response;
+      final Response response;
       if (pageKey == null) {
-        response = await ApiWrapper.get('/chat/', isauthenticated: true);
+        response = await ApiWrapper.get(
+          '/chat/',
+          isauthenticated: true,
+        );
       } else {
-        response = await ApiWrapper.get('/chat/${pageSize}/${pageKey}/',
+        response = await ApiWrapper.get('/chat/$pageSize/$pageKey/',
             isauthenticated: true);
       }
       if (response.statusCode == 200) {
@@ -63,7 +67,7 @@ class ChatController {
     try {
       final response = await ApiWrapper.post('/chat/message/',
           body: message.toMap(), isauthenticated: true);
-      if (response.statusCode == 200) {
+      if (response.statusCode == 201) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         final message = Message.fromJson(data);
         return message;

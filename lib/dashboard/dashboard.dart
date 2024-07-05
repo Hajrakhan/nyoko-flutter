@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
@@ -150,12 +151,14 @@ class DashboardScreen extends StatelessWidget {
                       if (dashboardCOntroller
                               .dashbaordData.value!.profileCompletion ==
                           100) {
+                        Get.delete<ProfileController>();
+
                         await PersistentNavBarNavigator.pushNewScreen(context,
                             screen: ProfileScreen());
                         dashboardCOntroller.getDashboardData();
                       } else {
                         await PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: ChecklistScreen());
+                            screen: const ChecklistScreen());
                         dashboardCOntroller.getDashboardData();
                       }
                     },

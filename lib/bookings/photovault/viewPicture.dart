@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:shimmer/shimmer.dart';
 import 'dart:io';
 
@@ -31,17 +32,17 @@ class _ViewPictureScreenState extends State<ViewPictureScreen> {
       ),
       body: Center(
         child: widget.fromFile == true
-            ? Image.file(
-                File(widget.url),
+            ? PhotoView(
+                imageProvider: FileImage(File(widget.url)),
+                minScale: PhotoViewComputedScale.contained * 0.8,
+                maxScale: PhotoViewComputedScale.covered * 2,
+                enableRotation: true,
               )
-            : CachedNetworkImage(
-                imageUrl: widget.url,
-                placeholder: (context, url) => Shimmer.fromColors(
-                  baseColor: Colors.grey,
-                  highlightColor: Colors.white,
-                  child: const Icon(Icons.image, size: 100),
-                ),
-                errorWidget: (context, url, error) => const Icon(Icons.error),
+            : PhotoView(
+                imageProvider: CachedNetworkImageProvider(widget.url),
+                minScale: PhotoViewComputedScale.contained * 0.8,
+                maxScale: PhotoViewComputedScale.covered * 2,
+                enableRotation: true,
               ),
       ),
     );

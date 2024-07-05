@@ -144,6 +144,7 @@ class BookMarkedUserScreen extends StatelessWidget {
                                             PersistentNavBarNavigator
                                                 .pushNewScreen(context,
                                                     screen: PhotographerProfile(
+                                                        fromChat: false,
                                                         id: homeController
                                                             .bookmarkedUsers[
                                                                 index]

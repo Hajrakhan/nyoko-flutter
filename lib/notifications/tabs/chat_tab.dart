@@ -3,13 +3,13 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
-import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/notifications/widgets/chattile.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -22,47 +22,21 @@ class ChatTab extends StatefulWidget {
 
 class _ChatTabState extends State<ChatTab> {
   final RefreshController chatRefreshController = RefreshController();
-  NotificationController notificationController = Get.find();
-  static const _pageSize = 5;
-  Rx<PagingController<int, ChatModel>> pagingController =
-      Rx(PagingController(firstPageKey: 0));
-  @override
-  void initState() {
-    pagingController.value.addPageRequestListener((pageKey) {
-      _fetchPage(pageKey);
-    });
-    super.initState();
-  }
-
-  Future<void> _fetchPage(int pageKey) async {
-    try {
-      List<ChatModel> newItems =
-          await ChatController.getChats(pageKey, _pageSize);
-
-      final isLastPage = newItems.length < _pageSize;
-      if (isLastPage) {
-        pagingController.value.appendLastPage(newItems);
-      } else {
-        final nextPageKey = pageKey + newItems.length;
-        pagingController.value.appendPage(newItems, nextPageKey);
-      }
-    } catch (error) {
-      pagingController.value.error = error;
-    }
-  }
+  ChatControllerGetx chatControllerGetx = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    bool? isPhotographer = notificationController.isPhotographer(context);
+    bool? isPhotographer = ProfileController().isVerifiedPhotographer;
 
     return SmartRefresher(
         controller: chatRefreshController,
         onRefresh: () async {
-          pagingController.refresh();
+          chatControllerGetx.pagingController.refresh();
           chatRefreshController.refreshCompleted();
         },
         child: Obx(() => PagedListView<int, ChatModel>(
-            pagingController: pagingController.value,
+            pagingController: chatControllerGetx.pagingController.value,
+            padding: const EdgeInsets.only(top: 10),
             builderDelegate: PagedChildBuilderDelegate<ChatModel>(
                 noItemsFoundIndicatorBuilder: (context) {
               return Container(
@@ -85,7 +59,9 @@ class _ChatTabState extends State<ChatTab> {
                       ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
                       : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
                   time: timeAgo(chats.message?.created),
-                  subtitle: chats.message?.message ?? '',
+                  subtitle: chats.message!.type == 'booking'
+                      ? chats.message!.bookingModel!.about!
+                      : chats.message?.message ?? '',
                   isSeen: isPhotographer
                       ? (chats.message?.seen == false &&
                               chats.message?.userId!.id !=
@@ -104,8 +80,11 @@ class _ChatTabState extends State<ChatTab> {
                     } else {
                       id = chats.chat!.photographerId!.id;
                     }
+                    setState(() {
+                      chats.message!.seen = true;
+                    });
                     PersistentNavBarNavigator.pushNewScreen(context,
-                        withNavBar: false,
+                        // withNavBar: false,
                         screen: MessagingScreen(
                           id: isPhotographer
                               ? chats.chat!.userId!.id!

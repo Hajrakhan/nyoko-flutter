@@ -19,9 +19,11 @@ class ProfileModel {
   String? role;
   bool? dataVerified;
   String? about;
+  String? equipment;
 
   ProfileModel({
     this.id,
+    this.equipment,
     this.username,
     this.firstName,
     this.lastName,

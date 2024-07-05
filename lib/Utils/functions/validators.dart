@@ -106,23 +106,23 @@ class Validators {
   }
 
   static String? dobValidation(value) {
-    if (value.isEmpty) {
-      return 'Please add your date of Birth';
-    }
+    // if (value.isEmpty) {
+    //   return 'Please add your date of Birth';
+    // }
     return null;
   }
 
   static String? phoneValidation(value) {
-    if (value.isEmpty) {
-      return 'Please add your phone number';
-    }
+    // if (value.isEmpty) {
+    //   return 'Please add your phone number';
+    // }
     return null;
   }
 
   static String? languageValidation(value) {
-    if (value.isEmpty) {
-      return 'Please add your languages';
-    }
+    // if (value.isEmpty) {
+    //   return 'Please add your languages';
+    // }
     return null;
   }
 
@@ -134,9 +134,9 @@ class Validators {
   }
 
   static String? cameraValidation(value) {
-    if (value.isEmpty) {
-      return 'Please Add your camera';
-    }
+    // if (value.isEmpty) {
+    //   return 'Please Add your camera';
+    // }
     return null;
   }
 
@@ -144,6 +144,16 @@ class Validators {
     if (value.isEmpty) {
       return 'Please add your details';
     }
+    return null;
+  }
+
+  static String? attachALinkValidation(value) {
+    if (value.isEmpty) {
+      return 'Please attach a link to photos';
+    } else if (!Uri.parse(value).isAbsolute) {
+      return 'Please attach a valid link';
+    }
+
     return null;
   }
 

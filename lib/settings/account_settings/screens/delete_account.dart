@@ -390,10 +390,11 @@ class _DeleteAccountState extends State<DeleteAccount> {
                               Navigator.of(context).pop();
                               showSnackBar(
                                   "This action cannot be performed as you have an active booking. Please go to booking for more detail",
-                                  false);
+                                  false,
+                                  context);
                             } else if (value == 400) {
                               Navigator.of(context).pop();
-                              showSnackBar("Inorrect Password", false);
+                              showSnackBar("Inorrect Password", false, context);
                             }
                           });
                         }
@@ -431,26 +432,24 @@ class _DeleteAccountState extends State<DeleteAccount> {
           });
         });
   }
-
-  showSnackBar(text, bool success) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(
-          text,
-          style: const TextStyle(
-            fontFamily: 'lato',
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: Color.fromARGB(255, 238, 238, 238),
-          ),
-        ),
-        backgroundColor: success == true
-            ? ColorConsts.kAcceptButtonColor
-            : const Color.fromARGB(255, 255, 69, 58),
-        dismissDirection: DismissDirection.up,
-        behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.only(
-            bottom: MediaQuery.of(context).size.height - 70,
-            left: 10,
-            right: 10),
-      ));
 }
+
+showSnackBar(text, bool success, context) =>
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(
+        text,
+        style: const TextStyle(
+          fontFamily: 'lato',
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: Color.fromARGB(255, 238, 238, 238),
+        ),
+      ),
+      backgroundColor: success == true
+          ? ColorConsts.kAcceptButtonColor
+          : const Color.fromARGB(255, 255, 69, 58),
+      dismissDirection: DismissDirection.up,
+      behavior: SnackBarBehavior.floating,
+      margin: EdgeInsets.only(
+          bottom: MediaQuery.of(context).size.height - 70, left: 10, right: 10),
+    ));

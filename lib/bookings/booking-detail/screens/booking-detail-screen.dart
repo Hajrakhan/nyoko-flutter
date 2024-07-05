@@ -1,4 +1,6 @@
 // ignore: must_be_immutable
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -12,6 +14,8 @@ import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controll
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/shoot-detail-photographer.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
+import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/bookings/create-booking/revise-booking.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/bookings/reviews/add-review-screen.dart';
@@ -171,21 +175,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
     BookingDetailController bookingDetailController = Get.find();
 
     if (bookingStatus == 'Pending') {
-      return SizedBox(
-          width: MediaQuery.of(context).size.width,
-          child: CommonWidgets.actionButton(
-              title: 'Withdraw Booking Request',
-              icon: SvgPicture.asset(
-                'assets/icons/withdraw.svg',
-                height: 20,
-                width: 20,
-                color: ColorConsts.kCancelButtonColor,
-              ),
-              color: ColorConsts.kCancelButtonColor,
-              onPressed: () {
-                bookingDetailController.updateBookingStatus(
-                    status: 'Withdrawn');
-              }));
+      return withdrawOrRevise(context);
     }
 
     if (bookingStatus == 'Delivered') {
@@ -196,6 +186,53 @@ class ViewBookingDetailScreen extends StatelessWidget {
     } else {
       return const SizedBox();
     }
+  }
+
+  Widget withdrawOrRevise(context) {
+    return SizedBox(
+      width: MediaQuery.of(context).size.width,
+      child: Column(
+        children: [
+          SizedBox(
+              width: MediaQuery.of(context).size.width,
+              child: CommonWidgets.actionButton(
+                  title: 'Withdraw Booking Request',
+                  icon: SvgPicture.asset(
+                    'assets/icons/withdraw.svg',
+                    height: 20,
+                    width: 20,
+                    color: ColorConsts.kCancelButtonColor,
+                  ),
+                  color: ColorConsts.kCancelButtonColor,
+                  onPressed: () {
+                    bookingDetailController.updateBookingStatus(
+                        status: 'Withdrawn');
+                  })),
+          SizedBox(
+            height: 10,
+          ),
+          SizedBox(
+              width: MediaQuery.of(context).size.width,
+              child: CommonWidgets.actionButton(
+                  title: 'Revise Booking Request',
+                  icon: const Icon(
+                    Icons.edit,
+                    color: ColorConsts.kExtraColor,
+                  ),
+                  color: ColorConsts.kExtraColor,
+                  onPressed: () {
+                    CreateBookingController createBookingController =
+                        Get.put(CreateBookingController());
+                    createBookingController.initialize(
+                        bookingDetailController.selectedBooking!.value);
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ReviseBookingScreen(
+                            bookingModel: bookingDetailController
+                                .selectedBooking!.value));
+                  })),
+        ],
+      ),
+    );
   }
 
   Widget deliveredActionButtons(bookingId, context) {
@@ -237,9 +274,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
       }
 
       //if there is no deliverables with this booking id then show empty container
-      if (photovaultController.deliverables
-          .where((element) => element.booking.id == bookingid)
-          .isEmpty) {
+      if (photovaultController.folderName == null) {
         return const Text(
           'There is a error with this booking please contact support',
           style: TextStyle(
@@ -252,119 +287,46 @@ class ViewBookingDetailScreen extends StatelessWidget {
       } else {
         return Row(
           children: [
-            Expanded(
-              child: GestureDetector(
-                onTap: () async {
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: ViewPhotosScreen());
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(10),
-                  margin: const EdgeInsets.only(right: 10),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                          AlignmentConstants.borderRadius),
-                      border: Border.all(
-                          color: ColorConsts.kHighlightColor, width: 0.9)),
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.visibility,
-                          color: ColorConsts.kHighlightColor, size: 15),
-                      SizedBox(
-                        width: 10,
-                      ),
-                      Text('View Photos',
-                          style: TextStyle(
-                            fontFamily: kFontFamily,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          )),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            if (photovaultController.deliverables
-                    .where((element) => element.booking.id == bookingid)
-                    .first
-                    .downloadable ==
-                true)
+            if (photovaultController.folderName!.totalFiles! > 0)
               Expanded(
                 child: GestureDetector(
                   onTap: () async {
-                    var dio = Dio();
-                    var downloadLink = photovaultController.deliverables
-                        .where((element) => element.booking.id == bookingid)
-                        .first
-                        .downloadLink;
-                    launchUrl(Uri.parse(downloadLink!));
-                    //filename as booking id and current date wit extension of .zip
-                    var fileName =
-                        '${bookingid.toString()}_${DateTime.now().toString()}.zip';
-                    //get external storage directory
-                    var dir = await getTemporaryDirectory();
-                    debugPrint(dir.path);
-                    //create path to save file
-                    var filePath = '${dir.path}/$fileName';
-                    final notificationPush = FlutterLocalNotificationsPlugin();
-                    //ask for storage permission if not granted already
-                    if (await Permission.storage.request().isGranted) {
-                      //download file
-                      debugPrint(downloadLink);
-                      await dio.download(downloadLink, filePath,
-                          onReceiveProgress: (rec, total) {
-                        //show local notification
-                        final int progress = ((rec / total) * 100).toInt();
-
-                        notificationPush.show(
-                          0,
-                          'Downloading file',
-                          'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                          NotificationDetails(
-                            android: AndroidNotificationDetails(
-                              'channel id',
-                              'channel NAME',
-                              priority: Priority.high,
-                              importance: Importance.min,
-                              ongoing: true,
-                              //show progress bar
-                              showProgress: true,
-                              progress: progress,
-                              maxProgress: 100,
-                            ),
-                          ),
-                        );
-                        if (progress == 100) {
-                          //dismiss notification when download is complete
-                          notificationPush.cancel(0);
-                          //send notification to user for download complete
-                          notificationPush.show(
-                            0,
-                            'Download complete',
-                            'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
-                            NotificationDetails(
-                              android: AndroidNotificationDetails(
-                                'channel id',
-                                'channel NAME',
-                                priority: Priority.high,
-                                importance: Importance.max,
-                                ongoing: false,
-                                //show progress bar
-                                showProgress: false,
-                                progress: progress,
-                                maxProgress: 100,
-                              ),
-                            ),
-                          );
-                        }
-                      });
-                      //move file to downloads folder
-                    } else {
-                      //if permission is not granted
-                      print('Permission not granted');
-                    }
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ViewPhotosScreen());
                   },
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    margin: const EdgeInsets.only(right: 10),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius),
+                        border: Border.all(
+                            color: ColorConsts.kHighlightColor, width: 0.9)),
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.visibility,
+                            color: ColorConsts.kHighlightColor, size: 15),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Text('View Photos',
+                            style: TextStyle(
+                              fontFamily: kFontFamily,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            )),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            if (photovaultController.folderName!.downloadable == true)
+              Expanded(
+                child: GestureDetector(
+                  onTap: () => Platform.isIOS
+                      ? photovaultController.downloadImagesIOS(bookingid)
+                      : photovaultController.downloadImages(bookingid),
                   child: Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
@@ -372,16 +334,19 @@ class ViewBookingDetailScreen extends StatelessWidget {
                             AlignmentConstants.borderRadius),
                         border: Border.all(
                             color: const Color(0xff34C759), width: 0.9)),
-                    child: const Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.download,
+                        const Icon(Icons.download,
                             color: Color(0xff34C759), size: 15),
-                        SizedBox(
+                        const SizedBox(
                           width: 10,
                         ),
-                        Text('Download',
-                            style: TextStyle(
+                        Text(
+                            photovaultController.folderName!.totalFiles! > 0
+                                ? 'Download'
+                                : 'Download photos',
+                            style: const TextStyle(
                               fontFamily: kFontFamily,
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -406,11 +371,10 @@ class ViewBookingDetailScreen extends StatelessWidget {
           padding: const EdgeInsets.only(left: 10),
           child: IconButton(
               icon: const Icon(Icons.arrow_back_ios),
-              onPressed: onPressed == null
-                  ? () {
-                      Navigator.of(context).pop();
-                    }
-                  : onPressed)),
+              onPressed: onPressed ??
+                  () {
+                    Navigator.of(context).pop();
+                  })),
     );
   }
 
@@ -425,7 +389,9 @@ class ViewBookingDetailScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-              padding: const EdgeInsets.only(top: 27, bottom: 27),
+              padding: const EdgeInsets.only(
+                top: 27,
+              ),
               child: CommonWidgets.smallHeading('ACTIONS')),
           getActionButtonphotographeR(
               bookingDetailController
@@ -445,6 +411,9 @@ class ViewBookingDetailScreen extends StatelessWidget {
         width: MediaQuery.of(context).size.width,
         child: Row(
           children: [
+            SizedBox(
+              height: 27,
+            ),
             Expanded(
               child: CommonWidgets.actionButton(
                   title: 'Accept',
@@ -502,6 +471,9 @@ class ViewBookingDetailScreen extends StatelessWidget {
     if (bookingStatus == 'Confirmed') {
       return Column(
         children: [
+          const SizedBox(
+            height: 10,
+          ),
           uploadPhotosButton(bookingStatus, bookingId, context),
           const SizedBox(
             height: 10,
@@ -513,14 +485,24 @@ class ViewBookingDetailScreen extends StatelessWidget {
     if (bookingStatus == 'Delivered') {
       return Column(
         children: [
+          const SizedBox(
+            height: 27,
+          ),
           uploadPhotosButton(bookingStatus, bookingId, context),
         ],
       );
     }
     if (bookingStatus == 'Completed') {
-      return SizedBox(
-          width: MediaQuery.of(context).size.width,
-          child: uploadPhotosButton(bookingStatus, bookingId, context));
+      return Column(
+        children: [
+          SizedBox(
+            height: 27,
+          ),
+          SizedBox(
+              width: MediaQuery.of(context).size.width,
+              child: uploadPhotosButton(bookingStatus, bookingId, context)),
+        ],
+      );
     } else {
       return const SizedBox();
     }
@@ -543,10 +525,32 @@ class ViewBookingDetailScreen extends StatelessWidget {
           ),
           color: Colors.green.withOpacity(0.8),
           onPressed: () {
-            if (filerManagerController.jobs.isEmpty ||
+            if (photovaultController.link.value != "") {
+              EasyLoading.show(status: 'Please wait...');
+              photovaultController.getDownloadLink(bookingId).then((value) => {
+                    bookingDetailController
+                        .updateBookingStatus(status: 'Delivered')
+                        .then((value) => {
+                              EasyLoading.dismiss(),
+                              if (value == 400)
+                                {
+                                  bookingDetailController.isError.value = true,
+                                  bookingDetailController.error.value =
+                                      'Please upload images before marking the job as done'
+                                }
+                              else
+                                {
+                                  photovaultController
+                                      .getDeliverables(bookingId),
+                                  bookingDetailController.isError.value = false,
+                                  bookingDetailController.error.value = "",
+                                }
+                            })
+                  });
+            } else if ((filerManagerController.jobs.isEmpty ||
                 filerManagerController.jobs
                         .firstWhereOrNull((a) => a.bookingId == bookingId) ==
-                    null) {
+                    null)) {
               scaffoldMessage(
                   'Please upload images before marking the job as done',
                   context);
@@ -597,7 +601,9 @@ class ViewBookingDetailScreen extends StatelessWidget {
       dismissDirection: DismissDirection.up,
       behavior: SnackBarBehavior.floating,
       margin: EdgeInsets.only(
-          bottom: MediaQuery.of(context).size.height - 80, left: 10, right: 10),
+          bottom: MediaQuery.of(context).size.height - 130,
+          left: 10,
+          right: 10),
     ));
   }
 }

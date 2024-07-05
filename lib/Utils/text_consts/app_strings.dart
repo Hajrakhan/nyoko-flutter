@@ -6,7 +6,7 @@ class AppString {
   static String signInButton = 'Sign in';
 
   //INVITE
-  static String addInviteCode = 'Your invite code';
+  static String addInviteCode = 'Your Invite Code';
   static String addInivteCodebody =
       'To get started. enter the 6-digit invite code sent to your email address.';
 
@@ -80,4 +80,12 @@ class AppString {
 
   //SCREEN NAMES
   static const inbox = 'Inbox';
+
+  //bottom bar
+  static const String home = 'Home';
+  static const String bookings = 'Bookings';
+  static const String notifications = 'Notifications';
+  static const String profile = 'Profile';
+  static const String calender = 'Calender';
+  static const String bottombarnew = 'bottombarnew';
 }

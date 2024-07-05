@@ -221,7 +221,8 @@ class CreatePkgWidget extends StatelessWidget {
                           const SizedBox(height: 20),
                           SettingsReusedWidgets.inputFeildCommon(
                               hintText: 'Title',
-                              controller: packagesController.titleController,
+                              controller:
+                                  packagesController.titleController.value,
                               maxLength: 100,
                               inputType: TextInputType.text,
                               obscureText: false,
@@ -231,8 +232,8 @@ class CreatePkgWidget extends StatelessWidget {
                           SettingsReusedWidgets.inputFeildCommon(
                               hintText:
                                   'Add a short description of your package here.',
-                              controller:
-                                  packagesController.descriptionController,
+                              controller: packagesController
+                                  .descriptionController.value,
                               inputType: TextInputType.text,
                               obscureText: false,
                               maxLines: 5,
@@ -243,7 +244,8 @@ class CreatePkgWidget extends StatelessWidget {
 
                           priceFeildPkg(
                               hintText: 'Price per hour',
-                              controller: packagesController.priceController,
+                              controller:
+                                  packagesController.priceController.value,
                               inputType: TextInputType.number,
                               obscureText: false,
                               context: context,
@@ -260,8 +262,8 @@ class CreatePkgWidget extends StatelessWidget {
                                   padding: const EdgeInsets.only(bottom: 20),
                                   child: SettingsReusedWidgets.inputFeildCommon(
                                       hintText: 'Location',
-                                      controller:
-                                          packagesController.locationController,
+                                      controller: packagesController
+                                          .locationController.value,
                                       inputType: TextInputType.text,
                                       obscureText: false,
                                       enabled: packagesController

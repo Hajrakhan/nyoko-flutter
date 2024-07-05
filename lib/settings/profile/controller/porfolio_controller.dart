@@ -8,6 +8,7 @@ import 'package:nyoko/backend/portfolio.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/models/portfolio.dart';
 import 'package:nyoko/models/updateemail.dart';
+import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
 class PortfolioController extends GetxController {
@@ -29,6 +30,10 @@ class PortfolioController extends GetxController {
           .pickMultiImage(maxHeight: 1000, maxWidth: 1000, imageQuality: 100)
           .then((value) {
         if (value.isNotEmpty) {
+          int allowedNo = 10 - portfolio.length;
+          if (value.length > allowedNo) {
+            value = value.take(allowedNo).toList();
+          }
           EasyLoading.show(status: 'Uploading...');
           for (var i = 0; i < value.length; i++) {
             addPortfolioBe(value[i]).then((value) => {

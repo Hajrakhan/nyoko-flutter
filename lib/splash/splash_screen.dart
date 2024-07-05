@@ -1,9 +1,13 @@
+import 'dart:async';
+
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
+import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
@@ -17,16 +21,25 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   DateTime? currentBackPressTime;
+  PhotoshootController photoshootController = Get.put(PhotoshootController());
+
   AuthController controller = Get.put(AuthController());
   NotificationController notificationController =
       Get.put(NotificationController());
-  DashboardController dashboardController = Get.put(DashboardController());
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
+
+  late DashboardController dashboardController;
+  Timer? timer;
 
   late BottombarController bottombarController;
 
   @override
   void initState() {
+    timer = Timer.periodic(Duration(seconds: 30), (Timer t) {
+      notificationController.unseenMessage();
+
+      print('getitng dara');
+    });
+
     _checkLoginStatus();
 
     super.initState();
@@ -40,10 +53,13 @@ class _SplashScreenState extends State<SplashScreen> {
       notificationController.fetchAllNotifications();
       notificationController.getNotifications();
       photoshootController.getBookingsBe();
-      notificationController.getChats();
+      notificationController.chatControllerGetx.getChats();
 
       if (ProfileController().isVerifiedPhotographer) {
+        dashboardController = Get.put(DashboardController());
         dashboardController.getDashboardData();
+      } else {
+        // homeController =
       }
       return 1;
     } else {
@@ -58,6 +74,8 @@ class _SplashScreenState extends State<SplashScreen> {
         builder: (context, AsyncSnapshot<int> snapshot) {
           if (snapshot.hasData) {
             if (snapshot.data == 1) {
+              FirebaseAnalytics.instance
+                  .setUserId(id: controller.userId.toString());
               // bottombarController.onUpdated(0);
               return BottomBarNew(
                 selectedIndex: 0,
@@ -85,5 +103,12 @@ class _SplashScreenState extends State<SplashScreen> {
           }
           return LoginScreen();
         });
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    timer?.cancel();
+    super.dispose();
   }
 }

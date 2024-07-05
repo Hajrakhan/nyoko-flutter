@@ -1,10 +1,8 @@
 import 'dart:convert';
-import 'dart:ffi';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/text_consts/notification_types.dart';
 import 'package:nyoko/backend/announcements.dart';
@@ -12,16 +10,15 @@ import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/models/announcement.dart';
 import 'package:nyoko/models/notification.dart';
-import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class NotificationController extends GetxController {
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
+  PhotoshootController photoshootController = Get.find();
   //Chat variables
   ChatController chatController = ChatController();
-  List<ChatModel> chats = [];
 
   //Notification variables
   RxList<NotificationModel> notificationsList = <NotificationModel>[].obs;
@@ -31,46 +28,13 @@ class NotificationController extends GetxController {
   RxBool announcementsLoading = false.obs;
   var channel;
   RxBool hasUnseenMessages = false.obs;
+  ChatControllerGetx chatControllerGetx = Get.put(ChatControllerGetx());
 
   fetchAllNotifications() async {
-    getChats();
+    chatControllerGetx.getChats();
     getNotifications();
     getNewNotifications();
     fetchAnnouncements(offset: 0, limit: 10);
-  }
-
-  bool isPhotographer(context) => ProfileController().isVerifiedPhotographer;
-
-  Future<void> getChats() async {
-    try {
-      await ChatController.getChats(null, null).then((value) => {
-            if (chats != value) chats = value,
-          });
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  int getUnreadMessages(context) {
-    int unreadMessages = 0;
-    if (chats.isNotEmpty) {
-      if (isPhotographer(context)) {
-        unreadMessages = chats
-            .map((e) => e.message?.seen == false &&
-                    e.message?.userId!.id != e.chat?.photographerId!.id
-                ? 1
-                : 0)
-            .reduce((value, element) => value + element);
-      } else {
-        unreadMessages = chats
-            .map((e) => e.message?.seen == false &&
-                    e.message?.userId!.id != e.chat?.userId!.id
-                ? 1
-                : 0)
-            .reduce((value, element) => value + element);
-      }
-    }
-    return unreadMessages;
   }
 
   //NOTIFICATIONS
@@ -102,7 +66,7 @@ class NotificationController extends GetxController {
       if (notification.type == 'new_chat') {
         //refresh chats
 
-        getChats();
+        chatControllerGetx.getChats();
       } else if (notification.type == 'booking_request_sent') {
         //refresh bookings
         photoshootController.getBookingsBe();
@@ -234,15 +198,17 @@ class NotificationController extends GetxController {
 
   unseenMessage() {
     if (ProfileController().isVerifiedPhotographer) {
-      hasUnseenMessages.value = chats.any((e) => e.message != null
-          ? e.message!.seen == false &&
-              e.message?.userId!.id != e.chat?.photographerId!.id
-          : false);
+      hasUnseenMessages.value = chatControllerGetx.chats.any((e) =>
+          e.message != null
+              ? e.message!.seen == false &&
+                  e.message?.userId!.id != e.chat?.photographerId!.id
+              : false);
     } else {
-      hasUnseenMessages.value = chats.any((e) => e.message != null
-          ? e.message!.seen == false &&
-              e.message?.userId!.id != e.chat?.userId!.id
-          : false);
+      hasUnseenMessages.value = chatControllerGetx.chats.any((e) =>
+          e.message != null
+              ? e.message!.seen == false &&
+                  e.message?.userId!.id != e.chat?.userId!.id
+              : false);
     }
   }
 }

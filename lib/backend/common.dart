@@ -12,7 +12,7 @@ class CommonFunctinalities {
         body: contactUsModel.toMap(),
       );
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -25,7 +25,7 @@ class CommonFunctinalities {
         body: feedbackModel.toMap(),
       );
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -38,7 +38,7 @@ class CommonFunctinalities {
         body: inviteModel.toMap(),
       );
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }

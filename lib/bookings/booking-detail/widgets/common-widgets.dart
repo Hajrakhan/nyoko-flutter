@@ -400,6 +400,7 @@ class CommonWidgets {
       required Widget icon,
       required Color color,
       bool disabled = false,
+      double horizontalPadding = 20,
       required Function onPressed}) {
     return ElevatedButton.icon(
       onPressed: () async => onPressed(),
@@ -420,7 +421,8 @@ class CommonWidgets {
             color: disabled ? Colors.grey : color,
           ),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        padding:
+            EdgeInsets.symmetric(horizontal: horizontalPadding, vertical: 10),
       ),
     );
   }

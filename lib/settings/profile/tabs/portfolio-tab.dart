@@ -15,7 +15,8 @@ class PotfolioWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     PortfolioController portfolioController = Get.find();
-
+    portfolioController.error.value = "";
+    portfolioController.isError.value = false;
     return SingleChildScrollView(
         child: Obx(
       () => Column(

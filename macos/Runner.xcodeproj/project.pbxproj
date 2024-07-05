@@ -193,6 +193,9 @@
 							com.apple.Sandbox = {
 								enabled = 1;
 							};
+							com.apple.BackgroundModes = {
+		enabled = 1;
+	};
 						};
 					};
 					33CC111A2044C6BA0003C045 = {

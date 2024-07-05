@@ -38,10 +38,12 @@ class BookingModel {
       this.created,
       this.lat,
       this.lng,
+      this.booking_id,
       this.updated,
       this.dispute});
 
   int? id;
+  int? booking_id;
   UserModel? photographer;
   UserModel? user;
   bool? paymentStatus;
@@ -89,7 +91,8 @@ class BookingModel {
         "bookingItem_id": bookingItemId?.id as int,
         "about": about,
         "lat": lat,
-        "lng": lng
+        "lng": lng,
+        "booking_id": booking_id
       };
 }
 

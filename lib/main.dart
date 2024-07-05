@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,18 +13,17 @@ import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/auth/controller/invite_controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
 import 'package:nyoko/auth/screens/forget_password_screen.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
-import 'package:nyoko/search/screens/search_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
-import 'package:nyoko/providers/chatp.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
@@ -59,18 +61,30 @@ import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:open_file_manager/open_file_manager.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
+import 'package:firebase_core/firebase_core.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:workmanager/workmanager.dart';
 
+const fetchBackground = "fetchBackground";
 // Mandatory if the App is obfuscated or using Flutter 3.1+
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
-    //simpleTask will be emitted here.
-
+    print(task);
+    if (task == fetchBackground) {
+      if (inputData != null && inputData.containsKey('bookingId')) {
+        await PhotovaultController().downloadImagesIOSAndSaveToGallery(
+            inputData['bookingId'], inputData['token']);
+      } else {
+        print('BookingId not found in inputData');
+      }
+    }
     return Future.value(true);
   });
 }
@@ -90,9 +104,13 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  Workmanager().initialize(
-    callbackDispatcher,
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
   );
+  await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
+
+  Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
+
   Workmanager().registerPeriodicTask(
     "1",
     "simpleTask",
@@ -219,7 +237,7 @@ class _MyAppState extends State<MyApp> {
                       avatar: avatar,
                     );
                   } else {
-                    return NotificationsScreen();
+                    return NotificationsScreenPhotographer();
                   }
                 }),
 
@@ -275,7 +293,7 @@ class _MyAppState extends State<MyApp> {
                     )),
             GoRoute(
                 path: AppRoutes.chatsScreen,
-                builder: (_, __) => NotificationsScreen()),
+                builder: (_, __) => NotificationsScreenPhotographer()),
             GoRoute(
                 path: AppRoutes.changeCurrencyScreen,
                 builder: (_, __) => ChangeCurrency()),
@@ -305,10 +323,6 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => ViewPackage(
                       index: 0,
                     )),
-            GoRoute(
-                path: AppRoutes.searchScreen,
-                builder: (_, __) =>
-                    SearchedScreen(search: __.pathParameters['searched'])),
             // GoRoute(
             //     path: AppRoutes.bookingDetailsScreen,
             //     builder: (_, __) {
@@ -324,15 +338,18 @@ class _MyAppState extends State<MyApp> {
                     if (__.extra != null) {
                       Map map = __.extra as Map;
                       return PhotographerProfile(
+                        fromChat: false,
                         id: id,
                       );
                     } else {
                       return PhotographerProfile(
+                        fromChat: false,
                         id: id,
                       );
                     }
                   } else {
                     return PhotographerProfile(
+                        fromChat: false,
                         id: ModalRoute.of(context)!.settings.arguments as int);
                   }
                 }),
@@ -348,12 +365,6 @@ class _MyAppState extends State<MyApp> {
                     fromFile: map["fromFile"],
                   );
                 }),
-            GoRoute(
-                path: AppRoutes.searchScreen,
-                builder: (context, __) => SearchedScreen(
-                    search:
-                        ModalRoute.of(context)!.settings.arguments as String)),
-            //explore page is on index 2 in bottom bar
             GoRoute(
                 path: AppRoutes.exploreScreen,
                 builder: (_, __) => BottomBarNew(selectedIndex: 2)),
@@ -440,9 +451,28 @@ class _MyAppState extends State<MyApp> {
         ), onDidReceiveNotificationResponse:
             (NotificationResponse notificationResponse) async {
       if (notificationResponse.payload != null) {
-        String url = notificationResponse.payload!
-            .replaceFirst('https://api.nyoko.com', "");
-        GoRouter.of(navigatorKey.currentContext!).push(url);
+        print(notificationResponse.payload);
+
+        /// if payload is file path or not
+
+        if (await isFilePath(notificationResponse.payload!)) {
+          openFileManager(
+            androidConfig: AndroidConfig(
+              folderType: FolderType.recent,
+            ),
+            iosConfig: IosConfig(
+              // Path is case-sensitive here.
+              subFolderPath: notificationResponse.payload!,
+            ),
+          );
+        } else if (notificationResponse.payload == 'photos-redirect://') {
+          String _url = "photos-redirect://";
+          launchUrl(Uri.parse(_url));
+        } else if (isAppLink(notificationResponse.payload!)) {
+          String url = notificationResponse.payload!
+              .replaceFirst('https://api.nyoko.com', "");
+          GoRouter.of(navigatorKey.currentContext!).push(url);
+        }
       }
     });
     super.initState();
@@ -476,10 +506,10 @@ class _MyAppState extends State<MyApp> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ProfileP()),
-        ChangeNotifierProvider(create: (_) => ChatProvider()),
       ],
       child: GetMaterialApp.router(
         debugShowCheckedModeBanner: false,
+        navigatorObservers: [NavigatorObserver()],
         themeMode: ThemeMode.dark,
         // key: navigatorKey,
         title: 'NYOKO',

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/settings/account_settings/blocked_model.dart';
@@ -195,13 +196,42 @@ class AccountController extends GetxController {
     });
   }
 
-  unBlockAccount(int userId) async {
+  unBlockAccount(int userId, index, context) async {
     await UserData().unblockUser(userId).then((value) {
       if (value == 200) {
+        showSnackBar("The user has been unblocked.", true, context);
         HomeController homeController = Get.find();
         homeController.pagingController.value.refresh();
-        getBlockedUsers();
+
+        blockedUsers.removeAt(index);
+        print(blockedUsers.length);
+        blockedUsers.refresh();
+      } else {
+        showSnackBar(
+            "Failed to unblock user. Try again later!", false, context);
       }
     });
   }
+
+  showSnackBar(text, bool success, context) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(
+          text,
+          style: const TextStyle(
+            fontFamily: 'lato',
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: Color.fromARGB(255, 238, 238, 238),
+          ),
+        ),
+        backgroundColor: success == true
+            ? ColorConsts.kAcceptButtonColor
+            : const Color.fromARGB(255, 255, 69, 58),
+        dismissDirection: DismissDirection.up,
+        behavior: SnackBarBehavior.floating,
+        margin: EdgeInsets.only(
+            bottom: MediaQuery.of(context).size.height - 70,
+            left: 10,
+            right: 10),
+      ));
 }

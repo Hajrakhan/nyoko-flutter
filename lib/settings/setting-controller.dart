@@ -3,12 +3,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/auth/message.dart';
+import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/common.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/contactus.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -189,10 +191,11 @@ class SettingController extends GetxController {
 
     Profile.switchProfile().then((value) async {
       Get.delete<PhotoshootController>();
+      await Get.delete<ChatControllerGetx>();
+
       EasyLoading.dismiss();
       BottombarController bottombarController = Get.find();
       bottombarController.onUpdated(0);
-      NotificationController notificationController = Get.find();
       // NotificationC
       PersistentNavBarNavigator.pushNewScreen(context,
           withNavBar: false, screen: SplashScreen());

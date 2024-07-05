@@ -15,7 +15,7 @@ class LocationData {
       } else {
         throw Exception(utf8.decode(response.bodyBytes));
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }

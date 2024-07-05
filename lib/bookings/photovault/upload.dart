@@ -15,6 +15,8 @@ import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/bookings/photovault/imageShow.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/bookings/photovault/viewPicture.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class UploadManagerScreen extends StatelessWidget {
   final int bookingId;
@@ -89,13 +91,15 @@ class UploadManagerScreen extends StatelessWidget {
                           }
                           return Obx(() => GestureDetector(
                                 onTap: () {
-                                  GoRouter.of(context).push(
-                                      '/${'/${AppRoutes.viewPictureScreen}'}',
-                                      extra: {
-                                        "url": filerManagerController
-                                            .allFiles[index - 1]["url"]!,
-                                        "fromFile": false,
-                                      });
+                                  PersistentNavBarNavigator.pushNewScreen(
+                                      context,
+                                      screen: ViewPictureScreen(
+                                        url: filerManagerController
+                                            .allFiles[index - 1]['url'],
+                                        fromFile: filerManagerController
+                                            .allFiles
+                                            .value[index - 1]["isFile"],
+                                      ));
                                 },
                                 child: filerManagerController
                                             .allFiles[index - 1]["isFile"] ==
@@ -179,103 +183,97 @@ class UploadManagerScreen extends StatelessWidget {
     bool isImage =
         ['jpg', 'jpeg', 'png', 'gif'].contains(fileType.toLowerCase());
 
-    return GestureDetector(
-        onTap: (() => GoRouter.of(context!)
-                .push('/${AppRoutes.viewPictureScreen}', extra: {
-              "url": url,
-              "fromFile": true,
-            })),
-        child: isLoading == false
-            ? Image.file(
-                File(url),
-                height: 130,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              )
-            : Stack(
-                children: [
-                  ImageFiltered(
-                    imageFilter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(7),
-                          border: Border.all(
-                            width: 1.0, // Specify the width of the border
-                          )),
-                      child: Image.file(
-                        File(url),
-                        height: 130,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
+    return isLoading == false
+        ? Image.file(
+            File(url),
+            height: 130,
+            width: double.infinity,
+            fit: BoxFit.cover,
+          )
+        : Stack(
+            children: [
+              ImageFiltered(
+                imageFilter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
+                child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(7),
+                      border: Border.all(
+                        width: 1.0, // Specify the width of the border
+                      )),
+                  child: Image.file(
+                    File(url),
+                    height: 130,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
                   ),
-                  Positioned(
-                    left: 9,
-                    right: 9,
-                    bottom: 40,
-                    child: Column(
+                ),
+              ),
+              Positioned(
+                left: 9,
+                right: 9,
+                bottom: 40,
+                child: Column(
+                  children: [
+                    const Text(
+                      '533kb/2mb',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: 11,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w700,
+                          color: ColorConsts.kBackgroundColor),
+                    ),
+                    const SizedBox(
+                      height: 5,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text(
-                          '533kb/2mb',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              fontSize: 11,
-                              fontFamily: kFontFamily,
-                              fontWeight: FontWeight.w700,
-                              color: ColorConsts.kBackgroundColor),
+                        Container(
+                          width: 50,
+                          decoration: const BoxDecoration(
+                              color: ColorConsts.kBackgroundColor,
+                              borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(
+                                      AlignmentConstants.borderRadius),
+                                  bottomLeft: Radius.circular(
+                                      AlignmentConstants.borderRadius))),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 4,
+                          ),
                         ),
-                        const SizedBox(
-                          height: 5,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: 50,
-                              decoration: const BoxDecoration(
-                                  color: ColorConsts.kBackgroundColor,
-                                  borderRadius: BorderRadius.only(
-                                      topLeft: Radius.circular(
-                                          AlignmentConstants.borderRadius),
-                                      bottomLeft: Radius.circular(
-                                          AlignmentConstants.borderRadius))),
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 4,
-                              ),
-                            ),
-                            Container(
-                              width: 50,
-                              decoration: BoxDecoration(
-                                  color: ColorConsts.kBodyTextColor,
-                                  borderRadius: const BorderRadius.only(
-                                      bottomRight: Radius.circular(
-                                          AlignmentConstants.borderRadius),
-                                      topRight: Radius.circular(
-                                          AlignmentConstants.borderRadius)),
-                                  border: Border.all(
-                                      color: ColorConsts.kBodyTextColor)),
-                              padding: const EdgeInsets.symmetric(vertical: 3),
-                            )
-                          ],
-                        ),
+                        Container(
+                          width: 50,
+                          decoration: BoxDecoration(
+                              color: ColorConsts.kBodyTextColor,
+                              borderRadius: const BorderRadius.only(
+                                  bottomRight: Radius.circular(
+                                      AlignmentConstants.borderRadius),
+                                  topRight: Radius.circular(
+                                      AlignmentConstants.borderRadius)),
+                              border: Border.all(
+                                  color: ColorConsts.kBodyTextColor)),
+                          padding: const EdgeInsets.symmetric(vertical: 3),
+                        )
                       ],
                     ),
-                  ),
-                  Positioned(
-                      bottom: 0,
-                      left: 0,
-                      child: Text(
-                        url.split('/').last,
-                        style: const TextStyle(
-                          overflow: TextOverflow.ellipsis,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                          fontFamily: kFontFamily,
-                        ),
-                      ))
-                ],
-              ));
+                  ],
+                ),
+              ),
+              Positioned(
+                  bottom: 0,
+                  left: 0,
+                  child: Text(
+                    url.split('/').last,
+                    style: const TextStyle(
+                      overflow: TextOverflow.ellipsis,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: kFontFamily,
+                    ),
+                  ))
+            ],
+          );
   }
 }
