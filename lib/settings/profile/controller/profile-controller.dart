@@ -98,6 +98,9 @@ class ProfileController extends GetxController {
   get portflio => portfolioController.portfolio;
 
   initializeController() {
+    error.value = "";
+    isError.value = false;
+
     firstName.text = profile.value.firstName!;
     lastName.text = profile.value.lastName!;
     gender.value = genderOptions.contains(profile.value.gender)

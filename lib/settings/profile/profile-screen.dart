@@ -40,36 +40,25 @@ class ProfileScreen extends StatelessWidget {
                 EasyLoading.show(status: 'Loading');
                 return SizedBox();
               } else {
+                profileController.initializeController();
+
                 EasyLoading.dismiss();
                 return ContainedTabBarView(
                   tabs: [
                     SizedBox(
-                      width:
-                          // isVefiedPhotographer
-                          //     ?
-                          MediaQuery.of(context).size.width * 0.29,
-                      //     : MediaQuery.of(context).size.width * 0.44,
+                      width: MediaQuery.of(context).size.width * 0.29,
                       child: const Tab(
                         text: 'Profile',
                       ),
                     ),
                     SizedBox(
-                      width:
-                          // isVefiedPhotographer
-                          //     ?
-                          MediaQuery.of(context).size.width * 0.29,
-                      //     : MediaQuery.of(context).size.width * 0.44,
+                      width: MediaQuery.of(context).size.width * 0.29,
                       child: const Tab(
                         text: 'Edit Profile',
                       ),
                     ),
-                    // if (isVefiedPhotographer)
                     SizedBox(
-                      width:
-                          // isVefiedPhotographer
-                          // ?
-                          MediaQuery.of(context).size.width * 0.30,
-                      //     : MediaQuery.of(context).size.width * 0.45,
+                      width: MediaQuery.of(context).size.width * 0.30,
                       child: const Tab(
                         text: 'Portfolio',
                       ),
@@ -88,7 +77,6 @@ class ProfileScreen extends StatelessWidget {
                   views: [
                     ProfileShow(),
                     EditProfile(),
-                    // if (isVefiedPhotographer)
                     const PotfolioWidget(),
                   ],
                   tabBarViewProperties: const TabBarViewProperties(),

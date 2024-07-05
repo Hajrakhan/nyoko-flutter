@@ -27,9 +27,7 @@ class BookingDetailController extends GetxController {
 
   setSelectedBooking(BookingModel booking) {
     selectedBooking = booking.obs;
-
     photovaultController.getDeliverables(selectedBooking!.value.id);
-    photovaultController.getFiles(selectedBooking!.value.id!);
   }
 
   @override

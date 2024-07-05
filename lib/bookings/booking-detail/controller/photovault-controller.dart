@@ -92,6 +92,7 @@ class PhotovaultController extends GetxController {
   }
 
   Future getDeliverables(bookingId) async {
+    print('get deliverables');
     isLoading.value = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     deliverables = await photovaultBackend.getFolders();
@@ -103,6 +104,8 @@ class PhotovaultController extends GetxController {
   }
 
   Future<void> getFiles(int bookingId) async {
+    print('get files');
+
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     dropboxFile = await photovaultBackend.getPictures(bookingId);
     if (filerManagerController.jobs.isNotEmpty) {

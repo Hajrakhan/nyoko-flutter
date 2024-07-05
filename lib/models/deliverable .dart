@@ -6,6 +6,12 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/models/user.dart';
 
+DeliverableModel deliverableDataFromJson(String str) =>
+    DeliverableModel.fromJson(json.decode(str));
+
+String deliverableDataToJson(DeliverableModel data) =>
+    json.encode(data.toJson());
+
 class DeliverableModel {
   DeliverableModel({
     required this.id,

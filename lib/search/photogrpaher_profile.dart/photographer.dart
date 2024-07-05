@@ -1070,6 +1070,7 @@ class PhotographerProfile extends StatelessWidget {
                       EasyLoading.show(status: 'Blocking');
 
                       await UserData().blockUser(snapshot.id!).then((value) {
+                        EasyLoading.dismiss();
                         if (value == 201) {
                           HomeController homeController = Get.find();
                           ChatControllerGetx chatControllerGetx = Get.find();
