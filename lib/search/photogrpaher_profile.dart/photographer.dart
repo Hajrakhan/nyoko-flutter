@@ -1067,6 +1067,8 @@ class PhotographerProfile extends StatelessWidget {
                   width: MediaQuery.of(context).size.width * 0.9,
                   child: TextButton(
                     onPressed: () async {
+                      EasyLoading.show(status: 'Blocking');
+
                       await UserData().blockUser(snapshot.id!).then((value) {
                         if (value == 201) {
                           HomeController homeController = Get.find();

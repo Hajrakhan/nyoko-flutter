@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
@@ -101,6 +102,8 @@ class RequestCard extends StatelessWidget {
                   ),
                   onPressed: () {
                     Get.delete<BookingDetailController>();
+                    Get.delete<PhotovaultController>();
+
                     BookingDetailController bookingDetailController =
                         Get.put(BookingDetailController());
                     bookingDetailController.setSelectedBooking(booking!);

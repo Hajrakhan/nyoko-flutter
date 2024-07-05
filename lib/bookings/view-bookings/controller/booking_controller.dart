@@ -1,18 +1,8 @@
-import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
-
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class PhotoshootController extends GetxController {
   List<String> get pendingBookingStatus => ["Pending", 'Confirmed'];

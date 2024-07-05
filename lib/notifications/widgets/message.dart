@@ -90,7 +90,8 @@ class MessageTile extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          if (isMe && profileImageUrl != '') showProfileImage(profileImageUrl)
+          // if (isMe && profileImageUrl != '')
+          showProfileImage(profileImageUrl)
           // Container(
           //   width: 20,
           //   height: 20,
@@ -133,7 +134,7 @@ Widget showProfileImage(profileImageUrl) => Container(
         height: 20,
         placeholder: (context, url) => Shimmer.fromColors(
           baseColor: Colors.grey[300]!,
-          highlightColor: Colors.grey[100]!,
+          highlightColor: const Color.fromARGB(255, 104, 91, 91)!,
           child: Container(
             color: Colors.grey,
             width: 20,

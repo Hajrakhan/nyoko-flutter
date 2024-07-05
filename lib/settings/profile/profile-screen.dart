@@ -15,7 +15,7 @@ import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 class ProfileScreen extends StatelessWidget {
   Function()? onPressed;
   ProfileScreen({super.key, this.onPressed});
-  int currentIndex = 4;
+  int currentIndex = 1;
   ProfileController profileController = Get.put(ProfileController());
 
   @override
@@ -76,6 +76,7 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ],
                   tabBarProperties: tabBarProperties,
+                  initialIndex: currentIndex,
                   onChange: (index) {
                     if (index == 1) {
                       profileController.error.value = "";
