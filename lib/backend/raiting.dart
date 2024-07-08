@@ -10,7 +10,8 @@ class BookingReviwsData {
       int id) async {
     try {
       final response = await ApiWrapper.get('/review/user/$id/');
-      ReviewByUserId reviewByUserId = reviewByUserIdFromJson(response.body);
+      ReviewByUserId reviewByUserId =
+          reviewByUserIdFromJson(utf8.decode(response.bodyBytes));
       return reviewByUserId;
     } catch (e) {
       throw Exception(e);
