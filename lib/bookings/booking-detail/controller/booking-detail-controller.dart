@@ -19,6 +19,13 @@ class BookingDetailController extends GetxController {
   Rx<BookingModel>? selectedBooking;
   Rx<bool> isLoading = false.obs;
   PhotovaultController photovaultController = Get.put(PhotovaultController());
+  final userActionStatuses = ['Pending', 'Delivered', 'Completed'];
+  final photographerActionStatuses = [
+    'Pending',
+    'Confirmed',
+    'Delivered',
+    'Completed'
+  ];
 
   reset() {
     isError.value = false;
@@ -27,13 +34,16 @@ class BookingDetailController extends GetxController {
 
   setSelectedBooking(BookingModel booking) {
     selectedBooking = booking.obs;
-    photovaultController.getDeliverables(selectedBooking!.value.id);
+    if (userActionStatuses.contains(bookingStatus) ||
+        photographerActionStatuses.contains(bookingStatus)) {
+      photovaultController.getDeliverables(selectedBooking!.value.id);
+    }
   }
+
+  String get bookingStatus => selectedBooking!.value.bookingStatus!.name;
 
   @override
   void onInit() {
-    // TODO: implement onInit
-
     reset();
     super.onInit();
   }

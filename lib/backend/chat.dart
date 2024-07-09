@@ -63,10 +63,10 @@ class ChatController {
     }
   }
 
-  Future<Message> sendMessage(Message message) async {
+  Future<Message> sendMessage(Map message) async {
     try {
       final response = await ApiWrapper.post('/chat/message/',
-          body: message.toMap(), isauthenticated: true);
+          body: message, isauthenticated: true);
       if (response.statusCode == 201) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         final message = Message.fromJson(data);

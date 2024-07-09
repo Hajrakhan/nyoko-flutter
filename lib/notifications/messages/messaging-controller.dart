@@ -25,7 +25,6 @@ class MessagingController extends GetxController {
       chat.stream
           .where((event) => event != 'messages_past')
           .listen((event) async {
-        print('hey');
         //listen to new messages
         try {
           final data = json.decode(event);
@@ -47,17 +46,14 @@ class MessagingController extends GetxController {
         }
       });
       messages.refresh();
-      print('connected');
-
-      // ignore: empty_catches
-    } catch (e) {}
+    } catch (e) {
+      print(e);
+    }
   }
 
   void addMessage(Message message) {
     // Check if the message ID is not already present in _messages list
     bool isMessagePresent = messages.any((msg) => msg.id == message.id);
-
-    // If message ID is not present, add it to the beginning of the list
     if (!isMessagePresent) {
       messages.insert(0, message);
     }
@@ -79,15 +75,10 @@ class MessagingController extends GetxController {
 
   Future<void> sendMessage(Message message) async {
     try {
-      Message messageSent = await chatController.sendMessage(message);
+      Message messageSent = await chatController.sendMessage(message.toMap());
       int chatId = messageSent.chatId!;
-
-      //if not already in chats
       if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
-      //now add the last message to the chat
-      // paginatedChats[paginatedChats.indexWhere((element) => element.chat!.id == chatId)].message =
-      // messageSent;
-      //add message to the list of messages
+
       addMessage(messageSent);
     } catch (e) {
       rethrow;

@@ -112,8 +112,8 @@ class UploadManagerScreen extends StatelessWidget {
                                         context: context)
                                     : ImageShowElement(
                                         bookingStatus: bookingStatus,
-                                        deliverableId:
-                                            photovaultController.folderName!.id,
+                                        deliverableId: photovaultController
+                                            .folderName!.id!,
                                         url: filerManagerController
                                             .allFiles[index - 1]["url"]!,
                                         thumbnail: '',

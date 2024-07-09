@@ -28,7 +28,7 @@ class NotificationController extends GetxController {
   RxBool announcementsLoading = false.obs;
   var channel;
   RxBool hasUnseenMessages = false.obs;
-  ChatControllerGetx chatControllerGetx = Get.put(ChatControllerGetx());
+  ChatControllerGetx chatControllerGetx = Get.find();
 
   fetchAllNotifications() async {
     chatControllerGetx.getChats();

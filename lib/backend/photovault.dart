@@ -87,6 +87,21 @@ class PhotovaultBackend {
     }
   }
 
+  Future<DeliverableModel?> getFolder(bookingId) async {
+    try {
+      final response = await ApiWrapper.get('/files/get-dilivry/$bookingId',
+          isauthenticated: true);
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+
+        DeliverableModel folder = DeliverableModel.fromMap(data["dilerable"]);
+        return folder;
+      } else {}
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   //{{BASE_URL}}/files/upload-file-to-dropbox/
   //upload file to dropbox
   //takes in the booking id and the file

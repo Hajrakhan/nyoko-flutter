@@ -14,16 +14,16 @@ String deliverableDataToJson(DeliverableModel data) =>
 
 class DeliverableModel {
   DeliverableModel({
-    required this.id,
-    required this.booking,
+    this.id,
+    this.booking,
     this.folder,
     this.downloadLink,
-    required this.totalFiles,
-    required this.downloadable,
+    this.totalFiles,
+    this.downloadable,
   });
 
-  int id;
-  Booking booking;
+  int? id;
+  Booking? booking;
   String? folder;
   String? downloadLink;
   int? totalFiles;
@@ -63,7 +63,7 @@ class DeliverableModel {
 
   Map<String, dynamic> toMap() => {
         "id": id,
-        "booking": booking.toMap(),
+        "booking": booking!.toMap(),
         "folder": folder,
         "download_link": downloadLink,
         "totalFiles": totalFiles,

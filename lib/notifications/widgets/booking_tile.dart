@@ -5,41 +5,36 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
-import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/bookings/create-booking/revise-booking.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class BookingTile extends StatelessWidget {
-  final DateTime date;
-  final String message;
-  final String price;
-  final bool isPhotographer;
-  final DateTime endTime;
-  final BookingItemBookingModel? bookingItem;
   final bool isMe;
   final String profileImageUrl;
+  int chatId;
+  String? name;
+  String type;
+  int? bookingId;
+  int? messageId;
 
   BookingModel? booking;
   BookingTile(
       {super.key,
-      required this.price,
+      this.messageId,
+      required this.type,
+      this.bookingId,
+      this.name,
       required this.isMe,
-      required this.message,
-      required this.endTime,
-      required this.date,
-      required this.isPhotographer,
+      required this.chatId,
       required this.profileImageUrl,
-      this.bookingItem,
       this.booking});
 
   @override
   Widget build(BuildContext context) {
-    print(isMe);
-    PhotoshootController photoshootController = Get.find();
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
@@ -51,7 +46,6 @@ class BookingTile extends StatelessWidget {
           const SizedBox(width: 10),
           Container(
             width: MediaQuery.of(context).size.width * 0.6,
-            padding: const EdgeInsets.symmetric(vertical: 15),
             decoration: BoxDecoration(
               color: ColorConsts.kCardsColor,
               borderRadius:
@@ -62,11 +56,15 @@ class BookingTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: EdgeInsets.only(left: 10, bottom: 10),
+                  padding: const EdgeInsets.only(top: 10, left: 10, bottom: 10),
                   child: Text(
-                    ProfileController().isVerifiedPhotographer == true
-                        ? "Booking Request Recieved"
-                        : "Booking Request Initiated",
+                    type == "booking"
+                        ? ProfileController().isVerifiedPhotographer == true
+                            ? "Booking Request Recieved"
+                            : "Booking Request Initiated"
+                        : ProfileController().isVerifiedPhotographer == true
+                            ? 'Revision Request Sent'
+                            : 'Revision Request Recieved',
                     style: AppStyles.smallBodySemiBold(
                         ColorConsts.kHeadingsAndLogosColor),
                   ),
@@ -78,9 +76,8 @@ class BookingTile extends StatelessWidget {
                   indent: 0,
                 ),
                 Padding(
-                    padding: const EdgeInsets.only(
-                      top: 10,
-                      left: 10,
+                    padding: const EdgeInsets.all(
+                      10,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,41 +105,161 @@ class BookingTile extends StatelessWidget {
                                   future: ProfileController().getMyCurrency(),
                                   builder: (context, snapshot) {
                                     return Text(
-                                      '${snapshot.data} ${price.substring(0, 3)}',
+                                      booking!.price == null
+                                          ? ''
+                                          : '${snapshot.data} ${booking!.price!.substring(0, 2)}',
                                       style: AppStyles.captionBold(),
                                     );
                                   }),
                             )
                           ],
                         ),
-
+                        const SizedBox(
+                          height: 5,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            const Icon(
+                              Icons.location_on,
+                              color: ColorConsts.kCancelButtonColor,
+                              size: 16,
+                            ),
+                            Container(
+                                width: MediaQuery.of(context).size.width * 0.5,
+                                padding:
+                                    const EdgeInsets.only(left: 7, right: 10),
+                                child: Text(booking!.bookingLocation!,
+                                    maxLines: 3,
+                                    style: const TextStyle(
+                                      color: ColorConsts.kBodyTextColor,
+                                      overflow: TextOverflow.ellipsis,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 12.0,
+                                    )))
+                          ],
+                        ),
                         Padding(
                           padding: const EdgeInsets.only(
                             top: 10,
                           ),
                           child: Container(
-                            margin: EdgeInsets.only(right: 10),
+                            margin: const EdgeInsets.only(right: 10),
                             padding: const EdgeInsets.all(8.0),
                             decoration: BoxDecoration(
                               border: Border.all(color: ColorConsts.otherGrey),
                               borderRadius: BorderRadius.circular(5.0),
                             ),
-                            child: Text(message,
+                            child: Text(booking!.about,
                                 maxLines: null,
                                 overflow: TextOverflow.visible,
                                 style: AppStyles.caption()),
                           ),
-                        )
-
-                        //Devider
+                        ),
                       ],
-                    ))
+                    )),
+                if (ProfileController().isVerifiedPhotographer && !isMe)
+                  Column(
+                    children: [
+                      const Divider(
+                        color: ColorConsts.otherGrey,
+                        thickness: 0.5,
+                        height: 0,
+                        indent: 0,
+                      ),
+                      InkWell(
+                        onTap: () {
+                          CreateBookingController createBookingController =
+                              Get.put(CreateBookingController());
+                          createBookingController.initialize(booking!);
+                          PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: ReviseBookingScreen(
+                                  bookingModel: booking!, chatId: chatId));
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text("Request a revision",
+                                  maxLines: null,
+                                  overflow: TextOverflow.visible,
+                                  style: AppStyles.smallBodySemiBold(
+                                      ColorConsts.kHeadingsAndLogosColor)),
+                              const Icon(
+                                Icons.arrow_forward_ios,
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                                size: 15,
+                              )
+                            ],
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                if (!ProfileController().isVerifiedPhotographer && !isMe)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: button(
+                            "Cancel", ColorConsts.kCancelButtonColor, () {}),
+                      ),
+                      Expanded(
+                          child: button(
+                              "Accept", ColorConsts.kAcceptButtonColor, () {
+                        ///revise a photoshoot
+                        CreateBookingController createBookingController =
+                            Get.put(CreateBookingController());
+                        createBookingController.acceptARevison(
+                            messageId,
+                            "accepted",
+                            BookingModel(
+                                startDate: DateTime(
+                                    booking!.startDate.year,
+                                    booking!.startDate.month,
+                                    booking!.startDate.day,
+                                    booking!.startDate.hour),
+                                endDate: DateTime(
+                                    booking!.endDate.year,
+                                    booking!.endDate.month,
+                                    booking!.endDate.day,
+                                    booking!.endDate.hour),
+                                bookingLocation: booking!.bookingLocation,
+                                bookingItemInt: booking!.bookingItemInt,
+                                price: booking!.price,
+                                about: booking!.about,
+                                lat: booking!.lat,
+                                lng: booking!.lng,
+                                booking_id: bookingId),
+                            context);
+                      })),
+                    ],
+                  ),
               ],
             ),
           ),
           const SizedBox(width: 10),
           if (isMe && profileImageUrl != '') showProfileImage(profileImageUrl),
         ],
+      ),
+    );
+  }
+
+  Widget button(text, color, onPressed) {
+    return InkWell(
+      onTap: onPressed,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 10),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.22),
+        ),
+        child: Center(
+          child: Text(text,
+              style: AppStyles.captionBold(
+                  color: ColorConsts.kHeadingsAndLogosColor)),
+        ),
       ),
     );
   }
@@ -156,7 +273,8 @@ class BookingTile extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.only(left: 7, right: 10),
-            child: Text('${date.year}-${date.month}-${date.day}',
+            child: Text(
+                '${booking!.startDate.year}-${booking!.startDate.month}-${booking!.startDate.day}',
                 style: AppStyles.captionBold()),
           ),
         ],
@@ -171,7 +289,7 @@ class BookingTile extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(left: 7),
             child: Text(
-                '${CommonFunctions.formatTime(date.hour, date.minute)} - ${CommonFunctions.formatTime(endTime.hour, endTime.minute)}',
+                '${CommonFunctions.formatTime(booking!.startDate.hour, booking!.startDate.minute)} - ${CommonFunctions.formatTime(booking!.endDate.hour, booking!.endDate.minute)}',
                 style: AppStyles.captionBold()),
           ),
         ],

@@ -103,7 +103,6 @@ class RequestCard extends StatelessWidget {
                   onPressed: () {
                     Get.delete<BookingDetailController>();
                     Get.delete<PhotovaultController>();
-
                     BookingDetailController bookingDetailController =
                         Get.put(BookingDetailController());
                     bookingDetailController.setSelectedBooking(booking!);

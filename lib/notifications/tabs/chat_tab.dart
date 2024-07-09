@@ -59,7 +59,8 @@ class _ChatTabState extends State<ChatTab> {
                       ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
                       : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
                   time: timeAgo(chats.message?.created),
-                  subtitle: chats.message!.type == 'booking'
+                  subtitle: chats.message!.type == 'booking' ||
+                          chats.message!.type == 'revision_request'
                       ? chats.message!.bookingModel!.about!
                       : chats.message?.message ?? '',
                   isSeen: isPhotographer

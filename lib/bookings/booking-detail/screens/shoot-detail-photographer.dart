@@ -231,59 +231,53 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
           Expanded(
             child: photovaultController.isLoading.value == true
                 ? uploadButtonShimmer(context)
-                : photovaultController.deliverables.isEmpty
-                    ? Text('No deliverables found',
-                        style: AppStyles.bodySemiBold())
-                    : GestureDetector(
-                        onTap: () {
-                          PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: UploadManagerScreen(
-                                bookingStatus: bookingStatus,
-                                bookingId: int.parse(photovaultController
-                                    .folderName!.folder!
-                                    .split('/')[1]),
-                                folderName:
-                                    photovaultController.folderName!.folder ??
-                                        '',
-                              ));
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          // margin: const EdgeInsets.only(right: 10),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(
-                                  AlignmentConstants.borderRadius),
-                              border: Border.all(
-                                  color: ColorConsts.kHighlightColor,
-                                  width: 0.9)),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              SvgPicture.asset(
-                                'assets/icons/upload.svg',
-                                height: 20,
-                                fit: BoxFit.fitWidth,
-                                allowDrawingOutsideViewBox: true,
-                                colorFilter: const ColorFilter.mode(
-                                    ColorConsts.kHighlightColor,
-                                    BlendMode.srcATop),
-                              ),
-                              const SizedBox(
-                                width: 10,
-                              ),
-                              Text(
-                                  bookingStatus != 'Confirmed'
-                                      ? 'Edit Photos'
-                                      : 'Upload Photos',
-                                  style: const TextStyle(
-                                    fontFamily: kFontFamily,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                  )),
-                            ],
+                : GestureDetector(
+                    onTap: () {
+                      PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: UploadManagerScreen(
+                            bookingStatus: bookingStatus,
+                            bookingId: int.parse(photovaultController
+                                .folderName!.folder!
+                                .split('/')[1]),
+                            folderName:
+                                photovaultController.folderName!.folder ?? '',
+                          ));
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      // margin: const EdgeInsets.only(right: 10),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                              AlignmentConstants.borderRadius),
+                          border: Border.all(
+                              color: ColorConsts.kHighlightColor, width: 0.9)),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset(
+                            'assets/icons/upload.svg',
+                            height: 20,
+                            fit: BoxFit.fitWidth,
+                            allowDrawingOutsideViewBox: true,
+                            colorFilter: const ColorFilter.mode(
+                                ColorConsts.kHighlightColor, BlendMode.srcATop),
                           ),
-                        ),
+                          const SizedBox(
+                            width: 10,
+                          ),
+                          Text(
+                              bookingStatus != 'Confirmed'
+                                  ? 'Edit Photos'
+                                  : 'Upload Photos',
+                              style: const TextStyle(
+                                fontFamily: kFontFamily,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              )),
+                        ],
                       ),
+                    ),
+                  ),
           ),
         ],
       ),

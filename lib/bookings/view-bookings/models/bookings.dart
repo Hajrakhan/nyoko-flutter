@@ -29,7 +29,7 @@ class BookingModel {
       this.paymentStatus,
       required this.startDate,
       required this.endDate,
-      required this.bookingItemId,
+      this.bookingItemId,
       required this.about,
       this.price,
       this.priceindigit,
@@ -40,6 +40,7 @@ class BookingModel {
       this.lng,
       this.booking_id,
       this.updated,
+      this.bookingItemInt,
       this.dispute});
 
   int? id;
@@ -50,6 +51,8 @@ class BookingModel {
   final DateTime startDate;
   final DateTime endDate;
   final BookingItemBookingModel? bookingItemId;
+  final int? bookingItemInt;
+
   final String about;
   String? price;
   String? priceindigit;
@@ -64,22 +67,29 @@ class BookingModel {
 
   factory BookingModel.fromMap(Map<String, dynamic> json) => BookingModel(
         id: json["id"],
-        photographer: UserModel.fromMap(json["photographer"]),
-        user: UserModel.fromMap(json["user"]),
+        photographer: json["photographer"] == null
+            ? null
+            : UserModel.fromMap(json["photographer"]),
+        user: json["user"] == null ? null : UserModel.fromMap(json["user"]),
         paymentStatus: json["payment_status"],
         startDate: DateTime.parse(json["start_date"]),
         endDate: DateTime.parse(json["end_date"]),
         bookingItemId:
-            BookingItemBookingModel.fromMap(json["bookingItem_id"] ?? {}),
+            json["bookingItem_id"] == null || json["bookingItem_id"] is int
+                ? null
+                : BookingItemBookingModel.fromMap(json["bookingItem_id"] ?? {}),
         about: json["about"],
+        bookingItemInt:
+            json["bookingItem_id"] is int ? json["bookingItem_id"] : null,
         dispute: json["dispute"],
         price: json["price"],
         priceindigit: json["priceindigit"].toString(),
-        bookingStatus: BookingStatus.fromMap(json["status"]),
+        bookingStatus: json["status"] == null
+            ? null
+            : BookingStatus.fromMap(json["status"]),
         bookingLocation: json["location"] ?? "",
         lat: json["lat"] ?? "",
         lng: json["lng"] ?? "",
-        created: DateTime.parse(json["created"]),
         updated:
             json["updated"] == null ? null : DateTime.parse(json["updated"]),
       );
@@ -88,8 +98,11 @@ class BookingModel {
         "start_date": startDate.toIso8601String(),
         "end_date": endDate.toIso8601String(),
         "location": bookingLocation,
-        "bookingItem_id": bookingItemId?.id as int,
+        "bookingItem_id":
+            bookingItemId == null ? bookingItemInt : bookingItemId?.id as int,
         "about": about,
+        "price": price,
+        "priceindigit": priceindigit,
         "lat": lat,
         "lng": lng,
         "booking_id": booking_id

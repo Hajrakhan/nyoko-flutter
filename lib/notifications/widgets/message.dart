@@ -92,17 +92,6 @@ class MessageTile extends StatelessWidget {
           const SizedBox(width: 10),
           // if (isMe && profileImageUrl != '')
           showProfileImage(profileImageUrl)
-          // Container(
-          //   width: 20,
-          //   height: 20,
-          //   decoration: BoxDecoration(
-          //     shape: BoxShape.circle,
-          //     image: CachedNetworkImage(
-          //       imageUrl: NetworkImage(profileImageUrl),
-          //       fit: BoxFit.cover,
-          //     ),
-          //   ),
-          // ),
         ],
       ),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),

@@ -38,6 +38,7 @@ class ReviewsController extends GetxController {
 
 //get all user reviews
   Future<ReviewByUserId?> fetchAllReviewsByUserId(int id) async {
+    loading.value = false; //////
     loading.value = true;
     await BookingReviwsData.getPhotogrpaherUserReviewsByUserId(id)
         .then((value) => {
