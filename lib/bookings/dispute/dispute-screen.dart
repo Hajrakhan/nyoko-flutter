@@ -7,13 +7,13 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-controller.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class Dispute extends StatelessWidget {
   BookingDetailController controller = Get.find();
   DisputeController disputeController = Get.put(DisputeController());
+  int? bookingId;
   @override
   Widget build(BuildContext context) {
     if (controller.selectedBooking!.value.bookingStatus!.name != 'Pending' &&
@@ -22,23 +22,164 @@ class Dispute extends StatelessWidget {
       return Obx(() => Container(
             padding: const EdgeInsets.all(5),
             child: controller.selectedBooking!.value.dispute == true
-                ? const Row(
+                ? Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.help_center,
                         size: 22,
                         color: ColorConsts.kBodyTextColor,
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 5,
                       ),
-                      Text(
-                        'This booking is in dispute',
-                        style: TextStyle(
-                            color: ColorConsts.kTextColor,
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold),
+                      InkWell(
+                        onTap: () {
+                          disputeController.reset();
+                          print('hi');
+                          showModalBottomSheet(
+                              // enableDrag: true,
+                              // isDismissible: true,
+                              isScrollControlled: true,
+                              context: context,
+                              backgroundColor: ColorConsts.kCardsColor,
+                              constraints: const BoxConstraints(),
+                              shape: const RoundedRectangleBorder(
+                                // <-- SEE HERE
+                                borderRadius: BorderRadius.vertical(
+                                  top: Radius.circular(20),
+                                ),
+                              ),
+                              builder: (context) {
+                                return Container(
+                                  decoration: const BoxDecoration(
+                                    color: ColorConsts.kCardsColor,
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(20),
+                                    ),
+                                  ),
+                                  padding: EdgeInsets.only(
+                                      bottom: MediaQuery.of(context)
+                                          .viewInsets
+                                          .bottom,
+                                      left: 20,
+                                      right: 20),
+                                  width: MediaQuery.of(context).size.width,
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: <Widget>[
+                                      Center(
+                                        child: Container(
+                                          alignment: Alignment.center,
+                                          padding: EdgeInsets.only(top: 7),
+                                          width: 40,
+                                          child: const Divider(
+                                              thickness: 5,
+                                              color: ColorConsts.other),
+                                        ),
+                                      ),
+                                      Container(
+                                          padding: const EdgeInsets.only(
+                                              top: 20, bottom: 5),
+                                          child: const Text(
+                                            'Why do you want to start a dispute?',
+                                            style: TextStyle(
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.bold,
+                                                fontFamily: kFontFamily),
+                                          )),
+                                      Text(
+                                          "Your dispute is handled anonymously. If you're reporting an intellectual property infringement, your identity may be disclosed. For immediate danger, contact local emergency services—do not delay.",
+                                          style: AppStyles.caption(
+                                              color:
+                                                  ColorConsts.kBodyTextColor)),
+                                      const SizedBox(
+                                        height: 15,
+                                      ),
+                                      disputeController.error.value != ""
+                                          ? Container(
+                                              padding: const EdgeInsets.only(
+                                                  bottom: 10),
+                                              child: InfoWidget(
+                                                content: disputeController
+                                                    .error.value,
+                                                type: disputeController
+                                                            .isError.value ==
+                                                        true
+                                                    ? AppString.error
+                                                    : AppString.success,
+                                              ),
+                                            )
+                                          : const SizedBox.shrink(),
+                                      Form(
+                                        child: SettingsReusedWidgets
+                                            .inputFeildCommon(
+                                                hintText:
+                                                    'Please provide details of your dispute here',
+                                                controller: disputeController
+                                                    .detailsController,
+                                                inputType: TextInputType.text,
+                                                obscureText: false,
+                                                maxLines: 5,
+                                                validator:
+                                                    Validators.detailValidation,
+                                                borderColor:
+                                                    ColorConsts.darkGrey),
+                                      ),
+                                      const SizedBox(
+                                        height: 20,
+                                      ),
+                                      SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.9,
+                                        child: TextButton(
+                                          onPressed: () async {},
+                                          style: ButtonStyle(
+                                            backgroundColor:
+                                                MaterialStateProperty.all(
+                                                    ColorConsts
+                                                        .kHeadingsAndLogosColor),
+                                            shape: MaterialStateProperty.all<
+                                                RoundedRectangleBorder>(
+                                              RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(7),
+                                              ),
+                                            ),
+                                            padding: MaterialStateProperty.all(
+                                              const EdgeInsets.symmetric(
+                                                  vertical: 10, horizontal: 25),
+                                            ),
+                                          ),
+                                          child: const Text(
+                                            'Submit',
+                                            style: TextStyle(
+                                              color: Colors.black,
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 16,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 40,
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              });
+                        },
+                        child: const Text(
+                          'This booking is in dispute',
+                          style: TextStyle(
+                              color: ColorConsts.kTextColor,
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold),
+                        ),
                       ),
                     ],
                   )
@@ -160,12 +301,18 @@ class Dispute extends StatelessWidget {
                                           onPressed: () async {
                                             bool? status =
                                                 await disputeController
-                                                    .startDispute(context);
+                                                    .startDispute(
+                                                        context,
+                                                        controller
+                                                            .selectedBooking!
+                                                            .value
+                                                            .id);
                                             if (status == true) {
                                               Navigator.of(context).pop();
                                               controller.selectedBooking!.value
                                                   .dispute = true;
-
+                                              controller.selectedBooking!
+                                                  .refresh();
                                               return showModalBottomSheet(
                                                   context: context,
                                                   backgroundColor:

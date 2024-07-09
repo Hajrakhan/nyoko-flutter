@@ -45,6 +45,9 @@ class NotificationTab extends StatelessWidget {
                   //delete all icon same as mark all as read
                 ],
               ),
+              const SizedBox(
+                height: 10,
+              ),
               Obx(() => notificationController.notifications.isNotEmpty
                   ? Expanded(
                       flex: 1,

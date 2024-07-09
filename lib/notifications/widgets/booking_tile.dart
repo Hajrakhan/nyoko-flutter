@@ -197,7 +197,9 @@ class BookingTile extends StatelessWidget {
                       )
                     ],
                   ),
-                if (!ProfileController().isVerifiedPhotographer && !isMe)
+                if (!ProfileController().isVerifiedPhotographer &&
+                    !isMe &&
+                    type != "revision_accepted")
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.end,
@@ -237,6 +239,15 @@ class BookingTile extends StatelessWidget {
                       })),
                     ],
                   ),
+                if (type == "revision_accepted")
+                  Row(
+                    children: [
+                      Expanded(
+                        child: button(
+                            "Accepted", ColorConsts.kAcceptButtonColor, () {}),
+                      ),
+                    ],
+                  )
               ],
             ),
           ),

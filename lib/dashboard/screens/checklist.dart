@@ -155,12 +155,14 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
                     GestureDetector(
                       onTap: () async {
-                        await PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: ProfileScreen());
+                        if (user.checklist!.profileCompleted != true) {
+                          await PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: ProfileScreen());
 
-                        setState(() {});
-                        await Provider.of<ProfileP>(context, listen: false)
-                            .getChecklist();
+                          setState(() {});
+                          await Provider.of<ProfileP>(context, listen: false)
+                              .getChecklist();
+                        }
                       },
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -197,14 +199,15 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
                     GestureDetector(
                       onTap: () async {
-                        // await GoRouter.of(context)
-
-                        await PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: ProfileScreen());
-                        //     .push('/${AppRoutes.profileScreen}');
-                        setState(() {});
-                        await Provider.of<ProfileP>(context, listen: false)
-                            .getChecklist();
+                        if (user.checklist!.portfolio != true) {
+                          await PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: ProfileScreen(
+                                currentIndex: 2,
+                              ));
+                          setState(() {});
+                          await Provider.of<ProfileP>(context, listen: false)
+                              .getChecklist();
+                        }
                       },
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -244,12 +247,13 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
                     GestureDetector(
                       onTap: () async {
-                        Get.delete<PackagesController>();
-                        await PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: CreatePkgWidget());
-                        setState(() {});
-                        Provider.of<ProfileP>(context, listen: false)
-                            .getChecklist();
+                        if (user.checklist!.bookingItem != true) {
+                          await PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: CreatePkgWidget());
+                          setState(() {});
+                          Provider.of<ProfileP>(context, listen: false)
+                              .getChecklist();
+                        }
                       },
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.start,

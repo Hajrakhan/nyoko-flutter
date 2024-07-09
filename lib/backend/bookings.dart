@@ -122,6 +122,21 @@ class Bookings {
     }
   }
 
+  getDisputeDetails(bookingId) async {
+    try {
+      final response = await ApiWrapper.post(
+          '/booking/dispute?booking_id=$bookingId',
+          isauthenticated: true);
+      final data = json.decode(utf8.decode(response.bodyBytes));
+
+      print(data);
+      return 200;
+    } catch (e) {
+      debugPrint(e.toString());
+      throw Exception(e);
+    }
+  }
+
   //get catagory by id ?id=1
   Future<BookingCatagory> getByCatagoryId(int id) async {
     try {

@@ -21,6 +21,7 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/photovault/viewPhotos.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import '../../../../Utils/consts/alignment_consts.dart';
 import '../../../Utils/reused-widgets/infowidget.dart';
@@ -110,9 +111,12 @@ class ViewBookingDetailScreen extends StatelessWidget {
                       ),
                       Column(
                         children: [
-                          photoshootController.isPhotographer == true
-                              ? actionsPhotographer(bookingId, context)
-                              : actionsUser(bookingId, context),
+                          if (bookingDetailController
+                                  .selectedBooking!.value.dispute ==
+                              false)
+                            ProfileController().isVerifiedPhotographer == true
+                                ? actionsPhotographer(bookingId, context)
+                                : actionsUser(bookingId, context),
                           if (bookingDetailController.selectedBooking!.value
                                       .bookingStatus!.name ==
                                   'Completed' &&
@@ -150,6 +154,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
             viewPhotosandDownload(bookingId, context),
         ],
       );
+    } else {
+      return SizedBox();
     }
   }
 
@@ -372,6 +378,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
                     bookingDetailController.bookingStatus, bookingId, context)),
         ],
       );
+    } else {
+      return SizedBox();
     }
   }
 
@@ -435,27 +443,6 @@ class ViewBookingDetailScreen extends StatelessWidget {
               )
             ],
           ),
-          Container(
-              padding: const EdgeInsets.only(top: 10),
-              width: MediaQuery.of(context).size.width,
-              child: CommonWidgets.actionButton(
-                  title: 'Request a revision',
-                  icon: const Icon(
-                    Icons.edit,
-                    color: ColorConsts.kExtraColor,
-                  ),
-                  color: ColorConsts.kExtraColor,
-                  onPressed: () {
-                    CreateBookingController createBookingController =
-                        Get.put(CreateBookingController());
-                    createBookingController.initialize(
-                        bookingDetailController.selectedBooking!.value);
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: ReviseBookingScreen(
-                            chatId: null,
-                            bookingModel: bookingDetailController
-                                .selectedBooking!.value));
-                  })),
         ],
       ),
     );
