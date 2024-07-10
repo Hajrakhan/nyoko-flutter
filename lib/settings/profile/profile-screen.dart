@@ -14,8 +14,8 @@ import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 // ignore: must_be_immutable
 class ProfileScreen extends StatelessWidget {
   Function()? onPressed;
-  ProfileScreen({super.key, this.onPressed, this.currentIndex});
-  int? currentIndex = 1;
+  ProfileScreen({super.key, this.onPressed, this.currentIndex = 1});
+  int? currentIndex;
   ProfileController profileController = Get.put(ProfileController());
 
   @override

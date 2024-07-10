@@ -130,7 +130,13 @@ class ProfileController extends GetxController {
   }
 
   editProfile(context) {
-    if (!isAdult(selectedDate!)) {
+    if (profile.value.profileImage == "") {
+      error.value = 'Please upload profile photo';
+      isError.value = true;
+    } else if (profile.value.coverImage == "") {
+      error.value = 'Please upload cover photo';
+      isError.value = true;
+    } else if (!isAdult(selectedDate!)) {
       error.value = 'Age must be greater then 18';
       isError.value = true;
     } else {
@@ -168,7 +174,7 @@ class ProfileController extends GetxController {
             });
       } else {
         isError.value = true;
-        error.value = "something went wrong";
+        error.value = "Please fill all the required fields";
       }
     }
   }

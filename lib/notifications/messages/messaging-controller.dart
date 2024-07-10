@@ -78,8 +78,8 @@ class MessagingController extends GetxController {
       Message messageSent = await chatController.sendMessage(message.toMap());
       int chatId = messageSent.chatId!;
       if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
-
       addMessage(messageSent);
+      chatControllerGetx.pagingController.value.refresh();
     } catch (e) {
       rethrow;
     }

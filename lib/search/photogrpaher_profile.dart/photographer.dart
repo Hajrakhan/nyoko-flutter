@@ -26,6 +26,7 @@ import 'package:nyoko/bookings/create-booking/create-booking-screen.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/widgets/shimmer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -560,7 +561,8 @@ class PhotographerProfile extends StatelessWidget {
               width: MediaQuery.of(context).size.width,
               child: TextButton(
                 onPressed: () {
-                  GoRouter.of(context).push('/${AppRoutes.profileScreen}');
+                  PersistentNavBarNavigator.pushNewScreen(context,
+                      screen: ProfileScreen());
                 },
                 style: ButtonStyle(
                   backgroundColor: MaterialStateProperty.all(
@@ -1083,6 +1085,7 @@ class PhotographerProfile extends StatelessWidget {
                           }
                           chatControllerGetx.pagingController.value.refresh();
                           homeController.pagingController.value.refresh();
+                          homeController.getBookMarkedPhotographers();
                           bottombarController.onUpdated(0);
 
                           // PersistentNavBarNavigator.pushNewScreen(context,
