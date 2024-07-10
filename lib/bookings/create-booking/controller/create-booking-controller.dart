@@ -154,13 +154,30 @@ class CreateBookingController extends GetxController {
     }
   }
 
-  acceptARevison(messageId, status, model, context) async {
+  cancelARevision(messageId, status, context, index) async {
+    int status = await Bookings().updateRevisionStatus(messageId, "rejected");
+    if (status == 200) {
+      chatController.messages.value[index].type = "revision_rejected";
+      chatController.messages.refresh();
+      chatController.messages.value[index].type = "revision_rejected";
+
+      showSnackBar("Revision request cancelled", true, context);
+    } else {
+      showSnackBar("Failed to cancel revision", false, context);
+    }
+  }
+
+  acceptARevison(messageId, status, model, context, index) async {
     int status = await Bookings().revisePackage(model.toMap());
 
     EasyLoading.dismiss();
 
     if (status == 200) {
-      int status = await Bookings().updateRevisionStatus(messageId, "accepted");
+      chatController.messages.value[index].type = "revision_reqest_accepted";
+      int status =
+          await Bookings().updateRevisionStatus(messageId, "revision_accepted");
+      chatController.messages.refresh();
+
       FirebaseAnalytics.instance
           .logEvent(name: 'booking_request_sent', parameters: {
         'package_id': selectedPkg!.value.id,

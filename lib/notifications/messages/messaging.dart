@@ -227,14 +227,14 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                                       ?.username))
                                       : chatController.messages[index].bookingModel ==
                                               null
-                                          ? SizedBox()
+                                          ? const SizedBox()
                                           : BookingTile(
+                                              index: index,
                                               messageId:
                                                   chatController.messages[index].id,
                                               type: chatController.messages[index].type!,
                                               name: widget.name,
                                               chatId: chatController.messages[index].chatId!,
-                                              profileImageUrl: '${chatController.messages[index].userId!.profilePhoto}',
                                               isMe: Provider.of<ProfileP>(context, listen: false).isMe(null, username: chatController.messages[index].userId?.username),
                                               booking: chatController.messages[index].bookingModel,
                                               bookingId: int.parse(chatController.messages[index].message!));
