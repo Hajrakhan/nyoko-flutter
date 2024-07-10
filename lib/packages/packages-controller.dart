@@ -149,7 +149,12 @@ class PackagesController extends GetxController {
   }
 
   updatePackage(context, index) {
-    if (formKey.currentState!.validate()) {
+    if (selectedImagePath.value == "") {
+      error.value = "Please select a cover image";
+      isError.value = true;
+    } else if (formKey.currentState!.validate()) {
+      error.value = "";
+      isError.value = false;
       EasyLoading.show(
         status: 'Updating Package...',
       );
@@ -204,6 +209,9 @@ class PackagesController extends GetxController {
           error.value = 'You Exceeded the limit of 4 packages on your account';
         }
       });
+    } else {
+      error.value = "Please fill all the fields";
+      isError.value = true;
     }
   }
 
