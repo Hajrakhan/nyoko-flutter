@@ -288,66 +288,71 @@ class PackagesController extends GetxController {
   createPackage(context) {
     if (formKey.currentState!.validate()) {
       if (locationIds.isEmpty) {
-        EasyLoading.showError('Please add a location');
-        return;
+        error.value = "Please add a location";
+        isError.value = true;
       }
       //if there is no cover image
-      if (selectedImagePath.value == "") {
-        EasyLoading.showError('Please select a cover image');
-        return;
-      }
-      durationController.value.text.isEmpty
-          ? durationController.value.text = '60'
-          : durationController.value.text;
-      CreateBookingItem bookingItem = CreateBookingItem(
-        name: titleController.value.text,
-        description: descriptionController.value.text,
-        locations: locationIds,
-        time: int.parse(durationController.value.text),
-        catagoryId: selectedCategory!.value.id,
-        coverImage: selectedImagePath.value,
-        price: priceController.value.text,
-        photos: photoController.value.text,
-      );
-      EasyLoading.show(status: 'Creating package');
-      Bookings().createnewBookingItem(bookingItem).then((value) {
-        dashboardController.getDashboardData();
+      else if (selectedImagePath.value == "") {
+        error.value = "Please select a cover image";
+        isError.value = true;
+      } else if (selectedCategory == null) {
+        error.value = "Please select a category";
+        isError.value = true;
+      } else {
+        isError.value = false;
+        durationController.value.text.isEmpty
+            ? durationController.value.text = '60'
+            : durationController.value.text;
+        CreateBookingItem bookingItem = CreateBookingItem(
+          name: titleController.value.text,
+          description: descriptionController.value.text,
+          locations: locationIds,
+          time: int.parse(durationController.value.text),
+          catagoryId: selectedCategory!.value.id,
+          coverImage: selectedImagePath.value,
+          price: priceController.value.text,
+          photos: photoController.value.text,
+        );
+        EasyLoading.show(status: 'Creating package');
+        Bookings().createnewBookingItem(bookingItem).then((value) {
+          dashboardController.getDashboardData();
 
-        getPackages();
-        EasyLoading.dismiss();
-        profileController.getFullProfile();
-        dashboardController.getDashboardData();
-        if (value == 201) {
-          EasyLoading.showSuccess('Package created successfully');
-          Navigator.of(context).pop();
-        }
-        if (value == 400) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Something went wrong'),
-            ),
-          );
-        }
-        if (value == 403) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Unauthorized'),
-            ),
-          );
-        }
-        if (value == 500) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Server error'),
-            ),
-          );
-        }
-        //too many requests
-        if (value == 429) {
-          EasyLoading.showError(
-              'You Exceeded the limit of 4 packages on your account');
-        }
-      });
+          getPackages();
+          EasyLoading.dismiss();
+          profileController.getFullProfile();
+          dashboardController.getDashboardData();
+          if (value == 201) {
+            EasyLoading.showSuccess('Package created successfully');
+            Navigator.of(context).pop();
+          }
+          if (value == 400) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Something went wrong'),
+              ),
+            );
+          }
+          if (value == 403) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Unauthorized'),
+              ),
+            );
+          }
+          if (value == 500) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Server error'),
+              ),
+            );
+          }
+          //too many requests
+          if (value == 429) {
+            EasyLoading.showError(
+                'You Exceeded the limit of 4 packages on your account');
+          }
+        });
+      }
     }
   }
 }
