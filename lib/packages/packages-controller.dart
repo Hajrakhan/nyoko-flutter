@@ -286,19 +286,19 @@ class PackagesController extends GetxController {
   }
 
   createPackage(context) {
-    if (formKey.currentState!.validate()) {
+    if (selectedImagePath.value == "") {
+      error.value = "Please select a cover image";
+      isError.value = true;
+    } else if (selectedCategory == null) {
+      error.value = "Please select a category";
+      isError.value = true;
+    } else if (formKey.currentState!.validate()) {
       if (locationIds.isEmpty) {
         error.value = "Please add a location";
         isError.value = true;
       }
       //if there is no cover image
-      else if (selectedImagePath.value == "") {
-        error.value = "Please select a cover image";
-        isError.value = true;
-      } else if (selectedCategory == null) {
-        error.value = "Please select a category";
-        isError.value = true;
-      } else {
+      else {
         isError.value = false;
         durationController.value.text.isEmpty
             ? durationController.value.text = '60'

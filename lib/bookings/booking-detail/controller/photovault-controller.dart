@@ -93,11 +93,7 @@ class PhotovaultController extends GetxController {
   Future getDeliverables(bookingId) async {
     isLoading.value = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
-    // deliverables = await photovaultBackend.getFolders();
     folderName = await photovaultBackend.getFolder(bookingId);
-
-    // folderName =
-    // deliverables.where((element) => element.booking!.id == bookingId).first;
     link.value = folderName!.downloadLink!;
     await getFiles(bookingId);
     isLoading.value = false;
