@@ -71,8 +71,8 @@ class LoginScreen extends StatelessWidget {
                         ReusedWidgets.inputCustom(
                             hint: TextFieldHint.passwordFieldHint,
                             controller: controller.passwordController.value,
-                            obscureText:
-                                controller.showPass.value ? false : true,
+                            // obscureText: false,
+                            obscureText: controller.showPass.value,
                             trailingIcon: GestureDetector(
                               onTap: controller.showPassword,
                               child: Padding(
@@ -86,7 +86,7 @@ class LoginScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            keyboardType: TextInputType.visiblePassword,
+                            keyboardType: TextInputType.text,
                             validator: Validators.passwordValidation),
                         const SizedBox(
                           height: 43,
@@ -105,7 +105,10 @@ class LoginScreen extends StatelessWidget {
                             style: AppStyles.smallBodySemiBoldUnderlined(
                                 ColorConsts.kHeadingsAndLogosColor, true),
                           ),
-                        )
+                        ),
+                        const SizedBox(
+                          height: 48,
+                        ),
                       ],
                     ),
                   )),
