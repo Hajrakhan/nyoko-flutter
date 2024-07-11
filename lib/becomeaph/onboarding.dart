@@ -20,7 +20,7 @@ class OnboardasPhotographer extends StatefulWidget {
 class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
   final List data = [
     {
-      'title': 'Your new headquarter',
+      'title': 'Your new headquarters',
       'description':
           'Better control all in one place with a detailed dashboard that lets you see your active, past and cancelled bookings at a glance. Gain insights and detailed reporting to help monitor booking volume and profits generated.',
       'image': 'assets/onboard1.png'

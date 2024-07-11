@@ -316,18 +316,17 @@ class CreateBookingScreen extends StatelessWidget {
               ),
             ),
             const Padding(
-              padding:
-                  EdgeInsets.only(left: 30, right: 30, top: 10, bottom: 10),
+              padding: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 0),
               child: Divider(
                 thickness: 1,
                 color: ColorConsts.kBodyTextColor,
               ),
             ),
-            //fifth section for total price and book now button
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
                     'Total Price: ',
@@ -536,7 +535,7 @@ class CreateBookingScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text("TIME", style: AppStyles.captionSemiBold()),
-                            Icon(
+                            const Icon(
                               Icons.access_time,
                               size: 11,
                               color: ColorConsts.kBodyTextColor,

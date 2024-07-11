@@ -2,6 +2,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -51,7 +52,7 @@ class BottombarController extends GetxController {
         homeController.pagingController.value.refresh();
       }
     }
-
+    controller.jumpToTab(index);
     controller.index = index;
     selectedIndex.value = index;
   }
@@ -139,33 +140,11 @@ class BottomBarNew extends StatelessWidget {
       customNavBarItem(AppIcons.dashboardIcon, "Home", 0, false),
       customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
       customNavBarItem(AppIcons.calenderIcon, "Calender", 2, false),
-      customNavBarInbox(3),
+      customNavBarInboxPhotographer(3),
       customNavBarItem(AppIcons.profileIcon, "Profile", 4,
           notificationOnOtherSide == true ? true : false),
     ];
   }
-
-  // @override
-  // void initState() {
-  //   // Provider.of<ChatProvider>(context, listen: false).getPaginatedChats();
-
-  //   // _controller =;
-  //   super.initState();
-  //   AuthController().verifyToken().then((value) => {
-  //         if (value != 200)
-  //           {
-  //             AuthController().refreshToken().then((value) => {
-  //                   if (value != 200)
-  //                     {
-  //                       AuthController().logout().then((value) => {
-  //                             Navigator.of(context)
-  //                                 .pushReplacementNamed(AppRoutes.loginScreen)
-  //                           })
-  //                     }
-  //                 })
-  //           }
-  //       });
-  // }
 
   @override
   Widget build(BuildContext context) {

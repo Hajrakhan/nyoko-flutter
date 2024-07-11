@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
@@ -22,6 +23,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   DateTime? currentBackPressTime;
   PhotoshootController photoshootController = Get.put(PhotoshootController());
+  ChatControllerGetx chatControllerGetx = Get.put(ChatControllerGetx());
 
   AuthController controller = Get.put(AuthController());
   NotificationController notificationController =
@@ -34,10 +36,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
-    timer = Timer.periodic(Duration(seconds: 30), (Timer t) {
+    timer = Timer.periodic(const Duration(seconds: 60), (Timer t) {
       notificationController.unseenMessage();
-
-      print('getitng dara');
     });
 
     _checkLoginStatus();

@@ -64,14 +64,44 @@ class Bookings {
     }
   }
 
-  Future<int> revisePackage(BookingModel booking) async {
+  Future<int> revisePackage(Map booking) async {
     try {
-      print(booking.toMap());
+      print(booking);
+
       final response = await ApiWrapper.put('/booking/',
-          body: booking.toMap(), isauthenticated: true);
+          body: booking, isauthenticated: true);
       return response.statusCode;
     } catch (e) {
       debugPrint(e.toString());
+      throw Exception(e);
+    }
+  }
+
+  Future<int> requestARevision(message) async {
+    try {
+      final response = await ApiWrapper.post('/chat/message/',
+          body: message, isauthenticated: true);
+      if (response.statusCode == 201) {
+        return response.statusCode;
+      } else {
+        return response.statusCode;
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<int> updateRevisionStatus(messageId, status) async {
+    try {
+      final response = await ApiWrapper.post('/chat/revision/',
+          body: {"message_id": messageId, "status": status},
+          isauthenticated: true);
+      if (response.statusCode == 201) {
+        return response.statusCode;
+      } else {
+        return response.statusCode;
+      }
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -86,6 +116,21 @@ class Bookings {
           },
           isauthenticated: true);
       return response.statusCode;
+    } catch (e) {
+      debugPrint(e.toString());
+      throw Exception(e);
+    }
+  }
+
+  getDisputeDetails(bookingId) async {
+    try {
+      final response = await ApiWrapper.post(
+          '/booking/dispute?booking_id=$bookingId',
+          isauthenticated: true);
+      final data = json.decode(utf8.decode(response.bodyBytes));
+
+      print(data);
+      return 200;
     } catch (e) {
       debugPrint(e.toString());
       throw Exception(e);

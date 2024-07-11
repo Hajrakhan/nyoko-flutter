@@ -59,7 +59,7 @@ class _ChatTabState extends State<ChatTab> {
                       ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
                       : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
                   time: timeAgo(chats.message?.created),
-                  subtitle: chats.message!.type == 'booking'
+                  subtitle: chats.message!.type != 'text'
                       ? chats.message!.bookingModel!.about!
                       : chats.message?.message ?? '',
                   isSeen: isPhotographer
@@ -97,10 +97,6 @@ class _ChatTabState extends State<ChatTab> {
                               ? chats.chat?.userId?.profilePhoto
                               : chats.chat?.photographerId?.profilePhoto,
                         ));
-                    // GoRouter.of(context).push(
-                    //     '/Messages-screen/$id/${chats.chat!.id}',
-                    //     extra: {"name": title, "avatar": profilePhoto});
-                    // notificationController.pagingController.refresh();
                   });
             }))));
   }

@@ -6,18 +6,24 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/models/user.dart';
 
+DeliverableModel deliverableDataFromJson(String str) =>
+    DeliverableModel.fromJson(json.decode(str));
+
+String deliverableDataToJson(DeliverableModel data) =>
+    json.encode(data.toJson());
+
 class DeliverableModel {
   DeliverableModel({
-    required this.id,
-    required this.booking,
+    this.id,
+    this.booking,
     this.folder,
     this.downloadLink,
-    required this.totalFiles,
-    required this.downloadable,
+    this.totalFiles,
+    this.downloadable,
   });
 
-  int id;
-  Booking booking;
+  int? id;
+  Booking? booking;
   String? folder;
   String? downloadLink;
   int? totalFiles;
@@ -57,7 +63,7 @@ class DeliverableModel {
 
   Map<String, dynamic> toMap() => {
         "id": id,
-        "booking": booking.toMap(),
+        "booking": booking!.toMap(),
         "folder": folder,
         "download_link": downloadLink,
         "totalFiles": totalFiles,

@@ -13,11 +13,14 @@ import 'package:nyoko/bookings/create-booking/widgets/map.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class ReviseBookingScreen extends StatelessWidget {
-  ReviseBookingScreen({super.key, required this.bookingModel});
+  ReviseBookingScreen(
+      {super.key, required this.bookingModel, required this.chatId});
   final BookingModel bookingModel;
   PhotoshootController photoshootController = Get.find();
+  int? chatId;
   CreateBookingController createBookingController =
       Get.put(CreateBookingController());
 
@@ -31,39 +34,44 @@ class ReviseBookingScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             header(),
-            //devider with padding
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Divider(
-                thickness: 1,
-                color: ColorConsts.kBodyTextColor,
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.only(
-                  top: 50, left: 20, bottom: 27, right: 20),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                        'Starting at ${createBookingController.profileController.photographerProfile.value.bookingItems?.first.price}',
-                        style: AppStyles.mediumBoldBody()),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.star_rounded,
-                          color: ColorConsts.kPendingButtonColor,
-                        ),
-                        const SizedBox(width: 5),
-                        Text(
-                            '${createBookingController.profileController.photographerProfile.value.totalRating} (${createBookingController.profileController.photographerProfile.value.totalReviews})',
-                            style: AppStyles.smallBodySemiBold(
-                                ColorConsts.kHeadingsAndLogosColor)),
-                      ],
-                    )
-                  ]),
-            ),
+            if (!ProfileController().isVerifiedPhotographer)
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Padding(
+                  padding: EdgeInsets.only(left: 20, right: 20, bottom: 27),
+                  child: Divider(
+                    thickness: 1,
+                    color: ColorConsts.kBodyTextColor,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(
+                    left: 20,
+                  ),
+                  child: Text(
+                      'Starting at ${createBookingController.profileController.photographerProfile.value.bookingItems?.first.price}',
+                      style: AppStyles.mediumBoldBody()),
+                ),
+                const SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.only(
+                    left: 20,
+                    bottom: 27,
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.star_rounded,
+                        color: ColorConsts.kPendingButtonColor,
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                          '${createBookingController.profileController.photographerProfile.value.totalRating} (${createBookingController.profileController.photographerProfile.value.totalReviews})',
+                          style: AppStyles.smallBodySemiBold(
+                              ColorConsts.kHeadingsAndLogosColor)),
+                    ],
+                  ),
+                )
+              ]),
             Obx(
               () => createBookingController.error.value != ""
                   ? Container(
@@ -202,21 +210,13 @@ class ReviseBookingScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const SizedBox(height: 10),
-                        const SizedBox(height: 8),
-                        //text input for description maxlines 5
+                        const SizedBox(height: 18),
                         TextFormField(
                           textInputAction: TextInputAction.done,
                           controller: createBookingController
                               .descriptionController.value,
                           textCapitalization: TextCapitalization.sentences,
                           maxLines: 5,
-                          // validator: (value) {
-                          //   if (value!.isEmpty) {
-                          //     return 'Please add a description';
-                          //   }
-                          //   return null;
-                          // },
                           decoration: const InputDecoration(
                             hintText: 'Write a description here...',
                             hintStyle: TextStyle(
@@ -227,7 +227,6 @@ class ReviseBookingScreen extends StatelessWidget {
                             border: InputBorder.none,
                           ),
                         ),
-
                         const SizedBox(height: 15),
                       ],
                     ),
@@ -238,64 +237,11 @@ class ReviseBookingScreen extends StatelessWidget {
             const SizedBox(height: 10),
             // //fourth section payment method
             Container(
-              margin: const EdgeInsets.symmetric(horizontal: 20),
-              width: double.infinity,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: ColorConsts.kBodyTextColor,
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(height: 10),
-                        Text(
-                          "PAYMENT METHOD",
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: ColorConsts.kBodyTextColor,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        SizedBox(height: 8),
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.payments_outlined,
-                              color: ColorConsts.kAcceptButtonColor,
-                            ),
-                            SizedBox(width: 5),
-                            Text(
-                              'Cash',
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 15),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 10),
-            Container(
               width: MediaQuery.of(context).size.width,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: TextButton(
-                onPressed: () => createBookingController.revisePhotoshoot(
-                    context, bookingModel.id),
+                onPressed: () => createBookingController.revise(
+                    context, bookingModel.id, chatId),
                 style: ButtonStyle(
                   backgroundColor: MaterialStateProperty.all(
                       ColorConsts.kHeadingsAndLogosColor),
@@ -308,9 +254,11 @@ class ReviseBookingScreen extends StatelessWidget {
                     const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
                   ),
                 ),
-                child: const Text(
-                  'Send Revision Request',
-                  style: TextStyle(
+                child: Text(
+                  ProfileController().isVerifiedPhotographer
+                      ? 'Request a revision'
+                      : 'Send Revision Request',
+                  style: const TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
@@ -319,8 +267,7 @@ class ReviseBookingScreen extends StatelessWidget {
               ),
             ),
             const Padding(
-              padding:
-                  EdgeInsets.only(left: 30, right: 30, top: 10, bottom: 10),
+              padding: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 0),
               child: Divider(
                 thickness: 1,
                 color: ColorConsts.kBodyTextColor,
@@ -330,6 +277,7 @@ class ReviseBookingScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text(
@@ -360,13 +308,15 @@ class ReviseBookingScreen extends StatelessWidget {
 
   Widget header() {
     return Obx(() => Container(
-        padding: const EdgeInsets.all(27),
+        padding:
+            const EdgeInsets.only(top: 27, bottom: 20, left: 20, right: 20),
         child: Row(
           children: [
             CircleAvatar(
               radius: 40,
-              backgroundImage:
-                  NetworkImage(bookingModel.photographer!.profilePhoto ?? ''),
+              backgroundImage: ProfileController().isVerifiedPhotographer
+                  ? NetworkImage(bookingModel.user!.profilePhoto ?? '')
+                  : NetworkImage(bookingModel.photographer!.profilePhoto ?? ''),
             ),
             const SizedBox(
               width: 10,
@@ -402,8 +352,9 @@ class ReviseBookingScreen extends StatelessWidget {
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '${bookingModel.photographer!.firstName ?? ''} ${bookingModel.photographer!.lastName ?? ''}',
+                            text: ProfileController().isVerifiedPhotographer
+                                ? '${bookingModel.user!.firstName ?? ''} ${bookingModel.user!.lastName ?? ''}'
+                                : '${bookingModel.photographer!.firstName ?? ''} ${bookingModel.photographer!.lastName ?? ''}',
                             style: const TextStyle(
                               fontSize: 15,
                               fontFamily: kFontFamily,
@@ -429,35 +380,6 @@ class ReviseBookingScreen extends StatelessWidget {
             ),
           ],
         )));
-
-    // return Container(
-    //   padding: const EdgeInsets.all(27),
-    //   child: Row(
-    //     children: [
-    //       CircleAvatar(
-    //         radius: 40,
-    //         backgroundImage: NetworkImage(profile.profilePhoto ?? ''),
-    //       ),
-    //       const SizedBox(
-    //         width: 10,
-    //       ),
-    //       Flexible(
-    //         child: RichText(
-    //           text: TextSpan(
-    //             text: 'Select a Photoshoot with \n',
-    //             style: AppStyles.mediumBody(),
-    //             children: [
-    //               TextSpan(
-    //                   text:
-    //                       '${profile.firstName ?? ''} ${profile.lastName ?? ''}',
-    //                   style: AppStyles.mediumBoldBody()),
-    //             ],
-    //           ),
-    //         ),
-    //       ),
-    //     ],
-    //   ),
-    // );
   }
 
   Widget dateAndTimePicker(context) {

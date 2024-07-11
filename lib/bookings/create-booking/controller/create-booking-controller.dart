@@ -7,16 +7,23 @@ import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/bookings.dart';
+import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer_controller.dart';
+import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class CreateBookingController extends GetxController {
   //create booking
   RxBool isError = false.obs;
   RxString error = "".obs;
+  MessagingController chatController = Get.put(MessagingController());
+
   Rx<DateTime> startDateTime = DateTime.now().add(const Duration(hours: 1)).obs;
   Rx<DateTime> endDateTime = DateTime.now().add(const Duration(hours: 2)).obs;
   RxBool isToday = true.obs;
@@ -134,8 +141,8 @@ class CreateBookingController extends GetxController {
                       photoshootController.getBookingsBe();
                       BottombarController bottombarController = Get.find();
                       bottombarController.onUpdated(1);
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          withNavBar: false, screen: BottomBarNew());
+                      // PersistentNavBarNavigator.pushNewScreen(context,
+                      //     withNavBar: false, screen: BottomBarNew());
                     })));
 
         // ignore: use_build_context_synchronously
@@ -147,7 +154,66 @@ class CreateBookingController extends GetxController {
     }
   }
 
-  revisePhotoshoot(context, bookingid) async {
+  cancelARevision(messageId, status, context, index) async {
+    int status = await Bookings().updateRevisionStatus(messageId, "rejected");
+    if (status == 200) {
+      chatController.messages.value[index].type = "revision_rejected";
+      chatController.messages.refresh();
+      chatController.messages.value[index].type = "revision_rejected";
+
+      showSnackBar("Revision request cancelled", true, context);
+    } else {
+      showSnackBar("This booking has already been revised", false, context);
+    }
+  }
+
+  acceptARevison(messageId, status, model, context, index) async {
+    int status = await Bookings().revisePackage(model.toMap());
+
+    EasyLoading.dismiss();
+
+    if (status == 200) {
+      chatController.messages.value[index].type = "revision_reqest_accepted";
+      int status =
+          await Bookings().updateRevisionStatus(messageId, "revision_accepted");
+      chatController.messages.refresh();
+
+      FirebaseAnalytics.instance
+          .logEvent(name: 'booking_request_sent', parameters: {
+        'package_id': selectedPkg!.value.id,
+        'location': location.value,
+      });
+      showSnackBar("Booking revision accepted", true, context);
+    } else {
+      showSnackBar("This booking has already been revised", false, context);
+    }
+  }
+
+  requestARevision(context, BookingModel model, int chatId) async {
+    Map map = {
+      "chat_id": chatId,
+      "type": "revision_request",
+      "related_data": model.toMap(),
+      "message": model.booking_id
+    };
+    int status = await Bookings().requestARevision(map);
+
+    EasyLoading.dismiss();
+    if (status == 201) {
+      FirebaseAnalytics.instance
+          .logEvent(name: 'booking_request_sent', parameters: {
+        'package_id': selectedPkg!.value.id,
+        'location': location.value,
+      });
+      showSnackBar("Booking revision request sent!", true, context);
+      Navigator.of(context).pop();
+    } else {
+      isError.value = true;
+      error.value = "This Slot is not available";
+    }
+  }
+
+  revise(context, bookingid, chatId) async {
     //check if the package is selected
     if (selectedPkg == null) {
       isError.value = true;
@@ -166,55 +232,67 @@ class CreateBookingController extends GetxController {
       error.value = "";
       //   //make the booking request
       EasyLoading.show(status: 'Please wait...');
-      int status = await Bookings().revisePackage(
-        BookingModel(
-            startDate: DateTime(
-                startDateTime.value.year,
-                startDateTime.value.month,
-                startDateTime.value.day,
-                startDateTime.value.hour),
-            endDate: DateTime(endDateTime.value.year, endDateTime.value.month,
-                endDateTime.value.day, endDateTime.value.hour),
-            bookingLocation: location.value,
-            bookingItemId: BookingItemBookingModel(
-              id: selectedPkg!.value.id,
-            ),
-            about: descriptionController.value.text,
-            lat: myLocation.value.latitude.toString(),
-            lng: myLocation.value.longitude.toString(),
-            booking_id: bookingid),
-      );
-      EasyLoading.dismiss();
+      BookingModel model = BookingModel(
+          startDate: DateTime(
+              startDateTime.value.year,
+              startDateTime.value.month,
+              startDateTime.value.day,
+              startDateTime.value.hour),
+          endDate: DateTime(endDateTime.value.year, endDateTime.value.month,
+              endDateTime.value.day, endDateTime.value.hour),
+          bookingLocation: location.value,
+          bookingItemId: BookingItemBookingModel(
+            id: selectedPkg!.value.id,
+          ),
+          about: descriptionController.value.text,
+          priceindigit:
+              '${currency.value} ${(startDateTime.value.difference(endDateTime.value).inHours * double.parse(selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
+          price:
+              '${(startDateTime.value.difference(endDateTime.value).inHours * double.parse(selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
+          lat: myLocation.value.latitude.toString(),
+          lng: myLocation.value.longitude.toString(),
+          booking_id: bookingid);
+      if (!ProfileController().isVerifiedPhotographer) {
+        int status = await Bookings().revisePackage(model.toMap());
 
-      if (status == 200) {
-        FirebaseAnalytics.instance
-            .logEvent(name: 'booking_request_sent', parameters: {
-          'package_id': selectedPkg!.value.id,
-          'location': location.value,
-        });
-        PersistentNavBarNavigator.pushNewScreen(context,
-            screen: SuccessMessageScreen(
-                args: ScreenArguments(
-                    title: 'Booking Request Revised',
-                    message:
-                        'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
-                    message2:
-                        'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-                    button: 'Go To Photoshoots',
-                    onPressed: () {
-                      PhotoshootController photoshootController = Get.find();
-                      photoshootController.getBookingsBe();
-                      BottombarController bottombarController = Get.find();
-                      bottombarController.onUpdated(1);
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          withNavBar: false, screen: BottomBarNew());
-                    })));
+        EasyLoading.dismiss();
 
-        // ignore: use_build_context_synchronously
+        if (status == 200) {
+          FirebaseAnalytics.instance
+              .logEvent(name: 'booking_request_sent', parameters: {
+            'package_id': selectedPkg!.value.id,
+            'location': location.value,
+          });
+          PersistentNavBarNavigator.pushNewScreen(context,
+              screen: SuccessMessageScreen(
+                  args: ScreenArguments(
+                      title: 'Booking request revised',
+                      message:
+                          'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
+                      message2:
+                          'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                      button: 'Go To Photoshoots',
+                      onPressed: () {
+                        PhotoshootController photoshootController = Get.find();
+                        photoshootController.getBookingsBe();
+                        BottombarController bottombarController = Get.find();
+                        bottombarController.onUpdated(1);
+                        PersistentNavBarNavigator.pushNewScreen(context,
+                            withNavBar: false, screen: BottomBarNew());
+                      })));
+
+          // ignore: use_build_context_synchronously
+        } else {
+          isError.value = true;
+          error.value = "This Slot is not available";
+          // EasyLoading.showError('Booking request failed');
+        }
       } else {
-        isError.value = true;
-        error.value = "This Slot is not available";
-        // EasyLoading.showError('Booking request failed');
+        await requestARevision(
+          context,
+          model,
+          chatId,
+        );
       }
     }
   }

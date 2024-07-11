@@ -203,30 +203,13 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                 itemCount: chatController.messages.length,
                                 reverse: true,
                                 itemBuilder: (context, index) {
-                                  return chatController.messages[index].type == "booking"
-                                      ? BookingTile(
-                                          profileImageUrl:
-                                              '${chatController.messages[index].userId!.profilePhoto}',
-                                          endTime: chatController
-                                              .messages[index]
-                                              .bookingModel!
-                                              .endDate,
-                                          price:
-                                              '${chatController.messages[index].bookingModel!.price}',
-                                          message: chatController
-                                              .messages[index]
-                                              .bookingModel!
-                                              .about,
-                                          date: chatController.messages[index]
-                                              .bookingModel!.startDate,
-                                          isMe: Provider.of<ProfileP>(context, listen: false).isMe(null,
-                                              username: chatController
-                                                  .messages[index]
-                                                  .userId
-                                                  ?.username),
-                                          isPhotographer: true)
-                                      : MessageTile(
-                                          isRead: chatController.messages[index].seen ??
+                                  // return Text(
+                                  //     chatController.messages[index].type!);
+                                  return chatController.messages[index].type ==
+                                          "text"
+                                      ? MessageTile(
+                                          isRead: chatController
+                                                  .messages[index].seen ??
                                               false,
                                           time: timeAgo(chatController
                                               .messages[index].created),
@@ -235,12 +218,26 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                           message: chatController
                                                   .messages[index].message ??
                                               '',
-                                          isMe: Provider.of<ProfileP>(context, listen: false)
+                                          isMe: Provider.of<ProfileP>(context,
+                                                  listen: false)
                                               .isMe(null,
                                                   username: chatController
                                                       .messages[index]
                                                       .userId
-                                                      ?.username));
+                                                      ?.username))
+                                      : chatController.messages[index].bookingModel ==
+                                              null
+                                          ? const SizedBox()
+                                          : BookingTile(
+                                              index: index,
+                                              messageId:
+                                                  chatController.messages[index].id,
+                                              type: chatController.messages[index].type!,
+                                              name: widget.name,
+                                              chatId: chatController.messages[index].chatId!,
+                                              isMe: Provider.of<ProfileP>(context, listen: false).isMe(null, username: chatController.messages[index].userId?.username),
+                                              booking: chatController.messages[index].bookingModel,
+                                              bookingId: int.parse(chatController.messages[index].message!));
                                 },
                               )),
                     Container(

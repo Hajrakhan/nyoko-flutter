@@ -20,7 +20,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:workmanager/workmanager.dart';
 
 class PhotovaultController extends GetxController {
-  List<DeliverableModel> deliverables = [];
   List<String> files = [];
   List<DropboxFileModel> dropboxFile = [];
   DeliverableModel? folderName;
@@ -94,9 +93,11 @@ class PhotovaultController extends GetxController {
   Future getDeliverables(bookingId) async {
     isLoading.value = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
-    deliverables = await photovaultBackend.getFolders();
-    folderName =
-        deliverables.where((element) => element.booking.id == bookingId).first;
+    // deliverables = await photovaultBackend.getFolders();
+    folderName = await photovaultBackend.getFolder(bookingId);
+
+    // folderName =
+    // deliverables.where((element) => element.booking!.id == bookingId).first;
     link.value = folderName!.downloadLink!;
     await getFiles(bookingId);
     isLoading.value = false;
@@ -192,10 +193,7 @@ class PhotovaultController extends GetxController {
 
   downloadImagesIOS(bookingid) async {
     var dio = Dio();
-    var downloadLink = deliverables
-        .where((element) => element.booking.id == bookingid)
-        .first
-        .downloadLink;
+    var downloadLink = folderName!.downloadLink;
     launchUrl(Uri.parse(downloadLink!));
     var fileName = '${bookingid.toString()}_${DateTime.now().toString()}.zip';
     var dir = await getApplicationDocumentsDirectory();
@@ -243,10 +241,7 @@ class PhotovaultController extends GetxController {
 
   downloadImages(bookingid) async {
     var dio = Dio();
-    var downloadLink = deliverables
-        .where((element) => element.booking.id == bookingid)
-        .first
-        .downloadLink;
+    var downloadLink = folderName!.downloadLink;
     launchUrl(Uri.parse(downloadLink!));
     //filename as booking id and current date wit extension of .zip
     var fileName = '${bookingid.toString()}_${DateTime.now().toString()}.zip';

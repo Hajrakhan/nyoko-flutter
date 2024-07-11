@@ -8,15 +8,12 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class CommonWidgets {
   static Widget topCard({String? profilePicture, String? name, String? name2}) {
-    BookingDetailController bookingDetailController = Get.find();
-
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
       decoration: BoxDecoration(
@@ -397,14 +394,14 @@ class CommonWidgets {
   static Widget actionButton(
       {required String title,
       bool? fill,
-      required Widget icon,
+      Widget? icon,
       required Color color,
       bool disabled = false,
       double horizontalPadding = 20,
       required Function onPressed}) {
     return ElevatedButton.icon(
       onPressed: () async => onPressed(),
-      icon: icon,
+      icon: icon!,
       label: Text(title,
           style: const TextStyle(
             fontFamily: kFontFamily,

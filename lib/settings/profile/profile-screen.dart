@@ -14,8 +14,8 @@ import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 // ignore: must_be_immutable
 class ProfileScreen extends StatelessWidget {
   Function()? onPressed;
-  ProfileScreen({super.key, this.onPressed});
-  int currentIndex = 4;
+  ProfileScreen({super.key, this.onPressed, this.currentIndex = 1});
+  int? currentIndex;
   ProfileController profileController = Get.put(ProfileController());
 
   @override
@@ -40,42 +40,32 @@ class ProfileScreen extends StatelessWidget {
                 EasyLoading.show(status: 'Loading');
                 return SizedBox();
               } else {
+                profileController.initializeController();
+
                 EasyLoading.dismiss();
                 return ContainedTabBarView(
                   tabs: [
                     SizedBox(
-                      width:
-                          // isVefiedPhotographer
-                          //     ?
-                          MediaQuery.of(context).size.width * 0.29,
-                      //     : MediaQuery.of(context).size.width * 0.44,
+                      width: MediaQuery.of(context).size.width * 0.29,
                       child: const Tab(
                         text: 'Profile',
                       ),
                     ),
                     SizedBox(
-                      width:
-                          // isVefiedPhotographer
-                          //     ?
-                          MediaQuery.of(context).size.width * 0.29,
-                      //     : MediaQuery.of(context).size.width * 0.44,
+                      width: MediaQuery.of(context).size.width * 0.29,
                       child: const Tab(
                         text: 'Edit Profile',
                       ),
                     ),
-                    // if (isVefiedPhotographer)
                     SizedBox(
-                      width:
-                          // isVefiedPhotographer
-                          // ?
-                          MediaQuery.of(context).size.width * 0.30,
-                      //     : MediaQuery.of(context).size.width * 0.45,
+                      width: MediaQuery.of(context).size.width * 0.30,
                       child: const Tab(
                         text: 'Portfolio',
                       ),
                     ),
                   ],
                   tabBarProperties: tabBarProperties,
+                  initialIndex: currentIndex!,
                   onChange: (index) {
                     if (index == 1) {
                       profileController.error.value = "";
@@ -87,7 +77,6 @@ class ProfileScreen extends StatelessWidget {
                   views: [
                     ProfileShow(),
                     EditProfile(),
-                    // if (isVefiedPhotographer)
                     const PotfolioWidget(),
                   ],
                   tabBarViewProperties: const TabBarViewProperties(),
