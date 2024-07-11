@@ -287,9 +287,12 @@ class CreateBookingController extends GetxController {
                         PhotoshootController photoshootController = Get.find();
                         photoshootController.getBookingsBe();
                         BottombarController bottombarController = Get.find();
+                        Navigator.pop(context);
+                        Navigator.pop(context);
+
+                        Navigator.pop(context);
+
                         bottombarController.onUpdated(1);
-                        PersistentNavBarNavigator.pushNewScreen(context,
-                            withNavBar: false, screen: BottomBarNew());
                       })));
 
           // ignore: use_build_context_synchronously
