@@ -11,7 +11,9 @@ class SuccessMessageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(leading: backButton(context, onPressed: args.onPressed)),
+      appBar: AppBar(
+          leading:
+              backButton(context, onPressed: args.onBack ?? args.onPressed)),
       body: Container(
         width: MediaQuery.of(context).size.width,
         //background image
@@ -61,21 +63,16 @@ class ScreenArguments {
 
   final String? button;
   final Function()? onPressed;
+  final Function()? onBack;
 
   ScreenArguments({
     required this.title,
+    this.onBack,
     required this.message,
     required this.message2,
     required this.button,
     this.onPressed,
   });
-
-  ScreenArguments.fromJson(Map<String, dynamic> json)
-      : title = json['title'],
-        message = json['message'],
-        message2 = json['message2'],
-        button = json['button'],
-        onPressed = json['onPressed'];
 
   Map<String, dynamic> toJson() => {
         'title': title,

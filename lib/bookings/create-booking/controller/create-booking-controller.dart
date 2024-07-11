@@ -130,6 +130,12 @@ class CreateBookingController extends GetxController {
         PersistentNavBarNavigator.pushNewScreen(context,
             screen: SuccessMessageScreen(
                 args: ScreenArguments(
+                    onBack: () {
+                      Navigator.pop(context);
+                      Navigator.pop(context);
+
+                      Navigator.pop(context);
+                    },
                     title: 'Booking Request Sent',
                     message:
                         'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
@@ -139,7 +145,12 @@ class CreateBookingController extends GetxController {
                     onPressed: () {
                       PhotoshootController photoshootController = Get.find();
                       photoshootController.getBookingsBe();
+                      Navigator.pop(context);
+                      Navigator.pop(context);
+
+                      Navigator.pop(context);
                       BottombarController bottombarController = Get.find();
+
                       bottombarController.onUpdated(1);
                       // PersistentNavBarNavigator.pushNewScreen(context,
                       //     withNavBar: false, screen: BottomBarNew());

@@ -47,12 +47,10 @@ class BottombarController extends GetxController {
       chatController.pagingController.value.refresh();
     } else if ((!ProfileController().isVerifiedPhotographer) && index == 0) {
       HomeController homeController = Get.find();
-
       if (homeController.pagingController.value.itemList!.isEmpty) {
         homeController.pagingController.value.refresh();
       }
     }
-    controller.jumpToTab(index);
     controller.index = index;
     selectedIndex.value = index;
   }
