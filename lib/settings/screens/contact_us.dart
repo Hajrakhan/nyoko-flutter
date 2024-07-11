@@ -25,100 +25,104 @@ class ContactUs extends StatelessWidget {
       appBar: AppBar(
         leading: backButton(context),
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.only(
-              top: 20,
-              left: AlignmentConstants.horizontalPadding,
-              right: AlignmentConstants.horizontalPadding),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'Need help?',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: 30),
-              Obx(
-                () => Form(
-                  key: settingController.formKey,
-                  child: Column(
-                    children: [
-                      settingController.error.value != ""
-                          ? Container(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: InfoWidget(
-                                content: settingController.error.value,
-                                type: settingController.isError.value == true
-                                    ? AppString.error
-                                    : AppString.success,
-                              ),
-                            )
-                          : const SizedBox.shrink(),
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.emailFeildHint,
-                          controller: settingController.emailController,
-                          obscureText: false,
-                          trailingIcon: null,
-                          keyboardType: TextInputType.emailAddress,
-                          validator: Validators.validateEmail),
-                      const SizedBox(height: 20),
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.firstName,
-                          controller: settingController.fnameController,
-                          obscureText: false,
-                          keyboardType: TextInputType.text,
-                          validator: Validators.validateFirstName),
-                      const SizedBox(height: 20),
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.lastname,
-                          controller: settingController.lnameController,
-                          obscureText: false,
-                          keyboardType: TextInputType.text,
-                          validator: Validators.validateLastName),
-                      const SizedBox(height: 20),
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.helpQuestion,
-                          controller: settingController.questionController,
-                          obscureText: false,
-                          keyboardType: TextInputType.text,
-                          validator: Validators.questionValidation),
-                      const SizedBox(height: 20),
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.aditionalinformation,
-                          controller: settingController.detailsController,
-                          obscureText: false,
-                          keyboardType: TextInputType.text,
-                          maxLines: 5,
-                          validator: Validators.detailValidation),
-                      const SizedBox(height: 20),
-                      SettingsReusedWidgets.checkboxCommon(
-                        value: settingController.areYouPhotographer.value,
-                        onChanged: (value) {
-                          settingController.areYouPhotographer.value = value!;
-                        },
-                      ),
-                      const SizedBox(height: 30),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          SettingButtons.cancelBtnCommon(
-                              text: 'Cancel',
-                              onPressed: () =>
-                                  settingController.onCancel(context)),
-                          SettingButtons.submitBtnCommon(
-                              text: 'Submit',
-                              onPressed: () =>
-                                  settingController.contactUs(context)),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                    ],
-                  ),
+      body: GestureDetector(
+        onTap: (() => FocusScope.of(context).unfocus()),
+        onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.only(
+                top: 20,
+                left: AlignmentConstants.horizontalPadding,
+                right: AlignmentConstants.horizontalPadding),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Need help?',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
                 ),
-              )
-            ],
+                const SizedBox(height: 30),
+                Obx(
+                  () => Form(
+                    key: settingController.formKey,
+                    child: Column(
+                      children: [
+                        settingController.error.value != ""
+                            ? Container(
+                                padding: const EdgeInsets.only(bottom: 10),
+                                child: InfoWidget(
+                                  content: settingController.error.value,
+                                  type: settingController.isError.value == true
+                                      ? AppString.error
+                                      : AppString.success,
+                                ),
+                              )
+                            : const SizedBox.shrink(),
+                        ReusedWidgets.inputCustom(
+                            hint: TextFieldHint.emailFeildHint,
+                            controller: settingController.emailController,
+                            obscureText: false,
+                            trailingIcon: null,
+                            keyboardType: TextInputType.emailAddress,
+                            validator: Validators.validateEmail),
+                        const SizedBox(height: 20),
+                        ReusedWidgets.inputCustom(
+                            hint: TextFieldHint.firstName,
+                            controller: settingController.fnameController,
+                            obscureText: false,
+                            keyboardType: TextInputType.text,
+                            validator: Validators.validateFirstName),
+                        const SizedBox(height: 20),
+                        ReusedWidgets.inputCustom(
+                            hint: TextFieldHint.lastname,
+                            controller: settingController.lnameController,
+                            obscureText: false,
+                            keyboardType: TextInputType.text,
+                            validator: Validators.validateLastName),
+                        const SizedBox(height: 20),
+                        ReusedWidgets.inputCustom(
+                            hint: TextFieldHint.helpQuestion,
+                            controller: settingController.questionController,
+                            obscureText: false,
+                            keyboardType: TextInputType.text,
+                            validator: Validators.questionValidation),
+                        const SizedBox(height: 20),
+                        ReusedWidgets.inputCustom(
+                            hint: TextFieldHint.aditionalinformation,
+                            controller: settingController.detailsController,
+                            obscureText: false,
+                            keyboardType: TextInputType.text,
+                            maxLines: 5,
+                            validator: Validators.detailValidation),
+                        const SizedBox(height: 20),
+                        SettingsReusedWidgets.checkboxCommon(
+                          value: settingController.areYouPhotographer.value,
+                          onChanged: (value) {
+                            settingController.areYouPhotographer.value = value!;
+                          },
+                        ),
+                        const SizedBox(height: 30),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            SettingButtons.cancelBtnCommon(
+                                text: 'Cancel',
+                                onPressed: () =>
+                                    settingController.onCancel(context)),
+                            SettingButtons.submitBtnCommon(
+                                text: 'Submit',
+                                onPressed: () =>
+                                    settingController.contactUs(context)),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                    ),
+                  ),
+                )
+              ],
+            ),
           ),
         ),
       ),

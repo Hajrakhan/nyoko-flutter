@@ -1286,6 +1286,8 @@ class PhotographerProfile extends StatelessWidget {
                                 }
                                 chatControllerGetx.pagingController.value
                                     .refresh();
+                                homeController.getBookMarkedPhotographers();
+
                                 homeController.pagingController.value.refresh();
                                 bottombarController.onUpdated(0);
 
