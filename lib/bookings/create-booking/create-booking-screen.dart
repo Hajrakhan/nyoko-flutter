@@ -54,7 +54,10 @@ class CreateBookingScreen extends StatelessWidget {
                           color: ColorConsts.kPendingButtonColor,
                         ),
                         const SizedBox(width: 5),
-                        Text('${profile.totalRating} (${profile.totalReviews})',
+                        Text(
+                            profile.totalRating == null
+                                ? '0.0 (0)'
+                                : '${profile.totalRating} (${profile.totalReviews})',
                             style: AppStyles.smallBodySemiBold(
                                 ColorConsts.kHeadingsAndLogosColor)),
                       ],

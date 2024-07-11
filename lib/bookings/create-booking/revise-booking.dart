@@ -65,7 +65,11 @@ class ReviseBookingScreen extends StatelessWidget {
                       ),
                       const SizedBox(width: 5),
                       Text(
-                          '${createBookingController.profileController.photographerProfile.value.totalRating} (${createBookingController.profileController.photographerProfile.value.totalReviews})',
+                          createBookingController.profileController
+                                      .photographerProfile.value.totalRating ==
+                                  null
+                              ? '0.0 (0)'
+                              : '${createBookingController.profileController.photographerProfile.value.totalRating} (${createBookingController.profileController.photographerProfile.value.totalReviews})',
                           style: AppStyles.smallBodySemiBold(
                               ColorConsts.kHeadingsAndLogosColor)),
                     ],

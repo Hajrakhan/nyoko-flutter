@@ -306,8 +306,8 @@ class BottomBarNew extends StatelessWidget {
                 top: 0,
                 right: 0,
                 child: bottombarController
-                            .notificationController.hasUnseenMessages.value ==
-                        true
+                            .notificationController.newMessagesCount >
+                        0
                     ? Container(
                         padding: const EdgeInsets.all(1),
                         decoration: BoxDecoration(
