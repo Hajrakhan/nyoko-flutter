@@ -196,6 +196,16 @@ class NotificationController extends GetxController {
     return notificationcount;
   }
 
+  int get newMessagesCount {
+    int messagesCount = chatControllerGetx.chats
+        .where((e) =>
+            e.message?.seen == false &&
+            e.message?.userId!.id != e.chat?.photographerId!.id)
+        .toList()
+        .length;
+    return messagesCount;
+  }
+
   unseenMessage() {
     if (ProfileController().isVerifiedPhotographer) {
       hasUnseenMessages.value = chatControllerGetx.chats.any((e) =>

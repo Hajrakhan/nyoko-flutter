@@ -29,7 +29,9 @@ class Profile {
   //switch the profile
   static Future<void> switchProfile() async {
     try {
-      await ApiWrapper.post('/user/switch/role/', isauthenticated: true);
+      var response =
+          await ApiWrapper.post('/user/switch/role/', isauthenticated: true);
+      print(response);
       if (storage.getItem('role') == 'photographer') {
         storage.setItem('role', 'user');
       } else {
