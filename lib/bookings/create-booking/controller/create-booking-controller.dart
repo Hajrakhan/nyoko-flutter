@@ -184,9 +184,8 @@ class CreateBookingController extends GetxController {
     EasyLoading.dismiss();
 
     if (status == 200) {
-      chatController.messages.value[index].type = "revision_reqest_accepted";
-      int status =
-          await Bookings().updateRevisionStatus(messageId, "revision_accepted");
+      chatController.messages.value[index].type = "revision_accepted";
+      int status = await Bookings().updateRevisionStatus(messageId, "accepted");
       chatController.messages.refresh();
 
       FirebaseAnalytics.instance
