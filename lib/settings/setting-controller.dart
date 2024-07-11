@@ -193,9 +193,9 @@ class SettingController extends GetxController {
       Get.delete<PhotoshootController>();
       await Get.delete<ChatControllerGetx>();
 
-      EasyLoading.dismiss();
       BottombarController bottombarController = Get.find();
       bottombarController.onUpdated(0);
+      EasyLoading.dismiss();
       // NotificationC
       PersistentNavBarNavigator.pushNewScreen(context,
           withNavBar: false, screen: SplashScreen());

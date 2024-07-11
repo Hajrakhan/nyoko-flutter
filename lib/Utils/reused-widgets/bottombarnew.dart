@@ -52,7 +52,7 @@ class BottombarController extends GetxController {
         homeController.pagingController.value.refresh();
       }
     }
-
+    controller.jumpToTab(index);
     controller.index = index;
     selectedIndex.value = index;
   }

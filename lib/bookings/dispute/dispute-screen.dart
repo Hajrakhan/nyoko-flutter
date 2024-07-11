@@ -36,7 +36,7 @@ class Dispute extends StatelessWidget {
                       InkWell(
                         onTap: () {
                           disputeController.reset();
-                          print('hi');
+
                           showModalBottomSheet(
                               // enableDrag: true,
                               // isDismissible: true,
@@ -114,60 +114,6 @@ class Dispute extends StatelessWidget {
                                               ),
                                             )
                                           : const SizedBox.shrink(),
-                                      Form(
-                                        child: SettingsReusedWidgets
-                                            .inputFeildCommon(
-                                                hintText:
-                                                    'Please provide details of your dispute here',
-                                                controller: disputeController
-                                                    .detailsController,
-                                                inputType: TextInputType.text,
-                                                obscureText: false,
-                                                maxLines: 5,
-                                                validator:
-                                                    Validators.detailValidation,
-                                                borderColor:
-                                                    ColorConsts.darkGrey),
-                                      ),
-                                      const SizedBox(
-                                        height: 20,
-                                      ),
-                                      SizedBox(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.9,
-                                        child: TextButton(
-                                          onPressed: () async {},
-                                          style: ButtonStyle(
-                                            backgroundColor:
-                                                MaterialStateProperty.all(
-                                                    ColorConsts
-                                                        .kHeadingsAndLogosColor),
-                                            shape: MaterialStateProperty.all<
-                                                RoundedRectangleBorder>(
-                                              RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(7),
-                                              ),
-                                            ),
-                                            padding: MaterialStateProperty.all(
-                                              const EdgeInsets.symmetric(
-                                                  vertical: 10, horizontal: 25),
-                                            ),
-                                          ),
-                                          child: const Text(
-                                            'Submit',
-                                            style: TextStyle(
-                                              color: Colors.black,
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 16,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        height: 40,
-                                      ),
                                     ],
                                   ),
                                 );

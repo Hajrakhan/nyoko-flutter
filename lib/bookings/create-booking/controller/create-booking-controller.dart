@@ -141,8 +141,8 @@ class CreateBookingController extends GetxController {
                       photoshootController.getBookingsBe();
                       BottombarController bottombarController = Get.find();
                       bottombarController.onUpdated(1);
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          withNavBar: false, screen: BottomBarNew());
+                      // PersistentNavBarNavigator.pushNewScreen(context,
+                      //     withNavBar: false, screen: BottomBarNew());
                     })));
 
         // ignore: use_build_context_synchronously
@@ -163,7 +163,7 @@ class CreateBookingController extends GetxController {
 
       showSnackBar("Revision request cancelled", true, context);
     } else {
-      showSnackBar("Failed to cancel revision", false, context);
+      showSnackBar("This booking has already been revised", false, context);
     }
   }
 
@@ -185,7 +185,7 @@ class CreateBookingController extends GetxController {
       });
       showSnackBar("Booking revision accepted", true, context);
     } else {
-      showSnackBar("Failed to accept revision", false, context);
+      showSnackBar("This booking has already been revised", false, context);
     }
   }
 
