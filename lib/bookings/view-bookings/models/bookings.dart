@@ -105,7 +105,7 @@ class BookingModel {
         "priceindigit": priceindigit,
         "lat": lat,
         "lng": lng,
-        "booking_id": booking_id
+        "booking_id": booking_id,
       };
 }
 

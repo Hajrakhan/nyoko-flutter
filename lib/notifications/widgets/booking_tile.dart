@@ -110,31 +110,6 @@ class BookingTile extends StatelessWidget {
                               const SizedBox(
                                 height: 5,
                               ),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  const Icon(
-                                    Icons.attach_money,
-                                    color: ColorConsts.kBodyTextColor,
-                                    size: 16,
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 7, right: 10),
-                                    child: FutureBuilder(
-                                        future:
-                                            ProfileController().getMyCurrency(),
-                                        builder: (context, snapshot) {
-                                          return Text(
-                                            booking!.price == null
-                                                ? ''
-                                                : '${snapshot.data} ${(double.parse(booking!.price!)).toStringAsFixed(1)}',
-                                            style: AppStyles.captionBold(),
-                                          );
-                                        }),
-                                  )
-                                ],
-                              ),
                               const SizedBox(
                                 height: 5,
                               ),
