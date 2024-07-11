@@ -275,8 +275,8 @@ class PackagesScreen extends StatelessWidget {
                       ),
                       const SizedBox(width: 3),
                       Text(
-                        location.length > 15
-                            ? '${location.substring(0, 15)}...'
+                        location.length > 10
+                            ? '${location.substring(0, 10)}...'
                             : location,
                         style: const TextStyle(
                             color: ColorConsts.kBodyTextColor,

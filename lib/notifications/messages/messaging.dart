@@ -114,7 +114,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       width: 10,
                     ),
                     Text(
-                      widget.name ?? 'Chat',
+                      '${widget.name}'.capitalize!,
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,

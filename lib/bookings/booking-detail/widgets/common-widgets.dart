@@ -75,12 +75,14 @@ class CommonWidgets {
                     applyHeightToLastDescent: false,
                   ),
                   text: TextSpan(
-                      text: name,
+                      text: "$name".capitalize,
                       children: [
                         TextSpan(
                             text: ' photoshoot with ',
                             style: AppStyles.bodyLarge(lineHeight: 1.2)),
-                        TextSpan(text: name2, style: AppStyles.bodyLargeBold()),
+                        TextSpan(
+                            text: "$name2".capitalize,
+                            style: AppStyles.bodyLargeBold()),
                       ],
                       style: AppStyles.bodyLargeBold()),
                 ),
