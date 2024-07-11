@@ -190,8 +190,10 @@ class SettingController extends GetxController {
     EasyLoading.show(status: 'Switching');
 
     Profile.switchProfile().then((value) async {
+      EasyLoading.dismiss();
+
       Get.delete<PhotoshootController>();
-      await Get.delete<ChatControllerGetx>();
+      Get.delete<ChatControllerGetx>();
 
       BottombarController bottombarController = Get.find();
       bottombarController.onUpdated(0);
