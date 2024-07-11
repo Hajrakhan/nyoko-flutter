@@ -69,8 +69,6 @@ class ReusedWidgets {
       onFieldSubmitted: (value) => {
         if (onEditingComplete != null) {onEditingComplete()}
       },
-      //call the function when out of focus
-
       textInputAction: TextInputAction.next,
       style: AppStyles.bodySemiBold(color: ColorConsts.kHeadingsAndLogosColor),
       readOnly: readOnly ?? false,

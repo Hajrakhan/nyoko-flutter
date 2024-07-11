@@ -189,16 +189,24 @@ class SettingController extends GetxController {
   Future<void> switchProfile(context) async {
     EasyLoading.show(status: 'Switching');
 
-    Profile.switchProfile().then((value) async {
-      EasyLoading.dismiss();
-
-      Get.delete<PhotoshootController>();
-      Get.delete<ChatControllerGetx>();
-
+    Profile.switchProfile().then((value) {
       BottombarController bottombarController = Get.find();
-      bottombarController.onUpdated(0);
+      print('1');
+      bottombarController.onUpdated(1);
+      print('2');
+
       EasyLoading.dismiss();
+      print('3');
+
       // NotificationC
+      try {
+        print('4');
+
+        Get.delete<PhotoshootController>();
+        Get.delete<ChatControllerGetx>();
+      } catch (e) {
+        print(e);
+      }
       PersistentNavBarNavigator.pushNewScreen(context,
           withNavBar: false, screen: SplashScreen());
     });

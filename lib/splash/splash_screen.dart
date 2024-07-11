@@ -8,7 +8,6 @@ import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
-import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
@@ -58,7 +57,9 @@ class _SplashScreenState extends State<SplashScreen> {
       if (ProfileController().isVerifiedPhotographer) {
         dashboardController = Get.put(DashboardController());
         dashboardController.getDashboardData();
+        photoshootController = Get.put(PhotoshootController());
       } else {
+        photoshootController = Get.put(PhotoshootController());
         // homeController =
       }
       return 1;

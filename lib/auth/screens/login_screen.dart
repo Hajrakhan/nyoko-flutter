@@ -72,7 +72,9 @@ class LoginScreen extends StatelessWidget {
                             hint: TextFieldHint.passwordFieldHint,
                             controller: controller.passwordController.value,
                             // obscureText: false,
-                            obscureText: controller.showPass.value,
+                            obscureText: controller.showPass.value == true
+                                ? false
+                                : true,
                             trailingIcon: GestureDetector(
                               onTap: controller.showPassword,
                               child: Padding(
