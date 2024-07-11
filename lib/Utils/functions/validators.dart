@@ -38,12 +38,20 @@ class Validators {
   }
 
   static String? fullNameValidation(String? value) {
-    if (value!.isEmpty || value == '') {
+    // Remove leading and trailing spaces and print the value
+    String trimmedValue = value!.trim();
+    print(trimmedValue.replaceAll(" ", ""));
+
+    // Check if the input is empty
+    if (trimmedValue.isEmpty) {
       return 'Please add your name';
     }
-    if (value.split(' ').length < 2) {
+
+    // Check if the input has exactly two words
+    if (trimmedValue.split(' ').length != 2) {
       return 'Please add your full name';
     }
+
     return null;
   }
 

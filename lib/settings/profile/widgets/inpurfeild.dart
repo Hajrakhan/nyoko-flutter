@@ -29,7 +29,7 @@ Widget inputField(
         initialValue: initialValue,
         controller: controller,
         maxLines: maxLines,
-        textCapitalization: TextCapitalization.words,
+        textCapitalization: TextCapitalization.sentences,
         minLines: minLines ?? 1,
         maxLength: maxLength,
         obscureText: obscureText,

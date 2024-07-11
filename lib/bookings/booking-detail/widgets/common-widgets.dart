@@ -11,6 +11,7 @@ import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controll
 import 'package:nyoko/common.dart';
 import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:shimmer/shimmer.dart';
 
 class CommonWidgets {
   static Widget topCard({String? profilePicture, String? name, String? name2}) {
@@ -23,10 +24,43 @@ class CommonWidgets {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          CircleAvatar(
-            radius: 40,
-            backgroundImage: CachedNetworkImageProvider(profilePicture!),
-          ),
+          profilePicture == ''
+              ? const CircleAvatar(
+                  radius: 35,
+                  backgroundColor: ColorConsts.darkGrey,
+                  child: Icon(
+                    Icons.person,
+                    color: Colors.black,
+                    size: 50,
+                  ),
+                )
+              : CircleAvatar(
+                  radius: 50,
+                  backgroundColor: ColorConsts.kCardsColor,
+                  child: ClipOval(
+                    child: CachedNetworkImage(
+                      imageUrl: profilePicture!,
+                      fit: BoxFit.cover,
+                      width: 90,
+                      height: 90,
+                      placeholder: (context, url) => Center(
+                        child: Shimmer.fromColors(
+                          baseColor: Colors.grey,
+                          highlightColor: Colors.white,
+                          child: const Icon(
+                            Icons.person,
+                            color: Colors.black,
+                            size: 30,
+                          ),
+                        ),
+                      ),
+                      errorWidget: (context, url, error) => const Icon(
+                        Icons.error,
+                        color: Colors.red,
+                      ),
+                    ),
+                  ),
+                ),
           const SizedBox(width: 11),
           Flexible(
             fit: FlexFit.loose,

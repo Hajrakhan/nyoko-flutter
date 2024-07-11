@@ -81,7 +81,7 @@ class BookMarkedUserScreen extends StatelessWidget {
                                           SizedBox(
                                             height: 20,
                                           ),
-                                          Text('No photographers found!',
+                                          Text('No photographers found',
                                               style: TextStyle(
                                                   color: ColorConsts
                                                       .kHeadingsAndLogosColor,
