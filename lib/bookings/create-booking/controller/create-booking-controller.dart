@@ -122,11 +122,11 @@ class CreateBookingController extends GetxController {
       EasyLoading.dismiss();
 
       if (status == 201) {
-        FirebaseAnalytics.instance
-            .logEvent(name: 'booking_request_sent', parameters: {
-          'package_id': selectedPkg!.value.id,
-          'location': location.value,
-        });
+        // FirebaseAnalytics.instance
+        //     .logEvent(name: 'booking_request_sent', parameters: {
+        //   'package_id': selectedPkg!.value.id,
+        //   'location': location.value,
+        // });
         PersistentNavBarNavigator.pushNewScreen(context,
             screen: SuccessMessageScreen(
                 args: ScreenArguments(
