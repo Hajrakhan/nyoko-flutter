@@ -192,7 +192,7 @@ class SettingController extends GetxController {
     Profile.switchProfile().then((value) {
       BottombarController bottombarController = Get.find();
       print('1');
-      bottombarController.onUpdated(1);
+      bottombarController.onUpdated(0);
       print('2');
 
       EasyLoading.dismiss();
@@ -208,7 +208,7 @@ class SettingController extends GetxController {
         print(e);
       }
       PersistentNavBarNavigator.pushNewScreen(context,
-          withNavBar: false, screen: SplashScreen());
+          withNavBar: false, screen: const SplashScreen());
     });
   }
 }

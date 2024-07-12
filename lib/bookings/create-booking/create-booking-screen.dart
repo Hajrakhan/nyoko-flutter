@@ -373,7 +373,11 @@ class CreateBookingScreen extends StatelessWidget {
               child: createBookingController.selectedPkg != null
                   ? RichText(
                       text: TextSpan(
-                        text: createBookingController.selectedPkg!.value!.name,
+                        text: createBookingController
+                                    .selectedPkg!.value!.name !=
+                                null
+                            ? '${createBookingController.selectedPkg!.value!.name} '
+                            : "",
                         style: const TextStyle(
                           fontSize: 15,
                           fontFamily: kFontFamily,
@@ -382,7 +386,7 @@ class CreateBookingScreen extends StatelessWidget {
                         ),
                         children: [
                           const TextSpan(
-                            text: ' Photoshoot with ',
+                            text: 'Photoshoot with ',
                             style: TextStyle(
                               fontSize: 15,
                               fontFamily: kFontFamily,
@@ -401,7 +405,8 @@ class CreateBookingScreen extends StatelessWidget {
                           ),
                           TextSpan(
                             text:
-                                '${profile.firstName ?? ''} ${profile.lastName ?? ''}',
+                                '${profile.firstName ?? ''} ${profile.lastName ?? ''}'
+                                    .capitalize,
                             style: const TextStyle(
                               fontSize: 15,
                               fontFamily: kFontFamily,
