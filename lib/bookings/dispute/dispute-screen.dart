@@ -36,7 +36,8 @@ class Dispute extends StatelessWidget {
                       InkWell(
                         onTap: () {
                           disputeController.reset();
-
+                          disputeController.getDisputeDetails(
+                              context, controller.selectedBooking!.value.id);
                           showModalBottomSheet(
                               // enableDrag: true,
                               // isDismissible: true,
@@ -52,71 +53,71 @@ class Dispute extends StatelessWidget {
                               ),
                               builder: (context) {
                                 return Container(
-                                  decoration: const BoxDecoration(
-                                    color: ColorConsts.kCardsColor,
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(20),
+                                    decoration: const BoxDecoration(
+                                      color: ColorConsts.kCardsColor,
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(20),
+                                      ),
                                     ),
-                                  ),
-                                  padding: EdgeInsets.only(
-                                      bottom: MediaQuery.of(context)
-                                          .viewInsets
-                                          .bottom,
-                                      left: 20,
-                                      right: 20),
-                                  width: MediaQuery.of(context).size.width,
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: <Widget>[
-                                      Center(
-                                        child: Container(
-                                          alignment: Alignment.center,
-                                          padding: EdgeInsets.only(top: 7),
-                                          width: 40,
-                                          child: const Divider(
-                                              thickness: 5,
-                                              color: ColorConsts.other),
-                                        ),
+                                    padding: EdgeInsets.only(
+                                        bottom: MediaQuery.of(context)
+                                            .viewInsets
+                                            .bottom,
+                                        left: 20,
+                                        right: 20),
+                                    width: MediaQuery.of(context).size.width,
+                                    child: Obx(
+                                      () => Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: <Widget>[
+                                          Center(
+                                            child: Container(
+                                              alignment: Alignment.center,
+                                              padding: EdgeInsets.only(top: 7),
+                                              width: 40,
+                                              child: const Divider(
+                                                  thickness: 5,
+                                                  color: ColorConsts.other),
+                                            ),
+                                          ),
+                                          Container(
+                                            height: 150,
+                                            child: disputeController
+                                                        .isLoading.value ==
+                                                    true
+                                                ? const Center(
+                                                    child:
+                                                        CircularProgressIndicator(
+                                                    color: ColorConsts
+                                                        .kBodyTextColor,
+                                                  ))
+                                                : Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      headingAndBody(
+                                                          'Reason for the dispute',
+                                                          disputeController
+                                                              .bookingDsipute
+                                                              .value
+                                                              .reason),
+                                                      headingAndBody(
+                                                          'Status of dispute',
+                                                          disputeController
+                                                              .bookingDsipute
+                                                              .value
+                                                              .status),
+                                                    ],
+                                                  ),
+                                          )
+                                        ],
                                       ),
-                                      Container(
-                                          padding: const EdgeInsets.only(
-                                              top: 20, bottom: 5),
-                                          child: const Text(
-                                            'Why do you want to start a dispute?',
-                                            style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.bold,
-                                                fontFamily: kFontFamily),
-                                          )),
-                                      Text(
-                                          "Your dispute is handled anonymously. If you're reporting an intellectual property infringement, your identity may be disclosed. For immediate danger, contact local emergency services—do not delay.",
-                                          style: AppStyles.caption(
-                                              color:
-                                                  ColorConsts.kBodyTextColor)),
-                                      const SizedBox(
-                                        height: 15,
-                                      ),
-                                      disputeController.error.value != ""
-                                          ? Container(
-                                              padding: const EdgeInsets.only(
-                                                  bottom: 10),
-                                              child: InfoWidget(
-                                                content: disputeController
-                                                    .error.value,
-                                                type: disputeController
-                                                            .isError.value ==
-                                                        true
-                                                    ? AppString.error
-                                                    : AppString.success,
-                                              ),
-                                            )
-                                          : const SizedBox.shrink(),
-                                    ],
-                                  ),
-                                );
+                                    ));
                               });
                         },
                         child: const Text(
@@ -441,4 +442,24 @@ class Dispute extends StatelessWidget {
             left: 10,
             right: 10),
       ));
+
+  Widget headingAndBody(String? t1, String? t2) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+            padding: const EdgeInsets.only(top: 10, bottom: 5),
+            child: Text(
+              t1!,
+              style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: kFontFamily),
+            )),
+        Text(t2!,
+            style:
+                AppStyles.captionSemiBold(color: ColorConsts.kBodyTextColor)),
+      ],
+    );
+  }
 }

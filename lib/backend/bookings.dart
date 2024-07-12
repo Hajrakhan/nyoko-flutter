@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/rendering.dart';
 import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/backend/dispute.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 
@@ -124,20 +125,21 @@ class Bookings {
 
   getDisputeDetails(bookingId) async {
     try {
-      final response = await ApiWrapper.post(
+      final response = await ApiWrapper.get(
           '/booking/dispute?booking_id=$bookingId',
           isauthenticated: true);
-      final data = json.decode(utf8.decode(response.bodyBytes));
+      final data = json.decode(utf8.decode(response.bodyBytes)) as List;
 
-      print(data);
-      return 200;
+      List<BookingDsipute> bookingDsipute =
+          data.map((json) => BookingDsipute.fromJson(json)).toList();
+
+      return bookingDsipute;
     } catch (e) {
       debugPrint(e.toString());
       throw Exception(e);
     }
   }
 
-  //get catagory by id ?id=1
   Future<BookingCatagory> getByCatagoryId(int id) async {
     try {
       final response = await ApiWrapper.get('/booking/catagory/?id=$id',
