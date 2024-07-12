@@ -5,6 +5,8 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
+import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/revise-booking.dart';
@@ -55,8 +57,15 @@ class BookingTile extends StatelessWidget {
               const SizedBox(width: 10),
               InkWell(
                 onTap: () {
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: ViewBookingDetailScreen(bookingId: bookingId!));
+                  if (booking!.id != null) {
+                    Get.delete<BookingDetailController>();
+                    Get.delete<PhotovaultController>();
+                    BookingDetailController bookingDetailController =
+                        Get.put(BookingDetailController());
+                    bookingDetailController.setSelectedBooking(booking!);
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ViewBookingDetailScreen(bookingId: bookingId!));
+                  }
                 },
                 child: Container(
                   width: MediaQuery.of(context).size.width * 0.6,
