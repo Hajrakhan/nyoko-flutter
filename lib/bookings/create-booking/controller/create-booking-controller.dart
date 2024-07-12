@@ -12,6 +12,7 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
@@ -23,7 +24,9 @@ class CreateBookingController extends GetxController {
   RxBool isError = false.obs;
   RxString error = "".obs;
   MessagingController chatController = Get.put(MessagingController());
+  PhotoshootController photoshootController = Get.find();
 
+  ChatControllerGetx chatControllerGetx = Get.find();
   Rx<DateTime> startDateTime = DateTime.now().add(const Duration(hours: 1)).obs;
   Rx<DateTime> endDateTime = DateTime.now().add(const Duration(hours: 2)).obs;
   RxBool isToday = true.obs;
@@ -122,6 +125,8 @@ class CreateBookingController extends GetxController {
       EasyLoading.dismiss();
 
       if (status == 201) {
+        chatControllerGetx.pagingController.value.refresh();
+
         // FirebaseAnalytics.instance
         //     .logEvent(name: 'booking_request_sent', parameters: {
         //   'package_id': selectedPkg!.value.id,
