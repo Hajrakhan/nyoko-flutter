@@ -122,7 +122,9 @@ Widget searchPhotographer(context) {
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${suggestion.firstName} ${suggestion.lastName}',
+                Text(
+                    '${suggestion.firstName} ${suggestion.lastName}'
+                        .capitalize!,
                     style: AppStyles.bodySemiBold(
                       color: ColorConsts.kHeadingsAndLogosColor,
                     )),
