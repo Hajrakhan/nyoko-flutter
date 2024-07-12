@@ -16,6 +16,12 @@ class ResetPasswordController extends GetxController {
   Rx<TextEditingController> codeController = TextEditingController().obs;
   Rx<TextEditingController> passController = TextEditingController().obs;
   Rx<TextEditingController> npassController = TextEditingController().obs;
+  RxBool showPass = false.obs;
+  RxBool showPass2 = false.obs;
+
+  showPassword() => showPass.value = !showPass.value;
+  showPassword1() => showPass2.value = !showPass2.value;
+
   @override
   void dispose() {
     emailController.value.dispose();

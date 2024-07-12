@@ -96,16 +96,46 @@ class ResetPassScreen extends StatelessWidget {
                             ReusedWidgets.inputCustom(
                                 hint: TextFieldHint.newPassword,
                                 controller: controller.passController.value,
-                                obscureText: true,
-                                keyboardType: TextInputType.emailAddress,
+                                keyboardType: TextInputType.text,
+                                obscureText: controller.showPass.value == true
+                                    ? false
+                                    : true,
+                                trailingIcon: GestureDetector(
+                                  onTap: controller.showPassword,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(right: 10),
+                                    child: Icon(
+                                      controller.showPass.value
+                                          ? Icons.visibility
+                                          : Icons.visibility_off,
+                                      color: Colors.grey,
+                                      size: 20,
+                                    ),
+                                  ),
+                                ),
                                 validator: Validators.passwordValidation),
                             const SizedBox(
                               height: 20,
                             ),
                             ReusedWidgets.inputCustom(
+                              obscureText: controller.showPass2.value == true
+                                  ? false
+                                  : true,
+                              trailingIcon: GestureDetector(
+                                onTap: controller.showPassword1,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(right: 10),
+                                  child: Icon(
+                                    controller.showPass2.value
+                                        ? Icons.visibility
+                                        : Icons.visibility_off,
+                                    color: Colors.grey,
+                                    size: 20,
+                                  ),
+                                ),
+                              ),
                               hint: TextFieldHint.confirmPassword,
-                              controller: controller.passController.value,
-                              obscureText: true,
+                              controller: controller.npassController.value,
                               keyboardType: TextInputType.emailAddress,
                               validator: Validators.passwordValidation,
                             ),

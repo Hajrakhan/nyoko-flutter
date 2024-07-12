@@ -191,6 +191,8 @@ class SettingController extends GetxController {
     EasyLoading.show(status: 'Switching');
 
     Profile.switchProfile().then((value) {
+      EasyLoading.dismiss();
+
       BottombarController bottombarController = Get.find();
       print('1');
       bottombarController.onUpdated(0);
