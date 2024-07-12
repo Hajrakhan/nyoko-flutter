@@ -156,53 +156,58 @@ class BookingTile extends StatelessWidget {
                               ),
                             ],
                           )),
-                      if (ProfileController().isVerifiedPhotographer &&
-                          !isMe &&
-                          chatController.messages[index!].bookingModel!
-                                  .bookingStatus!.name ==
-                              "Pending")
-                        Column(
-                          children: [
-                            const Divider(
-                              color: ColorConsts.otherGrey,
-                              thickness: 0.5,
-                              height: 0,
-                              indent: 0,
-                            ),
-                            InkWell(
-                              onTap: () {
-                                CreateBookingController
-                                    createBookingController =
-                                    Get.put(CreateBookingController());
-                                createBookingController.initialize(booking!);
-                                PersistentNavBarNavigator.pushNewScreen(context,
-                                    screen: ReviseBookingScreen(
-                                        bookingModel: booking!,
-                                        chatId: chatId));
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.all(10),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text("Request a revision",
-                                        maxLines: null,
-                                        overflow: TextOverflow.visible,
-                                        style: AppStyles.smallBodySemiBold(
-                                            ColorConsts
-                                                .kHeadingsAndLogosColor)),
-                                    const Icon(
-                                      Icons.arrow_forward_ios,
-                                      color: ColorConsts.kHeadingsAndLogosColor,
-                                      size: 15,
-                                    )
-                                  ],
-                                ),
+                      if (chatController
+                              .messages[index!].bookingModel!.bookingStatus !=
+                          null)
+                        if (ProfileController().isVerifiedPhotographer &&
+                            !isMe &&
+                            chatController.messages[index!].bookingModel!
+                                    .bookingStatus!.name ==
+                                "Pending")
+                          Column(
+                            children: [
+                              const Divider(
+                                color: ColorConsts.otherGrey,
+                                thickness: 0.5,
+                                height: 0,
+                                indent: 0,
                               ),
-                            )
-                          ],
-                        ),
+                              InkWell(
+                                onTap: () {
+                                  CreateBookingController
+                                      createBookingController =
+                                      Get.put(CreateBookingController());
+                                  createBookingController.initialize(booking!);
+                                  PersistentNavBarNavigator.pushNewScreen(
+                                      context,
+                                      screen: ReviseBookingScreen(
+                                          bookingModel: booking!,
+                                          chatId: chatId));
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.all(10),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text("Request a revision",
+                                          maxLines: null,
+                                          overflow: TextOverflow.visible,
+                                          style: AppStyles.smallBodySemiBold(
+                                              ColorConsts
+                                                  .kHeadingsAndLogosColor)),
+                                      const Icon(
+                                        Icons.arrow_forward_ios,
+                                        color:
+                                            ColorConsts.kHeadingsAndLogosColor,
+                                        size: 15,
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
                       if (!ProfileController().isVerifiedPhotographer &&
                           !isMe &&
                           chatController.messages[index!].type !=
