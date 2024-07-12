@@ -99,6 +99,7 @@ class BottomBarNew extends StatelessWidget {
   int? selectedIndex;
   BottomBarNew({super.key, this.selectedIndex});
   BottombarController bottombarController = Get.put(BottombarController());
+
   List<Widget> _buildScreens() {
     return [
       HomeScreen(),
@@ -305,21 +306,21 @@ class BottomBarNew extends StatelessWidget {
             Obx(() => Positioned(
                 top: 0,
                 right: 0,
-                child: bottombarController
-                            .notificationController.newMessagesCount >
-                        0
-                    ? Container(
-                        padding: const EdgeInsets.all(1),
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        constraints: const BoxConstraints(
-                          minWidth: 9,
-                          minHeight: 9,
-                        ),
-                      )
-                    : const SizedBox()))
+                child:
+                    bottombarController.notificationController.unseenMessage ==
+                            true
+                        ? Container(
+                            padding: const EdgeInsets.all(1),
+                            decoration: BoxDecoration(
+                              color: Colors.red,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            constraints: const BoxConstraints(
+                              minWidth: 9,
+                              minHeight: 9,
+                            ),
+                          )
+                        : const SizedBox()))
           ],
         ),
         activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,

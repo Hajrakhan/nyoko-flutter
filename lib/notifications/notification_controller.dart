@@ -206,7 +206,7 @@ class NotificationController extends GetxController {
     return messagesCount;
   }
 
-  unseenMessage() {
+  get unseenMessage {
     if (ProfileController().isVerifiedPhotographer) {
       hasUnseenMessages.value = chatControllerGetx.chats.any((e) =>
           e.message != null
@@ -220,5 +220,6 @@ class NotificationController extends GetxController {
                   e.message?.userId!.id != e.chat?.userId!.id
               : false);
     }
+    return hasUnseenMessages.value;
   }
 }

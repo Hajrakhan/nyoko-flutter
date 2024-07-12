@@ -187,6 +187,7 @@ class SettingController extends GetxController {
   }
 
   Future<void> switchProfile(context) async {
+    ChatControllerGetx chatControllerGetx = Get.put(ChatControllerGetx());
     EasyLoading.show(status: 'Switching');
 
     Profile.switchProfile().then((value) {
