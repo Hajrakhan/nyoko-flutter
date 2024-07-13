@@ -15,7 +15,6 @@ class FeedBackScreen extends StatelessWidget {
   FeedBackScreen({super.key});
   Widget build(BuildContext context) {
     SettingController settingController = Get.find();
-    settingController.clearFeilds();
     return GestureDetector(
       onTap: (() => FocusScope.of(context).unfocus()),
       onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),

@@ -69,6 +69,11 @@ Widget searchPhotographer(context) {
           ),
         );
       },
+      noItemsFoundBuilder: (c) {
+        return Container(
+            padding: EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+            child: Text('No photographers found'));
+      },
       itemBuilder: (context, suggestion) {
         return Container(
           decoration: BoxDecoration(

@@ -163,6 +163,8 @@ class SettingScreen extends StatelessWidget {
                       icon: const Icon(Icons.feedback_outlined,
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
+                        settingController.clearFeilds();
+
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: FeedBackScreen());
                       },
@@ -173,6 +175,8 @@ class SettingScreen extends StatelessWidget {
                       icon: const Icon(Icons.phone_outlined,
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
+                        settingController.clearFeilds();
+
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: ContactUs());
                       },
@@ -183,6 +187,8 @@ class SettingScreen extends StatelessWidget {
                       icon: const Icon(Icons.share_outlined,
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
+                        settingController.clearFeilds();
+
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: InviteScreen());
                       },

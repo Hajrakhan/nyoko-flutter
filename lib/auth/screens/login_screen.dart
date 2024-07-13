@@ -18,6 +18,9 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
+      extendBodyBehindAppBar: true,
+      extendBody: true,
       body: Center(
         child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 20),

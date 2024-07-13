@@ -16,7 +16,6 @@ class InviteScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SettingController settingController = Get.find();
-    settingController.clearFeilds();
 
     return Scaffold(
       appBar: AppBar(

@@ -117,8 +117,10 @@ class PhotographerProfile extends StatelessWidget {
                               profileController.photographerProfile.value)),
                   const SizedBox(height: 20),
                   if (profileController
-                          .photographerProfile.value.dataVerified ==
-                      true)
+                              .photographerProfile.value.dataVerified ==
+                          true &&
+                      profileController
+                          .photographerProfile.value.bookingItems!.isNotEmpty)
                     Column(
                       children: [
                         Padding(

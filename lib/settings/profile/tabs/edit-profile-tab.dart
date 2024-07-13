@@ -176,9 +176,9 @@ class EditProfile extends StatelessWidget {
                                 hint: const Text(
                                   'Select Gender',
                                   style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: ColorConsts.kBodyTextColor,
                                   ),
                                 ),
                                 items: profileController.genderOptions

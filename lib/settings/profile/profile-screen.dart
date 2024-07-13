@@ -40,8 +40,6 @@ class ProfileScreen extends StatelessWidget {
                 EasyLoading.show(status: 'Loading');
                 return SizedBox();
               } else {
-                profileController.initializeController();
-
                 EasyLoading.dismiss();
                 return ContainedTabBarView(
                   tabs: [

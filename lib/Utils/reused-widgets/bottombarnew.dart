@@ -44,6 +44,8 @@ class BottombarController extends GetxController {
       photoshootController.getBookingsBe();
     } else if (index == 2 ||
         (ProfileController().isVerifiedPhotographer && index == 3)) {
+      chatController.pagingController.value.itemList = [];
+
       chatController.pagingController.value.refresh();
     } else if ((!ProfileController().isVerifiedPhotographer) && index == 0) {
       HomeController homeController = Get.find();

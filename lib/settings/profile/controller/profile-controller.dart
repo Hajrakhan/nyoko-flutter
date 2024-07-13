@@ -88,6 +88,8 @@ class ProfileController extends GetxController {
               photographerProfile.value = value,
             });
     // if (isVerifiedPhotographer == true) {
+    initializeController();
+
     await getPortfolio();
     // }
     isLoading.value = false;
