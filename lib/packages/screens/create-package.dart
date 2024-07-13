@@ -75,7 +75,8 @@ class CreatePkgWidget extends StatelessWidget {
                                     if (temp == true) {
                                       ImagePicker()
                                           .pickImage(
-                                              source: ImageSource.gallery)
+                                              source: ImageSource.gallery,
+                                              requestFullMetadata: false)
                                           .then((value) {
                                         packagesController.selectedImagePath
                                             .value = value!.path;
@@ -90,7 +91,8 @@ class CreatePkgWidget extends StatelessWidget {
                                     if (temp == true) {
                                       ImagePicker()
                                           .pickImage(
-                                              source: ImageSource.gallery)
+                                              source: ImageSource.gallery,
+                                              requestFullMetadata: false)
                                           .then((value) {
                                         packagesController.selectedImagePath
                                             .value = value!.path;

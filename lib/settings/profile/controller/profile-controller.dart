@@ -251,7 +251,9 @@ class ProfileController extends GetxController {
   uploadCoverPhoto(context) async {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker().pickImage(source: ImageSource.gallery).then((value) {
+      ImagePicker()
+          .pickImage(source: ImageSource.gallery, requestFullMetadata: false)
+          .then((value) {
         if (value != null) {
           EasyLoading.show(status: 'Uploading');
           Profile.updateCoverPhoto(value.path).then((value) async => {
@@ -276,7 +278,9 @@ class ProfileController extends GetxController {
   uploadProfileImage(context) async {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker().pickImage(source: ImageSource.gallery).then((value) {
+      ImagePicker()
+          .pickImage(source: ImageSource.gallery, requestFullMetadata: false)
+          .then((value) {
         if (value != null) {
           EasyLoading.show(status: 'Uploading');
           Profile.updateProfileImage(value.path).then((value) => {

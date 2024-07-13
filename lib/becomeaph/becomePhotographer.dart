@@ -148,7 +148,9 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                         bool? temp = await checkForPermissions(context);
                         if (temp == true) {
                           ImagePicker()
-                              .pickImage(source: ImageSource.gallery)
+                              .pickImage(
+                                  source: ImageSource.gallery,
+                                  requestFullMetadata: false)
                               .then((value) {
                             if (value != null) {
                               setState(() {
@@ -263,7 +265,9 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                             bool? temp = await checkForPermissions(context);
                             if (temp == true) {
                               ImagePicker()
-                                  .pickImage(source: ImageSource.gallery)
+                                  .pickImage(
+                                      source: ImageSource.gallery,
+                                      requestFullMetadata: false)
                                   .then((value) {
                                 if (value != null) {
                                   setState(() {
@@ -287,7 +291,9 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                         bool? temp = await checkForPermissions(context);
                         if (temp == true) {
                           ImagePicker()
-                              .pickImage(source: ImageSource.gallery)
+                              .pickImage(
+                                  source: ImageSource.gallery,
+                                  requestFullMetadata: false)
                               .then((value) {
                             if (value != null) {
                               setState(() {

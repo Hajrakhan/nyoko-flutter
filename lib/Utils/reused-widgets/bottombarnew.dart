@@ -32,10 +32,7 @@ class BottombarController extends GetxController {
   ChatControllerGetx chatController = Get.find();
 
   onUpdated(int index) {
-    instance.logEvent(name: 'TabChnage', parameters: {
-      'index': index,
-      'screen': _screenName(index),
-    });
+    notificationController.unseenMessage();
     if (ProfileController().isVerifiedPhotographer && index == 0) {
       photoshootController.getBookingsBe();
       dashboardController.getDashboardData();
@@ -308,21 +305,21 @@ class BottomBarNew extends StatelessWidget {
             Obx(() => Positioned(
                 top: 0,
                 right: 0,
-                child:
-                    bottombarController.notificationController.unseenMessage ==
-                            true
-                        ? Container(
-                            padding: const EdgeInsets.all(1),
-                            decoration: BoxDecoration(
-                              color: Colors.red,
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            constraints: const BoxConstraints(
-                              minWidth: 9,
-                              minHeight: 9,
-                            ),
-                          )
-                        : const SizedBox()))
+                child: bottombarController
+                            .notificationController.hasUnseenMessages.value ==
+                        true
+                    ? Container(
+                        padding: const EdgeInsets.all(1),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        constraints: const BoxConstraints(
+                          minWidth: 9,
+                          minHeight: 9,
+                        ),
+                      )
+                    : const SizedBox()))
           ],
         ),
         activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
