@@ -16,7 +16,7 @@ class MessageText {
   static String otpSent = 'OTP sent';
   static String invalidOTP = 'Please enter a valid invitation code';
   static String pleaseFillAllFields = 'Please fill all the fields';
-  static String resetPasswordLinkSent = 'Password reset link sent';
+  static String resetPasswordLinkSent = 'Password Reset Link Sent';
   static String resetPasswordLinkSentBody =
       "Please check your email for a password reset link. If you don’t see it in your inbox within a few minutes, please check your spam folder.";
 
