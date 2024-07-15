@@ -12,6 +12,7 @@ import 'package:nyoko/notifications/widgets/booking_tile.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -211,35 +212,39 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                   return chatController.messages[index].type ==
                                           "text"
                                       ? MessageTile(
-                                          isRead: chatController
-                                                  .messages[index].seen ??
+                                          isRead: chatController.messages[index].seen ??
                                               false,
                                           time: timeAgo(chatController
                                               .messages[index].created),
                                           profileImageUrl:
                                               '${chatController.messages[index].userId!.profilePhoto}',
-                                          message: chatController
-                                                  .messages[index].message ??
-                                              '',
-                                          isMe: Provider.of<ProfileP>(context,
-                                                  listen: false)
-                                              .isMe(null,
-                                                  username: chatController
-                                                      .messages[index]
-                                                      .userId
-                                                      ?.username))
+                                          message:
+                                              chatController.messages[index].message ??
+                                                  '',
+                                          isMe: ProfileController().isMe(null,
+                                              username: chatController
+                                                  .messages[index]
+                                                  .userId
+                                                  ?.username))
                                       : chatController.messages[index].bookingModel ==
                                               null
                                           ? const SizedBox()
                                           : BookingTile(
                                               index: index,
-                                              messageId:
-                                                  chatController.messages[index].id,
-                                              type: chatController.messages[index].type!,
+                                              messageId: chatController
+                                                  .messages[index].id,
+                                              type: chatController
+                                                  .messages[index].type!,
                                               name: widget.name,
-                                              chatId: chatController.messages[index].chatId!,
-                                              isMe: Provider.of<ProfileP>(context, listen: false).isMe(null, username: chatController.messages[index].userId?.username),
-                                              booking: chatController.messages[index].bookingModel,
+                                              chatId: chatController
+                                                  .messages[index].chatId!,
+                                              isMe: ProfileController().isMe(null,
+                                                  username: chatController
+                                                      .messages[index]
+                                                      .userId
+                                                      ?.username),
+                                              booking: chatController
+                                                  .messages[index].bookingModel,
                                               bookingId: int.parse(chatController.messages[index].message!));
                                 },
                               )),

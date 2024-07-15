@@ -275,6 +275,21 @@ class ProfileController extends GetxController {
     }
   }
 
+  bool isMe(int? id, {String? username}) {
+    LocalStorage storage = LocalStorage('nyoko');
+    if (id != null) {
+      if (storage.getItem('id') == id) {
+        return true;
+      }
+    }
+    if (username != null) {
+      if (storage.getItem('username') == username) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   uploadProfileImage(context) async {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {

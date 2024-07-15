@@ -25,20 +25,6 @@ class ProfileP with ChangeNotifier {
   }
 
   //is me
-  bool isMe(int? id, {String? username}) {
-    LocalStorage storage = LocalStorage('nyoko');
-    if (id != null) {
-      if (storage.getItem('id') == id) {
-        return true;
-      }
-    }
-    if (username != null) {
-      if (storage.getItem('username') == username) {
-        return true;
-      }
-    }
-    return false;
-  }
 
 //check for data verified
 

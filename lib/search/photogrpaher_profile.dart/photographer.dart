@@ -479,7 +479,7 @@ class PhotographerProfile extends StatelessWidget {
         ],
       );
   requestABooking(PhotographerFullProfile snapshot, context) =>
-      !Provider.of<ProfileP>(context, listen: false).isMe(id)
+      !ProfileController().isMe(id)
           ? Column(
               children: [
                 SizedBox(

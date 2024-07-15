@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/bookings/reviews/reviews-controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
 import 'package:nyoko/settings/profile/widgets/review.dart';
 import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
@@ -121,7 +122,10 @@ class ReviewSectionWidget extends StatelessWidget {
                                 })
                             : Center(
                                 child: Text(
-                                    "You don't have any reviews at the moment",
+                                    ProfileController()
+                                            .isMe(photographerProfile!.id)
+                                        ? "You don't have any reviews at the moment"
+                                        : "This user has no reviews at the moment.",
                                     style: AppStyles.captionLightBold(
                                       color: ColorConsts.kBodyTextColor,
                                     )),
@@ -196,7 +200,10 @@ class ReviewSectionWidget extends StatelessWidget {
                                 })
                             : Center(
                                 child: Text(
-                                    "You don't have any reviews at the moment",
+                                    ProfileController()
+                                            .isMe(photographerProfile!.id)
+                                        ? "You don't have any reviews at the moment"
+                                        : "This user has no reviews at the moment.",
                                     style: AppStyles.captionLightBold(
                                         color: ColorConsts.kBodyTextColor)),
                               )

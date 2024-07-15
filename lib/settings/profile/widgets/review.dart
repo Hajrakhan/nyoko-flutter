@@ -8,6 +8,8 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/bookings/reviews/reviews-controller.dart';
+import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
 import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
 
@@ -186,7 +188,10 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                   })
                               : Center(
                                   child: Text(
-                                      "You don't have any reviews at the moment",
+                                      ProfileController()
+                                              .isMe(int.parse(widget.userId!))
+                                          ? "You don't have any reviews at the moment"
+                                          : "This user has no reviews at the moment.",
                                       style: AppStyles.captionLightBold(
                                         color: ColorConsts.kBodyTextColor,
                                       )),
