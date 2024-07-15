@@ -19,6 +19,7 @@ class ForgotPasswordScreen extends StatelessWidget {
           onTap: () {
             FocusScope.of(context).unfocus();
           },
+          onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
           child: SingleChildScrollView(
             child: Container(
               height: MediaQuery.of(context).size.height,

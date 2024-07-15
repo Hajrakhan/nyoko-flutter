@@ -31,83 +31,87 @@ class ChangeUsernameScreen extends StatelessWidget {
         padding: const EdgeInsets.only(
             left: AlignmentConstants.horizontalPadding,
             right: AlignmentConstants.horizontalPadding),
-        child: SingleChildScrollView(
-          child: Obx(
-            () => Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 20),
-                ReusedWidgets.headingWidget(AppString.changeUsernameHeading),
-                const SizedBox(height: 20),
-                accountController.error.value != ""
-                    ? Container(
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: InfoWidget(
-                          content: accountController.error.value,
-                          type: accountController.isError.value == true
-                              ? AppString.error
-                              : AppString.success,
+        child: GestureDetector(
+          onTap: (() => FocusScope.of(context).unfocus()),
+          onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
+          child: SingleChildScrollView(
+            child: Obx(
+              () => Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 20),
+                  ReusedWidgets.headingWidget(AppString.changeUsernameHeading),
+                  const SizedBox(height: 20),
+                  accountController.error.value != ""
+                      ? Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InfoWidget(
+                            content: accountController.error.value,
+                            type: accountController.isError.value == true
+                                ? AppString.error
+                                : AppString.success,
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                  profileController.isLoading.value == false
+                      ? Text(
+                          'Current Username: ${profileController.profile.value.username}',
+                          style: const TextStyle(
+                            color: ColorConsts.kBodyTextColor,
+                            fontSize: 16,
+                          ),
+                        )
+                      : const Text(
+                          'Current Username: ',
+                          style: TextStyle(
+                            color: ColorConsts.kBodyTextColor,
+                            fontSize: 16,
+                          ),
                         ),
-                      )
-                    : const SizedBox.shrink(),
-                profileController.isLoading.value == false
-                    ? Text(
-                        'Current Username: ${profileController.profile.value.username}',
-                        style: const TextStyle(
-                          color: ColorConsts.kBodyTextColor,
-                          fontSize: 16,
-                        ),
-                      )
-                    : const Text(
-                        'Current Username: ',
-                        style: TextStyle(
-                          color: ColorConsts.kBodyTextColor,
-                          fontSize: 16,
+                  const SizedBox(height: 20),
+                  ReusedWidgets.inputCustom(
+                      hint: TextFieldHint.currentPassword,
+                      controller: accountController.passwordController,
+                      obscureText:
+                          accountController.showPassword.value ? false : true,
+                      trailingIcon: GestureDetector(
+                        onTap: accountController.onIconClick,
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 5, top: 5),
+                          child: Icon(
+                            accountController.showPassword.value
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                            color: Colors.grey,
+                            size: 20,
+                          ),
                         ),
                       ),
-                const SizedBox(height: 20),
-                ReusedWidgets.inputCustom(
-                    hint: TextFieldHint.currentPassword,
-                    controller: accountController.passwordController,
-                    obscureText:
-                        accountController.showPassword.value ? false : true,
-                    trailingIcon: GestureDetector(
-                      onTap: accountController.onIconClick,
-                      child: Padding(
-                        padding: const EdgeInsets.only(right: 5, top: 5),
-                        child: Icon(
-                          accountController.showPassword.value
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                          color: Colors.grey,
-                          size: 20,
-                        ),
-                      ),
-                    ),
-                    keyboardType: TextInputType.visiblePassword,
-                    validator: Validators.passwordValidation),
-                const SizedBox(height: 20),
-                ReusedWidgets.inputCustom(
-                    hint: TextFieldHint.newUsername,
-                    controller: accountController.usernameController,
-                    obscureText: false,
-                    keyboardType: TextInputType.emailAddress,
-                    validator: Validators.passwordValidation),
-                const SizedBox(height: 30),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SettingButtons.cancelBtnCommon(
-                        text: 'Cancel',
-                        onPressed: () => accountController.onCancel(context)),
-                    SettingButtons.submitBtnCommon(
-                        text: 'Submit',
-                        onPressed: () =>
-                            accountController.onChangeUsername(context))
-                  ],
-                )
-              ],
+                      keyboardType: TextInputType.visiblePassword,
+                      validator: Validators.passwordValidation),
+                  const SizedBox(height: 20),
+                  ReusedWidgets.inputCustom(
+                      hint: TextFieldHint.newUsername,
+                      controller: accountController.usernameController,
+                      obscureText: false,
+                      keyboardType: TextInputType.emailAddress,
+                      validator: Validators.passwordValidation),
+                  const SizedBox(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      SettingButtons.cancelBtnCommon(
+                          text: 'Cancel',
+                          onPressed: () => accountController.onCancel(context)),
+                      SettingButtons.submitBtnCommon(
+                          text: 'Submit',
+                          onPressed: () =>
+                              accountController.onChangeUsername(context))
+                    ],
+                  )
+                ],
+              ),
             ),
           ),
         ),
