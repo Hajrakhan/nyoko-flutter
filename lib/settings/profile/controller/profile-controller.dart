@@ -164,8 +164,7 @@ class ProfileController extends GetxController {
               if (value == 200)
                 {
                   //alert
-                  isError.value = false,
-                  error.value = 'Profile Updated Successfully',
+                  showSnackBar("Profile Updated Successfully", true, context),
                   getProfile()
                 }
               else if (value == 500)
