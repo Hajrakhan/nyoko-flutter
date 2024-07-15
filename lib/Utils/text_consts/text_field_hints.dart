@@ -1,6 +1,6 @@
 class TextFieldHint {
   //field hints
-  static String emailFeildHint = 'Email address';
+  static String emailFeildHint = 'Email Address';
   static String passwordFieldHint = 'Password';
   static String fullnameFieldHint = 'Full Name';
   static String usernameFieldHint = 'Username';
@@ -10,7 +10,7 @@ class TextFieldHint {
 
   static String confirmPassword = 'Confirm Password';
   static String usernameNote =
-      'Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Username cannot be less than 8 and greater than 20 characters.';
+      'Only letters(a-z), numbers(0-9), underscore(_), and periods(.) are allowed. Username cannot be less than 8 and greater than 20 characters.';
   static String passwordNote =
       "Note: Password should consist of at least 8 characters, including at least one lower case, one upper case, one numeric digit one special character.";
 

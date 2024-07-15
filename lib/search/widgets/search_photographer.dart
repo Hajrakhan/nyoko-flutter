@@ -35,7 +35,7 @@ Widget searchPhotographer(context) {
             ),
           ),
           hintText: AppString.searchPhotographer,
-          hintStyle: Theme.of(context).textTheme.bodyLarge,
+          hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
           prefixIcon: const Icon(
             Icons.search,
             color: ColorConsts.kHeadingsAndLogosColor,

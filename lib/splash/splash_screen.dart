@@ -38,7 +38,7 @@ class _SplashScreenState extends State<SplashScreen> {
     timer = Timer.periodic(const Duration(seconds: 30), (Timer t) {
       print('hey');
       notificationController.unseenMessage();
-      notificationController.notificationRefreshController.requestRefresh();
+      notificationController.getNewNotifications();
     });
 
     _checkLoginStatus();

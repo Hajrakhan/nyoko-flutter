@@ -268,7 +268,7 @@ class EditPkgWidget extends StatelessWidget {
                             //price Feild with trailing icon
 
                             priceFeildPkg(
-                                hintText: 'Price per hour',
+                                hintText: 'Price Per Hour',
                                 controller:
                                     packagesController.priceController.value,
                                 inputType: TextInputType.number,
@@ -290,7 +290,7 @@ class EditPkgWidget extends StatelessWidget {
                                 }),
                             const SizedBox(height: 20),
                             SettingsReusedWidgets.inputFeildCommon(
-                                hintText: 'Description',
+                                hintText: 'Package Description',
                                 controller: packagesController
                                     .descriptionController.value,
                                 inputType: TextInputType.text,

@@ -145,7 +145,7 @@ class addReviewScreen extends StatelessWidget {
         children: [
           //ask user to review the photoshoot
           CommonWidgets.smallHeading(
-            'RATE & REVIEW THE CLIENT',
+            'RATE & REVIEW THE PHOTOGRAPHER',
           ),
           const SizedBox(height: 20),
           RatingBar.builder(
@@ -172,10 +172,9 @@ class addReviewScreen extends StatelessWidget {
               cursorColor: ColorConsts.kHeadingsAndLogosColor,
               validator: Validators.reviewValidation,
               decoration: InputDecoration(
-                hintText: 'Write a review',
-                hintStyle: AppStyles.bodySemiBold(
-                  color: ColorConsts.kBodyTextColor,
-                ),
+                hintText: 'Write a Review',
+                hintStyle:
+                    AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
                 fillColor: ColorConsts.kCardsColor,
                 filled: true,
                 border: OutlineInputBorder(
@@ -228,7 +227,7 @@ class addReviewScreen extends StatelessWidget {
         children: [
           //ask user to review the photoshoot
           CommonWidgets.smallHeading(
-            'RATE & REVIEW THE CLIENT',
+            'RATE & REVIEW THE USER',
           ),
           const SizedBox(height: 20),
           RatingBar.builder(
@@ -255,13 +254,9 @@ class addReviewScreen extends StatelessWidget {
             cursorColor: ColorConsts.kHeadingsAndLogosColor,
             validator: Validators.reviewValidation,
             decoration: InputDecoration(
-              hintText: 'Write a review',
-              hintStyle: const TextStyle(
-                fontFamily: kFontFamily,
-                fontSize: 16,
-                color: ColorConsts.kBodyTextColor,
-                fontWeight: FontWeight.w600,
-              ),
+              hintText: 'Write a Review',
+              hintStyle:
+                  AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
               fillColor: ColorConsts.kCardsColor,
               filled: true,
               border: OutlineInputBorder(

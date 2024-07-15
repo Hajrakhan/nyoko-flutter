@@ -175,11 +175,17 @@ class ReviseBookingScreen extends StatelessWidget {
                                         ? 'Select Location'
                                         : createBookingController
                                             .location.value,
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      color: ColorConsts.kHeadingsAndLogosColor,
-                                      fontWeight: FontWeight.w400,
-                                    ),
+                                    style: createBookingController
+                                                .location.value ==
+                                            ""
+                                        ? AppStyles.smallBodySemiBold(
+                                            ColorConsts.kBodyTextColor)
+                                        : const TextStyle(
+                                            fontSize: 16,
+                                            color: ColorConsts
+                                                .kHeadingsAndLogosColor,
+                                            fontWeight: FontWeight.w400,
+                                          ),
                                   ),
                                 ),
                               ),
@@ -221,13 +227,10 @@ class ReviseBookingScreen extends StatelessWidget {
                               .descriptionController.value,
                           textCapitalization: TextCapitalization.sentences,
                           maxLines: 5,
-                          decoration: const InputDecoration(
-                            hintText: 'Write a description here...',
-                            hintStyle: TextStyle(
-                              fontSize: 16,
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                              fontWeight: FontWeight.w600,
-                            ),
+                          decoration: InputDecoration(
+                            hintText: 'Booking Description',
+                            hintStyle: AppStyles.smallBodySemiBold(
+                                ColorConsts.kBodyTextColor),
                             border: InputBorder.none,
                           ),
                         ),

@@ -171,7 +171,7 @@ class SignupScreen extends StatelessWidget {
                                   }),
                             const TextSpan(
                                 text:
-                                    'You may receive email notification from us and opt out at anytime')
+                                    '. You may receive email notifications from us which you can opt out of anytime.')
                           ],
                         ),
                       ),

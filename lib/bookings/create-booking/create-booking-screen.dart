@@ -163,11 +163,17 @@ class CreateBookingScreen extends StatelessWidget {
                                         ? 'Select Location'
                                         : createBookingController
                                             .location.value,
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      color: ColorConsts.kHeadingsAndLogosColor,
-                                      fontWeight: FontWeight.w400,
-                                    ),
+                                    style: createBookingController
+                                                .location.value ==
+                                            ""
+                                        ? AppStyles.smallBodySemiBold(
+                                            ColorConsts.kBodyTextColor)
+                                        : const TextStyle(
+                                            fontSize: 16,
+                                            color: ColorConsts
+                                                .kHeadingsAndLogosColor,
+                                            fontWeight: FontWeight.w400,
+                                          ),
                                   ),
                                 ),
                               ),
@@ -211,19 +217,10 @@ class CreateBookingScreen extends StatelessWidget {
                               .descriptionController.value,
                           textCapitalization: TextCapitalization.sentences,
                           maxLines: 5,
-                          // validator: (value) {
-                          //   if (value!.isEmpty) {
-                          //     return 'Please add a description';
-                          //   }
-                          //   return null;
-                          // },
-                          decoration: const InputDecoration(
-                            hintText: 'Write a description here...',
-                            hintStyle: TextStyle(
-                              fontSize: 16,
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                              fontWeight: FontWeight.w600,
-                            ),
+                          decoration: InputDecoration(
+                            hintText: 'Booking Description',
+                            hintStyle: AppStyles.smallBodySemiBold(
+                                ColorConsts.kBodyTextColor),
                             border: InputBorder.none,
                           ),
                         ),
@@ -680,13 +677,10 @@ class CreateBookingScreen extends StatelessWidget {
                         border: InputBorder.none,
                       ),
                       borderRadius: BorderRadius.circular(6),
-                      hint: const Text(
+                      hint: Text(
                         'Select Package',
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: ColorConsts.kHeadingsAndLogosColor,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: AppStyles.smallBodySemiBold(
+                            ColorConsts.kBodyTextColor),
                       ),
                       style: const TextStyle(
                         fontSize: 16,

@@ -103,7 +103,7 @@ List statusGuidesUser = [
   },
   {
     'status': 'Delivered',
-    'description': 'Your booking is delivered. Please confirm the photoshoot.',
+    'description': 'Your booking is delivered. Please complete the photoshoot.',
   },
   {
     'status': 'Discarded',

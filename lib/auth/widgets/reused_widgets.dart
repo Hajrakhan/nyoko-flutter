@@ -33,8 +33,6 @@ class ReusedWidgets {
               fontFamily: kFontFamily,
               fontSize: 24,
               fontWeight: FontWeight.w700,
-              //capitalize all letters
-
               letterSpacing: 2,
               color: ColorConsts.kHeadingsAndLogosColor,
             )),

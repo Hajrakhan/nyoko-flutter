@@ -176,13 +176,12 @@ class CreatePkgWidget extends StatelessWidget {
                                             iconSize: 30,
                                             iconEnabledColor:
                                                 ColorConsts.kBodyTextColor,
-                                            hint: const Text(
+                                            hint: Text(
                                               'Select Category',
-                                              style: TextStyle(
-                                                fontSize: 16,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold,
-                                              ),
+                                              style:
+                                                  AppStyles.smallBodySemiBold(
+                                                      ColorConsts
+                                                          .kBodyTextColor),
                                             ),
                                             items: packagesController.catagories
                                                 .map((e) => DropdownMenuItem<
@@ -235,8 +234,7 @@ class CreatePkgWidget extends StatelessWidget {
 
                           const SizedBox(height: 20),
                           SettingsReusedWidgets.inputFeildCommon(
-                              hintText:
-                                  'Add a short description of your package here.',
+                              hintText: 'Package Description',
                               controller: packagesController
                                   .descriptionController.value,
                               inputType: TextInputType.text,
@@ -248,7 +246,7 @@ class CreatePkgWidget extends StatelessWidget {
                           //price Feild with trailing icon
 
                           priceFeildPkg(
-                              hintText: 'Price per hour',
+                              hintText: 'Price Per Hour',
                               controller:
                                   packagesController.priceController.value,
                               inputType: TextInputType.number,
@@ -277,7 +275,7 @@ class CreatePkgWidget extends StatelessWidget {
                               ? Padding(
                                   padding: const EdgeInsets.only(bottom: 20),
                                   child: SettingsReusedWidgets.inputFeildCommon(
-                                      hintText: 'Location',
+                                      hintText: 'Search Location',
                                       controller: packagesController
                                           .locationController.value,
                                       inputType: TextInputType.text,

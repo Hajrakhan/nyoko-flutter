@@ -2,6 +2,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/backend/user.dart';
@@ -287,9 +288,10 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                 //       .sendMessage(message);
                                 // },
                                 style: const TextStyle(color: Colors.white),
-                                decoration: const InputDecoration(
+                                decoration: InputDecoration(
                                   hintText: 'Type a message',
-                                  hintStyle: TextStyle(color: Colors.white),
+                                  hintStyle: AppStyles.smallBodySemiBold(
+                                      ColorConsts.kBodyTextColor),
                                   //border radius
                                   border: InputBorder.none,
                                   //counter text

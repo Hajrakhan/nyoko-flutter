@@ -18,8 +18,8 @@ class SettingsReusedWidgets {
           value: value,
           onChanged: onChanged,
         ),
-        Text(
-          'Are you a Photographer?',
+        const Text(
+          'I am a Photographer.',
         ),
       ],
     );
@@ -92,7 +92,7 @@ class SettingsReusedWidgets {
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: Colors.red,
           ),
         ),
@@ -103,7 +103,7 @@ class SettingsReusedWidgets {
           ),
         ),
         contentPadding: EdgeInsets.symmetric(
-            horizontal: 0, vertical: errorText == null ? 16 : 14),
+            horizontal: 5, vertical: errorText == null ? 16 : 14),
         prefix: const Padding(padding: EdgeInsets.only(left: 20.0)),
         isDense: true,
         fillColor: ColorConsts.kCardsColor,
@@ -116,7 +116,7 @@ class SettingsReusedWidgets {
         filled: true,
         hintText: hintText,
         errorText: errorText,
-        hintStyle: AppStyles.mediumBoldBody(),
+        hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
       ),
     );
   }

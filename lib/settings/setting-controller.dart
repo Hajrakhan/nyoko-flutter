@@ -194,13 +194,12 @@ class SettingController extends GetxController {
 
       BottombarController bottombarController = Get.find();
       bottombarController.onUpdated(0);
-
       EasyLoading.dismiss();
-
       // NotificationC
       try {
         Get.delete<PhotoshootController>();
         Get.delete<ChatControllerGetx>();
+        Get.delete<NotificationController>();
       } catch (e) {
         print(e);
       }

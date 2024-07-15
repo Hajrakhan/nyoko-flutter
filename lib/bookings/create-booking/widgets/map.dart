@@ -208,7 +208,7 @@ class _MapScreenState extends State<MapScreen> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Select Location',
                         style: TextStyle(
                           color: ColorConsts.kBackgroundColor,
@@ -246,7 +246,7 @@ class _MapScreenState extends State<MapScreen> {
           hintText: _searchController.text == ""
               ? 'Search Location'
               : _searchController.text,
-          hintStyle: Theme.of(context).textTheme.bodyLarge,
+          hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
           prefixIcon: const Icon(
             Icons.search,
             color: ColorConsts.kHeadingsAndLogosColor,

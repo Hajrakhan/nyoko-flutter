@@ -84,7 +84,7 @@ Widget priceFeildPkg(
           color: Colors.red,
         ),
       ),
-      hintStyle: AppStyles.mediumBoldBody(),
+      hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         borderSide: const BorderSide(

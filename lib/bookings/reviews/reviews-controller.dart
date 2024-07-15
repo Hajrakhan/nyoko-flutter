@@ -8,13 +8,13 @@ import 'package:nyoko/models/photogapherProfile.dart';
 class ReviewsController extends GetxController {
   List<Review> reviews = [];
   List averageAndCount = [];
-  ReviewByUserId? _reviewsByUserId;
+  Rx<ReviewByUserId> _reviewsByUserId = ReviewByUserId().obs;
   RxBool loading = false.obs;
   ReviewByUserId? allReviews;
   RxInt selectedIndex = 0.obs;
 
   ReviewByUserId? get reviewsByUserId {
-    return _reviewsByUserId;
+    return _reviewsByUserId.value;
   }
 
   //refresh reviews
@@ -38,13 +38,16 @@ class ReviewsController extends GetxController {
 
 //get all user reviews
   Future<ReviewByUserId?> fetchAllReviewsByUserId(int id) async {
-    loading.value = false; //////
     loading.value = true;
     await BookingReviwsData.getPhotogrpaherUserReviewsByUserId(id)
         .then((value) => {
-              {_reviewsByUserId = value, loading.value = false}
+              {
+                _reviewsByUserId.value = value,
+                loading.value = false,
+              }
             });
-    return _reviewsByUserId;
+
+    return _reviewsByUserId.value;
   }
 
   // send review

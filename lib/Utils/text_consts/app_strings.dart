@@ -8,7 +8,7 @@ class AppString {
   //INVITE
   static String addInviteCode = 'Your Invite Code';
   static String addInivteCodebody =
-      'To get started. enter the 6-digit invite code sent to your email address.';
+      'To get started enter the 6-digit invite code sent to your email address.';
 
   //SIGN UP
   static String signupHeading = "Sign up to Nyoko";

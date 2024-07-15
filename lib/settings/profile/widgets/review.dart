@@ -8,10 +8,13 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/bookings/reviews/reviews-controller.dart';
+import 'package:nyoko/models/reviews.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
 import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
+
+import '../../../models/photogapherProfile.dart';
 
 class ReviewsScreen extends StatefulWidget {
   //optional user id to get reviews for a specific user
@@ -66,84 +69,90 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
       {"star": "1", "percentage": "0"},
     ];
 
-    for (var i = 0; i < reviewController.reviews.length; i++) {
-      var star = reviewController.reviews[i].rating.toString();
-      var found = false;
-      for (var j = 0; j < reviewsPercentage.length; j++) {
-        if (reviewsPercentage[j]["star"] == star) {
-          found = true;
-          break;
-        }
-      }
-      if (!found) {
-        reviewsPercentage.add({"star": star, "percentage": "0"});
-      }
-      var totalReviews = reviewController.reviews.length;
-      var starReviews = reviewController.reviews
-          .where((r) => r.rating.toString() == star)
-          .toList();
-      var starReviewsCount = starReviews.length;
-      var starReviewsPercentage = (starReviewsCount / totalReviews) * 100;
-      reviewsPercentage
-          .where((element) => element["star"] == star)
-          .first["percentage"] = starReviewsPercentage.toStringAsFixed(0);
-    }
     return Scaffold(
-      appBar: AppBar(),
-      body: Container(
-        padding: const EdgeInsets.only(
-            left: AlignmentConstants.horizontalPadding,
-            right: AlignmentConstants.horizontalPadding),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 18),
-              child: Text("Average Rating",
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  )),
-            ),
-            const SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              child: RatingBar(
-                initialRating: widget.selectedTab == 0
-                    ? widget.rating!
-                    : widget.ratingAsUser!,
-                minRating: 1,
-                direction: Axis.horizontal,
-                allowHalfRating: true,
-                itemCount: 5,
-                itemSize: 50,
-                itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
-                onRatingUpdate: (rating) {},
-                ratingWidget: RatingWidget(
-                  full: const Icon(Icons.star,
-                      color: ColorConsts.kPendingButtonColor),
-                  empty: const Icon(Icons.star_border,
-                      color: ColorConsts.kExtraColor),
-                  half: const Icon(Icons.star_half,
-                      color: ColorConsts.kPendingButtonColor),
-                ),
-              ),
-            ),
-            ratingDivision(reviewsPercentage),
-            ratingWidget(
-                totalReviews: widget.selectedTab == 0
-                    ? widget.totalReviews
-                    : widget.totalReviewsAsUser,
-                rating: widget.selectedTab == 0
-                    ? widget.rating.toString()
-                    : widget.ratingAsUser.toString()),
-            const SizedBox(
-              height: 20,
-            ),
-            Obx(() => reviewController.loading.value == true
-                ? SizedBox()
-                : Expanded(
+        appBar: AppBar(),
+        body: Obx(() {
+          if (reviewController.loading.value == true) {
+            return SizedBox();
+          } else {
+            List<Review>? reviewList = widget.selectedTab == 0
+                ? reviewController.reviewsByUserId!.photographer
+                : reviewController.reviewsByUserId!.user!;
+            for (var i = 0; i < reviewList!.length; i++) {
+              var star = reviewList[i].rating.toString();
+              var found = false;
+              for (var j = 0; j < reviewsPercentage.length; j++) {
+                if (reviewsPercentage[j]["star"] == star) {
+                  found = true;
+                  break;
+                }
+              }
+              if (!found) {
+                reviewsPercentage.add({"star": star, "percentage": "0"});
+              }
+              var totalReviews = reviewList.length;
+              var starReviews =
+                  reviewList.where((r) => r.rating.toString() == star).toList();
+              var starReviewsCount = starReviews.length;
+              var starReviewsPercentage =
+                  (starReviewsCount / totalReviews) * 100;
+              reviewsPercentage
+                      .where((element) => element["star"] == star)
+                      .first["percentage"] =
+                  starReviewsPercentage.toStringAsFixed(0);
+            }
+            return Container(
+              padding: const EdgeInsets.only(
+                  left: AlignmentConstants.horizontalPadding,
+                  right: AlignmentConstants.horizontalPadding),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 10, horizontal: 18),
+                    child: Text("Average Rating",
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        )),
+                  ),
+                  const SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    child: RatingBar(
+                      initialRating: widget.selectedTab == 0
+                          ? widget.rating!
+                          : widget.ratingAsUser!,
+                      minRating: 1,
+                      direction: Axis.horizontal,
+                      allowHalfRating: true,
+                      itemCount: 5,
+                      itemSize: 50,
+                      itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
+                      onRatingUpdate: (rating) {},
+                      ratingWidget: RatingWidget(
+                        full: const Icon(Icons.star,
+                            color: ColorConsts.kPendingButtonColor),
+                        empty: const Icon(Icons.star_border,
+                            color: ColorConsts.kExtraColor),
+                        half: const Icon(Icons.star_half,
+                            color: ColorConsts.kPendingButtonColor),
+                      ),
+                    ),
+                  ),
+                  ratingDivision(reviewsPercentage),
+                  ratingWidget(
+                      totalReviews: widget.selectedTab == 0
+                          ? widget.totalReviews
+                          : widget.totalReviewsAsUser,
+                      rating: widget.selectedTab == 0
+                          ? widget.rating.toString()
+                          : widget.ratingAsUser.toString()),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  Expanded(
                     flex: 9,
                     child: ContainedTabBarView(
                         onChange: (index) {
@@ -214,11 +223,12 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                 )
                           // Text('From Photographer')
                         ]),
-                  ))
-          ],
-        ),
-      ),
-    );
+                  )
+                ],
+              ),
+            );
+          }
+        }));
   }
 
   Widget ratingDivision(reviewsPercentage) => Column(

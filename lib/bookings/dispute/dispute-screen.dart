@@ -406,10 +406,10 @@ class Dispute extends StatelessWidget {
                               });
                         },
                         child: const Text(
-                          'Start a dispute',
+                          'Trouble With Booking? Start a Dispute',
                           style: TextStyle(
                               color: ColorConsts.kTextColor,
-                              fontSize: 15,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold),
                         ),
                       ),

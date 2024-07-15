@@ -11,6 +11,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -62,11 +63,25 @@ class SettingScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 20, bottom: 40),
-                      child:
-                          Text('YOUR PROFILE', style: AppStyles.captionBold()),
+                    Container(
+                      margin: const EdgeInsets.symmetric(
+                        vertical: AlignmentConstants.spaceBetweenCards,
+                      ),
+                      child: const Text("Profile",
+                          style: TextStyle(
+                            fontFamily: kFontFamily,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 2,
+                            color: ColorConsts.kHeadingsAndLogosColor,
+                          )),
                     ),
+
+                    // Padding(
+                    //   padding: const EdgeInsets.only(top: 20, bottom: 40),
+                    //   child:
+                    //       Text('', style: AppStyles.captionBold()),
+                    // ),
                     settingController.isAbleToRequest(context) == true
                         ? settingTile(
                             title: 'Become a Photographer',
@@ -170,18 +185,18 @@ class SettingScreen extends StatelessWidget {
                       },
                     ),
                     divider(),
-                    settingTile(
-                      title: 'Contact',
-                      icon: const Icon(Icons.phone_outlined,
-                          color: ColorConsts.kBodyTextColor),
-                      onTap: () {
-                        settingController.clearFeilds();
+                    // settingTile(
+                    //   title: 'Contact',
+                    //   icon: const Icon(Icons.phone_outlined,
+                    //       color: ColorConsts.kBodyTextColor),
+                    //   onTap: () {
+                    //     settingController.clearFeilds();
 
-                        PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: ContactUs());
-                      },
-                    ),
-                    divider(),
+                    //     PersistentNavBarNavigator.pushNewScreen(context,
+                    //         screen: ContactUs());
+                    //   },
+                    // ),
+                    // divider(),
                     settingTile(
                       title: 'Invite Others',
                       icon: const Icon(Icons.share_outlined,
