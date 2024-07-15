@@ -20,7 +20,7 @@ Widget nothingFound(String message) => Container(
           children: [
             Text(
               message,
-              style: AppStyles.bodySemiBold(),
+              style: AppStyles.mediumBody(),
               textAlign: TextAlign.center,
             ),
             const SizedBox(

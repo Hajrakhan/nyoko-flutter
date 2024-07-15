@@ -8,6 +8,7 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class PackagesController extends GetxController {
@@ -271,10 +272,7 @@ class PackagesController extends GetxController {
       locations.add(value);
       locationIds.add(value.id!);
       EasyLoading.dismiss();
-      isError.value = false;
       locationSelected.value = true;
-
-      error.value = 'Location added successfully';
     });
   }
 

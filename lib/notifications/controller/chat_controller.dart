@@ -27,6 +27,7 @@ class ChatControllerGetx extends GetxController {
           await ChatController.getChats(pageKey, _pageSize);
       List<ChatModel> filteredNewItems;
       if (pagingController.value.itemList != null) {
+        print('hi');
         filteredNewItems = newItems.where((newItem) {
           return !pagingController.value.itemList!
               .any((currentItem) => currentItem.chat!.id == newItem.chat!.id);

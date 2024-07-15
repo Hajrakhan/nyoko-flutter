@@ -29,7 +29,6 @@ Widget inputField(
         initialValue: initialValue,
         controller: controller,
         maxLines: maxLines,
-        textCapitalization: TextCapitalization.sentences,
         minLines: minLines ?? 1,
         maxLength: maxLength,
         obscureText: obscureText,
@@ -49,7 +48,6 @@ Widget inputField(
           fontFamily: kFontFamily,
           color: ColorConsts.kHeadingsAndLogosColor,
         ),
-        inputFormatters: <TextInputFormatter>[UpperCaseTextFormatter()],
         decoration: InputDecoration(
           hintText: hintText,
           hintStyle: const TextStyle(

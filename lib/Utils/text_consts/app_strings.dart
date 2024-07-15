@@ -61,7 +61,7 @@ class AppString {
   static String changeUsernameHeading = 'Add new username';
   static String blockedAccountHeading = 'Blocked Accounts';
   static String noAccountsFound = 'No Account Found';
-  static String noBlockAccounts = "You don't have any blocked accounts";
+  static String noBlockAccounts = "ave any blocked accounts";
   static String accountSettingSubmitButton = 'Submit';
   static String accountSettingCancelButton = 'Cancel';
 
