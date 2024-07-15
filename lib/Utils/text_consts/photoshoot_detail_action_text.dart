@@ -106,6 +106,10 @@ List statusGuidesUser = [
     'description': 'Your booking is delivered. Please confirm the photoshoot.',
   },
   {
+    'status': 'Discarded',
+    'description': 'This booking request has been revised.',
+  },
+  {
     'status': 'Cancelled',
     'description':
         'Your photoshoot has been cancelled. Please contact the photographer for more information.',
@@ -137,6 +141,10 @@ List statusGuidesPhotographer = [
     'status': 'Confirmed',
     'description':
         'your booking has been confirmed, please arrive at the location on time.',
+  },
+  {
+    'status': 'Discarded',
+    'description': 'This booking request has been revised.',
   },
   {
     'status': 'Withdrawn',

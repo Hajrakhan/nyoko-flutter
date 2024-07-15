@@ -392,14 +392,14 @@ class CommonWidgets {
               ),
             ],
           ),
-          const SizedBox(height: 27),
+          SizedBox(height: 27),
           Text(
             ProfileController().isVerifiedPhotographer
                 ? '${statusGuidesPhotographer.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
                     .capitalize!
                 : '${statusGuidesUser.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
                     .capitalize!,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: kFontFamily,
               color: ColorConsts.kHeadingsAndLogosColor,
               fontSize: 14,
@@ -420,7 +420,8 @@ class CommonWidgets {
     } else if (bookingStatus == 'Cancelled' ||
         bookingStatus == 'Withdrawn' ||
         bookingStatus == 'Rejected' ||
-        bookingStatus == 'Expired') {
+        bookingStatus == 'Expired' ||
+        bookingStatus == 'Discarded') {
       return ColorConsts.kCancelButtonColor;
     } else {
       return Colors.yellow;
