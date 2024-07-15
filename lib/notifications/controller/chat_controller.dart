@@ -12,6 +12,7 @@ class ChatControllerGetx extends GetxController {
 
   @override
   void onInit() {
+    print('here');
     pagingController.value.addPageRequestListener((pageKey) {
       getPaginatedChats(
         pageKey,
@@ -24,13 +25,22 @@ class ChatControllerGetx extends GetxController {
     try {
       List<ChatModel> newItems =
           await ChatController.getChats(pageKey, _pageSize);
+      List<ChatModel> filteredNewItems;
+      if (pagingController.value.itemList != null) {
+        filteredNewItems = newItems.where((newItem) {
+          return !pagingController.value.itemList!
+              .any((currentItem) => currentItem.chat!.id == newItem.chat!.id);
+        }).toList();
+      } else {
+        filteredNewItems = newItems;
+      }
 
       final isLastPage = newItems.length < _pageSize;
       if (isLastPage) {
-        pagingController.value.appendLastPage(newItems);
+        pagingController.value.appendLastPage(filteredNewItems);
       } else {
-        final nextPageKey = pageKey + newItems.length;
-        pagingController.value.appendPage(newItems, nextPageKey);
+        final nextPageKey = pageKey + filteredNewItems.length;
+        pagingController.value.appendPage(filteredNewItems, nextPageKey);
       }
     } catch (error) {
       pagingController.value.error = error;

@@ -44,7 +44,7 @@ class _MapScreenState extends State<MapViewScreen> {
                 //map
                 Stack(children: [
                   Container(
-                    height: MediaQuery.of(context).size.height * 0.75,
+                    height: MediaQuery.of(context).size.height * 0.67,
                     width: MediaQuery.of(context).size.width,
                     color: ColorConsts.kCardsColor,
                     child: Stack(
@@ -119,37 +119,34 @@ class _MapScreenState extends State<MapViewScreen> {
                   ),
                 ]),
                 const SizedBox(
-                  height: 20,
+                  height: 10,
                 ),
                 //Confirm button
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: SizedBox(
-                    height: 50,
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        String googleUrl =
-                            'https://www.google.com/maps/search/?api=1&query=${widget.myLocation!.latitude},${widget.myLocation!.longitude}';
-                        if (await canLaunchUrl(Uri.parse(googleUrl))) {
-                          await launchUrl(Uri.parse(googleUrl));
-                        } else {
-                          throw 'Could not open the map.';
-                        }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: ColorConsts.kHeadingsAndLogosColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+                SizedBox(
+                  height: 50,
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () async {
+                      String googleUrl =
+                          'https://www.google.com/maps/search/?api=1&query=${widget.myLocation!.latitude},${widget.myLocation!.longitude}';
+                      if (await canLaunchUrl(Uri.parse(googleUrl))) {
+                        await launchUrl(Uri.parse(googleUrl));
+                      } else {
+                        throw 'Could not open the map.';
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: ColorConsts.kHeadingsAndLogosColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Text(
-                        'Get Directions',
-                        style: TextStyle(
-                          color: ColorConsts.kBackgroundColor,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                        ),
+                    ),
+                    child: const Text(
+                      'Get Directions',
+                      style: TextStyle(
+                        color: ColorConsts.kBackgroundColor,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),

@@ -187,24 +187,18 @@ class SettingController extends GetxController {
   }
 
   Future<void> switchProfile(context) async {
-    ChatControllerGetx chatControllerGetx = Get.put(ChatControllerGetx());
     EasyLoading.show(status: 'Switching');
 
     Profile.switchProfile().then((value) {
       EasyLoading.dismiss();
 
       BottombarController bottombarController = Get.find();
-      print('1');
       bottombarController.onUpdated(0);
-      print('2');
 
       EasyLoading.dismiss();
-      print('3');
 
       // NotificationC
       try {
-        print('4');
-
         Get.delete<PhotoshootController>();
         Get.delete<ChatControllerGetx>();
       } catch (e) {

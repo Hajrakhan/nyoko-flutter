@@ -323,13 +323,7 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => ViewPackage(
                       index: 0,
                     )),
-            // GoRoute(
-            //     path: AppRoutes.bookingDetailsScreen,
-            //     builder: (_, __) {
-            //       Map map = __.extra as Map<String, dynamic>;
-            //       return CreateBookingScreen(
-            //           );
-            //     }),
+
             GoRoute(
                 path: AppRoutes.photographerProfileScreen,
                 builder: (context, __) {
