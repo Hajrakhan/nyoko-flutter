@@ -23,7 +23,6 @@ class CreateBookingController extends GetxController {
   //create booking
   RxBool isError = false.obs;
   RxString error = "".obs;
-  MessagingController chatController = Get.put(MessagingController());
   PhotoshootController photoshootController = Get.find();
 
   ChatControllerGetx chatControllerGetx = Get.find();
@@ -127,6 +126,8 @@ class CreateBookingController extends GetxController {
       if (status == 201) {
         chatControllerGetx.pagingController.value.refresh();
 
+        PhotoshootController photoshootController = Get.find();
+        photoshootController.getBookingsBe();
         // FirebaseAnalytics.instance
         //     .logEvent(name: 'booking_request_sent', parameters: {
         //   'package_id': selectedPkg!.value.id,
@@ -148,8 +149,6 @@ class CreateBookingController extends GetxController {
                         'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
                     button: 'Go To Photoshoots',
                     onPressed: () {
-                      PhotoshootController photoshootController = Get.find();
-                      photoshootController.getBookingsBe();
                       Navigator.pop(context);
                       Navigator.pop(context);
 
@@ -171,6 +170,8 @@ class CreateBookingController extends GetxController {
   }
 
   cancelARevision(messageId, status, context, index) async {
+    MessagingController chatController = Get.find();
+
     int status = await Bookings().updateRevisionStatus(messageId, "rejected");
     if (status == 200) {
       chatController.messages.value[index].type = "revision_rejected";
@@ -184,20 +185,18 @@ class CreateBookingController extends GetxController {
   }
 
   acceptARevison(messageId, status, model, context, index) async {
+    MessagingController chatController = Get.find();
+
     int status = await Bookings().revisePackage(model.toMap());
 
     EasyLoading.dismiss();
-
+    status = 200;
     if (status == 200) {
       chatController.messages.value[index].type = "revision_accepted";
       int status = await Bookings().updateRevisionStatus(messageId, "accepted");
       chatController.messages.refresh();
+      chatController.messages.value[index].type = "revision_accepted";
 
-      FirebaseAnalytics.instance
-          .logEvent(name: 'booking_request_sent', parameters: {
-        'package_id': selectedPkg!.value.id,
-        'location': location.value,
-      });
       showSnackBar("Booking revision accepted", true, context);
     } else {
       showSnackBar("This booking has already been revised", false, context);
