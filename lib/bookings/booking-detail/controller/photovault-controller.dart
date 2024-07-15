@@ -129,26 +129,28 @@ class PhotovaultController extends GetxController {
     EasyLoading.show(status: 'Adding Files to Upload');
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker().pickMultiImage(imageQuality: 100).then((value) async => {
-            //check if there is a job with the booking id
-            if (filerManagerController.jobs
-                .any((element) => element.bookingId == bookingId))
-              {
-                //add the files to the job
-                filerManagerController.addFilesToJob(bookingId, value),
-                setVariables(bookingId),
-              }
-            else
-              {
-                //create a new job
-                filerManagerController.createJob(bookingId),
-                //add the files to the job
-                filerManagerController.addFilesToJob(bookingId, value),
-                setVariables(bookingId),
-              },
+      ImagePicker()
+          .pickMultiImage(imageQuality: 100, requestFullMetadata: false)
+          .then((value) async => {
+                //check if there is a job with the booking id
+                if (filerManagerController.jobs
+                    .any((element) => element.bookingId == bookingId))
+                  {
+                    //add the files to the job
+                    filerManagerController.addFilesToJob(bookingId, value),
+                    setVariables(bookingId),
+                  }
+                else
+                  {
+                    //create a new job
+                    filerManagerController.createJob(bookingId),
+                    //add the files to the job
+                    filerManagerController.addFilesToJob(bookingId, value),
+                    setVariables(bookingId),
+                  },
 
-            await filerManagerController.uploadFiles(bookingId),
-          });
+                await filerManagerController.uploadFiles(bookingId),
+              });
       setVariables(bookingId);
     }
     EasyLoading.dismiss();

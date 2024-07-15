@@ -14,8 +14,11 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationController extends GetxController {
+  final RefreshController notificationRefreshController =
+      RefreshController(initialRefresh: true);
   PhotoshootController photoshootController = Get.find();
   //Chat variables
   ChatController chatController = ChatController();

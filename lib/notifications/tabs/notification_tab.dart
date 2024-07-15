@@ -12,19 +12,19 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationTab extends StatelessWidget {
   NotificationTab({super.key});
-  final RefreshController notificationRefreshController =
-      RefreshController(initialRefresh: true);
+
   final NotificationController notificationController = Get.find();
   @override
   Widget build(BuildContext context) {
     return Container(
         alignment: Alignment.topCenter,
         child: SmartRefresher(
-          controller: notificationRefreshController,
+          controller: notificationController.notificationRefreshController,
           onRefresh: () {
             notificationController.getNotifications();
             notificationController.notificationsList.refresh();
-            notificationRefreshController.refreshCompleted();
+            notificationController.notificationRefreshController
+                .refreshCompleted();
           },
           child: Column(
             children: [

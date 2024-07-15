@@ -27,7 +27,11 @@ class PortfolioController extends GetxController {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
       ImagePicker()
-          .pickMultiImage(maxHeight: 1000, maxWidth: 1000, imageQuality: 100)
+          .pickMultiImage(
+              maxHeight: 1000,
+              maxWidth: 1000,
+              imageQuality: 100,
+              requestFullMetadata: false)
           .then((value) {
         if (value.isNotEmpty) {
           int allowedNo = 10 - portfolio.length;

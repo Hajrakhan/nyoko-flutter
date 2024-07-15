@@ -49,6 +49,8 @@ class BottombarController extends GetxController {
       if (homeController.pagingController.value.itemList!.isEmpty) {
         homeController.pagingController.value.refresh();
       }
+    } else if (index == 3) {
+      notificationController.notificationRefreshController.requestRefresh();
     }
     controller.index = index;
     selectedIndex.value = index;
