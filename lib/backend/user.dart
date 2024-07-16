@@ -177,16 +177,17 @@ class UserData {
     }
   }
 
-  //post /user/reset/password/
-  // TODO: Not covered in integration_test because it requires OTP and we can't get it from the API
-
-  Future<int> resetPassword(String otp, String newPassword) async {
+  Future<String?> resetPassword(String otp, String newPassword) async {
     try {
       var response = await ApiWrapper.post('/user/reset/password/',
           isauthenticated: false, body: {'code': otp, 'password': newPassword});
+      var decodedJson = json.decode(response.body);
 
-      print(response.body.toString());
-      return response.statusCode;
+      if (response.statusCode == 200) {
+        return "success";
+      } else if (decodedJson.containsKey('error')) {
+        return decodedJson["error"];
+      }
     } catch (e) {
       throw Exception(e);
     }

@@ -418,9 +418,8 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: AppRoutes.resetPasswordScreen,
                 builder: (context, __) => ResetPassScreen(
-                    code: __.pathParameters['code']!,
-                    onPressed: () =>
-                        GoRouter.of(context).push('/bottombarnew/${0}'))),
+                      code: __.pathParameters['code']!,
+                    )),
             GoRoute(
                 path: AppRoutes.calenderScreen,
                 builder: (_, __) => const CalenderScreen()),

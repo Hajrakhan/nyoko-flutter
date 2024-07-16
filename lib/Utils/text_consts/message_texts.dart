@@ -9,7 +9,7 @@ class MessageText {
   static String emailAlreadyExist = 'Email already exists';
   static String emailNotFound = 'Email address not found';
   static String usernameAlreadyExist = 'Username already exists';
-  static String unableToSignIn = 'Unabale to Sign in. Try again Later!';
+  static String unableToSignIn = 'Invalid verification code';
   static String otpVerificationFailed = 'OTP verification failed';
   static String loginFailed = 'Login failed';
   static String emptyOtp = 'Please enter OTP sent to your email address';

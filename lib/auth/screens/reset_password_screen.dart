@@ -5,6 +5,7 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
+import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
@@ -13,7 +14,10 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 class ResetPassScreen extends StatelessWidget {
   String code;
   Function()? onPressed;
-  ResetPassScreen({super.key, required this.code, this.onPressed});
+  ResetPassScreen({
+    super.key,
+    required this.code,
+  });
 
   ResetPasswordController controller = Get.put(ResetPasswordController());
 
@@ -40,7 +44,9 @@ class ResetPassScreen extends StatelessWidget {
                       GestureDetector(
                         onTap: onPressed ??
                             () {
-                              context.push(AppRoutes.splash);
+                              Get.delete<LoginController>();
+                              GoRouter.of(context)
+                                  .replace('/${AppRoutes.loginScreen}');
                             },
                         child: const Icon(
                           Icons.arrow_back_ios,
