@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-controller.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
@@ -223,19 +224,17 @@ class Dispute extends StatelessWidget {
                                             )
                                           : const SizedBox.shrink(),
                                       Form(
-                                        child: SettingsReusedWidgets
-                                            .inputFeildCommon(
-                                                hintText:
-                                                    'Please provide details of your dispute here',
-                                                controller: disputeController
-                                                    .detailsController,
-                                                inputType: TextInputType.text,
-                                                obscureText: false,
-                                                maxLines: 5,
-                                                validator:
-                                                    Validators.detailValidation,
-                                                borderColor:
-                                                    ColorConsts.darkGrey),
+                                        child: inputField(
+                                          title:
+                                              'Please provide details of your dispute here',
+                                          controller: disputeController
+                                              .detailsController,
+                                          inputType: TextInputType.text,
+                                          obscureText: false,
+                                          maxLines: 5,
+                                          validator:
+                                              Validators.detailValidation,
+                                        ),
                                       ),
                                       const SizedBox(
                                         height: 20,

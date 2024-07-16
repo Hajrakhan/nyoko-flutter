@@ -19,6 +19,7 @@ Widget inputField(
     required TextInputType inputType,
     required bool obscureText,
     required Function(String) validator,
+    Function(String)? onChanged,
     Widget? trailingIcon,
     bool required = false}) {
   return TextFormField(
@@ -27,6 +28,7 @@ Widget inputField(
     maxLines: maxLines,
     minLines: minLines ?? 1,
     maxLength: maxLength,
+    onChanged: onChanged,
     obscureText: obscureText,
     enabled: enabled,
     keyboardType: inputType,

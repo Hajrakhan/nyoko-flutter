@@ -28,6 +28,7 @@ import 'package:nyoko/search/photogrpaher_profile.dart/widgets/shimmer.dart';
 import 'package:nyoko/search/widgets/slider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/profile-screen.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -1091,14 +1092,14 @@ class PhotographerProfile extends StatelessWidget {
                 const SizedBox(
                   height: 20,
                 ),
-                SettingsReusedWidgets.inputFeildCommon(
-                    hintText: 'Share additional details',
-                    controller: _detailsController,
-                    inputType: TextInputType.text,
-                    obscureText: false,
-                    maxLines: 5,
-                    validator: Validators.detailValidation,
-                    borderColor: ColorConsts.darkGrey),
+                inputField(
+                  title: 'Share additional details',
+                  controller: _detailsController,
+                  inputType: TextInputType.text,
+                  obscureText: false,
+                  maxLines: 5,
+                  validator: Validators.detailValidation,
+                ),
                 const SizedBox(
                   height: 20,
                 ),

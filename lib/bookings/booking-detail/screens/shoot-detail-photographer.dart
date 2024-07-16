@@ -11,6 +11,7 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/photovault/upload.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
@@ -98,14 +99,14 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
                                 const SizedBox(
                                   height: 15,
                                 ),
-                                SettingsReusedWidgets.inputFeildCommon(
-                                    hintText: 'Add a link here',
-                                    controller: link,
-                                    inputType: TextInputType.text,
-                                    obscureText: false,
-                                    maxLines: 1,
-                                    validator: Validators.attachALinkValidation,
-                                    borderColor: ColorConsts.darkGrey),
+                                inputField(
+                                  title: 'Add a link here',
+                                  controller: link,
+                                  inputType: TextInputType.text,
+                                  obscureText: false,
+                                  maxLines: 1,
+                                  validator: Validators.attachALinkValidation,
+                                ),
                                 const SizedBox(
                                   height: 20,
                                 ),

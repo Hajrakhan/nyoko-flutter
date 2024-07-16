@@ -48,76 +48,76 @@ class SettingsReusedWidgets {
     );
   }
 
-  static Widget inputFeildCommon(
-      {required String hintText,
-      String? initialValue,
-      String? errorText,
-      int? maxLines,
-      bool? enabled,
-      int? maxLength,
-      Function(String)? onChanged,
-      required TextEditingController controller,
-      required TextInputType inputType,
-      required bool obscureText,
-      required Function(String) validator,
-      Color? borderColor}) {
-    return TextFormField(
-      initialValue: initialValue,
-      controller: controller,
-      maxLines: maxLines,
-      maxLength: maxLength,
-      textCapitalization: TextCapitalization.sentences,
-      obscureText: obscureText,
-      enabled: enabled,
-      onChanged: onChanged,
-      keyboardType: inputType,
-      validator: (value) => validator(value!),
-      autofocus: false,
-      enableSuggestions: true,
-      cursorColor: ColorConsts.kHeadingsAndLogosColor,
-      textInputAction: TextInputAction.next,
-      style: AppStyles.mediumBoldBody(),
-      decoration: InputDecoration(
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-          borderSide: BorderSide(
-            color: borderColor ?? ColorConsts.kCardsColor,
-          ),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-          borderSide: BorderSide(
-            color: borderColor ?? ColorConsts.kCardsColor,
-          ),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-          borderSide: const BorderSide(
-            color: Colors.red,
-          ),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-          borderSide: BorderSide(
-            color: Colors.red,
-          ),
-        ),
-        contentPadding: EdgeInsets.symmetric(
-            horizontal: 5, vertical: errorText == null ? 16 : 14),
-        prefix: const Padding(padding: EdgeInsets.only(left: 20.0)),
-        isDense: true,
-        fillColor: ColorConsts.kCardsColor,
-        counterStyle: const TextStyle(
-          color: ColorConsts.kBodyTextColor,
-          fontFamily: kFontFamily,
-          fontWeight: FontWeight.w400,
-          fontSize: 15,
-        ),
-        filled: true,
-        hintText: hintText,
-        errorText: errorText,
-        hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
-      ),
-    );
-  }
+  // static Widget inputFeildCommon(
+  //     {required String hintText,
+  //     String? initialValue,
+  //     String? errorText,
+  //     int? maxLines,
+  //     bool? enabled,
+  //     int? maxLength,
+  //     Function(String)? onChanged,
+  //     required TextEditingController controller,
+  //     required TextInputType inputType,
+  //     required bool obscureText,
+  //     required Function(String) validator,
+  //     Color? borderColor}) {
+  //   return TextFormField(
+  //     initialValue: initialValue,
+  //     controller: controller,
+  //     maxLines: maxLines,
+  //     maxLength: maxLength,
+  //     textCapitalization: TextCapitalization.sentences,
+  //     obscureText: obscureText,
+  //     enabled: enabled,
+  //     onChanged: onChanged,
+  //     keyboardType: inputType,
+  //     validator: (value) => validator(value!),
+  //     autofocus: false,
+  //     enableSuggestions: true,
+  //     cursorColor: ColorConsts.kHeadingsAndLogosColor,
+  //     textInputAction: TextInputAction.next,
+  //     style: AppStyles.mediumBoldBody(),
+  //     decoration: InputDecoration(
+  //       enabledBorder: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+  //         borderSide: BorderSide(
+  //           color: borderColor ?? ColorConsts.kCardsColor,
+  //         ),
+  //       ),
+  //       focusedBorder: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+  //         borderSide: BorderSide(
+  //           color: borderColor ?? ColorConsts.kCardsColor,
+  //         ),
+  //       ),
+  //       errorBorder: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+  //         borderSide: const BorderSide(
+  //           color: Colors.red,
+  //         ),
+  //       ),
+  //       focusedErrorBorder: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+  //         borderSide: BorderSide(
+  //           color: Colors.red,
+  //         ),
+  //       ),
+  //       contentPadding: EdgeInsets.symmetric(
+  //           horizontal: 5, vertical: errorText == null ? 16 : 14),
+  //       prefix: const Padding(padding: EdgeInsets.only(left: 20.0)),
+  //       isDense: true,
+  //       fillColor: ColorConsts.kCardsColor,
+  //       counterStyle: const TextStyle(
+  //         color: ColorConsts.kBodyTextColor,
+  //         fontFamily: kFontFamily,
+  //         fontWeight: FontWeight.w400,
+  //         fontSize: 15,
+  //       ),
+  //       filled: true,
+  //       hintText: hintText,
+  //       errorText: errorText,
+  //       hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
+  //     ),
+  //   );
+  // }
 }

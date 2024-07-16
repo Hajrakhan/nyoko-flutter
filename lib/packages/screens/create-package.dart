@@ -18,6 +18,7 @@ import 'package:nyoko/packages/widgets/priceFeild.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
@@ -142,7 +143,6 @@ class CreatePkgWidget extends StatelessWidget {
                                   ]),
                                 ),
                           const SizedBox(height: 20),
-                          //drop down feild
                           Container(
                               width: double.infinity,
                               height: 50,
@@ -154,56 +154,82 @@ class CreatePkgWidget extends StatelessWidget {
                               child: Center(
                                   child: packagesController
                                           .catagories.isNotEmpty
-                                      ? Container(
-                                          width: double.infinity,
-                                          padding: const EdgeInsets.only(
-                                              right: AlignmentConstants
-                                                      .paddingInsideCards -
-                                                  5,
-                                              left: AlignmentConstants
-                                                  .paddingInsideCards),
-                                          child: DropdownButtonFormField(
-                                            isExpanded: true,
-                                            dropdownColor:
-                                                ColorConsts.kCardsColor,
-                                            value: packagesController
-                                                .selectedCategory?.value,
-                                            menuMaxHeight: 300,
-                                            alignment: Alignment.centerLeft,
-                                            decoration: const InputDecoration(
-                                              border: InputBorder.none,
+                                      ? DropdownButtonFormField(
+                                          isExpanded: true,
+                                          dropdownColor:
+                                              ColorConsts.kCardsColor,
+                                          value: packagesController
+                                              .selectedCategory?.value,
+                                          menuMaxHeight: 300,
+                                          alignment: Alignment.centerLeft,
+                                          decoration: InputDecoration(
+                                            label: const Text(
+                                              "Category",
+                                              style: TextStyle(
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w400,
+                                                color:
+                                                    ColorConsts.kBodyTextColor,
+                                              ),
                                             ),
-                                            iconSize: 30,
-                                            iconEnabledColor:
-                                                ColorConsts.kBodyTextColor,
-                                            hint: Text(
-                                              'Select Category',
-                                              style:
-                                                  AppStyles.smallBodySemiBold(
-                                                      ColorConsts
-                                                          .kBodyTextColor),
+                                            focusedBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      AlignmentConstants
+                                                          .borderRadius),
+                                              borderSide: const BorderSide(
+                                                color: ColorConsts
+                                                    .kInputFieldColor,
+                                              ),
                                             ),
-                                            items: packagesController.catagories
-                                                .map((e) => DropdownMenuItem<
-                                                        BookingCatagory>(
-                                                      value: e,
-                                                      child: Text(
-                                                        '${e.name} ',
-                                                        style: const TextStyle(
-                                                          fontSize: 15,
-                                                          color: Colors.white,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                        ),
-                                                      ),
-                                                    ))
-                                                .toList(),
-                                            onChanged: (value) {
-                                              packagesController
-                                                      .selectedCategory =
-                                                  (value!).obs;
-                                            },
+                                            enabledBorder: OutlineInputBorder(
+                                              borderSide: const BorderSide(
+                                                  color:
+                                                      ColorConsts.kCardsColor,
+                                                  width: 2),
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      AlignmentConstants
+                                                          .borderRadius),
+                                            ),
+                                            contentPadding:
+                                                const EdgeInsets.symmetric(
+                                                    vertical: 10,
+                                                    horizontal: 20),
+                                            border: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      AlignmentConstants
+                                                          .borderRadius),
+                                            ),
+                                            filled: true,
+                                            fillColor: ColorConsts.kCardsColor,
                                           ),
+                                          borderRadius:
+                                              BorderRadius.circular(6),
+                                          iconSize: 30,
+                                          iconEnabledColor:
+                                              ColorConsts.kBodyTextColor,
+                                          items: packagesController.catagories
+                                              .map((e) => DropdownMenuItem<
+                                                      BookingCatagory>(
+                                                    value: e,
+                                                    child: Text(
+                                                      e.name,
+                                                      style: const TextStyle(
+                                                        fontSize: 15,
+                                                        color: Colors.white,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
+                                                  ))
+                                              .toList(),
+                                          onChanged: (value) {
+                                            packagesController
+                                                    .selectedCategory =
+                                                (value!).obs;
+                                          },
                                         )
                                       : Shimmer.fromColors(
                                           baseColor: Colors.black26,
@@ -221,10 +247,9 @@ class CreatePkgWidget extends StatelessWidget {
                                             ),
                                           ),
                                         ))),
-
                           const SizedBox(height: 20),
-                          SettingsReusedWidgets.inputFeildCommon(
-                              hintText: 'Title',
+                          inputField(
+                              title: 'Title',
                               controller:
                                   packagesController.titleController.value,
                               maxLength: 100,
@@ -233,8 +258,8 @@ class CreatePkgWidget extends StatelessWidget {
                               validator: Validators.titleValidation),
 
                           const SizedBox(height: 20),
-                          SettingsReusedWidgets.inputFeildCommon(
-                              hintText: 'Package Description',
+                          inputField(
+                              title: 'Package Description',
                               controller: packagesController
                                   .descriptionController.value,
                               inputType: TextInputType.text,
@@ -245,28 +270,55 @@ class CreatePkgWidget extends StatelessWidget {
                           const SizedBox(height: 20),
                           //price Feild with trailing icon
 
-                          priceFeildPkg(
-                              hintText: 'Price Per Hour',
-                              controller:
-                                  packagesController.priceController.value,
-                              inputType: TextInputType.number,
-                              obscureText: false,
-                              context: context,
-                              validator: Validators.priceValidation,
-                              currency: packagesController
-                                  .profileController.selectedCurrency.value,
-                              onTap: () async {
-                                Get.delete<ProfileController>();
-                                await PersistentNavBarNavigator.pushNewScreen(
-                                    context,
-                                    screen: ChangeCurrency());
-                                PackagesController packagesController =
-                                    Get.find();
-                                packagesController.profileController
-                                    .getMyCurrency();
+                          inputField(
+                            title: 'Price Per Hour',
+                            trailingIcon: GestureDetector(
+                              onTap: () {},
+                              child: Container(
+                                width: 60,
+                                height: 60,
+                                decoration: const BoxDecoration(
+                                  color: ColorConsts.other,
+                                  borderRadius: BorderRadius.only(
+                                    bottomRight: Radius.circular(
+                                        AlignmentConstants.borderRadius),
+                                    topRight: Radius.circular(
+                                        AlignmentConstants.borderRadius),
+                                  ),
+                                ),
+                                child: Center(
+                                    child: InkWell(
+                                  onTap: () async {
+                                    Get.delete<ProfileController>();
+                                    await PersistentNavBarNavigator
+                                        .pushNewScreen(context,
+                                            screen: ChangeCurrency());
+                                    PackagesController packagesController =
+                                        Get.find();
+                                    packagesController.profileController
+                                        .getMyCurrency();
 
-                                packagesController.getPackages();
-                              }),
+                                    packagesController.getPackages();
+                                  },
+                                  child: Text(
+                                    packagesController.profileController
+                                        .selectedCurrency.value,
+                                    style: AppStyles.mediumBoldBody().copyWith(
+                                      color: ColorConsts.kHeadingsAndLogosColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                )),
+                              ),
+                            ),
+                            controller:
+                                packagesController.priceController.value,
+                            inputType: TextInputType.number,
+                            obscureText: false,
+                            context: context,
+                            validator: Validators.priceValidation,
+                          ),
 
                           const SizedBox(height: 20),
                           //A feild to search for a location
@@ -274,8 +326,8 @@ class CreatePkgWidget extends StatelessWidget {
                           packagesController.locationIds.isEmpty
                               ? Padding(
                                   padding: const EdgeInsets.only(bottom: 20),
-                                  child: SettingsReusedWidgets.inputFeildCommon(
-                                      hintText: 'Search Location',
+                                  child: inputField(
+                                      title: 'Search Location',
                                       controller: packagesController
                                           .locationController.value,
                                       inputType: TextInputType.text,
