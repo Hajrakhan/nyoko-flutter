@@ -45,7 +45,6 @@ import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/dashboard/screens/checklist.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
-import 'package:nyoko/settings/screens/contact_us.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
@@ -265,12 +264,7 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: AppRoutes.accountScreen,
                 builder: (_, __) => const AccountScreen()),
-            GoRoute(
-                path: AppRoutes.contactUsScreen,
-                builder: (_, __) => ContactUs(
-                      onPressed: () =>
-                          GoRouter.of(_).push('/bottombarnew/${0}'),
-                    )),
+
             GoRoute(
                 path: AppRoutes.feedbackScreen,
                 builder: (_, __) => FeedBackScreen()),

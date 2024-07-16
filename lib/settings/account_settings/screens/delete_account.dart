@@ -8,7 +8,7 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/settings/account_settings/payment/widgets/inputfeild.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
@@ -326,13 +326,13 @@ class _DeleteAccountState extends State<DeleteAccount> {
                       : const SizedBox.shrink(),
                   Padding(
                     padding: EdgeInsets.only(top: 5),
-                    child: inputFeildSettings(
-                        hintText: 'Current Password',
+                    child: inputField(
+                        title: 'Current Password',
                         controller: _passController,
                         inputType: TextInputType.visiblePassword,
                         obscureText: !showPassword,
                         maxLines: 1,
-                        suffixIcon: IconButton(
+                        trailingIcon: IconButton(
                           icon: Icon(
                             showPassword
                                 ? Icons.visibility

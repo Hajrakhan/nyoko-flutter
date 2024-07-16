@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -12,6 +13,7 @@ import 'package:nyoko/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 
 class CreateBookingScreen extends StatelessWidget {
   CreateBookingScreen({super.key, required this.profile});
@@ -188,50 +190,81 @@ class CreateBookingScreen extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 10),
-            // //third section for dicription
+            const SizedBox(height: 20),
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 20),
               width: double.infinity,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: ColorConsts.kBodyTextColor,
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 10),
-                        const SizedBox(height: 8),
-                        //text input for description maxlines 5
-                        TextFormField(
-                          textInputAction: TextInputAction.done,
-                          controller: createBookingController
-                              .descriptionController.value,
-                          textCapitalization: TextCapitalization.sentences,
-                          maxLines: 5,
-                          decoration: InputDecoration(
-                            hintText: 'Booking Description',
-                            hintStyle: AppStyles.smallBodySemiBold(
-                                ColorConsts.kBodyTextColor),
-                            border: InputBorder.none,
-                          ),
-                        ),
-
-                        const SizedBox(height: 15),
-                      ],
-                    ),
+              child: TextFormField(
+                  controller:
+                      createBookingController.descriptionController.value,
+                  maxLines: 8,
+                  minLines: 5,
+                  maxLength: 30,
+                  keyboardType: TextInputType.text,
+                  autofocus: false,
+                  onFieldSubmitted: (value) {
+                    FocusScope.of(context!).nextFocus();
+                  },
+                  enableSuggestions: false,
+                  cursorColor: ColorConsts.kHeadingsAndLogosColor,
+                  textInputAction: TextInputAction.next,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: kFontFamily,
+                    color: ColorConsts.kHeadingsAndLogosColor,
                   ),
-                ],
-              ),
+                  decoration: InputDecoration(
+                    label: const Text(
+                      "Booking Description",
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                    ),
+                    alignLabelWithHint: true,
+                    isDense: true,
+                    contentPadding: const EdgeInsets.only(
+                        left: 20, top: 20, bottom: 10, right: 20),
+                    filled: true,
+                    counterStyle: const TextStyle(
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                      fontFamily: kFontFamily,
+                      fontWeight: FontWeight.w400,
+                      fontSize: 11,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
+                      borderSide: const BorderSide(
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                    ),
+                    errorBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
+                      borderSide: const BorderSide(
+                        color: Colors.red,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
+                      borderSide: const BorderSide(
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
+                      borderSide: const BorderSide(
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                    ),
+                  )),
             ),
+
             const SizedBox(height: 10),
             // //fourth section payment method
             Container(
