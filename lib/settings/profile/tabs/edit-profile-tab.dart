@@ -106,7 +106,6 @@ class EditProfile extends StatelessWidget {
                         children: [
                           inputField(
                               title: "First Name",
-                              hintText: "Enter your first name",
                               showCounter: true,
                               controller: profileController.firstName,
                               inputType: TextInputType.name,
@@ -117,7 +116,6 @@ class EditProfile extends StatelessWidget {
 
                           inputField(
                               title: "Last Name",
-                              hintText: "Enter your last name",
                               controller: profileController.lastName,
                               maxLength: 30,
                               inputType: TextInputType.name,
@@ -125,80 +123,73 @@ class EditProfile extends StatelessWidget {
                               validator: Validators.validateLastName,
                               required: true),
 
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
+                          const SizedBox(height: 8),
+                          DropdownButtonFormField(
+                            isExpanded: true,
+                            dropdownColor: ColorConsts.kCardsColor,
+                            value: profileController.gender.value == ""
+                                ? null
+                                : profileController.gender.value,
+                            menuMaxHeight: 300,
+                            alignment: Alignment.centerLeft,
+                            decoration: InputDecoration(
+                              label: const Text(
                                 "Gender",
                                 style: TextStyle(
                                   fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                  fontFamily: kFontFamily,
+                                  fontWeight: FontWeight.w400,
                                   color: ColorConsts.kBodyTextColor,
                                 ),
                               ),
-                              const SizedBox(height: 8),
-                              DropdownButtonFormField(
-                                isExpanded: true,
-                                dropdownColor: ColorConsts.kCardsColor,
-                                value: profileController.gender.value == ""
-                                    ? null
-                                    : profileController.gender.value,
-                                menuMaxHeight: 300,
-                                alignment: Alignment.centerLeft,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                    borderSide: const BorderSide(
-                                      color: ColorConsts.kInputFieldColor,
-                                    ),
-                                  ),
-                                  enabledBorder: OutlineInputBorder(
-                                    borderSide: const BorderSide(
-                                        color: ColorConsts.kCardsColor,
-                                        width: 2),
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                  ),
-                                  contentPadding: const EdgeInsets.symmetric(
-                                      vertical: 10, horizontal: 20),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                  ),
-                                  filled: true,
-                                  fillColor: ColorConsts.kCardsColor,
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(
+                                    AlignmentConstants.borderRadius),
+                                borderSide: const BorderSide(
+                                  color: ColorConsts.kInputFieldColor,
                                 ),
-                                borderRadius: BorderRadius.circular(6),
-                                iconSize: 30,
-                                iconEnabledColor: ColorConsts.kBodyTextColor,
-                                hint: const Text(
-                                  'Select Gender',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                    color: ColorConsts.kBodyTextColor,
-                                  ),
-                                ),
-                                items: profileController.genderOptions
-                                    .map((e) => DropdownMenuItem(
-                                          value: e,
-                                          child: Text(
-                                            e,
-                                            style: const TextStyle(
-                                              fontSize: 15,
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ))
-                                    .toList(),
-                                onChanged: (value) {
-                                  profileController.gender.value = (value!);
-                                },
                               ),
-                            ],
+                              enabledBorder: OutlineInputBorder(
+                                borderSide: const BorderSide(
+                                    color: ColorConsts.kCardsColor, width: 2),
+                                borderRadius: BorderRadius.circular(
+                                    AlignmentConstants.borderRadius),
+                              ),
+                              contentPadding: const EdgeInsets.symmetric(
+                                  vertical: 10, horizontal: 20),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(
+                                    AlignmentConstants.borderRadius),
+                              ),
+                              filled: true,
+                              fillColor: ColorConsts.kCardsColor,
+                            ),
+                            borderRadius: BorderRadius.circular(6),
+                            iconSize: 30,
+                            iconEnabledColor: ColorConsts.kBodyTextColor,
+                            hint: const Text(
+                              'Gender',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                                color: ColorConsts.kBodyTextColor,
+                              ),
+                            ),
+                            items: profileController.genderOptions
+                                .map((e) => DropdownMenuItem(
+                                      value: e,
+                                      child: Text(
+                                        e,
+                                        style: const TextStyle(
+                                          fontSize: 15,
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ))
+                                .toList(),
+                            onChanged: (value) {
+                              profileController.gender.value = (value!);
+                            },
                           ),
 
                           const SizedBox(
@@ -207,7 +198,6 @@ class EditProfile extends StatelessWidget {
                           //home town
                           inputField(
                               title: 'Home Address',
-                              hintText: "Enter your home address",
                               controller: profileController.homeAdress,
                               maxLength: 100,
                               inputType: TextInputType.text,
@@ -220,21 +210,34 @@ class EditProfile extends StatelessWidget {
                             // Inside the GestureDetector for Date of Birth
                             onTap: () async {
                               final DateTime? picked = await showDatePicker(
-                                context: context,
-                                initialDate: DateTime.now(),
-                                firstDate: DateTime(1900, 1),
-                                lastDate: DateTime(2101),
-                              );
+                                  builder: (context, child) {
+                                    return Theme(
+                                        data: Theme.of(context).copyWith(
+                                            colorScheme: Theme.of(context)
+                                                .colorScheme
+                                                .copyWith(
+                                                    onSurface: ColorConsts
+                                                        .kHeadingsAndLogosColor)), //change to your desired color
+                                        child: child!);
+                                  },
+                                  initialEntryMode: DatePickerEntryMode.input,
+                                  context: context,
+                                  locale: const Locale('en', 'IN'),
+                                  initialDate:
+                                      profileController.initialValue.value,
+                                  firstDate: DateTime(1920, 1),
+                                  lastDate:
+                                      DateTime((DateTime.now().year - 18)));
                               if (picked != null) {
                                 profileController.dobController.value.text =
-                                    '${monthName(picked.month)} ${picked.day}, ${picked.year}';
+                                    '${picked.day} ${monthName(picked.month)} ${picked.year}';
+
                                 profileController.selectedDate = picked;
                               }
                             },
 
                             child: inputField(
                                 title: "Date of Birth",
-                                hintText: 'Enter your Date of Birth',
                                 controller:
                                     profileController.dobController.value,
                                 inputType: TextInputType.datetime,
@@ -250,7 +253,6 @@ class EditProfile extends StatelessWidget {
                           //phone
                           inputField(
                               title: "Phone Number",
-                              hintText: 'Enter your Phone number',
                               maxLength: 15,
                               controller: profileController.phoneController,
                               inputType: TextInputType.phone,
@@ -259,8 +261,7 @@ class EditProfile extends StatelessWidget {
                               required: false),
 
                           inputField(
-                              title: "Languages",
-                              hintText: 'Enter your Preferred langugaes',
+                              title: "Preferred Languages",
                               controller: profileController.languageController,
                               inputType: TextInputType.text,
                               obscureText: false,
@@ -270,8 +271,7 @@ class EditProfile extends StatelessWidget {
                             height: 20,
                           ),
                           inputField(
-                              title: "About you",
-                              hintText: 'Enter your details here',
+                              title: "About You",
                               showCounter: true,
                               controller: profileController.bioController,
                               context: context,
@@ -285,7 +285,6 @@ class EditProfile extends StatelessWidget {
 
                           inputField(
                               title: "Camera",
-                              hintText: 'Camera',
                               controller: profileController.cameraController,
                               inputType: TextInputType.text,
                               maxLength: 30,
@@ -294,7 +293,6 @@ class EditProfile extends StatelessWidget {
                               required: false),
                           inputField(
                               title: "Other Equipment",
-                              hintText: 'Name other equipments that you own',
                               controller:
                                   profileController.otherEquipmentController,
                               inputType: TextInputType.text,

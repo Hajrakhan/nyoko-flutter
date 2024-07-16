@@ -6,7 +6,6 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 
 Widget inputField(
     {String title = "dfghj",
-    required String hintText,
     String? initialValue,
     String? errorText,
     int? maxLines,
@@ -23,8 +22,8 @@ Widget inputField(
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      textfieldHeading(title, required),
-      const SizedBox(height: 6),
+      // textfieldHeading(title, required),
+      // const SizedBox(height: 6),
       TextFormField(
         initialValue: initialValue,
         controller: controller,
@@ -49,13 +48,30 @@ Widget inputField(
           color: ColorConsts.kHeadingsAndLogosColor,
         ),
         decoration: InputDecoration(
-          hintText: hintText,
-          hintStyle: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w400,
-            color: ColorConsts.kBodyTextColor,
+          label: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: ColorConsts.kBodyTextColor,
+                ),
+              ),
+              if (required) // Show red asterisk if required
+                const Text(
+                  ' *',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.red,
+                  ),
+                ),
+            ],
           ),
-
+          alignLabelWithHint: true,
           contentPadding: const EdgeInsets.only(left: 20, top: 20, bottom: 10),
           fillColor: ColorConsts.kCardsColor,
           filled: true,
@@ -74,13 +90,6 @@ Widget inputField(
               color: ColorConsts.kInputFieldColor,
             ),
           ),
-          // enabledBorder: OutlineInputBorder(
-          //   borderRadius:
-          //       BorderRadius.circular(AlignmentConstants.borderRadius),
-          //   borderSide: const BorderSide(
-          //     color: ColorConsts.kInputFieldColor,
-          //   ),
-          // ),
           errorBorder: OutlineInputBorder(
             borderRadius:
                 BorderRadius.circular(AlignmentConstants.borderRadius),
@@ -100,22 +109,6 @@ Widget inputField(
       ),
     ],
   );
-}
-
-class UpperCaseTextFormatter extends TextInputFormatter {
-  @override
-  TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue, TextEditingValue newValue) {
-    return TextEditingValue(
-      text: capitalize(newValue.text),
-      selection: newValue.selection,
-    );
-  }
-}
-
-String capitalize(String value) {
-  if (value.trim().isEmpty) return "";
-  return "${value[0].toUpperCase()}${value.substring(1).toLowerCase()}";
 }
 
 Widget textfieldHeading(title, required) {

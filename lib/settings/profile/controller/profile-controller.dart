@@ -41,6 +41,7 @@ class ProfileController extends GetxController {
   RxString gender = "".obs;
   TextEditingController homeAdress = TextEditingController();
   Rx<TextEditingController> dobController = TextEditingController().obs;
+  Rx<DateTime> initialValue = DateTime((DateTime.now().year - 18)).obs;
   TextEditingController phoneController = TextEditingController();
   TextEditingController languageController = TextEditingController();
   TextEditingController bioController = TextEditingController();
@@ -111,7 +112,11 @@ class ProfileController extends GetxController {
 
     homeAdress.text = profile.value.homeLocation!;
     dobController.value.text =
-        '${monthName(profile.value.dateBirth!.month!)} ${profile.value.dateBirth!.day}, ${profile.value.dateBirth!.year}';
+        '${profile.value.dateBirth!.day} ${monthName(profile.value.dateBirth!.month!)} ${profile.value.dateBirth!.year}';
+    if (profile.value.dateBirth! != null) {
+      initialValue!.value = profile.value.dateBirth!;
+    }
+
     selectedDate = profile.value.dateBirth;
     phoneController.text = profile.value.phone!;
     languageController.text = profile.value.languages!;

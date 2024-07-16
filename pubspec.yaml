@@ -70,6 +70,8 @@ dependencies:
   firebase_core: ^2.27.0
   firebase_analytics: ^10.8.9
   open_file_manager: ^1.0.2
+  flutter_localizations: # Add this line
+    sdk: flutter
 
 
 dev_dependencies:

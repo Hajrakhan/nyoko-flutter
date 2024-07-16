@@ -7,9 +7,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Common/restart.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -506,6 +508,15 @@ class _MyAppState extends State<MyApp> {
         themeMode: ThemeMode.dark,
         // key: navigatorKey,
         title: 'NYOKO',
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [
+          // Locale('en', 'GB'), // English, UK
+          Locale('en', 'IN'), // English, India
+        ],
         checkerboardRasterCacheImages: false,
         theme: ThemeData(
           primaryColor: Colors.white,
@@ -550,13 +561,13 @@ class _MyAppState extends State<MyApp> {
           ),
           datePickerTheme: DatePickerThemeData(
             backgroundColor: ColorConsts.kCardsColor,
-            todayBorder:
-                const BorderSide(color: ColorConsts.kCardsColor, width: 1),
-            headerBackgroundColor: Colors.black,
+            todayBorder: const BorderSide(color: Color(0xFF201F1F), width: 1),
+            headerBackgroundColor: ColorConsts.kCardsColor,
             headerForegroundColor: ColorConsts.kHeadingsAndLogosColor,
             elevation: 20,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
             ),
             weekdayStyle: const TextStyle(
               color: ColorConsts.kHeadingsAndLogosColor,

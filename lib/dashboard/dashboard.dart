@@ -154,7 +154,9 @@ class DashboardScreen extends StatelessWidget {
                         Get.delete<ProfileController>();
 
                         await PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: ProfileScreen());
+                            screen: ProfileScreen(
+                              currentIndex: 0,
+                            ));
                         dashboardCOntroller.getDashboardData();
                       } else {
                         await PersistentNavBarNavigator.pushNewScreen(context,
@@ -209,7 +211,7 @@ class DashboardScreen extends StatelessWidget {
                               dashboardCOntroller.dashbaordData.value!
                                           .profileCompletion !=
                                       null
-                                  ? '${dashboardCOntroller.dashbaordData.value!.profileCompletion}% '
+                                  ? 'Published'
                                   : '0% ',
                               style: AppStyles.smallBody(
                                 ColorConsts.kHeadingsAndLogosColor,
