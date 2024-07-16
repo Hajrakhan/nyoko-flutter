@@ -14,6 +14,7 @@ import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/account_settings/payment/widgets/inputfeild.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
@@ -70,8 +71,8 @@ class ChangeUsernameScreen extends StatelessWidget {
                           ),
                         ),
                   const SizedBox(height: 20),
-                  ReusedWidgets.inputCustom(
-                      hint: TextFieldHint.currentPassword,
+                  inputField(
+                      title: TextFieldHint.currentPassword,
                       controller: accountController.passwordController,
                       obscureText:
                           accountController.showPassword.value ? false : true,
@@ -88,14 +89,14 @@ class ChangeUsernameScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      keyboardType: TextInputType.visiblePassword,
+                      inputType: TextInputType.visiblePassword,
                       validator: Validators.passwordValidation),
                   const SizedBox(height: 20),
-                  ReusedWidgets.inputCustom(
-                      hint: TextFieldHint.newUsername,
+                  inputField(
+                      title: TextFieldHint.newUsername,
                       controller: accountController.usernameController,
                       obscureText: false,
-                      keyboardType: TextInputType.emailAddress,
+                      inputType: TextInputType.emailAddress,
                       validator: Validators.passwordValidation),
                   const SizedBox(height: 30),
                   Row(

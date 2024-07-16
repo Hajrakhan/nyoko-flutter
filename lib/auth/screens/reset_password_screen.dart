@@ -10,6 +10,7 @@ import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 
 class ResetPassScreen extends StatelessWidget {
   String code;
@@ -86,11 +87,11 @@ class ResetPassScreen extends StatelessWidget {
                             const SizedBox(
                               height: 20,
                             ),
-                            ReusedWidgets.inputCustom(
-                                hint: TextFieldHint.codeField,
+                            inputField(
+                                title: TextFieldHint.codeField,
                                 controller: controller.codeController.value,
                                 obscureText: false,
-                                keyboardType: TextInputType.emailAddress,
+                                inputType: TextInputType.emailAddress,
                                 validator: (value) {
                                   if (value!.isEmpty) {}
                                   return null;
@@ -99,10 +100,10 @@ class ResetPassScreen extends StatelessWidget {
                             const SizedBox(
                               height: 20,
                             ),
-                            ReusedWidgets.inputCustom(
-                                hint: TextFieldHint.newPassword,
+                            inputField(
+                                title: TextFieldHint.newPassword,
                                 controller: controller.passController.value,
-                                keyboardType: TextInputType.text,
+                                inputType: TextInputType.text,
                                 obscureText: controller.showPass.value == true
                                     ? false
                                     : true,
@@ -123,7 +124,7 @@ class ResetPassScreen extends StatelessWidget {
                             const SizedBox(
                               height: 20,
                             ),
-                            ReusedWidgets.inputCustom(
+                            inputField(
                               obscureText: controller.showPass2.value == true
                                   ? false
                                   : true,
@@ -140,9 +141,9 @@ class ResetPassScreen extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              hint: TextFieldHint.confirmPassword,
+                              title: TextFieldHint.confirmPassword,
                               controller: controller.npassController.value,
-                              keyboardType: TextInputType.emailAddress,
+                              inputType: TextInputType.emailAddress,
                               validator: Validators.passwordValidation,
                             ),
                             const SizedBox(

@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import '../../Utils/reused-widgets/infowidget.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
@@ -72,11 +73,12 @@ class ForgotPasswordScreen extends StatelessWidget {
                       const SizedBox(
                         height: 40,
                       ),
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.emailFeildHint,
+                      inputField(
+                        maxLines: 1,
+                          title: TextFieldHint.emailFeildHint,
                           controller: controller.emailController.value,
                           obscureText: false,
-                          keyboardType: TextInputType.emailAddress,
+                          inputType: TextInputType.emailAddress,
                           validator: Validators.validateEmail),
                       const SizedBox(
                         height: 40,

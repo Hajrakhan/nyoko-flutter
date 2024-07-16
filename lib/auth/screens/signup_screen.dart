@@ -13,6 +13,7 @@ import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 
 class SignupScreen extends StatelessWidget {
   SignupScreen({super.key});
@@ -79,20 +80,20 @@ class SignupScreen extends StatelessWidget {
                       const SizedBox(
                         height: 40,
                       ),
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.fullnameFieldHint,
+                      inputField(
+                          title: TextFieldHint.fullnameFieldHint,
                           controller: controller.nameController.value,
                           obscureText: false,
-                          keyboardType: TextInputType.name,
+                          inputType: TextInputType.name,
                           validator: Validators.fullNameValidation),
                       const SizedBox(
                         height: 20,
                       ),
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.emailFeildHint,
+                      inputField(
+                          title: TextFieldHint.emailFeildHint,
                           controller: controller.emailController.value,
                           obscureText: false,
-                          keyboardType: TextInputType.emailAddress,
+                          inputType: TextInputType.emailAddress,
                           validator: Validators.validateEmail),
 
                       const SizedBox(
@@ -100,11 +101,11 @@ class SignupScreen extends StatelessWidget {
                       ),
                       //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
 
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.usernameFieldHint,
+                      inputField(
+                          title: TextFieldHint.usernameFieldHint,
                           controller: controller.usernameController.value,
                           obscureText: false,
-                          keyboardType: TextInputType.name,
+                          inputType: TextInputType.name,
                           validator: Validators.usernameValidation),
 
                       const SizedBox(
@@ -115,8 +116,8 @@ class SignupScreen extends StatelessWidget {
                       const SizedBox(
                         height: 20,
                       ),
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.passwordFieldHint,
+                      inputField(
+                          title: TextFieldHint.passwordFieldHint,
                           controller: controller.passwordController.value,
                           obscureText: controller.showPass.value,
                           trailingIcon: GestureDetector(
@@ -132,7 +133,7 @@ class SignupScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          keyboardType: TextInputType.visiblePassword,
+                          inputType: TextInputType.visiblePassword,
                           validator: Validators.passwordValidation),
                       const SizedBox(
                         height: 20,

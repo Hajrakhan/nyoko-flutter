@@ -37,7 +37,7 @@ class ChangeEmailScreen extends StatelessWidget {
                 Obx(() => Column(
                       children: [
                         const SizedBox(
-                          height: 30,
+                          height: 20,
                         ),
                         accountController.error.value != ""
                             ? Container(
@@ -50,6 +50,9 @@ class ChangeEmailScreen extends StatelessWidget {
                                 ),
                               )
                             : const SizedBox.shrink(),
+                        const SizedBox(
+                          height: 20,
+                        ),
                         inputField(
                             inputType: TextInputType.visiblePassword,
                             title: TextFieldHint.currentPassword,
@@ -84,11 +87,11 @@ class ChangeEmailScreen extends StatelessWidget {
                           maxLines: 1,
                         ),
                         const SizedBox(height: 20),
-                        ReusedWidgets.inputCustom(
-                            hint: TextFieldHint.repeatEmail,
+                        inputField(
+                            title: TextFieldHint.repeatEmail,
                             controller: accountController.repatEmailController,
                             obscureText: false,
-                            keyboardType: TextInputType.emailAddress,
+                            inputType: TextInputType.emailAddress,
                             validator: Validators.validateEmail),
                         const SizedBox(height: 30),
                         Row(

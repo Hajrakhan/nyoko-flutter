@@ -4,6 +4,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/settings/setting-controller.dart';
@@ -58,40 +59,40 @@ class ContactUs extends StatelessWidget {
                                 ),
                               )
                             : const SizedBox.shrink(),
-                        ReusedWidgets.inputCustom(
-                            hint: TextFieldHint.emailFeildHint,
+                        inputField(
+                            title: TextFieldHint.emailFeildHint,
                             controller: settingController.emailController,
                             obscureText: false,
                             trailingIcon: null,
-                            keyboardType: TextInputType.emailAddress,
+                            inputType: TextInputType.emailAddress,
                             validator: Validators.validateEmail),
                         const SizedBox(height: 20),
-                        ReusedWidgets.inputCustom(
-                            hint: TextFieldHint.firstName,
+                        inputField(
+                            title: TextFieldHint.firstName,
                             controller: settingController.fnameController,
                             obscureText: false,
-                            keyboardType: TextInputType.text,
+                            inputType: TextInputType.text,
                             validator: Validators.validateFirstName),
                         const SizedBox(height: 20),
-                        ReusedWidgets.inputCustom(
-                            hint: TextFieldHint.lastname,
+                        inputField(
+                            title: TextFieldHint.lastname,
                             controller: settingController.lnameController,
                             obscureText: false,
-                            keyboardType: TextInputType.text,
+                            inputType: TextInputType.text,
                             validator: Validators.validateLastName),
                         const SizedBox(height: 20),
-                        ReusedWidgets.inputCustom(
-                            hint: TextFieldHint.helpQuestion,
+                        inputField(
+                            title: TextFieldHint.helpQuestion,
                             controller: settingController.questionController,
                             obscureText: false,
-                            keyboardType: TextInputType.text,
+                            inputType: TextInputType.text,
                             validator: Validators.questionValidation),
                         const SizedBox(height: 20),
-                        ReusedWidgets.inputCustom(
-                            hint: TextFieldHint.aditionalinformation,
+                        inputField(
+                            title: TextFieldHint.aditionalinformation,
                             controller: settingController.detailsController,
                             obscureText: false,
-                            keyboardType: TextInputType.text,
+                            inputType: TextInputType.text,
                             maxLines: 5,
                             validator: Validators.detailValidation),
                         const SizedBox(height: 20),

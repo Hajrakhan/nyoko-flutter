@@ -13,6 +13,7 @@ import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/account_settings/payment/widgets/inputfeild.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
@@ -56,8 +57,8 @@ class ChangePassword extends StatelessWidget {
                               ),
                             )
                           : const SizedBox.shrink(),
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.currentPassword,
+                      inputField(
+                          title: TextFieldHint.currentPassword,
                           controller: accountController.passwordController,
                           obscureText: accountController.showPassword.value
                               ? false
@@ -75,15 +76,16 @@ class ChangePassword extends StatelessWidget {
                               ),
                             ),
                           ),
-                          keyboardType: TextInputType.visiblePassword,
+                          inputType: TextInputType.visiblePassword,
                           validator: Validators.passwordValidation),
                       const SizedBox(height: 20),
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.newPassword,
+                      inputField(
+                          title: TextFieldHint.newPassword,
                           controller: accountController.newPasswordController,
                           obscureText: accountController.showPassword1.value
                               ? false
                               : true,
+                          maxLines: 1,
                           trailingIcon: GestureDetector(
                             onTap: accountController.onIconClickNewPassword,
                             child: Padding(
@@ -99,11 +101,11 @@ class ChangePassword extends StatelessWidget {
                               ),
                             ),
                           ),
-                          keyboardType: TextInputType.visiblePassword,
+                          inputType: TextInputType.visiblePassword,
                           validator: Validators.passwordValidation),
                       const SizedBox(height: 20),
-                      ReusedWidgets.inputCustom(
-                          hint: TextFieldHint.repeatPassword,
+                      inputField(
+                          title: TextFieldHint.repeatPassword,
                           controller:
                               accountController.confirmPasswordController,
                           obscureText: accountController.showPassword2.value
@@ -124,7 +126,7 @@ class ChangePassword extends StatelessWidget {
                               ),
                             ),
                           ),
-                          keyboardType: TextInputType.visiblePassword,
+                          inputType: TextInputType.visiblePassword,
                           validator: Validators.passwordValidation),
                       const SizedBox(height: 30),
                       Row(

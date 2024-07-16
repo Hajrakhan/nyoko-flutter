@@ -9,6 +9,7 @@ import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import '../../Utils/functions/validators.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -66,17 +67,17 @@ class LoginScreen extends StatelessWidget {
                           const SizedBox(
                             height: 10,
                           ),
-                          ReusedWidgets.inputCustom(
-                              hint: TextFieldHint.emailFeildHint,
+                          inputField(
+                              title: TextFieldHint.emailFeildHint,
                               controller: controller.emailController.value,
                               obscureText: false,
-                              keyboardType: TextInputType.emailAddress,
+                              inputType: TextInputType.emailAddress,
                               validator: Validators.validateEmail),
                           const SizedBox(
                             height: 20,
                           ),
-                          ReusedWidgets.inputCustom(
-                              hint: TextFieldHint.passwordFieldHint,
+                          inputField(
+                              title: TextFieldHint.passwordFieldHint,
                               controller: controller.passwordController.value,
                               // obscureText: false,
                               obscureText: controller.showPass.value == true
@@ -95,7 +96,7 @@ class LoginScreen extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              keyboardType: TextInputType.text,
+                              inputType: TextInputType.text,
                               validator: Validators.passwordValidation),
                           const SizedBox(
                             height: 43,

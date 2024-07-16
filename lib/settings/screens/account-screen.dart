@@ -60,7 +60,7 @@ class AccountScreen extends StatelessWidget {
                     }),
               if (settingController.isPhotographer) divider(),
               settingTile(
-                  title: 'Change Email',
+                  title: 'Change Email Address',
                   icon: const Icon(
                     Icons.email_outlined,
                     color: ColorConsts.kBodyTextColor,

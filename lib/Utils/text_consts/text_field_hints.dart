@@ -15,8 +15,8 @@ class TextFieldHint {
       "Note: Password should consist of at least 8 characters, including at least one lower case, one upper case, one numeric digit one special character.";
 
   static String currentPassword = 'Current Password';
-  static String newEmail = 'New Email';
-  static String repeatEmail = 'Repeat Email';
+  static String newEmail = 'New Email Address';
+  static String repeatEmail = 'Repeat Email Address';
 
   static String newUsername = 'New Username';
   static String firstName = 'First Name';

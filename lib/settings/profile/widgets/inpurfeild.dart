@@ -8,10 +8,11 @@ Widget inputField(
     {String? title,
     String? initialValue,
     String? errorText,
-    int? maxLines,
+    int? maxLines = 1,
     bool? enabled,
     int? maxLength,
-    int? minLines,
+    int? minLines = 1,
+    bool? readOnly = false,
     BuildContext? context,
     bool showCounter = false,
     required TextEditingController controller,
@@ -43,6 +44,7 @@ Widget inputField(
       fontFamily: kFontFamily,
       color: ColorConsts.kHeadingsAndLogosColor,
     ),
+    readOnly: readOnly!,
     decoration: InputDecoration(
         suffixIcon: trailingIcon,
         label: Row(
