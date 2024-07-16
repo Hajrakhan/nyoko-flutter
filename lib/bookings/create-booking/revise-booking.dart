@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
@@ -200,11 +201,10 @@ class ReviseBookingScreen extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 10),
-            // //third section for dicription
+            SizedBox(
+              height: 10,
+            ),
             Container(
-              margin: const EdgeInsets.symmetric(horizontal: 20),
-              width: double.infinity,
               decoration: BoxDecoration(
                 border: Border.all(
                   color: ColorConsts.kBodyTextColor,
@@ -212,36 +212,60 @@ class ReviseBookingScreen extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.circular(6),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 18),
-                        TextFormField(
-                          textInputAction: TextInputAction.done,
-                          controller: createBookingController
-                              .descriptionController.value,
-                          textCapitalization: TextCapitalization.sentences,
-                          maxLines: 5,
-                          decoration: InputDecoration(
-                            hintText: 'Booking Description',
-                            hintStyle: AppStyles.smallBodySemiBold(
-                                ColorConsts.kBodyTextColor),
-                            border: InputBorder.none,
-                          ),
-                        ),
-                        const SizedBox(height: 15),
-                      ],
-                    ),
-                  ),
-                ],
+              margin: const EdgeInsets.symmetric(
+                horizontal: 20,
               ),
+              padding: const EdgeInsets.only(top: 12, bottom: 10),
+              width: double.infinity,
+              child: TextFormField(
+                  controller:
+                      createBookingController.descriptionController.value,
+                  maxLines: 8,
+                  minLines: 5,
+                  maxLength: 30,
+                  keyboardType: TextInputType.text,
+                  autofocus: false,
+                  onFieldSubmitted: (value) {
+                    FocusScope.of(context!).nextFocus();
+                  },
+                  enableSuggestions: false,
+                  cursorColor: ColorConsts.kHeadingsAndLogosColor,
+                  textInputAction: TextInputAction.next,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: kFontFamily,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: "BOOKING DESCRIPTION",
+                    labelStyle: AppStyles.captionSemiBold(),
+                    floatingLabelStyle: const TextStyle(
+                      color: ColorConsts.kBodyTextColor,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14.0,
+                    ),
+                    alignLabelWithHint: true,
+                    isDense: true,
+                    contentPadding: EdgeInsets.only(
+                        left: 20, top: 0, bottom: 10, right: 20),
+                    filled: true,
+                    counterStyle: const TextStyle(
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                      fontFamily: kFontFamily,
+                      fontWeight: FontWeight.w400,
+                      fontSize: 11,
+                    ),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                  )),
             ),
-            const SizedBox(height: 10),
+
+            SizedBox(
+              height: 10,
+            ),
+
             // //fourth section payment method
             Container(
               width: MediaQuery.of(context).size.width,

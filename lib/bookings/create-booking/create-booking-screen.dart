@@ -189,10 +189,21 @@ class CreateBookingScreen extends StatelessWidget {
                 ],
               ),
             ),
-
-            const SizedBox(height: 20),
+            SizedBox(
+              height: 10,
+            ),
             Container(
-              margin: const EdgeInsets.symmetric(horizontal: 20),
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: ColorConsts.kBodyTextColor,
+                  width: 1,
+                ),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              margin: const EdgeInsets.symmetric(
+                horizontal: 20,
+              ),
+              padding: const EdgeInsets.only(top: 12, bottom: 10),
               width: double.infinity,
               child: TextFormField(
                   controller:
@@ -215,18 +226,17 @@ class CreateBookingScreen extends StatelessWidget {
                     color: ColorConsts.kHeadingsAndLogosColor,
                   ),
                   decoration: InputDecoration(
-                    label: const Text(
-                      "Booking Description",
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                        color: ColorConsts.kBodyTextColor,
-                      ),
+                    labelText: "BOOKING DESCRIPTION",
+                    labelStyle: AppStyles.captionSemiBold(),
+                    floatingLabelStyle: const TextStyle(
+                      color: ColorConsts.kBodyTextColor,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14.0,
                     ),
                     alignLabelWithHint: true,
                     isDense: true,
-                    contentPadding: const EdgeInsets.only(
-                        left: 20, top: 20, bottom: 10, right: 20),
+                    contentPadding: EdgeInsets.only(
+                        left: 20, top: 0, bottom: 10, right: 20),
                     filled: true,
                     counterStyle: const TextStyle(
                       color: ColorConsts.kHeadingsAndLogosColor,
@@ -234,38 +244,15 @@ class CreateBookingScreen extends StatelessWidget {
                       fontWeight: FontWeight.w400,
                       fontSize: 11,
                     ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(
-                          AlignmentConstants.borderRadius),
-                      borderSide: const BorderSide(
-                        color: ColorConsts.kBodyTextColor,
-                      ),
-                    ),
-                    errorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(
-                          AlignmentConstants.borderRadius),
-                      borderSide: const BorderSide(
-                        color: Colors.red,
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(
-                          AlignmentConstants.borderRadius),
-                      borderSide: const BorderSide(
-                        color: ColorConsts.kBodyTextColor,
-                      ),
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(
-                          AlignmentConstants.borderRadius),
-                      borderSide: const BorderSide(
-                        color: ColorConsts.kBodyTextColor,
-                      ),
-                    ),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
                   )),
             ),
+            const SizedBox(
+              height: 10,
+            ),
 
-            const SizedBox(height: 10),
             // //fourth section payment method
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 20),
@@ -277,7 +264,7 @@ class CreateBookingScreen extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.circular(6),
               ),
-              child: const Column(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
@@ -285,17 +272,11 @@ class CreateBookingScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(height: 10),
-                        Text(
-                          "PAYMENT METHOD",
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: ColorConsts.kBodyTextColor,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        SizedBox(height: 8),
-                        Row(
+                        const SizedBox(height: 10),
+                        Text("PAYMENT METHOD",
+                            style: AppStyles.captionSemiBold()),
+                        const SizedBox(height: 8),
+                        const Row(
                           children: [
                             Icon(
                               Icons.payments_outlined,
