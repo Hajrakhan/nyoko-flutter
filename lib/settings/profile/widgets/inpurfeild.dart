@@ -5,7 +5,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 
 Widget inputField(
-    {String title = "dfghj",
+    {String? title,
     String? initialValue,
     String? errorText,
     int? maxLines,
@@ -18,96 +18,94 @@ Widget inputField(
     required TextInputType inputType,
     required bool obscureText,
     required Function(String) validator,
-    required bool required}) {
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      // textfieldHeading(title, required),
-      // const SizedBox(height: 6),
-      TextFormField(
-        initialValue: initialValue,
-        controller: controller,
-        maxLines: maxLines,
-        minLines: minLines ?? 1,
-        maxLength: maxLength,
-        obscureText: obscureText,
-        enabled: enabled,
-        keyboardType: inputType,
-        validator: (value) => validator(value!),
-        autofocus: false,
-        onFieldSubmitted: (value) {
-          FocusScope.of(context!).nextFocus();
-        },
-        enableSuggestions: true,
-        cursorColor: ColorConsts.kHeadingsAndLogosColor,
-        textInputAction: TextInputAction.next,
-        style: const TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-          fontFamily: kFontFamily,
-          color: ColorConsts.kHeadingsAndLogosColor,
-        ),
-        decoration: InputDecoration(
-          label: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
+    Widget? trailingIcon,
+    bool required = false}) {
+  return TextFormField(
+    initialValue: initialValue,
+    controller: controller,
+    maxLines: maxLines,
+    minLines: minLines ?? 1,
+    maxLength: maxLength,
+    obscureText: obscureText,
+    enabled: enabled,
+    keyboardType: inputType,
+    validator: (value) => validator(value!),
+    autofocus: false,
+    onFieldSubmitted: (value) {
+      FocusScope.of(context!).nextFocus();
+    },
+    enableSuggestions: false,
+    cursorColor: ColorConsts.kHeadingsAndLogosColor,
+    textInputAction: TextInputAction.next,
+    style: const TextStyle(
+      fontSize: 15,
+      fontWeight: FontWeight.w600,
+      fontFamily: kFontFamily,
+      color: ColorConsts.kHeadingsAndLogosColor,
+    ),
+    decoration: InputDecoration(
+        suffixIcon: trailingIcon,
+        label: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Text(
+              title!,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: ColorConsts.kBodyTextColor,
+              ),
+            ),
+            if (required) // Show red asterisk if required
+              const Text(
+                ' *',
+                style: TextStyle(
                   fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: ColorConsts.kBodyTextColor,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.red,
                 ),
               ),
-              if (required) // Show red asterisk if required
-                const Text(
-                  ' *',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.red,
-                  ),
-                ),
-            ],
-          ),
-          alignLabelWithHint: true,
-          contentPadding: const EdgeInsets.only(left: 20, top: 20, bottom: 10),
-          fillColor: ColorConsts.kCardsColor,
-          filled: true,
-          counterStyle: showCounter == false
-              ? null
-              : const TextStyle(
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                  fontFamily: kFontFamily,
-                  fontWeight: FontWeight.w400,
-                  fontSize: 11,
-                ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius:
-                BorderRadius.circular(AlignmentConstants.borderRadius),
-            borderSide: const BorderSide(
-              color: ColorConsts.kInputFieldColor,
-            ),
-          ),
-          errorBorder: OutlineInputBorder(
-            borderRadius:
-                BorderRadius.circular(AlignmentConstants.borderRadius),
-            borderSide: const BorderSide(
-              color: Colors.red,
-            ),
-          ),
-          border: OutlineInputBorder(
-            borderRadius:
-                BorderRadius.circular(AlignmentConstants.borderRadius),
-            borderSide: const BorderSide(
-              color: ColorConsts.kInputFieldColor,
-            ),
-          ),
-          errorText: errorText,
+          ],
         ),
-      ),
-    ],
+        alignLabelWithHint: true,
+        isDense: true,
+        contentPadding:
+            const EdgeInsets.only(left: 20, top: 20, bottom: 10, right: 20),
+        fillColor: ColorConsts.kCardsColor,
+        filled: true,
+        counterStyle: showCounter == false
+            ? null
+            : const TextStyle(
+                color: ColorConsts.kHeadingsAndLogosColor,
+                fontFamily: kFontFamily,
+                fontWeight: FontWeight.w400,
+                fontSize: 11,
+              ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderSide: const BorderSide(
+            color: ColorConsts.kInputFieldColor,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderSide: const BorderSide(
+            color: Colors.red,
+          ),
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderSide: const BorderSide(
+            color: ColorConsts.kInputFieldColor,
+          ),
+        ),
+        errorText: errorText,
+        errorStyle: TextStyle(
+          fontSize: 11,
+          height: 0.7,
+          fontFamily: kFontFamily,
+        )),
   );
 }
 

@@ -15,14 +15,14 @@ class Validators {
 
   static String? validateFirstName(String? value) {
     if (value!.isEmpty || value == '') {
-      return 'Please add your first name';
+      return 'Please add your first name.';
     }
     return null;
   }
 
   static String? validateLastName(String? value) {
     if (value!.isEmpty) {
-      return 'Please add your Last name';
+      return 'Please add your last name';
     }
     return null;
   }

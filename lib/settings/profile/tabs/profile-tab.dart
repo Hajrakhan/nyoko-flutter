@@ -82,27 +82,16 @@ class ProfileShow extends StatelessWidget {
                     '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
                 location: profileController.profile.value.homeLocation,
               ),
-              const SizedBox(
-                height: 20,
-              ),
               about(profileController.profile.value.about),
-              const SizedBox(
-                height: 30,
-              ),
               Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   //if you are a photographer
                   ProfileController().isVerifiedPhotographer
-                      ? Text('Packages'.toUpperCase(),
-                          style: AppStyles.bodyBold(
-                            color: ColorConsts.kBodyTextColor,
-                          ))
+                      ? reviewHeading('Packages')
                       : const SizedBox(),
-                  const SizedBox(
-                    height: 10,
-                  ),
+
                   profileController
                           .photographerProfile.value.bookingItems!.isNotEmpty
                       ? PackagesSlider(
@@ -121,7 +110,9 @@ class ProfileShow extends StatelessWidget {
                                     fontSize: 12)),
                           ],
                         ),
-
+                  const SizedBox(
+                    height: 20,
+                  ),
                   ReviewSectionWidget(
                     photographerProfile:
                         profileController.photographerProfile.value,
@@ -176,9 +167,6 @@ class ProfileShow extends StatelessWidget {
             name:
                 '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
           ),
-          const SizedBox(
-            height: 20,
-          ),
           about(profileController.profile.value.about),
           ReviewSectionWidget(
             photographerProfile: profileController.photographerProfile.value,
@@ -194,31 +182,23 @@ class ProfileShow extends StatelessWidget {
   Widget about(String? about) {
     return about == ''
         ? const SizedBox()
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'About'.toUpperCase(),
-                style: const TextStyle(
-                  fontSize: 16,
-                  color: ColorConsts.kBodyTextColor,
-                  fontFamily: kFontFamily,
-                  fontWeight: FontWeight.w400,
+        : Container(
+            padding: EdgeInsets.only(top: 20, bottom: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                reviewHeading("About"),
+                Text(
+                  about!,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                    fontFamily: kFontFamily,
+                    fontWeight: FontWeight.w400,
+                  ),
                 ),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              Text(
-                about!,
-                style: const TextStyle(
-                  fontSize: 16,
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                  fontFamily: kFontFamily,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-            ],
+              ],
+            ),
           );
   }
 

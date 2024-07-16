@@ -113,17 +113,20 @@ class EditProfile extends StatelessWidget {
                               obscureText: false,
                               validator: Validators.validateFirstName,
                               required: true),
-
+                          const SizedBox(
+                            height: 10,
+                          ),
                           inputField(
                               title: "Last Name",
                               controller: profileController.lastName,
+                              showCounter: true,
                               maxLength: 30,
                               inputType: TextInputType.name,
                               obscureText: false,
                               validator: Validators.validateLastName,
                               required: true),
 
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 12),
                           DropdownButtonFormField(
                             isExpanded: true,
                             dropdownColor: ColorConsts.kCardsColor,
@@ -197,6 +200,7 @@ class EditProfile extends StatelessWidget {
                           ),
                           //home town
                           inputField(
+                              showCounter: true,
                               title: 'Home Address',
                               controller: profileController.homeAdress,
                               maxLength: 100,
@@ -204,6 +208,9 @@ class EditProfile extends StatelessWidget {
                               obscureText: false,
                               validator: Validators.addressValidation,
                               required: true),
+                          const SizedBox(
+                            height: 15,
+                          ),
 
                           //dob
                           GestureDetector(
@@ -303,7 +310,7 @@ class EditProfile extends StatelessWidget {
                           const SizedBox(
                             height: 20,
                           ),
-                          Container(
+                          SizedBox(
                             width: double.infinity,
                             height: 46,
                             child: ElevatedButton(

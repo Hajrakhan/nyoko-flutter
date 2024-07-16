@@ -21,8 +21,9 @@ class ReviewSectionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     ReviewsController reviewController = Get.put(ReviewsController());
     return Obx(() => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            reviewHeading(),
+            reviewHeading('Reviews'),
             ratingWidget(
               rating: reviewController.selectedIndex.value == 0
                   ? photographerProfile!.totalRating.toString()
@@ -212,16 +213,14 @@ class ReviewSectionWidget extends StatelessWidget {
           ],
         ));
   }
+}
 
-  Widget reviewHeading() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        child: Text('Reviews'.toUpperCase(),
-            style: AppStyles.bodyBold(
-              color: ColorConsts.kBodyTextColor,
-            )),
-      ),
-    );
-  }
+Widget reviewHeading(String title) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: 10),
+    child: Text(title.toUpperCase(),
+        style: AppStyles.bodyBold(
+          color: ColorConsts.kBodyTextColor,
+        )),
+  );
 }

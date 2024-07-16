@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
@@ -49,12 +50,14 @@ class ChangeEmailScreen extends StatelessWidget {
                                 ),
                               )
                             : const SizedBox.shrink(),
-                        ReusedWidgets.inputCustom(
-                            hint: TextFieldHint.currentPassword,
+                        inputField(
+                            inputType: TextInputType.visiblePassword,
+                            title: TextFieldHint.currentPassword,
                             controller: accountController.passwordController,
                             obscureText: accountController.showPassword.value
                                 ? false
                                 : true,
+                            maxLines: 1,
                             trailingIcon: GestureDetector(
                               onTap: accountController.onIconClick,
                               child: Padding(
@@ -69,15 +72,17 @@ class ChangeEmailScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            keyboardType: TextInputType.visiblePassword,
+                            // keyboardType: TextInputType.visiblePassword,
                             validator: Validators.passwordValidation),
                         const SizedBox(height: 20),
-                        ReusedWidgets.inputCustom(
-                            hint: TextFieldHint.newEmail,
-                            controller: accountController.newEmailController,
-                            obscureText: false,
-                            keyboardType: TextInputType.emailAddress,
-                            validator: Validators.validateEmail),
+                        inputField(
+                          title: TextFieldHint.newEmail,
+                          controller: accountController.newEmailController,
+                          obscureText: false,
+                          inputType: TextInputType.emailAddress,
+                          validator: Validators.validateEmail,
+                          maxLines: 1,
+                        ),
                         const SizedBox(height: 20),
                         ReusedWidgets.inputCustom(
                             hint: TextFieldHint.repeatEmail,
