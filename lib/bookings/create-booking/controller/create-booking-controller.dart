@@ -108,7 +108,7 @@ class CreateBookingController extends GetxController {
       error.value = "";
       //   //make the booking request
       EasyLoading.show(status: 'Please wait...');
-      int status = await Bookings().bookPackage(BookingModel(
+      String status = await Bookings().bookPackage(BookingModel(
         startDate: DateTime(startDateTime.value.year, startDateTime.value.month,
             startDateTime.value.day, startDateTime.value.hour),
         endDate: DateTime(endDateTime.value.year, endDateTime.value.month,
@@ -123,16 +123,11 @@ class CreateBookingController extends GetxController {
       ));
       EasyLoading.dismiss();
 
-      if (status == 201) {
+      if (status == "success") {
         chatControllerGetx.pagingController.value.refresh();
 
         PhotoshootController photoshootController = Get.find();
         photoshootController.getBookingsBe();
-        // FirebaseAnalytics.instance
-        //     .logEvent(name: 'booking_request_sent', parameters: {
-        //   'package_id': selectedPkg!.value.id,
-        //   'location': location.value,
-        // });
         PersistentNavBarNavigator.pushNewScreen(context,
             screen: SuccessMessageScreen(
                 args: ScreenArguments(
@@ -146,7 +141,7 @@ class CreateBookingController extends GetxController {
                     message:
                         'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
                     message2:
-                        'your request will be automatically rejected if no response is received from the photographer within 24 hours.',
+                        'Your request will be automatically rejected if no response is received from the photographer within 24 hours.',
                     button: 'Go To Photoshoots',
                     onPressed: () {
                       Navigator.pop(context);
@@ -163,7 +158,7 @@ class CreateBookingController extends GetxController {
         // ignore: use_build_context_synchronously
       } else {
         isError.value = true;
-        error.value = "This Slot is not available";
+        error.value = status;
         // EasyLoading.showError('Booking request failed');
       }
     }

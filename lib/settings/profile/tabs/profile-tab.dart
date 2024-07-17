@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/models/portfolio.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
 import 'package:transparent_image/transparent_image.dart';
 
@@ -82,14 +83,14 @@ class ProfileShow extends StatelessWidget {
                     '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
                 location: profileController.profile.value.homeLocation,
               ),
-              about(profileController.profile.value.about),
+              ProfileWidgets.about(profileController.profile.value.about),
               Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   //if you are a photographer
                   ProfileController().isVerifiedPhotographer
-                      ? reviewHeading('Packages')
+                      ? ProfileWidgets.profileHeading('Packages')
                       : const SizedBox(),
 
                   profileController
@@ -167,7 +168,7 @@ class ProfileShow extends StatelessWidget {
             name:
                 '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
           ),
-          about(profileController.profile.value.about),
+          ProfileWidgets.about(profileController.profile.value.about),
           ReviewSectionWidget(
             photographerProfile: profileController.photographerProfile.value,
           ),
@@ -177,29 +178,6 @@ class ProfileShow extends StatelessWidget {
         ]),
       ],
     );
-  }
-
-  Widget about(String? about) {
-    return about == ''
-        ? const SizedBox()
-        : Container(
-            padding: EdgeInsets.only(top: 20, bottom: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                reviewHeading("About"),
-                Text(
-                  about!,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: ColorConsts.kHeadingsAndLogosColor,
-                    fontFamily: kFontFamily,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ],
-            ),
-          );
   }
 
   Widget profileWidget(

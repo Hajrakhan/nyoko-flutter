@@ -28,341 +28,351 @@ class CreateBookingScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            header(),
-            //devider with padding
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Divider(
-                thickness: 1,
-                color: ColorConsts.kBodyTextColor,
+        child: GestureDetector(
+          onTap: (() => FocusScope.of(context).unfocus()),
+          onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              header(),
+              //devider with padding
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: Divider(
+                  thickness: 1,
+                  color: ColorConsts.kBodyTextColor,
+                ),
               ),
-            ),
-            Container(
-              padding: const EdgeInsets.only(
-                  top: 50, left: 20, bottom: 27, right: 20),
-              child: Column(
+              Container(
+                padding: const EdgeInsets.only(
+                    top: 50, left: 20, bottom: 27, right: 20),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Starting at ${profile.bookingItems?.first.price}',
+                          style: AppStyles.mediumBoldBody()),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.star_rounded,
+                            color: ColorConsts.kPendingButtonColor,
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                              profile.totalRating == null
+                                  ? '0.0 (0)'
+                                  : '${profile.totalRating} (${profile.totalReviews})',
+                              style: AppStyles.smallBodySemiBold(
+                                  ColorConsts.kHeadingsAndLogosColor)),
+                        ],
+                      )
+                    ]),
+              ),
+              Obx(
+                () => createBookingController.error.value != ""
+                    ? Container(
+                        padding: const EdgeInsets.only(
+                            bottom: 10, left: 20, right: 20),
+                        child: InfoWidget(
+                          content: createBookingController.error.value,
+                          type: createBookingController.isError.value == true
+                              ? AppString.error
+                              : AppString.success,
+                        ),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+
+              dateAndTimePicker(context),
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 20),
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: ColorConsts.kBodyTextColor,
+                    width: 1,
+                  ),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Starting at ${profile.bookingItems?.first.price}',
-                        style: AppStyles.mediumBoldBody()),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.star_rounded,
-                          color: ColorConsts.kPendingButtonColor,
-                        ),
-                        const SizedBox(width: 5),
-                        Text(
-                            profile.totalRating == null
-                                ? '0.0 (0)'
-                                : '${profile.totalRating} (${profile.totalReviews})',
-                            style: AppStyles.smallBodySemiBold(
-                                ColorConsts.kHeadingsAndLogosColor)),
-                      ],
-                    )
-                  ]),
-            ),
-            Obx(
-              () => createBookingController.error.value != ""
-                  ? Container(
-                      padding: const EdgeInsets.only(
-                          bottom: 10, left: 20, right: 20),
-                      child: InfoWidget(
-                        content: createBookingController.error.value,
-                        type: createBookingController.isError.value == true
-                            ? AppString.error
-                            : AppString.success,
-                      ),
-                    )
-                  : const SizedBox.shrink(),
-            ),
-
-            dateAndTimePicker(context),
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 20),
-              width: double.infinity,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: ColorConsts.kBodyTextColor,
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 10),
-                        Text("LOCATION", style: AppStyles.captionSemiBold()),
-                        const SizedBox(height: 8),
-                        Row(
-                          children: [
-                            const Icon(
-                              Icons.location_on_outlined,
-                              color: ColorConsts.kCancelButtonColor,
-                            ),
-                            const SizedBox(width: 5),
-                            Obx(
-                              () => Expanded(
-                                child: GestureDetector(
-                                  onTap: () {
-                                    // PersistentNavBarNavigator.pushNewScreen(context, screen: screen)
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => MapScreen(
-                                                  myLocation:
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 10),
+                          Text("LOCATION", style: AppStyles.captionSemiBold()),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.location_on_outlined,
+                                color: ColorConsts.kCancelButtonColor,
+                              ),
+                              const SizedBox(width: 5),
+                              Obx(
+                                () => Expanded(
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      // PersistentNavBarNavigator.pushNewScreen(context, screen: screen)
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) => MapScreen(
+                                                    myLocation:
+                                                        createBookingController
+                                                            .myLocation.value,
+                                                    isMapDragged:
+                                                        createBookingController
+                                                                    .location
+                                                                    .value ==
+                                                                ""
+                                                            ? true
+                                                            : false,
+                                                    location:
+                                                        createBookingController
+                                                            .location.value,
+                                                    onLocationSelected:
+                                                        (value, _myLocation) {
+                                                      String lat = _myLocation
+                                                          .latitude
+                                                          .toString();
+                                                      String lng = _myLocation
+                                                          .longitude
+                                                          .toString();
                                                       createBookingController
-                                                          .myLocation.value,
-                                                  isMapDragged:
+                                                          .location
+                                                          .value = value;
                                                       createBookingController
-                                                                  .location
-                                                                  .value ==
-                                                              ""
-                                                          ? true
-                                                          : false,
-                                                  location:
-                                                      createBookingController
-                                                          .location.value,
-                                                  onLocationSelected:
-                                                      (value, _myLocation) {
-                                                    String lat = _myLocation
-                                                        .latitude
-                                                        .toString();
-                                                    String lng = _myLocation
-                                                        .longitude
-                                                        .toString();
-                                                    createBookingController
-                                                        .location.value = value;
-                                                    createBookingController
-                                                            .myLocation.value =
-                                                        LatLng(
-                                                            double.parse(lat
-                                                                        .length >
-                                                                    9
-                                                                ? lat.substring(
-                                                                    0, 9)
-                                                                : lat),
-                                                            double.parse(lng
-                                                                        .length >
-                                                                    9
-                                                                ? lng.substring(
-                                                                    0, 9)
-                                                                : lng));
-                                                  },
-                                                )));
-                                  },
-                                  child: Text(
-                                    createBookingController.location.value == ""
-                                        ? 'Select Location'
-                                        : createBookingController
-                                            .location.value,
-                                    style: createBookingController
-                                                .location.value ==
-                                            ""
-                                        ? AppStyles.smallBodySemiBold(
-                                            ColorConsts.kBodyTextColor)
-                                        : const TextStyle(
-                                            fontSize: 16,
-                                            color: ColorConsts
-                                                .kHeadingsAndLogosColor,
-                                            fontWeight: FontWeight.w400,
-                                          ),
+                                                              .myLocation
+                                                              .value =
+                                                          LatLng(
+                                                              double.parse(lat
+                                                                          .length >
+                                                                      9
+                                                                  ? lat
+                                                                      .substring(
+                                                                          0, 9)
+                                                                  : lat),
+                                                              double.parse(lng
+                                                                          .length >
+                                                                      9
+                                                                  ? lng
+                                                                      .substring(
+                                                                          0, 9)
+                                                                  : lng));
+                                                    },
+                                                  )));
+                                    },
+                                    child: Text(
+                                      createBookingController.location.value ==
+                                              ""
+                                          ? 'Select Location'
+                                          : createBookingController
+                                              .location.value,
+                                      style: createBookingController
+                                                  .location.value ==
+                                              ""
+                                          ? AppStyles.smallBodySemiBold(
+                                              ColorConsts.kBodyTextColor)
+                                          : const TextStyle(
+                                              fontSize: 16,
+                                              color: ColorConsts
+                                                  .kHeadingsAndLogosColor,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            )
-                          ],
-                        ),
-                        const SizedBox(height: 15),
-                      ],
+                              )
+                            ],
+                          ),
+                          const SizedBox(height: 15),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 10,
-            ),
-            Container(
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: ColorConsts.kBodyTextColor,
-                  width: 1,
+                  ],
                 ),
-                borderRadius: BorderRadius.circular(6),
               ),
-              margin: const EdgeInsets.symmetric(
-                horizontal: 20,
+              SizedBox(
+                height: 10,
               ),
-              padding: const EdgeInsets.only(top: 12, bottom: 10),
-              width: double.infinity,
-              child: TextFormField(
-                  controller:
-                      createBookingController.descriptionController.value,
-                  maxLines: 8,
-                  minLines: 5,
-                  maxLength: 30,
-                  keyboardType: TextInputType.text,
-                  autofocus: false,
-                  onFieldSubmitted: (value) {
-                    FocusScope.of(context!).nextFocus();
-                  },
-                  enableSuggestions: false,
-                  cursorColor: ColorConsts.kHeadingsAndLogosColor,
-                  textInputAction: TextInputAction.next,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: kFontFamily,
-                    color: ColorConsts.kHeadingsAndLogosColor,
+              Container(
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: ColorConsts.kBodyTextColor,
+                    width: 1,
                   ),
-                  decoration: InputDecoration(
-                    labelText: "BOOKING DESCRIPTION",
-                    labelStyle: AppStyles.captionSemiBold(),
-                    floatingLabelStyle: const TextStyle(
-                      color: ColorConsts.kBodyTextColor,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                margin: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                ),
+                padding: const EdgeInsets.only(top: 12, bottom: 10),
+                width: double.infinity,
+                child: TextFormField(
+                    controller:
+                        createBookingController.descriptionController.value,
+                    maxLines: 8,
+                    minLines: 5,
+                    maxLength: 30,
+                    keyboardType: TextInputType.text,
+                    autofocus: false,
+                    onFieldSubmitted: (value) {
+                      FocusScope.of(context!).nextFocus();
+                    },
+                    enableSuggestions: false,
+                    cursorColor: ColorConsts.kHeadingsAndLogosColor,
+                    textInputAction: TextInputAction.next,
+                    style: const TextStyle(
+                      fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      fontSize: 14.0,
-                    ),
-                    alignLabelWithHint: true,
-                    isDense: true,
-                    contentPadding: EdgeInsets.only(
-                        left: 20, top: 0, bottom: 10, right: 20),
-                    filled: true,
-                    counterStyle: const TextStyle(
+                      fontFamily: kFontFamily,
                       color: ColorConsts.kHeadingsAndLogosColor,
-                      fontFamily: kFontFamily,
-                      fontWeight: FontWeight.w400,
-                      fontSize: 11,
                     ),
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                  )),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-
-            // //fourth section payment method
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 20),
-              width: double.infinity,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: ColorConsts.kBodyTextColor,
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(6),
+                    decoration: InputDecoration(
+                      labelText: "BOOKING DESCRIPTION",
+                      labelStyle: AppStyles.captionSemiBold(),
+                      floatingLabelStyle: const TextStyle(
+                        color: ColorConsts.kBodyTextColor,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14.0,
+                      ),
+                      alignLabelWithHint: true,
+                      isDense: true,
+                      contentPadding: EdgeInsets.only(
+                          left: 20, top: 0, bottom: 10, right: 20),
+                      filled: true,
+                      counterStyle: const TextStyle(
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w400,
+                        fontSize: 11,
+                      ),
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                    )),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 10),
-                        Text("PAYMENT METHOD",
-                            style: AppStyles.captionSemiBold()),
-                        const SizedBox(height: 8),
-                        const Row(
-                          children: [
-                            Icon(
-                              Icons.payments_outlined,
-                              color: ColorConsts.kAcceptButtonColor,
-                            ),
-                            SizedBox(width: 5),
-                            Text(
-                              'Cash',
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                                fontWeight: FontWeight.w400,
+              const SizedBox(
+                height: 10,
+              ),
+
+              // //fourth section payment method
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 20),
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: ColorConsts.kBodyTextColor,
+                    width: 1,
+                  ),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 10),
+                          Text("PAYMENT METHOD",
+                              style: AppStyles.captionSemiBold()),
+                          const SizedBox(height: 8),
+                          const Row(
+                            children: [
+                              Icon(
+                                Icons.payments_outlined,
+                                color: ColorConsts.kAcceptButtonColor,
                               ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 15),
-                      ],
+                              SizedBox(width: 5),
+                              Text(
+                                'Cash',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 15),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 10),
-            Container(
-              width: MediaQuery.of(context).size.width,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: TextButton(
-                onPressed: () =>
-                    createBookingController.createPhotoshoot(context),
-                style: ButtonStyle(
-                  backgroundColor: MaterialStateProperty.all(
-                      ColorConsts.kHeadingsAndLogosColor),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                    RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(7),
-                    ),
-                  ),
-                  padding: MaterialStateProperty.all(
-                    const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
-                  ),
-                ),
-                child: const Text(
-                  'Request a Booking',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
+                  ],
                 ),
               ),
-            ),
-            const Padding(
-              padding: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 0),
-              child: Divider(
-                thickness: 1,
-                color: ColorConsts.kBodyTextColor,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Total Price: ',
+              const SizedBox(height: 10),
+              Container(
+                width: MediaQuery.of(context).size.width,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: TextButton(
+                  onPressed: () =>
+                      createBookingController.createPhotoshoot(context),
+                  style: ButtonStyle(
+                    backgroundColor: MaterialStateProperty.all(
+                        ColorConsts.kHeadingsAndLogosColor),
+                    shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(7),
+                      ),
+                    ),
+                    padding: MaterialStateProperty.all(
+                      const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
+                    ),
+                  ),
+                  child: const Text(
+                    'Request a Booking',
                     style: TextStyle(
-                      fontSize: 18,
-                      fontFamily: kFontFamily,
-                      fontWeight: FontWeight.w800,
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
                     ),
                   ),
-                  Obx(() => createBookingController.selectedPkg != null &&
-                          createBookingController.currency.value != ""
-                      ? Text(
-                          '${createBookingController.currency.value} ${(createBookingController.startDateTime.value.difference(createBookingController.endDateTime.value).inHours * double.parse(createBookingController.selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
-                          style: AppStyles.bodySemiBold())
-                      : Text('${createBookingController.currency.value} 0',
-                          style: AppStyles.bodySemiBold()))
-                ],
+                ),
               ),
-            ),
+              const Padding(
+                padding:
+                    EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 0),
+                child: Divider(
+                  thickness: 1,
+                  color: ColorConsts.kBodyTextColor,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Total Price: ',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Obx(() => createBookingController.selectedPkg != null &&
+                            createBookingController.currency.value != ""
+                        ? Text(
+                            '${createBookingController.currency.value} ${(createBookingController.startDateTime.value.difference(createBookingController.endDateTime.value).inHours * double.parse(createBookingController.selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
+                            style: AppStyles.bodySemiBold())
+                        : Text('${createBookingController.currency.value} 0',
+                            style: AppStyles.bodySemiBold()))
+                  ],
+                ),
+              ),
 
-            const SizedBox(height: 40),
-          ],
+              const SizedBox(height: 40),
+            ],
+          ),
         ),
       ),
     );

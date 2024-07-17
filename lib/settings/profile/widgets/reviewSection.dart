@@ -8,6 +8,7 @@ import 'package:nyoko/bookings/reviews/reviews-controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
+import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/settings/profile/widgets/review.dart';
 import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
 
@@ -23,7 +24,7 @@ class ReviewSectionWidget extends StatelessWidget {
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            reviewHeading('Reviews'),
+            ProfileWidgets.profileHeading('Reviews'),
             ratingWidget(
               rating: reviewController.selectedIndex.value == 0
                   ? photographerProfile!.totalRating.toString()
@@ -213,14 +214,4 @@ class ReviewSectionWidget extends StatelessWidget {
           ],
         ));
   }
-}
-
-Widget reviewHeading(String title) {
-  return Padding(
-    padding: const EdgeInsets.symmetric(vertical: 10),
-    child: Text(title.toUpperCase(),
-        style: AppStyles.bodyBold(
-          color: ColorConsts.kBodyTextColor,
-        )),
-  );
 }

@@ -2,7 +2,7 @@ List statusGuidesUser = [
   {
     'status': 'Pending',
     'description':
-        'Booking is currently pending with the Photographer and a response should be received within 24 hours. In case of no response within the time-period, your booking will be rejected automatically.”'
+        'Booking is currently pending with the Photographer and a response should be received within 24 hours. In case of no response within the time-period, your booking will be rejected automatically.'
   },
   {
     'status': 'Confirmed',
@@ -36,7 +36,7 @@ List statusGuidesUser = [
   {
     'status': 'Expired',
     'description':
-        'Booking request has expired due to no response from the photographer. Please try booking another photographer instead.”',
+        'Booking request has expired due to no response from the photographer. Please try booking another photographer instead.',
   },
   {
     'status': 'Completed',

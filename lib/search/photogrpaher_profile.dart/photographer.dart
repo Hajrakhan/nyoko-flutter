@@ -28,6 +28,7 @@ import 'package:nyoko/search/photogrpaher_profile.dart/widgets/shimmer.dart';
 import 'package:nyoko/search/widgets/slider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/profile-screen.dart';
+import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
@@ -116,8 +117,8 @@ class PhotographerProfile extends StatelessWidget {
                               left: AlignmentConstants.horizontalPadding,
                               right: AlignmentConstants.horizontalPadding,
                               top: 20),
-                          child: about(
-                              profileController.photographerProfile.value)),
+                          child: ProfileWidgets.about(profileController
+                              .photographerProfile.value.about!)),
                   const SizedBox(height: 20),
                   if (profileController
                               .photographerProfile.value.dataVerified ==
@@ -125,6 +126,7 @@ class PhotographerProfile extends StatelessWidget {
                       profileController
                           .photographerProfile.value.bookingItems!.isNotEmpty)
                     Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Padding(
                             padding: const EdgeInsets.symmetric(
@@ -135,18 +137,10 @@ class PhotographerProfile extends StatelessWidget {
                                 context)),
                         const SizedBox(height: 20),
                         Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal:
-                                    AlignmentConstants.horizontalPadding),
-                            child: Text(
-                              'Packages'.toUpperCase(),
-                              style: const TextStyle(
-                                fontSize: 16,
-                                color: ColorConsts.kBodyTextColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            )),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: AlignmentConstants.horizontalPadding),
+                          child: ProfileWidgets.profileHeading('Packages'),
+                        ),
                         profileController.photographerProfile.value
                                 .bookingItems!.isNotEmpty
                             ? Padding(
@@ -283,46 +277,6 @@ class PhotographerProfile extends StatelessWidget {
               ],
             ),
           ),
-        ],
-      );
-  Widget about(PhotographerFullProfile snapshot) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'About'.toUpperCase(),
-            style: const TextStyle(
-              fontSize: 16,
-              color: ColorConsts.kBodyTextColor,
-              fontFamily: kFontFamily,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-          const SizedBox(height: 5),
-          ReadMoreText(
-            '${snapshot.about}',
-            trimLines: 3,
-            colorClickableText: ColorConsts.kHeadingsAndLogosColor,
-            lessStyle: const TextStyle(
-              fontSize: 15,
-              fontFamily: kFontFamily,
-              color: ColorConsts.kHeadingsAndLogosColor,
-              fontWeight: FontWeight.w400,
-            ),
-            moreStyle: const TextStyle(
-              fontSize: 15,
-              fontFamily: kFontFamily,
-              fontWeight: FontWeight.w600,
-            ),
-            locale: const Locale('en', 'US'),
-            trimMode: TrimMode.Line,
-            trimCollapsedText: 'Show more',
-            trimExpandedText: 'Show less',
-            style: const TextStyle(
-              fontSize: 15,
-              fontFamily: kFontFamily,
-              fontWeight: FontWeight.w400,
-            ),
-          )
         ],
       );
   requestABooking(PhotographerFullProfile snapshot, context) =>

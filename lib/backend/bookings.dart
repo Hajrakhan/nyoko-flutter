@@ -7,9 +7,7 @@ import 'package:nyoko/models/packages.dart';
 
 class Bookings {
   //call the getBookings api on init
-  Bookings() {
-    getBookings();
-  }
+
   //get all bookings
   Future<List<BookingModel>> getBookings() async {
     try {
@@ -52,13 +50,21 @@ class Bookings {
   }
 
   //book a package
-  Future<int> bookPackage(
+  Future<String> bookPackage(
     BookingModel booking,
   ) async {
     try {
       final response = await ApiWrapper.post('/booking/',
           body: booking.toMap(), isauthenticated: true);
-      return response.statusCode;
+      var decodedJson = json.decode(response.body);
+
+      if (response.statusCode == 201) {
+        return "success";
+      } else if (decodedJson.containsKey('message')) {
+        return decodedJson["message"];
+      } else {
+        return "Try again later!";
+      }
     } catch (e) {
       debugPrint(e.toString());
       throw Exception(e);
