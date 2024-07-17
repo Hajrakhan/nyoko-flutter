@@ -65,7 +65,7 @@ class LoginScreen extends StatelessWidget {
                             ],
                           ),
                           const SizedBox(
-                            height: 10,
+                            height: 20,
                           ),
                           inputField(
                               title: TextFieldHint.emailFeildHint,

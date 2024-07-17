@@ -17,7 +17,8 @@ class PhotoshootController extends GetxController {
     "Expired",
     "Rejected",
     "Withdrawn",
-    "Refunded "
+    "Refunded ",
+    "Discarded"
   ];
   @override
   void onInit() {
