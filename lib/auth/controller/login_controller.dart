@@ -26,9 +26,20 @@ class LoginController extends GetxController {
 
   showPassword() => showPass.value = !showPass.value;
 
-  signup(context) => GoRouter.of(context).push('/${AppRoutes.inviteScreen}');
+  reset() {
+    emailController.value.text = "";
+    passwordController.value.text = "";
+    error.value = "";
+  }
+
+  signup(context) {
+    reset();
+    GoRouter.of(context).push('/${AppRoutes.inviteScreen}');
+  }
 
   forgetPassword(context) {
+    reset();
+
     Get.delete<ResetPasswordController>();
     GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
   }
