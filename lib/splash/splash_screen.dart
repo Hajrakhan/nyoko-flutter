@@ -26,7 +26,7 @@ class _SplashScreenState extends State<SplashScreen> {
   ChatControllerGetx chatControllerGetx = Get.put(ChatControllerGetx());
 
   AuthController controller = Get.put(AuthController());
-  late NotificationController notificationController =
+  NotificationController notificationController =
       Get.put(NotificationController());
 
   late DashboardController dashboardController;
