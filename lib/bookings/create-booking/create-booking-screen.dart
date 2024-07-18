@@ -217,7 +217,7 @@ class CreateBookingScreen extends StatelessWidget {
                         createBookingController.descriptionController.value,
                     maxLines: 10,
                     minLines: 6,
-                    maxLength: 250,
+                    maxLength: 400,
                     keyboardType: TextInputType.text,
                     autofocus: false,
                     onFieldSubmitted: (value) {

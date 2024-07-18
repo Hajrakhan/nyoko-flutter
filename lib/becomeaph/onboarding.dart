@@ -2,11 +2,14 @@ import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/becomeaph/becomePhotographer.dart';
+import 'package:nyoko/becomeaph/checklist-become-photographer.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
@@ -171,12 +174,16 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                 context: context,
                 title: "Let’s start",
                 onPressed: () {
+                  ProfileController profileController =
+                      Get.put(ProfileController());
+                  profileController.error.value = "";
+
                   PersistentNavBarNavigator.pushNewScreen(context,
                       screen: BecomePhotographerScreen());
                 },
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 30,
             )
           ],

@@ -222,7 +222,7 @@ class ReviseBookingScreen extends StatelessWidget {
                       createBookingController.descriptionController.value,
                   maxLines: 8,
                   minLines: 5,
-                  maxLength: 30,
+                  maxLength: 400,
                   keyboardType: TextInputType.text,
                   autofocus: false,
                   onFieldSubmitted: (value) {

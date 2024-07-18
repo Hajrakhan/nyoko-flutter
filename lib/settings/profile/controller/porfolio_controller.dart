@@ -1,14 +1,8 @@
-import 'dart:ffi';
-
-import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/backend/portfolio.dart';
-import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/models/portfolio.dart';
-import 'package:nyoko/models/updateemail.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
 class PortfolioController extends GetxController {
@@ -21,6 +15,7 @@ class PortfolioController extends GetxController {
     portfolio.value = await Portfolio.getPortfolio();
 
     portfolio.refresh();
+    return portfolio.value;
   }
 
   uploadPortfolio(context) async {

@@ -1,18 +1,27 @@
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:onboarding/onboarding.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 
 class BecomePhotographerScreen extends StatefulWidget {
@@ -25,10 +34,11 @@ class BecomePhotographerScreen extends StatefulWidget {
 }
 
 class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
-  ProfileController profileController = Get.put(ProfileController());
+  ProfileController profileController = Get.find();
+  PortfolioController portfolioController = Get.put(PortfolioController());
   String nationalId = '';
   String policeClearance = '';
-  String portfolio = '';
+  File? portfolio;
   int idCardSize = 0;
   int policeClearanceSize = 0;
   int portfolioSize = 0;
@@ -183,7 +193,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 children: [
                   SettingsReusedWidgets.headingCommon('Share your portfolio'),
                   const SizedBox(height: 27),
-                  Center(
+                  const Center(
                     child: Text(
                       'Lastly, ensure that your portfolio is submitted for review and evaluation.',
                       style: TextStyle(
@@ -196,130 +206,72 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 27),
-                  if (portfolio != '')
-                    Stack(
-                      children: [
-                        Container(
-                          height: 250,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            image: DecorationImage(
-                              image: FileImage(File(portfolio)),
-                              fit: BoxFit.fitWidth,
-                            ),
-                          ),
-                        ),
-                        //a cros icon on top right corner
-                        Positioned(
-                          top: 5,
-                          right: 20,
-                          child: IconButton(
-                            style: ButtonStyle(
-                              backgroundColor: MaterialStateProperty.all(
-                                  ColorConsts.kBackgroundColor),
-                              shape: MaterialStateProperty.all<
-                                  RoundedRectangleBorder>(
-                                RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(50),
-                                ),
-                              ),
-                            ),
-                            icon: const Icon(
-                              Icons.close,
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                portfolio = '';
-                              });
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                  if (portfolio == '')
-                    Container(
-                      height: 250,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        //dashed border
-                        border: Border.all(
-                          color: ColorConsts.kBodyTextColor,
-                          width: 1.5,
-                          style: BorderStyle.values[1],
-                        ),
-                      ),
-                      child: Center(
-                        child: IconButton(
-                          icon: const Icon(
-                            Icons.add_circle_outline,
-                            size: 34,
-                            weight: 0.1,
-                            grade: 0,
-                            color: ColorConsts.kBodyTextColor,
-                          ),
-                          onPressed: () async {
-                            bool? temp = await checkForPermissions(context);
-                            if (temp == true) {
-                              ImagePicker()
-                                  .pickImage(
-                                      source: ImageSource.gallery,
-                                      requestFullMetadata: false)
-                                  .then((value) {
-                                if (value != null) {
-                                  setState(() {
-                                    portfolio = value.path;
-                                  });
-                                }
-                              });
-                            }
-                          },
-                        ),
-                      ),
-                    ),
+                  const SizedBox(height: 20),
+                  Obx(
+                    () => profileController.error != ""
+                        ? InfoWidget(
+                            content: profileController.error.value,
+                            type: AppString.error,
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                  const SizedBox(height: 20),
+                  FutureBuilder(
+                      future: portfolioController.getPortfolioBe(),
+                      builder: (cib, snapshot) {
+                        return Obx(() => getFields(
+                                "Upload Portfolio images",
+                                portfolioController.portfolio.value.isNotEmpty,
+                                true, () {
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: ProfileScreen(
+                                    currentIndex: 2,
+                                  ));
+                            }));
+                      }),
+                  getFields("Upload portfolio pdf", false, false, () async {
+                    bool? temp = await checkForPermissions(context);
+                    if (temp == true) {
+                      FilePickerResult? result =
+                          await FilePicker.platform.pickFiles();
+
+                      if (result != null) {
+                        portfolio = File(result.files.single.path!);
+                      } else {
+                        // User canceled the picker
+                      }
+                    }
+                  }),
                   const SizedBox(height: 48),
                   buttonCustom(
-                    context: context,
-                    title: portfolio == ''
-                        ? 'Add Portfolio'
-                        : 'Submit Application',
-                    onPressed: () async {
-                      if (portfolio == '') {
-                        bool? temp = await checkForPermissions(context);
-                        if (temp == true) {
-                          ImagePicker()
-                              .pickImage(
-                                  source: ImageSource.gallery,
-                                  requestFullMetadata: false)
-                              .then((value) {
-                            if (value != null) {
-                              setState(() {
-                                portfolio = value.path;
-                              });
-                            }
-                          });
-                        }
-                      } else {
-                        EasyLoading.show(status: 'Submitting');
-                        int status = await profileController.becomePhotographer(
-                          nationalId,
-                          portfolio,
-                        );
-                        if (status == 201) {
-                          setState(() {
-                            currentIndex = 2;
-                          });
+                      context: context,
+                      title: portfolio == ''
+                          ? 'Add Portfolio'
+                          : 'Submit Application',
+                      onPressed: () async {
+                        if (portfolioController.portfolio.isEmpty) {
+                          profileController.error.value =
+                              "Upload Profile Images";
+                          portfolioController.isError.value = true;
                         } else {
-                          EasyLoading.showError('Error Submitting Application');
+                          EasyLoading.show(status: 'Submitting');
+                          int status =
+                              await profileController.becomePhotographer(
+                            nationalId,
+                            portfolio!.path,
+                          );
+                          if (status == 201) {
+                            setState(() {
+                              currentIndex = 2;
+                            });
+                          } else {
+                            EasyLoading.showError(
+                                'Error Submitting Application');
+                          }
+                          EasyLoading.dismiss();
                         }
-                        EasyLoading.dismiss();
-                      }
-                    },
-                  ),
-                  SizedBox(
+                      }),
+                  const SizedBox(
                     height: 30,
                   )
                 ],
@@ -378,6 +330,53 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget getFields(
+      String? text, bool completed, bool? requrid, Function() onPressed) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 10),
+      child: GestureDetector(
+        onTap: onPressed,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            const SizedBox(
+              width: 20,
+            ),
+            completed == true
+                ? SvgPicture.asset(
+                    'assets/icons/checkbox.svg',
+                    height: 25,
+                    width: 27,
+                  )
+                : SvgPicture.asset(
+                    'assets/icons/checkbox_unchecked.svg',
+                    height: 25,
+                    width: 27,
+                  ),
+            const SizedBox(width: 16),
+            Text(
+              text!,
+              style: TextStyle(
+                  color: ColorConsts.kHeadingsAndLogosColor,
+                  fontFamily: kFontFamily,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 16),
+            ),
+            if (requrid == true) // Show red asterisk if required
+              const Text(
+                ' *',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.red,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
