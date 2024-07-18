@@ -43,10 +43,23 @@ class AccountController extends GetxController {
 
   bool isPhotographer(context) => ProfileController().isVerifiedPhotographer;
 
-  onIconClick() => showPassword.value = !showPassword.value;
-  onIconClickNewPassword() => showPassword1.value = !showPassword1.value;
+  onIconClick() {
+    isError.value = false;
+    error.value = "";
+    showPassword.value = !showPassword.value;
+  }
 
-  onIconClickRepeatPassword() => showPassword2.value = !showPassword2.value;
+  onIconClickNewPassword() {
+    isError.value = false;
+    error.value = "";
+    showPassword1.value = !showPassword1.value;
+  }
+
+  onIconClickRepeatPassword() {
+    isError.value = false;
+    error.value = "";
+    showPassword2.value = !showPassword2.value;
+  }
 
   onChangeEmail(context) {
     error.value = "";
@@ -110,13 +123,13 @@ class AccountController extends GetxController {
         Profile.setPassword(updatePasswordModel).then((value) {
           EasyLoading.dismiss();
 
-          if (value == 204) {
+          if (value == "success") {
             emptyAllFields();
             isError.value = false;
 
             error.value = 'Password updated successfully';
           } else {
-            error.value = 'Something went wrong, please try again';
+            error.value = value;
             isError.value = true;
           }
         });

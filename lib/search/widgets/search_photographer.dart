@@ -1,5 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
@@ -11,10 +10,14 @@ import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
-Widget searchPhotographer(context) {
-  HomeController exploreController = Get.put(HomeController());
+class SearchPhotographer extends StatelessWidget {
+  final TextEditingController _typeAheadController = TextEditingController();
 
-  return TypeAheadField(
+  @override
+  Widget build(BuildContext context) {
+    HomeController exploreController = Get.put(HomeController());
+
+    return TypeAheadField(
       suggestionsCallback: (pattern) async {
         print(pattern);
         return await exploreController.getPhotographerByUsername(pattern);
@@ -23,6 +26,7 @@ Widget searchPhotographer(context) {
       minCharsForSuggestions: 3,
       debounceDuration: const Duration(milliseconds: 500),
       textFieldConfiguration: TextFieldConfiguration(
+        controller: _typeAheadController,
         decoration: InputDecoration(
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -72,8 +76,9 @@ Widget searchPhotographer(context) {
       },
       noItemsFoundBuilder: (c) {
         return Container(
-            padding: EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-            child: Text('No photographers found'));
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+          child: const Text('No photographers found'),
+        );
       },
       itemBuilder: (context, suggestion) {
         return Container(
@@ -89,33 +94,35 @@ Widget searchPhotographer(context) {
             leading: CircleAvatar(
               radius: 30,
               child: ClipOval(
-                  child: CachedNetworkImage(
-                      placeholder: (context, url) => Center(
-                            child: Shimmer.fromColors(
-                              baseColor: Colors.black,
-                              highlightColor: Colors.grey,
-                              child: const SizedBox(
-                                height: 70,
-                                width: 70,
-                              ),
-                            ),
-                          ),
-                      errorWidget: (context, url, c) => Center(
-                            child: Shimmer.fromColors(
-                              baseColor: Colors.black,
-                              highlightColor: Colors.grey,
-                              child: const SizedBox(
-                                height: 70,
-                                width: 70,
-                              ),
-                            ),
-                          ),
-                      fit: BoxFit.cover,
-                      width: 70,
-                      height: 70,
-                      imageUrl: suggestion.profilePhoto! != ""
-                          ? suggestion.profilePhoto!
-                          : 'assets/spinner.gif')),
+                child: CachedNetworkImage(
+                  placeholder: (context, url) => Center(
+                    child: Shimmer.fromColors(
+                      baseColor: Colors.black,
+                      highlightColor: Colors.grey,
+                      child: const SizedBox(
+                        height: 70,
+                        width: 70,
+                      ),
+                    ),
+                  ),
+                  errorWidget: (context, url, c) => Center(
+                    child: Shimmer.fromColors(
+                      baseColor: Colors.black,
+                      highlightColor: Colors.grey,
+                      child: const SizedBox(
+                        height: 70,
+                        width: 70,
+                      ),
+                    ),
+                  ),
+                  fit: BoxFit.cover,
+                  width: 70,
+                  height: 70,
+                  imageUrl: suggestion.profilePhoto! != ""
+                      ? suggestion.profilePhoto!
+                      : 'assets/spinner.gif',
+                ),
+              ),
             ),
             trailing: IconButton(
               onPressed: () =>
@@ -129,19 +136,25 @@ Widget searchPhotographer(context) {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                    '${suggestion.firstName} ${suggestion.lastName}'
-                        .capitalize!,
-                    style: AppStyles.bodySemiBold(
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    )),
-                Text(suggestion.username ?? '',
-                    style: AppStyles.smallBody(
-                        ColorConsts.kHeadingsAndLogosColor)),
+                  '${suggestion.firstName} ${suggestion.lastName}'.capitalize!,
+                  style: AppStyles.bodySemiBold(
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  ),
+                ),
+                Text(
+                  suggestion.username ?? '',
+                  style:
+                      AppStyles.smallBody(ColorConsts.kHeadingsAndLogosColor),
+                ),
               ],
             ),
           ),
         );
       },
-      onSuggestionSelected: (suggestion) =>
-          exploreController.onSugestionSelected(suggestion, context));
+      onSuggestionSelected: (suggestion) {
+        _typeAheadController.clear();
+        exploreController.onSugestionSelected(suggestion, context);
+      },
+    );
+  }
 }

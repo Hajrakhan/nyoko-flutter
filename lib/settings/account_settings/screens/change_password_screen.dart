@@ -39,7 +39,7 @@ class ChangePassword extends StatelessWidget {
                     () => Column(
                       children: [
                         const SizedBox(
-                          height: 40,
+                          height: 20,
                         ),
                         accountController.error.value != ""
                             ? Container(
@@ -52,6 +52,7 @@ class ChangePassword extends StatelessWidget {
                                 ),
                               )
                             : const SizedBox.shrink(),
+                        const SizedBox(height: 20),
                         inputField(
                             title: TextFieldHint.currentPassword,
                             controller: accountController.passwordController,

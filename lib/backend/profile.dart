@@ -93,11 +93,22 @@ class Profile {
   }
 
   //set password
-  static Future<int> setPassword(UpdatePasswordModel password) async {
+  static Future<String> setPassword(UpdatePasswordModel password) async {
     try {
       final response = await ApiWrapper.post('/auth/users/set_password/',
           isauthenticated: true, body: password.toMap());
-      return response.statusCode;
+
+      if (response.statusCode == 204) {
+        return "success";
+      } else {
+        var decodedJson = json.decode(response.body);
+
+        if (decodedJson.containsKey('current_password')) {
+          return "Incorrect current password. Please try again.";
+        } else {
+          return "Please try again";
+        }
+      }
     } catch (e) {
       throw Exception(e);
     }

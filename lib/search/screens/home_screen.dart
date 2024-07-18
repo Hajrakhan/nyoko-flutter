@@ -27,7 +27,7 @@ class HomeScreen extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.only(bottom: 20),
-                child: searchPhotographer(context),
+                child: SearchPhotographer(),
               ),
               Obx(() => Expanded(
                     child: PagedListView<int, SearchedUserModel>(
