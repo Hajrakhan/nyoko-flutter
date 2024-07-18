@@ -115,16 +115,24 @@ class Profile {
   }
 
   //become a photographer
-  static Future<int> becomePhotographer(
-      String nationalId, String portfolio) async {
+  static Future<String> becomePhotographer(
+      String nationalId, String? portfolio) async {
     try {
       final response = await ApiWrapper.becomeaPhotographer(
           '/user/request/approval/',
           isauthenticated: true,
           body: {'nationalIdCard': nationalId, 'portfolio': portfolio});
-
-      debugPrint(response.statusCode.toString());
-      return response.statusCode;
+      if (response.statusCode == 200) {
+        return "sucess";
+      } else {
+        String? m = await response.stream.bytesToString();
+        Map map = json.decode(m);
+        if (map.containsKey('error')) {
+          return map["error"];
+        } else {
+          return "Try again";
+        }
+      }
     } catch (e) {
       throw Exception(e);
     }

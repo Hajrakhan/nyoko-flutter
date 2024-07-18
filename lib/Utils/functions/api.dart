@@ -237,16 +237,13 @@ class ApiWrapper {
       request.files.add(await http.MultipartFile.fromPath(
           'nationalIdCard', body['nationalIdCard']));
     }
-    if (body['policeClearance'] != null) {
-      request.files.add(await http.MultipartFile.fromPath(
-          'policeClearance', body['policeClearance']));
-    }
+
     if (body['portfolio'] != null) {
       request.files.add(
           await http.MultipartFile.fromPath('portfolio', body['portfolio']));
     }
     //_InternalLinkedHashMap<String, dynamic> convert body to it
-
+    print(body);
     request.headers.addAll(headers);
     return await request.send();
   }

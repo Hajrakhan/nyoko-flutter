@@ -37,10 +37,9 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   ProfileController profileController = Get.find();
   PortfolioController portfolioController = Get.put(PortfolioController());
   String nationalId = '';
-  String policeClearance = '';
   File? portfolio;
   int idCardSize = 0;
-  int policeClearanceSize = 0;
+  bool portfolioattached = false;
   int portfolioSize = 0;
   bool loading = false;
   int currentIndex = 0;
@@ -229,12 +228,15 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                   ));
                             }));
                       }),
-                  getFields("Upload portfolio pdf", false, false, () async {
+                  getFields("Upload portfolio pdf", portfolioattached, false,
+                      () async {
                     bool? temp = await checkForPermissions(context);
                     if (temp == true) {
                       FilePickerResult? result =
                           await FilePicker.platform.pickFiles();
-
+                      setState(() {
+                        portfolioattached = true;
+                      });
                       if (result != null) {
                         portfolio = File(result.files.single.path!);
                       } else {
@@ -245,9 +247,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   const SizedBox(height: 48),
                   buttonCustom(
                       context: context,
-                      title: portfolio == ''
-                          ? 'Add Portfolio'
-                          : 'Submit Application',
+                      title: 'Submit Application',
                       onPressed: () async {
                         if (portfolioController.portfolio.isEmpty) {
                           profileController.error.value =
@@ -255,20 +255,26 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                           portfolioController.isError.value = true;
                         } else {
                           EasyLoading.show(status: 'Submitting');
-                          int status =
-                              await profileController.becomePhotographer(
-                            nationalId,
-                            portfolio!.path,
-                          );
-                          if (status == 201) {
+                          String status = "";
+                          if (portfolio == null) {
+                            status = await profileController.becomePhotographer(
+                                nationalId, "");
+                          } else {
+                            status = await profileController.becomePhotographer(
+                              nationalId,
+                              portfolio!.path,
+                            );
+                          }
+                          EasyLoading.dismiss();
+
+                          if (status == "success") {
                             setState(() {
                               currentIndex = 2;
                             });
                           } else {
-                            EasyLoading.showError(
-                                'Error Submitting Application');
+                            profileController.error.value = status;
+                            profileController.isError.value = true;
                           }
-                          EasyLoading.dismiss();
                         }
                       }),
                   const SizedBox(
