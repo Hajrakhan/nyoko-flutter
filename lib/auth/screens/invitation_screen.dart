@@ -18,7 +18,6 @@ class SignupInvitationScreen extends GetView<SignupInviteController> {
         appBar: AppBar(),
         body: GestureDetector(
           onTap: (() => FocusScope.of(context).unfocus()),
-          onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
           child: Container(
             padding: const EdgeInsets.all(20),
             child: Obx(

@@ -16,11 +16,11 @@ class ForgotPasswordScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       body: GestureDetector(
           onTap: () {
             FocusScope.of(context).unfocus();
           },
-          onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
           child: SingleChildScrollView(
             child: Container(
               height: MediaQuery.of(context).size.height,
@@ -74,7 +74,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                         height: 40,
                       ),
                       inputField(
-                        maxLines: 1,
+                          maxLines: 1,
                           title: TextFieldHint.emailFeildHint,
                           controller: controller.emailController.value,
                           obscureText: false,

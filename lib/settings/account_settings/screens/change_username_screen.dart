@@ -25,6 +25,7 @@ class ChangeUsernameScreen extends StatelessWidget {
     ProfileController profileController = Get.put(ProfileController());
     profileController.getProfile();
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(leading: backButton(context)),
       body: Padding(
         padding: const EdgeInsets.only(
@@ -32,7 +33,7 @@ class ChangeUsernameScreen extends StatelessWidget {
             right: AlignmentConstants.horizontalPadding),
         child: GestureDetector(
           onTap: (() => FocusScope.of(context).unfocus()),
-          onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
+          onVerticalDragEnd: (o) => FocusScope.of(context).unfocus(),
           child: SingleChildScrollView(
             child: Obx(
               () => Column(

@@ -24,7 +24,6 @@ class FeedBackScreen extends StatelessWidget {
     SettingController settingController = Get.find();
     return GestureDetector(
       onTap: (() => FocusScope.of(context).unfocus()),
-      onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
       child: Scaffold(
         appBar: AppBar(leading: backButton(context)),
         body: SingleChildScrollView(

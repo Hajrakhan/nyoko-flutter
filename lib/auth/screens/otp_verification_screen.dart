@@ -22,7 +22,6 @@ class OtpVerificationScreen extends StatelessWidget {
       ),
       body: GestureDetector(
         onTap: (() => FocusScope.of(context).unfocus()),
-        onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
         child: Obx(() => Column(
               children: [
                 const SizedBox(

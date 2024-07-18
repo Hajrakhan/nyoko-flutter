@@ -26,7 +26,6 @@ class EditProfile extends StatelessWidget {
     ProfileController profileController = Get.find();
     return GestureDetector(
         onTap: (() => FocusScope.of(context).unfocus()),
-        onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           child: Obx(() => Column(

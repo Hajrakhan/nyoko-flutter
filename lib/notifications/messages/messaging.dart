@@ -131,9 +131,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
               onTap: () {
                 FocusScope.of(context).unfocus();
               },
-              onHorizontalDragDown: (e) {
-                FocusScope.of(context).unfocus();
-              },
+            
               child: Container(
                 height: MediaQuery.of(context).size.height,
                 width: MediaQuery.of(context).size.width,
@@ -208,8 +206,6 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                 itemCount: chatController.messages.length,
                                 reverse: true,
                                 itemBuilder: (context, index) {
-                                  // return Text(
-                                  //     chatController.messages[index].type!);
                                   return chatController.messages[index].type ==
                                           "text"
                                       ? MessageTile(
@@ -273,28 +269,12 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                 minLines: 1,
                                 maxLength: 1000,
                                 focusNode: _focusNode,
-                                //send on enter
-                                // onFieldSubmitted: (value) {
-                                //   //dont close keyboard
-                                //   Message message = Message(
-                                //     message: _messageController.text,
-                                //     seen: false,
-                                //     chatId: widget.chatId,
-                                //     seenByUser: false,
-                                //   );
-                                //   _messageController.clear();
-                                //   _focusNode.requestFocus();
-                                //   Provider.of<ChatProvider>(context, listen: false)
-                                //       .sendMessage(message);
-                                // },
                                 style: const TextStyle(color: Colors.white),
                                 decoration: InputDecoration(
                                   hintText: 'Type a message',
                                   hintStyle: AppStyles.smallBodySemiBold(
                                       ColorConsts.kBodyTextColor),
-                                  //border radius
                                   border: InputBorder.none,
-                                  //counter text
                                   counterText: '',
                                 ),
                                 validator: Validators.messageValidation),
@@ -302,16 +282,18 @@ class _MessagingScreenState extends State<MessagingScreen> {
                           IconButton(
                             icon: const Icon(Icons.send, color: Colors.white),
                             onPressed: () async {
-                              if (_messageController.text != "") {
-                                Message message = Message(
+                              if (_messageController.text.isNotEmpty) {
+                                final message = Message(
                                   message: _messageController.text,
                                   seen: false,
                                   chatId: widget.chatId,
                                   seenByUser: false,
                                 );
 
-                                _messageController.clear();
-                                _focusNode.requestFocus();
+                                setState(() {
+                                  _messageController.clear();
+                                });
+
                                 await chatController.sendMessage(message);
                               }
                             },

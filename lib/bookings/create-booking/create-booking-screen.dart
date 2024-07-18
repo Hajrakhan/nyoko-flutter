@@ -30,7 +30,6 @@ class CreateBookingScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: GestureDetector(
           onTap: (() => FocusScope.of(context).unfocus()),
-          onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

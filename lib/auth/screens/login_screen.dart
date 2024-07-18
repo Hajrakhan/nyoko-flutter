@@ -24,7 +24,6 @@ class LoginScreen extends StatelessWidget {
       extendBody: true,
       body: GestureDetector(
         onTap: (() => FocusScope.of(context).unfocus()),
-        onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
         child: Center(
           child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 20),

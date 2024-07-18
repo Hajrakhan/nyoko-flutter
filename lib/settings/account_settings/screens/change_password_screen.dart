@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -14,11 +12,13 @@ import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class ChangePassword extends StatelessWidget {
+  final formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     AccountController accountController = Get.put(AccountController());
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(leading: backButton(context)),
       body: Padding(
         padding: const EdgeInsets.only(
@@ -26,42 +26,41 @@ class ChangePassword extends StatelessWidget {
             right: AlignmentConstants.horizontalPadding),
         child: GestureDetector(
           onTap: (() => FocusScope.of(context).unfocus()),
-          onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
           child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 20),
-                ReusedWidgets.headingWidget(AppString.changePasswordHeading),
-                Obx(
-                  () => Column(
-                    children: [
-                      const SizedBox(
-                        height: 40,
-                      ),
-                      accountController.error.value != ""
-                          ? Container(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: InfoWidget(
-                                content: accountController.error.value!,
-                                type: accountController.isError.value == true
-                                    ? AppString.error
-                                    : AppString.success,
-                              ),
-                            )
-                          : const SizedBox.shrink(),
-                      inputField(
-                          title: TextFieldHint.currentPassword,
-                          controller: accountController.passwordController,
-                          obscureText: accountController.showPassword.value
-                              ? false
-                              : true,
-                          trailingIcon: GestureDetector(
-                            onTap: accountController.onIconClick,
-                            child: Padding(
-                              padding: const EdgeInsets.only(right: 5, top: 5),
-                              child: Icon(
+            child: Form(
+              key: formKey,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 20),
+                  ReusedWidgets.headingWidget(AppString.changePasswordHeading),
+                  Obx(
+                    () => Column(
+                      children: [
+                        const SizedBox(
+                          height: 40,
+                        ),
+                        accountController.error.value != ""
+                            ? Container(
+                                padding: const EdgeInsets.only(bottom: 10),
+                                child: InfoWidget(
+                                  content: accountController.error.value!,
+                                  type: accountController.isError.value == true
+                                      ? AppString.error
+                                      : AppString.success,
+                                ),
+                              )
+                            : const SizedBox.shrink(),
+                        inputField(
+                            title: TextFieldHint.currentPassword,
+                            controller: accountController.passwordController,
+                            obscureText: accountController.showPassword.value
+                                ? false
+                                : true,
+                            trailingIcon: IconButton(
+                              onPressed: accountController.onIconClick,
+                              icon: Icon(
                                 accountController.showPassword.value
                                     ? Icons.visibility
                                     : Icons.visibility_off,
@@ -69,24 +68,20 @@ class ChangePassword extends StatelessWidget {
                                 size: 20,
                               ),
                             ),
-                          ),
-                          inputType: TextInputType.visiblePassword,
-                          validator: Validators.passwordValidation),
-                      const SizedBox(height: 20),
-                      inputField(
-                          title: TextFieldHint.newPassword,
-                          controller: accountController.newPasswordController,
-                          obscureText: accountController.showPassword1.value
-                              ? false
-                              : true,
-                          maxLines: 1,
-                          trailingIcon: GestureDetector(
-                            onTap: accountController.onIconClickNewPassword,
-                            child: Padding(
-                              padding: const EdgeInsets.only(
-                                right: 5,
-                              ),
-                              child: Icon(
+                            inputType: TextInputType.visiblePassword,
+                            validator: Validators.passwordValidation),
+                        const SizedBox(height: 20),
+                        inputField(
+                            title: TextFieldHint.newPassword,
+                            controller: accountController.newPasswordController,
+                            obscureText: accountController.showPassword1.value
+                                ? false
+                                : true,
+                            maxLines: 1,
+                            trailingIcon: IconButton(
+                              onPressed:
+                                  accountController.onIconClickNewPassword,
+                              icon: Icon(
                                 accountController.showPassword1.value
                                     ? Icons.visibility
                                     : Icons.visibility_off,
@@ -94,24 +89,20 @@ class ChangePassword extends StatelessWidget {
                                 size: 20,
                               ),
                             ),
-                          ),
-                          inputType: TextInputType.visiblePassword,
-                          validator: Validators.passwordValidation),
-                      const SizedBox(height: 20),
-                      inputField(
-                          title: TextFieldHint.repeatPassword,
-                          controller:
-                              accountController.confirmPasswordController,
-                          obscureText: accountController.showPassword2.value
-                              ? false
-                              : true,
-                          trailingIcon: GestureDetector(
-                            onTap: accountController.onIconClickRepeatPassword,
-                            child: Padding(
-                              padding: const EdgeInsets.only(
-                                right: 5,
-                              ),
-                              child: Icon(
+                            inputType: TextInputType.visiblePassword,
+                            validator: Validators.passwordValidation),
+                        const SizedBox(height: 20),
+                        inputField(
+                            title: TextFieldHint.repeatPassword,
+                            controller:
+                                accountController.confirmPasswordController,
+                            obscureText: accountController.showPassword2.value
+                                ? false
+                                : true,
+                            trailingIcon: IconButton(
+                              onPressed:
+                                  accountController.onIconClickRepeatPassword,
+                              icon: Icon(
                                 accountController.showPassword2.value
                                     ? Icons.visibility
                                     : Icons.visibility_off,
@@ -119,27 +110,27 @@ class ChangePassword extends StatelessWidget {
                                 size: 20,
                               ),
                             ),
-                          ),
-                          inputType: TextInputType.visiblePassword,
-                          validator: Validators.passwordValidation),
-                      const SizedBox(height: 30),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          SettingButtons.cancelBtnCommon(
-                              text: 'Cancel',
-                              onPressed: () =>
-                                  accountController.onCancel(context)),
-                          SettingButtons.submitBtnCommon(
-                              text: 'Submit',
-                              onPressed: () =>
-                                  accountController.onChangePassword(context))
-                        ],
-                      )
-                    ],
-                  ),
-                )
-              ],
+                            inputType: TextInputType.visiblePassword,
+                            validator: Validators.passwordValidation),
+                        const SizedBox(height: 30),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            SettingButtons.cancelBtnCommon(
+                                text: 'Cancel',
+                                onPressed: () =>
+                                    accountController.onCancel(context)),
+                            SettingButtons.submitBtnCommon(
+                                text: 'Submit',
+                                onPressed: () =>
+                                    accountController.onChangePassword(context))
+                          ],
+                        )
+                      ],
+                    ),
+                  )
+                ],
+              ),
             ),
           ),
         ),

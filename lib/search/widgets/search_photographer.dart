@@ -16,6 +16,7 @@ Widget searchPhotographer(context) {
 
   return TypeAheadField(
       suggestionsCallback: (pattern) async {
+        print(pattern);
         return await exploreController.getPhotographerByUsername(pattern);
       },
       key: const Key('Search'),

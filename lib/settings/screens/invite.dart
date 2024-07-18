@@ -24,7 +24,6 @@ class InviteScreen extends StatelessWidget {
       ),
       body: GestureDetector(
         onTap: (() => FocusScope.of(context).unfocus()),
-        onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.only(

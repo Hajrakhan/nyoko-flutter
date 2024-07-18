@@ -150,6 +150,7 @@ class ViewPackage extends StatelessWidget {
 
                                   packagesController
                                       .initializeEditPackage(index);
+
                                   PersistentNavBarNavigator.pushNewScreen(
                                       context,
                                       screen: EditPkgWidget(index: index));

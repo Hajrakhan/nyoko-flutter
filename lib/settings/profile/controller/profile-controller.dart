@@ -176,8 +176,7 @@ class ProfileController extends GetxController {
                 {isError.value = true, error.value = "Try again Later"}
             });
       } else {
-        isError.value = true;
-        error.value = "Please fill all the required fields";
+        showSnackBar("Please fill all the required fields", false, context);
       }
     }
   }

@@ -10,7 +10,6 @@ import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class HomeController extends GetxController {
-  Rx<TextEditingController> searchController = TextEditingController().obs;
   Rx<int> pageSize = 8.obs;
   Rx<PagingController<int, SearchedUserModel>> pagingController =
       Rx(PagingController(firstPageKey: 0));

@@ -31,7 +31,6 @@ class SignupScreen extends StatelessWidget {
           onTap: () {
             FocusScope.of(context).unfocus();
           },
-          onHorizontalDragDown: (o) => FocusScope.of(context).unfocus(),
           child: SingleChildScrollView(
             child: Obx(() => Form(
                   key: controller.formKey1,

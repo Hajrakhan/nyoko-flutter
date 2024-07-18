@@ -21,7 +21,8 @@ List statusGuidesUser = [
   },
   {
     'status': 'Discarded',
-    'description': 'This booking request has been revised.',
+    'description':
+        'This booking was revised and so this version has been discarded.',
   },
   {
     'status': 'Cancelled',
@@ -59,7 +60,8 @@ List statusGuidesPhotographer = [
   },
   {
     'status': 'Discarded',
-    'description': 'This booking request has been revised.',
+    'description':
+        'This booking was revised and so this version has been discarded.',
   },
   {
     'status': 'Withdrawn',
