@@ -25,15 +25,12 @@ class Notifications {
     }
   }
 
-  static Future<String?>? checkSockets() async {
+  static Future<String?> checkSockets() async {
     pongReceived = false;
-    channel.sink.add("ping");
-    // Wait for pong
-    // await Future.delayed(Duration(seconds: 30));
-    // if (!pongReceived) {
-    //   print("Pong not received, reconnecting...");
-    //   await reconnect();
-    // }
+
+    await channel.sink.add("ping").then((v) {
+      return v;
+    });
   }
 
   static Future<void> initiateSocket() async {

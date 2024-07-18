@@ -66,6 +66,8 @@ class BookingDetailController extends GetxController {
       ).then((value) {
         if (value == 201) {
           //show a snackbar
+          selectedBooking!.refresh();
+
           error.value = 'Review added Successfully';
           isError.value = false;
           reviewController.clear();
@@ -93,7 +95,7 @@ class BookingDetailController extends GetxController {
       BookingReviwsData.postReview(review).then((value) => {
             if (value == 201)
               {
-                updateBookingStatus(status: 'Completed'),
+                selectedBooking!.refresh(),
                 EasyLoading.dismiss(),
                 reviewController.clear()
               }

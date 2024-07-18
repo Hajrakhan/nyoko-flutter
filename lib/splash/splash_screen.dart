@@ -37,11 +37,6 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
-    // timer = Timer.periodic(const Duration(seconds: 30), (Timer t) {
-    //   print('hey');
-
-    // });
-
     super.initState();
   }
 
@@ -54,6 +49,14 @@ class _SplashScreenState extends State<SplashScreen> {
       notificationController.getNotifications();
       notificationController.chatControllerGetx.getChats();
       Notifications.initiateSocket();
+      timer = Timer.periodic(const Duration(seconds: 30), (Timer t) {
+        Notifications.checkSockets().then((value) {
+          if (value != "pong") {
+            Notifications.disconnect();
+            Notifications.initiateSocket();
+          }
+        });
+      });
 
       if (ProfileController().isVerifiedPhotographer) {
         dashboardController = Get.put(DashboardController());

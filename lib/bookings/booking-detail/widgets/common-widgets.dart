@@ -131,7 +131,9 @@ class CommonWidgets {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                        '${monthNameShort(bookingDetailController.selectedBooking!.value.startDate.month)} ${bookingDetailController.selectedBooking!.value.startDate.day}',
+                        bookingDetailController.selectedBooking == null
+                            ? ""
+                            : '${monthNameShort(bookingDetailController.selectedBooking!.value.startDate.month)} ${bookingDetailController.selectedBooking!.value.startDate.day}',
                         style: AppStyles.bodySemiBold(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   ],
@@ -155,15 +157,17 @@ class CommonWidgets {
                       color: ColorConsts.kBodyTextColor,
                     ),
                     const SizedBox(height: 10),
-                    Text(
-                        //time
-                        CommonFunctions.formatTime(
-                            bookingDetailController
-                                .selectedBooking!.value.startDate.hour,
-                            bookingDetailController
-                                .selectedBooking!.value.startDate.minute),
-                        style: AppStyles.bodySemiBold(
-                            color: ColorConsts.kHeadingsAndLogosColor)),
+                    bookingDetailController.selectedBooking == null
+                        ? SizedBox()
+                        : Text(
+                            //time
+                            CommonFunctions.formatTime(
+                                bookingDetailController
+                                    .selectedBooking!.value.startDate.hour,
+                                bookingDetailController
+                                    .selectedBooking!.value.startDate.minute),
+                            style: AppStyles.bodySemiBold(
+                                color: ColorConsts.kHeadingsAndLogosColor)),
                   ],
                 ),
               ),
@@ -186,7 +190,9 @@ class CommonWidgets {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                        '${(bookingDetailController.selectedBooking!.value!.startDate.difference(bookingDetailController.selectedBooking!.value!.endDate).inHours * -1)} ${bookingDetailController.selectedBooking!.value!.startDate.difference(bookingDetailController.selectedBooking!.value!.endDate).inHours * -1 == 1 ? 'hour' : 'hours'}',
+                        bookingDetailController.selectedBooking == null
+                            ? ""
+                            : '${(bookingDetailController.selectedBooking!.value!.startDate.difference(bookingDetailController.selectedBooking!.value!.endDate).inHours * -1)} ${bookingDetailController.selectedBooking!.value!.startDate.difference(bookingDetailController.selectedBooking!.value!.endDate).inHours * -1 == 1 ? 'hour' : 'hours'}',
                         style: AppStyles.bodySemiBold(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   ],
@@ -378,8 +384,7 @@ class CommonWidgets {
                   const SizedBox(width: 5),
                   Text(
                     bookingDetailController
-                        .selectedBooking!.value.bookingStatus!.name
-                        .toUpperCase(),
+                        .selectedBooking!.value.bookingStatus!.name,
                     style: TextStyle(
                       fontFamily: kFontFamily,
                       fontSize: 12,

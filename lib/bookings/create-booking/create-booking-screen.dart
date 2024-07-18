@@ -215,9 +215,9 @@ class CreateBookingScreen extends StatelessWidget {
                 child: TextFormField(
                     controller:
                         createBookingController.descriptionController.value,
-                    maxLines: 8,
-                    minLines: 5,
-                    maxLength: 30,
+                    maxLines: 10,
+                    minLines: 6,
+                    maxLength: 250,
                     keyboardType: TextInputType.text,
                     autofocus: false,
                     onFieldSubmitted: (value) {
@@ -242,7 +242,7 @@ class CreateBookingScreen extends StatelessWidget {
                       ),
                       alignLabelWithHint: true,
                       isDense: true,
-                      contentPadding: EdgeInsets.only(
+                      contentPadding: const EdgeInsets.only(
                           left: 20, top: 0, bottom: 10, right: 20),
                       filled: true,
                       counterStyle: const TextStyle(

@@ -1,6 +1,7 @@
 // ignore: must_be_immutable
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -21,8 +22,11 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/photovault/viewPhotos.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../../Utils/consts/alignment_consts.dart';
 import '../../../Utils/reused-widgets/infowidget.dart';
 
@@ -155,7 +159,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
         ],
       );
     } else {
-      return SizedBox();
+      return const SizedBox();
     }
   }
 
@@ -282,40 +286,83 @@ class ViewBookingDetailScreen extends StatelessWidget {
                 ),
               ),
             if (photovaultController.folderName!.downloadable == true)
-              Expanded(
-                child: GestureDetector(
-                  onTap: () => Platform.isIOS
-                      ? photovaultController.downloadImagesIOS(bookingid)
-                      : photovaultController.downloadImages(bookingid),
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                            AlignmentConstants.borderRadius),
-                        border: Border.all(
-                            color: const Color(0xff34C759), width: 0.9)),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(Icons.download,
-                            color: Color(0xff34C759), size: 15),
-                        const SizedBox(
-                          width: 10,
+              photovaultController.folderName!.totalFiles! <= 0
+                  ? Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.all(5),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(
+                                AlignmentConstants.borderRadius),
+                            border: Border.all(
+                                color: ColorConsts.kBodyTextColor, width: 0.9)),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                launchUrl(Uri.parse(photovaultController
+                                    .folderName!.downloadLink!));
+                              },
+                              child: Container(
+                                width: MediaQuery.of(context).size.width * 0.6,
+                                child: Text(
+                                    photovaultController
+                                        .folderName!.downloadLink!,
+                                    overflow: TextOverflow.ellipsis,
+                                    maxLines: 2,
+                                    style: const TextStyle(
+                                      fontFamily: kFontFamily,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                    )),
+                              ),
+                            ),
+                            IconButton(
+                                icon: const Icon(Icons.content_copy),
+                                iconSize: 15,
+                                color: ColorConsts.kBodyTextColor,
+                                onPressed: () {
+                                  Clipboard.setData(ClipboardData(
+                                      text: photovaultController
+                                          .folderName!.downloadLink!));
+                                  showSnackBar('Link copied to clipboard', true,
+                                      context);
+                                }),
+                          ],
                         ),
-                        Text(
-                            photovaultController.folderName!.totalFiles! > 0
-                                ? 'Download'
-                                : 'Download photos',
-                            style: const TextStyle(
-                              fontFamily: kFontFamily,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            )),
-                      ],
+                      ),
+                    )
+                  : Expanded(
+                      child: GestureDetector(
+                        onTap: () => Platform.isIOS
+                            ? photovaultController.downloadImagesIOS(bookingid)
+                            : photovaultController.downloadImages(bookingid),
+                        child: Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                  AlignmentConstants.borderRadius),
+                              border: Border.all(
+                                  color: const Color(0xff34C759), width: 0.9)),
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.download,
+                                  color: Color(0xff34C759), size: 15),
+                              SizedBox(
+                                width: 10,
+                              ),
+                              Text('Download photos',
+                                  style: TextStyle(
+                                    fontFamily: kFontFamily,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  )),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
           ],
         );
       }
@@ -379,7 +426,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
         ],
       );
     } else {
-      return SizedBox();
+      return const SizedBox();
     }
   }
 

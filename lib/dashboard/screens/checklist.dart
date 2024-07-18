@@ -248,8 +248,12 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     GestureDetector(
                       onTap: () async {
                         if (user.checklist!.bookingItem != true) {
+                          PackagesController packagesController =
+                              Get.put(PackagesController());
+                          packagesController.resetControllers();
                           await PersistentNavBarNavigator.pushNewScreen(context,
                               screen: CreatePkgWidget());
+
                           setState(() {});
                           Provider.of<ProfileP>(context, listen: false)
                               .getChecklist();
