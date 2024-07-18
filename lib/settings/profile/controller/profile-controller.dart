@@ -242,7 +242,8 @@ class ProfileController extends GetxController {
     }
   }
 
-  Future<String> becomePhotographer(String nationalId, String portfolio) async {
+  Future<String> becomePhotographer(
+      String nationalId, String? portfolio) async {
     print('nation id is $nationalId,  $portfolio');
     String status = await Profile.becomePhotographer(nationalId, portfolio);
     return status;

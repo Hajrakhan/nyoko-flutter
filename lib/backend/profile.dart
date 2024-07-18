@@ -122,10 +122,12 @@ class Profile {
           '/user/request/approval/',
           isauthenticated: true,
           body: {'nationalIdCard': nationalId, 'portfolio': portfolio});
-      if (response.statusCode == 200) {
-        return "sucess";
+      if (response.statusCode == 201) {
+        return "success";
       } else {
         String? m = await response.stream.bytesToString();
+        print(m);
+
         Map map = json.decode(m);
         if (map.containsKey('error')) {
           return map["error"];

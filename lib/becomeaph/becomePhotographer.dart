@@ -234,10 +234,11 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     if (temp == true) {
                       FilePickerResult? result =
                           await FilePicker.platform.pickFiles();
-                      setState(() {
-                        portfolioattached = true;
-                      });
+
                       if (result != null) {
+                        setState(() {
+                          portfolioattached = true;
+                        });
                         portfolio = File(result.files.single.path!);
                       } else {
                         // User canceled the picker
@@ -258,7 +259,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                           String status = "";
                           if (portfolio == null) {
                             status = await profileController.becomePhotographer(
-                                nationalId, "");
+                                nationalId, null);
                           } else {
                             status = await profileController.becomePhotographer(
                               nationalId,
