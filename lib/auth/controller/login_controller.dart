@@ -59,9 +59,6 @@ class LoginController extends GetxController {
 
         if (status == 200) {
           analytics.logLogin(loginMethod: "email");
-          PhotoshootController photoshootController =
-              Get.put(PhotoshootController());
-
           BottombarController bottombarController =
               Get.put(BottombarController());
 

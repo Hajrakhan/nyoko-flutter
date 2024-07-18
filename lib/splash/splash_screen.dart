@@ -43,10 +43,9 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<int> _checkLoginStatus() async {
     bool? isloggedIn = await controller.tryAutoLogin();
     if (isloggedIn == true) {
-      Get.put(PhotoshootController());
-
       bottombarController = Get.put(BottombarController());
       notificationController.getNotifications();
+      photoshootController.getBookingsBe();
       notificationController.chatControllerGetx.getChats();
       Notifications.initiateSocket();
       timer = Timer.periodic(const Duration(seconds: 30), (Timer t) {

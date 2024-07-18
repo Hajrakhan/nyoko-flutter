@@ -384,7 +384,8 @@ class CommonWidgets {
                   const SizedBox(width: 5),
                   Text(
                     bookingDetailController
-                        .selectedBooking!.value.bookingStatus!.name,
+                        .selectedBooking!.value.bookingStatus!.name
+                        .toUpperCase(),
                     style: TextStyle(
                       fontFamily: kFontFamily,
                       fontSize: 12,
@@ -401,9 +402,7 @@ class CommonWidgets {
           Text(
             ProfileController().isVerifiedPhotographer
                 ? '${statusGuidesPhotographer.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
-                    .capitalize!
-                : '${statusGuidesUser.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
-                    .capitalize!,
+                : '${statusGuidesUser.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}',
             style: TextStyle(
               fontFamily: kFontFamily,
               color: ColorConsts.kHeadingsAndLogosColor,
