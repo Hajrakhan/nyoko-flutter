@@ -1,20 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
+import 'package:nyoko/settings/widgets/field-shimmer-loader.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:shimmer/shimmer.dart';
 
 class FeedBackScreen extends StatelessWidget {
   FeedBackScreen({super.key});
   Widget build(BuildContext context) {
+    ProfileController profileController = Get.put(ProfileController());
+    profileController.getProfile();
     SettingController settingController = Get.find();
     return GestureDetector(
       onTap: (() => FocusScope.of(context).unfocus()),
@@ -32,7 +38,7 @@ class FeedBackScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ReusedWidgets.headingWidget('Share Feedback'),
-                const SizedBox(height: 30),
+                const SizedBox(height: 20),
                 Obx(
                   () => Form(
                     key: settingController.formKey,
@@ -49,21 +55,32 @@ class FeedBackScreen extends StatelessWidget {
                                 ),
                               )
                             : const SizedBox.shrink(),
-                        inputField(
-                            title: TextFieldHint.firstName,
-                            controller: settingController.fnameController,
-                            obscureText: false,
-                            trailingIcon: null,
-                            inputType: TextInputType.name,
-                            validator: Validators.validateFirstName),
                         const SizedBox(height: 20),
-                        inputField(
-                            title: TextFieldHint.lastname,
-                            controller: settingController.lnameController,
-                            obscureText: false,
-                            trailingIcon: null,
-                            inputType: TextInputType.name,
-                            validator: Validators.validateLastName),
+                        profileController.isLoading.value == false
+                            ? inputField(
+                                title: "Full Name",
+                                readOnly: true,
+                                initialValue:
+                                    "${profileController.profile.value.firstName} ${profileController.profile.value.lastName}",
+                                controller: null,
+                                obscureText: false,
+                                trailingIcon: null,
+                                inputType: TextInputType.name,
+                                validator: Validators.validateFirstName)
+                            : textFieldLoading(),
+                        const SizedBox(height: 20),
+                        profileController.isLoading.value == false
+                            ? inputField(
+                                title: TextFieldHint.emailFeildHint,
+                                readOnly: true,
+                                initialValue:
+                                    profileController.profile.value.email,
+                                controller: null,
+                                obscureText: false,
+                                trailingIcon: null,
+                                inputType: TextInputType.name,
+                                validator: Validators.validateFirstName)
+                            : textFieldLoading(),
                         const SizedBox(height: 20),
                         inputField(
                             title: TextFieldHint.question,
@@ -98,8 +115,10 @@ class FeedBackScreen extends StatelessWidget {
                                     settingController.onCancel(context)),
                             SettingButtons.submitBtnCommon(
                                 text: AppString.accountSettingSubmitButton,
-                                onPressed: () =>
-                                    settingController.shareFeedback(context)),
+                                onPressed: () => settingController.shareFeedback(
+                                    context,
+                                    "${profileController.profile.value.firstName} ${profileController.profile.value.lastName}",
+                                    profileController.profile.value.email!)),
                           ],
                         ),
                         const SizedBox(height: 20),

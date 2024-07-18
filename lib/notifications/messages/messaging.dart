@@ -302,16 +302,18 @@ class _MessagingScreenState extends State<MessagingScreen> {
                           IconButton(
                             icon: const Icon(Icons.send, color: Colors.white),
                             onPressed: () async {
-                              Message message = Message(
-                                message: _messageController.text,
-                                seen: false,
-                                chatId: widget.chatId,
-                                seenByUser: false,
-                              );
+                              if (_messageController.text != "") {
+                                Message message = Message(
+                                  message: _messageController.text,
+                                  seen: false,
+                                  chatId: widget.chatId,
+                                  seenByUser: false,
+                                );
 
-                              _messageController.clear();
-                              _focusNode.requestFocus();
-                              await chatController.sendMessage(message);
+                                _messageController.clear();
+                                _focusNode.requestFocus();
+                                await chatController.sendMessage(message);
+                              }
                             },
                           ),
                         ],

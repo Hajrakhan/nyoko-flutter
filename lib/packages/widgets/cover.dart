@@ -43,7 +43,7 @@ Widget pkgCoverButton(BuildContext context, Function() onTap) {
             height: 7,
           ),
           Text(
-            'This image will be displayed on your profile',
+            'This image will be displayed on your profile.',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: ColorConsts.kBodyTextColor,

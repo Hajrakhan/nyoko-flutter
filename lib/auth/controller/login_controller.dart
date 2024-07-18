@@ -9,6 +9,8 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/notifications/notification_controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
 
@@ -16,7 +18,6 @@ class LoginController extends GetxController {
   Rx<TextEditingController> emailController = TextEditingController().obs;
   Rx<TextEditingController> passwordController = TextEditingController().obs;
   Rx<bool> showPass = false.obs;
-  BottombarController bottombarController = Get.put(BottombarController());
   Rx<String> error = ''.obs;
   final formKey = GlobalKey<FormState>();
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
@@ -54,9 +55,16 @@ class LoginController extends GetxController {
         );
         int status = await Auth.login(loginModel.email, loginModel.password);
         await Auth.me();
+        EasyLoading.dismiss();
 
         if (status == 200) {
           analytics.logLogin(loginMethod: "email");
+          PhotoshootController photoshootController =
+              Get.put(PhotoshootController());
+
+          BottombarController bottombarController =
+              Get.put(BottombarController());
+
           bottombarController.onreset();
           EasyLoading.dismiss();
           GoRouter.of(context).pushReplacement('/');

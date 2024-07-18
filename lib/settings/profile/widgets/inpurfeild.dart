@@ -15,7 +15,7 @@ Widget inputField(
     bool? readOnly = false,
     BuildContext? context,
     bool showCounter = false,
-    required TextEditingController controller,
+    TextEditingController? controller,
     required TextInputType inputType,
     required bool obscureText,
     required Function(String) validator,
@@ -40,11 +40,12 @@ Widget inputField(
     enableSuggestions: false,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
-    style: const TextStyle(
+    style: TextStyle(
       fontSize: 15,
       fontWeight: FontWeight.w600,
       fontFamily: kFontFamily,
-      color: ColorConsts.kHeadingsAndLogosColor,
+      color:
+          readOnly == true ? Colors.grey : ColorConsts.kHeadingsAndLogosColor,
     ),
     readOnly: readOnly!,
     decoration: InputDecoration(
@@ -105,7 +106,7 @@ Widget inputField(
           ),
         ),
         errorText: errorText,
-        errorStyle: TextStyle(
+        errorStyle: const TextStyle(
           fontSize: 11,
           height: 0.7,
           fontFamily: kFontFamily,

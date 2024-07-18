@@ -163,7 +163,7 @@ class _MyAppState extends State<MyApp> {
           path: AppRoutes.splash,
           pageBuilder: (context, GoRouterState state) => MaterialPage<void>(
             key: state.pageKey,
-            child: const SplashScreen(),
+            child: SplashScreen(),
           ),
           routes: [
             GoRoute(

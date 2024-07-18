@@ -14,7 +14,9 @@ import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/settings/widgets/field-shimmer-loader.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ChangeUsernameScreen extends StatelessWidget {
   @override
@@ -51,21 +53,18 @@ class ChangeUsernameScreen extends StatelessWidget {
                           ),
                         )
                       : const SizedBox.shrink(),
+                  const SizedBox(height: 20),
                   profileController.isLoading.value == false
-                      ? Text(
-                          'Current Username: ${profileController.profile.value.username}',
-                          style: const TextStyle(
-                            color: ColorConsts.kBodyTextColor,
-                            fontSize: 16,
-                          ),
-                        )
-                      : const Text(
-                          'Current Username: ',
-                          style: TextStyle(
-                            color: ColorConsts.kBodyTextColor,
-                            fontSize: 16,
-                          ),
-                        ),
+                      ? inputField(
+                          title: "Current Username",
+                          initialValue:
+                              profileController.profile.value.username,
+                          controller: null,
+                          obscureText: false,
+                          inputType: TextInputType.text,
+                          readOnly: true,
+                          validator: Validators.passwordValidation)
+                      : textFieldLoading(),
                   const SizedBox(height: 20),
                   inputField(
                       title: TextFieldHint.currentPassword,

@@ -24,5 +24,5 @@ class TextFieldHint {
   static String question = 'What is your feedback about?';
   static String helpQuestion = 'What is your question about?';
   static String aditionalinformation =
-      'Provide any additional information here';
+      'Provide any additional information here.';
 }

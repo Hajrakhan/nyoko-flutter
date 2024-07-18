@@ -30,7 +30,7 @@ class ChangeCurrency extends StatelessWidget {
             children: [
               const SizedBox(height: 30),
               const Text(
-                'Add new currency',
+                'Change Currency',
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
               ),
               Obx(() => Column(

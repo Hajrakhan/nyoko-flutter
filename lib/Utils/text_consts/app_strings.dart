@@ -56,9 +56,9 @@ class AppString {
   static String notificationTab3 = "New";
 
   //ACCOUNT SETTINGS
-  static String changeEmailHeading = 'Add new email address';
-  static String changePasswordHeading = 'Add new password';
-  static String changeUsernameHeading = 'Add new username';
+  static String changeEmailHeading = 'Change Email Address';
+  static String changePasswordHeading = 'Change Password';
+  static String changeUsernameHeading = 'Change Username';
   static String blockedAccountHeading = 'Blocked Accounts';
   static String noAccountsFound = 'No Account Found';
   static String noBlockAccounts = "you don't have any blocked accounts";

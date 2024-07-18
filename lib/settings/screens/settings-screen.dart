@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -230,8 +231,11 @@ class SettingScreen extends StatelessWidget {
                             icon: const Icon(Icons.logout_outlined,
                                 color: ColorConsts.kBodyTextColor),
                             onTap: () {
+                              print("signing out");
+
                               AuthController().logout().then(
                                     (value) => {
+                                      Notifications.disconnect(),
                                       Navigator.of(context)
                                           .popUntil((route) => route.isFirst),
                                       Get.delete<LoginController>(),

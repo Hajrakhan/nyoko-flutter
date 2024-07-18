@@ -27,8 +27,7 @@ class BottombarController extends GetxController {
   DashboardController dashboardController = Get.put(DashboardController());
   FirebaseAnalytics instance = FirebaseAnalytics.instance;
   PhotoshootController photoshootController = Get.find();
-  NotificationController notificationController =
-      Get.put(NotificationController());
+  NotificationController notificationController = Get.find();
   ChatControllerGetx chatController = Get.find();
 
   onUpdated(int index) {
@@ -45,10 +44,8 @@ class BottombarController extends GetxController {
 
       chatController.pagingController.value.refresh();
     } else if ((!ProfileController().isVerifiedPhotographer) && index == 0) {
-      HomeController homeController = Get.find();
-      if (homeController.pagingController.value.itemList!.isEmpty) {
-        homeController.pagingController.value.refresh();
-      }
+      HomeController homeController = Get.put(HomeController());
+      homeController.pagingController.refresh();
     } else if (index == 3) {
       notificationController.getNotifications();
       notificationController.notificationsList.refresh();

@@ -1,13 +1,69 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/notification.dart';
+import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:web_socket_channel/io.dart';
+import 'package:web_socket_channel/status.dart' as status;
 
 class Notifications {
-  final Future<IOWebSocketChannel> _channel =
-      WebSocketWrapper.connect('/ws/notifications/');
+  static var channel;
+  static var sub;
+
+  static Future<IOWebSocketChannel> getNewNotifications() async {
+    try {
+      channel = WebSocketWrapper.connect('/ws/notifications/');
+      return channel;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<String>? checkSockets() {
+    channel.sink.add("ping").then((v) {
+      print(v);
+      return v;
+    });
+  }
+
+  static Future<void> initiateSocket() async {
+    if (channel != null && sub != null) {
+      print("Socket is already connected");
+      return;
+    }
+    NotificationController notficationController = Get.find();
+    channel = await getNewNotifications();
+    print("connected123");
+
+    sub = channel.stream.listen((event) {
+      print("event is : : $event");
+      final data = json.decode(event);
+      final notification = NotificationModel.fromMap(data['new_notifications']);
+      notficationController.notificationRecieved(notification);
+
+      //show notification
+    });
+  }
+
+  static Future<void> disconnect() async {
+    try {
+      if (sub != null) {
+        await sub!.cancel();
+        sub = null;
+      }
+      if (channel != null) {
+        await channel!.sink.close(status.goingAway);
+        channel = null;
+      }
+      await channel!.sink.close(status.goingAway);
+      await sub!.cancel();
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   //get all notifications
   Future<List<NotificationModel>> getNotifications() async {
     try {
@@ -77,20 +133,4 @@ class Notifications {
   }
 
   //get new notifications websocket
-  Future<IOWebSocketChannel> getNewNotifications() async {
-    try {
-      return _channel;
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
-  //disconnect websocket
-  Future<void> disconnect() async {
-    try {
-      await _channel.then((value) => value.sink.close());
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
 }

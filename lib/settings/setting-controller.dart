@@ -3,11 +3,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/auth/message.dart';
-import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/common.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/models/contactus.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -32,8 +30,6 @@ class SettingController extends GetxController {
 
   //contact us
   final TextEditingController emailController = TextEditingController();
-  final TextEditingController fnameController = TextEditingController();
-  final TextEditingController lnameController = TextEditingController();
   final TextEditingController questionController = TextEditingController();
   final TextEditingController detailsController = TextEditingController();
 
@@ -44,9 +40,7 @@ class SettingController extends GetxController {
   RxBool isError = false.obs;
 
   clearFeilds() {
-    fnameController.text = "";
     emailController.text = "";
-    lnameController.text = "";
     questionController.text = "";
     detailsController.text = "";
     isError.value = false;
@@ -54,59 +48,18 @@ class SettingController extends GetxController {
     areYouPhotographer = false.obs;
   }
 
-  contactUs(context) {
-    if (emailController.text.isEmpty ||
-        fnameController.text.isEmpty ||
-        lnameController.text.isEmpty ||
-        questionController.text.isEmpty ||
-        detailsController.text.isEmpty) {
-      isError.value = true;
-      error.value = 'Please fill out all required fields';
-      return;
-    } else if (formKey.currentState!.validate()) {
-      EasyLoading.show(status: 'Submitting...');
-      ContactUsModel contactUsModel = ContactUsModel(
-        name: '${fnameController.text} ${lnameController.text}',
-        email: emailController.text,
-        subject: questionController.text,
-        message: detailsController.text,
-      );
-
-      CommonFunctinalities.contactUs(contactUsModel).then((value) => {
-            EasyLoading.dismiss(),
-            PersistentNavBarNavigator.pushNewScreen(context,
-                screen: SuccessMessageScreen(
-                    args: ScreenArguments(
-                        message2: null,
-                        title: 'Thank you',
-                        message:
-                            'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
-                        button: 'Back',
-                        onPressed: () {
-                          Navigator.of(context).pop();
-
-                          Navigator.of(context).pop();
-                        })))
-          });
-    }
-  }
-
-  shareFeedback(context) {
-    if (fnameController.text.isEmpty ||
-        lnameController.text.isEmpty ||
-        questionController.text.isEmpty ||
-        detailsController.text.isEmpty) {
+  shareFeedback(context, String fullname, String email) {
+    if (questionController.text.isEmpty || detailsController.text.isEmpty) {
       isError.value = true;
       error.value = 'Please fill out all required fields';
     } else {
-      EasyLoading.show(status: 'Submitting...');
-
       if (formKey.currentState!.validate()) {
+        EasyLoading.show(status: 'Submitting...');
         FeedbackModel feedbackModel = FeedbackModel(
-          name: '${fnameController.text} ${lnameController.text}',
+          name: fullname,
           subject: questionController.text,
           message: detailsController.text,
-          email: 'test@gmail.com',
+          email: email,
         );
         CommonFunctinalities.sendFeedback(feedbackModel).then((value) => {
               if (value == 201)
@@ -204,7 +157,7 @@ class SettingController extends GetxController {
         print(e);
       }
       PersistentNavBarNavigator.pushNewScreen(context,
-          withNavBar: false, screen: const SplashScreen());
+          withNavBar: false, screen: SplashScreen());
     });
   }
 }

@@ -36,8 +36,6 @@ class AccountController extends GetxController {
 
   //Change username
   final TextEditingController usernameController = TextEditingController();
-  final TextEditingController repeatUsernameController =
-      TextEditingController();
 
   //blocked user
   RxBool isLoading = false.obs;

@@ -1,9 +1,9 @@
 import 'dart:convert';
-
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/Utils/text_consts/notification_types.dart';
 import 'package:nyoko/backend/announcements.dart';
 import 'package:nyoko/backend/chat.dart';
@@ -12,7 +12,6 @@ import 'package:nyoko/models/announcement.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class NotificationController extends GetxController {
@@ -26,20 +25,26 @@ class NotificationController extends GetxController {
   //Announcements controller
   RxList<AnnouncementModel> announcements = <AnnouncementModel>[].obs;
   RxBool announcementsLoading = false.obs;
-  var channel;
   RxBool hasUnseenMessages = false.obs;
   ChatControllerGetx chatControllerGetx = Get.find();
+  oninit() {}
+  @override
+  void onInit() {
+    fetchAllNotifications();
+
+    super.onInit();
+  }
 
   fetchAllNotifications() async {
     chatControllerGetx.getChats();
     getNotifications();
-    getNewNotifications();
     fetchAnnouncements(offset: 0, limit: 10);
   }
 
   //NOTIFICATIONS
   Future<void> getNotifications() async {
     notificationsList.value = await Notifications().getNotifications();
+    notificationsList.refresh();
   }
 
   List<NotificationModel> get notifications {
@@ -52,50 +57,6 @@ class NotificationController extends GetxController {
           .where((notification) => notification.forRole == 'user')
           .toList();
     }
-  }
-
-  Future<void> getNewNotifications() async {
-    await Notifications().getNewNotifications();
-    channel.stream.listen((event) {
-      final data = json.decode(event);
-      final notification = NotificationModel.fromMap(data['new_notifications']);
-
-      addNotification(notification);
-      sendPushNotification(notification);
-      //check for notification type and refresh data
-      if (notification.type == 'new_chat') {
-        //refresh chats
-
-        chatControllerGetx.getChats();
-      } else if (notification.type == 'booking_request_sent') {
-        //refresh bookings
-        photoshootController.getBookingsBe();
-      } else if (notification.type == 'new_booking_request') {
-        //refresh bookings
-        photoshootController.getBookingsBe();
-      } else if (notification.type == 'booking_accepted_by_photographer') {
-        //refresh bookings
-        photoshootController.getBookingsBe();
-      } else if (notification.type == 'booking_cancelled_by_photographer') {
-        //refresh offers
-        photoshootController.getBookingsBe();
-      } else if (notification.type == 'booking_completed') {
-        //refresh products
-        photoshootController.getBookingsBe();
-      } else if (notification.type == 'booking_expired') {
-        //refresh services
-        photoshootController.getBookingsBe();
-      } else if (notification.type == 'approval_request_approved') {
-        //refresh users
-        LocalStorage storage = LocalStorage('nyoko');
-        storage.deleteItem('data_verified');
-        storage.setItem('data_verified', true);
-      } else if (notification.type == 'approval_request_rejected') {
-        //refresh notifications
-        getNotifications();
-      }
-      //show notification
-    });
   }
 
   void addNotification(NotificationModel notification) {
@@ -219,6 +180,41 @@ class NotificationController extends GetxController {
               ? e.message!.seen == false &&
                   e.message?.userId!.id != e.chat?.userId!.id
               : false);
+    }
+  }
+
+  notificationRecieved(notification) {
+    addNotification(notification);
+    sendPushNotification(notification);
+    //check for notification type and refresh data
+    if (notification.type == 'new_chat') {
+      chatControllerGetx.getChats();
+    } else if (notification.type == 'booking_request_sent') {
+      //refresh bookings
+      photoshootController.getBookingsBe();
+    } else if (notification.type == 'new_booking_request') {
+      //refresh bookings
+      photoshootController.getBookingsBe();
+    } else if (notification.type == 'booking_accepted_by_photographer') {
+      //refresh bookings
+      photoshootController.getBookingsBe();
+    } else if (notification.type == 'booking_cancelled_by_photographer') {
+      //refresh offers
+      photoshootController.getBookingsBe();
+    } else if (notification.type == 'booking_completed') {
+      //refresh products
+      photoshootController.getBookingsBe();
+    } else if (notification.type == 'booking_expired') {
+      //refresh services
+      photoshootController.getBookingsBe();
+    } else if (notification.type == 'approval_request_approved') {
+      //refresh users
+      LocalStorage storage = LocalStorage('nyoko');
+      storage.deleteItem('data_verified');
+      storage.setItem('data_verified', true);
+    } else if (notification.type == 'approval_request_rejected') {
+      //refresh notifications
+      getNotifications();
     }
   }
 }

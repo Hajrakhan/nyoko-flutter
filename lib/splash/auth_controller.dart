@@ -22,7 +22,6 @@ class AuthController extends GetxController {
   }
 
   Future<void> logout() async {
-    Notifications().disconnect();
     await Auth.storage.clear();
   }
 

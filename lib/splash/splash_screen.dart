@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -13,7 +14,7 @@ import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({Key? key}) : super(key: key);
+  SplashScreen({Key? key}) : super(key: key);
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -21,11 +22,11 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   DateTime? currentBackPressTime;
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
+  late PhotoshootController photoshootController;
   ChatControllerGetx chatControllerGetx = Get.put(ChatControllerGetx());
 
   AuthController controller = Get.put(AuthController());
-  NotificationController notificationController =
+  late NotificationController notificationController =
       Get.put(NotificationController());
 
   late DashboardController dashboardController;
@@ -35,13 +36,10 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
-    timer = Timer.periodic(const Duration(seconds: 30), (Timer t) {
-      print('hey');
-      notificationController.unseenMessage();
-      notificationController.getNewNotifications();
-    });
+    // timer = Timer.periodic(const Duration(seconds: 30), (Timer t) {
+    //   print('hey');
 
-    _checkLoginStatus();
+    // });
 
     super.initState();
   }
@@ -49,23 +47,20 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<int> _checkLoginStatus() async {
     bool? isloggedIn = await controller.tryAutoLogin();
     if (isloggedIn == true) {
-      // Provider.of<ChatProvider>(context, listen: false).getChats();
+      Get.put(PhotoshootController());
+
       bottombarController = Get.put(BottombarController());
-      notificationController.fetchAllNotifications();
       notificationController.getNotifications();
-      photoshootController.getBookingsBe();
       notificationController.chatControllerGetx.getChats();
+      Notifications.initiateSocket();
 
       if (ProfileController().isVerifiedPhotographer) {
         dashboardController = Get.put(DashboardController());
         dashboardController.getDashboardData();
-        photoshootController = Get.put(PhotoshootController());
-      } else {
-        photoshootController = Get.put(PhotoshootController());
-        // homeController =
       }
       return 1;
     } else {
+      Notifications.disconnect();
       return 0;
     }
   }

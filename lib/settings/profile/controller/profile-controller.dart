@@ -173,10 +173,7 @@ class ProfileController extends GetxController {
                   getProfile()
                 }
               else if (value == 500)
-                {
-                  isError.value = true,
-                  error.value = "Age must be greater than 18"
-                }
+                {isError.value = true, error.value = "Try again Later"}
             });
       } else {
         isError.value = true;
