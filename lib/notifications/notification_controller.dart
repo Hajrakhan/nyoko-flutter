@@ -143,6 +143,8 @@ class NotificationController extends GetxController {
 
   bool haveNewNotifications() {
     if (ProfileController().isVerifiedPhotographer) {
+      print(notifications.any(
+          (element) => element.forRole == 'user' && element.read == false));
       return notifications
           .any((element) => element.forRole == 'user' && element.read == false);
     } else {
@@ -183,38 +185,45 @@ class NotificationController extends GetxController {
     }
   }
 
-  notificationRecieved(notification) {
+  notificationRecieved(NotificationModel notification) {
     addNotification(notification);
     sendPushNotification(notification);
-    //check for notification type and refresh data
-    if (notification.type == 'new_chat') {
-      chatControllerGetx.getChats();
-    } else if (notification.type == 'booking_request_sent') {
-      //refresh bookings
-      photoshootController.getBookingsBe();
-    } else if (notification.type == 'new_booking_request') {
-      //refresh bookings
-      photoshootController.getBookingsBe();
-    } else if (notification.type == 'booking_accepted_by_photographer') {
-      //refresh bookings
-      photoshootController.getBookingsBe();
-    } else if (notification.type == 'booking_cancelled_by_photographer') {
-      //refresh offers
-      photoshootController.getBookingsBe();
-    } else if (notification.type == 'booking_completed') {
-      //refresh products
-      photoshootController.getBookingsBe();
-    } else if (notification.type == 'booking_expired') {
-      //refresh services
-      photoshootController.getBookingsBe();
-    } else if (notification.type == 'approval_request_approved') {
-      //refresh users
-      LocalStorage storage = LocalStorage('nyoko');
-      storage.deleteItem('data_verified');
-      storage.setItem('data_verified', true);
-    } else if (notification.type == 'approval_request_rejected') {
-      //refresh notifications
-      getNotifications();
+
+    print((notification.forRole == "photographer" &&
+            ProfileController().isVerifiedPhotographer) ||
+        (notification.forRole == "user" &&
+            !ProfileController().isVerifiedPhotographer));
+    if ((notification.forRole == "photographer" &&
+            ProfileController().isVerifiedPhotographer) ||
+        (notification.forRole == "user" &&
+            !ProfileController().isVerifiedPhotographer)) {
+      //check for notification type and refresh data
+      if (notification.type == 'new_chat') {
+        chatControllerGetx.getChats();
+      } else if (notification.type == 'booking_request_sent') {
+        photoshootController.getBookingsBe();
+      } else if (notification.type == 'new_booking_request') {
+        photoshootController.getBookingsBe();
+      } else if (notification.type == 'booking_accepted_by_photographer') {
+        photoshootController.getBookingsBe();
+      } else if (notification.type == 'booking_cancelled_by_photographer') {
+        //refresh offers
+        photoshootController.getBookingsBe();
+      } else if (notification.type == 'booking_completed') {
+        //refresh products
+        photoshootController.getBookingsBe();
+      } else if (notification.type == 'booking_expired') {
+        //refresh services
+        photoshootController.getBookingsBe();
+      } else if (notification.type == 'approval_request_approved') {
+        //refresh users
+        LocalStorage storage = LocalStorage('nyoko');
+        storage.deleteItem('data_verified');
+        storage.setItem('data_verified', true);
+      } else if (notification.type == 'approval_request_rejected') {
+        //refresh notifications
+        getNotifications();
+      }
     }
   }
 }

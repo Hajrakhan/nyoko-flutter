@@ -22,8 +22,6 @@ class PhotoshootController extends GetxController {
   ];
   @override
   void onInit() {
-    getBookingsBe();
-
     super.onInit();
   }
 

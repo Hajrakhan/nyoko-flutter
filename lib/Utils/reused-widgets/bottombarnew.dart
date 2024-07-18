@@ -30,6 +30,8 @@ class BottombarController extends GetxController {
   NotificationController notificationController = Get.find();
   ChatControllerGetx chatController = Get.find();
 
+  get notificationOnOtherSide => notificationController.haveNewNotifications();
+
   onUpdated(int index) {
     notificationController.unseenMessage();
     if (ProfileController().isVerifiedPhotographer && index == 0) {
@@ -150,8 +152,6 @@ class BottomBarNew extends StatelessWidget {
     //   bottombarController.onUpdated(selectedIndex!);
     // }
     bool isPhotographer = ProfileController().isVerifiedPhotographer;
-    bool notificationOnOtherSide =
-        NotificationController().haveNewNotifications();
 
     return Scaffold(
         restorationId: 'bottombarnew',
@@ -168,8 +168,9 @@ class BottomBarNew extends StatelessWidget {
                   ? _buildScreensPhotographer()
                   : _buildScreens(),
               items: isPhotographer
-                  ? _navBarsItemsPhotographer(notificationOnOtherSide)
-                  : _navBarsItems(notificationOnOtherSide),
+                  ? _navBarsItemsPhotographer(
+                      bottombarController.notificationOnOtherSide)
+                  : _navBarsItems(bottombarController.notificationOnOtherSide),
               confineInSafeArea: true,
               backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
               handleAndroidBackButtonPress: true,

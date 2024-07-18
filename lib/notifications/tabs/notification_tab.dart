@@ -13,7 +13,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 class NotificationTab extends StatelessWidget {
   NotificationTab({super.key});
   final RefreshController notificationRefreshController =
-      RefreshController(initialRefresh: true);
+      RefreshController(initialRefresh: false);
   final NotificationController notificationController = Get.find();
   @override
   Widget build(BuildContext context) {
