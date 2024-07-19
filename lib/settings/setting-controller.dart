@@ -6,6 +6,7 @@ import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/common.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -143,18 +144,25 @@ class SettingController extends GetxController {
   Future<void> switchToEditProfile(context) async {
     EasyLoading.show(status: 'Switching');
 
-    Profile.switchProfile().then((value) {
+    Profile.switchProfile().then((value) async {
       BottombarController bottombarController = Get.find();
-      Navigator.of(context).pop();
       bottombarController.isVerifiedPhotographer.value = true;
+
       // NotificationC
-      try {
-        // Get.delete<PhotoshootController>();
-        // Get.delete<ChatControllerGetx>();
-        // Get.delete<NotificationController>();
-      } catch (e) {
+      try {} catch (e) {
         print(e);
       }
+      ProfileController profileController = Get.put(ProfileController());
+      await profileController.getFullProfile();
+      Navigator.of(context).pop();
+
+      profileController.initializeController();
+      DashboardController dashboardController = Get.put(DashboardController());
+      dashboardController.getDashboardData();
+      PhotoshootController photoshootController =
+          Get.put(PhotoshootController());
+      photoshootController.getBookingsBe();
+
       PersistentNavBarNavigator.pushNewScreen(context,
           withNavBar: true,
           screen: ProfileScreen(

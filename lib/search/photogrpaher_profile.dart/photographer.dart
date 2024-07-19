@@ -365,9 +365,6 @@ class PhotographerProfile extends StatelessWidget {
               width: MediaQuery.of(context).size.width,
               child: TextButton(
                 onPressed: () {
-                  ProfileController profileController =
-                      Get.put(ProfileController());
-                  profileController.initializeController();
                   SettingController().switchToEditProfile(context);
                   // PersistentNavBarNavigator.pushNewScreen(context,
                   //     screen: ProfileScreen());
