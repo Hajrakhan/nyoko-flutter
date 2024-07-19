@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 import 'package:http/src/response.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/functions/api.dart';
@@ -28,20 +27,18 @@ class Profile {
   }
 
   //switch the profile
-  static Future<Response> switchProfile() async {
+  static Future<String> switchProfile() async {
     try {
       var response =
           await ApiWrapper.post('/user/switch/role/', isauthenticated: true);
-      print(response);
 
       if (storage.getItem('role') == 'photographer') {
         storage.setItem('role', 'user');
+        return "user";
       } else {
         storage.setItem('role', 'photographer');
+        return "photographer";
       }
-
-      print(storage.getItem('role'));
-      return response;
     } catch (e) {
       throw Exception(e);
     }

@@ -11,6 +11,7 @@ import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
@@ -139,15 +140,41 @@ class SettingController extends GetxController {
     }
   }
 
+  Future<void> switchToEditProfile(context) async {
+    EasyLoading.show(status: 'Switching');
+
+    Profile.switchProfile().then((value) {
+      BottombarController bottombarController = Get.find();
+      Navigator.of(context).pop();
+      bottombarController.isVerifiedPhotographer.value = true;
+      // NotificationC
+      try {
+        // Get.delete<PhotoshootController>();
+        // Get.delete<ChatControllerGetx>();
+        // Get.delete<NotificationController>();
+      } catch (e) {
+        print(e);
+      }
+      PersistentNavBarNavigator.pushNewScreen(context,
+          withNavBar: true,
+          screen: ProfileScreen(
+            currentIndex: 1,
+          ));
+    });
+  }
+
   Future<void> switchProfile(context) async {
     EasyLoading.show(status: 'Switching');
 
     Profile.switchProfile().then((value) {
       EasyLoading.dismiss();
-
       BottombarController bottombarController = Get.find();
       bottombarController.onUpdated(0);
-      EasyLoading.dismiss();
+      if (value == "user") {
+        bottombarController.isVerifiedPhotographer.value = false;
+      } else {
+        bottombarController.isVerifiedPhotographer.value = true;
+      }
       // NotificationC
       try {
         Get.delete<PhotoshootController>();

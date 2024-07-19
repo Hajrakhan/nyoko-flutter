@@ -14,7 +14,7 @@ import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 // ignore: must_be_immutable
 class ProfileScreen extends StatelessWidget {
   Function()? onPressed;
-  ProfileScreen({super.key, this.onPressed, this.currentIndex = 1});
+  ProfileScreen({super.key, this.onPressed, this.currentIndex = 0});
   int? currentIndex;
   ProfileController profileController = Get.put(ProfileController());
 
@@ -42,25 +42,33 @@ class ProfileScreen extends StatelessWidget {
               } else {
                 EasyLoading.dismiss();
                 return ContainedTabBarView(
+                  key: profileController.key,
                   tabs: [
                     SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.29,
+                      width: isVefiedPhotographer
+                          ? MediaQuery.of(context).size.width * 0.29
+                          : MediaQuery.of(context).size.width * 0.44,
                       child: const Tab(
                         text: 'Profile',
                       ),
                     ),
                     SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.29,
+                      width: isVefiedPhotographer
+                          ? MediaQuery.of(context).size.width * 0.29
+                          : MediaQuery.of(context).size.width * 0.44,
                       child: const Tab(
                         text: 'Edit Profile',
                       ),
                     ),
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.30,
-                      child: const Tab(
-                        text: 'Portfolio',
+                    if (isVefiedPhotographer)
+                      SizedBox(
+                        width: isVefiedPhotographer
+                            ? MediaQuery.of(context).size.width * 0.30
+                            : MediaQuery.of(context).size.width * 0.45,
+                        child: const Tab(
+                          text: 'Portfolio',
+                        ),
                       ),
-                    ),
                   ],
                   tabBarProperties: tabBarProperties,
                   initialIndex: currentIndex!,
@@ -75,7 +83,7 @@ class ProfileScreen extends StatelessWidget {
                   views: [
                     ProfileShow(),
                     EditProfile(),
-                    const PotfolioWidget(),
+                    if (isVefiedPhotographer) const PotfolioWidget(),
                   ],
                   tabBarViewProperties: const TabBarViewProperties(),
                 );

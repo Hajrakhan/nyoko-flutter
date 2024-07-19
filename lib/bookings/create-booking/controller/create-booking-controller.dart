@@ -272,6 +272,8 @@ class CreateBookingController extends GetxController {
             'package_id': selectedPkg!.value.id,
             'location': location.value,
           });
+          PhotoshootController photoshootController = Get.find();
+          photoshootController.getBookingsBe();
           PersistentNavBarNavigator.pushNewScreen(context,
               screen: SuccessMessageScreen(
                   args: ScreenArguments(
@@ -282,8 +284,6 @@ class CreateBookingController extends GetxController {
                           'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
                       button: 'Go To Photoshoots',
                       onPressed: () {
-                        PhotoshootController photoshootController = Get.find();
-                        photoshootController.getBookingsBe();
                         BottombarController bottombarController = Get.find();
                         Navigator.pop(context);
                         Navigator.pop(context);

@@ -31,6 +31,7 @@ import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
@@ -364,8 +365,12 @@ class PhotographerProfile extends StatelessWidget {
               width: MediaQuery.of(context).size.width,
               child: TextButton(
                 onPressed: () {
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: ProfileScreen());
+                  ProfileController profileController =
+                      Get.put(ProfileController());
+                  profileController.initializeController();
+                  SettingController().switchToEditProfile(context);
+                  // PersistentNavBarNavigator.pushNewScreen(context,
+                  //     screen: ProfileScreen());
                 },
                 style: ButtonStyle(
                   backgroundColor: MaterialStateProperty.all(

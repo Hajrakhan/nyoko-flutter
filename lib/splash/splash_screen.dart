@@ -48,7 +48,7 @@ class _SplashScreenState extends State<SplashScreen> {
       photoshootController.getBookingsBe();
       notificationController.chatControllerGetx.getChats();
       Notifications.initiateSocket();
-      timer = Timer.periodic(const Duration(seconds: 30), (Timer t) {
+      timer = Timer.periodic(const Duration(seconds: 120), (Timer t) {
         Notifications.checkSockets().then((value) {
           if (value != "pong") {
             Notifications.disconnect();

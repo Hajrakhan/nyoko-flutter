@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-var now = DateTime.now();
-
 class ProfileModel {
   int? id;
   String? username;
@@ -56,7 +54,7 @@ class ProfileModel {
         coverImage: json["cover_photo"] ?? '',
         languages: json["languages"] ?? '',
         dateBirth: json["date_birth"] == null
-            ? now
+            ? null
             : DateTime.parse(json["date_birth"]),
         // ignore: prefer_if_null_operators
         homeLocation: json["home_location"] ?? '',
@@ -73,7 +71,7 @@ class ProfileModel {
         "last_name": lastName,
         "gender": gender,
         "languages": languages,
-        "date_birth": dateBirth!.toIso8601String(),
+        "date_birth": dateBirth != null ? dateBirth!.toIso8601String() : null,
         "home_location": homeLocation,
         "phone": phone,
         "camera": camera,

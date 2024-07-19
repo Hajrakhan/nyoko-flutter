@@ -1,10 +1,8 @@
+import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
-import 'package:get/get_rx/get_rx.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/search.dart';
@@ -20,7 +18,6 @@ import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class ProfileController extends GetxController {
   final formKey = GlobalKey<FormState>();
@@ -32,6 +29,8 @@ class ProfileController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isProfileLoadin = false.obs;
   RxString error = "".obs;
+  GlobalKey<ContainedTabBarViewState> key = GlobalKey();
+
   RxBool isError = false.obs;
   Rx<TransactionModel> transactions = TransactionModel().obs;
 
@@ -51,7 +50,6 @@ class ProfileController extends GetxController {
   RxString selectedCurrency = "".obs;
   RxString currency = "".obs;
   final List<String> genderOptions = ['Male', 'Female', 'Prefer not to say'];
-
   @override
   void onInit() {
     getFullProfile();
@@ -72,8 +70,11 @@ class ProfileController extends GetxController {
     if (storage.getItem('data_verified') != null) {
       if (storage.getItem('data_verified') &&
           storage.getItem('role') == 'photographer') {
+        print("phootgrapher");
         return true;
       }
+      print("user");
+
       return false;
     }
     return false;
@@ -88,11 +89,9 @@ class ProfileController extends GetxController {
         .then((value) => {
               photographerProfile.value = value,
             });
-    // if (isVerifiedPhotographer == true) {
-    initializeController();
-
-    await getPortfolio();
-    // }
+    if (isVerifiedPhotographer == true) {
+      await getPortfolio();
+    }
     isLoading.value = false;
   }
 
@@ -111,12 +110,11 @@ class ProfileController extends GetxController {
         : "";
 
     homeAdress.text = profile.value.homeLocation!;
-    dobController.value.text =
-        '${profile.value.dateBirth!.day} ${monthName(profile.value.dateBirth!.month!)} ${profile.value.dateBirth!.year}';
-    if (profile.value.dateBirth! != null) {
+    if (profile.value.dateBirth != null) {
+      dobController.value.text =
+          '${profile.value.dateBirth!.day} ${monthName(profile.value.dateBirth!.month!)} ${profile.value.dateBirth!.year}';
       initialValue!.value = profile.value.dateBirth!;
     }
-
     selectedDate = profile.value.dateBirth;
     phoneController.text = profile.value.phone!;
     languageController.text = profile.value.languages!;
@@ -143,7 +141,7 @@ class ProfileController extends GetxController {
     } else if (profile.value.coverImage == "") {
       error.value = 'Please upload cover photo';
       isError.value = true;
-    } else if (!isAdult(selectedDate!)) {
+    } else if (!isAdult(selectedDate)) {
       error.value = 'Age must be greater then 18';
       isError.value = true;
     } else {
@@ -154,8 +152,8 @@ class ProfileController extends GetxController {
           lastName: lastName.text,
           gender: gender.value,
           homeLocation: homeAdress.text,
-          dateBirth: selectedDate ??
-              DateTime.now().subtract(const Duration(days: 18 * 365)),
+          // dateBirth: selectedDate ??
+          //     DateTime.now().subtract(const Duration(days: 18 * 365)),
           phone: phoneController.text,
           languages: languageController.text,
           about: bioController.text,
@@ -168,6 +166,8 @@ class ProfileController extends GetxController {
               EasyLoading.dismiss(),
               if (value == 200)
                 {
+                  key.currentState!.previous(),
+
                   //alert
                   showSnackBar("Profile Updated Successfully", true, context),
                   getProfile()
@@ -329,15 +329,19 @@ class ProfileController extends GetxController {
     return true;
   }
 
-  bool isAdult(DateTime birthDate) {
-    DateTime today = DateTime.now();
+  bool isAdult(DateTime? birthDate) {
+    if (birthDate == null) {
+      return true;
+    } else {
+      DateTime today = DateTime.now();
 
-    int yearDiff = today.year - birthDate.year;
-    int monthDiff = today.month - birthDate.month;
-    int dayDiff = today.day - birthDate.day;
+      int yearDiff = today.year - birthDate.year;
+      int monthDiff = today.month - birthDate.month;
+      int dayDiff = today.day - birthDate.day;
 
-    return yearDiff > 18 ||
-        yearDiff == 18 && monthDiff > 0 ||
-        yearDiff == 18 && monthDiff == 0 && dayDiff >= 0;
+      return yearDiff > 18 ||
+          yearDiff == 18 && monthDiff > 0 ||
+          yearDiff == 18 && monthDiff == 0 && dayDiff >= 0;
+    }
   }
 }

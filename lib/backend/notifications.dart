@@ -35,14 +35,12 @@ class Notifications {
 
   static Future<void> initiateSocket() async {
     if (channel != null && sub != null) {
-      print("Socket is already connected");
       return;
     }
     NotificationController notficationController = Get.find();
     channel = await getNewNotifications();
 
     sub = channel.stream.listen((event) {
-      print("event is : : $event");
       final data = json.decode(event);
       print(data);
       if (data["message"] == "pong") {

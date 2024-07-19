@@ -29,29 +29,48 @@ class BottombarController extends GetxController {
   PhotoshootController photoshootController = Get.find();
   NotificationController notificationController = Get.find();
   ChatControllerGetx chatController = Get.find();
+  Rx<bool> isVerifiedPhotographer = false.obs;
+
+  oninit() {}
+  @override
+  void onInit() {
+    setIsVerifiedPhotographer();
+    super.onInit();
+  }
+
+  setIsVerifiedPhotographer() {
+    isVerifiedPhotographer.value = ProfileController().isVerifiedPhotographer;
+  }
 
   get notificationOnOtherSide => notificationController.haveNewNotifications();
 
   onUpdated(int index) {
     notificationController.unseenMessage();
-    if (ProfileController().isVerifiedPhotographer && index == 0) {
-      photoshootController.getBookingsBe();
-      dashboardController.getDashboardData();
-    } else if (index == 1 ||
-        (ProfileController().isVerifiedPhotographer && index == 2)) {
-      photoshootController.getBookingsBe();
-    } else if (index == 2 ||
-        (ProfileController().isVerifiedPhotographer && index == 3)) {
-      chatController.pagingController.value.itemList = [];
-
-      chatController.pagingController.value.refresh();
-    } else if ((!ProfileController().isVerifiedPhotographer) && index == 0) {
-      HomeController homeController = Get.put(HomeController());
-      homeController.pagingController.refresh();
-    } else if (index == 3) {
-      notificationController.getNotifications();
-      notificationController.notificationsList.refresh();
+    if (ProfileController().isVerifiedPhotographer) {
+      if (index == 0) {
+        photoshootController.getBookingsBe();
+        dashboardController.getDashboardData();
+      } else if (index == 1 || index == 2) {
+        photoshootController.getBookingsBe();
+      } else if (index == 3) {
+        chatController.pagingController.value.refresh();
+        notificationController.getNotifications();
+        notificationController.notificationsList.refresh();
+      }
+    } else {
+      if (index == 0) {
+        HomeController homeController = Get.find();
+        homeController.pagingController.value.refresh();
+      } else if (index == 1) {
+        photoshootController.getBookingsBe();
+      } else if (index == 2) {
+        chatController.pagingController.value.refresh();
+      } else if (index == 3) {
+        notificationController.getNotifications();
+        notificationController.notificationsList.refresh();
+      }
     }
+
     controller.index = index;
     selectedIndex.value = index;
   }
@@ -99,7 +118,7 @@ class BottombarController extends GetxController {
 class BottomBarNew extends StatelessWidget {
   int? selectedIndex;
   BottomBarNew({super.key, this.selectedIndex});
-  BottombarController bottombarController = Get.put(BottombarController());
+  BottombarController bottombarController = Get.find();
 
   List<Widget> _buildScreens() {
     return [
@@ -148,11 +167,6 @@ class BottomBarNew extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // if (selectedIndex != null) {
-    //   bottombarController.onUpdated(selectedIndex!);
-    // }
-    bool isPhotographer = ProfileController().isVerifiedPhotographer;
-
     return Scaffold(
         restorationId: 'bottombarnew',
         body: Obx(() => PersistentTabView(
@@ -164,10 +178,10 @@ class BottomBarNew extends StatelessWidget {
               bottomScreenMargin: 70,
               onItemSelected: (index) => bottombarController.onUpdated(index),
 
-              screens: isPhotographer
+              screens: bottombarController.isVerifiedPhotographer.value
                   ? _buildScreensPhotographer()
                   : _buildScreens(),
-              items: isPhotographer
+              items: bottombarController.isVerifiedPhotographer.value
                   ? _navBarsItemsPhotographer(
                       bottombarController.notificationOnOtherSide)
                   : _navBarsItems(bottombarController.notificationOnOtherSide),

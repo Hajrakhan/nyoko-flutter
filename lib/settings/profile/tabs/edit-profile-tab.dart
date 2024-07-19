@@ -289,23 +289,29 @@ class EditProfile extends StatelessWidget {
                               required: true,
                               validator: Validators.bioValidation),
 
-                          inputField(
-                              title: "Camera",
-                              controller: profileController.cameraController,
-                              inputType: TextInputType.text,
-                              maxLength: 30,
-                              obscureText: false,
-                              validator: Validators.cameraValidation,
-                              required: false),
-                          inputField(
-                              title: "Other Equipment",
-                              controller:
-                                  profileController.otherEquipmentController,
-                              inputType: TextInputType.text,
-                              maxLength: 30,
-                              obscureText: false,
-                              validator: Validators.cameraValidation,
-                              required: false),
+                          if (ProfileController().isVerifiedPhotographer)
+                            Column(
+                              children: [
+                                inputField(
+                                    title: "Camera",
+                                    controller:
+                                        profileController.cameraController,
+                                    inputType: TextInputType.text,
+                                    maxLength: 30,
+                                    obscureText: false,
+                                    validator: Validators.cameraValidation,
+                                    required: false),
+                                inputField(
+                                    title: "Other Equipment",
+                                    controller: profileController
+                                        .otherEquipmentController,
+                                    inputType: TextInputType.text,
+                                    maxLength: 30,
+                                    obscureText: false,
+                                    validator: Validators.cameraValidation,
+                                    required: false),
+                              ],
+                            ),
                           const SizedBox(
                             height: 20,
                           ),

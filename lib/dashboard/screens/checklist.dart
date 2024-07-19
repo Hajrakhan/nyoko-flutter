@@ -157,7 +157,9 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       onTap: () async {
                         if (user.checklist!.profileCompleted != true) {
                           await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: ProfileScreen());
+                              screen: ProfileScreen(
+                                currentIndex: 1,
+                              ));
 
                           setState(() {});
                           await Provider.of<ProfileP>(context, listen: false)
