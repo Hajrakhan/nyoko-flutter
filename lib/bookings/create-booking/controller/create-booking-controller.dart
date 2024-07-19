@@ -91,7 +91,7 @@ class CreateBookingController extends GetxController {
 
   createPhotoshoot(context) async {
     //check if the package is selected
-    if (selectedPkg == null) {
+    if (selectedPkg!.value.id == null) {
       isError.value = true;
       error.value = 'Please select a package';
       return;
