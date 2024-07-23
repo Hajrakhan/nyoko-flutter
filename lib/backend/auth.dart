@@ -63,19 +63,23 @@ class Auth {
   //refresh token
   static Future<int> refreshToken() async {
     try {
-      String refreshToken = storage.getItem('refresh');
-      final response = await ApiWrapper.post(
-        '/auth/jwt/refresh',
-        body: {
-          'refresh': refreshToken,
-        },
-      );
-      if (response.statusCode == 200) {
-        final data = json.decode(utf8.decode(response.bodyBytes));
-        storage.setItem('token', data['access']);
-        return response.statusCode;
+      String? refreshToken = storage.getItem('refresh');
+      if (refreshToken != null) {
+        final response = await ApiWrapper.post(
+          '/auth/jwt/refresh',
+          body: {
+            'refresh': refreshToken,
+          },
+        );
+        if (response.statusCode == 200) {
+          final data = json.decode(utf8.decode(response.bodyBytes));
+          storage.setItem('token', data['access']);
+          return response.statusCode;
+        } else {
+          throw Exception('Token Refresh Failed');
+        }
       } else {
-        throw Exception('Token Refresh Failed');
+        return 400;
       }
     } catch (e) {
       throw Exception(e);

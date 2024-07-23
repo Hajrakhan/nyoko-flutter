@@ -48,14 +48,15 @@ class CreateBookingController extends GetxController {
     error.value = "";
     await profileController
         .getPhotographerProfileById(bookingModel.photographer!.id);
-    startDateTime.value = bookingModel.startDate;
-    endDateTime.value = bookingModel.endDate;
     if (profileController.loading.value == false) {
       selectedPkg!.value = profileController
           .photographerProfile.value.bookingItems!
           .where((element) => element.id == bookingModel.bookingItemId!.id)
           .first;
     }
+    startDateTime.value = bookingModel.startDate;
+    endDateTime.value = bookingModel.endDate;
+
     location.value = bookingModel.bookingLocation!;
     descriptionController.value.text = bookingModel.about!;
   }

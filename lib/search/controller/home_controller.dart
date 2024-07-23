@@ -20,37 +20,6 @@ class HomeController extends GetxController {
   RxList<BookmarkedUserModel> bookmarkedUsers = <BookmarkedUserModel>[].obs;
   RxBool isLoading = false.obs;
 
-  // Future<void> getPhotographerForHomeScreen(
-  //     int pageKey, String searchLocation) async {
-  //   try {
-  //     List<SearchedUserModel>? newItems = await SearchData().searchUser(
-  //         searchLocation,
-  //         pageKey: pageKey,
-  //         pageSize: pageSize.value);
-
-  //     List<SearchedUserModel> filteredNewItems;
-  //     if (pagingController.value.itemList != null) {
-  //       filteredNewItems = newItems!.where((newItem) {
-  //         return !pagingController.value.itemList!.any((currentItem) =>
-  //             currentItem.photographer!.id == newItem.photographer!.id);
-  //       }).toList();
-  //     } else {
-  //       filteredNewItems = newItems!;
-  //     }
-
-  //     final isLastPage = newItems.length < pageSize.value;
-  //     if (isLastPage) {
-  //       pagingController.value.appendLastPage(newItems);
-  //     } else {
-  //       final nextPageKey = pageKey + newItems.length;
-  //       pagingController.value.appendPage(newItems, nextPageKey);
-  //     }
-  //   } catch (error) {
-  //     print(error);
-  //     pagingController.value.error = error;
-  //   }
-  // }
-
   Future<bool?>? bookmarkUser(photographerId) async {
     int? response = await UserData().bookmarkUser(photographerId);
 
@@ -71,10 +40,6 @@ class HomeController extends GetxController {
       );
     });
 
-    // print(pagingController.value.itemList);
-    // pagingController.value.addPageRequestListener((pageKey) {
-    //   getPhotographerForHomeScreen(pageKey, 'Doha, Qatar');
-    // });
     super.onInit();
   }
 
@@ -95,7 +60,7 @@ class HomeController extends GetxController {
         filteredNewItems = newItems;
       }
 
-      final isLastPage = newItems.length < pageSize.value;
+      final isLastPage = filteredNewItems.length < pageSize.value;
       if (isLastPage) {
         pagingController1.value.appendLastPage(filteredNewItems);
       } else {

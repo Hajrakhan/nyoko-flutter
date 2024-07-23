@@ -71,10 +71,8 @@ class ProfileController extends GetxController {
     if (storage.getItem('data_verified') != null) {
       if (storage.getItem('data_verified') &&
           storage.getItem('role') == 'photographer') {
-        print("phootgrapher");
         return true;
       }
-      print("user");
 
       return false;
     }

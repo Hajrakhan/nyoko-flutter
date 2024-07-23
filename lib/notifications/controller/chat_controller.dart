@@ -26,18 +26,18 @@ class ChatControllerGetx extends GetxController {
     try {
       List<ChatModel> newItems =
           await ChatController.getChats(pageKey, _pageSize);
-      List<ChatModel> filteredNewItems;
+      List<ChatModel> filteredNewItems = newItems;
       if (pagingController.value.itemList != null) {
-        print('hi');
         filteredNewItems = newItems.where((newItem) {
           return !pagingController.value.itemList!
               .any((currentItem) => currentItem.chat!.id == newItem.chat!.id);
         }).toList();
+        print("filteredNewItems.length ${filteredNewItems.length}");
       } else {
         filteredNewItems = newItems;
       }
 
-      final isLastPage = newItems.length < _pageSize;
+      final isLastPage = filteredNewItems.length < _pageSize;
       if (isLastPage) {
         pagingController.value.appendLastPage(filteredNewItems);
       } else {
