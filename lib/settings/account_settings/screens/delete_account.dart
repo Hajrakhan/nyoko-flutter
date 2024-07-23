@@ -445,11 +445,15 @@ showSnackBar(text, bool success, context) =>
           color: Color.fromARGB(255, 238, 238, 238),
         ),
       ),
-      backgroundColor: success == true
-          ? ColorConsts.kAcceptButtonColor
-          : const Color.fromARGB(255, 255, 69, 58),
+      backgroundColor: success == false
+          ? const Color.fromARGB(255, 255, 69, 58).withOpacity(0.22)
+          : const Color.fromARGB(255, 52, 199, 89).withOpacity(0.22),
       dismissDirection: DismissDirection.up,
       behavior: SnackBarBehavior.floating,
       margin: EdgeInsets.only(
-          bottom: MediaQuery.of(context).size.height - 70, left: 10, right: 10),
+          bottom: MediaQuery.of(context).size.height - 150,
+          left: 10,
+          right: 10),
+      // margin: EdgeInsets.only(
+      // bottom: MediaQuery.of(context).size.height - 70, left: 10, right: 10),
     ));

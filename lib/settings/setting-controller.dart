@@ -159,8 +159,7 @@ class SettingController extends GetxController {
       profileController.initializeController();
       DashboardController dashboardController = Get.put(DashboardController());
       dashboardController.getDashboardData();
-      PhotoshootController photoshootController =
-          Get.put(PhotoshootController());
+      PhotoshootController photoshootController = Get.find();
       photoshootController.getBookingsBe();
 
       PersistentNavBarNavigator.pushNewScreen(context,

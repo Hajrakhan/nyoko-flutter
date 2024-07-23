@@ -497,6 +497,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => ProfileP()),
       ],
       child: GetMaterialApp.router(
+        key: Get.key,
         debugShowCheckedModeBanner: false,
         navigatorObservers: [NavigatorObserver()],
         themeMode: ThemeMode.dark,

@@ -137,6 +137,57 @@ class Profile {
     }
   }
 
+  static Future<String> uploadIdCard(
+    String nationalId,
+  ) async {
+    try {
+      final response = await ApiWrapper.becomeaPhotographer('/user/add/idcard/',
+          isauthenticated: true,
+          body: {'id_card': nationalId, 'portfolio': null});
+      if (response.statusCode == 200) {
+        return "success";
+      } else {
+        String? m = await response.stream.bytesToString();
+        print(m);
+
+        Map map = json.decode(m);
+        if (map.containsKey('error')) {
+          return map["error"];
+        } else {
+          return "Try again";
+        }
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<String> uploadPortfoliopdf(
+    String portfolio,
+  ) async {
+    try {
+      final response = await ApiWrapper.becomeaPhotographer(
+          '/user/add/pdfportfolio/',
+          isauthenticated: true,
+          body: {'id_card': null, 'pdf_portfolio': portfolio});
+      if (response.statusCode == 200) {
+        return "success";
+      } else {
+        String? m = await response.stream.bytesToString();
+        print(m);
+
+        Map map = json.decode(m);
+        if (map.containsKey('error')) {
+          return map["error"];
+        } else {
+          return "Try again";
+        }
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   ///user/update/currency/
   ///Get the currency
   ///
@@ -158,8 +209,23 @@ class Profile {
     }
   }
 
-  ///user/update/currency/
-  ///Update Currency take Code
+  static Future<String> becomeAPhotographer() async {
+    try {
+      final response = await ApiWrapper.post('/user/request/approval/',
+          isauthenticated: true);
+      var decodedJson = json.decode(response.body);
+
+      if (response.statusCode == 201) {
+        return "success";
+      } else if (decodedJson.containsKey('error')) {
+        return decodedJson["error"];
+      } else {
+        return "Try again later";
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
 
   static Future<int> updateCurrency(String code) async {
     try {

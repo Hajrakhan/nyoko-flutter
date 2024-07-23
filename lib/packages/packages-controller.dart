@@ -283,7 +283,7 @@ class PackagesController extends GetxController {
     location.refresh();
   }
 
-  createPackage(context) {
+  createPackage(context, {bool? pop = true}) {
     if (selectedImagePath.value == "") {
       error.value = "Please select a cover image";
       isError.value = true;
@@ -321,7 +321,9 @@ class PackagesController extends GetxController {
           dashboardController.getDashboardData();
           if (value == 201) {
             EasyLoading.showSuccess('Package created successfully');
-            Navigator.of(context).pop();
+            if (pop == true) {
+              Navigator.of(context).pop();
+            }
           }
           if (value == 400) {
             ScaffoldMessenger.of(context).showSnackBar(

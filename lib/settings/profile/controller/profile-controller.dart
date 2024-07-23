@@ -58,6 +58,7 @@ class ProfileController extends GetxController {
   }
 
   DateTime? selectedDate;
+
   getProfile() async {
     isProfileLoadin.value = true;
     profile.value = await Profile.getProfile();
@@ -92,6 +93,14 @@ class ProfileController extends GetxController {
     if (isVerifiedPhotographer == true) {
       await getPortfolio();
     }
+    isLoading.value = false;
+  }
+
+  getProfilePortfolio() async {
+    isLoading.value = true;
+    await getProfile();
+
+    await getPortfolio();
     isLoading.value = false;
   }
 
@@ -166,6 +175,7 @@ class ProfileController extends GetxController {
               EasyLoading.dismiss(),
               if (value == 200)
                 {
+                  showSnackBar("Profile Updated Successfully", true, context),
                   key.currentState!.previous(),
 
                   //alert
@@ -242,11 +252,25 @@ class ProfileController extends GetxController {
     }
   }
 
-  Future<String> becomePhotographer(
-      String nationalId, String? portfolio) async {
-    print('nation id is $nationalId,  $portfolio');
-    String status = await Profile.becomePhotographer(nationalId, portfolio);
+  Future<String> uplaodIdCard(
+    String nationalId,
+  ) async {
+    print('nation id is $nationalId, ');
+    String status = await Profile.uploadIdCard(nationalId);
     return status;
+  }
+
+  Future<String> uplaodPortfolioPdf(
+    String portfolio,
+  ) async {
+    print('nation id is $portfolio, ');
+    String status = await Profile.uploadPortfoliopdf(portfolio);
+    return status;
+  }
+
+  Future<String> becomePhotographer() async {
+    String? status = await Profile.becomeAPhotographer();
+    return status!;
   }
 
   uploadCoverPhoto(context) async {

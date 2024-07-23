@@ -28,12 +28,6 @@ class SettingsReusedWidgets {
   static Widget headingCommon(String title) {
     return Column(
       children: [
-        // Text(
-        //   title,
-        //   overflow: TextOverflow.ellipsis,
-        //   maxLines: 2,
-        //   style: AppStyles.headingSemiBold(),
-        // ),
         Text(title,
             overflow: TextOverflow.ellipsis,
             maxLines: 2,
