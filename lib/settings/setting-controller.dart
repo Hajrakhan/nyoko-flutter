@@ -176,12 +176,13 @@ class SettingController extends GetxController {
     Profile.switchProfile().then((value) {
       EasyLoading.dismiss();
       BottombarController bottombarController = Get.find();
-      bottombarController.onUpdated(0);
       if (value == "user") {
         bottombarController.isVerifiedPhotographer.value = false;
       } else {
         bottombarController.isVerifiedPhotographer.value = true;
       }
+      bottombarController.onUpdated(0);
+
       // NotificationC
       try {
         Get.delete<PhotoshootController>();

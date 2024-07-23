@@ -212,7 +212,7 @@ class AccountController extends GetxController {
       if (value == 200) {
         showSnackBar("The user has been unblocked.", true, context);
         HomeController homeController = Get.find();
-        homeController.pagingController.value.refresh();
+        homeController.pagingController1.value.refresh();
 
         blockedUsers.removeAt(index);
         print(blockedUsers.length);

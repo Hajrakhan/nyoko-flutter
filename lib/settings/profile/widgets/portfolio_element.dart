@@ -113,12 +113,11 @@ class _PortfolioElementState extends State<PortfolioElement> {
                                     int.parse(widget.id),
                                   )
                                   .then((value) => {
-                                        showSnackBar(
-                                            "Photo deleted!", true, context),
                                         setState(() {
                                           portfolioController.isError.value =
                                               false;
-                                          portfolioController.error.value = "";
+                                          portfolioController.error.value =
+                                              "Photo deleted successfully";
                                           is_loading = false;
                                           is_selected = false;
                                         }),

@@ -7,6 +7,7 @@ class ChatControllerGetx extends GetxController {
   static const _pageSize = 5;
   Rx<PagingController<int, ChatModel>> pagingController =
       Rx(PagingController(firstPageKey: 0));
+
   RxList<ChatModel> chats = <ChatModel>[].obs;
   ChatController chatController = ChatController();
 

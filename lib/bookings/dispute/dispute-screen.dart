@@ -18,8 +18,11 @@ class Dispute extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (controller.selectedBooking!.value.bookingStatus!.name != 'Pending' &&
-        controller.selectedBooking!.value.bookingStatus!.name != 'Cancelled' &&
-        controller.selectedBooking!.value.bookingStatus!.name != 'Withdrawn') {
+            controller.selectedBooking!.value.bookingStatus!.name !=
+                'Cancelled' &&
+            controller.selectedBooking!.value.bookingStatus!.name != 'Withdrawn'
+        //  && controller.selectedBooking!.value.bookingStatus!.name != 'Withdrawn'
+        ) {
       return Obx(() => Container(
             padding: const EdgeInsets.all(5),
             child: controller.selectedBooking!.value.dispute == true

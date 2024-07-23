@@ -243,7 +243,7 @@ class ProfileController extends GetxController {
           isError.value = false;
           error.value = 'Currency Updated Successfully';
           HomeController homeController = Get.find();
-          homeController.pagingController.value.refresh();
+          homeController.pagingController1.value.refresh();
         } else {
           isError.value = false;
           error.value = 'Something went wrong';

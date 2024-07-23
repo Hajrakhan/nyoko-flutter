@@ -537,7 +537,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                   onPressed: () {
                                     if (packagesController.packages.isEmpty) {
                                       showSnackBar(
-                                          "Please fill all the required fields and submit your profile",
+                                          "Please fill all the required fields and submit your package",
                                           false,
                                           context);
                                     } else {

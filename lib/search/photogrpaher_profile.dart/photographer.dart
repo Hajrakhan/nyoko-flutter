@@ -889,7 +889,7 @@ class PhotographerProfile extends StatelessWidget {
                             Navigator.of(context).pop();
                           }
                           chatControllerGetx.pagingController.value.refresh();
-                          homeController.pagingController.value.refresh();
+                          homeController.pagingController1.value.refresh();
                           homeController.getBookMarkedPhotographers();
                           bottombarController.onUpdated(0);
 
@@ -1093,7 +1093,8 @@ class PhotographerProfile extends StatelessWidget {
                                     .refresh();
                                 homeController.getBookMarkedPhotographers();
 
-                                homeController.pagingController.value.refresh();
+                                homeController.pagingController1.value
+                                    .refresh();
                                 bottombarController.onUpdated(0);
 
                                 // PersistentNavBarNavigator.pushNewScreen(context,

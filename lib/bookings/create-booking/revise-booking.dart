@@ -220,8 +220,8 @@ class ReviseBookingScreen extends StatelessWidget {
               child: TextFormField(
                   controller:
                       createBookingController.descriptionController.value,
-                  maxLines: 8,
-                  minLines: 5,
+                  maxLines: 10,
+                  minLines: 6,
                   maxLength: 400,
                   keyboardType: TextInputType.text,
                   autofocus: false,

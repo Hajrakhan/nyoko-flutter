@@ -15,7 +15,7 @@ class SearchPhotographer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    HomeController exploreController = Get.put(HomeController());
+    HomeController exploreController = Get.find();
 
     return TypeAheadField(
       suggestionsCallback: (pattern) async {

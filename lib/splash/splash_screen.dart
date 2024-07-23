@@ -27,6 +27,8 @@ class _SplashScreenState extends State<SplashScreen> {
   ChatControllerGetx chatControllerGetx = Get.put(ChatControllerGetx());
 
   AuthController controller = Get.put(AuthController());
+  HomeController homeController = Get.put(HomeController());
+
   NotificationController notificationController =
       Get.put(NotificationController());
 
@@ -61,9 +63,7 @@ class _SplashScreenState extends State<SplashScreen> {
         dashboardController = Get.put(DashboardController());
         dashboardController.getDashboardData();
         photoshootController.getBookingsBe();
-      } else {
-        HomeController homeController = Get.put(HomeController());
-      }
+      } else {}
       return 1;
     } else {
       Notifications.disconnect();
