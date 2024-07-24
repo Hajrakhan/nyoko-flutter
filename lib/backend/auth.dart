@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:http/http.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/functions/api.dart';
@@ -21,7 +22,13 @@ class Auth {
         final login = LoginModel.fromJson(data);
         storage.setItem('token', login.token);
         storage.setItem('refresh', login.refreshToken);
-
+        await ApiWrapper.post(
+          '/user/add/device/token/',
+          body: {
+            'device_token': await FirebaseMessaging.instance.getToken(),
+          },
+          isauthenticated: true,
+        );
         return response.statusCode;
       } else {
         return response.statusCode;
@@ -73,6 +80,7 @@ class Auth {
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         storage.setItem('token', data['access']);
+
         return response.statusCode;
       } else {
         throw Exception('Token Refresh Failed');
