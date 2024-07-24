@@ -126,7 +126,6 @@ class PhotovaultController extends GetxController {
   }
 
   uploadImages(context, bookingId) async {
-    EasyLoading.show(status: 'Adding Files to Upload');
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
       ImagePicker()

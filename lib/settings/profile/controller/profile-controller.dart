@@ -174,11 +174,11 @@ class ProfileController extends GetxController {
               if (value == 200)
                 {
                   showSnackBar("Profile Updated Successfully", true, context),
+                  getProfile(),
+
                   key.currentState!.previous(),
 
                   //alert
-                  showSnackBar("Profile Updated Successfully", true, context),
-                  getProfile()
                 }
               else if (value == 500)
                 {isError.value = true, error.value = "Try again Later"}

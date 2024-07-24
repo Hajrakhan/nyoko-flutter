@@ -95,7 +95,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
           portfolioUplaod(),
           addPackage(),
           submitProfile(),
-          success()
+          success(context)
         ],
       ),
     );
@@ -1577,57 +1577,57 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
       ),
     ));
   }
+}
 
-  PageModel success() {
-    return PageModel(
-      widget: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SettingsReusedWidgets.headingCommon("We are reviewing your ID"),
-              const SizedBox(height: 27),
-              const Text(
-                'Thanks for completing this important step. We will get back to you within 24 hours. ',
-                style: TextStyle(
-                  color: ColorConsts.kBodyTextColor,
-                  fontSize: 16,
-                  fontFamily: "latoregular",
-                  fontWeight: FontWeight.w400,
-                  height: 1.8,
-                  letterSpacing: 1,
-                ),
+PageModel success(context) {
+  return PageModel(
+    widget: SingleChildScrollView(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 30),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SettingsReusedWidgets.headingCommon("We are reviewing your ID"),
+            const SizedBox(height: 27),
+            const Text(
+              'Thanks for completing this important step. We will get back to you within 24 hours. ',
+              style: TextStyle(
+                color: ColorConsts.kBodyTextColor,
+                fontSize: 16,
+                fontFamily: "latoregular",
+                fontWeight: FontWeight.w400,
+                height: 1.8,
+                letterSpacing: 1,
               ),
-              const SizedBox(height: 18),
-              const Text(
-                'In the meantime, you can pick up where you left off. ',
-                style: TextStyle(
-                  color: ColorConsts.kBodyTextColor,
-                  fontSize: 16,
-                  fontFamily: "latoregular",
-                  fontWeight: FontWeight.w400,
-                  height: 1.8,
-                  letterSpacing: 1,
-                ),
+            ),
+            const SizedBox(height: 18),
+            const Text(
+              'In the meantime, you can pick up where you left off. ',
+              style: TextStyle(
+                color: ColorConsts.kBodyTextColor,
+                fontSize: 16,
+                fontFamily: "latoregular",
+                fontWeight: FontWeight.w400,
+                height: 1.8,
+                letterSpacing: 1,
               ),
-              const SizedBox(height: 48),
-              buttonCustom(
-                context: context,
-                title: 'Done',
-                onPressed: () async {
-                  //pop two screens
-                  GoRouter.of(context).push('/bottombarnew/${0}');
-                },
-              ),
-              const SizedBox(
-                height: 30,
-              )
-            ],
-          ),
+            ),
+            const SizedBox(height: 48),
+            buttonCustom(
+              context: context,
+              title: 'Done',
+              onPressed: () async {
+                //pop two screens
+                GoRouter.of(context).push('/bottombarnew/${0}');
+              },
+            ),
+            const SizedBox(
+              height: 30,
+            )
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }

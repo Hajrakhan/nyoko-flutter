@@ -97,6 +97,11 @@ class SettingController extends GetxController {
     Navigator.of(context).pop();
   }
 
+  Future<String> isProfileSubmittedForApproval() async {
+    String? status = await Profile.profileSubmittedForApproval();
+    return status;
+  }
+
   inviteOther(context) {
     if (emailController.text.isNotEmpty) {
       EasyLoading.show(status: 'Inviting...');
@@ -185,7 +190,6 @@ class SettingController extends GetxController {
 
       // NotificationC
       try {
-        Get.delete<PhotoshootController>();
         Get.delete<ChatControllerGetx>();
         Get.delete<NotificationController>();
       } catch (e) {

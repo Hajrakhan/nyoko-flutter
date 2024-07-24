@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -136,6 +137,7 @@ class SignupController extends GetxController {
     EasyLoading.show(status: LoadingMessage.logginIn);
     // handle verify button press
     if (otpControllers.every((element) => element.text.isNotEmpty)) {
+      BottombarController bottombarController = Get.put(BottombarController());
       Auth.verifyEmail(
         //email and otp
         emailController.value.text,
@@ -155,7 +157,9 @@ class SignupController extends GetxController {
                               EasyLoading.dismiss(),
                               // RestartWidget.restartApp(
                               //     context, const HomeScreen()),
-                              GoRouter.of(context).pushReplacement('/')
+
+                              bottombarController.onreset(),
+                              GoRouter.of(context).pushReplacement('/'),
                             }
                           else
                             {
