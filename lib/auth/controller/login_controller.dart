@@ -19,11 +19,10 @@ class LoginController extends GetxController {
   Rx<TextEditingController> passwordController = TextEditingController().obs;
   Rx<bool> showPass = false.obs;
   Rx<String> error = ''.obs;
-  final formKey = GlobalKey<FormState>();
+
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   bool get isObsecure => showPass.value;
   String get getError => error.value;
-  GlobalKey<FormState> get getFormKey => formKey;
 
   showPassword() => showPass.value = !showPass.value;
 
@@ -47,33 +46,31 @@ class LoginController extends GetxController {
 
   Future<void> login(context) async {
     try {
-      if (formKey.currentState!.validate()) {
-        EasyLoading.show(status: LoadingMessage.signingIn);
-        LoginModel loginModel = LoginModel(
-          email: emailController.value.text,
-          password: passwordController.value.text,
-        );
-        int status = await Auth.login(loginModel.email, loginModel.password);
-        await Auth.me();
+      EasyLoading.show(status: LoadingMessage.signingIn);
+      LoginModel loginModel = LoginModel(
+        email: emailController.value.text,
+        password: passwordController.value.text,
+      );
+      int status = await Auth.login(loginModel.email, loginModel.password);
+      await Auth.me();
+      EasyLoading.dismiss();
+
+      if (status == 200) {
+        analytics.logLogin(loginMethod: "email");
+        BottombarController bottombarController =
+            Get.put(BottombarController());
+
+        bottombarController.onreset();
         EasyLoading.dismiss();
-
-        if (status == 200) {
-          analytics.logLogin(loginMethod: "email");
-          BottombarController bottombarController =
-              Get.put(BottombarController());
-
-          bottombarController.onreset();
-          EasyLoading.dismiss();
-          GoRouter.of(context).pushReplacement('/');
-        }
-        if (status == 401) {
-          EasyLoading.dismiss();
-          error.value = MessageText.invalidPassword;
-          ;
-        }
-        if (status == 500) {
-          EasyLoading.showError(MessageText.internalServerError);
-        }
+        GoRouter.of(context).pushReplacement('/');
+      }
+      if (status == 401) {
+        EasyLoading.dismiss();
+        error.value = MessageText.invalidPassword;
+        ;
+      }
+      if (status == 500) {
+        EasyLoading.showError(MessageText.internalServerError);
       }
     } catch (e) {
       Get.back();

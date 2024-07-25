@@ -14,6 +14,8 @@ import '../../Utils/functions/validators.dart';
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
+  final formKey = GlobalKey<FormState>();
+
   LoginController controller = Get.put(LoginController());
 
   @override
@@ -29,7 +31,7 @@ class LoginScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: SingleChildScrollView(
                 child: Obx(() => Form(
-                      key: controller.formKey,
+                      key: formKey,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -102,7 +104,11 @@ class LoginScreen extends StatelessWidget {
                           ),
                           buttonCustom(
                               title: AppString.signInButton,
-                              onPressed: () => controller.login(context),
+                              onPressed: () {
+                                if (formKey.currentState!.validate()) {
+                                  controller.login(context);
+                                }
+                              },
                               context: context),
                           const SizedBox(
                             height: 48,

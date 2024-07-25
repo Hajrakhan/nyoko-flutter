@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -27,6 +29,7 @@ class EditPkgWidget extends StatelessWidget {
   final int index;
   EditPkgWidget({super.key, this.pkg, required this.index});
   final RegExp urlRegex = RegExp(r'^(?:[a-z]+:)?//', caseSensitive: false);
+  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
 
   @override
   Widget build(BuildContext context) {
@@ -195,14 +198,28 @@ class EditPkgWidget extends StatelessWidget {
                                             menuMaxHeight: 300,
                                             alignment: Alignment.centerLeft,
                                             decoration: InputDecoration(
-                                              label: const Text(
-                                                "Category",
-                                                style: TextStyle(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: ColorConsts
-                                                      .kBodyTextColor,
-                                                ),
+                                              label: const Row(
+                                                children: [
+                                                  Text(
+                                                    "Category",
+                                                    style: TextStyle(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: ColorConsts
+                                                          .kBodyTextColor,
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    ' *',
+                                                    style: TextStyle(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color: Colors.red,
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
                                               focusedBorder: OutlineInputBorder(
                                                 borderRadius:
@@ -284,6 +301,7 @@ class EditPkgWidget extends StatelessWidget {
                             const SizedBox(height: 20),
                             inputField(
                                 title: 'Title',
+                                required: true,
                                 controller:
                                     packagesController.titleController.value,
                                 inputType: TextInputType.text,
@@ -293,6 +311,7 @@ class EditPkgWidget extends StatelessWidget {
                             //price Feild with trailing icon
                             inputField(
                               title: 'Price Per Hour',
+                              required: true,
                               trailingIcon: GestureDetector(
                                 onTap: () {},
                                 child: Container(
@@ -350,8 +369,39 @@ class EditPkgWidget extends StatelessWidget {
                                 inputType: TextInputType.text,
                                 obscureText: false,
                                 maxLines: 8,
+                                minLines: 4,
+                                required: true,
                                 validator: Validators.descriptionValidation),
-                            const SizedBox(height: 30),
+                            const SizedBox(height: 10),
+                            packagesController.predictions.value.predictions
+                                        .isNotEmpty &&
+                                    packagesController.locationIds.value == -1
+                                ? ListView.builder(
+                                    shrinkWrap: true,
+                                    itemCount: packagesController
+                                        .predictions.value.predictions.length,
+                                    itemBuilder: (context, index) {
+                                      return ListTile(
+                                          title: Text(
+                                              packagesController
+                                                  .predictions
+                                                  .value
+                                                  .predictions[index]
+                                                  .fullText,
+                                              style: const TextStyle(
+                                                color: ColorConsts
+                                                    .kHeadingsAndLogosColor,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w500,
+                                                fontFamily: kFontFamily,
+                                              )),
+                                          onTap: () => packagesController
+                                              .onLocationSelected(
+                                                  context, index));
+                                    },
+                                  )
+                                : const SizedBox(),
+                            const SizedBox(height: 20),
 
                             buttonCustom(
                                 context: context,

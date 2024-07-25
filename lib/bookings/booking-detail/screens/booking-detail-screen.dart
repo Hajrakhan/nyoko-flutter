@@ -285,84 +285,83 @@ class ViewBookingDetailScreen extends StatelessWidget {
                   ),
                 ),
               ),
-            if (photovaultController.folderName!.downloadable == true)
-              photovaultController.folderName!.totalFiles! <= 0
-                  ? Expanded(
+            photovaultController.folderName!.totalFiles! <= 0
+                ? Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                              AlignmentConstants.borderRadius),
+                          border: Border.all(
+                              color: ColorConsts.kBodyTextColor, width: 0.9)),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              launchUrl(Uri.parse(photovaultController
+                                  .folderName!.downloadLink!));
+                            },
+                            child: Container(
+                              width: MediaQuery.of(context).size.width * 0.6,
+                              child: Text(
+                                  photovaultController
+                                      .folderName!.downloadLink!,
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 2,
+                                  style: const TextStyle(
+                                    fontFamily: kFontFamily,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  )),
+                            ),
+                          ),
+                          IconButton(
+                              icon: const Icon(Icons.content_copy),
+                              iconSize: 15,
+                              color: ColorConsts.kBodyTextColor,
+                              onPressed: () {
+                                Clipboard.setData(ClipboardData(
+                                    text: photovaultController
+                                        .folderName!.downloadLink!));
+                                showSnackBar(
+                                    'Link copied to clipboard', true, context);
+                              }),
+                        ],
+                      ),
+                    ),
+                  )
+                : Expanded(
+                    child: GestureDetector(
+                      onTap: () => Platform.isIOS
+                          ? photovaultController.downloadImagesIOS(bookingid)
+                          : photovaultController.downloadImages(bookingid),
                       child: Container(
-                        padding: const EdgeInsets.all(5),
+                        padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(
                                 AlignmentConstants.borderRadius),
                             border: Border.all(
-                                color: ColorConsts.kBodyTextColor, width: 0.9)),
-                        child: Row(
+                                color: const Color(0xff34C759), width: 0.9)),
+                        child: const Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            InkWell(
-                              onTap: () {
-                                launchUrl(Uri.parse(photovaultController
-                                    .folderName!.downloadLink!));
-                              },
-                              child: Container(
-                                width: MediaQuery.of(context).size.width * 0.6,
-                                child: Text(
-                                    photovaultController
-                                        .folderName!.downloadLink!,
-                                    overflow: TextOverflow.ellipsis,
-                                    maxLines: 2,
-                                    style: const TextStyle(
-                                      fontFamily: kFontFamily,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                    )),
-                              ),
+                            Icon(Icons.download,
+                                color: Color(0xff34C759), size: 15),
+                            SizedBox(
+                              width: 10,
                             ),
-                            IconButton(
-                                icon: const Icon(Icons.content_copy),
-                                iconSize: 15,
-                                color: ColorConsts.kBodyTextColor,
-                                onPressed: () {
-                                  Clipboard.setData(ClipboardData(
-                                      text: photovaultController
-                                          .folderName!.downloadLink!));
-                                  showSnackBar('Link copied to clipboard', true,
-                                      context);
-                                }),
+                            Text('Download photos',
+                                style: TextStyle(
+                                  fontFamily: kFontFamily,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                )),
                           ],
                         ),
                       ),
-                    )
-                  : Expanded(
-                      child: GestureDetector(
-                        onTap: () => Platform.isIOS
-                            ? photovaultController.downloadImagesIOS(bookingid)
-                            : photovaultController.downloadImages(bookingid),
-                        child: Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(
-                                  AlignmentConstants.borderRadius),
-                              border: Border.all(
-                                  color: const Color(0xff34C759), width: 0.9)),
-                          child: const Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.download,
-                                  color: Color(0xff34C759), size: 15),
-                              SizedBox(
-                                width: 10,
-                              ),
-                              Text('Download photos',
-                                  style: TextStyle(
-                                    fontFamily: kFontFamily,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                  )),
-                            ],
-                          ),
-                        ),
-                      ),
                     ),
+                  ),
           ],
         );
       }
@@ -538,14 +537,15 @@ class ViewBookingDetailScreen extends StatelessWidget {
                 filerManagerController.jobs
                         .firstWhereOrNull((a) => a.bookingId == bookingId) ==
                     null)) {
-              scaffoldMessage(
+              showSnackBar(
                   'Please upload images before marking the job as done',
+                  false,
                   context);
             } else if (filerManagerController.jobs
                     .firstWhereOrNull((a) => a.bookingId == bookingId)!
                     .uploading ==
                 true) {
-              scaffoldMessage('Images Uploading', context);
+              showSnackBar('Images Uploading', false, context);
             } else {
               EasyLoading.show(status: 'Please wait...');
               photovaultController.getDownloadLink(bookingId).then((value) => {
@@ -572,23 +572,4 @@ class ViewBookingDetailScreen extends StatelessWidget {
           }),
     );
   }
-}
-
-scaffoldMessage(String text, context) {
-  return ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-    content: Text(
-      text,
-      style: const TextStyle(
-        fontFamily: 'lato',
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
-        color: Color.fromARGB(255, 238, 238, 238),
-      ),
-    ),
-    backgroundColor: const Color.fromARGB(255, 255, 69, 58),
-    dismissDirection: DismissDirection.up,
-    behavior: SnackBarBehavior.floating,
-    margin: EdgeInsets.only(
-        bottom: MediaQuery.of(context).size.height - 130, left: 10, right: 10),
-  ));
 }

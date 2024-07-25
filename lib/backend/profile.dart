@@ -111,15 +111,40 @@ class Profile {
     }
   }
 
-  //become a photographer
-  static Future<String> becomePhotographer(
-      String nationalId, String? portfolio) async {
+  static Future<String> uploadIdCard(
+    String nationalId,
+  ) async {
+    try {
+      final response = await ApiWrapper.becomeaPhotographer('/user/add/idcard/',
+          isauthenticated: true,
+          body: {'id_card': nationalId, 'portfolio': null});
+      if (response.statusCode == 200) {
+        return "success";
+      } else {
+        String? m = await response.stream.bytesToString();
+        print(m);
+
+        Map map = json.decode(m);
+        if (map.containsKey('error')) {
+          return map["error"];
+        } else {
+          return "Try again";
+        }
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<String> uploadPortfoliopdf(
+    String portfolio,
+  ) async {
     try {
       final response = await ApiWrapper.becomeaPhotographer(
-          '/user/request/approval/',
+          '/user/add/pdfportfolio/',
           isauthenticated: true,
-          body: {'nationalIdCard': nationalId, 'portfolio': portfolio});
-      if (response.statusCode == 201) {
+          body: {'id_card': null, 'pdf_portfolio': portfolio});
+      if (response.statusCode == 200) {
         return "success";
       } else {
         String? m = await response.stream.bytesToString();
@@ -158,8 +183,41 @@ class Profile {
     }
   }
 
-  ///user/update/currency/
-  ///Update Currency take Code
+  static Future<String> becomeAPhotographer() async {
+    try {
+      final response = await ApiWrapper.post('/user/request/approval/',
+          isauthenticated: true);
+      var decodedJson = json.decode(response.body);
+
+      if (response.statusCode == 201) {
+        return "success";
+      } else if (decodedJson.containsKey('error')) {
+        return decodedJson["error"];
+      } else {
+        return "Try again later";
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<String> profileSubmittedForApproval() async {
+    try {
+      final response = await ApiWrapper.get('/user/request/approval/',
+          isauthenticated: true);
+      var decodedJson = json.decode(response.body);
+
+      if (response.statusCode == 200) {
+        return "success";
+      } else if (decodedJson.containsKey('error')) {
+        return decodedJson["error"];
+      } else {
+        return "Try again later";
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
 
   static Future<int> updateCurrency(String code) async {
     try {

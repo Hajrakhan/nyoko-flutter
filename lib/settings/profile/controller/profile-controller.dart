@@ -20,7 +20,7 @@ import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
 class ProfileController extends GetxController {
-  final formKey = GlobalKey<FormState>();
+  var formKey = GlobalKey<FormState>();
 
   Rx<ProfileModel> profile = ProfileModel().obs;
   Rx<PhotographerFullProfile> photographerProfile =
@@ -58,6 +58,7 @@ class ProfileController extends GetxController {
   }
 
   DateTime? selectedDate;
+
   getProfile() async {
     isProfileLoadin.value = true;
     profile.value = await Profile.getProfile();
@@ -70,10 +71,8 @@ class ProfileController extends GetxController {
     if (storage.getItem('data_verified') != null) {
       if (storage.getItem('data_verified') &&
           storage.getItem('role') == 'photographer') {
-        print("phootgrapher");
         return true;
       }
-      print("user");
 
       return false;
     }
@@ -95,6 +94,14 @@ class ProfileController extends GetxController {
     isLoading.value = false;
   }
 
+  getProfilePortfolio() async {
+    isLoading.value = true;
+    await getProfile();
+
+    await getPortfolio();
+    isLoading.value = false;
+  }
+
   getPortfolio() => portfolioController.getPortfolioBe();
 
   get portflio => portfolioController.portfolio;
@@ -102,7 +109,6 @@ class ProfileController extends GetxController {
   initializeController() {
     error.value = "";
     isError.value = false;
-
     firstName.text = profile.value.firstName!;
     lastName.text = profile.value.lastName!;
     gender.value = genderOptions.contains(profile.value.gender)
@@ -134,7 +140,7 @@ class ProfileController extends GetxController {
     cameraController.dispose();
   }
 
-  editProfile(context) {
+  editProfile(context, {bool goBackToFirstTab = true}) async {
     if (profile.value.profileImage == "") {
       error.value = 'Please upload profile photo';
       isError.value = true;
@@ -161,22 +167,28 @@ class ProfileController extends GetxController {
           equipment: otherEquipmentController.text);
       if (formKey.currentState!.validate()) {
         EasyLoading.show(status: 'Updating');
+        int status = await Profile.updateProfile(profileModel);
+        EasyLoading.dismiss();
+        if (status == 200) {
+          error.value = "Your profile has been updated successfully.";
+          isError.value = false;
+          getProfile();
+          if (goBackToFirstTab) {
+            key.currentState!.previous();
+          }
+          return true;
 
-        Profile.updateProfile(profileModel).then((value) => {
-              EasyLoading.dismiss(),
-              if (value == 200)
-                {
-                  key.currentState!.previous(),
-
-                  //alert
-                  showSnackBar("Profile Updated Successfully", true, context),
-                  getProfile()
-                }
-              else if (value == 500)
-                {isError.value = true, error.value = "Try again Later"}
-            });
+          //alert
+        } else if (status == 500) {
+          isError.value = true;
+          error.value = "Try again Later";
+          return false;
+        }
       } else {
-        showSnackBar("Please fill all the required fields", false, context);
+        error.value =
+            "Please ensure you fill in all mandatory details correctly and try again.";
+        isError.value = true;
+        return false;
       }
     }
   }
@@ -233,7 +245,7 @@ class ProfileController extends GetxController {
           isError.value = false;
           error.value = 'Currency Updated Successfully';
           HomeController homeController = Get.find();
-          homeController.pagingController.value.refresh();
+          homeController.pagingController1.value.refresh();
         } else {
           isError.value = false;
           error.value = 'Something went wrong';
@@ -242,11 +254,25 @@ class ProfileController extends GetxController {
     }
   }
 
-  Future<String> becomePhotographer(
-      String nationalId, String? portfolio) async {
-    print('nation id is $nationalId,  $portfolio');
-    String status = await Profile.becomePhotographer(nationalId, portfolio);
+  Future<String> uplaodIdCard(
+    String nationalId,
+  ) async {
+    print('nation id is $nationalId, ');
+    String status = await Profile.uploadIdCard(nationalId);
     return status;
+  }
+
+  Future<String> uplaodPortfolioPdf(
+    String portfolio,
+  ) async {
+    print('nation id is $portfolio, ');
+    String status = await Profile.uploadPortfoliopdf(portfolio);
+    return status;
+  }
+
+  Future<String> becomePhotographer() async {
+    String? status = await Profile.becomeAPhotographer();
+    return status!;
   }
 
   uploadCoverPhoto(context) async {
@@ -262,13 +288,14 @@ class ProfileController extends GetxController {
                   {
                     getProfile(),
                     EasyLoading.dismiss(),
-                    showSnackBar("Cover Photo Updated", true, context)
+                    error.value = "Cover Photo Updated Successfuly",
+                    isError.value = false
                   }
                 else
                   {
                     EasyLoading.dismiss(),
-                    showSnackBar("Failed to update cover photo. Try again!!!",
-                        false, context)
+                    error.value = "Failed to update cover photo. Try again!!!",
+                    isError.value = false
                   }
               });
         }
@@ -304,13 +331,15 @@ class ProfileController extends GetxController {
                   {
                     getProfile(),
                     EasyLoading.dismiss(),
-                    showSnackBar("Profile Photo Updated", true, context)
+                    error.value = "Profile Photo Updated Successfully",
+                    isError.value = false
                   }
                 else
                   {
                     EasyLoading.dismiss(),
-                    showSnackBar("Failed to update profile photo. Try again!!!",
-                        false, context)
+                    error.value =
+                        "Failed to update profile photo. Try again!!!",
+                    isError.value = false
                   }
               });
         }

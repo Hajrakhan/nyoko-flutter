@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
@@ -40,6 +41,17 @@ class BlockedUsersScreen extends GetView {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        accountController.error.value != ""
+                            ? Container(
+                                padding: const EdgeInsets.only(bottom: 10),
+                                child: InfoWidget(
+                                  content: accountController.error.value!,
+                                  type: accountController.isError.value == true
+                                      ? AppString.error
+                                      : AppString.success,
+                                ),
+                              )
+                            : const SizedBox.shrink(),
                         if (accountController.blockedUsers.isEmpty) notFound(),
                         Column(
                           children: [

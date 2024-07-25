@@ -28,9 +28,9 @@ class DeleteAccount extends StatefulWidget {
 class _DeleteAccountState extends State<DeleteAccount> {
   AuthController authController = Get.find();
   final _formKey = GlobalKey<FormState>();
-  String? error;
+  String? error = "";
   bool? isError;
-  String? error1;
+  String? error1 = "";
   bool? isError1;
   int _selectedValue = 0;
   String deactivateText =
@@ -70,18 +70,16 @@ class _DeleteAccountState extends State<DeleteAccount> {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    error != null
-                        ? Container(
-                            // padding: const EdgeInsets.only(bottom: 10),
-                            child: InfoWidget(
-                              content: error!,
-                              type: isError == true
-                                  ? AppString.error
-                                  : AppString.success,
-                            ),
+                    const SizedBox(height: 20),
+                    error != ""
+                        ? InfoWidget(
+                            content: error,
+                            type: isError == true
+                                ? AppString.error
+                                : AppString.success,
                           )
                         : const SizedBox.shrink(),
+                    const SizedBox(height: 20),
                     Container(
                       width: double.infinity,
                       margin: const EdgeInsets.symmetric(
@@ -220,7 +218,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                             } else {
                               setState(() {
                                 isError = false;
-                                error = null;
+                                error = "";
                               });
                               bottomSheet();
                             }
@@ -252,8 +250,11 @@ class _DeleteAccountState extends State<DeleteAccount> {
 
   bottomSheet() {
     bool showPassword = false;
-
+    _passController.text = "";
+    error1 = "";
+    error = "";
     return showModalBottomSheet(
+
         // enableDrag: true,
         // isDismissible: true,
         isScrollControlled: true,
@@ -311,9 +312,9 @@ class _DeleteAccountState extends State<DeleteAccount> {
                         fontFamily: kFontFamily),
                   ),
                   const SizedBox(
-                    height: 12,
+                    height: 20,
                   ),
-                  error1 != null
+                  error1 != ""
                       ? Container(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: InfoWidget(
@@ -325,7 +326,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                         )
                       : const SizedBox.shrink(),
                   Padding(
-                    padding: EdgeInsets.only(top: 5),
+                    padding: EdgeInsets.only(top: 20),
                     child: inputField(
                         title: 'Current Password',
                         controller: _passController,
@@ -380,21 +381,19 @@ class _DeleteAccountState extends State<DeleteAccount> {
                                       )
                                     },
                                   );
-
-                              // authController.logout().then(
-                              //       (value) => {
-                              //         GoRouter.of(context).go('/splash'),
-                              //       },
-                              // );
                             } else if (value == 403) {
+                              setState(() {
+                                error =
+                                    "This action cannot be performed as you have an active booking. Please go to booking for more detail";
+                                isError = true;
+                              });
                               Navigator.of(context).pop();
-                              showSnackBar(
-                                  "This action cannot be performed as you have an active booking. Please go to booking for more detail",
-                                  false,
-                                  context);
                             } else if (value == 400) {
-                              Navigator.of(context).pop();
-                              showSnackBar("Inorrect Password", false, context);
+                              // Navigator.of(context).pop();
+                              setState(() {
+                                error1 = "Inorrect Password";
+                                isError1 = true;
+                              });
                             }
                           });
                         }
@@ -430,26 +429,6 @@ class _DeleteAccountState extends State<DeleteAccount> {
               ),
             );
           });
-        });
+        }).then((value) => setState(() {}));
   }
 }
-
-showSnackBar(text, bool success, context) =>
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(
-        text,
-        style: const TextStyle(
-          fontFamily: 'lato',
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: Color.fromARGB(255, 238, 238, 238),
-        ),
-      ),
-      backgroundColor: success == true
-          ? ColorConsts.kAcceptButtonColor
-          : const Color.fromARGB(255, 255, 69, 58),
-      dismissDirection: DismissDirection.up,
-      behavior: SnackBarBehavior.floating,
-      margin: EdgeInsets.only(
-          bottom: MediaQuery.of(context).size.height - 70, left: 10, right: 10),
-    ));

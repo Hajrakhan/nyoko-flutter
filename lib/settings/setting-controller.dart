@@ -97,6 +97,11 @@ class SettingController extends GetxController {
     Navigator.of(context).pop();
   }
 
+  Future<String> isProfileSubmittedForApproval() async {
+    String? status = await Profile.profileSubmittedForApproval();
+    return status;
+  }
+
   inviteOther(context) {
     if (emailController.text.isNotEmpty) {
       EasyLoading.show(status: 'Inviting...');
@@ -159,8 +164,7 @@ class SettingController extends GetxController {
       profileController.initializeController();
       DashboardController dashboardController = Get.put(DashboardController());
       dashboardController.getDashboardData();
-      PhotoshootController photoshootController =
-          Get.put(PhotoshootController());
+      PhotoshootController photoshootController = Get.find();
       photoshootController.getBookingsBe();
 
       PersistentNavBarNavigator.pushNewScreen(context,
@@ -177,15 +181,15 @@ class SettingController extends GetxController {
     Profile.switchProfile().then((value) {
       EasyLoading.dismiss();
       BottombarController bottombarController = Get.find();
-      bottombarController.onUpdated(0);
       if (value == "user") {
         bottombarController.isVerifiedPhotographer.value = false;
       } else {
         bottombarController.isVerifiedPhotographer.value = true;
       }
+      bottombarController.onUpdated(0);
+
       // NotificationC
       try {
-        Get.delete<PhotoshootController>();
         Get.delete<ChatControllerGetx>();
         Get.delete<NotificationController>();
       } catch (e) {

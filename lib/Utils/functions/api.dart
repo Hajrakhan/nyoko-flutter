@@ -233,14 +233,14 @@ class ApiWrapper {
     var request =
         http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
     //nationalIdCard policeClearance portfolio
-    if (body['nationalIdCard'] != null) {
-      request.files.add(await http.MultipartFile.fromPath(
-          'nationalIdCard', body['nationalIdCard']));
+    if (body['id_card'] != null) {
+      request.files
+          .add(await http.MultipartFile.fromPath('id_card', body['id_card']));
     }
 
-    if (body['portfolio'] != null) {
-      request.files.add(
-          await http.MultipartFile.fromPath('portfolio', body['portfolio']));
+    if (body['pdf_portfolio'] != null) {
+      request.files.add(await http.MultipartFile.fromPath(
+          'pdf_portfolio', body['pdf_portfolio']));
     }
     //_InternalLinkedHashMap<String, dynamic> convert body to it
     print(body);

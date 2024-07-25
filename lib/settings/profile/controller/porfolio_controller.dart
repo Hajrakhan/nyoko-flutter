@@ -38,7 +38,7 @@ class PortfolioController extends GetxController {
             addPortfolioBe(value[i]).then((value) => {
                   EasyLoading.dismiss(),
                   isError.value = false,
-                  error.value = 'Photos updated successfully'
+                  error.value = 'Portfolio images have been added successfully.'
                 });
           }
         }

@@ -32,7 +32,7 @@ class PackagesController extends GetxController {
   RxBool locationLoading = false.obs;
 
   Rx<BookingCatagory>? selectedCategory;
-  final formKey = GlobalKey<FormState>();
+  var formKey = GlobalKey<FormState>();
   late UpdateBookingItem bookingItemToBeUpdated;
 
   bool serviceEnabled = false;
@@ -42,9 +42,9 @@ class PackagesController extends GetxController {
   //check if the provided path is a url or a local path
   int longerThenExpected = 5;
   String currentLocation = '';
-  RxList location = <Location>[].obs;
-  RxList<LocationsModel> locations = <LocationsModel>[].obs;
-  List<int> locationIds = [];
+  Rx<Location> location = Location().obs;
+  // RxList<LocationsModel> locations = <LocationsModel>[].obs;
+  Rx<int> locationIds = (-1).obs;
 
   Rx<FindAutocompletePredictionsResponse> predictions =
       const FindAutocompletePredictionsResponse([]).obs;
@@ -87,6 +87,7 @@ class PackagesController extends GetxController {
   resetControllers() {
     predictions.value = const FindAutocompletePredictionsResponse([]);
     predictions.refresh();
+    formKey = GlobalKey<FormState>();
 
     titleController.value.text = "";
     selectedCategory = null;
@@ -97,8 +98,8 @@ class PackagesController extends GetxController {
     descriptionController.value.text = "";
     error.value = "";
     isError.value = false;
-    locationIds = [];
-    locations.value = [];
+    locationIds.value = -1;
+    location.value = Location();
   }
 
   resetErrors() {
@@ -131,6 +132,16 @@ class PackagesController extends GetxController {
         .where((element) => element.id == packages[index].catagory!.id)
         .first
         .obs;
+    // locationController.value.text = packages[index].location![0].address!;
+    location.value = Location(
+        id: packages[index].location![0].id,
+        address: packages[index].location![0].address);
+    // location.value = [
+    //   Location(
+    //       id: packages[index].location![0].id,
+    //       address: packages[index].location![0].address)
+    // ];
+    locationIds.value = packages[index].location![0].id!;
     isLoading.value = false;
     bookingItemToBeUpdated = UpdateBookingItem(
       id: packages[index].bookingItem!.id ?? 0,
@@ -149,7 +160,7 @@ class PackagesController extends GetxController {
     catagories.refresh();
   }
 
-  updatePackage(context, index) {
+  updatePackage(context, index, {bool pop = true}) async {
     if (selectedImagePath.value == "") {
       error.value = "Please select a cover image";
       isError.value = true;
@@ -180,39 +191,46 @@ class PackagesController extends GetxController {
       }
       EasyLoading.dismiss();
 
-      Bookings().updateBookingItem(bookingItem).then((value) {
-        if (value == 200) {
-          PackagesController().getPackages().then((value) {
-            isLoading.value = false;
-            isError.value = false;
-            error.value = 'Package updated';
-            getPackages();
-            profileController.getFullProfile();
-            dashboardController.getDashboardData();
-            Navigator.of(context).pop();
-            Navigator.of(context).pop();
-          });
-        }
-        if (value == 400) {
-          EasyLoading.dismiss();
-          isLoading.value = false;
-        }
-        if (value == 403) {
-          isLoading.value = false;
-          isError.value = true;
-          error.value = 'You are not authorized to edit this package';
-        }
+      int status = await Bookings().updateBookingItem(bookingItem);
+      if (status == 200) {
+        await getPackages();
+        isLoading.value = false;
+        isError.value = false;
+        error.value = 'Package updated successfully';
+        if (pop == true) {
+          profileController.getFullProfile();
 
-        //too many requests
-        if (value == 429) {
-          isLoading.value = false;
-          isError.value = true;
-          error.value = 'You Exceeded the limit of 4 packages on your account';
+          dashboardController.getDashboardData();
+
+          Navigator.of(context).pop();
+          Navigator.of(context).pop();
         }
-      });
+        return true;
+      }
+      if (status == 400) {
+        EasyLoading.dismiss();
+        isLoading.value = false;
+        return false;
+      }
+      if (status == 403) {
+        isLoading.value = false;
+        isError.value = true;
+        error.value = 'You are not authorized to edit this package';
+        return false;
+      }
+
+      //too many requests
+      if (status == 429) {
+        isLoading.value = false;
+        isError.value = true;
+        error.value = 'You Exceeded the limit of 4 packages on your account';
+        return false;
+      }
     } else {
-      error.value = "Please fill all the fields";
+      error.value =
+          "Please ensure you fill in all mandatory details correctly and try again.";
       isError.value = true;
+      return false;
     }
   }
 
@@ -237,7 +255,10 @@ class PackagesController extends GetxController {
 
     addLocation(location1).then((value) {
       packages[index].location![0].address = value.address;
-      location[0].address = value.address!;
+      // locations.add(value);
+      locationIds.value = value.id!;
+      locationSelected.value = true;
+      location.value.address = value.address!;
       location.refresh();
       packages.refresh();
       Bookings().updateLocation(value.id!, packages[index].bookingItem!.id!);
@@ -248,7 +269,7 @@ class PackagesController extends GetxController {
     EasyLoading.show(status: 'Adding location');
 
     locationController.value.text = '';
-    LocationsModel location = LocationsModel(
+    LocationsModel location1 = LocationsModel(
       name: predictions.value.predictions[index].primaryText,
       googlePlaceId: predictions.value.predictions[index].placeId,
       address: predictions.value.predictions[index].fullText,
@@ -264,26 +285,34 @@ class PackagesController extends GetxController {
           .last,
     );
     predictions.value = const FindAutocompletePredictionsResponse([]);
+
     predictions.refresh();
 
+    print(" predicitions:  ${predictions.value.predictions}");
+
     locationLoading.value = true;
-    addLocation(location).then((value) {
-      locationLoading.value = false;
-      locations.add(value);
-      locationIds.add(value.id!);
+    addLocation(location1).then((value) {
+      location.value = Location(id: value.id, address: value.address);
+      locationIds.value = value.id!;
+      print(" predicitions:  ${locationIds.value}");
+
       EasyLoading.dismiss();
       locationSelected.value = true;
+      locationLoading.value = false;
     });
   }
 
-  deleteLocation(LocationsModel e) {
-    locations.remove(e);
-    locationIds.remove(e.id);
+  deleteLocation(Location e) {
+    predictions.value = const FindAutocompletePredictionsResponse([]);
+
+    predictions.refresh();
+    location.value = Location();
+    locationIds.value = -1;
     locationSelected.value = false;
     location.refresh();
   }
 
-  createPackage(context) {
+  createPackage(context, {bool? pop = true}) async {
     if (selectedImagePath.value == "") {
       error.value = "Please select a cover image";
       isError.value = true;
@@ -291,7 +320,7 @@ class PackagesController extends GetxController {
       error.value = "Please select a category";
       isError.value = true;
     } else if (formKey.currentState!.validate()) {
-      if (locationIds.isEmpty) {
+      if (locationIds.value == -1) {
         error.value = "Please add a location";
         isError.value = true;
       }
@@ -304,7 +333,7 @@ class PackagesController extends GetxController {
         CreateBookingItem bookingItem = CreateBookingItem(
           name: titleController.value.text,
           description: descriptionController.value.text,
-          locations: locationIds,
+          locations: [locationIds.value],
           time: int.parse(durationController.value.text),
           catagoryId: selectedCategory!.value.id,
           coverImage: selectedImagePath.value,
@@ -312,45 +341,46 @@ class PackagesController extends GetxController {
           photos: photoController.value.text,
         );
         EasyLoading.show(status: 'Creating package');
-        Bookings().createnewBookingItem(bookingItem).then((value) {
-          dashboardController.getDashboardData();
+        int status = await Bookings().createnewBookingItem(bookingItem);
+        EasyLoading.dismiss();
 
+        if (status == 201) {
           getPackages();
-          EasyLoading.dismiss();
-          profileController.getFullProfile();
-          dashboardController.getDashboardData();
-          if (value == 201) {
-            EasyLoading.showSuccess('Package created successfully');
+          error.value = 'Package created successfully';
+          isError.value = false;
+          if (pop == true) {
+            profileController.getFullProfile();
+            dashboardController.getDashboardData();
             Navigator.of(context).pop();
           }
-          if (value == 400) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Something went wrong'),
-              ),
-            );
-          }
-          if (value == 403) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Unauthorized'),
-              ),
-            );
-          }
-          if (value == 500) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Server error'),
-              ),
-            );
-          }
-          //too many requests
-          if (value == 429) {
-            EasyLoading.showError(
-                'You Exceeded the limit of 4 packages on your account');
-          }
-        });
+          return true;
+        }
+        if (status == 400) {
+          error.value = 'Try again later';
+          isError.value = true;
+          return false;
+        }
+        if (status == 403) {
+          error.value = 'Unauthorized';
+          isError.value = true;
+          return false;
+        }
+        if (status == 500) {
+          error.value = 'Server error';
+          isError.value = true;
+          return false;
+        }
+        //too many requests
+        if (status == 429) {
+          EasyLoading.showError(
+              'You Exceeded the limit of 4 packages on your account');
+          return false;
+        }
       }
+    } else {
+      error.value =
+          "Please ensure you fill in all mandatory details correctly and try again.";
+      isError.value = true;
     }
   }
 }

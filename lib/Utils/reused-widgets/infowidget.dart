@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 
 class InfoWidget extends StatefulWidget {
@@ -53,7 +54,7 @@ class _InfoWidgetState extends State<InfoWidget> {
     }
     return Container(
       width: MediaQuery.of(context).size.width,
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 30),
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
       decoration: BoxDecoration(
         color: widget.type == AppString.error
             ? const Color.fromARGB(255, 255, 69, 58).withOpacity(0.22)
@@ -89,8 +90,8 @@ class _InfoWidgetState extends State<InfoWidget> {
               child: Text(
                 widget.content!,
                 style: const TextStyle(
-                  fontFamily: 'lato',
-                  fontSize: 15,
+                  fontFamily: kFontFamily,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: Color.fromARGB(255, 238, 238, 238),
                 ),

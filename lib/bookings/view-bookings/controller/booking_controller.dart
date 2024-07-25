@@ -20,7 +20,6 @@ class PhotoshootController extends GetxController {
     "Rejected",
     "Withdrawn",
     "Refunded ",
-    "Discarded"
   ];
   @override
   void onInit() {
@@ -37,8 +36,8 @@ class PhotoshootController extends GetxController {
 
   Future<void> getBookingsBe() async {
     isLoading.value = true;
-    // print(pendingBookings.length);
-    // pastBookings.refresh();
+    print(pendingBookings.length);
+    pastBookings.refresh();
     await Bookings().getBookings().then((value) => {
           bookings.value = value,
           getPendingBookingsAndSet(),

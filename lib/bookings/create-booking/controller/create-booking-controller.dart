@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/chat.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/chat_model.dart';
@@ -48,14 +49,15 @@ class CreateBookingController extends GetxController {
     error.value = "";
     await profileController
         .getPhotographerProfileById(bookingModel.photographer!.id);
-    startDateTime.value = bookingModel.startDate;
-    endDateTime.value = bookingModel.endDate;
     if (profileController.loading.value == false) {
       selectedPkg!.value = profileController
           .photographerProfile.value.bookingItems!
           .where((element) => element.id == bookingModel.bookingItemId!.id)
           .first;
     }
+    startDateTime.value = bookingModel.startDate;
+    endDateTime.value = bookingModel.endDate;
+
     location.value = bookingModel.bookingLocation!;
     descriptionController.value.text = bookingModel.about!;
   }

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookmark.dart';
+import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
@@ -11,28 +13,12 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class HomeController extends GetxController {
   Rx<int> pageSize = 8.obs;
-  Rx<PagingController<int, SearchedUserModel>> pagingController =
+
+  Rx<PagingController<int, SearchedUserModel>> pagingController1 =
       Rx(PagingController(firstPageKey: 0));
   List<SearchedUserModel>? allSearchedUsers;
   RxList<BookmarkedUserModel> bookmarkedUsers = <BookmarkedUserModel>[].obs;
   RxBool isLoading = false.obs;
-  Future<void> getPhotographerForHomeScreen(
-      int pageKey, String searchLocation) async {
-    try {
-      List<SearchedUserModel>? newItems =
-          await getInyourAO(searchLocation, pageKey: pageKey);
-      final isLastPage = newItems!.length < pageSize.value;
-      if (isLastPage) {
-        pagingController.value.appendLastPage(newItems);
-      } else {
-        final nextPageKey = pageKey + newItems.length;
-        pagingController.value.appendPage(newItems, nextPageKey);
-      }
-    } catch (error) {
-      print(error);
-      pagingController.value.error = error;
-    }
-  }
 
   Future<bool?>? bookmarkUser(photographerId) async {
     int? response = await UserData().bookmarkUser(photographerId);
@@ -45,20 +31,45 @@ class HomeController extends GetxController {
     // }
   }
 
-  Future<List<SearchedUserModel>?> getInyourAO(String search,
-      {int? pageKey}) async {
-    List<SearchedUserModel>? searchedList = await SearchData()
-        .searchUser(search, pageKey: pageKey, pageSize: pageSize.value);
-    allSearchedUsers = searchedList;
-    return searchedList;
-  }
-
   @override
   void onInit() {
-    pagingController.value.addPageRequestListener((pageKey) {
-      getPhotographerForHomeScreen(pageKey, 'Doha, Qatar');
+    print('here');
+    pagingController1.value.addPageRequestListener((pageKey) {
+      getPaginatedPhotographers(
+        pageKey,
+      );
     });
+
     super.onInit();
+  }
+
+  Future<void> getPaginatedPhotographers(int pageKey) async {
+    try {
+      List<SearchedUserModel> newItems = await SearchData().searchUser(
+          'Doha, Qatar',
+          pageKey: pageKey,
+          pageSize: pageSize.value);
+      List<SearchedUserModel> filteredNewItems;
+      if (pagingController1.value.itemList != null) {
+        print('hi');
+        filteredNewItems = newItems.where((newItem) {
+          return !pagingController1.value.itemList!.any((currentItem) =>
+              currentItem.photographer!.id == newItem.photographer!.id);
+        }).toList();
+      } else {
+        filteredNewItems = newItems;
+      }
+
+      final isLastPage = filteredNewItems.length < pageSize.value;
+      if (isLastPage) {
+        pagingController1.value.appendLastPage(filteredNewItems);
+      } else {
+        final nextPageKey = pageKey + filteredNewItems.length;
+        pagingController1.value.appendPage(filteredNewItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController1.value.error = error;
+    }
   }
 
   openPhotographerProfile(context, id, searched) {

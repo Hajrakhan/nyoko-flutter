@@ -134,6 +134,20 @@ class ProfileShow extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const SizedBox(
+          height: 20,
+        ),
+        profileController.error.value != ""
+            ? Container(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: InfoWidget(
+                  content: profileController.error.value,
+                  type: profileController.isError.value == true
+                      ? AppString.error
+                      : AppString.success,
+                ),
+              )
+            : const SizedBox.shrink(),
         Center(
           child: Container(
             height: 200,

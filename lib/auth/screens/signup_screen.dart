@@ -55,8 +55,8 @@ class SignupScreen extends StatelessWidget {
                           GestureDetector(
                               onTap: () {
                                 Get.delete<LoginController>();
-                                GoRouter.of(context)
-                                    .replace('/${AppRoutes.loginScreen}');
+                                GoRouter.of(context).pushReplacement(
+                                    '/${AppRoutes.loginScreen}');
                               },
                               child: Text(AppString.signInButton,
                                   style: AppStyles.smallBodySemiBoldUnderlined(

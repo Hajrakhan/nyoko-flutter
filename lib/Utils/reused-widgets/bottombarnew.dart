@@ -30,6 +30,7 @@ class BottombarController extends GetxController {
   NotificationController notificationController = Get.find();
   ChatControllerGetx chatController = Get.find();
   Rx<bool> isVerifiedPhotographer = false.obs;
+  HomeController homeController = Get.find();
 
   oninit() {}
   @override
@@ -45,8 +46,9 @@ class BottombarController extends GetxController {
   get notificationOnOtherSide => notificationController.haveNewNotifications();
 
   onUpdated(int index) {
+    print("isVerifiedPhotographer.value ${isVerifiedPhotographer.value}");
     notificationController.unseenMessage();
-    if (ProfileController().isVerifiedPhotographer) {
+    if (isVerifiedPhotographer.value) {
       if (index == 0) {
         photoshootController.getBookingsBe();
         dashboardController.getDashboardData();
@@ -59,8 +61,7 @@ class BottombarController extends GetxController {
       }
     } else {
       if (index == 0) {
-        HomeController homeController = Get.find();
-        homeController.pagingController.value.refresh();
+        homeController.pagingController1.value.refresh();
       } else if (index == 1) {
         photoshootController.getBookingsBe();
       } else if (index == 2) {

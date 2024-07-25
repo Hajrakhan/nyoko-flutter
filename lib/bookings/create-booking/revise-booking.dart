@@ -15,6 +15,7 @@ import 'package:nyoko/bookings/create-booking/widgets/map.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ReviseBookingScreen extends StatelessWidget {
   ReviseBookingScreen(
@@ -220,8 +221,8 @@ class ReviseBookingScreen extends StatelessWidget {
               child: TextFormField(
                   controller:
                       createBookingController.descriptionController.value,
-                  maxLines: 8,
-                  minLines: 5,
+                  maxLines: 10,
+                  minLines: 6,
                   maxLength: 400,
                   keyboardType: TextInputType.text,
                   autofocus: false,
@@ -450,7 +451,6 @@ class ReviseBookingScreen extends StatelessWidget {
                         Obx(
                           () => GestureDetector(
                             onTap: () => {
-                              print('hi'),
                               showDatePicker(
                                   context: context,
                                   initialDate: createBookingController
@@ -627,7 +627,21 @@ class ReviseBookingScreen extends StatelessWidget {
                   Obx(() => createBookingController
                               .profileController.loading.value ==
                           true
-                      ? SizedBox()
+                      ? Shimmer.fromColors(
+                          baseColor: Colors.black26,
+                          highlightColor: Colors.grey[300]!,
+                          child: Container(
+                            width: double.infinity,
+                            height: 40,
+                            decoration: const BoxDecoration(
+                              color: ColorConsts.kCardsColor,
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(
+                                    AlignmentConstants.borderRadius),
+                              ),
+                            ),
+                          ),
+                        )
                       : SizedBox(
                           width: double.infinity,
                           child: DropdownButtonFormField(

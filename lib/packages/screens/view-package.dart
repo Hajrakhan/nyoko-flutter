@@ -25,8 +25,8 @@ class ViewPackage extends StatelessWidget {
   Widget build(BuildContext context) {
     PackagesController packagesController = Get.find();
 
-    packagesController.location.value =
-        packagesController.packages[index].location!;
+    // packagesController.location.value =
+    //     packagesController.packages[index].location!;
     return Scaffold(
         extendBodyBehindAppBar: true,
         key: _scaffoldKey,
@@ -419,8 +419,9 @@ class ViewPackage extends StatelessWidget {
                                     clipBehavior: Clip.antiAlias,
                                     spacing: 10,
                                     children: [
-                                      for (var location
-                                          in packagesController.location.value)
+                                      if (packagesController
+                                              .locationIds.value !=
+                                          -1)
                                         Chip(
                                           padding: EdgeInsets.zero,
                                           shape: const RoundedRectangleBorder(
@@ -434,7 +435,11 @@ class ViewPackage extends StatelessWidget {
                                             children: [
                                               Flexible(
                                                 child: Text(
-                                                  location.address ?? "",
+                                                  packagesController
+                                                          .packages[index]
+                                                          .location![0]
+                                                          .address ??
+                                                      "",
                                                   style: const TextStyle(
                                                       fontSize: 15,
                                                       fontWeight:

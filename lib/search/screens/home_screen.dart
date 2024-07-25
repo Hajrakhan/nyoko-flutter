@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/search/widgets/search_photographer.dart';
 import 'package:nyoko/search/widgets/user-lazy-loading.dart';
@@ -12,7 +13,7 @@ import 'package:nyoko/search/widgets/user_card.dart';
 
 class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});
-  HomeController controller = Get.put(HomeController());
+  HomeController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -32,11 +33,11 @@ class HomeScreen extends StatelessWidget {
               Obx(() => Expanded(
                     child: PagedListView<int, SearchedUserModel>(
                         padding: const EdgeInsets.all(0),
-                        pagingController: controller.pagingController.value,
+                        pagingController: controller.pagingController1.value,
                         builderDelegate:
                             PagedChildBuilderDelegate<SearchedUserModel>(
                                 noItemsFoundIndicatorBuilder: (context) {
-                          controller.pagingController.refresh();
+                          // controller.pagingController1.refresh();
                           return nothingFound("No photographers Found");
                         }, firstPageProgressIndicatorBuilder: (context) {
                           return userCardLazyLoading();
@@ -50,7 +51,7 @@ class HomeScreen extends StatelessWidget {
                                 onBookmark: () async {
                                   bool? isBookmarked =
                                       await controller.bookmarkUser(controller
-                                          .pagingController
+                                          .pagingController1
                                           .value
                                           .itemList![index]
                                           .photographer!
@@ -58,11 +59,11 @@ class HomeScreen extends StatelessWidget {
                                   if (isBookmarked == true) {
                                     searched.isBookmarked =
                                         !searched.isBookmarked!;
-                                    controller.pagingController.refresh();
+                                    controller.pagingController1.refresh();
                                   }
                                 },
                                 user: controller
-                                    .pagingController.value.itemList![index],
+                                    .pagingController1.value.itemList![index],
                               ));
                         })),
                   ))
