@@ -285,13 +285,17 @@ class PackagesController extends GetxController {
           .last,
     );
     predictions.value = const FindAutocompletePredictionsResponse([]);
-    predictions.value.predictions.clear();
+
     predictions.refresh();
+
+    print(" predicitions:  ${predictions.value.predictions}");
 
     locationLoading.value = true;
     addLocation(location1).then((value) {
       location.value = Location(id: value.id, address: value.address);
       locationIds.value = value.id!;
+      print(" predicitions:  ${locationIds.value}");
+
       EasyLoading.dismiss();
       locationSelected.value = true;
       locationLoading.value = false;
@@ -299,13 +303,16 @@ class PackagesController extends GetxController {
   }
 
   deleteLocation(Location e) {
+    predictions.value = const FindAutocompletePredictionsResponse([]);
+
+    predictions.refresh();
     location.value = Location();
     locationIds.value = -1;
     locationSelected.value = false;
     location.refresh();
   }
 
-  createPackage(context, {bool? pop = true}) {
+  createPackage(context, {bool? pop = true}) async {
     if (selectedImagePath.value == "") {
       error.value = "Please select a cover image";
       isError.value = true;
@@ -334,39 +341,46 @@ class PackagesController extends GetxController {
           photos: photoController.value.text,
         );
         EasyLoading.show(status: 'Creating package');
-        Bookings().createnewBookingItem(bookingItem).then((value) {
-          dashboardController.getDashboardData();
+        int status = await Bookings().createnewBookingItem(bookingItem);
+        EasyLoading.dismiss();
 
+        if (status == 201) {
           getPackages();
-          EasyLoading.dismiss();
-          profileController.getFullProfile();
-          dashboardController.getDashboardData();
-          if (value == 201) {
-            error.value = 'Package created successfully';
-            isError.value = false;
-            if (pop == true) {
-              Navigator.of(context).pop();
-            }
+          error.value = 'Package created successfully';
+          isError.value = false;
+          if (pop == true) {
+            profileController.getFullProfile();
+            dashboardController.getDashboardData();
+            Navigator.of(context).pop();
           }
-          if (value == 400) {
-            error.value = 'Try again later';
-            isError.value = true;
-          }
-          if (value == 403) {
-            error.value = 'Unauthorized';
-            isError.value = true;
-          }
-          if (value == 500) {
-            error.value = 'Server error';
-            isError.value = true;
-          }
-          //too many requests
-          if (value == 429) {
-            EasyLoading.showError(
-                'You Exceeded the limit of 4 packages on your account');
-          }
-        });
+          return true;
+        }
+        if (status == 400) {
+          error.value = 'Try again later';
+          isError.value = true;
+          return false;
+        }
+        if (status == 403) {
+          error.value = 'Unauthorized';
+          isError.value = true;
+          return false;
+        }
+        if (status == 500) {
+          error.value = 'Server error';
+          isError.value = true;
+          return false;
+        }
+        //too many requests
+        if (status == 429) {
+          EasyLoading.showError(
+              'You Exceeded the limit of 4 packages on your account');
+          return false;
+        }
       }
+    } else {
+      error.value =
+          "Please ensure you fill in all mandatory details correctly and try again.";
+      isError.value = true;
     }
   }
 }

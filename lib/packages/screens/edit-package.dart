@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -27,6 +29,7 @@ class EditPkgWidget extends StatelessWidget {
   final int index;
   EditPkgWidget({super.key, this.pkg, required this.index});
   final RegExp urlRegex = RegExp(r'^(?:[a-z]+:)?//', caseSensitive: false);
+  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
 
   @override
   Widget build(BuildContext context) {
@@ -298,6 +301,7 @@ class EditPkgWidget extends StatelessWidget {
                             const SizedBox(height: 20),
                             inputField(
                                 title: 'Title',
+                                required: true,
                                 controller:
                                     packagesController.titleController.value,
                                 inputType: TextInputType.text,
@@ -307,6 +311,7 @@ class EditPkgWidget extends StatelessWidget {
                             //price Feild with trailing icon
                             inputField(
                               title: 'Price Per Hour',
+                              required: true,
                               trailingIcon: GestureDetector(
                                 onTap: () {},
                                 child: Container(
@@ -364,8 +369,10 @@ class EditPkgWidget extends StatelessWidget {
                                 inputType: TextInputType.text,
                                 obscureText: false,
                                 maxLines: 8,
+                                minLines: 4,
+                                required: true,
                                 validator: Validators.descriptionValidation),
-                            const SizedBox(height: 30),
+                            const SizedBox(height: 10),
                             packagesController.predictions.value.predictions
                                         .isNotEmpty &&
                                     packagesController.locationIds.value == -1
@@ -395,32 +402,6 @@ class EditPkgWidget extends StatelessWidget {
                                   )
                                 : const SizedBox(),
                             const SizedBox(height: 20),
-                            //show locations selected in chips
-                            Chip(
-                              backgroundColor: ColorConsts.kBackgroundColor,
-                              shape: RoundedRectangleBorder(
-                                side: const BorderSide(
-                                    color: ColorConsts.kHeadingsAndLogosColor),
-                                borderRadius: BorderRadius.circular(
-                                    AlignmentConstants.borderRadius),
-                              ),
-                              label: Text(
-                                '${packagesController.location.value.address}',
-                                style: const TextStyle(
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600),
-                              ),
-                              deleteIcon: const Icon(
-                                Icons.cancel_outlined,
-                                size: 16,
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                              ),
-                              onDeleted: () {
-                                packagesController.deleteLocation(
-                                    packagesController.location.value);
-                              },
-                            ),
 
                             buttonCustom(
                                 context: context,

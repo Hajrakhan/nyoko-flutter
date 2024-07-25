@@ -268,7 +268,7 @@ class CreatePkgWidget extends StatelessWidget {
                               obscureText: false,
                               validator: Validators.titleValidation),
 
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 12),
                           inputField(
                               title: 'Package Description',
                               required: true,
@@ -276,11 +276,10 @@ class CreatePkgWidget extends StatelessWidget {
                                   .descriptionController.value,
                               inputType: TextInputType.text,
                               obscureText: false,
-                              maxLines: 5,
-                              maxLength: 500,
+                              maxLines: 8,
+                              minLines: 4,
                               validator: Validators.descriptionValidation),
-                          const SizedBox(height: 20),
-                          //price Feild with trailing icon
+                          const SizedBox(height: 12),
 
                           inputField(
                             title: 'Price Per Hour',
@@ -333,7 +332,7 @@ class CreatePkgWidget extends StatelessWidget {
                             validator: Validators.priceValidation,
                           ),
 
-                          const SizedBox(height: 30),
+                          const SizedBox(height: 15),
                           //A feild to search for a location
                           //hide the feild is locationids is not empty
                           packagesController.locationIds.value == -1

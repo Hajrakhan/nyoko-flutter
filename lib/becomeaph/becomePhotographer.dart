@@ -79,6 +79,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
             packagesController.isError.value = false;
             profileController.portfolioController.isError.value = false;
             profileController.initializeController();
+            packagesController.resetControllers();
 
             if (currentIndex == 0) {
               Navigator.pop(context);
@@ -139,7 +140,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     ReusedWidgets.headingWidget('Add a Package'),
                     const SizedBox(height: 10),
                     const Text(
-                      'Elevate your presence by adding a package to showcase your profile',
+                      'Elevate your presence by adding a package to showcase your profile.',
                       style: TextStyle(
                         color: ColorConsts.kBodyTextColor,
                         fontSize: 14,
@@ -419,8 +420,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                       .descriptionController.value,
                                   inputType: TextInputType.text,
                                   obscureText: false,
-                                  maxLines: 5,
-                                  maxLength: 500,
+                                  maxLines: 8,
+                                  minLines: 4,
                                   required: true,
                                   validator: Validators.descriptionValidation),
                               //price Feild with trailing icon
@@ -532,10 +533,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                                 )),
                                             onTap: () => {
                                                   if (packagesController
-                                                          .packages[0]
-                                                          .bookingItem!
-                                                          .id !=
-                                                      null)
+                                                      .packages.isNotEmpty)
                                                     {
                                                       packagesController
                                                           .onLocationUpdated(
@@ -599,21 +597,30 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                     bool status = false;
                                     _scrollToTop();
                                     if (packagesController
-                                            .packages[0].bookingItem!.id !=
-                                        null) {
+                                        .packages.isNotEmpty) {
                                       status = await packagesController
                                           .updatePackage(
                                               pop: false, context, 0);
+                                      if (status == true) {
+                                        packagesController.error.value = "";
+                                        EasyLoading.showSuccess(
+                                            "Package updated successfully");
+                                        setState(() {
+                                          currentIndex = 4;
+                                        });
+                                      }
                                     } else {
                                       status = await packagesController
                                           .createPackage(context, pop: false);
-                                    }
-                                    if (status == true) {
-                                      EasyLoading.showSuccess("Package added");
+                                      if (status == true) {
+                                        packagesController.error.value = "";
+                                        EasyLoading.showSuccess(
+                                            "Package created successfully");
 
-                                      setState(() {
-                                        currentIndex = 4;
-                                      });
+                                        setState(() {
+                                          currentIndex = 4;
+                                        });
+                                      }
                                     }
                                   }),
                               const SizedBox(
@@ -1122,6 +1129,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               height: 46,
                               child: ElevatedButton(
                                 onPressed: () async {
+                                  _scrollToTop();
                                   bool status = await profileController
                                       .editProfile(context,
                                           goBackToFirstTab: false);
@@ -1179,11 +1187,11 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ReusedWidgets.headingWidget('Upload Your Portfolio '),
+            ReusedWidgets.headingWidget('Upload your Portfolio '),
             const SizedBox(height: 10),
             const Center(
               child: Text(
-                'Upload up to 10 of your best images that will be shown in your portfolio',
+                'Upload up to 10 of your best images that will be shown in your portfolio.',
                 style: TextStyle(
                   color: ColorConsts.kBodyTextColor,
                   fontSize: 14,

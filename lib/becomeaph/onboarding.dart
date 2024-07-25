@@ -155,10 +155,8 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                             textStyle: const TextStyle(
                               color: ColorConsts.kHeadingsAndLogosColor,
                               fontSize: 24,
-                              fontFamily: "latoregular",
+                              fontFamily: kFontFamily,
                               fontWeight: FontWeight.w700,
-                              height: 1.5,
-                              letterSpacing: 1,
                             ),
                           ),
                         ],
