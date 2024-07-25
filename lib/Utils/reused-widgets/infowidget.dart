@@ -54,7 +54,7 @@ class _InfoWidgetState extends State<InfoWidget> {
     }
     return Container(
       width: MediaQuery.of(context).size.width,
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 30),
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
       decoration: BoxDecoration(
         color: widget.type == AppString.error
             ? const Color.fromARGB(255, 255, 69, 58).withOpacity(0.22)

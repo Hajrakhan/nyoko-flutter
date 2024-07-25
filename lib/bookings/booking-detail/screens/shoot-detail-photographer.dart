@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/photovault/upload.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
@@ -153,10 +154,18 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
                                               photovaultController.link.value =
                                                   link.text;
                                               Navigator.of(context).pop();
-                                              showSnackBar(
-                                                  "Link successfully attached, now you can deliver the booking",
-                                                  true,
-                                                  context);
+                                              if (bookingStatus ==
+                                                  "Confirmed") {
+                                                showSnackBar(
+                                                    "Link successfully attached, now you can deliver the booking",
+                                                    true,
+                                                    context);
+                                              } else {
+                                                showSnackBar(
+                                                    "Link successfully updated",
+                                                    true,
+                                                    context);
+                                              }
                                             } else {
                                               showSnackBar(
                                                   "Failed to attach Link. Try again later!!!",

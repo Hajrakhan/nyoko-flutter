@@ -208,9 +208,13 @@ class AccountController extends GetxController {
   }
 
   unBlockAccount(int userId, index, context) async {
-    await UserData().unblockUser(userId).then((value) {
+    await UserData().unblockUser(userId).then((value) async {
       if (value == 200) {
-        showSnackBar("The user has been unblocked.", true, context);
+        error.value = "The user has been unblocked.";
+        isError.value = false;
+        await Future.delayed(Duration(seconds: 3));
+        error.value = "";
+
         HomeController homeController = Get.find();
         homeController.pagingController1.value.refresh();
 
@@ -218,31 +222,8 @@ class AccountController extends GetxController {
         print(blockedUsers.length);
         blockedUsers.refresh();
       } else {
-        showSnackBar(
-            "Failed to unblock user. Try again later!", false, context);
+        error.value = "Failed to unblock user. Try again later!";
       }
     });
   }
-
-  showSnackBar(text, bool success, context) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(
-          text,
-          style: const TextStyle(
-            fontFamily: 'lato',
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: Color.fromARGB(255, 238, 238, 238),
-          ),
-        ),
-        backgroundColor: success == true
-            ? ColorConsts.kAcceptButtonColor
-            : const Color.fromARGB(255, 255, 69, 58),
-        dismissDirection: DismissDirection.up,
-        behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.only(
-            bottom: MediaQuery.of(context).size.height - 70,
-            left: 10,
-            right: 10),
-      ));
 }

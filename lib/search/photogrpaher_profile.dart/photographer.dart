@@ -15,6 +15,7 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -965,28 +966,6 @@ class PhotographerProfile extends StatelessWidget {
           );
         });
   }
-
-  showSnackBar(text, bool success, context) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(
-          text,
-          style: const TextStyle(
-            fontFamily: 'lato',
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: Color.fromARGB(255, 238, 238, 238),
-          ),
-        ),
-        backgroundColor: success == true
-            ? ColorConsts.kAcceptButtonColor
-            : const Color.fromARGB(255, 255, 69, 58),
-        dismissDirection: DismissDirection.up,
-        behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.only(
-            bottom: MediaQuery.of(context).size.height - 70,
-            left: 10,
-            right: 10),
-      ));
 
   _showReportTextBoxBottomSheet(Template template,
       PhotographerFullProfile snapshot, context, bool blockAsWell) {

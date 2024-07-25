@@ -420,28 +420,6 @@ class Dispute extends StatelessWidget {
     }
   }
 
-  showSnackBar(text, bool success, context) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(
-          text,
-          style: const TextStyle(
-            fontFamily: 'lato',
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: Color.fromARGB(255, 238, 238, 238),
-          ),
-        ),
-        backgroundColor: success == true
-            ? ColorConsts.kAcceptButtonColor
-            : const Color.fromARGB(255, 255, 69, 58),
-        dismissDirection: DismissDirection.up,
-        behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.only(
-            bottom: MediaQuery.of(context).size.height - 80,
-            left: 10,
-            right: 10),
-      ));
-
   Widget headingAndBody(String? t1, String? t2) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -462,3 +440,25 @@ class Dispute extends StatelessWidget {
     );
   }
 }
+
+showSnackBar(text, bool success, context) =>
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(
+        text,
+        style: const TextStyle(
+          fontFamily: 'lato',
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: Color.fromARGB(255, 238, 238, 238),
+        ),
+      ),
+      backgroundColor: success == false
+          ? const Color.fromARGB(255, 255, 69, 58).withOpacity(0.70)
+          : const Color.fromARGB(255, 52, 199, 89).withOpacity(0.70),
+      dismissDirection: DismissDirection.up,
+      behavior: SnackBarBehavior.floating,
+      margin: EdgeInsets.only(
+          bottom: MediaQuery.of(context).size.height - 100,
+          left: 10,
+          right: 10),
+    ));
