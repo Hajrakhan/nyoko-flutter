@@ -161,14 +161,26 @@ class CreatePkgWidget extends StatelessWidget {
                                           menuMaxHeight: 300,
                                           alignment: Alignment.centerLeft,
                                           decoration: InputDecoration(
-                                            label: const Text(
-                                              "Category",
-                                              style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.w400,
-                                                color:
-                                                    ColorConsts.kBodyTextColor,
-                                              ),
+                                            label: const Row(
+                                              children: [
+                                                Text(
+                                                  "Category",
+                                                  style: TextStyle(
+                                                    fontSize: 14,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: ColorConsts
+                                                        .kBodyTextColor,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  ' *',
+                                                  style: TextStyle(
+                                                    fontSize: 14,
+                                                    fontWeight: FontWeight.bold,
+                                                    color: Colors.red,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                             focusedBorder: OutlineInputBorder(
                                               borderRadius:
@@ -248,6 +260,7 @@ class CreatePkgWidget extends StatelessWidget {
                           const SizedBox(height: 20),
                           inputField(
                               title: 'Title',
+                              required: true,
                               controller:
                                   packagesController.titleController.value,
                               maxLength: 100,
@@ -258,6 +271,7 @@ class CreatePkgWidget extends StatelessWidget {
                           const SizedBox(height: 20),
                           inputField(
                               title: 'Package Description',
+                              required: true,
                               controller: packagesController
                                   .descriptionController.value,
                               inputType: TextInputType.text,
@@ -270,6 +284,7 @@ class CreatePkgWidget extends StatelessWidget {
 
                           inputField(
                             title: 'Price Per Hour',
+                            required: true,
                             trailingIcon: GestureDetector(
                               onTap: () {},
                               child: Container(
@@ -318,7 +333,7 @@ class CreatePkgWidget extends StatelessWidget {
                             validator: Validators.priceValidation,
                           ),
 
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 30),
                           //A feild to search for a location
                           //hide the feild is locationids is not empty
                           packagesController.locationIds.value == -1
@@ -326,6 +341,7 @@ class CreatePkgWidget extends StatelessWidget {
                                   padding: const EdgeInsets.only(bottom: 20),
                                   child: inputField(
                                       title: 'Search Location',
+                                      required: true,
                                       controller: packagesController
                                           .locationController.value,
                                       inputType: TextInputType.text,
@@ -371,33 +387,33 @@ class CreatePkgWidget extends StatelessWidget {
                                   },
                                 )
                               : const SizedBox(),
-                          const SizedBox(height: 20),
                           //show locations selected in chips
-                          Chip(
-                            backgroundColor: ColorConsts.kBackgroundColor,
-                            shape: RoundedRectangleBorder(
-                              side: const BorderSide(
-                                  color: ColorConsts.kHeadingsAndLogosColor),
-                              borderRadius: BorderRadius.circular(
-                                  AlignmentConstants.borderRadius),
+                          if (packagesController.locationIds.value != -1)
+                            Chip(
+                              backgroundColor: ColorConsts.kBackgroundColor,
+                              shape: RoundedRectangleBorder(
+                                side: const BorderSide(
+                                    color: ColorConsts.kHeadingsAndLogosColor),
+                                borderRadius: BorderRadius.circular(
+                                    AlignmentConstants.borderRadius),
+                              ),
+                              label: Text(
+                                '${packagesController.location.value.address}',
+                                style: const TextStyle(
+                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600),
+                              ),
+                              deleteIcon: const Icon(
+                                Icons.cancel_outlined,
+                                size: 16,
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                              ),
+                              onDeleted: () {
+                                packagesController.deleteLocation(
+                                    packagesController.location.value);
+                              },
                             ),
-                            label: Text(
-                              '${packagesController.location.value.address}',
-                              style: const TextStyle(
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600),
-                            ),
-                            deleteIcon: const Icon(
-                              Icons.cancel_outlined,
-                              size: 16,
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                            ),
-                            onDeleted: () {
-                              packagesController.deleteLocation(
-                                  packagesController.location.value);
-                            },
-                          ),
 
                           const SizedBox(height: 30),
                           //button to  submit the form

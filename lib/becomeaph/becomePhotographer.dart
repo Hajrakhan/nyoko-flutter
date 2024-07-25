@@ -883,7 +883,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ReusedWidgets.headingWidget('Complete your profile'),
+                    ReusedWidgets.headingWidget('Complete Your Profile'),
                     const SizedBox(height: 10),
                     const Center(
                       child: Text(
@@ -1589,7 +1589,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ReusedWidgets.headingWidget('Upload ID CARD '),
+            ReusedWidgets.headingWidget('Upload ID Card '),
             const SizedBox(height: 10),
             Center(
               child: Text(
@@ -1635,18 +1635,82 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                 fit: BoxFit.fitWidth,
                                 imageUrl:
                                     profileController.profile.value.idCard!))
-                        : Container(
-                            height: 250,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              image: DecorationImage(
-                                image: nationalId == ''
-                                    ? const AssetImage(
-                                        'assets/idacrd-placeholder.png')
-                                    : FileImage(File(nationalId))
-                                        as ImageProvider,
-                                fit: BoxFit.fitWidth,
+                        : TextButton(
+                            onPressed: () async {
+                              bool? temp = await checkForPermissions(context);
+                              if (temp == true) {
+                                ImagePicker()
+                                    .pickImage(
+                                        source: ImageSource.gallery,
+                                        requestFullMetadata: false)
+                                    .then((value) async {
+                                  if (value != null) {
+                                    EasyLoading.show(status: "Uploading");
+                                    String status = await ProfileController()
+                                        .uplaodIdCard(value.path);
+                                    if (status == "success") {
+                                      EasyLoading.showSuccess(
+                                          "ID Card has been uploaded successfully.");
+                                      await Future.delayed(
+                                          Duration(seconds: 2));
+                                      EasyLoading.dismiss();
+                                      setState(() {
+                                        nationalId = value.path;
+                                      });
+                                      profileController.isError.value = false;
+                                      profileController
+                                          .profile.value.cardAttached = true;
+                                    } else {
+                                      profileController.error.value = status;
+                                      profileController.isError.value = false;
+                                    }
+                                  }
+                                });
+                              }
+                            },
+                            child: Container(
+                              height: 200,
+                              width: double.infinity,
+                              margin:
+                                  const EdgeInsets.symmetric(horizontal: 10),
+                              decoration: BoxDecoration(
+                                color: ColorConsts.kCardsColor,
+                                borderRadius: BorderRadius.circular(20),
+                                //dash border
+                                border: Border.all(
+                                    color: ColorConsts.kCardsColor,
+                                    width: 2,
+                                    style: BorderStyle.solid),
+                              ),
+                              child: const Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.add_box_outlined,
+                                    color: ColorConsts.kBodyTextColor,
+                                    size: 50,
+                                  ),
+                                  Text(
+                                    'Upload ID Card',
+                                    style: TextStyle(
+                                      color: ColorConsts.kBodyTextColor,
+                                      fontSize: 16,
+                                      fontFamily: kFontFamily,
+                                    ),
+                                  ),
+                                  Center(
+                                    child: Text(
+                                      'Upload ID card by clicking here',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        color: ColorConsts.kBodyTextColor,
+                                        fontSize: 12,
+                                        fontFamily: kFontFamily,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
@@ -1655,43 +1719,49 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
             const SizedBox(height: 20),
             buttonCustom(
                 context: context,
-                title: nationalId != "" ||
-                        profileController.profile.value.idCard != null
-                    ? "ID Card Attached"
-                    : 'Upload ID Card',
+                title: "Next",
+                // nationalId != "" ||
+                //         profileController.profile.value.idCard != null
+                //     ? "ID Card Attached"
+                //     : 'Upload ID Card',
                 onPressed: () async {
-                  if (nationalId == '') {
-                    bool? temp = await checkForPermissions(context);
-                    if (temp == true) {
-                      ImagePicker()
-                          .pickImage(
-                              source: ImageSource.gallery,
-                              requestFullMetadata: false)
-                          .then((value) async {
-                        if (value != null) {
-                          EasyLoading.show(status: "Uploading");
-                          String status = await ProfileController()
-                              .uplaodIdCard(value.path);
-                          EasyLoading.dismiss();
-                          if (status == "success") {
-                            EasyLoading.showSuccess(
-                                "ID Card has been uploaded successfully.");
-                            setState(() {
-                              nationalId = value.path;
-                              currentIndex = 0;
-                            });
-                            profileController.isError.value = false;
-                            profileController.profile.value.cardAttached = true;
-                          } else {
-                            profileController.error.value = status;
-                            profileController.isError.value = false;
-                          }
-                        }
+                  print(profileController.profile.value.profileImage == "" &&
+                      profileController.profile.value.coverImage == "" &&
+                      profileController.profile.value.firstName == "" &&
+                      profileController.profile.value.lastName == "" &&
+                      profileController.profile.value.homeLocation == "" &&
+                      profileController.profile.value.about == "" &&
+                      profileController
+                          .portfolioController.portfolio.isNotEmpty &&
+                      packagesController.packages.isNotEmpty &&
+                      profileController.profile.value.cardAttached!);
+                  if (profileController.profile.value.profileImage != "" &&
+                      profileController.profile.value.coverImage != "" &&
+                      profileController.profile.value.firstName != "" &&
+                      profileController.profile.value.lastName != "" &&
+                      profileController.profile.value.homeLocation != "" &&
+                      profileController.profile.value.about != "" &&
+                      profileController
+                          .portfolioController.portfolio.isNotEmpty &&
+                      packagesController.packages.isNotEmpty &&
+                      profileController.profile.value.cardAttached!) {
+                    String status =
+                        await profileController.becomePhotographer();
+                    if (status == "success") {
+                      setState(() {
+                        currentIndex = 5;
                       });
+                    } else {
+                      profileController.error.value = status;
+                      profileController.isError.value = true;
                     }
+                  } else {
+                    setState(() {
+                      currentIndex = 0;
+                    });
                   }
                 }),
-            SizedBox(
+            const SizedBox(
               height: 30,
             )
           ],

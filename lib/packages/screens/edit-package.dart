@@ -195,14 +195,28 @@ class EditPkgWidget extends StatelessWidget {
                                             menuMaxHeight: 300,
                                             alignment: Alignment.centerLeft,
                                             decoration: InputDecoration(
-                                              label: const Text(
-                                                "Category",
-                                                style: TextStyle(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: ColorConsts
-                                                      .kBodyTextColor,
-                                                ),
+                                              label: const Row(
+                                                children: [
+                                                  Text(
+                                                    "Category",
+                                                    style: TextStyle(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: ColorConsts
+                                                          .kBodyTextColor,
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    ' *',
+                                                    style: TextStyle(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color: Colors.red,
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
                                               focusedBorder: OutlineInputBorder(
                                                 borderRadius:

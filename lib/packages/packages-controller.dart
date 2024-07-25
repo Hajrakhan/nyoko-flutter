@@ -269,7 +269,7 @@ class PackagesController extends GetxController {
     EasyLoading.show(status: 'Adding location');
 
     locationController.value.text = '';
-    LocationsModel location = LocationsModel(
+    LocationsModel location1 = LocationsModel(
       name: predictions.value.predictions[index].primaryText,
       googlePlaceId: predictions.value.predictions[index].placeId,
       address: predictions.value.predictions[index].fullText,
@@ -285,15 +285,16 @@ class PackagesController extends GetxController {
           .last,
     );
     predictions.value = const FindAutocompletePredictionsResponse([]);
+    predictions.value.predictions.clear();
     predictions.refresh();
 
     locationLoading.value = true;
-    addLocation(location).then((value) {
-      locationLoading.value = false;
-      // locations.add(value);
+    addLocation(location1).then((value) {
+      location.value = Location(id: value.id, address: value.address);
       locationIds.value = value.id!;
       EasyLoading.dismiss();
       locationSelected.value = true;
+      locationLoading.value = false;
     });
   }
 
