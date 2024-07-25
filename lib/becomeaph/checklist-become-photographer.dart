@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/settings/profile/profile-screen.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -173,7 +168,7 @@ class _ChecklistBecomePhotographerState
             const SizedBox(width: 16),
             Text(
               text!,
-              style: TextStyle(
+              style: const TextStyle(
                   color: ColorConsts.kHeadingsAndLogosColor,
                   fontFamily: kFontFamily,
                   fontWeight: FontWeight.w500,

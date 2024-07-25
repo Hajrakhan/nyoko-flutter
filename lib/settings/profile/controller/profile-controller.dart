@@ -20,7 +20,7 @@ import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
 class ProfileController extends GetxController {
-  final formKey = GlobalKey<FormState>();
+  var formKey = GlobalKey<FormState>();
 
   Rx<ProfileModel> profile = ProfileModel().obs;
   Rx<PhotographerFullProfile> photographerProfile =
@@ -109,7 +109,7 @@ class ProfileController extends GetxController {
   initializeController() {
     error.value = "";
     isError.value = false;
-
+    formKey = GlobalKey<FormState>();
     firstName.text = profile.value.firstName!;
     lastName.text = profile.value.lastName!;
     gender.value = genderOptions.contains(profile.value.gender)
@@ -173,7 +173,8 @@ class ProfileController extends GetxController {
               EasyLoading.dismiss(),
               if (value == 200)
                 {
-                  showSnackBar("Profile Updated Successfully", true, context),
+                  error.value = " Your profile has been updated successfully.",
+                  isError.value = false,
                   getProfile(),
 
                   key.currentState!.previous(),
@@ -184,7 +185,9 @@ class ProfileController extends GetxController {
                 {isError.value = true, error.value = "Try again Later"}
             });
       } else {
-        showSnackBar("Please fill all the required fields", false, context);
+        error.value =
+            "Please ensure you fill in all mandatory details correctly and try again.";
+        isError.value = true;
       }
     }
   }
@@ -284,13 +287,14 @@ class ProfileController extends GetxController {
                   {
                     getProfile(),
                     EasyLoading.dismiss(),
-                    showSnackBar("Cover Photo Updated", true, context)
+                    error.value = "Cover Photo Updated Successfuly",
+                    isError.value = false
                   }
                 else
                   {
                     EasyLoading.dismiss(),
-                    showSnackBar("Failed to update cover photo. Try again!!!",
-                        false, context)
+                    error.value = "Failed to update cover photo. Try again!!!",
+                    isError.value = false
                   }
               });
         }
@@ -326,13 +330,15 @@ class ProfileController extends GetxController {
                   {
                     getProfile(),
                     EasyLoading.dismiss(),
-                    showSnackBar("Profile Photo Updated", true, context)
+                    error.value = "Profile Photo Updated Successfully",
+                    isError.value = false
                   }
                 else
                   {
                     EasyLoading.dismiss(),
-                    showSnackBar("Failed to update profile photo. Try again!!!",
-                        false, context)
+                    error.value =
+                        "Failed to update profile photo. Try again!!!",
+                    isError.value = false
                   }
               });
         }

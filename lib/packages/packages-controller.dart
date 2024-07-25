@@ -320,31 +320,23 @@ class PackagesController extends GetxController {
           profileController.getFullProfile();
           dashboardController.getDashboardData();
           if (value == 201) {
-            EasyLoading.showSuccess('Package created successfully');
+            error.value = 'Package created successfully';
+            isError.value = false;
             if (pop == true) {
               Navigator.of(context).pop();
             }
           }
           if (value == 400) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Something went wrong'),
-              ),
-            );
+            error.value = 'Try again later';
+            isError.value = true;
           }
           if (value == 403) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Unauthorized'),
-              ),
-            );
+            error.value = 'Unauthorized';
+            isError.value = true;
           }
           if (value == 500) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Server error'),
-              ),
-            );
+            error.value = 'Server error';
+            isError.value = true;
           }
           //too many requests
           if (value == 429) {

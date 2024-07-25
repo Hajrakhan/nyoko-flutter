@@ -206,17 +206,16 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                         context: context,
                         title: "Let’s start",
                         onPressed: () async {
-                          EasyLoading.show(status: "Loading");
                           ProfileController profileController =
                               Get.put(ProfileController());
-                          await profileController.getProfilePortfolio();
+                          PackagesController packagesController =
+                              Get.put(PackagesController());
+                          profileController.getProfilePortfolio();
+                          packagesController.getPackages();
+                          packagesController.resetControllers();
                           profileController.portfolioController.error.value =
                               "";
                           profileController.initializeController();
-                          PackagesController packagesController =
-                              Get.put(PackagesController());
-                          packagesController.resetControllers();
-                          EasyLoading.dismiss();
                           PersistentNavBarNavigator.pushNewScreen(context,
                               screen: const BecomePhotographerScreen());
                         },
@@ -240,22 +239,11 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SettingsReusedWidgets.headingCommon("Profile Submitted"),
+              SettingsReusedWidgets.headingCommon(
+                  "Your Application is in Review "),
               const SizedBox(height: 27),
               const Text(
-                'Your profile is already submitted for approval. We will get back to you within 24 hours. ',
-                style: TextStyle(
-                  color: ColorConsts.kBodyTextColor,
-                  fontSize: 16,
-                  fontFamily: "latoregular",
-                  fontWeight: FontWeight.w400,
-                  height: 1.8,
-                  letterSpacing: 1,
-                ),
-              ),
-              const SizedBox(height: 18),
-              const Text(
-                'In the meantime, you can pick up where you left off. ',
+                'We’re still reviewing your application and appreciate your patience. Once approved, we’ll let you know.',
                 style: TextStyle(
                   color: ColorConsts.kBodyTextColor,
                   fontSize: 16,

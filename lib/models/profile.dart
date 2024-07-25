@@ -18,26 +18,29 @@ class ProfileModel {
   bool? dataVerified;
   String? about;
   String? equipment;
+  bool? pdfAttached;
+  bool? cardAttached;
 
-  ProfileModel({
-    this.id,
-    this.equipment,
-    this.username,
-    this.firstName,
-    this.lastName,
-    this.gender,
-    this.profileImage,
-    this.coverImage,
-    this.languages,
-    this.dateBirth,
-    this.homeLocation,
-    this.phone,
-    this.camera,
-    this.email,
-    this.role,
-    this.dataVerified,
-    this.about,
-  });
+  ProfileModel(
+      {this.id,
+      this.equipment,
+      this.username,
+      this.firstName,
+      this.lastName,
+      this.gender,
+      this.profileImage,
+      this.coverImage,
+      this.languages,
+      this.dateBirth,
+      this.homeLocation,
+      this.phone,
+      this.camera,
+      this.email,
+      this.role,
+      this.dataVerified,
+      this.about,
+      this.pdfAttached,
+      this.cardAttached});
 
   factory ProfileModel.fromJson(String str) =>
       ProfileModel.fromMap(json.decode(str));
@@ -45,26 +48,27 @@ class ProfileModel {
   String toJson() => json.encode(toMap());
 
   factory ProfileModel.fromMap(Map<String, dynamic> json) => ProfileModel(
-        id: json["id"],
-        username: json["username"],
-        firstName: json["first_name"],
-        lastName: json["last_name"],
-        gender: json["gender"] ?? '',
-        profileImage: json["profile_photo"] ?? '',
-        coverImage: json["cover_photo"] ?? '',
-        languages: json["languages"] ?? '',
-        dateBirth: json["date_birth"] == null
-            ? null
-            : DateTime.parse(json["date_birth"]),
-        // ignore: prefer_if_null_operators
-        homeLocation: json["home_location"] ?? '',
-        phone: json["phone"] ?? '',
-        camera: json["camera"] ?? '',
-        email: json["email"] ?? '',
-        role: json["is_photographer"] ?? '',
-        dataVerified: json["data_verified"] ?? false,
-        about: json["about"] ?? '',
-      );
+      id: json["id"],
+      username: json["username"],
+      firstName: json["first_name"],
+      lastName: json["last_name"],
+      gender: json["gender"] ?? '',
+      profileImage: json["profile_photo"] ?? '',
+      coverImage: json["cover_photo"] ?? '',
+      languages: json["languages"] ?? '',
+      dateBirth: json["date_birth"] == null
+          ? null
+          : DateTime.parse(json["date_birth"]),
+      // ignore: prefer_if_null_operators
+      homeLocation: json["home_location"] ?? '',
+      phone: json["phone"] ?? '',
+      camera: json["camera"] ?? '',
+      email: json["email"] ?? '',
+      role: json["is_photographer"] ?? '',
+      dataVerified: json["data_verified"] ?? false,
+      about: json["about"] ?? '',
+      cardAttached: json["card_attached"],
+      pdfAttached: json["pdf_attached"]);
 
   Map<String, dynamic> toMap() => {
         "first_name": firstName,

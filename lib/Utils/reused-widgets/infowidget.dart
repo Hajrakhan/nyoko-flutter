@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 
 class InfoWidget extends StatefulWidget {
@@ -89,8 +90,8 @@ class _InfoWidgetState extends State<InfoWidget> {
               child: Text(
                 widget.content!,
                 style: const TextStyle(
-                  fontFamily: 'lato',
-                  fontSize: 15,
+                  fontFamily: kFontFamily,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: Color.fromARGB(255, 238, 238, 238),
                 ),

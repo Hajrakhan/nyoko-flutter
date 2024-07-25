@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
@@ -114,10 +115,6 @@ class _PortfolioElementState extends State<PortfolioElement> {
                                   )
                                   .then((value) => {
                                         setState(() {
-                                          portfolioController.isError.value =
-                                              false;
-                                          portfolioController.error.value =
-                                              "Photo deleted successfully";
                                           is_loading = false;
                                           is_selected = false;
                                         }),

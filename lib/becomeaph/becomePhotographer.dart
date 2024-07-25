@@ -47,35 +47,47 @@ class BecomePhotographerScreen extends StatefulWidget {
 class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   ProfileController profileController = Get.find();
   PackagesController packagesController = Get.put(PackagesController());
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  final ScrollController _scrollController = ScrollController();
 
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  bool profileCompleted = false;
+  bool packageAdded = false;
+  bool idcardUploaded = false;
+
+  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
   String nationalId = '';
   File? portfolio;
-  int idCardSize = 0;
-  bool portfolioattached = false;
-  int portfolioSize = 0;
-  bool loading = false;
   int currentIndex = 0;
+  bool portfolioattached = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios),
-          onPressed: widget.onPressed ??
-              () {
-                if (currentIndex == 0) {
-                  Navigator.pop(context);
-                } else if (currentIndex == 3) {
-                  //pop two screens
-                  Navigator.pop(context);
-                  Navigator.pop(context);
-                } else {
-                  setState(() {
-                    currentIndex = currentIndex - 1;
-                  });
-                }
-              },
+          onPressed: () {
+            profileController.error.value = "";
+            packagesController.error.value = "";
+            profileController.portfolioController.error.value = "";
+            profileController.isError.value = false;
+            packagesController.isError.value = false;
+            profileController.portfolioController.isError.value = false;
+            profileController.initializeController();
+
+            if (currentIndex == 0) {
+              Navigator.pop(context);
+              Navigator.pop(context);
+            } else {
+              setState(() {
+                currentIndex = 0;
+              });
+            }
+          },
         ),
         actions: [
           IconButton(
@@ -90,11 +102,20 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
       ),
       body: Onboarding(
         startPageIndex: currentIndex,
+        onPageChange: (i) {
+          profileController.error.value = "";
+          packagesController.error.value = "";
+          profileController.portfolioController.error.value = "";
+          profileController.isError.value = false;
+          packagesController.isError.value = false;
+          profileController.portfolioController.isError.value = false;
+        },
         pages: [
+          checklist(),
           editProfile(),
           portfolioUplaod(),
           addPackage(),
-          submitProfile(),
+          idCard(),
           success(context)
         ],
       ),
@@ -108,6 +129,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
       child: GestureDetector(
           onTap: (() => FocusScope.of(context).unfocus()),
           child: SingleChildScrollView(
+            controller: _scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
             child: Obx(() => Column(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -124,17 +146,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                         fontWeight: FontWeight.w400,
                       ),
                     ),
-                    profileController.error.value != ""
-                        ? Container(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: InfoWidget(
-                              content: profileController.error.value,
-                              type: profileController.isError.value == true
-                                  ? AppString.error
-                                  : AppString.success,
-                            ),
-                          )
-                        : const SizedBox.shrink(),
                     Form(
                       key: packagesController.formKey,
                       child: SingleChildScrollView(
@@ -525,45 +536,13 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               buttonCustom(
                                   context: context,
                                   title: 'Submit',
-                                  onPressed: () => packagesController
-                                      .createPackage(context, pop: false)),
+                                  onPressed: () {
+                                    _scrollToTop();
+                                    packagesController.createPackage(context,
+                                        pop: false);
+                                  }),
                               const SizedBox(
                                 height: 20,
-                              ),
-                              SizedBox(
-                                width: double.infinity,
-                                height: 46,
-                                child: ElevatedButton(
-                                  onPressed: () {
-                                    if (packagesController.packages.isEmpty) {
-                                      showSnackBar(
-                                          "Please fill all the required fields and submit your package",
-                                          false,
-                                          context);
-                                    } else {
-                                      setState(() {
-                                        currentIndex = 3;
-                                      });
-                                    }
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor:
-                                        ColorConsts.kPrimaryButtonColor,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(
-                                          AlignmentConstants.borderRadius),
-                                    ),
-                                  ),
-                                  child: const Text(
-                                    'Next',
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      color: ColorConsts.blackColor,
-                                      fontWeight: FontWeight.w800,
-                                      fontFamily: kFontFamily,
-                                    ),
-                                  ),
-                                ),
                               ),
                             ],
                           ),
@@ -576,142 +555,236 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
     ));
   }
 
-  PageModel submitProfile() {
+  PageModel checklist() {
     return PageModel(
         widget: SingleChildScrollView(
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            //pie chart
-            Container(
-              height: 140, // Adjust the height as needed
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage('assets/charts/checklist_100.png'),
-                  fit: BoxFit.fitHeight,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        child: Obx(() => Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                //pie chart
+                getImage(),
+                const SizedBox(
+                  width: 243,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 5),
+                        child: Text(
+                          '0',
+                          style: TextStyle(
+                              color: ColorConsts.kHeadingsAndLogosColor,
+                              fontFamily: kFontFamily,
+                              fontWeight: FontWeight.w400,
+                              fontSize: 12),
+                        ),
+                      ),
+                      Text(
+                        'Complete',
+                        style: TextStyle(
+                            color: ColorConsts.kBodyTextColor,
+                            fontFamily: kFontFamily,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12),
+                      ),
+                      Text(
+                        '100',
+                        style: TextStyle(
+                            color: ColorConsts.kHeadingsAndLogosColor,
+                            fontFamily: kFontFamily,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 12),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ),
-            const SizedBox(
-              width: 243,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 5),
-                    child: Text(
-                      '0',
+                const SizedBox(height: 40),
+                const Text(
+                  'Complete these steps to become a photographer',
+                  style: TextStyle(
+                      color: ColorConsts.kBodyTextColor,
+                      fontFamily: kFontFamily,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15),
+                ),
+                const SizedBox(height: 20),
+                profileController.error.value != ""
+                    ? Container(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: InfoWidget(
+                          content: profileController.error.value,
+                          type: profileController.isError.value == true
+                              ? AppString.error
+                              : AppString.success,
+                        ),
+                      )
+                    : const SizedBox.shrink(),
+                const SizedBox(height: 10),
+
+                profileController.isLoading.value == true
+                    ? loadin()
+                    : getFields(
+                        "Complete Your Profile",
+                        profileController.profile.value.profileImage == "" ||
+                                profileController.profile.value.coverImage ==
+                                    "" ||
+                                profileController.profile.value.firstName ==
+                                    "" ||
+                                profileController.profile.value.lastName ==
+                                    "" ||
+                                profileController.profile.value.homeLocation ==
+                                    "" ||
+                                profileController.profile.value.about == ""
+                            ? false
+                            : true,
+                        () {
+                          setState(() {
+                            currentIndex = 1;
+                          });
+                        },
+                      ),
+                profileController.isLoading.value == true
+                    ? loadin()
+                    : getFields(
+                        "Upload Portfolio Images",
+                        profileController.portfolioController.portfolio.isEmpty
+                            ? false
+                            : true, () {
+                        setState(() {
+                          currentIndex = 2;
+                        });
+                      }),
+                packagesController.isLoading.value == true
+                    ? loadin()
+                    : getFields("Add A Package",
+                        packagesController.packages.isNotEmpty ? true : false,
+                        () {
+                        setState(() {
+                          currentIndex = 3;
+                        });
+                      }),
+                profileController.isLoading.value == true
+                    ? loadin()
+                    : getFields(
+                        "Verify Your Identity",
+                        profileController.profile.value.cardAttached == true ||
+                                nationalId != ""
+                            ? true
+                            : false, () {
+                        setState(() {
+                          currentIndex = 4;
+                        });
+                      }),
+
+                const SizedBox(height: 30),
+
+                SizedBox(
+                  width: double.infinity,
+                  height: 46,
+                  child: ElevatedButton(
+                    onPressed: () async {
+                      print(profileController.profile.value.profileImage ==
+                              "" &&
+                          profileController.profile.value.coverImage == "" &&
+                          profileController.profile.value.firstName == "" &&
+                          profileController.profile.value.lastName == "" &&
+                          profileController.profile.value.homeLocation == "" &&
+                          profileController.profile.value.about == "" &&
+                          profileController
+                              .portfolioController.portfolio.isNotEmpty &&
+                          packagesController.packages.isNotEmpty &&
+                          profileController.profile.value.cardAttached!);
+                      if (profileController.profile.value.profileImage != "" &&
+                          profileController.profile.value.coverImage != "" &&
+                          profileController.profile.value.firstName != "" &&
+                          profileController.profile.value.lastName != "" &&
+                          profileController.profile.value.homeLocation != "" &&
+                          profileController.profile.value.about != "" &&
+                          profileController
+                              .portfolioController.portfolio.isNotEmpty &&
+                          packagesController.packages.isNotEmpty &&
+                          profileController.profile.value.cardAttached!) {
+                        String status =
+                            await profileController.becomePhotographer();
+                        if (status == "success") {
+                          setState(() {
+                            currentIndex = 5;
+                          });
+                        } else {
+                          profileController.error.value = status;
+                          profileController.isError.value = true;
+                        }
+                      } else {
+                        profileController.error.value =
+                            "Please ensure you fill in all mandatory details correctly and try again.";
+                        profileController.isError.value = true;
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: ColorConsts.kPrimaryButtonColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius),
+                      ),
+                    ),
+                    child: const Text(
+                      'Submit',
                       style: TextStyle(
-                          color: ColorConsts.kHeadingsAndLogosColor,
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w400,
-                          fontSize: 12),
+                        fontSize: 15,
+                        color: ColorConsts.blackColor,
+                        fontWeight: FontWeight.w800,
+                        fontFamily: kFontFamily,
+                      ),
                     ),
                   ),
-                  Text(
-                    'Complete',
-                    style: TextStyle(
-                        color: ColorConsts.kBodyTextColor,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12),
-                  ),
-                  Text(
-                    '200',
-                    style: TextStyle(
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w400,
-                        fontSize: 12),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 60),
-            getFields("Complete your profile", true),
-            getFields("Upload Portfolio Images", true),
-            getFields("Add atleast 1 package", false),
-
-            const SizedBox(height: 40),
-
-            SizedBox(
-              width: double.infinity,
-              height: 46,
-              child: ElevatedButton(
-                onPressed: () async {
-                  String status = await profileController.becomePhotographer();
-                  if (status == "success") {
-                    setState(() {
-                      currentIndex = 4;
-                    });
-                  } else {
-                    showSnackBar(status, false, context);
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: ColorConsts.kPrimaryButtonColor,
-                  shape: RoundedRectangleBorder(
-                    borderRadius:
-                        BorderRadius.circular(AlignmentConstants.borderRadius),
-                  ),
                 ),
-                child: const Text(
-                  'Submit',
-                  style: TextStyle(
-                    fontSize: 15,
-                    color: ColorConsts.blackColor,
-                    fontWeight: FontWeight.w800,
-                    fontFamily: kFontFamily,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+              ],
+            )),
       ),
     ));
   }
 
-  Widget getFields(String? text, bool? requrid) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 10),
-      child: GestureDetector(
-        onTap: () async {},
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            const SizedBox(
-              width: 20,
-            ),
-            SvgPicture.asset(
-              'assets/icons/checkbox.svg',
-              height: 25,
-              width: 27,
-            ),
-            const SizedBox(width: 16),
-            Text(
-              text!,
-              style: const TextStyle(
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                  fontFamily: kFontFamily,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 16),
-            ),
-            if (requrid == true) // Show red asterisk if required
-              const Text(
-                ' *',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.red,
+  Widget getFields(String? text, bool? complete, Function onPressed) {
+    return TextButton(
+      onPressed: () => onPressed(),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          const SizedBox(
+            width: 20,
+          ),
+          complete == true
+              ? SvgPicture.asset(
+                  'assets/icons/checkbox.svg',
+                  height: 25,
+                  width: 27,
+                )
+              : SvgPicture.asset(
+                  'assets/icons/checkbox_unchecked.svg',
+                  height: 25,
+                  width: 27,
                 ),
-              ),
-          ],
-        ),
+          const SizedBox(width: 16),
+          Text(
+            text!,
+            style: const TextStyle(
+                color: ColorConsts.kHeadingsAndLogosColor,
+                fontFamily: kFontFamily,
+                fontWeight: FontWeight.w500,
+                fontSize: 16),
+          ),
+          const Text(
+            ' *',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+              color: Colors.red,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -723,6 +796,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
       child: GestureDetector(
           onTap: (() => FocusScope.of(context).unfocus()),
           child: SingleChildScrollView(
+            controller: _scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
             child: Obx(() => Column(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -870,120 +944,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                             const SizedBox(
                               height: 10,
                             ),
-                            InkWell(
-                              onTap: () async {
-                                if (nationalId == '') {
-                                  bool? temp =
-                                      await checkForPermissions(context);
-                                  if (temp == true) {
-                                    ImagePicker()
-                                        .pickImage(
-                                            source: ImageSource.gallery,
-                                            requestFullMetadata: false)
-                                        .then((value) async {
-                                      if (value != null) {
-                                        EasyLoading.show(status: "Uploading");
-                                        String status =
-                                            await ProfileController()
-                                                .uplaodIdCard(value.path);
-                                        EasyLoading.dismiss();
-                                        if (status == "success") {
-                                          setState(() {
-                                            nationalId = value.path;
-                                          });
-                                          showSnackBar("ID card uploaded", true,
-                                              context);
-                                        } else {
-                                          showSnackBar(status, false, context);
-                                        }
-                                      }
-                                    });
-                                  }
-                                }
-                              },
-                              child: Container(
-                                width: MediaQuery.of(context).size.width * 0.9,
-                                decoration: BoxDecoration(
-                                  color: ColorConsts.kCardsColor,
-                                  borderRadius: BorderRadius.circular(
-                                      AlignmentConstants.borderRadius),
-                                  //dash border
-                                  border: Border.all(
-                                      color: ColorConsts.kCardsColor,
-                                      width: 2,
-                                      style: BorderStyle.solid),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 20, vertical: 12),
-                                  child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      nationalId == ""
-                                          ? const Row(
-                                              children: [
-                                                Text(
-                                                  "Upload ID card",
-                                                  style: TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w400,
-                                                    color: ColorConsts
-                                                        .kBodyTextColor,
-                                                  ),
-                                                ),
-                                                Text(
-                                                  ' *',
-                                                  style: TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.bold,
-                                                    color: Colors.red,
-                                                  ),
-                                                ),
-                                              ],
-                                            )
-                                          : const Row(
-                                              children: [
-                                                Text(
-                                                  "ID attached",
-                                                  style: TextStyle(
-                                                    fontSize: 15,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontFamily: kFontFamily,
-                                                    color: Colors.grey,
-                                                  ),
-                                                ),
-                                                Text(
-                                                  ' *',
-                                                  style: TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.bold,
-                                                    color: Colors.red,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                      nationalId == ""
-                                          ? const Icon(
-                                              Icons.upload,
-                                              size: 30,
-                                              color: ColorConsts.kBodyTextColor,
-                                            )
-                                          : const Icon(Icons.check,
-                                              size: 25,
-                                              color: ColorConsts
-                                                  .kAcceptButtonColor),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
 
-                            const SizedBox(
-                              height: 20,
-                            ),
                             InkWell(
                               onTap: () async {
                                 bool? temp = await checkForPermissions(context);
@@ -1003,11 +964,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                       setState(() {
                                         portfolioattached = true;
                                       });
-                                      showSnackBar(
-                                          "Portfolio Uploaded", true, context);
-                                    } else {
-                                      showSnackBar(status, false, context);
-                                    }
+                                    } else {}
                                   }
                                 }
                               },
@@ -1032,38 +989,44 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      portfolio == ""
+                                      portfolio != null ||
+                                              profileController.profile.value
+                                                      .pdfAttached ==
+                                                  true
                                           ? const Text(
-                                              "Upload Portfolio(pdf)",
-                                              style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.w400,
-                                                color:
-                                                    ColorConsts.kBodyTextColor,
-                                              ),
-                                            )
-                                          : const Text(
-                                              "Portfolio attached",
+                                              "Portfolio PDF Attached ",
                                               style: TextStyle(
                                                 fontSize: 15,
                                                 fontWeight: FontWeight.w600,
                                                 fontFamily: kFontFamily,
                                                 color: Colors.grey,
                                               ),
-                                            ),
-                                      portfolio == null
-                                          ? const Icon(
-                                              Icons.upload,
-                                              size: 30,
-                                              color: ColorConsts.kBodyTextColor,
                                             )
-                                          : const Icon(
+                                          : const Text(
+                                              "Upload Portfolio PDF",
+                                              style: TextStyle(
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w400,
+                                                color:
+                                                    ColorConsts.kBodyTextColor,
+                                              ),
+                                            ),
+                                      portfolio != null ||
+                                              profileController.profile.value
+                                                      .pdfAttached ==
+                                                  true
+                                          ? const Icon(
                                               Icons.check,
                                               size: 25,
                                               weight: 700,
                                               color: ColorConsts
                                                   .kAcceptButtonColor,
-                                            ),
+                                            )
+                                          : const Icon(
+                                              Icons.upload,
+                                              size: 30,
+                                              color: ColorConsts.kBodyTextColor,
+                                            )
                                     ],
                                   ),
                                 ),
@@ -1078,14 +1041,9 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               height: 46,
                               child: ElevatedButton(
                                 onPressed: () {
-                                  if (nationalId == "") {
-                                    showSnackBar(
-                                        "Please fill all the required fields",
-                                        false,
-                                        context);
-                                  } else {
-                                    profileController.editProfile(context);
-                                  }
+                                  _scrollToTop();
+
+                                  profileController.editProfile(context);
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor:
@@ -1106,59 +1064,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                 ),
                               ),
                             ),
-
-                            const SizedBox(
-                              height: 20,
-                            ),
-                            SizedBox(
-                              width: double.infinity,
-                              height: 46,
-                              child: ElevatedButton(
-                                onPressed: () {
-                                  if (profileController.profile.value.profileImage == "" ||
-                                      profileController
-                                              .profile.value.coverImage ==
-                                          "" ||
-                                      profileController.profile.value.firstName ==
-                                          "" ||
-                                      profileController.profile.value.lastName ==
-                                          "" ||
-                                      profileController
-                                              .profile.value.homeLocation ==
-                                          "" ||
-                                      profileController.profile.value.about ==
-                                          "" ||
-                                      nationalId == "") {
-                                    showSnackBar(
-                                        "Please fill all the required fields and submit your profile",
-                                        false,
-                                        context);
-                                  } else {
-                                    setState(() {
-                                      currentIndex = 1;
-                                    });
-                                  }
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor:
-                                      ColorConsts.kPrimaryButtonColor,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                  ),
-                                ),
-                                child: const Text(
-                                  'Next',
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    color: ColorConsts.blackColor,
-                                    fontWeight: FontWeight.w800,
-                                    fontFamily: kFontFamily,
-                                  ),
-                                ),
-                              ),
-                            ),
-
                             const SizedBox(
                               height: 50,
                             )
@@ -1181,11 +1086,11 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ReusedWidgets.headingWidget('Upload your portfolio'),
+            ReusedWidgets.headingWidget('Upload Your Portfolio '),
             const SizedBox(height: 10),
             const Center(
               child: Text(
-                'Lastly, ensure that your portfolio is submitted for review and evaluation.',
+                'Upload up to 10 of your best images that will be shown in your portfolio',
                 style: TextStyle(
                   color: ColorConsts.kBodyTextColor,
                   fontSize: 14,
@@ -1216,7 +1121,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
               () => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  profileController.portfolioController.portfolio.length == 0
+                  profileController.portfolioController.portfolio.isEmpty
                       ? TextButton(
                           onPressed: () async {
                             profileController.portfolioController.error.value =
@@ -1250,7 +1155,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                   size: 50,
                                 ),
                                 Text(
-                                  'Add Portfolio',
+                                  'Upload Portfolio Images',
                                   style: TextStyle(
                                     color: ColorConsts.kBodyTextColor,
                                     fontSize: 16,
@@ -1259,7 +1164,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                 ),
                                 Center(
                                   child: Text(
-                                    'Add a new photo by clicking here ',
+                                    'Upload images by clicking here',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       color: ColorConsts.kBodyTextColor,
@@ -1318,15 +1223,17 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                   ),
                                 );
                               }
-                              return TextButton(
-                                onPressed: () async {
+                              return GestureDetector(
+                                onTap: () async {
                                   profileController.portfolioController
                                       .uploadPortfolio(context);
                                   profileController
                                       .portfolioController.error.value = "";
                                 },
                                 child: Container(
-                                  height: 200,
+                                  padding:
+                                      const EdgeInsets.symmetric(horizontal: 5),
+                                  height: 300,
                                   width: double.infinity,
                                   decoration: BoxDecoration(
                                     color: ColorConsts.kCardsColor,
@@ -1347,21 +1254,25 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                         color: ColorConsts.kBodyTextColor,
                                         size: 50,
                                       ),
-                                      Text(
-                                        'Add Portfolio',
-                                        style: TextStyle(
-                                          color: ColorConsts.kBodyTextColor,
-                                          fontSize: 16,
-                                          fontFamily: kFontFamily,
-                                        ),
-                                      ),
                                       Center(
                                         child: Text(
-                                          'Add a new photo by clicking here ',
+                                          'Upload Portfolio Images',
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
                                             color: ColorConsts.kBodyTextColor,
                                             fontSize: 12,
+                                            fontWeight: FontWeight.bold,
+                                            fontFamily: kFontFamily,
+                                          ),
+                                        ),
+                                      ),
+                                      Center(
+                                        child: Text(
+                                          'Upload images by clicking here',
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            color: ColorConsts.kBodyTextColor,
+                                            fontSize: 11,
                                             fontFamily: kFontFamily,
                                           ),
                                         ),
@@ -1530,46 +1441,180 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
             //   }
             // }),
             const SizedBox(height: 48),
+          ],
+        ),
+      ),
+    ));
+  }
+
+  Widget getImage() {
+    return Obx(() {
+      String s = ''; // Default image
+      int trueConditions = 0;
+
+      bool profileCompleted =
+          profileController.profile.value.profileImage != "" &&
+              profileController.profile.value.coverImage != "" &&
+              profileController.profile.value.firstName != "" &&
+              profileController.profile.value.lastName != "" &&
+              profileController.profile.value.homeLocation != "" &&
+              profileController.profile.value.about != "";
+
+      bool portfolioNotEmpty =
+          profileController.portfolioController.portfolio.isNotEmpty;
+      bool cardAttached = profileController.profile.value.cardAttached ?? false;
+      bool packagesNotEmpty = packagesController.packages.isNotEmpty;
+
+      if (profileCompleted) trueConditions++;
+      if (portfolioNotEmpty) trueConditions++;
+      if (cardAttached) trueConditions++;
+      if (packagesNotEmpty) trueConditions++;
+
+      if (trueConditions == 4) {
+        s = 'assets/charts/checklist_100.png';
+      } else if (trueConditions == 3) {
+        s = 'assets/charts/checklist_75.png';
+      } else if (trueConditions == 2) {
+        s = 'assets/charts/checklist_50.png';
+      } else if (trueConditions == 1) {
+        s = 'assets/charts/checklist_25.png';
+      } else if (trueConditions == 0) {
+        s = 'assets/charts/checklist_0.png';
+      }
+
+      return Container(
+        height: 140, // Adjust the height as needed
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(s),
+            fit: BoxFit.fitHeight,
+          ),
+        ),
+      );
+    });
+  }
+
+  void _scrollToTop() {
+    _scrollController.animateTo(
+      0.0,
+      duration: const Duration(seconds: 1),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  PageModel idCard() {
+    return PageModel(
+        widget: SingleChildScrollView(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ReusedWidgets.headingWidget('Upload ID CARD '),
+            const SizedBox(height: 10),
+            Center(
+              child: Text(
+                  'Ensure your ID card is included for documentation and verification purposes. This helps us check that you are really you.',
+                  style: AppStyles.smallBody(ColorConsts.kBodyTextColor)),
+            ),
+            const SizedBox(height: 20),
+            profileController.error.value != ""
+                ? Container(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: InfoWidget(
+                      content: profileController.error.value,
+                      type: profileController.isError.value == true
+                          ? AppString.error
+                          : AppString.success,
+                    ),
+                  )
+                : const SizedBox.shrink(),
+            const SizedBox(height: 10),
+            Stack(
+              children: [
+                Container(
+                  height: 250,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    image: DecorationImage(
+                      image: nationalId == ''
+                          ? const AssetImage('assets/idacrd-placeholder.png')
+                          : FileImage(File(nationalId)) as ImageProvider,
+                      fit: BoxFit.fitWidth,
+                    ),
+                  ),
+                ),
+
+                //a cros icon on top right corner
+                if (nationalId != '')
+                  Positioned(
+                    top: 5,
+                    right: 20,
+                    child: IconButton(
+                      style: ButtonStyle(
+                        backgroundColor: MaterialStateProperty.all(
+                            ColorConsts.kBackgroundColor),
+                        shape:
+                            MaterialStateProperty.all<RoundedRectangleBorder>(
+                          RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(50),
+                          ),
+                        ),
+                      ),
+                      icon: const Icon(
+                        Icons.close,
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                      ),
+                      onPressed: () {
+                        profileController.portfolioController.error.value = "";
+                        profileController.profile.value.cardAttached = false;
+
+                        setState(() {
+                          nationalId = '';
+                        });
+                      },
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 20),
             buttonCustom(
                 context: context,
-                title: 'Next',
+                title: nationalId == "" ? 'Upload ID Card' : "ID Card Attached",
                 onPressed: () async {
-                  if (profileController.portfolioController.portfolio.isEmpty) {
-                    showSnackBar("Please upload atleast 1 images to portfolio",
-                        false, context);
-                  } else {
-                    setState(() {
-                      currentIndex = 2;
-                    });
+                  if (nationalId == '') {
+                    bool? temp = await checkForPermissions(context);
+                    if (temp == true) {
+                      ImagePicker()
+                          .pickImage(
+                              source: ImageSource.gallery,
+                              requestFullMetadata: false)
+                          .then((value) async {
+                        if (value != null) {
+                          EasyLoading.show(status: "Uploading");
+                          String status = await ProfileController()
+                              .uplaodIdCard(value.path);
+                          EasyLoading.dismiss();
+                          if (status == "success") {
+                            setState(() {
+                              nationalId = value.path;
+                            });
+                            profileController.error.value =
+                                "ID Card has been uploaded successfully.";
+                            profileController.isError.value = false;
+                            profileController.profile.value.cardAttached = true;
+                          } else {
+                            profileController.error.value = status;
+                            profileController.isError.value = false;
+                          }
+                        }
+                      });
+                    }
                   }
-                  // if (profileController.portfolioController.portfolio.isEmpty) {
-                  //   profileController.portfolioController.error.value = "Upload Profile Images";
-                  //   profileController.portfolioController.isError.value = true;
-                  // } else {
-                  //   EasyLoading.show(status: 'Submitting');
-                  //   String status = "";
-                  //   if (portfolio == null) {
-                  //     status = await ProfileController()
-                  //         .becomePhotographer(nationalId, null);
-                  //   } else {
-                  //     status = await ProfileController().becomePhotographer(
-                  //       nationalId,
-                  //       portfolio!.path,
-                  //     );
-                  //   }
-                  //   EasyLoading.dismiss();
-
-                  //   if (status == "success") {
-                  //     setState(() {
-                  //       currentIndex = 2;
-                  //     });
-                  //   } else {
-                  //     profileController.portfolioController.error.value = status;
-                  //     profileController.portfolioController.isError.value = true;
-                  //   }
-                  // }
                 }),
-            const SizedBox(
+            SizedBox(
               height: 30,
             )
           ],
@@ -1579,6 +1624,23 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   }
 }
 
+Widget loadin() => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+      child: Shimmer.fromColors(
+        baseColor: Colors.black26,
+        highlightColor: Colors.grey[300]!,
+        child: Container(
+          width: double.infinity,
+          height: 30,
+          decoration: const BoxDecoration(
+            color: ColorConsts.kCardsColor,
+            borderRadius: BorderRadius.all(
+              Radius.circular(AlignmentConstants.borderRadius),
+            ),
+          ),
+        ),
+      ),
+    );
 PageModel success(context) {
   return PageModel(
     widget: SingleChildScrollView(
@@ -1588,10 +1650,11 @@ PageModel success(context) {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SettingsReusedWidgets.headingCommon("We are reviewing your ID"),
+            SettingsReusedWidgets.headingCommon(
+                "Application Submitted Successfully"),
             const SizedBox(height: 27),
             const Text(
-              'Thanks for completing this important step. We will get back to you within 24 hours. ',
+              'Thanks for completing all required steps to become a photographer. We’ll get back to you within 24 hours.',
               style: TextStyle(
                 color: ColorConsts.kBodyTextColor,
                 fontSize: 16,
@@ -1602,18 +1665,6 @@ PageModel success(context) {
               ),
             ),
             const SizedBox(height: 18),
-            const Text(
-              'In the meantime, you can pick up where you left off. ',
-              style: TextStyle(
-                color: ColorConsts.kBodyTextColor,
-                fontSize: 16,
-                fontFamily: "latoregular",
-                fontWeight: FontWeight.w400,
-                height: 1.8,
-                letterSpacing: 1,
-              ),
-            ),
-            const SizedBox(height: 48),
             buttonCustom(
               context: context,
               title: 'Done',
