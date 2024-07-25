@@ -187,7 +187,6 @@ class NotificationController extends GetxController {
 
   notificationRecieved(NotificationModel notification) {
     addNotification(notification);
-    sendPushNotification(notification);
 
     print((notification.forRole == "photographer" &&
             ProfileController().isVerifiedPhotographer) ||

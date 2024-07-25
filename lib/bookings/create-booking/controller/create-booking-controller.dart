@@ -213,7 +213,7 @@ class CreateBookingController extends GetxController {
     if (status == 201) {
       FirebaseAnalytics.instance
           .logEvent(name: 'booking_request_sent', parameters: {
-        'package_id': selectedPkg!.value.id,
+        'package_id': selectedPkg!.value.id ?? 0,
         'location': location.value,
       });
       showSnackBar("Booking revision request sent!", true, context);
@@ -271,7 +271,7 @@ class CreateBookingController extends GetxController {
         if (status == 200) {
           FirebaseAnalytics.instance
               .logEvent(name: 'booking_request_sent', parameters: {
-            'package_id': selectedPkg!.value.id,
+            'package_id': selectedPkg!.value.id ?? 0,
             'location': location.value,
           });
           PhotoshootController photoshootController = Get.find();

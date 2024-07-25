@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:developer';
 
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
@@ -10,11 +10,13 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/firebase_notifications.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/auth/controller/invite_controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
@@ -72,6 +74,9 @@ import 'package:url_launcher/url_launcher.dart';
 import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:workmanager/workmanager.dart';
+//firebase notifications
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:rxdart/rxdart.dart';
 
 const fetchBackground = "fetchBackground";
 // Mandatory if the App is obfuscated or using Flutter 3.1+
@@ -90,6 +95,8 @@ void callbackDispatcher() {
   });
 }
 
+final LocalStorage storage = LocalStorage('nyoko');
+
 const DarwinInitializationSettings initializationSettingsDarwin =
     DarwinInitializationSettings(notificationCategories: [
   DarwinNotificationCategory(
@@ -101,6 +108,13 @@ const DarwinInitializationSettings initializationSettingsDarwin =
 ]);
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
+
+// firebase notifications
+// used to pass messages from event handler to the UI
+final _messageStreamController = BehaviorSubject<RemoteMessage>();
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+}
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -121,11 +135,7 @@ Future<void> main() async {
       networkType: NetworkType.connected,
     ),
   );
-
-  // await FlutterDownloader.initialize(
-  //     debug: false // optional: set false to disable printing logs to console
-  //     );
-  // await FlutterDownloader.registerCallback(downloadCallback);
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   tz.initializeTimeZones();
   await dotenv.load(fileName: '.env');
   await SentryFlutter.init(
@@ -465,6 +475,82 @@ class _MyAppState extends State<MyApp> {
       }
     });
     super.initState();
+    FirebaseMessaging.instance
+        .requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+    )
+        .then((NotificationSettings settings) {
+      debugPrint('User granted permission: ${settings.authorizationStatus}');
+    });
+    FirebaseMessaging.instance.getToken().then((String? token) {
+      assert(token != null);
+      debugPrint("FCM Token: $token");
+      // Store the token or send it to your server
+    });
+
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      debugPrint('Handling a foreground message: ${message.messageId}');
+      debugPrint('Message data: ${message.data}');
+      debugPrint('Message notification: ${message.notification?.title}');
+      debugPrint('Message notification: ${message.notification?.body}');
+      _messageStreamController.sink.add(message);
+    });
+    _messageStreamController.stream.listen((RemoteMessage message) {
+      debugPrint('Handling a message: ${message.messageId}');
+      debugPrint('Message data: ${message.data}');
+      debugPrint('Message notification: ${message.notification?.title}');
+      debugPrint('Message notification: ${message.notification?.body}');
+      flutterLocalNotificationsPlugin.show(
+        message.messageId.hashCode,
+        message.notification!.title,
+        message.notification!.body,
+        const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'channel id',
+            'channel name',
+            largeIcon: DrawableResourceAndroidBitmap('app_icon'),
+            importance: Importance.max,
+            priority: Priority.high,
+            ongoing: false,
+            autoCancel: true,
+            playSound: true,
+            enableVibration: true,
+            icon: 'app_icon',
+            styleInformation: BigTextStyleInformation(''),
+            actions: [],
+          ),
+        ),
+        payload: message.data['uri'] ?? '/',
+      );
+    });
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+    //on tap notification
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      debugPrint('A new onMessageOpenedApp event was published!');
+      debugPrint('Message data: ${message.data}');
+      debugPrint('Message notification: ${message.notification?.title}');
+      debugPrint('Message notification: ${message.notification?.body}');
+      if (message.data['uri'] != null) {
+        if (isAppLink(message.data['uri'])) {
+          String url =
+              message.data['uri'].replaceFirst('https://api.nyoko.com', "");
+          GoRouter.of(navigatorKey.currentContext!).push(url);
+        } else {
+          openFileManager(
+            androidConfig: AndroidConfig(
+              folderType: FolderType.recent,
+            ),
+            iosConfig: IosConfig(
+              // Path is case-sensitive here.
+              subFolderPath: message.data['uri'],
+            ),
+          );
+        }
+      }
+    });
   }
 
   @override

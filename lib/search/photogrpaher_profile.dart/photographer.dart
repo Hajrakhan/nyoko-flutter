@@ -291,7 +291,7 @@ class PhotographerProfile extends StatelessWidget {
                     onPressed: () {
                       FirebaseAnalytics.instance.logEvent(
                           name: 'RequestBooking',
-                          parameters: {'photographerId': snapshot.id});
+                          parameters: {'photographerId': snapshot.id ?? 0});
                       Get.delete<CreateBookingController>();
 
                       PersistentNavBarNavigator.pushNewScreen(context,
