@@ -168,7 +168,6 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                         stopPauseOnTap: true,
                       ),
                     ),
-                    const SizedBox(height: 27),
                     Container(
                       height: 180,
                       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -181,10 +180,8 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                               textStyle: const TextStyle(
                                 color: ColorConsts.kBodyTextColor,
                                 fontSize: 16,
-                                fontFamily: "latoregular",
+                                fontFamily: kFontFamily,
                                 fontWeight: FontWeight.w400,
-                                height: 1.5,
-                                letterSpacing: 1,
                               ),
                               speed: const Duration(milliseconds: 1),
                             ),
