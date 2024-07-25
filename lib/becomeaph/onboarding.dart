@@ -3,8 +3,10 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/becomeaph/becomePhotographer.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -79,7 +81,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                 ),
                 body: SingleChildScrollView(
                     child: Container(
-                  height: 400,
+                  height: 500,
                   child: Onboarding(
                     startPageIndex: currentIndex1,
                     pages: [profileSubmitted(context)],
@@ -236,24 +238,33 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SettingsReusedWidgets.headingCommon(
-                  "Your Application is in Review "),
+              ReusedWidgets.headingWidget("Your Application is in Review "),
               const SizedBox(height: 27),
-              const Text(
-                'We’re still reviewing your application and appreciate your patience. Once approved, we’ll let you know.',
-                style: TextStyle(
-                  color: ColorConsts.kBodyTextColor,
-                  fontSize: 16,
-                  fontFamily: "latoregular",
-                  fontWeight: FontWeight.w400,
-                  height: 1.8,
-                  letterSpacing: 1,
+              Text(
+                  'We’re still reviewing your application and appreciate your patience. Once approved, we’ll let you know.',
+                  style: AppStyles.smallBody(ColorConsts.kBodyTextColor)),
+              const SizedBox(height: 50),
+              Container(
+                height: 140, // Adjust the height as needed
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage("assets/charts/checklist_100.png"),
+                    fit: BoxFit.fitHeight,
+                  ),
                 ),
               ),
-              const SizedBox(height: 48),
+              const SizedBox(height: 70),
+              buttonCustom(
+                context: context,
+                title: 'Done',
+                onPressed: () async {
+                  //pop two screens
+                  Navigator.pop(context);
+                },
+              ),
               const SizedBox(
                 height: 30,
-              )
+              ),
             ],
           ),
         ),
