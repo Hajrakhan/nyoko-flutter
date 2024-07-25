@@ -109,7 +109,6 @@ class ProfileController extends GetxController {
   initializeController() {
     error.value = "";
     isError.value = false;
-    formKey = GlobalKey<FormState>();
     firstName.text = profile.value.firstName!;
     lastName.text = profile.value.lastName!;
     gender.value = genderOptions.contains(profile.value.gender)
@@ -141,7 +140,7 @@ class ProfileController extends GetxController {
     cameraController.dispose();
   }
 
-  editProfile(context) {
+  editProfile(context, {bool goBackToFirstTab = true}) async {
     if (profile.value.profileImage == "") {
       error.value = 'Please upload profile photo';
       isError.value = true;
@@ -168,26 +167,28 @@ class ProfileController extends GetxController {
           equipment: otherEquipmentController.text);
       if (formKey.currentState!.validate()) {
         EasyLoading.show(status: 'Updating');
+        int status = await Profile.updateProfile(profileModel);
+        EasyLoading.dismiss();
+        if (status == 200) {
+          error.value = "Your profile has been updated successfully.";
+          isError.value = false;
+          getProfile();
+          if (goBackToFirstTab) {
+            key.currentState!.previous();
+          }
+          return true;
 
-        Profile.updateProfile(profileModel).then((value) => {
-              EasyLoading.dismiss(),
-              if (value == 200)
-                {
-                  error.value = " Your profile has been updated successfully.",
-                  isError.value = false,
-                  getProfile(),
-
-                  key.currentState!.previous(),
-
-                  //alert
-                }
-              else if (value == 500)
-                {isError.value = true, error.value = "Try again Later"}
-            });
+          //alert
+        } else if (status == 500) {
+          isError.value = true;
+          error.value = "Try again Later";
+          return false;
+        }
       } else {
         error.value =
             "Please ensure you fill in all mandatory details correctly and try again.";
         isError.value = true;
+        return false;
       }
     }
   }

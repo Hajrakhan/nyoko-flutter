@@ -321,7 +321,7 @@ class CreatePkgWidget extends StatelessWidget {
                           const SizedBox(height: 20),
                           //A feild to search for a location
                           //hide the feild is locationids is not empty
-                          packagesController.locationIds.isEmpty
+                          packagesController.locationIds.value == -1
                               ? Padding(
                                   padding: const EdgeInsets.only(bottom: 20),
                                   child: inputField(
@@ -348,7 +348,7 @@ class CreatePkgWidget extends StatelessWidget {
 
                           packagesController.predictions.value.predictions
                                       .isNotEmpty &&
-                                  packagesController.locations.isEmpty
+                                  packagesController.locationIds.value == -1
                               ? ListView.builder(
                                   shrinkWrap: true,
                                   itemCount: packagesController
@@ -373,38 +373,30 @@ class CreatePkgWidget extends StatelessWidget {
                               : const SizedBox(),
                           const SizedBox(height: 20),
                           //show locations selected in chips
-                          Wrap(
-                            spacing: 10,
-                            children: List.from(
-                              packagesController.locations.value.map(
-                                (e) => Chip(
-                                  backgroundColor: ColorConsts.kBackgroundColor,
-                                  shape: RoundedRectangleBorder(
-                                    side: const BorderSide(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor),
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                  ),
-                                  label: Text(
-                                    '${e.address}',
-                                    style: const TextStyle(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600),
-                                  ),
-                                  deleteIcon: const Icon(
-                                    Icons.cancel_outlined,
-                                    size: 16,
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                  ),
-                                  onDeleted: () {
-                                    packagesController.deleteLocation(e);
-                                  },
-                                ),
-                              ),
+                          Chip(
+                            backgroundColor: ColorConsts.kBackgroundColor,
+                            shape: RoundedRectangleBorder(
+                              side: const BorderSide(
+                                  color: ColorConsts.kHeadingsAndLogosColor),
+                              borderRadius: BorderRadius.circular(
+                                  AlignmentConstants.borderRadius),
                             ),
+                            label: Text(
+                              '${packagesController.location.value.address}',
+                              style: const TextStyle(
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600),
+                            ),
+                            deleteIcon: const Icon(
+                              Icons.cancel_outlined,
+                              size: 16,
+                              color: ColorConsts.kHeadingsAndLogosColor,
+                            ),
+                            onDeleted: () {
+                              packagesController.deleteLocation(
+                                  packagesController.location.value);
+                            },
                           ),
 
                           const SizedBox(height: 30),

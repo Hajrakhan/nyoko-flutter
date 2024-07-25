@@ -20,6 +20,7 @@ class ProfileModel {
   String? equipment;
   bool? pdfAttached;
   bool? cardAttached;
+  String? idCard;
 
   ProfileModel(
       {this.id,
@@ -40,6 +41,7 @@ class ProfileModel {
       this.dataVerified,
       this.about,
       this.pdfAttached,
+      this.idCard,
       this.cardAttached});
 
   factory ProfileModel.fromJson(String str) =>
@@ -68,6 +70,7 @@ class ProfileModel {
       dataVerified: json["data_verified"] ?? false,
       about: json["about"] ?? '',
       cardAttached: json["card_attached"],
+      idCard: json["id_card"],
       pdfAttached: json["pdf_attached"]);
 
   Map<String, dynamic> toMap() => {

@@ -2,16 +2,11 @@ import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/becomeaph/becomePhotographer.dart';
-import 'package:nyoko/becomeaph/checklist-become-photographer.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
@@ -206,15 +201,17 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                         context: context,
                         title: "Let’s start",
                         onPressed: () async {
+                          Get.delete<ProfileController>();
+                          Get.delete<PackagesController>();
+
                           ProfileController profileController =
                               Get.put(ProfileController());
                           PackagesController packagesController =
                               Get.put(PackagesController());
-                          profileController.getProfilePortfolio();
+                          await profileController.getProfilePortfolio();
                           packagesController.getPackages();
                           packagesController.resetControllers();
-                          profileController.portfolioController.error.value =
-                              "";
+
                           profileController.initializeController();
                           PersistentNavBarNavigator.pushNewScreen(context,
                               screen: const BecomePhotographerScreen());

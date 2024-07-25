@@ -352,6 +352,61 @@ class EditPkgWidget extends StatelessWidget {
                                 maxLines: 8,
                                 validator: Validators.descriptionValidation),
                             const SizedBox(height: 30),
+                            packagesController.predictions.value.predictions
+                                        .isNotEmpty &&
+                                    packagesController.locationIds.value == -1
+                                ? ListView.builder(
+                                    shrinkWrap: true,
+                                    itemCount: packagesController
+                                        .predictions.value.predictions.length,
+                                    itemBuilder: (context, index) {
+                                      return ListTile(
+                                          title: Text(
+                                              packagesController
+                                                  .predictions
+                                                  .value
+                                                  .predictions[index]
+                                                  .fullText,
+                                              style: const TextStyle(
+                                                color: ColorConsts
+                                                    .kHeadingsAndLogosColor,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w500,
+                                                fontFamily: kFontFamily,
+                                              )),
+                                          onTap: () => packagesController
+                                              .onLocationSelected(
+                                                  context, index));
+                                    },
+                                  )
+                                : const SizedBox(),
+                            const SizedBox(height: 20),
+                            //show locations selected in chips
+                            Chip(
+                              backgroundColor: ColorConsts.kBackgroundColor,
+                              shape: RoundedRectangleBorder(
+                                side: const BorderSide(
+                                    color: ColorConsts.kHeadingsAndLogosColor),
+                                borderRadius: BorderRadius.circular(
+                                    AlignmentConstants.borderRadius),
+                              ),
+                              label: Text(
+                                '${packagesController.location.value.address}',
+                                style: const TextStyle(
+                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600),
+                              ),
+                              deleteIcon: const Icon(
+                                Icons.cancel_outlined,
+                                size: 16,
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                              ),
+                              onDeleted: () {
+                                packagesController.deleteLocation(
+                                    packagesController.location.value);
+                              },
+                            ),
 
                             buttonCustom(
                                 context: context,

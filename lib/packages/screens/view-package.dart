@@ -25,8 +25,8 @@ class ViewPackage extends StatelessWidget {
   Widget build(BuildContext context) {
     PackagesController packagesController = Get.find();
 
-    packagesController.location.value =
-        packagesController.packages[index].location!;
+    // packagesController.location.value =
+    //     packagesController.packages[index].location!;
     return Scaffold(
         extendBodyBehindAppBar: true,
         key: _scaffoldKey,
@@ -407,50 +407,50 @@ class ViewPackage extends StatelessWidget {
                                   ],
                                 ),
 
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical:
-                                        AlignmentConstants.spaceBetweenCards,
-                                  ),
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(
-                                          AlignmentConstants.borderRadius)),
-                                  child: Wrap(
-                                    clipBehavior: Clip.antiAlias,
-                                    spacing: 10,
-                                    children: [
-                                      for (var location
-                                          in packagesController.location.value)
-                                        Chip(
-                                          padding: EdgeInsets.zero,
-                                          shape: const RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(
-                                                      AlignmentConstants
-                                                          .borderRadius))),
-                                          backgroundColor: ColorConsts.other,
-                                          label: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Flexible(
-                                                child: Text(
-                                                  location.address ?? "",
-                                                  style: const TextStyle(
-                                                      fontSize: 15,
-                                                      fontWeight:
-                                                          FontWeight.w400,
-                                                      color: ColorConsts
-                                                          .kHeadingsAndLogosColor),
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ),
+                                // Container(
+                                //   padding: const EdgeInsets.symmetric(
+                                //     vertical:
+                                //         AlignmentConstants.spaceBetweenCards,
+                                //   ),
+                                //   decoration: BoxDecoration(
+                                //       borderRadius: BorderRadius.circular(
+                                //           AlignmentConstants.borderRadius)),
+                                //   child: Wrap(
+                                //     clipBehavior: Clip.antiAlias,
+                                //     spacing: 10,
+                                //     children: [
+                                //       for (var location
+                                //           in packagesController.location.value)
+                                //         Chip(
+                                //           padding: EdgeInsets.zero,
+                                //           shape: const RoundedRectangleBorder(
+                                //               borderRadius: BorderRadius.all(
+                                //                   Radius.circular(
+                                //                       AlignmentConstants
+                                //                           .borderRadius))),
+                                //           backgroundColor: ColorConsts.other,
+                                //           label: Row(
+                                //             mainAxisSize: MainAxisSize.min,
+                                //             children: [
+                                //               Flexible(
+                                //                 child: Text(
+                                //                   location.address ?? "",
+                                //                   style: const TextStyle(
+                                //                       fontSize: 15,
+                                //                       fontWeight:
+                                //                           FontWeight.w400,
+                                //                       color: ColorConsts
+                                //                           .kHeadingsAndLogosColor),
+                                //                   overflow:
+                                //                       TextOverflow.ellipsis,
+                                //                 ),
+                                //               ),
+                                //             ],
+                                //           ),
+                                //         ),
+                                //     ],
+                                //   ),
+                                // ),
                               ],
                             ))
                       ]),
