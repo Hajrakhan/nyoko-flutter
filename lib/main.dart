@@ -498,9 +498,59 @@ class _MyAppState extends State<MyApp> {
       _messageStreamController.sink.add(message);
     });
     _messageStreamController.stream.listen((RemoteMessage message) {
-      print('Message received: ${message.messageId}');
+      debugPrint('Handling a message: ${message.messageId}');
+      debugPrint('Message data: ${message.data}');
+      debugPrint('Message notification: ${message.notification?.title}');
+      debugPrint('Message notification: ${message.notification?.body}');
+      flutterLocalNotificationsPlugin.show(
+        message.messageId.hashCode,
+        message.notification!.title,
+        message.notification!.body,
+        const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'channel id',
+            'channel name',
+            largeIcon: DrawableResourceAndroidBitmap('app_icon'),
+            importance: Importance.max,
+            priority: Priority.high,
+            ongoing: false,
+            autoCancel: true,
+            playSound: true,
+            enableVibration: true,
+            icon: 'app_icon',
+            styleInformation: BigTextStyleInformation(''),
+            actions: [],
+          ),
+        ),
+        payload: message.data['uri'] ?? '/',
+      );
     });
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+    //on tap notification
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      debugPrint('A new onMessageOpenedApp event was published!');
+      debugPrint('Message data: ${message.data}');
+      debugPrint('Message notification: ${message.notification?.title}');
+      debugPrint('Message notification: ${message.notification?.body}');
+      if (message.data['uri'] != null) {
+        if (isAppLink(message.data['uri'])) {
+          String url =
+              message.data['uri'].replaceFirst('https://api.nyoko.com', "");
+          GoRouter.of(navigatorKey.currentContext!).push(url);
+        } else {
+          openFileManager(
+            androidConfig: AndroidConfig(
+              folderType: FolderType.recent,
+            ),
+            iosConfig: IosConfig(
+              // Path is case-sensitive here.
+              subFolderPath: message.data['uri'],
+            ),
+          );
+        }
+      }
+    });
   }
 
   @override
