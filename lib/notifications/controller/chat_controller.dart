@@ -88,9 +88,14 @@ class ChatControllerGetx extends GetxController {
       return messagesCount;
     } else {
       int messagesCount = chats
-          .where((e) =>
-              e.message!.seen == false &&
-              e.message?.userId!.id != e.chat?.userId!.id)
+          .where((e) {
+            if (e.message != null) {
+              return e.message!.seen == false &&
+                  e.message?.userId!.id != e.chat?.userId!.id;
+            } else {
+              return false;
+            }
+          })
           .toList()
           .length;
 
