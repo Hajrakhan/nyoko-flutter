@@ -15,24 +15,24 @@ class Validators {
 
   static String? validateFirstName(String? value) {
     if (value!.isEmpty || value == '') {
-      return 'Please add your first name.';
+      return 'Please add your First Name';
     }
     return null;
   }
 
   static String? validateLastName(String? value) {
     if (value!.isEmpty) {
-      return 'Please add your last name';
+      return 'Please add your Last Name';
     }
     return null;
   }
 
   static String? passwordValidation(String? value) {
     if (value!.isEmpty || value == '') {
-      return 'Please add your password';
+      return 'Please add your Password';
     }
     if (value!.length < 8) {
-      return 'Invalid password!';
+      return 'Invalid Password!';
     }
     return null;
   }
@@ -44,12 +44,12 @@ class Validators {
 
     // Check if the input is empty
     if (trimmedValue.isEmpty) {
-      return 'Please add your name';
+      return 'Please add your Name';
     }
 
     // Check if the input has exactly two words
     if (trimmedValue.split(' ').length != 2) {
-      return 'Please add your full name';
+      return 'Please add your Full Name';
     }
 
     return null;
@@ -59,35 +59,35 @@ class Validators {
     value = value!.trim();
     RegExp usernameRegex = RegExp(r'^[a-zA-Z0-9_\,.]{8,20}$');
     if (!usernameRegex.hasMatch(value!)) {
-      return 'Invalid username';
+      return 'Invalid Username';
     }
     return null;
   }
 
   static String? questionValidation(value) {
     if (value.isEmpty) {
-      return 'Please add your question';
+      return 'Please add your Question';
     }
     return null;
   }
 
   static String? titleValidation(value) {
     if (value.isEmpty) {
-      return 'Please add a title';
+      return 'Please add a Title';
     }
     return null;
   }
 
   static String? descriptionValidation(value) {
     if (value.isEmpty) {
-      return 'Please add a description';
+      return 'Please add a Description';
     }
     return null;
   }
 
   static String? priceValidation(value) {
     if (value.isEmpty) {
-      return 'Please add a price';
+      return 'Please add a Price';
     }
     return null;
   }
@@ -101,56 +101,35 @@ class Validators {
 
   static String? genderValidation(value) {
     if (value.isEmpty) {
-      return 'Please add your gender';
+      return 'Please add your Gender';
     }
     return null;
   }
 
   static String? addressValidation(value) {
     if (value.isEmpty) {
-      return 'Please add your home address';
+      return 'Please add your Home Address';
     }
     return null;
   }
 
-  static String? dobValidation(value) {
-    // if (value.isEmpty) {
-    //   return 'Please add your date of Birth';
-    // }
-    return null;
-  }
+  static String? dobValidation(value) => null;
+  static String? phoneValidation(value) => null;
 
-  static String? phoneValidation(value) {
-    // if (value.isEmpty) {
-    //   return 'Please add your phone number';
-    // }
-    return null;
-  }
-
-  static String? languageValidation(value) {
-    // if (value.isEmpty) {
-    //   return 'Please add your languages';
-    // }
-    return null;
-  }
+  static String? languageValidation(value) => null;
 
   static String? bioValidation(value) {
     if (value.isEmpty) {
-      return 'Please add your bio';
+      return 'Please add About You';
     }
     return null;
   }
 
-  static String? cameraValidation(value) {
-    // if (value.isEmpty) {
-    //   return 'Please Add your camera';
-    // }
-    return null;
-  }
+  static String? cameraValidation(value) => null;
 
   static String? detailValidation(value) {
     if (value.isEmpty) {
-      return 'Please add your details';
+      return 'Please add Details';
     }
     return null;
   }
@@ -174,7 +153,7 @@ class Validators {
 
   static String? reviewValidation(value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Please add your review';
+      return 'Please add your Review';
     }
     return null;
   }

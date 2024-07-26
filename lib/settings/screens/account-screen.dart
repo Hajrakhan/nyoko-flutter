@@ -30,7 +30,7 @@ class AccountScreen extends StatelessWidget {
         leading: backButton((context)),
       ),
       body: SingleChildScrollView(
-        child: Padding(
+        child: Container(
           padding: const EdgeInsets.only(
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding),
@@ -38,12 +38,21 @@ class AccountScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(
-                height: 20,
+              Container(
+                margin: const EdgeInsets.symmetric(
+                  vertical: AlignmentConstants.spaceBetweenCards,
+                ),
+                child: const Text("Account",
+                    style: TextStyle(
+                      fontFamily: kFontFamily,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 2,
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                    )),
               ),
-              Text('YOUR ACCOUNT', style: AppStyles.captionBold()),
-              const SizedBox(
-                height: 40,
+              SizedBox(
+                height: 20,
               ),
               if (settingController.isPhotographer)
                 settingTile(

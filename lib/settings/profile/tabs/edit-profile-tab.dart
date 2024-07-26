@@ -17,6 +17,8 @@ import 'package:nyoko/settings/profile/widgets/profilepic.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class EditProfile extends StatelessWidget {
+  final ScrollController _scrollController = ScrollController();
+
   EditProfile({
     super.key,
   });
@@ -27,6 +29,7 @@ class EditProfile extends StatelessWidget {
     return GestureDetector(
         onTap: (() => FocusScope.of(context).unfocus()),
         child: SingleChildScrollView(
+          controller: _scrollController,
           physics: const AlwaysScrollableScrollPhysics(),
           child: Obx(() => Column(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -319,8 +322,10 @@ class EditProfile extends StatelessWidget {
                             width: double.infinity,
                             height: 46,
                             child: ElevatedButton(
-                              onPressed: () =>
-                                  profileController.editProfile(context),
+                              onPressed: () {
+                                _scrollToTop();
+                                profileController.editProfile(context);
+                              },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor:
                                     ColorConsts.kPrimaryButtonColor,
@@ -350,6 +355,14 @@ class EditProfile extends StatelessWidget {
                 ],
               )),
         ));
+  }
+
+  void _scrollToTop() {
+    _scrollController.animateTo(
+      0.0,
+      duration: const Duration(seconds: 1),
+      curve: Curves.easeInOut,
+    );
   }
 }
 

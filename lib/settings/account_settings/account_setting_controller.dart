@@ -78,15 +78,15 @@ class AccountController extends GetxController {
           UpdateEmailModel updateEmailModel = UpdateEmailModel(
               newEmail: newEmailController.text,
               currentPassword: passwordController.text);
-          EasyLoading.show(status: LoadingMessage.updatingEmail);
+          // EasyLoading.show(status: LoadingMessage.updatingEmail);
           Profile.setEmail(updateEmailModel).then((value) {
             EasyLoading.dismiss();
-            if (value == 204) {
+            if (value == "success") {
               isError.value = false;
               error.value = MessageText.emailUpdatedSuccessfully;
               emptyAllFields();
             } else {
-              error.value = MessageText.emailNotUpdated;
+              error.value = value;
               isError.value = true;
             }
           });
@@ -128,6 +128,12 @@ class AccountController extends GetxController {
             isError.value = false;
 
             error.value = 'Password updated successfully';
+          } else if (value == "exists") {
+            isError.value = true;
+            error.value = MessageText.emailAlreadyExist;
+          } else if (value == "incorrect") {
+            isError.value = true;
+            error.value = MessageText.invalidPassword;
           } else {
             error.value = value;
             isError.value = true;
@@ -146,12 +152,12 @@ class AccountController extends GetxController {
     //validate the form
     if (usernameController.text.isEmpty) {
       isError.value = true;
-      error.value = 'Please add your username';
+      error.value = 'Please add your Username';
     } else if (passwordController.text.isEmpty) {
       isError.value = true;
-      error.value = 'Please add your password';
+      error.value = 'Please add your Password';
     } else if (!usernameRegex.hasMatch(usernameController.text)) {
-      error.value = 'Please enter a valid username';
+      error.value = 'Please enter a valid Username';
       isError.value = true;
     } else {
       FocusScope.of(context).unfocus();

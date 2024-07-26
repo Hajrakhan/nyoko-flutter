@@ -153,19 +153,19 @@ class ProfileController extends GetxController {
     } else {
       FocusScope.of(context).unfocus();
 
-      ProfileModel profileModel = ProfileModel(
-          firstName: firstName.text,
-          lastName: lastName.text,
-          gender: gender.value,
-          homeLocation: homeAdress.text,
-          // dateBirth: selectedDate ??
-          //     DateTime.now().subtract(const Duration(days: 18 * 365)),
-          phone: phoneController.text,
-          languages: languageController.text,
-          about: bioController.text,
-          camera: cameraController.text,
-          equipment: otherEquipmentController.text);
       if (formKey.currentState!.validate()) {
+        ProfileModel profileModel = ProfileModel(
+            firstName: firstName.text,
+            lastName: lastName.text,
+            gender: gender.value,
+            homeLocation: homeAdress.text,
+            // dateBirth: selectedDate ??
+            //     DateTime.now().subtract(const Duration(days: 18 * 365)),
+            phone: phoneController.text,
+            languages: languageController.text,
+            about: bioController.text,
+            camera: cameraController.text,
+            equipment: otherEquipmentController.text);
         EasyLoading.show(status: 'Updating');
         int status = await Profile.updateProfile(profileModel);
         EasyLoading.dismiss();
@@ -188,7 +188,6 @@ class ProfileController extends GetxController {
         error.value =
             "Please ensure you fill in all mandatory details correctly and try again.";
         isError.value = true;
-        return false;
       }
     }
   }
@@ -278,7 +277,7 @@ class ProfileController extends GetxController {
                   {
                     EasyLoading.dismiss(),
                     error.value = "Failed to update cover photo. Try again!!!",
-                    isError.value = false
+                    isError.value = true
                   }
               });
         }
@@ -322,7 +321,7 @@ class ProfileController extends GetxController {
                     EasyLoading.dismiss(),
                     error.value =
                         "Failed to update profile photo. Try again!!!",
-                    isError.value = false
+                    isError.value = true
                   }
               });
         }
