@@ -65,4 +65,5 @@ class DefaultFirebaseOptions {
     storageBucket: 'nyoko-c6c4d.appspot.com',
     iosBundleId: 'nyoko.nyoko',
   );
+
 }

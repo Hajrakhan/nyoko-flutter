@@ -82,10 +82,8 @@ class ChatController {
   //conect to chat websocket
   Future<IOWebSocketChannel> connectToChat(int id) async {
     try {
-      print('connecting to chat $id');
       final response = await WebSocketWrapper.connect('/ws/chat/$id/');
       channel = response;
-      print(channel.stream);
       return response;
     } catch (e) {
       throw Exception(e);
