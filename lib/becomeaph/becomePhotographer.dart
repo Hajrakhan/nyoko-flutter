@@ -706,7 +706,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       )
                     : const SizedBox.shrink(),
                 const SizedBox(height: 10),
-
                 profileController.isLoading.value == true
                     ? loadin()
                     : getFields(
