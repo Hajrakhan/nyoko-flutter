@@ -8,6 +8,7 @@ import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/dashboard/screens/checklist.dart';
 import 'package:nyoko/dashboard/screens/leaderboard.dart';
@@ -299,6 +300,10 @@ class DashboardScreen extends StatelessWidget {
                   flex: 20,
                   child: GestureDetector(
                     onTap: () async {
+                      Get.delete<PackagesController>();
+                      PackagesController packagesController =
+                          Get.put(PackagesController());
+                      packagesController.getPackages();
                       await PersistentNavBarNavigator.pushNewScreen(context,
                           screen: PackagesScreen());
                       dashboardCOntroller.getDashboardData();
