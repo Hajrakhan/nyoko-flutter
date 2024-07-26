@@ -836,6 +836,10 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
     return TextButton(
       onPressed: () {
         _scrollToTop();
+        profileController.error.value = "";
+        packagesController.error.value = '';
+        profileController.portfolioController.error.value = "";
+
         onPressed();
       },
       child: Row(

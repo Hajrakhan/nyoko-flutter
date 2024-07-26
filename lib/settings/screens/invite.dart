@@ -22,62 +22,68 @@ class InviteScreen extends StatelessWidget {
       appBar: AppBar(
         leading: backButton(context),
       ),
-      body: GestureDetector(
-        onTap: (() => FocusScope.of(context).unfocus()),
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.only(
-                top: 20,
-                left: AlignmentConstants.horizontalPadding,
-                right: AlignmentConstants.horizontalPadding),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ReusedWidgets.headingWidget(
-                  'Spread the word',
-                ),
-                const SizedBox(height: 30),
-                Column(
-                  children: [
-                    settingController.error.value != ""
-                        ? Container(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: InfoWidget(
-                              content: settingController.error.value,
-                              type: settingController.isError.value == true
-                                  ? AppString.error
-                                  : AppString.success,
-                            ),
+      body: Obx(() => Form(
+            key: settingController.formKey,
+            child: GestureDetector(
+              onTap: (() => FocusScope.of(context).unfocus()),
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      top: 20,
+                      left: AlignmentConstants.horizontalPadding,
+                      right: AlignmentConstants.horizontalPadding),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ReusedWidgets.headingWidget(
+                        'Spread the word',
+                      ),
+                      const SizedBox(height: 20),
+                      Column(
+                        children: [
+                          settingController.error.value != ""
+                              ? Container(
+                                  padding: const EdgeInsets.only(bottom: 10),
+                                  child: InfoWidget(
+                                    content: settingController.error.value,
+                                    type:
+                                        settingController.isError.value == true
+                                            ? AppString.error
+                                            : AppString.success,
+                                  ),
+                                )
+                              : const SizedBox.shrink(),
+                          const SizedBox(height: 20),
+                          inputField(
+                              title: TextFieldHint.emailFeildHint,
+                              controller: settingController.emailController,
+                              obscureText: false,
+                              trailingIcon: null,
+                              inputType: TextInputType.text,
+                              validator: Validators.validateEmail),
+                          const SizedBox(height: 30),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              SettingButtons.cancelBtnCommon(
+                                  text: 'Cancel',
+                                  onPressed: (() =>
+                                      {Navigator.of(context).pop()})),
+                              SettingButtons.submitBtnCommon(
+                                  text: 'Submit',
+                                  onPressed: () =>
+                                      settingController.inviteOther(context)),
+                            ],
                           )
-                        : const SizedBox.shrink(),
-                    inputField(
-                        title: TextFieldHint.emailFeildHint,
-                        controller: settingController.emailController,
-                        obscureText: false,
-                        trailingIcon: null,
-                        inputType: TextInputType.text,
-                        validator: Validators.validateEmail),
-                    const SizedBox(height: 30),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SettingButtons.cancelBtnCommon(
-                            text: 'Cancel',
-                            onPressed: (() => {Navigator.of(context).pop()})),
-                        SettingButtons.submitBtnCommon(
-                            text: 'Submit',
-                            onPressed: () =>
-                                settingController.inviteOther(context)),
-                      ],
-                    )
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ],
+              ),
             ),
-          ),
-        ),
-      ),
+          )),
     );
   }
 }

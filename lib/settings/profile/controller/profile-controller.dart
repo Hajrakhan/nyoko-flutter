@@ -199,21 +199,6 @@ class ProfileController extends GetxController {
     isLoading.value = false;
   }
 
-  double getTotalAmount() {
-    var totalAmount = 0.0;
-    if (transactions.value.data!.isNotEmpty) {
-      for (var i = 0; i < transactions.value.data!.length; i++) {
-        if (transactions.value.data![i].statusId!.name == "Success") {
-          totalAmount = transactions.value.data![i].amount! + totalAmount;
-        }
-      }
-    } else {
-      totalAmount = 0;
-    }
-
-    return totalAmount;
-  }
-
   Future<List<CurrencyModel>> getCurrency() async {
     List<CurrencyModel> currency = await Profile.getCurrency();
     return currency;

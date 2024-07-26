@@ -76,7 +76,7 @@ class RevenueScreen extends StatelessWidget {
                       : withdrawCard(
                           profileController.transactions.value.currency,
                           context,
-                          profileController.getTotalAmount()),
+                          profileController.transactions.value.total!),
                   const SizedBox(height: 22),
                   // table for transactions
                   Container(

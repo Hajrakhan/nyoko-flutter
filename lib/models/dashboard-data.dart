@@ -13,7 +13,7 @@ class DashbaordData {
   double? rating;
   int? packages;
   int? completedBookings;
-  double? totalEarning;
+  int? totalEarning;
   int? profileCompletion;
   int? ranking;
   String? currency;
@@ -32,7 +32,7 @@ class DashbaordData {
         rating: json["rating"]?.toDouble(),
         packages: json["packages"],
         completedBookings: json["completed_bookings"],
-        totalEarning: json["total_earning"]?.toDouble(),
+        totalEarning: json["total_earning"],
         profileCompletion: json["profile_completion"],
         ranking: json["ranking"],
         currency: json["currency"],

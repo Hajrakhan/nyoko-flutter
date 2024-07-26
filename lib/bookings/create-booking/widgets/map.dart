@@ -208,7 +208,7 @@ class _MapScreenState extends State<MapScreen> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: Text(
+                      child: const Text(
                         'Select Location',
                         style: TextStyle(
                           color: ColorConsts.kBackgroundColor,

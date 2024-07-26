@@ -104,42 +104,47 @@ class SettingController extends GetxController {
 
   inviteOther(context) {
     if (emailController.text.isNotEmpty) {
-      EasyLoading.show(status: 'Inviting...');
-      CommonFunctinalities.sendInvite(InviteModel(email: emailController.text))
-          .then((value) => {
-                if (value == 201)
-                  {
-                    EasyLoading.dismiss(),
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: SuccessMessageScreen(
-                          args: ScreenArguments(
-                              message2: null,
-                              title: 'Invitation sent',
-                              message: 'Invitation sent successfully.',
-                              button: 'Back',
-                              onPressed: () {
-                                Navigator.of(context).pop();
-                                Navigator.of(context).pop();
-                              }),
-                        ))
-                  }
-                else
-                  {
-                    EasyLoading.dismiss(),
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: SuccessMessageScreen(
-                          args: ScreenArguments(
-                              message2: null,
-                              title: 'Invitation failed',
-                              message: 'Invitation failed, please try again',
-                              button: 'Try again',
-                              onPressed: () {
-                                Navigator.of(context).pop();
-                                Navigator.of(context).pop();
-                              }),
-                        ))
-                  }
-              });
+      isError.value = false;
+      error.value = '';
+      if (formKey.currentState!.validate()) {
+        EasyLoading.show(status: 'Inviting...');
+        CommonFunctinalities.sendInvite(
+                InviteModel(email: emailController.text))
+            .then((value) => {
+                  if (value == 201)
+                    {
+                      EasyLoading.dismiss(),
+                      PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: SuccessMessageScreen(
+                            args: ScreenArguments(
+                                message2: null,
+                                title: 'Invitation sent',
+                                message: 'Invitation sent successfully.',
+                                button: 'Back',
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                  Navigator.of(context).pop();
+                                }),
+                          ))
+                    }
+                  else
+                    {
+                      EasyLoading.dismiss(),
+                      PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: SuccessMessageScreen(
+                            args: ScreenArguments(
+                                message2: null,
+                                title: 'Invitation failed',
+                                message: 'Invitation failed, please try again',
+                                button: 'Try again',
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                  Navigator.of(context).pop();
+                                }),
+                          ))
+                    }
+                });
+      }
     } else {
       isError.value = true;
       error.value = 'Please fill out all required fields';
