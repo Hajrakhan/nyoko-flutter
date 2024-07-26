@@ -80,6 +80,8 @@ class _ImagesSliderState extends State<ImagesSlider> {
                                             bottom: 120,
                                             top: 10),
                                         contentPadding: const EdgeInsets.all(0),
+                                        backgroundColor:
+                                            ColorConsts.kBackgroundColor,
                                         content: Stack(
                                           alignment: Alignment.center,
                                           children: [
@@ -91,7 +93,7 @@ class _ImagesSliderState extends State<ImagesSlider> {
                                                             _currentIndex!]
                                                         .file ??
                                                     '',
-                                                fit: BoxFit.fill,
+                                                fit: BoxFit.contain,
                                                 height: 400,
                                                 width: MediaQuery.of(context)
                                                         .size
