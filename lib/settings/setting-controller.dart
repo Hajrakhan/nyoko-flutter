@@ -26,6 +26,8 @@ class SettingController extends GetxController {
 
   String termsAndConditionsUrl = 'https://nyoko.com/terms-and-conditions';
   String privacyPolicyUrl = 'https://nyoko.com/privacy-policy';
+  ChatControllerGetx chatControllerGetx = Get.find();
+  NotificationController notificationController = Get.find();
 
   // AuthController authController=Get.find();
   bool? isAbleToRequest(context) => ProfileController().ableToRequest;
@@ -171,6 +173,7 @@ class SettingController extends GetxController {
       dashboardController.getDashboardData();
       PhotoshootController photoshootController = Get.find();
       photoshootController.getBookingsBe();
+      chatControllerGetx.reinitializePagingController();
 
       PersistentNavBarNavigator.pushNewScreen(context,
           withNavBar: true,
@@ -191,12 +194,12 @@ class SettingController extends GetxController {
       } else {
         bottombarController.isVerifiedPhotographer.value = true;
       }
+      chatControllerGetx.reinitializePagingController();
       bottombarController.onUpdated(0);
-
       // NotificationC
       try {
-        Get.delete<ChatControllerGetx>();
-        Get.delete<NotificationController>();
+        // Get.delete<ChatControllerGetx>();
+        // Get.delete<NotificationController>();
       } catch (e) {
         print(e);
       }

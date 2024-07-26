@@ -51,6 +51,8 @@ class PortfolioController extends GetxController {
   }
 
   Future<void> deletePortfolio(int id) async {
+    error.value = "";
+    isError.value = false;
     await Portfolio.deletePortfolio(id).then((value) => {
           if (value == 200) {removePortfolio(id.toString())}
         });

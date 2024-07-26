@@ -333,9 +333,9 @@ class EditPkgWidget extends StatelessWidget {
                                       await PersistentNavBarNavigator
                                           .pushNewScreen(context,
                                               screen: ChangeCurrency());
-                                      PackagesController packagesController =
-                                          Get.find();
-                                      profileController.getMyCurrency();
+
+                                      packagesController.profileController
+                                          .getMyCurrency();
 
                                       packagesController.getPackages();
                                     },

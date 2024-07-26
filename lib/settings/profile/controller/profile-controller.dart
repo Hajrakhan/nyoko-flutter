@@ -217,7 +217,6 @@ class ProfileController extends GetxController {
       EasyLoading.show(status: 'loading...');
 
       Profile.updateCurrency(currency.value).then((value) async {
-        EasyLoading.dismiss();
         PackagesController().getPackages();
         DashboardController dashboardController = Get.find();
         await dashboardController.getDashboardData();
@@ -229,8 +228,7 @@ class ProfileController extends GetxController {
           storage.setItem('currency', currency.value);
           isError.value = false;
           error.value = 'Currency Updated Successfully';
-          HomeController homeController = Get.find();
-          homeController.pagingController1.value.refresh();
+          EasyLoading.dismiss();
         } else {
           isError.value = false;
           error.value = 'Something went wrong';

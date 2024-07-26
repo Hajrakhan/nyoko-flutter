@@ -114,18 +114,4 @@ class ChatController {
       throw Exception(e);
     }
   }
-
-  // //create chat
-  // static Future<ChatModel> createChat(int id) async {
-  //   final response = await ApiWrapper.post('/chat/', body: {'id': id});
-  //   if (response.statusCode == 200) {
-  //     final data = jsonDecode(utf8.decode(response.bodyBytes));
-  //     Chat chat = Chat.fromMap(data['chat']);
-  //     Message message = Message.fromMap(data['message']);
-  //     final chatModel = ChatModel(chat: chat, message: message);
-  //     return chatModel;
-  //   } else {
-  //     throw Exception('Failed to create chat');
-  //   }
-  // }
 }

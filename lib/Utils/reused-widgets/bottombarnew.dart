@@ -43,11 +43,12 @@ class BottombarController extends GetxController {
     isVerifiedPhotographer.value = ProfileController().isVerifiedPhotographer;
   }
 
-  get notificationOnOtherSide => notificationController.haveNewNotifications();
+  get notificationOnOtherSide =>
+      notificationController.haveNewNotificationsOnOtherSide == null
+          ? false
+          : true;
 
   onUpdated(int index) {
-    print("isVerifiedPhotographer.value ${isVerifiedPhotographer.value}");
-    notificationController.unseenMessage();
     if (isVerifiedPhotographer.value) {
       if (index == 0) {
         photoshootController.getBookingsBe();
@@ -147,7 +148,6 @@ class BottomBarNew extends StatelessWidget {
       customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
       customNavBarInbox(2),
       customNavBarNotification(3),
-      // customNavBarItem(, "Notifications", 3, false),
       customNavBarItem(AppIcons.profileIcon, "Profile", 4,
           notificationOnOtherSide == true ? true : false),
     ];
@@ -321,9 +321,7 @@ class BottomBarNew extends StatelessWidget {
             Obx(() => Positioned(
                 top: 0,
                 right: 0,
-                child: bottombarController
-                            .notificationController.hasUnseenMessages.value ==
-                        true
+                child: bottombarController.chatController.newMessagesCount > 0
                     ? Container(
                         padding: const EdgeInsets.all(1),
                         decoration: BoxDecoration(
@@ -444,9 +442,7 @@ class BottomBarNew extends StatelessWidget {
                 child: bottombarController
                                 .notificationController.newNotificationCount >
                             0 ||
-                        bottombarController.notificationController
-                                .hasUnseenMessages.value ==
-                            true
+                        bottombarController.chatController.newMessagesCount > 0
                     ? Container(
                         padding: const EdgeInsets.all(1),
                         decoration: BoxDecoration(

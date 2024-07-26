@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
 
 class PotfolioWidget extends StatelessWidget {
   const PotfolioWidget({super.key});
@@ -21,6 +22,9 @@ class PotfolioWidget extends StatelessWidget {
         child: Obx(
       () => Column(
         children: [
+          SizedBox(
+            height: 10,
+          ),
           portfolioController.error.value != ""
               ? Container(
                   padding: const EdgeInsets.only(bottom: 10),
@@ -32,6 +36,21 @@ class PotfolioWidget extends StatelessWidget {
                   ),
                 )
               : const SizedBox.shrink(),
+          // portfolioController.portfolio.isEmpty
+          //     ? Padding(
+          //         padding: const EdgeInsets.only(top: 40),
+          //         child: TextButton(
+          //             onPressed: () async {
+          //               portfolioController.error.value = "";
+
+          //               portfolioController.isError.value = false;
+
+          //               portfolioController.uploadPortfolio(context);
+          //             },
+          //             child: portfolioButton1()),
+          //       )
+          //     :
+
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -74,53 +93,11 @@ class PotfolioWidget extends StatelessWidget {
                     ),
                   );
                 }
-                return TextButton(
-                  onPressed: () async =>
-                      portfolioController.uploadPortfolio(context),
-                  child: Container(
-                    height: 200,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: ColorConsts.kCardsColor,
-                      borderRadius: BorderRadius.circular(20),
-                      //dash border
-                      border: Border.all(
-                          color: ColorConsts.kCardsColor,
-                          width: 2,
-                          style: BorderStyle.solid),
-                    ),
-                    child: const Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.add_box_outlined,
-                          color: ColorConsts.kBodyTextColor,
-                          size: 50,
-                        ),
-                        Text(
-                          'Add Portfolio',
-                          style: TextStyle(
-                            color: ColorConsts.kBodyTextColor,
-                            fontSize: 16,
-                            fontFamily: kFontFamily,
-                          ),
-                        ),
-                        Center(
-                          child: Text(
-                            'Add a new photo by clicking here ',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: ColorConsts.kBodyTextColor,
-                              fontSize: 12,
-                              fontFamily: kFontFamily,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
+                return GestureDetector(
+                    onTap: () async {
+                      portfolioController.uploadPortfolio(context);
+                    },
+                    child: potfolioButton2());
               }
               return GestureDetector(
                 onTap: () {

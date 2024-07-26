@@ -35,7 +35,7 @@ class ChangeCurrency extends StatelessWidget {
               ),
               Obx(() => Column(
                     children: [
-                      const SizedBox(height: 40),
+                      const SizedBox(height: 20),
                       profileController.error.value != ""
                           ? Container(
                               padding: const EdgeInsets.only(bottom: 10),
@@ -47,6 +47,7 @@ class ChangeCurrency extends StatelessWidget {
                               ),
                             )
                           : const SizedBox.shrink(),
+                      const SizedBox(height: 20),
                       FutureBuilder(
                         future: profileController.getCurrency(),
                         builder: (context, snapshot) {

@@ -37,7 +37,7 @@ class SettingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SettingController settingController = Get.put(SettingController());
-
+    NotificationController notificationController = Get.find();
     return isSwitching
         ? const Scaffold(
             body: Center(
@@ -97,8 +97,11 @@ class SettingScreen extends StatelessWidget {
                           )
                         : settingTile(
                             title: 'Switch account',
-                            haveUpdate:
-                                NotificationController().haveNewNotifications(),
+                            haveUpdate: notificationController
+                                        .haveNewNotificationsOnOtherSide ==
+                                    null
+                                ? false
+                                : true,
                             icon: const Icon(
                               Icons.toggle_on_outlined,
                               color: ColorConsts.kBodyTextColor,

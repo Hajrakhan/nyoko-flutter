@@ -53,9 +53,9 @@ class Notifications {
     });
 
     // Start the timer to check sockets every 30 seconds
-    _timer = Timer.periodic(Duration(seconds: 30), (timer) async {
-      await checkSockets();
-    });
+    // _timer = Timer.periodic(Duration(seconds: 30), (timer) async {
+    //   await checkSockets();
+    // });
   }
 
   static Future<void> disconnect() async {
