@@ -216,9 +216,8 @@ class DashboardScreen extends StatelessWidget {
                                               .profileCompletion ==
                                           100
                                       ? "Published"
-                                      : "${dashboardCOntroller.dashbaordData.value!.profileCompletion}%"
-                                          .toString()
-                                  : '0% ',
+                                      : "Unpublished"
+                                  : 'Unpublished',
                               style: AppStyles.smallBody(
                                 ColorConsts.kHeadingsAndLogosColor,
                               )),
