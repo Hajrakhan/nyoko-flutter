@@ -109,7 +109,7 @@ class ChatControllerGetx extends GetxController {
       //if not already in chats
       if (chats.indexWhere((element) => element.chat!.id == chat.chat!.id) ==
           -1) {
-        chats.add(chat);
+        // chats.add(chat);
       }
       return chat;
     } catch (e) {

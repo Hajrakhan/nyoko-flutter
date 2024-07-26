@@ -30,7 +30,7 @@ class ChatController {
         }
         return chats;
       } else {
-        throw Exception('Failed to load chats');
+        return [];
       }
     } catch (e) {
       throw Exception(e);
