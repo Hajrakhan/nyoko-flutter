@@ -25,10 +25,12 @@ class BookingTile extends StatelessWidget {
   String type;
   int? bookingId;
   int? messageId;
+  String? price;
 
   BookingModel? booking;
   BookingTile(
       {super.key,
+      this.price,
       this.messageId,
       this.index,
       required this.type,
@@ -119,6 +121,7 @@ class BookingTile extends StatelessWidget {
                               const SizedBox(
                                 height: 5,
                               ),
+                              priceWidget(),
                               const SizedBox(
                                 height: 5,
                               ),
@@ -357,6 +360,25 @@ class BookingTile extends StatelessWidget {
                 '${CommonFunctions.formatTime(booking!.startDate.hour, booking!.startDate.minute)} - ${CommonFunctions.formatTime(booking!.endDate.hour, booking!.endDate.minute)}',
                 style: AppStyles.captionBold()),
           ),
+        ],
+      );
+
+  Widget priceWidget() => Row(
+        children: [
+          const Icon(
+            Icons.attach_money,
+            color: ColorConsts.kBodyTextColor,
+            size: 16,
+          ),
+          FutureBuilder(
+              future: ProfileController().getMyCurrency(),
+              builder: (context, snapshot) {
+                return Padding(
+                  padding: const EdgeInsets.only(left: 7),
+                  child: Text('${snapshot.data} ${price!}',
+                      style: AppStyles.captionBold()),
+                );
+              })
         ],
       );
 }
