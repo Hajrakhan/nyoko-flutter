@@ -33,7 +33,7 @@ class AppString {
 
   static String resetPasswordHeading = 'Reset Password';
   static String resetPasswordBody =
-      'Enter The Code Sent To Your Email To Reset Your Password.';
+      'Enter the code sent to your email to reset your password.';
   static String resetPasswordButton = 'Reset Password';
   //HOME SCREEN
   static String searchLocation = 'Search Location';

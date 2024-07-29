@@ -152,12 +152,12 @@ class AccountController extends GetxController {
     //validate the form
     if (usernameController.text.isEmpty) {
       isError.value = true;
-      error.value = 'Please add your Username';
+      error.value = 'Please add your username';
     } else if (passwordController.text.isEmpty) {
       isError.value = true;
-      error.value = 'Please add your Password';
+      error.value = 'Please add your password';
     } else if (!usernameRegex.hasMatch(usernameController.text)) {
-      error.value = 'Please enter a valid Username';
+      error.value = 'Please enter a valid username';
       isError.value = true;
     } else {
       FocusScope.of(context).unfocus();
