@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -377,14 +375,11 @@ class _DeleteAccountState extends State<DeleteAccount> {
                               Navigator.of(context).pop();
                               Navigator.of(context).pop();
                               AuthController().logout().then((value) => {
-                                    if (bottombarController
-                                            .isVerifiedPhotographer.value ==
+                                    if (ProfileController()
+                                            .isVerifiedPhotographer ==
                                         true)
                                       {
                                         Profile.switchToUser(),
-                                        bottombarController
-                                            .isVerifiedPhotographer
-                                            .value = false
                                       },
                                     Get.delete<LoginController>(),
                                     Navigator.of(context)

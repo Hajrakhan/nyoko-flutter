@@ -68,8 +68,6 @@ class ProfileController extends GetxController {
 
   bool get isVerifiedPhotographer {
     LocalStorage storage = LocalStorage('nyoko');
-    print('tole');
-    print(storage.getItem('role'));
     if (storage.getItem('data_verified') != null) {
       if (storage.getItem('data_verified') &&
           storage.getItem('role') == 'photographer') {

@@ -158,7 +158,7 @@ class SettingController extends GetxController {
 
     Profile.switchProfile().then((value) async {
       BottombarController bottombarController = Get.find();
-      bottombarController.isVerifiedPhotographer.value = true;
+      // bottombarController.isVerifiedPhotographer.value = true;
 
       // NotificationC
       try {} catch (e) {
@@ -190,9 +190,9 @@ class SettingController extends GetxController {
       EasyLoading.dismiss();
       BottombarController bottombarController = Get.find();
       if (value == "user") {
-        bottombarController.isVerifiedPhotographer.value = false;
+        // bottombarController.isVerifiedPhotographer.value = false;
       } else {
-        bottombarController.isVerifiedPhotographer.value = true;
+        // bottombarController.isVerifiedPhotographer.value = true;
       }
       chatControllerGetx.reinitializePagingController();
       bottombarController.onUpdated(0);

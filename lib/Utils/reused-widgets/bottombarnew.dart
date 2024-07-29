@@ -29,19 +29,12 @@ class BottombarController extends GetxController {
   PhotoshootController photoshootController = Get.find();
   NotificationController notificationController = Get.find();
   ChatControllerGetx chatController = Get.find();
-  Rx<bool> isVerifiedPhotographer = false.obs;
   HomeController homeController = Get.find();
 
   oninit() {}
   @override
   void onInit() {
-    setIsVerifiedPhotographer();
     super.onInit();
-  }
-
-  setIsVerifiedPhotographer() async {
-    isVerifiedPhotographer.value =
-        await ProfileController().isVerifiedPhotographer;
   }
 
   get notificationOnOtherSide =>
@@ -50,7 +43,7 @@ class BottombarController extends GetxController {
           : true;
 
   onUpdated(int index) {
-    if (isVerifiedPhotographer.value) {
+    if (ProfileController().isVerifiedPhotographer) {
       if (index == 0) {
         photoshootController.getBookingsBe();
         dashboardController.getDashboardData();
@@ -180,10 +173,10 @@ class BottomBarNew extends StatelessWidget {
               bottomScreenMargin: 70,
               onItemSelected: (index) => bottombarController.onUpdated(index),
 
-              screens: bottombarController.isVerifiedPhotographer.value
+              screens: ProfileController().isVerifiedPhotographer
                   ? _buildScreensPhotographer()
                   : _buildScreens(),
-              items: bottombarController.isVerifiedPhotographer.value
+              items: ProfileController().isVerifiedPhotographer
                   ? _navBarsItemsPhotographer(
                       bottombarController.notificationOnOtherSide)
                   : _navBarsItems(bottombarController.notificationOnOtherSide),

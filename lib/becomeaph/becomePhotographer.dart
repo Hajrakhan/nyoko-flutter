@@ -606,6 +606,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                         packagesController.error.value = "";
                                         EasyLoading.showSuccess(
                                             "Package updated successfully");
+                                        await Future.delayed(
+                                            Duration(seconds: 2));
                                         setState(() {
                                           currentIndex = 4;
                                         });
@@ -615,9 +617,11 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                           .createPackage(context, pop: false);
                                       if (status == true) {
                                         packagesController.error.value = "";
+
                                         EasyLoading.showSuccess(
                                             "Package created successfully");
-
+                                        await Future.delayed(
+                                            Duration(seconds: 2));
                                         setState(() {
                                           currentIndex = 4;
                                         });
