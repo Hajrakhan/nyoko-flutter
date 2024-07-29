@@ -491,48 +491,49 @@ class _MyAppState extends State<MyApp> {
     });
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      debugPrint('Handling a foreground message: ${message.messageId}');
-      debugPrint('Message data: ${message.data}');
-      debugPrint('Message notification: ${message.notification?.title}');
-      debugPrint('Message notification: ${message.notification?.body}');
       _messageStreamController.sink.add(message);
     });
     _messageStreamController.stream.listen((RemoteMessage message) {
-      debugPrint('Handling a message: ${message.messageId}');
-      debugPrint('Message data: ${message.data}');
-      debugPrint('Message notification: ${message.notification?.title}');
-      debugPrint('Message notification: ${message.notification?.body}');
-      flutterLocalNotificationsPlugin.show(
-        message.messageId.hashCode,
-        message.notification!.title,
-        message.notification!.body,
-        const NotificationDetails(
-          android: AndroidNotificationDetails(
-            'channel id',
-            'channel name',
-            largeIcon: DrawableResourceAndroidBitmap('app_icon'),
-            importance: Importance.max,
-            priority: Priority.high,
-            ongoing: false,
-            autoCancel: true,
-            playSound: true,
-            enableVibration: true,
-            icon: 'app_icon',
-            styleInformation: BigTextStyleInformation(''),
-            actions: [],
-          ),
-        ),
-        payload: message.data['uri'] ?? '/',
-      );
+      if (message.data['type'] != null) {
+        if (message.data['type'] == 'new_message') {
+          Get.snackbar(
+            'New Message',
+            message.notification!.body!,
+            snackPosition: SnackPosition.BOTTOM,
+            duration: const Duration(seconds: 5),
+            backgroundColor: ColorConsts.kHeadingsAndLogosColor,
+            colorText: Colors.white,
+          );
+        } else {
+          flutterLocalNotificationsPlugin.show(
+            message.messageId.hashCode,
+            message.notification!.title,
+            message.notification!.body,
+            const NotificationDetails(
+              android: AndroidNotificationDetails(
+                'channel id',
+                'channel name',
+                largeIcon: DrawableResourceAndroidBitmap('app_icon'),
+                importance: Importance.max,
+                priority: Priority.high,
+                ongoing: false,
+                autoCancel: true,
+                playSound: true,
+                enableVibration: true,
+                icon: 'app_icon',
+                styleInformation: BigTextStyleInformation(''),
+              ),
+            ),
+            payload: message.data['uri'] ?? '/',
+          );
+        }
+      }
     });
+
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
     //on tap notification
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      debugPrint('A new onMessageOpenedApp event was published!');
-      debugPrint('Message data: ${message.data}');
-      debugPrint('Message notification: ${message.notification?.title}');
-      debugPrint('Message notification: ${message.notification?.body}');
       if (message.data['uri'] != null) {
         if (isAppLink(message.data['uri'])) {
           String url =

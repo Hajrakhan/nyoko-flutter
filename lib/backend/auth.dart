@@ -85,7 +85,6 @@ class Auth {
         } else {
           throw Exception('Token Refresh Failed');
         }
-
       } else {
         return 400;
       }
@@ -227,5 +226,10 @@ class Auth {
 
   static Future<void> logout() async {
     storage.clear();
+    //delete device token
+    await ApiWrapper.delete(
+      '/user/add/device/token/',
+      isauthenticated: true,
+    );
   }
 }
