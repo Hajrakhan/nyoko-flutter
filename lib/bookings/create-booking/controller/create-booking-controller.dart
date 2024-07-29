@@ -216,7 +216,7 @@ class CreateBookingController extends GetxController {
         'package_id': selectedPkg!.value.id ?? 0,
         'location': location.value,
       });
-      showSnackBar("Booking revision request sent!", true, context);
+      showSnackBar("Booking revision request sent", true, context);
       Navigator.of(context).pop();
     } else {
       isError.value = true;
