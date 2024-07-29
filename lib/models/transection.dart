@@ -12,17 +12,15 @@ class TransactionModel {
   String? currency;
   String? symbol;
   List<Transaction>? data;
+  int? total;
 
-  TransactionModel({
-    this.currency,
-    this.symbol,
-    this.data,
-  });
+  TransactionModel({this.currency, this.symbol, this.data, this.total});
 
   factory TransactionModel.fromJson(Map<String, dynamic> json) =>
       TransactionModel(
         currency: json["currency"],
         symbol: json["symbol"],
+        total: json["total_price"],
         data: json["data"] == null
             ? []
             : List<Transaction>.from(
@@ -43,8 +41,8 @@ class Transaction {
   int? user;
   int? photographer;
   BookingId? bookingId;
-  double? amount;
-  double? transactionFee;
+  int? amount;
+  int? transactionFee;
   StatusId? typeId;
   StatusId? statusId;
   DateTime? created;

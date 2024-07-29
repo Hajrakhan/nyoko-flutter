@@ -216,7 +216,7 @@ class CreateBookingController extends GetxController {
         'package_id': selectedPkg!.value.id ?? 0,
         'location': location.value,
       });
-      showSnackBar("Booking revision request sent!", true, context);
+      showSnackBar("Booking revision request sent", true, context);
       Navigator.of(context).pop();
     } else {
       isError.value = true;
@@ -279,7 +279,7 @@ class CreateBookingController extends GetxController {
           PersistentNavBarNavigator.pushNewScreen(context,
               screen: SuccessMessageScreen(
                   args: ScreenArguments(
-                      title: 'Booking request revised',
+                      title: 'Booking Request Revised',
                       message:
                           'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
                       message2:

@@ -16,16 +16,9 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class NotificationController extends GetxController {
   PhotoshootController photoshootController = Get.find();
-  //Chat variables
-  ChatController chatController = ChatController();
-
-  //Notification variables
   RxList<NotificationModel> notificationsList = <NotificationModel>[].obs;
-
-  //Announcements controller
   RxList<AnnouncementModel> announcements = <AnnouncementModel>[].obs;
   RxBool announcementsLoading = false.obs;
-  RxBool hasUnseenMessages = false.obs;
   ChatControllerGetx chatControllerGetx = Get.find();
   oninit() {}
   @override
@@ -36,7 +29,6 @@ class NotificationController extends GetxController {
   }
 
   fetchAllNotifications() async {
-    chatControllerGetx.getChats();
     getNotifications();
     fetchAnnouncements(offset: 0, limit: 10);
   }
@@ -48,6 +40,7 @@ class NotificationController extends GetxController {
   }
 
   List<NotificationModel> get notifications {
+    print("jhgvfcvgbhjnkmgfdx ${ProfileController().isVerifiedPhotographer}");
     if (ProfileController().isVerifiedPhotographer) {
       return notificationsList
           .where((notification) => notification.forRole == 'photographer')
@@ -141,15 +134,13 @@ class NotificationController extends GetxController {
     announcementsLoading.value = false;
   }
 
-  bool haveNewNotifications() {
+  NotificationModel? get haveNewNotificationsOnOtherSide {
     if (ProfileController().isVerifiedPhotographer) {
-      print(notifications.any(
-          (element) => element.forRole == 'user' && element.read == false));
-      return notifications
-          .any((element) => element.forRole == 'user' && element.read == false);
+      return notificationsList.firstWhereOrNull((notification) =>
+          notification.forRole == 'user' && notification.read == false);
     } else {
-      return notifications.any((element) =>
-          element.forRole == 'photographer' && element.read == false);
+      return notificationsList.firstWhereOrNull((notification) =>
+          notification.forRole == 'photographer' && notification.read == false);
     }
   }
 
@@ -157,32 +148,6 @@ class NotificationController extends GetxController {
     int notificationcount =
         notifications.where((element) => element.read == false).toList().length;
     return notificationcount;
-  }
-
-  int get newMessagesCount {
-    int messagesCount = chatControllerGetx.chats
-        .where((e) =>
-            e.message?.seen == false &&
-            e.message?.userId!.id != e.chat?.photographerId!.id)
-        .toList()
-        .length;
-    return messagesCount;
-  }
-
-  unseenMessage() {
-    if (ProfileController().isVerifiedPhotographer) {
-      hasUnseenMessages.value = chatControllerGetx.chats.any((e) =>
-          e.message != null
-              ? e.message!.seen == false &&
-                  e.message?.userId!.id != e.chat?.photographerId!.id
-              : false);
-    } else {
-      hasUnseenMessages.value = chatControllerGetx.chats.any((e) =>
-          e.message != null
-              ? e.message!.seen == false &&
-                  e.message?.userId!.id != e.chat?.userId!.id
-              : false);
-    }
   }
 
   notificationRecieved(NotificationModel notification) {

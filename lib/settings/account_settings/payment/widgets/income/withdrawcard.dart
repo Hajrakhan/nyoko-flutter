@@ -4,7 +4,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 
-Widget withdrawCard(String? symbol, BuildContext context, double? amount) {
+Widget withdrawCard(String? symbol, BuildContext context, int? amount) {
   return Container(
     padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 40),
     decoration: BoxDecoration(

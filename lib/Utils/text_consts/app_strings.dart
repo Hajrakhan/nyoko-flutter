@@ -33,7 +33,7 @@ class AppString {
 
   static String resetPasswordHeading = 'Reset Password';
   static String resetPasswordBody =
-      'Enter The Code Sent To Your Email To Reset Your Password.';
+      'Enter the code sent to your email to reset your password.';
   static String resetPasswordButton = 'Reset Password';
   //HOME SCREEN
   static String searchLocation = 'Search Location';
@@ -61,7 +61,7 @@ class AppString {
   static String changeUsernameHeading = 'Change Username';
   static String blockedAccountHeading = 'Blocked Accounts';
   static String noAccountsFound = 'No Account Found';
-  static String noBlockAccounts = "you don't have any blocked accounts";
+  static String noBlockAccounts = "You don't have any blocked accounts";
   static String accountSettingSubmitButton = 'Submit';
   static String accountSettingCancelButton = 'Cancel';
 

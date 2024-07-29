@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/src/response.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/dashboard-data.dart';
 import 'package:nyoko/models/profile.dart';
@@ -44,6 +45,13 @@ class Profile {
     }
   }
 
+  static Future<String> switchToUser() async {
+    storage.setItem('role', 'user');
+    print('role is: ');
+    print(storage.getItem('role'));
+    return "user";
+  }
+
   //update the profile
   static Future<int> updateProfile(ProfileModel profile) async {
     try {
@@ -79,11 +87,24 @@ class Profile {
   }
 
   //set email
-  static Future<int> setEmail(UpdateEmailModel email) async {
+  static Future<String> setEmail(UpdateEmailModel email) async {
     try {
       final response = await ApiWrapper.post('/auth/users/set_email/',
           isauthenticated: true, body: email.toMap());
-      return response.statusCode;
+
+      if (response.statusCode == 204) {
+        return "success";
+      } else {
+        var decodedJson = json.decode(response.body);
+
+        if (decodedJson.containsKey('new_email')) {
+          return MessageText.emailAlreadyExist;
+        } else if (decodedJson.containsKey('current_password')) {
+          return MessageText.invalidPassword;
+        } else {
+          return "fail";
+        }
+      }
     } catch (e) {
       throw Exception(e);
     }

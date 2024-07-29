@@ -272,12 +272,12 @@ class ViewBookingDetailScreen extends StatelessWidget {
                         Icon(Icons.visibility,
                             color: ColorConsts.kHighlightColor, size: 15),
                         SizedBox(
-                          width: 10,
+                          width: 5,
                         ),
                         Text('View Photos',
                             style: TextStyle(
                               fontFamily: kFontFamily,
-                              fontSize: 16,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
                             )),
                       ],
@@ -337,7 +337,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
                           ? photovaultController.downloadImagesIOS(bookingid)
                           : photovaultController.downloadImages(bookingid),
                       child: Container(
-                        padding: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(
                                 AlignmentConstants.borderRadius),
@@ -349,12 +349,12 @@ class ViewBookingDetailScreen extends StatelessWidget {
                             Icon(Icons.download,
                                 color: Color(0xff34C759), size: 15),
                             SizedBox(
-                              width: 10,
+                              width: 5,
                             ),
-                            Text('Download photos',
+                            Text('Download Photos',
                                 style: TextStyle(
                                   fontFamily: kFontFamily,
-                                  fontSize: 16,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.w600,
                                 )),
                           ],

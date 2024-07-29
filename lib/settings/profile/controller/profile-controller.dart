@@ -153,19 +153,19 @@ class ProfileController extends GetxController {
     } else {
       FocusScope.of(context).unfocus();
 
-      ProfileModel profileModel = ProfileModel(
-          firstName: firstName.text,
-          lastName: lastName.text,
-          gender: gender.value,
-          homeLocation: homeAdress.text,
-          // dateBirth: selectedDate ??
-          //     DateTime.now().subtract(const Duration(days: 18 * 365)),
-          phone: phoneController.text,
-          languages: languageController.text,
-          about: bioController.text,
-          camera: cameraController.text,
-          equipment: otherEquipmentController.text);
       if (formKey.currentState!.validate()) {
+        ProfileModel profileModel = ProfileModel(
+            firstName: firstName.text,
+            lastName: lastName.text,
+            gender: gender.value,
+            homeLocation: homeAdress.text,
+            // dateBirth: selectedDate ??
+            //     DateTime.now().subtract(const Duration(days: 18 * 365)),
+            phone: phoneController.text,
+            languages: languageController.text,
+            about: bioController.text,
+            camera: cameraController.text,
+            equipment: otherEquipmentController.text);
         EasyLoading.show(status: 'Updating');
         int status = await Profile.updateProfile(profileModel);
         EasyLoading.dismiss();
@@ -188,7 +188,6 @@ class ProfileController extends GetxController {
         error.value =
             "Please ensure you fill in all mandatory details correctly and try again.";
         isError.value = true;
-        return false;
       }
     }
   }
@@ -197,21 +196,6 @@ class ProfileController extends GetxController {
     isLoading.value = true;
     transactions.value = await TransactionsBe.payments();
     isLoading.value = false;
-  }
-
-  double getTotalAmount() {
-    var totalAmount = 0.0;
-    if (transactions.value.data!.isNotEmpty) {
-      for (var i = 0; i < transactions.value.data!.length; i++) {
-        if (transactions.value.data![i].statusId!.name == "Success") {
-          totalAmount = transactions.value.data![i].amount! + totalAmount;
-        }
-      }
-    } else {
-      totalAmount = 0;
-    }
-
-    return totalAmount;
   }
 
   Future<List<CurrencyModel>> getCurrency() async {
@@ -232,7 +216,6 @@ class ProfileController extends GetxController {
       EasyLoading.show(status: 'loading...');
 
       Profile.updateCurrency(currency.value).then((value) async {
-        EasyLoading.dismiss();
         PackagesController().getPackages();
         DashboardController dashboardController = Get.find();
         await dashboardController.getDashboardData();
@@ -244,8 +227,7 @@ class ProfileController extends GetxController {
           storage.setItem('currency', currency.value);
           isError.value = false;
           error.value = 'Currency Updated Successfully';
-          HomeController homeController = Get.find();
-          homeController.pagingController1.value.refresh();
+          EasyLoading.dismiss();
         } else {
           isError.value = false;
           error.value = 'Something went wrong';
@@ -295,7 +277,7 @@ class ProfileController extends GetxController {
                   {
                     EasyLoading.dismiss(),
                     error.value = "Failed to update cover photo. Try again!!!",
-                    isError.value = false
+                    isError.value = true
                   }
               });
         }
@@ -339,7 +321,7 @@ class ProfileController extends GetxController {
                     EasyLoading.dismiss(),
                     error.value =
                         "Failed to update profile photo. Try again!!!",
-                    isError.value = false
+                    isError.value = true
                   }
               });
         }

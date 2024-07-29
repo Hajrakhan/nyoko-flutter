@@ -8,7 +8,6 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class PackagesController extends GetxController {
@@ -110,12 +109,11 @@ class PackagesController extends GetxController {
   initializeEditPackage(index) async {
     isLoading.value = true;
 
-    var localprice = packages[index].bookingItem?.price = double.parse(
-            packages[index]
-                .bookingItem!
-                .price
-                .toString()
-                .replaceAll(RegExp('[^0-9.]'), ''))
+    var localprice = packages[index].bookingItem?.price = packages[index]
+        .bookingItem!
+        .price
+        .toString()
+        .replaceAll(RegExp('[^0-9.]'), '')
         .toString();
 
     titleController.value.text =
@@ -230,7 +228,6 @@ class PackagesController extends GetxController {
       error.value =
           "Please ensure you fill in all mandatory details correctly and try again.";
       isError.value = true;
-      return false;
     }
   }
 
@@ -327,6 +324,7 @@ class PackagesController extends GetxController {
       //if there is no cover image
       else {
         isError.value = false;
+        error.value = "";
         durationController.value.text.isEmpty
             ? durationController.value.text = '60'
             : durationController.value.text;

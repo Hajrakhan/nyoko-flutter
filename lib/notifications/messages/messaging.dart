@@ -131,7 +131,6 @@ class _MessagingScreenState extends State<MessagingScreen> {
               onTap: () {
                 FocusScope.of(context).unfocus();
               },
-            
               child: Container(
                 height: MediaQuery.of(context).size.height,
                 width: MediaQuery.of(context).size.width,
@@ -215,9 +214,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                               .messages[index].created),
                                           profileImageUrl:
                                               '${chatController.messages[index].userId!.profilePhoto}',
-                                          message:
-                                              chatController.messages[index].message ??
-                                                  '',
+                                          message: chatController.messages[index].message ??
+                                              '',
                                           isMe: ProfileController().isMe(null,
                                               username: chatController
                                                   .messages[index]
@@ -227,6 +225,10 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                               null
                                           ? const SizedBox()
                                           : BookingTile(
+                                              price: chatController
+                                                  .messages[index]
+                                                  .bookingModel!
+                                                  .price!,
                                               index: index,
                                               messageId: chatController
                                                   .messages[index].id,
@@ -240,8 +242,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                                       .messages[index]
                                                       .userId
                                                       ?.username),
-                                              booking: chatController
-                                                  .messages[index].bookingModel,
+                                              booking: chatController.messages[index].bookingModel,
                                               bookingId: int.parse(chatController.messages[index].message!));
                                 },
                               )),

@@ -55,7 +55,7 @@ class ResetPassScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(
-                        height: 50,
+                        height: 30,
                       ),
                       Form(
                         key: controller.formKey,

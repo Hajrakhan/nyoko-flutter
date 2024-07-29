@@ -94,7 +94,7 @@ class Validators {
 
   static String? locationValidation(value) {
     if (value.isEmpty) {
-      return 'Please add a Location';
+      return 'Please add a location';
     }
     return null;
   }
@@ -120,19 +120,9 @@ class Validators {
     return null;
   }
 
-  static String? phoneValidation(value) {
-    // if (value.isEmpty) {
-    //   return 'Please add your phone number';
-    // }
-    return null;
-  }
+  static String? phoneValidation(value) => null;
 
-  static String? languageValidation(value) {
-    // if (value.isEmpty) {
-    //   return 'Please add your languages';
-    // }
-    return null;
-  }
+  static String? languageValidation(value) => null;
 
   static String? bioValidation(value) {
     if (value.isEmpty) {

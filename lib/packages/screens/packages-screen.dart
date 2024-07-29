@@ -19,11 +19,9 @@ import 'create-package.dart';
 class PackagesScreen extends StatelessWidget {
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
-
+  PackagesController packagesController = Get.find();
   @override
   Widget build(BuildContext context) {
-    PackagesController packagesController = Get.put(PackagesController());
-    packagesController.getPackages();
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.only(

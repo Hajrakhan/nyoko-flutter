@@ -36,7 +36,7 @@ class NoPhotoshoot extends StatelessWidget {
           const SizedBox(
             height: 10,
           ),
-          const Text('No requests found',
+          const Text('No Bookings Found',
               style: TextStyle(
                   color: ColorConsts.kHeadingsAndLogosColor,
                   fontFamily: 'Poppins',

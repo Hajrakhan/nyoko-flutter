@@ -22,7 +22,6 @@ class ReviewSectionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ReviewsController reviewController = Get.put(ReviewsController());
-    SettingController settingController = Get.find();
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -40,49 +39,27 @@ class ReviewSectionWidget extends StatelessWidget {
             ),
             Container(
               height: 470,
-              child: settingController.isAbleToRequest(context) == true
-                  ? ContainedTabBarView(
-                      initialIndex: reviewController.selectedIndex.value,
-                      onChange: (index) {
-                        reviewController.selectedIndex.value = index;
-                      },
-                      tabs: [
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.42,
-                          child: const Tab(
-                            text: 'As a photographer',
-                          ),
-                        ),
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.46,
-                          child: const Tab(
-                            text: 'As a Client',
-                          ),
-                        ),
-                      ],
-                      tabBarProperties: tabBarProperties,
-                      views: [photographerReviews(), userReviews()])
-                  : ContainedTabBarView(
-                      initialIndex: reviewController.selectedIndex.value,
-                      onChange: (index) {
-                        reviewController.selectedIndex.value = index;
-                      },
-                      tabs: [
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.42,
-                          child: const Tab(
-                            text: 'As a photographer',
-                          ),
-                        ),
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.46,
-                          child: const Tab(
-                            text: 'As a Client',
-                          ),
-                        ),
-                      ],
-                      tabBarProperties: tabBarProperties,
-                      views: [photographerReviews(), userReviews()]),
+              child: ContainedTabBarView(
+                  initialIndex: reviewController.selectedIndex.value,
+                  onChange: (index) {
+                    reviewController.selectedIndex.value = index;
+                  },
+                  tabs: [
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.42,
+                      child: const Tab(
+                        text: 'As a photographer',
+                      ),
+                    ),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.46,
+                      child: const Tab(
+                        text: 'As a Client',
+                      ),
+                    ),
+                  ],
+                  tabBarProperties: tabBarProperties,
+                  views: [photographerReviews(), userReviews()]),
             ),
           ],
         ));

@@ -14,6 +14,7 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class CreateBookingScreen extends StatelessWidget {
   CreateBookingScreen({super.key, required this.profile});
@@ -116,7 +117,6 @@ class CreateBookingScreen extends StatelessWidget {
                                 () => Expanded(
                                   child: GestureDetector(
                                     onTap: () {
-                                      // PersistentNavBarNavigator.pushNewScreen(context, screen: screen)
                                       Navigator.push(
                                           context,
                                           MaterialPageRoute(

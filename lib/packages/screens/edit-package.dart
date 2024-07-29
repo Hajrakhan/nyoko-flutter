@@ -58,7 +58,8 @@ class EditPkgWidget extends StatelessWidget {
                     children: [
                       packagesController.error.value != ""
                           ? Container(
-                              padding: const EdgeInsets.only(bottom: 10),
+                              padding: const EdgeInsets.only(
+                                  left: 20, right: 20, bottom: 10),
                               child: InfoWidget(
                                 content: packagesController.error.value,
                                 type: packagesController.isError.value == true
@@ -333,9 +334,9 @@ class EditPkgWidget extends StatelessWidget {
                                       await PersistentNavBarNavigator
                                           .pushNewScreen(context,
                                               screen: ChangeCurrency());
-                                      PackagesController packagesController =
-                                          Get.find();
-                                      profileController.getMyCurrency();
+
+                                      packagesController.profileController
+                                          .getMyCurrency();
 
                                       packagesController.getPackages();
                                     },

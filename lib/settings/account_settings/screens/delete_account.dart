@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -26,6 +28,8 @@ class DeleteAccount extends StatefulWidget {
 }
 
 class _DeleteAccountState extends State<DeleteAccount> {
+  BottombarController bottombarController = Get.find();
+
   AuthController authController = Get.find();
   final _formKey = GlobalKey<FormState>();
   String? error = "";
@@ -363,24 +367,29 @@ class _DeleteAccountState extends State<DeleteAccount> {
                         } else {
                           String text =
                               _selectedValue == 1 ? 'disable' : 'delete';
+
                           await UserData()
                               .deleteUser(_passController.text, text)
                               .then((value) {
                             if (value == 200) {
                               Navigator.of(context).pop();
                               Navigator.of(context).pop();
-                              AuthController().logout().then(
-                                    (value) => {
-                                      Get.delete<LoginController>(),
-                                      Navigator.of(context)
-                                          .popUntil((route) => route.isFirst),
-                                      PersistentNavBarNavigator.pushNewScreen(
-                                        context,
-                                        withNavBar: false,
-                                        screen: SplashScreen(),
-                                      )
-                                    },
-                                  );
+                              AuthController().logout().then((value) => {
+                                    if (ProfileController()
+                                            .isVerifiedPhotographer ==
+                                        true)
+                                      {
+                                        Profile.switchToUser(),
+                                      },
+                                    Get.delete<LoginController>(),
+                                    Navigator.of(context)
+                                        .popUntil((route) => route.isFirst),
+                                    PersistentNavBarNavigator.pushNewScreen(
+                                      context,
+                                      withNavBar: false,
+                                      screen: SplashScreen(),
+                                    ),
+                                  });
                             } else if (value == 403) {
                               setState(() {
                                 error =

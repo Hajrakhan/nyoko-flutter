@@ -68,12 +68,12 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
           } else {
             return SingleChildScrollView(
               child: Container(
-                padding: const EdgeInsets.all(20),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    const SizedBox(height: 50),
                     //pie chart
                     Container(
                       height: 150, // Adjust the height as needed
@@ -139,7 +139,8 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 50),
+                    const SizedBox(height: 40),
+
                     const Padding(
                       padding: EdgeInsets.symmetric(horizontal: 20),
                       child: Text(
@@ -151,148 +152,63 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                             fontSize: 15),
                       ),
                     ),
-                    const SizedBox(height: 43),
+                    const SizedBox(height: 30),
 
-                    GestureDetector(
-                      onTap: () async {
-                        if (user.checklist!.profileCompleted != true) {
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: ProfileScreen(
-                                currentIndex: 1,
-                              ));
+                    TextButton(
+                        onPressed: () async {
+                          if (user.checklist!.profileCompleted != true) {
+                            await PersistentNavBarNavigator.pushNewScreen(
+                                context,
+                                screen: ProfileScreen(
+                                  currentIndex: 1,
+                                ));
 
-                          setState(() {});
-                          await Provider.of<ProfileP>(context, listen: false)
-                              .getChecklist();
-                        }
-                      },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          const SizedBox(
-                            width: 20,
-                          ),
-                          user.checklist!.profileCompleted == true
-                              ? SvgPicture.asset(
-                                  'assets/icons/checkbox.svg',
-                                  height: 25,
-                                  width: 27,
-                                )
-                              : SvgPicture.asset(
-                                  'assets/icons/checkbox_unchecked.svg',
-                                  height: 25,
-                                  width: 27,
-                                ),
-                          const SizedBox(width: 16),
-                          const Text(
-                            'Update profile',
-                            style: TextStyle(
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w500,
-                                fontSize: 16),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 38,
-                    ),
+                            setState(() {});
+                            await Provider.of<ProfileP>(context, listen: false)
+                                .getChecklist();
+                          }
+                        },
+                        child: getFields(
+                          "Complete your Profile",
+                          user.checklist!.profileCompleted,
+                        )),
 
-                    GestureDetector(
-                      onTap: () async {
-                        if (user.checklist!.portfolio != true) {
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: ProfileScreen(
-                                currentIndex: 2,
-                              ));
-                          setState(() {});
-                          await Provider.of<ProfileP>(context, listen: false)
-                              .getChecklist();
-                        }
-                      },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          const SizedBox(
-                            width: 20,
-                          ),
-                          user.checklist!.portfolio == true
-                              ? SvgPicture.asset(
-                                  'assets/icons/checkbox.svg',
-                                  height: 25,
-                                  width: 27,
-                                )
-                              : SvgPicture.asset(
-                                  'assets/icons/checkbox_unchecked.svg',
-                                  height: 25,
-                                  width: 27,
-                                ),
-                          const SizedBox(
-                            width: 16,
-                          ),
-                          const Text(
-                            'Upload a photo on Portfolio',
-                            style: TextStyle(
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w500,
-                                fontSize: 16),
-                          ),
-                        ],
-                      ),
-                    ),
-                    //downward arrow
-                    const SizedBox(
-                      height: 38,
-                    ),
+                    TextButton(
+                        onPressed: () async {
+                          if (user.checklist!.portfolio != true) {
+                            await PersistentNavBarNavigator.pushNewScreen(
+                                context,
+                                screen: ProfileScreen(
+                                  currentIndex: 2,
+                                ));
+                            setState(() {});
+                            await Provider.of<ProfileP>(context, listen: false)
+                                .getChecklist();
+                          }
+                        },
+                        child: getFields("Upload Portfolio Images",
+                            user.checklist!.portfolio)),
 
-                    GestureDetector(
-                      onTap: () async {
-                        if (user.checklist!.bookingItem != true) {
-                          PackagesController packagesController =
-                              Get.put(PackagesController());
-                          packagesController.resetControllers();
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: CreatePkgWidget());
+                    TextButton(
+                        onPressed: () async {
+                          if (user.checklist!.bookingItem != true) {
+                            PackagesController packagesController =
+                                Get.put(PackagesController());
+                            packagesController.resetControllers();
+                            await PersistentNavBarNavigator.pushNewScreen(
+                                context,
+                                screen: CreatePkgWidget());
 
-                          setState(() {});
-                          Provider.of<ProfileP>(context, listen: false)
-                              .getChecklist();
-                        }
-                      },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          const SizedBox(
-                            width: 20,
-                          ),
-                          user.checklist!.bookingItem == true
-                              ? SvgPicture.asset(
-                                  'assets/icons/checkbox.svg',
-                                  height: 25,
-                                  width: 27,
-                                )
-                              : SvgPicture.asset(
-                                  'assets/icons/checkbox_unchecked.svg',
-                                  height: 25,
-                                  width: 27,
-                                ),
-                          const SizedBox(
-                            width: 16,
-                          ),
-                          const Text(
-                            'Add at least 1 Package',
-                            style: TextStyle(
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                              fontFamily: kFontFamily,
-                              fontWeight: FontWeight.w500,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                            setState(() {});
+                            Provider.of<ProfileP>(context, listen: false)
+                                .getChecklist();
+                          }
+                        },
+                        child: getFields(
+                            "Add a Package", user.checklist!.bookingItem)),
+                    TextButton(
+                        onPressed: () async {},
+                        child: getFields("Verify Your Identity", true)),
                     const SizedBox(
                       height: 30,
                     )
@@ -302,5 +218,47 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
             );
           }
         }));
+  }
+
+  Widget getFields(
+    String? text,
+    bool? complete,
+  ) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        const SizedBox(
+          width: 20,
+        ),
+        complete == true
+            ? SvgPicture.asset(
+                'assets/icons/checkbox.svg',
+                height: 25,
+                width: 27,
+              )
+            : SvgPicture.asset(
+                'assets/icons/checkbox_unchecked.svg',
+                height: 25,
+                width: 27,
+              ),
+        const SizedBox(width: 16),
+        Text(
+          text!,
+          style: const TextStyle(
+              color: ColorConsts.kHeadingsAndLogosColor,
+              fontFamily: kFontFamily,
+              fontWeight: FontWeight.w500,
+              fontSize: 16),
+        ),
+        const Text(
+          ' *',
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+            color: Colors.red,
+          ),
+        ),
+      ],
+    );
   }
 }

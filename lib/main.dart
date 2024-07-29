@@ -394,7 +394,7 @@ class _MyAppState extends State<MyApp> {
                   Get.delete<BookingDetailController>();
                   BookingDetailController photoshootController =
                       Get.put(BookingDetailController());
-
+                  photoshootController.selectedBooking == null;
                   photoshootController.getBookingByIdBe(bookingId);
 
                   return ViewBookingDetailScreen(
@@ -402,7 +402,7 @@ class _MyAppState extends State<MyApp> {
                     onPressed: __.extra == null
                         ? () {
                             BottombarController bottomBarController =
-                                Get.put(BottombarController());
+                                Get.find();
                             bottomBarController.onreset();
                             PersistentNavBarNavigator.pushNewScreen(context,
                                 screen: BottomBarNew());

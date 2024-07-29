@@ -29,26 +29,21 @@ class BottombarController extends GetxController {
   PhotoshootController photoshootController = Get.find();
   NotificationController notificationController = Get.find();
   ChatControllerGetx chatController = Get.find();
-  Rx<bool> isVerifiedPhotographer = false.obs;
   HomeController homeController = Get.find();
 
   oninit() {}
   @override
   void onInit() {
-    setIsVerifiedPhotographer();
     super.onInit();
   }
 
-  setIsVerifiedPhotographer() {
-    isVerifiedPhotographer.value = ProfileController().isVerifiedPhotographer;
-  }
-
-  get notificationOnOtherSide => notificationController.haveNewNotifications();
+  get notificationOnOtherSide =>
+      notificationController.haveNewNotificationsOnOtherSide == null
+          ? false
+          : true;
 
   onUpdated(int index) {
-    print("isVerifiedPhotographer.value ${isVerifiedPhotographer.value}");
-    notificationController.unseenMessage();
-    if (isVerifiedPhotographer.value) {
+    if (ProfileController().isVerifiedPhotographer) {
       if (index == 0) {
         photoshootController.getBookingsBe();
         dashboardController.getDashboardData();
@@ -147,7 +142,6 @@ class BottomBarNew extends StatelessWidget {
       customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
       customNavBarInbox(2),
       customNavBarNotification(3),
-      // customNavBarItem(, "Notifications", 3, false),
       customNavBarItem(AppIcons.profileIcon, "Profile", 4,
           notificationOnOtherSide == true ? true : false),
     ];
@@ -179,10 +173,10 @@ class BottomBarNew extends StatelessWidget {
               bottomScreenMargin: 70,
               onItemSelected: (index) => bottombarController.onUpdated(index),
 
-              screens: bottombarController.isVerifiedPhotographer.value
+              screens: ProfileController().isVerifiedPhotographer
                   ? _buildScreensPhotographer()
                   : _buildScreens(),
-              items: bottombarController.isVerifiedPhotographer.value
+              items: ProfileController().isVerifiedPhotographer
                   ? _navBarsItemsPhotographer(
                       bottombarController.notificationOnOtherSide)
                   : _navBarsItems(bottombarController.notificationOnOtherSide),
@@ -321,9 +315,7 @@ class BottomBarNew extends StatelessWidget {
             Obx(() => Positioned(
                 top: 0,
                 right: 0,
-                child: bottombarController
-                            .notificationController.hasUnseenMessages.value ==
-                        true
+                child: bottombarController.chatController.newMessagesCount > 0
                     ? Container(
                         padding: const EdgeInsets.all(1),
                         decoration: BoxDecoration(
@@ -444,9 +436,7 @@ class BottomBarNew extends StatelessWidget {
                 child: bottombarController
                                 .notificationController.newNotificationCount >
                             0 ||
-                        bottombarController.notificationController
-                                .hasUnseenMessages.value ==
-                            true
+                        bottombarController.chatController.newMessagesCount > 0
                     ? Container(
                         padding: const EdgeInsets.all(1),
                         decoration: BoxDecoration(
