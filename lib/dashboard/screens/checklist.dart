@@ -169,7 +169,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                           }
                         },
                         child: getFields(
-                          "Complete Your Profile",
+                          "Complete your Profile",
                           user.checklist!.profileCompleted,
                         )),
 

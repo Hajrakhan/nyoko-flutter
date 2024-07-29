@@ -709,7 +709,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                 profileController.isLoading.value == true
                     ? loadin()
                     : getFields(
-                        "Complete Your Profile",
+                        "Complete your Profile",
                         profileController.profile.value.profileImage == "" ||
                                 profileController.profile.value.coverImage ==
                                     "" ||

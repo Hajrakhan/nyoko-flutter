@@ -39,8 +39,9 @@ class BottombarController extends GetxController {
     super.onInit();
   }
 
-  setIsVerifiedPhotographer() {
-    isVerifiedPhotographer.value = ProfileController().isVerifiedPhotographer;
+  setIsVerifiedPhotographer() async {
+    isVerifiedPhotographer.value =
+        await ProfileController().isVerifiedPhotographer;
   }
 
   get notificationOnOtherSide =>

@@ -120,7 +120,7 @@ class SettingController extends GetxController {
                           screen: SuccessMessageScreen(
                             args: ScreenArguments(
                                 message2: null,
-                                title: 'Invitation sent',
+                                title: 'Invitation Sent',
                                 message: 'Invitation sent successfully.',
                                 button: 'Back',
                                 onPressed: () {

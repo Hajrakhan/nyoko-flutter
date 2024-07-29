@@ -45,6 +45,13 @@ class Profile {
     }
   }
 
+  static Future<String> switchToUser() async {
+    storage.setItem('role', 'user');
+    print('role is: ');
+    print(storage.getItem('role'));
+    return "user";
+  }
+
   //update the profile
   static Future<int> updateProfile(ProfileModel profile) async {
     try {

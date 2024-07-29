@@ -26,7 +26,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
   SettingController settingController = Get.find();
   final List data = [
     {
-      'title': 'Your new headquarter',
+      'title': 'Your New Headquarters',
       'description':
           'Better control all in one place with a detailed dashboard that lets you see your active, past and cancelled bookings at a glance. Gain insights and detailed reporting to help monitor booking volume and profits generated.',
       'image': 'assets/onboard1.png'
@@ -38,7 +38,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
       'image': 'assets/onboard2.png'
     },
     {
-      'title': 'Always in control',
+      'title': 'Always In Control',
       'description':
           'Choose the dates and times you are available to shoot. Accept and decline bookings based on your preference.',
       'image': 'assets/onboard3.png'
