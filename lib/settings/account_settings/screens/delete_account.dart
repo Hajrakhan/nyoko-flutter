@@ -58,7 +58,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                   children: [
                     const SizedBox(height: 20),
                     const Text(
-                      "We're sorry to see you go",
+                      "We're Sorry to See You Go",
                       style: TextStyle(
                           color: ColorConsts.kHeadingsAndLogosColor,
                           fontSize: 22,
@@ -393,7 +393,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                             } else if (value == 403) {
                               setState(() {
                                 error =
-                                    "This action cannot be performed as you have an active booking. Please go to booking for more detail";
+                                    "This action cannot be performed as you have an active booking. Please go to bookings for more details";
                                 isError = true;
                               });
                               Navigator.of(context).pop();
