@@ -119,7 +119,7 @@ class AccountController extends GetxController {
             newPassword: newPasswordController.text,
             reNewPassword: confirmPasswordController.text);
 
-        EasyLoading.show(status: 'Changing Password...');
+        EasyLoading.show(status: 'Changing password...');
         Profile.setPassword(updatePasswordModel).then((value) {
           EasyLoading.dismiss();
 
@@ -216,7 +216,7 @@ class AccountController extends GetxController {
   unBlockAccount(int userId, index, context) async {
     await UserData().unblockUser(userId).then((value) async {
       if (value == 200) {
-        error.value = "The user has been unblocked.";
+        error.value = "The user has been unblocked";
         isError.value = false;
         await Future.delayed(Duration(seconds: 3));
         error.value = "";
@@ -228,7 +228,7 @@ class AccountController extends GetxController {
         print(blockedUsers.length);
         blockedUsers.refresh();
       } else {
-        error.value = "Failed to unblock user. Try again later!";
+        error.value = "Failed to unblock user. Try again later";
       }
     });
   }

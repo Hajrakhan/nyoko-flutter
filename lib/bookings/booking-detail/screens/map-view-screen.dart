@@ -132,7 +132,7 @@ class _MapScreenState extends State<MapViewScreen> {
                       if (await canLaunchUrl(Uri.parse(googleUrl))) {
                         await launchUrl(Uri.parse(googleUrl));
                       } else {
-                        throw 'Could not open the map.';
+                        throw 'Could not open the map';
                       }
                     },
                     style: ElevatedButton.styleFrom(

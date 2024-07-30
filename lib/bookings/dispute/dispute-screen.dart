@@ -364,7 +364,7 @@ class Dispute extends StatelessWidget {
                                               Navigator.of(context).pop();
 
                                               showSnackBar(
-                                                  "You can't create a dispute on this booking. Try again later!",
+                                                  "You can't create a dispute on this booking. Try again later",
                                                   false,
                                                   context);
                                             }

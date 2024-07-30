@@ -1,11 +1,11 @@
 class MessageText {
   static String invalidEmailPassword = 'Invalid email or password';
   static String emptyEmailField = 'Please enter your email address';
-  static String emptyPasswordFeild = 'Please enter your Password';
+  static String emptyPasswordFeild = 'Please enter your password';
   static String invalidEmail = 'Please enter a valid email address';
-  static String invalidPassword = 'Invalid Password';
+  static String invalidPassword = 'Invalid password';
   static String passwordsDoNotMatch = 'Passwords do not match';
-  static String internalServerError = "Internal Server error";
+  static String internalServerError = "Internal server error";
   static String emailAlreadyExist = 'Email already exists';
   static String emailNotFound = 'Email address not found';
   static String usernameAlreadyExist = 'Username already exists';

@@ -26,7 +26,7 @@ class ChatController {
         List<ChatModel> chats = [];
         for (var i = 0; i < data.length; i++) {
           ChatModel chat = ChatModel.fromJson(data[i]);
-          chats.add(chat);
+          if (chat.message != null) chats.add(chat);
         }
         return chats;
       } else {

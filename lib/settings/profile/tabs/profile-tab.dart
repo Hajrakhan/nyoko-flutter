@@ -102,7 +102,7 @@ class ProfileShow extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Text("You don't have any packages.",
+                            Text("You don't have any packages",
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: ColorConsts.kBodyTextColor,

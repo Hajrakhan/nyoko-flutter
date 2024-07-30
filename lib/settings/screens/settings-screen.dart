@@ -14,6 +14,7 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
+import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
@@ -162,6 +163,7 @@ class SettingScreen extends StatelessWidget {
                           ),
                         ),
                         onTap: () {
+                          Get.put(PackagesController());
                           PersistentNavBarNavigator.pushNewScreen(context,
                               screen: PackagesScreen());
                         },

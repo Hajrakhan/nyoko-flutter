@@ -892,12 +892,12 @@ class PhotographerProfile extends StatelessWidget {
                           // PersistentNavBarNavigator.pushNewScreen(context,
                           //     screen: HomeScreen());
                           showSnackBar(
-                              "The user has been blocked.", true, context);
+                              "The user has been blocked", true, context);
                         } else {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
                           showSnackBar(
-                              "You can't block a user with active bookings. Please resolve your bookings before blocking them.",
+                              "You can't block a user with active bookings. Please resolve your bookings before blocking them",
                               false,
                               context);
                         }
@@ -1073,13 +1073,13 @@ class PhotographerProfile extends StatelessWidget {
 
                                 // PersistentNavBarNavigator.pushNewScreen(context,
                                 //     screen: HomeScreen());
-                                showSnackBar("The user has been blocked.", true,
-                                    context);
+                                showSnackBar(
+                                    "The user has been blocked", true, context);
                               } else {
                                 Navigator.of(context).pop();
                                 Navigator.of(context).pop();
                                 showSnackBar(
-                                    "You can't block a user with active bookings. Please resolve your bookings before blocking them.",
+                                    "You can't block a user with active bookings. Please resolve your bookings before blocking them",
                                     false,
                                     context);
                               }

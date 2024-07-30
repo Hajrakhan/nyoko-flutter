@@ -490,6 +490,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                           const EdgeInsets.only(bottom: 20),
                                       child: inputField(
                                           title: 'Search Location',
+                                          required: true,
                                           inputType: TextInputType.text,
                                           obscureText: false,
                                           enabled: packagesController
@@ -808,7 +809,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                         }
                       } else {
                         profileController.error.value =
-                            "Please finish all required steps in the checklist to proceed.";
+                            "Please finish all required steps in the checklist to proceed";
                         profileController.isError.value = true;
                       }
                     },
@@ -1146,8 +1147,9 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                     profileController.error.value = "";
 
                                     EasyLoading.showSuccess(
-                                        "Your profile has been updated successfully.");
-                                    await Future.delayed(Duration(seconds: 2));
+                                        "Your profile has been updated successfully");
+                                    await Future.delayed(
+                                        const Duration(seconds: 3));
                                     EasyLoading.dismiss();
                                     setState(() {
                                       currentIndex = 2;
@@ -1440,7 +1442,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                           });
                         } else {
                           profileController.portfolioController.error.value =
-                              "Please upload at least one photo to your portfolio and try again.";
+                              "Please upload at least one photo to your portfolio and try again";
                           profileController.portfolioController.isError.value =
                               true;
                         }
@@ -1603,7 +1605,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   if (nationalId != "" ||
                       profileController.profile.value.idCard != null) {
                     EasyLoading.showSuccess(
-                        "ID Card has been uploaded successfully.");
+                        "ID Card has been uploaded successfully");
                     await Future.delayed(Duration(seconds: 2));
                     EasyLoading.dismiss();
                     if (profileController.profile.value.profileImage != "" &&
@@ -1705,7 +1707,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ReusedWidgets.headingWidget("Application submitted successfully"),
+              ReusedWidgets.headingWidget("Application Submitted Successfully"),
               const SizedBox(height: 27),
               Text(
                   'Thanks for completing all required steps to become a photographer. We’ll get back to you within 24 hours.',

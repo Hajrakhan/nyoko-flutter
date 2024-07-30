@@ -43,7 +43,7 @@ class _ChatTabState extends State<ChatTab> {
                 alignment: Alignment.topCenter,
                 padding: const EdgeInsets.only(top: 20, bottom: 140),
                 child: nothingFound(
-                  'You don\'t have any new messages yet, but when you do, you\'ll see them here.',
+                  'You don\'t have any new messages yet, but when you do, you\'ll see them here',
                 ),
               );
             }, firstPageProgressIndicatorBuilder: (context) {

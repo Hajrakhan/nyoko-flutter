@@ -120,7 +120,7 @@ class ReviewSectionWidget extends StatelessWidget {
               child: Text(
                   ProfileController().isMe(photographerProfile!.id)
                       ? "You don't have any reviews at the moment"
-                      : "This user has no reviews at the moment.",
+                      : "This user has no reviews at the moment",
                   style: AppStyles.captionLightBold(
                       color: ColorConsts.kBodyTextColor)),
             );
@@ -178,7 +178,7 @@ class ReviewSectionWidget extends StatelessWidget {
               child: Text(
                   ProfileController().isMe(photographerProfile!.id)
                       ? "You don't have any reviews at the moment"
-                      : "This user has no reviews at the moment.",
+                      : "This user has no reviews at the moment",
                   style: AppStyles.captionLightBold(
                     color: ColorConsts.kBodyTextColor,
                   )),

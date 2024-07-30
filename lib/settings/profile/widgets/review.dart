@@ -200,7 +200,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                       ProfileController()
                                               .isMe(int.parse(widget.userId!))
                                           ? "You don't have any reviews at the moment"
-                                          : "This user has no reviews at the moment.",
+                                          : "This user has no reviews at the moment",
                                       style: AppStyles.captionLightBold(
                                         color: ColorConsts.kBodyTextColor,
                                       )),

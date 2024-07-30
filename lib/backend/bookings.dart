@@ -63,7 +63,7 @@ class Bookings {
       } else if (decodedJson.containsKey('message')) {
         return decodedJson["message"];
       } else {
-        return "Try again later!";
+        return "Try again later";
       }
     } catch (e) {
       debugPrint(e.toString());

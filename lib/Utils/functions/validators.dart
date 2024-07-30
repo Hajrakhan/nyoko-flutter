@@ -32,7 +32,7 @@ class Validators {
       return 'Please add your password';
     }
     if (value!.length < 8) {
-      return 'Invalid password!';
+      return 'Invalid password';
     }
     return null;
   }

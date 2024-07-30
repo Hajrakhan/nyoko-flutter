@@ -145,7 +145,7 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
                                           if (formKey.currentState!
                                               .validate()) {
                                             EasyLoading.show(
-                                                status: 'Adding Link');
+                                                status: 'Adding link');
                                             int status = await Bookings()
                                                 .attachALink(
                                                     bookingId, link.text);
@@ -168,7 +168,7 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
                                               }
                                             } else {
                                               showSnackBar(
-                                                  "Failed to attach Link. Try again later!!!",
+                                                  "Failed to attach Link. Try again later",
                                                   false,
                                                   context);
                                             }

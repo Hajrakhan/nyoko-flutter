@@ -122,7 +122,7 @@ class Profile {
         var decodedJson = json.decode(response.body);
 
         if (decodedJson.containsKey('current_password')) {
-          return "Incorrect current password. Please try again.";
+          return "Incorrect current password. Please try again";
         } else {
           return "Please try again";
         }

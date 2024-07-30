@@ -18,7 +18,7 @@ class AnnouncementsTab extends StatelessWidget {
       return Container(
           alignment: Alignment.topCenter,
           child: nothingFound(
-            'You don\'t have any new announcements yet, but when you do, you\'ll see them here.',
+            'You don\'t have any new announcements yet, but when you do, you\'ll see them here',
           ));
     }
     // return Container();

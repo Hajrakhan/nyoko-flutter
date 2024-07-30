@@ -170,7 +170,7 @@ class ProfileController extends GetxController {
         int status = await Profile.updateProfile(profileModel);
         EasyLoading.dismiss();
         if (status == 200) {
-          error.value = "Your profile has been updated successfully.";
+          error.value = "Your profile has been updated successfully";
           isError.value = false;
           getProfile();
           if (goBackToFirstTab) {
@@ -186,7 +186,7 @@ class ProfileController extends GetxController {
         }
       } else {
         error.value =
-            "Please ensure you fill in all mandatory details correctly and try again.";
+            "Please ensure you fill in all mandatory details correctly and try again";
         isError.value = true;
       }
     }
@@ -213,7 +213,7 @@ class ProfileController extends GetxController {
 
   updateCurrency(context) async {
     if (currency.value != "") {
-      EasyLoading.show(status: 'loading...');
+      EasyLoading.show(status: 'Loading...');
 
       Profile.updateCurrency(currency.value).then((value) async {
         PackagesController().getPackages();
@@ -276,7 +276,7 @@ class ProfileController extends GetxController {
                 else
                   {
                     EasyLoading.dismiss(),
-                    error.value = "Failed to update cover photo. Try again!!!",
+                    error.value = "Failed to update cover photo. Try again",
                     isError.value = true
                   }
               });
@@ -319,8 +319,7 @@ class ProfileController extends GetxController {
                 else
                   {
                     EasyLoading.dismiss(),
-                    error.value =
-                        "Failed to update profile photo. Try again!!!",
+                    error.value = "Failed to update profile photo. Try again",
                     isError.value = true
                   }
               });

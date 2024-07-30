@@ -9,16 +9,16 @@ class NoPhotoshoot extends StatelessWidget {
   Widget build(BuildContext context) {
     switch (index) {
       case 1:
-        text = 'You currently don\'t have any upcoming photoshoots.';
+        text = 'You currently don\'t have any upcoming photoshoots';
         break;
       case 2:
-        text = 'You currently don\'t have any completed photoshoots.';
+        text = 'You currently don\'t have any completed photoshoots';
         break;
       case 3:
-        text = 'You currently don\'t have any cancelled photoshoots.';
+        text = 'You currently don\'t have any cancelled photoshoots';
         break;
       default:
-        text = 'You currently don\'t have any photoshoots.';
+        text = 'You currently don\'t have any photoshoots';
     }
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 10),

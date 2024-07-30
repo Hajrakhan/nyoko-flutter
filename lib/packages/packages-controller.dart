@@ -166,7 +166,7 @@ class PackagesController extends GetxController {
       error.value = "";
       isError.value = false;
       EasyLoading.show(
-        status: 'Updating Package...',
+        status: 'Updating package...',
       );
       durationController.value.text.isEmpty
           ? durationController.value.text = '60'
@@ -226,7 +226,7 @@ class PackagesController extends GetxController {
       }
     } else {
       error.value =
-          "Please ensure you fill in all mandatory details correctly and try again.";
+          "Please ensure you fill in all mandatory details correctly and try again";
       isError.value = true;
     }
   }
@@ -377,7 +377,7 @@ class PackagesController extends GetxController {
       }
     } else {
       error.value =
-          "Please ensure you fill in all mandatory details correctly and try again.";
+          "Please ensure you fill in all mandatory details correctly and try again";
       isError.value = true;
     }
   }
