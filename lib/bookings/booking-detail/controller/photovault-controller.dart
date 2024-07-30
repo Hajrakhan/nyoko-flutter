@@ -359,7 +359,7 @@ class PhotovaultController extends GetxController {
         filePath: 'photos-redirect://',
         text1: 'Downloaded',
         progress: 100,
-        text2: 'Download Successful',
+        text2: 'Download successful',
         sound: true);
   }
 

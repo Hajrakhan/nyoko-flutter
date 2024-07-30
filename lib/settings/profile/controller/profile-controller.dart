@@ -226,7 +226,7 @@ class ProfileController extends GetxController {
           LocalStorage storage = LocalStorage('nyoko');
           storage.setItem('currency', currency.value);
           isError.value = false;
-          error.value = 'Currency Updated Successfully';
+          error.value = 'Currency updated successfully';
           EasyLoading.dismiss();
         } else {
           isError.value = false;
@@ -270,7 +270,7 @@ class ProfileController extends GetxController {
                   {
                     getProfile(),
                     EasyLoading.dismiss(),
-                    error.value = "Cover Photo Updated Successfuly",
+                    error.value = "Cover Photo Updated successfuly",
                     isError.value = false
                   }
                 else
@@ -313,7 +313,7 @@ class ProfileController extends GetxController {
                   {
                     getProfile(),
                     EasyLoading.dismiss(),
-                    error.value = "Profile Photo Updated Successfully",
+                    error.value = "Profile Photo Updated successfully",
                     isError.value = false
                   }
                 else

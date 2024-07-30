@@ -898,7 +898,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ReusedWidgets.headingWidget('Complete Your Profile'),
+                    ReusedWidgets.headingWidget('Complete your Profile'),
                     const SizedBox(height: 10),
                     const Center(
                       child: Text(
@@ -1705,7 +1705,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ReusedWidgets.headingWidget("Application Submitted Successfully"),
+              ReusedWidgets.headingWidget("Application submitted successfully"),
               const SizedBox(height: 27),
               Text(
                   'Thanks for completing all required steps to become a photographer. We’ll get back to you within 24 hours.',

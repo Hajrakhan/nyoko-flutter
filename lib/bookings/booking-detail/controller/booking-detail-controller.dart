@@ -68,7 +68,7 @@ class BookingDetailController extends GetxController {
           //show a snackbar
           selectedBooking!.refresh();
 
-          error.value = 'Review added Successfully';
+          error.value = 'Review added successfully';
           isError.value = false;
           reviewController.clear();
         } else {

@@ -58,7 +58,7 @@ class ResetPasswordController extends GetxController {
                   if (value == "success")
                     {
                       showSnackBar(
-                          "Password Reset Successfully", true, context),
+                          "Password reset successfully", true, context),
                       bottombarController.onreset(),
                       Get.delete<LoginController>(),
                       GoRouter.of(context).replace('/${AppRoutes.loginScreen}')
