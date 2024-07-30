@@ -79,12 +79,13 @@ class AccountController extends GetxController {
               newEmail: newEmailController.text,
               currentPassword: passwordController.text);
           // EasyLoading.show(status: LoadingMessage.updatingEmail);
-          Profile.setEmail(updateEmailModel).then((value) {
+          Profile.setEmail(updateEmailModel).then((value) async {
             EasyLoading.dismiss();
             if (value == "success") {
               isError.value = false;
               error.value = MessageText.emailUpdatedSuccessfully;
-              emptyAllFields();
+              await Future.delayed(Duration(seconds: 3));
+              error.value = "";
             } else {
               error.value = value;
               isError.value = true;
@@ -120,14 +121,15 @@ class AccountController extends GetxController {
             reNewPassword: confirmPasswordController.text);
 
         EasyLoading.show(status: 'Changing password...');
-        Profile.setPassword(updatePasswordModel).then((value) {
+        Profile.setPassword(updatePasswordModel).then((value) async {
           EasyLoading.dismiss();
 
           if (value == "success") {
-            emptyAllFields();
             isError.value = false;
 
             error.value = 'Password updated successfully';
+            await Future.delayed(Duration(seconds: 3));
+            error.value = "";
           } else if (value == "exists") {
             isError.value = true;
             error.value = MessageText.emailAlreadyExist;
@@ -167,21 +169,30 @@ class AccountController extends GetxController {
       Profile.updateUsername(
         usernameController.text,
         passwordController.text,
-      ).then((value) => {
-            EasyLoading.dismiss(),
-            if (value['status'] == 200)
-              {
-                storage = LocalStorage('nyoko'),
-                storage.setItem('username', usernameController.text),
-                isError.value = false,
-                error.value = 'Username updated successfully'
-              }
-            else
-              {
-                isError.value = true,
-                error.value = json.decode(value['message'].toString())['error']
-              },
-          });
+      ).then((value) async {
+        EasyLoading.dismiss();
+        if (value['status'] == 200) {
+          storage = LocalStorage('nyoko');
+          storage.setItem('username', usernameController.text);
+          isError.value = false;
+          error.value = 'Username updated successfully';
+          await Future.delayed(Duration(seconds: 3));
+          error.value = "";
+        } else {
+          isError.value = true;
+          var decodedJson = json.decode(value["message"].toString());
+
+          if (decodedJson.containsKey('username')) {
+            print(decodedJson);
+            error.value = decodedJson["username"][0];
+
+            isError.value = true;
+          } else {
+            error.value = decodedJson["error"];
+            isError.value = true;
+          }
+        }
+      });
     }
   }
 
