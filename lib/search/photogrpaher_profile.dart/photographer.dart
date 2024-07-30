@@ -935,7 +935,7 @@ class PhotographerProfile extends StatelessWidget {
                     _showReportBottomSheet(snapshot, context, true);
                   },
                   child: const Text(
-                    'Block and report',
+                    'Block and Report',
                     style: TextStyle(
                         color: ColorConsts.kHeadingsAndLogosColor,
                         fontSize: 16,
