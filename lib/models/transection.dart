@@ -68,7 +68,7 @@ class Transaction {
 
   factory Transaction.fromJson(Map<String, dynamic> json) => Transaction(
         id: json["id"],
-        user: json["user"],
+        user: json["user"] == null ? null : json["user"],
         photographer: json["photographer"],
         bookingId: json["bookingId"] == null
             ? null
@@ -145,7 +145,7 @@ class BookingId {
   factory BookingId.fromJson(Map<String, dynamic> json) => BookingId(
         id: json["id"],
         photographer: Photographer.fromJson(json["photographer"]),
-        user: UserModel.fromMap(json["user"]),
+        user: json["user"] == null ? null : UserModel.fromMap(json["user"]),
         paymentStatus: json["payment_status"],
         startDate: json["start_date"] == null
             ? null

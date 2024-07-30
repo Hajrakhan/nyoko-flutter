@@ -386,13 +386,17 @@ class _CalenderScreenState extends State<CalenderScreen> {
             child: RequestCard(
               booking: booking,
               key: ValueKey(booking.id),
-              name: '${booking.user!.firstName}  ${booking.user!.lastName}',
+              name: booking.user != null
+                  ? '${booking.user!.firstName}  ${booking.user!.lastName}'
+                  : "",
               location: booking.bookingLocation == ''
                   ? 'No location'
                   : '${booking.bookingLocation}',
               totalPrices: '${booking.priceindigit}',
-              avatar: booking.user!.profilePhoto ??
-                  'https://via.placeholder.com/150',
+              avatar: booking.user == null
+                  ? 'https://via.placeholder.com/150'
+                  : booking.user!.profilePhoto ??
+                      'https://via.placeholder.com/150',
               time: CommonFunctions.formatTime(
                   booking.startDate.hour, booking.startDate.minute),
               date:

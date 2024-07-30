@@ -84,8 +84,12 @@ class DashboardScreen extends StatelessWidget {
                                       .pendingBookings[index - 1],
                                   key: ValueKey(photoshootController
                                       .pendingBookings[index - 1].id),
-                                  name:
-                                      '${photoshootController.pendingBookings[index - 1].user!.firstName}  ${photoshootController.pendingBookings[index - 1].user!.lastName}',
+                                  name: photoshootController
+                                              .pendingBookings[index - 1]
+                                              .user !=
+                                          null
+                                      ? '${photoshootController.pendingBookings[index - 1].user!.firstName}  ${photoshootController.pendingBookings[index - 1].user!.lastName}'
+                                      : "",
                                   location: photoshootController
                                               .pendingBookings[index - 1]
                                               .bookingLocation ==
@@ -95,10 +99,15 @@ class DashboardScreen extends StatelessWidget {
                                   totalPrices:
                                       '${photoshootController.pendingBookings[index - 1].priceindigit}',
                                   avatar: photoshootController
-                                          .pendingBookings[index - 1]
-                                          .user!
-                                          .profilePhoto ??
-                                      'https://via.placeholder.com/150',
+                                              .pendingBookings[index - 1]
+                                              .user ==
+                                          null
+                                      ? "https://via.placeholder.com/150"
+                                      : photoshootController
+                                              .pendingBookings[index - 1]
+                                              .user!
+                                              .profilePhoto ??
+                                          'https://via.placeholder.com/150',
                                   time: CommonFunctions.formatTime(
                                       photoshootController
                                           .pendingBookings[index - 1]
