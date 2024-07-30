@@ -313,7 +313,7 @@ class ProfileController extends GetxController {
                   {
                     getProfile(),
                     EasyLoading.dismiss(),
-                    error.value = "Profile Photo Updated successfully",
+                    error.value = "Profile photo updated successfully",
                     isError.value = false
                   }
                 else

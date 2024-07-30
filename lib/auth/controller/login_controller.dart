@@ -56,12 +56,13 @@ class LoginController extends GetxController {
       EasyLoading.dismiss();
 
       if (status == 200) {
-        analytics.logLogin(loginMethod: "email");
         BottombarController bottombarController =
             Get.put(BottombarController());
 
         bottombarController.onreset();
         EasyLoading.dismiss();
+        analytics.logLogin(loginMethod: "email");
+
         GoRouter.of(context).pushReplacement('/');
       }
       if (status == 401) {

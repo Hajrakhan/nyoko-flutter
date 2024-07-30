@@ -30,7 +30,8 @@ class OtpVerificationScreen extends StatelessWidget {
 
                 controller.error.value != ""
                     ? Container(
-                        padding: const EdgeInsets.only(bottom: 10),
+                        padding: const EdgeInsets.only(
+                            bottom: 10, left: 10, right: 10),
                         child: InfoWidget(
                           content: controller.error!.value,
                           type: controller.isError.value == true
