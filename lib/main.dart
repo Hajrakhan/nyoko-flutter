@@ -62,6 +62,7 @@ import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/settings/screens/account-screen.dart';
 import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:open_file_manager/open_file_manager.dart';
@@ -277,7 +278,10 @@ class _MyAppState extends State<MyApp> {
 
             GoRoute(
                 path: AppRoutes.feedbackScreen,
-                builder: (_, __) => FeedBackScreen()),
+                builder: (_, __) {
+                  Get.put(SettingController());
+                  return FeedBackScreen();
+                }),
             GoRoute(
                 path: AppRoutes.inviteScreen,
                 builder: (_, __) => InviteScreen()),
