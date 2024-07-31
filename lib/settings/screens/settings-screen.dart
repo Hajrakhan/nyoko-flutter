@@ -163,7 +163,9 @@ class SettingScreen extends StatelessWidget {
                           ),
                         ),
                         onTap: () {
-                          Get.put(PackagesController());
+                          PackagesController packagesController =
+                              Get.put(PackagesController());
+                          packagesController.getPackages();
                           PersistentNavBarNavigator.pushNewScreen(context,
                               screen: PackagesScreen());
                         },
