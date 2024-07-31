@@ -109,10 +109,15 @@ class BookingDetailController extends GetxController {
     isLoading.value = true;
     EasyLoading.show(status: 'Loading');
     BookingModel? bookingModel = await Bookings().getBookingById(id);
-    setSelectedBooking(bookingModel!);
-    selectedBooking!.refresh();
+    if (bookingModel != null) {
+      setSelectedBooking(bookingModel);
+      selectedBooking!.refresh();
+      EasyLoading.dismiss();
+    } else {
+      selectedBooking = null;
+      EasyLoading.dismiss();
+    }
     isLoading.value = false;
-    EasyLoading.dismiss();
   }
 
   updateBookingStatus({required String status}) async {

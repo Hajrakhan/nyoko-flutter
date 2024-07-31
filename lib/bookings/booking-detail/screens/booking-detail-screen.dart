@@ -22,6 +22,7 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/photovault/viewPhotos.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
@@ -53,89 +54,130 @@ class ViewBookingDetailScreen extends StatelessWidget {
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding,
             ),
-            child: Obx(() => bookingDetailController.isLoading.value == true ||
-                    bookingDetailController.selectedBooking == null
+            child: Obx(() => bookingDetailController.isLoading.value == true
                 ? const SizedBox()
-                : Column(
-                    children: [
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                : bookingDetailController.selectedBooking == null
+                    ? Container(
+                        height: MediaQuery.of(context).size.height * 0.7,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Text("Booking Not Found",
+                                style: AppStyles.bodySemiBold(
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                )),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Text(
+                                "This user’s account may have been deleted or disabled. Please contact support for further queries.",
+                                textAlign: TextAlign.center,
+                                style: AppStyles.smallBody(
+                                    ColorConsts.kBodyTextColor)),
+                          ],
+                        ),
+                      )
+
+                    //  Column(
+                    //     mainAxisAlignment: MainAxisAlignment.center,
+                    //     children: [
+                    //         nothingFound(
+                    //             "This user’s account may have been deleted or disabled. Please contact support for further queries."),
+                    //       ])
+
+                    : Column(
                         children: [
-                          bookingDetailController.error.value != ""
-                              ? Container(
-                                  padding: const EdgeInsets.only(bottom: 10),
-                                  child: InfoWidget(
-                                    content:
-                                        bookingDetailController.error.value,
-                                    type:
-                                        bookingDetailController.isError.value ==
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              bookingDetailController.error.value != ""
+                                  ? Container(
+                                      padding:
+                                          const EdgeInsets.only(bottom: 10),
+                                      child: InfoWidget(
+                                        content:
+                                            bookingDetailController.error.value,
+                                        type: bookingDetailController
+                                                    .isError.value ==
                                                 true
                                             ? AppString.error
                                             : AppString.success,
-                                  ),
-                                )
-                              : const SizedBox.shrink(),
-                          //                   // booking details card
-                          photoshootController.isPhotographer == false
-                              ? CommonWidgets.topCard(
-                                  profilePicture: bookingDetailController
-                                      .selectedBooking!
-                                      .value
-                                      .photographer
-                                      ?.profilePhoto,
-                                  name: bookingDetailController.selectedBooking!
-                                      .value.bookingItemId?.name,
-                                  name2:
-                                      '${bookingDetailController.selectedBooking!.value.photographer!.firstName!} ${bookingDetailController.selectedBooking!.value.photographer!.lastName!}')
-                              : CommonWidgets.topCard(
-                                  profilePicture: bookingDetailController
-                                      .selectedBooking!
-                                      .value
-                                      .user!
-                                      .profilePhoto,
-                                  name: bookingDetailController.selectedBooking!
-                                      .value.bookingItemId?.name,
-                                  name2:
-                                      "${bookingDetailController.selectedBooking!.value.user!.firstName!} ${bookingDetailController.selectedBooking!.value.user!.lastName!}"),
+                                      ),
+                                    )
+                                  : const SizedBox.shrink(),
+                              //                   // booking details card
+                              photoshootController.isPhotographer == false
+                                  ? CommonWidgets.topCard(
+                                      profilePicture: bookingDetailController
+                                          .selectedBooking!
+                                          .value
+                                          .photographer
+                                          ?.profilePhoto,
+                                      name: bookingDetailController
+                                          .selectedBooking!
+                                          .value
+                                          .bookingItemId
+                                          ?.name,
+                                      name2:
+                                          '${bookingDetailController.selectedBooking!.value.photographer!.firstName!} ${bookingDetailController.selectedBooking!.value.photographer!.lastName!}')
+                                  : CommonWidgets.topCard(
+                                      profilePicture: bookingDetailController
+                                          .selectedBooking!
+                                          .value
+                                          .user!
+                                          .profilePhoto,
+                                      name: bookingDetailController
+                                          .selectedBooking!
+                                          .value
+                                          .bookingItemId
+                                          ?.name,
+                                      name2:
+                                          "${bookingDetailController.selectedBooking!.value.user!.firstName!} ${bookingDetailController.selectedBooking!.value.user!.lastName!}"),
 
-                          CommonWidgets.dateTimeDurationCard(context),
-                          //devider line
-                          CommonWidgets.dividerLine(),
-                          CommonWidgets.locationWidget(context),
-                          CommonWidgets.dividerLine(),
+                              CommonWidgets.dateTimeDurationCard(context),
+                              //devider line
+                              CommonWidgets.dividerLine(),
+                              CommonWidgets.locationWidget(context),
+                              CommonWidgets.dividerLine(),
 
-                          CommonWidgets.description(),
+                              CommonWidgets.description(),
 
-                          CommonWidgets.dividerLine(),
-                          CommonWidgets.paymentMethod(),
-                          CommonWidgets.dividerLine(),
-                          CommonWidgets.statusCard(),
-                        ],
-                      ),
-                      Column(
-                        children: [
-                          if (bookingDetailController
-                                  .selectedBooking!.value.dispute ==
-                              false)
-                            ProfileController().isVerifiedPhotographer == true
-                                ? actionsPhotographer(bookingId, context)
-                                : actionsUser(bookingId, context),
-                          if (bookingDetailController.selectedBooking!.value
-                                      .bookingStatus!.name ==
-                                  'Completed' &&
-                              bookingDetailController
+                              CommonWidgets.dividerLine(),
+                              CommonWidgets.paymentMethod(),
+                              CommonWidgets.dividerLine(),
+                              CommonWidgets.statusCard(),
+                            ],
+                          ),
+                          Column(
+                            children: [
+                              if (bookingDetailController
                                       .selectedBooking!.value.dispute ==
                                   false)
-                            addReviewScreen(),
-                          Padding(
-                            padding: const EdgeInsets.only(top: 20, bottom: 40),
-                            child: Dispute(),
-                          ),
+                                ProfileController().isVerifiedPhotographer ==
+                                        true
+                                    ? actionsPhotographer(bookingId, context)
+                                    : actionsUser(bookingId, context),
+                              if (bookingDetailController.selectedBooking!.value
+                                          .bookingStatus!.name ==
+                                      'Completed' &&
+                                  bookingDetailController
+                                          .selectedBooking!.value.dispute ==
+                                      false)
+                                addReviewScreen(),
+                              Padding(
+                                padding:
+                                    const EdgeInsets.only(top: 20, bottom: 40),
+                                child: Dispute(),
+                              ),
+                            ],
+                          )
                         ],
-                      )
-                    ],
-                  )),
+                      )),
           ),
         ));
   }
