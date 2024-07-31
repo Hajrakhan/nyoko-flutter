@@ -86,7 +86,9 @@ Widget reviewCard(Review review, bool asPhotographer) {
                   width: 5,
                 ),
                 Text(
-                  review.rating.toString(),
+                  asPhotographer == true
+                      ? review.rating.toString()
+                      : review.photographerRating!.toString(),
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -101,7 +103,7 @@ Widget reviewCard(Review review, bool asPhotographer) {
           height: 26,
         ),
         ReadMoreText(
-          review.review!,
+          asPhotographer ? review.review! : review.reviewReply!,
           trimLines: 3,
           colorClickableText: ColorConsts.kCardsColor,
           trimMode: TrimMode.Line,
