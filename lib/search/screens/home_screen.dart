@@ -37,8 +37,8 @@ class HomeScreen extends StatelessWidget {
                         builderDelegate:
                             PagedChildBuilderDelegate<SearchedUserModel>(
                                 noItemsFoundIndicatorBuilder: (context) {
-                          // controller.pagingController1.refresh();
-                          return nothingFound("No photographers Found");
+                          controller.pagingController1.value.refresh();
+                          return userCardLazyLoading();
                         }, firstPageProgressIndicatorBuilder: (context) {
                           return userCardLazyLoading();
                         }, firstPageErrorIndicatorBuilder: (context) {

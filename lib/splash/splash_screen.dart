@@ -64,7 +64,9 @@ class _SplashScreenState extends State<SplashScreen> {
         dashboardController = Get.put(DashboardController());
         dashboardController.getDashboardData();
         photoshootController.getBookingsBe();
-      } else {}
+      } else {
+        homeController.pagingController1.value.refresh();
+      }
       return 1;
     } else {
       Notifications.disconnect();

@@ -26,9 +26,6 @@ class HomeController extends GetxController {
     if (response == 200) {
       return true;
     }
-    // else {
-    // return true;
-    // }
   }
 
   @override

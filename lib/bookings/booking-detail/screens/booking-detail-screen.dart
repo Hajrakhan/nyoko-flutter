@@ -545,7 +545,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
                     .firstWhereOrNull((a) => a.bookingId == bookingId)!
                     .uploading ==
                 true) {
-              showSnackBar('Images Uploading', false, context);
+              showSnackBar('Images uploading', false, context);
             } else {
               EasyLoading.show(status: 'Please wait...');
               photovaultController.getDownloadLink(bookingId).then((value) => {

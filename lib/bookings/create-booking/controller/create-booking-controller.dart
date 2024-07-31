@@ -220,7 +220,7 @@ class CreateBookingController extends GetxController {
       Navigator.of(context).pop();
     } else {
       isError.value = true;
-      error.value = "This Slot is not available";
+      error.value = "This slot is not available";
     }
   }
 
