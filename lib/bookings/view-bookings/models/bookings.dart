@@ -97,7 +97,7 @@ class BookingModel {
         updated:
             json["updated"] == null ? null : DateTime.parse(json["updated"]),
         userCurrencyPrice: json["user_currency_price"],
-        photographerCurrencyPrice: json["user_currency_price"],
+        photographerCurrencyPrice: json["photographer_currency_price"],
       );
 
   Map<String, dynamic> toMap() => {
