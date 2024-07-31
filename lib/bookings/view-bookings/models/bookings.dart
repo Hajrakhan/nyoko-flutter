@@ -41,6 +41,8 @@ class BookingModel {
       this.booking_id,
       this.updated,
       this.bookingItemInt,
+      this.userCurrencyPrice,
+      this.photographerCurrencyPrice,
       this.dispute});
 
   int? id;
@@ -64,6 +66,8 @@ class BookingModel {
   String? lat;
   String? lng;
   bool? dispute;
+  int? photographerCurrencyPrice;
+  int? userCurrencyPrice;
 
   factory BookingModel.fromMap(Map<String, dynamic> json) => BookingModel(
         id: json["id"],
@@ -92,6 +96,8 @@ class BookingModel {
         lng: json["lng"] ?? "",
         updated:
             json["updated"] == null ? null : DateTime.parse(json["updated"]),
+        userCurrencyPrice: json["user_currency_price"],
+        photographerCurrencyPrice: json["user_currency_price"],
       );
 
   Map<String, dynamic> toMap() => {

@@ -40,7 +40,6 @@ class NotificationController extends GetxController {
   }
 
   List<NotificationModel> get notifications {
-    print("jhgvfcvgbhjnkmgfdx ${ProfileController().isVerifiedPhotographer}");
     if (ProfileController().isVerifiedPhotographer) {
       return notificationsList
           .where((notification) => notification.forRole == 'photographer')
@@ -113,7 +112,10 @@ class NotificationController extends GetxController {
       storage.deleteItem('data_verified');
       storage.setItem('data_verified', true);
     }
+    print(notification.url);
+
     String url = notification.url!.replaceFirst('https://api.nyoko.com', "");
+
     if (url.isNotEmpty) {
       // RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
       // if (regex.hasMatch(url)) {

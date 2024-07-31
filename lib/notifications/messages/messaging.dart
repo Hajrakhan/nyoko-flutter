@@ -214,7 +214,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                               .messages[index].created),
                                           profileImageUrl:
                                               '${chatController.messages[index].userId!.profilePhoto}',
-                                          message: chatController.messages[index].message ??
+                                          message: chatController
+                                                  .messages[index].message ??
                                               '',
                                           isMe: ProfileController().isMe(null,
                                               username: chatController
@@ -225,23 +226,25 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                               null
                                           ? const SizedBox()
                                           : BookingTile(
-                                              price: chatController
-                                                  .messages[index]
-                                                  .bookingModel!
-                                                  .price!,
+                                              price: ProfileController()
+                                                      .isVerifiedPhotographer
+                                                  ? chatController
+                                                      .messages[index]
+                                                      .bookingModel!
+                                                      .photographerCurrencyPrice!
+                                                      .toString()
+                                                  : chatController
+                                                      .messages[index]
+                                                      .bookingModel!
+                                                      .userCurrencyPrice!
+                                                      .toString(),
                                               index: index,
                                               messageId: chatController
                                                   .messages[index].id,
-                                              type: chatController
-                                                  .messages[index].type!,
+                                              type: chatController.messages[index].type!,
                                               name: widget.name,
-                                              chatId: chatController
-                                                  .messages[index].chatId!,
-                                              isMe: ProfileController().isMe(null,
-                                                  username: chatController
-                                                      .messages[index]
-                                                      .userId
-                                                      ?.username),
+                                              chatId: chatController.messages[index].chatId!,
+                                              isMe: ProfileController().isMe(null, username: chatController.messages[index].userId?.username),
                                               booking: chatController.messages[index].bookingModel,
                                               bookingId: int.parse(chatController.messages[index].message!));
                                 },
