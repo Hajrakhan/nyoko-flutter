@@ -400,7 +400,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                             } else if (value == 400) {
                               // Navigator.of(context).pop();
                               setState(() {
-                                error1 = "Inorrect Password";
+                                error1 = "Incorrect password please try again";
                                 isError1 = true;
                               });
                             }
