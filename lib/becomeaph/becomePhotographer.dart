@@ -800,6 +800,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                         String status =
                             await profileController.becomePhotographer();
                         if (status == "success") {
+                          FocusScope.of(context).unfocus();
+
                           setState(() {
                             currentIndex = 5;
                           });
@@ -1628,6 +1630,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       String status =
                           await profileController.becomePhotographer();
                       if (status == "success") {
+                        FocusScope.of(context).unfocus();
+
                         setState(() {
                           currentIndex = 5;
                         });

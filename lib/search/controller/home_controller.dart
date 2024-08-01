@@ -40,6 +40,7 @@ class HomeController extends GetxController {
   }
 
   void reinitializePagingController() {
+    pagingController1.value.itemList = null;
     pagingController1.value.dispose();
     pagingController1.value = PagingController(firstPageKey: 0);
     pagingController1.value.addPageRequestListener((pageKey) {
@@ -52,7 +53,7 @@ class HomeController extends GetxController {
   Future<void> getPaginatedPhotographers(int pageKey) async {
     try {
       List<SearchedUserModel> newItems = await SearchData()
-          .searchUser(' Qatar', pageKey: pageKey, pageSize: pageSize);
+          .searchUser('Doha, Qatar', pageKey: pageKey, pageSize: pageSize);
       List<SearchedUserModel> filteredNewItems = newItems;
       if (pagingController1.value.itemList != null) {
         filteredNewItems = newItems.where((newItem) {
@@ -64,21 +65,13 @@ class HomeController extends GetxController {
         filteredNewItems = newItems;
       }
 
-      final isLastPage = newItems.length < pageSize;
+      final isLastPage = filteredNewItems.length < pageSize;
       if (isLastPage) {
-        if (filteredNewItems.isNotEmpty) {
-          pagingController1.value.appendLastPage(filteredNewItems);
-        }
+        pagingController1.value.appendLastPage(filteredNewItems);
       } else {
-        int nextPageKey;
-        if (filteredNewItems.isNotEmpty) {
-          nextPageKey = pageKey + filteredNewItems.length;
-        } else {
-          nextPageKey = pageKey + newItems.length;
-        }
+        final nextPageKey = pageKey + filteredNewItems.length;
         pagingController1.value.appendPage(filteredNewItems, nextPageKey);
       }
-      print("lenght is ${pagingController1.value.itemList!.length}");
     } catch (error) {
       pagingController1.value.error = error;
     }

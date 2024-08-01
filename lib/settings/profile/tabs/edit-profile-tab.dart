@@ -295,6 +295,9 @@ class EditProfile extends StatelessWidget {
                           if (ProfileController().isVerifiedPhotographer)
                             Column(
                               children: [
+                                const SizedBox(
+                                  height: 20,
+                                ),
                                 inputField(
                                     title: "Camera",
                                     controller:
