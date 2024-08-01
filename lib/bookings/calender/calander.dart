@@ -399,8 +399,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                       'https://via.placeholder.com/150',
               time: CommonFunctions.formatTime(
                   booking.startDate.hour, booking.startDate.minute),
-              date:
-                  '${booking.startDate.year}-${booking.startDate.month}-${booking.startDate.day}',
+              date: DateFormat('dd-MM-yyyy').format(booking.startDate),
               message: booking.about,
               price: booking.price ?? "",
               isPhotographer: true,

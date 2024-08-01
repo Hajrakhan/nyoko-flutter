@@ -1053,12 +1053,14 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                       'pdf',
                                     ],
                                   );
-
                                   if (result != null) {
+                                    EasyLoading.show(status: "uploading");
+
                                     String status = await ProfileController()
                                         .uplaodPortfolioPdf(
                                             result.files.single.path!);
                                     EasyLoading.dismiss();
+                                    EasyLoading.showSuccess("Uploaded");
 
                                     if (status == "success") {
                                       portfolio =

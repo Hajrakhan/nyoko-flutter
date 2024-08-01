@@ -1,6 +1,7 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -117,8 +118,10 @@ class DashboardScreen extends StatelessWidget {
                                           .pendingBookings[index - 1]
                                           .startDate
                                           .minute),
-                                  date:
-                                      '${photoshootController.pendingBookings[index - 1].startDate.year}-${photoshootController.pendingBookings[index - 1].startDate.month}-${photoshootController.pendingBookings[index - 1].startDate.day}',
+                                  date: DateFormat('dd-MM-yyyy').format(
+                                      photoshootController
+                                          .pendingBookings[index - 1]
+                                          .startDate),
                                   message: photoshootController
                                       .pendingBookings[index - 1].about,
                                   price: photoshootController

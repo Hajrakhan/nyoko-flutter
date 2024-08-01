@@ -1,6 +1,7 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
@@ -111,8 +112,9 @@ class PhotoshootScreen extends StatelessWidget {
                                           .startDate.hour,
                                       controller.pendingBookings[index - 1]
                                           .startDate.minute),
-                                  date:
-                                      '${controller.pendingBookings[index - 1].startDate.year}-${controller.pendingBookings[index - 1].startDate.month}-${controller.pendingBookings[index - 1].startDate.day}',
+                                  date: DateFormat('dd-MM-yyyy').format(
+                                      controller.pendingBookings[index - 1]
+                                          .startDate),
                                   message: controller
                                       .pendingBookings[index - 1].about,
                                   isPhotographer: controller.isPhotographer,
@@ -161,8 +163,8 @@ class PhotoshootScreen extends StatelessWidget {
                                         .pastBookings[index - 1].startDate.hour,
                                     controller.pastBookings[index - 1].startDate
                                         .minute),
-                                date:
-                                    '${controller.pastBookings[index - 1].startDate.year} - ${controller.pastBookings[index - 1].startDate.month} - ${controller.pastBookings[index - 1].startDate.day}',
+                                date: DateFormat('dd-MM-yyyy').format(controller
+                                    .pastBookings[index - 1].startDate),
                                 message:
                                     controller.pastBookings[index - 1].about,
                                 price:
@@ -214,8 +216,8 @@ class PhotoshootScreen extends StatelessWidget {
                                         .startDate.hour,
                                     controller.cancelledBookings[index - 1]
                                         .startDate.minute),
-                                date:
-                                    '${controller.cancelledBookings[index - 1].startDate.year} - ${controller.cancelledBookings[index - 1].startDate.month} - ${controller.cancelledBookings[index - 1].startDate.day}',
+                                date: DateFormat('dd-MM-yyyy').format(controller
+                                    .cancelledBookings[index - 1].startDate),
                                 message: controller
                                     .cancelledBookings[index - 1].about,
                                 price:
