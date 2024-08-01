@@ -12,7 +12,7 @@ import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class HomeController extends GetxController {
-  Rx<int> pageSize = 5.obs;
+  int pageSize = 5;
 
   Rx<PagingController<int, SearchedUserModel>> pagingController1 =
       Rx(PagingController(firstPageKey: 0));
@@ -36,34 +36,49 @@ class HomeController extends GetxController {
         pageKey,
       );
     });
-
     super.onInit();
+  }
+
+  void reinitializePagingController() {
+    pagingController1.value.dispose();
+    pagingController1.value = PagingController(firstPageKey: 0);
+    pagingController1.value.addPageRequestListener((pageKey) {
+      getPaginatedPhotographers(
+        pageKey,
+      );
+    });
   }
 
   Future<void> getPaginatedPhotographers(int pageKey) async {
     try {
-      List<SearchedUserModel> newItems = await SearchData().searchUser(
-          'Doha, Qatar',
-          pageKey: pageKey,
-          pageSize: pageSize.value);
-      List<SearchedUserModel> filteredNewItems;
+      List<SearchedUserModel> newItems = await SearchData()
+          .searchUser(' Qatar', pageKey: pageKey, pageSize: pageSize);
+      List<SearchedUserModel> filteredNewItems = newItems;
       if (pagingController1.value.itemList != null) {
-        print('hi');
         filteredNewItems = newItems.where((newItem) {
           return !pagingController1.value.itemList!.any((currentItem) =>
               currentItem.photographer!.id == newItem.photographer!.id);
         }).toList();
+        print("filteredNewItems.length ${filteredNewItems.length}");
       } else {
         filteredNewItems = newItems;
       }
 
-      final isLastPage = filteredNewItems.length < pageSize.value;
+      final isLastPage = newItems.length < pageSize;
       if (isLastPage) {
-        pagingController1.value.appendLastPage(filteredNewItems);
+        if (filteredNewItems.isNotEmpty) {
+          pagingController1.value.appendLastPage(filteredNewItems);
+        }
       } else {
-        final nextPageKey = pageKey + filteredNewItems.length;
+        int nextPageKey;
+        if (filteredNewItems.isNotEmpty) {
+          nextPageKey = pageKey + filteredNewItems.length;
+        } else {
+          nextPageKey = pageKey + newItems.length;
+        }
         pagingController1.value.appendPage(filteredNewItems, nextPageKey);
       }
+      print("lenght is ${pagingController1.value.itemList!.length}");
     } catch (error) {
       pagingController1.value.error = error;
     }

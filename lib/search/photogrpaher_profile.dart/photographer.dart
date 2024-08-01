@@ -390,7 +390,7 @@ class PhotographerProfile extends StatelessWidget {
   _showBottomSheet(snapshot, context) {
     return showModalBottomSheet(
         context: context,
-        backgroundColor: Colors.transparent,
+        backgroundColor: ColorConsts.kBackgroundColor,
         constraints: BoxConstraints(),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(

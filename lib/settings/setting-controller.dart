@@ -11,6 +11,7 @@ import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
+import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -190,19 +191,12 @@ class SettingController extends GetxController {
       EasyLoading.dismiss();
       BottombarController bottombarController = Get.find();
       if (value == "user") {
-        // bottombarController.isVerifiedPhotographer.value = false;
-      } else {
-        // bottombarController.isVerifiedPhotographer.value = true;
-      }
+        HomeController homeController = Get.find();
+        homeController.reinitializePagingController();
+      } else {}
       chatControllerGetx.reinitializePagingController();
       bottombarController.onUpdated(0);
       // NotificationC
-      try {
-        // Get.delete<ChatControllerGetx>();
-        // Get.delete<NotificationController>();
-      } catch (e) {
-        print(e);
-      }
       PersistentNavBarNavigator.pushNewScreen(context,
           withNavBar: false, screen: SplashScreen());
     });
