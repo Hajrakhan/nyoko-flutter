@@ -1047,7 +1047,12 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                 bool? temp = await checkForPermissions(context);
                                 if (temp == true) {
                                   FilePickerResult? result =
-                                      await FilePicker.platform.pickFiles();
+                                      await FilePicker.platform.pickFiles(
+                                    type: FileType.custom,
+                                    allowedExtensions: [
+                                      'pdf',
+                                    ],
+                                  );
 
                                   if (result != null) {
                                     String status = await ProfileController()
