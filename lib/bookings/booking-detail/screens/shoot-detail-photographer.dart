@@ -25,10 +25,12 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
     crossAxisAlignment: CrossAxisAlignment.start,
     mainAxisAlignment: MainAxisAlignment.start,
     children: [
-      const Text(
-          'You can either attach an external link or upload photos directly through Nyoko.'),
+      Text(
+        'You can either attach an external link or upload photos directly through Nyoko.',
+        style: AppStyles.smallBody(ColorConsts.kBodyTextColor),
+      ),
       const SizedBox(
-        height: 10,
+        height: 20,
       ),
       Row(
         children: [

@@ -13,14 +13,14 @@ String deliverableDataToJson(DeliverableModel data) =>
     json.encode(data.toJson());
 
 class DeliverableModel {
-  DeliverableModel({
-    this.id,
-    this.booking,
-    this.folder,
-    this.downloadLink,
-    this.totalFiles,
-    this.downloadable,
-  });
+  DeliverableModel(
+      {this.id,
+      this.booking,
+      this.folder,
+      this.downloadLink,
+      this.totalFiles,
+      this.downloadable,
+      this.externalLink});
 
   int? id;
   Booking? booking;
@@ -28,7 +28,7 @@ class DeliverableModel {
   String? downloadLink;
   int? totalFiles;
   bool? downloadable;
-
+  String? externalLink;
   DeliverableModel copyWith({
     required int id,
     required Booking booking,
@@ -53,13 +53,13 @@ class DeliverableModel {
 
   factory DeliverableModel.fromMap(Map<String, dynamic> json) =>
       DeliverableModel(
-        id: json["id"],
-        booking: Booking.fromMap(json["booking"]),
-        folder: json["folder"] ?? "",
-        downloadLink: json["download_link"] ?? "",
-        totalFiles: json["totalFiles"] ?? 0,
-        downloadable: json["downloadable"] ?? false,
-      );
+          id: json["id"],
+          booking: Booking.fromMap(json["booking"]),
+          folder: json["folder"] ?? "",
+          downloadLink: json["download_link"] ?? "",
+          totalFiles: json["totalFiles"] ?? 0,
+          downloadable: json["downloadable"] ?? false,
+          externalLink: json["external_link"]);
 
   Map<String, dynamic> toMap() => {
         "id": id,

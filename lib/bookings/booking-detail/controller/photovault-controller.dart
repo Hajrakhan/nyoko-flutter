@@ -94,7 +94,9 @@ class PhotovaultController extends GetxController {
     isLoading.value = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     folderName = await photovaultBackend.getFolder(bookingId);
-    link.value = folderName!.downloadLink!;
+    if (folderName!.externalLink != null) {
+      link.value = folderName!.externalLink!;
+    }
     await getFiles(bookingId);
     isLoading.value = false;
   }

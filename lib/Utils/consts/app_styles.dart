@@ -121,6 +121,7 @@ class AppStyles {
   static TextStyle caption({Color color = ColorConsts.kBodyTextColor}) =>
       TextStyle(
         color: color,
+        fontFamily: kFontFamily,
         fontSize: 12,
       );
   static TextStyle captionLightBold({

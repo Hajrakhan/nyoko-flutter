@@ -10,6 +10,7 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+import 'package:nyoko/bookings/booking-detail/screens/external-linkk-screen.dart';
 import 'package:nyoko/bookings/booking-detail/screens/shoot-detail-photographer.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
@@ -291,95 +292,153 @@ class ViewBookingDetailScreen extends StatelessWidget {
           ),
         );
       } else {
-        return Row(
+        return Column(
           children: [
-            if (photovaultController.folderName!.totalFiles! > 0)
-              Expanded(
-                child: GestureDetector(
-                  onTap: () async {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: ViewPhotosScreen());
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    margin: const EdgeInsets.only(right: 10),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                            AlignmentConstants.borderRadius),
-                        border: Border.all(
-                            color: ColorConsts.kHighlightColor, width: 0.9)),
-                    child: const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.visibility,
-                            color: ColorConsts.kHighlightColor, size: 15),
-                        SizedBox(
-                          width: 5,
-                        ),
-                        Text('View Photos',
-                            style: TextStyle(
-                              fontFamily: kFontFamily,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            )),
-                      ],
-                    ),
+            if (photovaultController.folderName!.externalLink != null)
+              InkWell(
+                onTap: () {
+                  PersistentNavBarNavigator.pushNewScreen(context,
+                      screen: ExternalLinkScreen(
+                          photovaultController.folderName!.externalLink!));
+                },
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                  margin: const EdgeInsets.only(right: 10, bottom: 15),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
+                      border: Border.all(
+                          color: ColorConsts.kExtraColor, width: 0.9)),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Row(
+                        children: [
+                          Icon(Icons.link,
+                              color: ColorConsts.kExtraColor, size: 15),
+                          SizedBox(
+                            width: 10,
+                          ),
+                          Text('See Linked Photos',
+                              style: TextStyle(
+                                fontFamily: kFontFamily,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              )),
+                        ],
+                      ),
+                      InkWell(
+                          child: const Icon(
+                            Icons.content_copy,
+                            size: 15,
+                            color: ColorConsts.kBodyTextColor,
+                          ),
+                          onTap: () {
+                            Clipboard.setData(ClipboardData(
+                                text: photovaultController
+                                    .folderName!.downloadLink!));
+                            showSnackBar(
+                                'Link copied to clipboard', true, context);
+                          })
+                    ],
                   ),
                 ),
               ),
-            photovaultController.folderName!.totalFiles! <= 0
-                ? Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(
-                              AlignmentConstants.borderRadius),
-                          border: Border.all(
-                              color: ColorConsts.kBodyTextColor, width: 0.9)),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              launchUrl(Uri.parse(photovaultController
-                                  .folderName!.downloadLink!));
-                            },
-                            child: Container(
-                              width: MediaQuery.of(context).size.width * 0.6,
-                              child: Text(
-                                  photovaultController
-                                      .folderName!.downloadLink!,
-                                  overflow: TextOverflow.ellipsis,
-                                  maxLines: 2,
-                                  style: const TextStyle(
-                                    fontFamily: kFontFamily,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                  )),
+
+            // Container(
+            //   margin: const EdgeInsets.only(bottom: 15),
+            //   padding: const EdgeInsets.all(0),
+            //   decoration: BoxDecoration(
+            //       borderRadius:
+            //           BorderRadius.circular(AlignmentConstants.borderRadius),
+            //       border: Border.all(
+            //           color: ColorConsts.kBodyTextColor, width: 0.9)),
+            //   child: Row(
+            //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //     children: [
+            //       InkWell(
+            //         onTap: () {
+            //           PersistentNavBarNavigator.pushNewScreen(context,
+            //               screen: ExternalLinkScreen(photovaultController
+            //                   .folderName!.externalLink!));
+            //           // launchUrl(Uri.parse(
+            //           //     photovaultController.folderName!.downloadLink!));
+            //         },
+            //         child: Container(
+            //           padding: const EdgeInsets.only(left: 20),
+            //           width: MediaQuery.of(context).size.width * 0.7,
+            //           child: const Text("See Linked Photos",
+            //               overflow: TextOverflow.ellipsis,
+            //               maxLines: 2,
+            //               style: TextStyle(
+            //                 color: ColorConsts.kBodyTextColor,
+            //                 fontFamily: kFontFamily,
+            //                 fontSize: 12,
+            //                 fontWeight: FontWeight.w600,
+            //               )),
+            //         ),
+            //       ),
+
+            //       IconButton(
+            //           icon: const Icon(Icons.content_copy),
+            //           iconSize: 15,
+            //           color: ColorConsts.kBodyTextColor,
+            //           onPressed: () {
+            //             Clipboard.setData(ClipboardData(
+            //                 text: photovaultController
+            //                     .folderName!.downloadLink!));
+            //             showSnackBar(
+            //                 'Link copied to clipboard', true, context);
+            //           }),
+            //     ],
+            //   ),
+            // ),
+
+            if (photovaultController.folderName!.totalFiles! > 0)
+              Row(
+                children: [
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () async {
+                        PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: ViewPhotosScreen());
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        margin: const EdgeInsets.only(right: 10),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(
+                                AlignmentConstants.borderRadius),
+                            border: Border.all(
+                                color: ColorConsts.kHighlightColor,
+                                width: 0.9)),
+                        child: const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.visibility,
+                                color: ColorConsts.kHighlightColor, size: 15),
+                            SizedBox(
+                              width: 5,
                             ),
-                          ),
-                          IconButton(
-                              icon: const Icon(Icons.content_copy),
-                              iconSize: 15,
-                              color: ColorConsts.kBodyTextColor,
-                              onPressed: () {
-                                Clipboard.setData(ClipboardData(
-                                    text: photovaultController
-                                        .folderName!.downloadLink!));
-                                showSnackBar(
-                                    'Link copied to clipboard', true, context);
-                              }),
-                        ],
+                            Text('View Photos',
+                                style: TextStyle(
+                                  fontFamily: kFontFamily,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                )),
+                          ],
+                        ),
                       ),
                     ),
-                  )
-                : Expanded(
+                  ),
+                  Expanded(
                     child: GestureDetector(
                       onTap: () => Platform.isIOS
                           ? photovaultController.downloadImagesIOS(bookingid)
                           : photovaultController.downloadImages(bookingid),
                       child: Container(
-                        padding: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(
                                 AlignmentConstants.borderRadius),
@@ -404,6 +463,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                ],
+              ),
           ],
         );
       }
@@ -553,7 +614,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
           ),
           color: Colors.green.withOpacity(0.8),
           onPressed: () {
-            if (photovaultController.link.value != "") {
+            if (photovaultController.link.value != "" || photovaultController.folderName!.totalFiles !=0) {
               EasyLoading.show(status: 'Please wait...');
               photovaultController.getDownloadLink(bookingId).then((value) => {
                     bookingDetailController
