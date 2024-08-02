@@ -63,12 +63,14 @@ class LoginController extends GetxController {
 
       if (status == 200) {
         Get.lazyPut<PhotoshootController>(() => PhotoshootController());
+        Get.lazyPut<ChatControllerGetx>(() => ChatControllerGetx());
+
         Get.lazyPut<NotificationController>(() => NotificationController());
         Get.lazyPut<DashboardController>(() => DashboardController());
-        Get.lazyPut<BottombarController>(() => BottombarController());
-        Get.lazyPut<ChatControllerGetx>(() => ChatControllerGetx());
         Get.lazyPut<HomeController>(() => HomeController());
-        BottombarController bottombarController = Get.find();
+        Get.lazyPut<BottombarController>(() => BottombarController());
+        BottombarController bottombarController =
+            Get.find<BottombarController>();
         InitializationController initializationController =
             Get.find<InitializationController>();
         initializationController.refreshApp();

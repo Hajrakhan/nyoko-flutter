@@ -102,7 +102,7 @@ class NotificationController extends GetxController {
           .where((element) => element.id == notification.id)
           .first
           .read = true;
-      await Notifications().markNotificationAsRead(notification.id);
+      Notifications().markNotificationAsRead(notification.id);
     }
 
     if (notification.type == NotificationTypes.approvalRequestApproved ||

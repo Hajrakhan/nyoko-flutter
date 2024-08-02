@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -16,10 +14,8 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/firebase_notifications.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/auth/controller/invite_controller.dart';
-import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
@@ -75,7 +71,6 @@ import 'package:nyoko/splash/lifecycle-controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:open_file_manager/open_file_manager.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
@@ -402,29 +397,33 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: AppRoutes.photoshootDetailScreen,
                 builder: (context, __) {
-                  int bookingId = int.parse(__.pathParameters['id']!);
-                  Get.delete<BookingDetailController>();
-                  BookingDetailController photoshootController =
-                      Get.put(BookingDetailController());
-                  photoshootController.selectedBooking == null;
-                  photoshootController.getBookingByIdBe(bookingId);
-                  print(__.extra);
-                  return ViewBookingDetailScreen(
-                    bookingId: bookingId,
-                    onPressed: __.extra == null
-                        ? () {
-                            GoRouter.of(context).pop();
+                  try {
+                    int bookingId = int.parse(__.pathParameters['id']!);
+                    Get.delete<BookingDetailController>();
+                    BookingDetailController photoshootController =
+                        Get.put(BookingDetailController());
+                    photoshootController.selectedBooking == null;
+                    photoshootController.getBookingByIdBe(bookingId);
+                    print(__.extra);
+                    return ViewBookingDetailScreen(
+                      bookingId: bookingId,
+                      onPressed: __.extra == null
+                          ? () {
+                              GoRouter.of(context).pop();
 
-                            // BottombarController bottomBarController =
-                            //     Get.find();
-                            // bottomBarController.onreset();
-                            // PersistentNavBarNavigator.pushNewScreen(context,
-                            //     screen: BottomBarNew());
-                          }
-                        : () {
-                            GoRouter.of(context).pop();
-                          },
-                  );
+                              // BottombarController bottomBarController =
+                              //     Get.find();
+                              // bottomBarController.onreset();
+                              // PersistentNavBarNavigator.pushNewScreen(context,
+                              //     screen: BottomBarNew());
+                            }
+                          : () {
+                              GoRouter.of(context).pop();
+                            },
+                    );
+                  } catch (e) {
+                    return SplashScreen();
+                  }
                 }),
             GoRoute(
                 path: AppRoutes.becomePhotographerScreen,
