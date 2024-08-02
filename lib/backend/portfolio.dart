@@ -2,9 +2,8 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 // ignore: implementation_imports
 import 'package:http/src/streamed_response.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/models/portfolio.dart';
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 
 class Portfolio {
   //get the portfolio
@@ -21,7 +20,7 @@ class Portfolio {
         return portfolio;
       }
       return [];
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -32,7 +31,7 @@ class Portfolio {
       var response = await ApiWrapper.delete('/user/portfolio/?id=$id',
           isauthenticated: true);
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }

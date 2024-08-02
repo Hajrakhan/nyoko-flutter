@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 
 class BookingReviwsData {
@@ -10,7 +10,8 @@ class BookingReviwsData {
       int id) async {
     try {
       final response = await ApiWrapper.get('/review/user/$id/');
-      ReviewByUserId reviewByUserId = reviewByUserIdFromJson(response.body);
+      ReviewByUserId reviewByUserId =
+          reviewByUserIdFromJson(utf8.decode(response.bodyBytes));
       return reviewByUserId;
     } catch (e) {
       throw Exception(e);
@@ -61,7 +62,9 @@ class BookingReviwsData {
 
   //reply to review
   static Future<int> replyToReview(
-      int reviewId, String reply, int photographerRating) async {
+      {required int reviewId,
+      required String reply,
+      required int photographerRating}) async {
     try {
       final response = await ApiWrapper.post('/review/reply',
           isauthenticated: true,

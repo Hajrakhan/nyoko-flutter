@@ -1,9 +1,11 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
+import 'package:http/src/response.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/models/currency.dart';
+import 'package:nyoko/models/dashboard-data.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
@@ -20,33 +22,44 @@ class Profile {
         return profile!;
       }
       return profile!;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
 
   //switch the profile
-  static Future<void> switchProfile() async {
+  static Future<String> switchProfile() async {
     try {
-      await ApiWrapper.post('/user/switch/role/', isauthenticated: true);
+      var response =
+          await ApiWrapper.post('/user/switch/role/', isauthenticated: true);
+
       if (storage.getItem('role') == 'photographer') {
         storage.setItem('role', 'user');
+        return "user";
       } else {
         storage.setItem('role', 'photographer');
+        return "photographer";
       }
-      return Future.value(true);
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
+  }
+
+  static Future<String> switchToUser() async {
+    storage.setItem('role', 'user');
+    print('role is: ');
+    print(storage.getItem('role'));
+    return "user";
   }
 
   //update the profile
   static Future<int> updateProfile(ProfileModel profile) async {
     try {
+      print(profile.toMap());
       final response = await ApiWrapper.put('/user/profile/',
           isauthenticated: true, body: profile.toMap());
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -57,7 +70,7 @@ class Profile {
       final response = await ApiWrapper.multipart('/user/profilepic/',
           isauthenticated: true, body: {'profile_photo': image});
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -68,45 +81,104 @@ class Profile {
       final response = await ApiWrapper.multipart('/user/cover/',
           isauthenticated: true, body: {'cover_photo': image});
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
 
   //set email
-  static Future<int> setEmail(UpdateEmailModel email) async {
+  static Future<String> setEmail(UpdateEmailModel email) async {
     try {
       final response = await ApiWrapper.post('/auth/users/set_email/',
           isauthenticated: true, body: email.toMap());
-      return response.statusCode;
-    } catch (e, s) {
+
+      if (response.statusCode == 204) {
+        return "success";
+      } else {
+        var decodedJson = json.decode(response.body);
+
+        if (decodedJson.containsKey('new_email')) {
+          return MessageText.emailAlreadyExist;
+        } else if (decodedJson.containsKey('current_password')) {
+          return MessageText.invalidPassword;
+        } else {
+          return "fail";
+        }
+      }
+    } catch (e) {
       throw Exception(e);
     }
   }
 
   //set password
-  static Future<int> setPassword(UpdatePasswordModel password) async {
+  static Future<String> setPassword(UpdatePasswordModel password) async {
     try {
       final response = await ApiWrapper.post('/auth/users/set_password/',
           isauthenticated: true, body: password.toMap());
-      return response.statusCode;
-    } catch (e, s) {
+
+      if (response.statusCode == 204) {
+        return "success";
+      } else {
+        var decodedJson = json.decode(response.body);
+
+        if (decodedJson.containsKey('current_password')) {
+          return "Incorrect current password. Please try again";
+        } else {
+          return "Please try again";
+        }
+      }
+    } catch (e) {
       throw Exception(e);
     }
   }
 
-  //become a photographer
-  static Future<int> becomePhotographer(
-      String nationalId, String portfolio) async {
+  static Future<String> uploadIdCard(
+    String nationalId,
+  ) async {
+    try {
+      final response = await ApiWrapper.becomeaPhotographer('/user/add/idcard/',
+          isauthenticated: true,
+          body: {'id_card': nationalId, 'portfolio': null});
+      if (response.statusCode == 200) {
+        return "success";
+      } else {
+        String? m = await response.stream.bytesToString();
+        print(m);
+
+        Map map = json.decode(m);
+        if (map.containsKey('error')) {
+          return map["error"];
+        } else {
+          return "Try again";
+        }
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<String> uploadPortfoliopdf(
+    String portfolio,
+  ) async {
     try {
       final response = await ApiWrapper.becomeaPhotographer(
-          '/user/request/approval/',
+          '/user/add/pdfportfolio/',
           isauthenticated: true,
-          body: {'nationalIdCard': nationalId, 'portfolio': portfolio});
+          body: {'id_card': null, 'pdf_portfolio': portfolio});
+      if (response.statusCode == 200) {
+        return "success";
+      } else {
+        String? m = await response.stream.bytesToString();
+        print(m);
 
-      debugPrint(response.statusCode.toString());
-      return response.statusCode;
-    } catch (e, s) {
+        Map map = json.decode(m);
+        if (map.containsKey('error')) {
+          return map["error"];
+        } else {
+          return "Try again";
+        }
+      }
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -127,13 +199,46 @@ class Profile {
         return data;
       }
       return [];
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
 
-  ///user/update/currency/
-  ///Update Currency take Code
+  static Future<String> becomeAPhotographer() async {
+    try {
+      final response = await ApiWrapper.post('/user/request/approval/',
+          isauthenticated: true);
+      var decodedJson = json.decode(response.body);
+
+      if (response.statusCode == 201) {
+        return "success";
+      } else if (decodedJson.containsKey('error')) {
+        return decodedJson["error"];
+      } else {
+        return "Try again later";
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<String> profileSubmittedForApproval() async {
+    try {
+      final response = await ApiWrapper.get('/user/request/approval/',
+          isauthenticated: true);
+      var decodedJson = json.decode(response.body);
+
+      if (response.statusCode == 200) {
+        return "success";
+      } else if (decodedJson.containsKey('error')) {
+        return decodedJson["error"];
+      } else {
+        return "Try again later";
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
 
   static Future<int> updateCurrency(String code) async {
     try {
@@ -141,7 +246,7 @@ class Profile {
       final response = await ApiWrapper.post('/user/update/currency/',
           isauthenticated: true, body: {'currency': code});
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -153,11 +258,23 @@ class Profile {
       final response = await ApiWrapper.post('/user/update/username/',
           isauthenticated: true,
           body: {'username': username, 'password': password});
+
       return {
         'status': response.statusCode,
         'message': response.body.toString()
       };
-    } catch (e, s) {
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<DashbaordData?> getDashboardData() async {
+    try {
+      final response =
+          await ApiWrapper.get('/user/dashboard', isauthenticated: true);
+      DashbaordData dashbaordData = dashbaordDataFromJson(response.body);
+      return dashbaordData;
+    } catch (e) {
       throw Exception(e);
     }
   }

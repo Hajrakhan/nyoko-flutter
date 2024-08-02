@@ -1,35 +1,47 @@
 import 'dart:convert';
-
-import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/availibility.dart';
-import 'package:nyoko/models/blocked.dart';
+import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/models/user.dart';
+import 'package:nyoko/settings/account_settings/blocked_model.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/template.dart';
 
 class UserData {
   //get user data by id
-  Future<dynamic> getUserData(int id) async {
+  Future<UserModel> getUserData(int id) async {
     try {
       var response = await ApiWrapper.get('/user/$id/');
-      return utf8.decode(response.bodyBytes);
-    } catch (e, s) {
+      if (response.statusCode != 200) {
+        throw Exception(response.body);
+      }
+      var encoded = utf8.decode(response.bodyBytes);
+      return UserModel.fromJson(encoded);
+    } catch (e) {
       throw Exception(e);
     }
   }
 
   //get user portfolio by id
-  Future<dynamic> getUserPortfolio(int id) async {
+  Future<List<PortfolioModel>> getUserPortfolio(int id) async {
     try {
       var response = await ApiWrapper.get('/user/portfolio/$id/');
-      return utf8.decode(response.bodyBytes);
-    } catch (e, s) {
+      if (response.statusCode != 200) {
+        throw Exception(response.body);
+      }
+      final data = json.decode(utf8.decode(response.bodyBytes));
+      List<PortfolioModel> p = [];
+      for (var element in data) {
+        p.add(PortfolioModel.fromMap(element));
+      }
+      return p;
+    } catch (e) {
       throw Exception(e);
     }
   }
 
   //get user portfolio by id
-  Future<dynamic> getBlockedUsers() async {
+  Future<List<BlockedModel>> getBlockedUsers() async {
     try {
       var response = await ApiWrapper.get(
         '/user/block/',
@@ -37,7 +49,7 @@ class UserData {
       );
       List<BlockedModel> blocked = blockedModelFromJson(response.body);
       return blocked;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -50,18 +62,32 @@ class UserData {
         "blocked_user": id,
       });
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
 
+  Future<int> unblockUser(int id) async {
+    try {
+      var response = await ApiWrapper.delete(
+        '/user/block/?blocked_user=$id',
+        isauthenticated: true,
+      );
+      return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  // TODO: Not covered in integration_test
   Future<int> deleteUser(String password, String action) async {
     try {
       var response = await ApiWrapper.delete('/user/account/deletion/',
           isauthenticated: true,
           body: {"password": password, "action": action});
+
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -87,18 +113,6 @@ class UserData {
     }
   }
 
-  Future<int> unblockUser(int id) async {
-    try {
-      var response = await ApiWrapper.delete(
-        '/user/block/?blocked_user=$id',
-        isauthenticated: true,
-      );
-      return response.statusCode;
-    } catch (e, s) {
-      throw Exception(e);
-    }
-  }
-
   //bookmark user
   Future<int> bookmarkUser(int id) async {
     try {
@@ -108,7 +122,7 @@ class UserData {
             'bookmarked_user': id,
           });
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -120,7 +134,7 @@ class UserData {
 
       List<BookmarkedUserModel> data = bookmarkedModelFromJson(response.body);
       return data;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -131,7 +145,7 @@ class UserData {
       var response = await ApiWrapper.get('/user/profile/checklist/',
           isauthenticated: true);
       return json.decode(utf8.decode(response.bodyBytes));
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -141,11 +155,10 @@ class UserData {
     try {
       var response =
           await ApiWrapper.get('/settings/report/', isauthenticated: true);
-      print(response.body);
       List<Template> templateList = templateFromJson(response.body);
 
       return templateList;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -153,25 +166,29 @@ class UserData {
   ///user/availability/
   ///POST : /user/availability/
   ///
+  /// TODO: Not covered in integration_test
   Future<int> setAvailability(SetAvailibityModel model) async {
     try {
       var response = await ApiWrapper.post('/user/availability/',
           isauthenticated: true, body: model.toMap());
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
 
-  //post /user/reset/password/
-  Future<int> resetPassword(String otp, String newPassword) async {
+  Future<String?> resetPassword(String otp, String newPassword) async {
     try {
       var response = await ApiWrapper.post('/user/reset/password/',
           isauthenticated: false, body: {'code': otp, 'password': newPassword});
+      var decodedJson = json.decode(response.body);
 
-      print(response.body.toString());
-      return response.statusCode;
-    } catch (e, s) {
+      if (response.statusCode == 200) {
+        return "success";
+      } else if (decodedJson.containsKey('error')) {
+        return decodedJson["error"];
+      }
+    } catch (e) {
       throw Exception(e);
     }
   }

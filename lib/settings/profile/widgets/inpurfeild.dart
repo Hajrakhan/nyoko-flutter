@@ -1,0 +1,143 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+
+Widget inputField(
+    {String? title,
+    String? initialValue,
+    String? errorText,
+    int? maxLines = 1,
+    bool? enabled,
+    int? maxLength,
+    int? minLines = 1,
+    bool? readOnly = false,
+    BuildContext? context,
+    bool showCounter = false,
+    TextEditingController? controller,
+    required TextInputType inputType,
+    required bool obscureText,
+    required Function(String) validator,
+    Function(String)? onChanged,
+    Widget? trailingIcon,
+    bool required = false}) {
+  return TextFormField(
+    initialValue: initialValue,
+    controller: controller,
+    maxLines: maxLines,
+    minLines: minLines ?? 1,
+    maxLength: maxLength,
+    onChanged: onChanged,
+    obscureText: obscureText,
+    enabled: enabled,
+    keyboardType: inputType,
+    validator: (value) => validator(value!),
+    autofocus: false,
+    onFieldSubmitted: (value) {
+      FocusScope.of(context!).nextFocus();
+    },
+    enableSuggestions: false,
+    cursorColor: ColorConsts.kHeadingsAndLogosColor,
+    textInputAction: TextInputAction.next,
+    style: TextStyle(
+      fontSize: 15,
+      fontWeight: FontWeight.w600,
+      fontFamily: kFontFamily,
+      color:
+          readOnly == true ? Colors.grey : ColorConsts.kHeadingsAndLogosColor,
+    ),
+    readOnly: readOnly!,
+    decoration: InputDecoration(
+        suffixIcon: trailingIcon,
+        label: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Text(
+              title!,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: ColorConsts.kBodyTextColor,
+              ),
+            ),
+            if (required) // Show red asterisk if required
+              const Text(
+                ' *',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.red,
+                ),
+              ),
+          ],
+        ),
+        alignLabelWithHint: true,
+        isDense: true,
+        contentPadding:
+            const EdgeInsets.only(left: 20, top: 20, bottom: 10, right: 20),
+        fillColor: ColorConsts.kCardsColor,
+        filled: true,
+        counterStyle: showCounter == false
+            ? null
+            : const TextStyle(
+                color: ColorConsts.kHeadingsAndLogosColor,
+                fontFamily: kFontFamily,
+                fontWeight: FontWeight.w400,
+                fontSize: 11,
+              ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderSide: const BorderSide(
+            color: ColorConsts.kInputFieldColor,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderSide: const BorderSide(
+            color: Colors.red,
+          ),
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderSide: const BorderSide(
+            color: ColorConsts.kInputFieldColor,
+          ),
+        ),
+        errorText: errorText,
+        errorStyle: const TextStyle(
+          fontSize: 11,
+          height: 0.7,
+          fontFamily: kFontFamily,
+        )),
+  );
+}
+
+Widget textfieldHeading(title, required) {
+  return Padding(
+    padding: const EdgeInsets.only(left: 2),
+    child: Row(
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+            fontFamily: kFontFamily,
+            color: ColorConsts.kBodyTextColor,
+          ),
+        ),
+        if (required) // Show red asterisk if required
+          const Text(
+            ' *',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+              color: Colors.red,
+            ),
+          ),
+      ],
+    ),
+  );
+}

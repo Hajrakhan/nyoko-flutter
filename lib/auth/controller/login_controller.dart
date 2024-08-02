@@ -1,0 +1,110 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/auth/controller/reset_password_controller.dart';
+import 'package:nyoko/backend/auth.dart';
+import 'package:nyoko/auth/models/login.dart';
+import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
+import 'package:nyoko/main.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/notification_controller.dart';
+import 'package:nyoko/search/controller/home_controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
+
+import '../../Utils/text_consts/loading_message.dart';
+
+class LoginController extends GetxController {
+  Rx<TextEditingController> emailController = TextEditingController().obs;
+  Rx<TextEditingController> passwordController = TextEditingController().obs;
+  Rx<bool> showPass = false.obs;
+  Rx<String> error = ''.obs;
+
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+  bool get isObsecure => showPass.value;
+  String get getError => error.value;
+
+  showPassword() => showPass.value = !showPass.value;
+
+  reset() {
+    emailController.value.text = "";
+    passwordController.value.text = "";
+    error.value = "";
+  }
+
+  signup(context) {
+    reset();
+    GoRouter.of(context).push('/${AppRoutes.inviteScreen}');
+  }
+
+  forgetPassword(context) {
+    reset();
+
+    Get.delete<ResetPasswordController>();
+    GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
+  }
+
+  Future<void> login(context) async {
+    try {
+      EasyLoading.show(status: LoadingMessage.signingIn);
+      LoginModel loginModel = LoginModel(
+        email: emailController.value.text,
+        password: passwordController.value.text,
+      );
+      int status = await Auth.login(loginModel.email, loginModel.password);
+      await Auth.me();
+      EasyLoading.dismiss();
+
+      if (status == 200) {
+        Get.lazyPut<PhotoshootController>(() => PhotoshootController());
+        Get.lazyPut<ChatControllerGetx>(() => ChatControllerGetx());
+
+        Get.lazyPut<NotificationController>(() => NotificationController());
+        Get.lazyPut<DashboardController>(() => DashboardController());
+        Get.lazyPut<HomeController>(() => HomeController());
+        Get.lazyPut<BottombarController>(() => BottombarController());
+        BottombarController bottombarController =
+            Get.find<BottombarController>();
+        InitializationController initializationController =
+            Get.find<InitializationController>();
+        initializationController.refreshApp();
+        bottombarController.onreset();
+        EasyLoading.dismiss();
+        analytics.logLogin(loginMethod: "email");
+
+        GoRouter.of(context).pushReplacement('/');
+      }
+      if (status == 401) {
+        EasyLoading.dismiss();
+        error.value = MessageText.invalidPassword;
+        ;
+      }
+      if (status == 500) {
+        EasyLoading.showError(MessageText.internalServerError);
+      }
+    } catch (e) {
+      Get.back();
+      showDialog(
+          context: Get.context!,
+          builder: (context) {
+            return SimpleDialog(
+              title: const Text('Error'),
+              contentPadding: const EdgeInsets.all(20),
+              children: [Text(e.toString())],
+            );
+          });
+    }
+  }
+
+  @override
+  void dispose() {
+    Get.delete<LoginController>();
+    super.dispose();
+  }
+}

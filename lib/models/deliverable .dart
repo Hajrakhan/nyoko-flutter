@@ -2,27 +2,33 @@
 
 import 'dart:convert';
 
-import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/models/user.dart';
 
-class DeliverableModel {
-  DeliverableModel({
-    required this.id,
-    required this.booking,
-    this.folder,
-    this.downloadLink,
-    required this.totalFiles,
-    required this.downloadable,
-  });
+DeliverableModel deliverableDataFromJson(String str) =>
+    DeliverableModel.fromJson(json.decode(str));
 
-  int id;
-  Booking booking;
+String deliverableDataToJson(DeliverableModel data) =>
+    json.encode(data.toJson());
+
+class DeliverableModel {
+  DeliverableModel(
+      {this.id,
+      this.booking,
+      this.folder,
+      this.downloadLink,
+      this.totalFiles,
+      this.downloadable,
+      this.externalLink});
+
+  int? id;
+  Booking? booking;
   String? folder;
   String? downloadLink;
   int? totalFiles;
   bool? downloadable;
-
+  String? externalLink;
   DeliverableModel copyWith({
     required int id,
     required Booking booking,
@@ -47,17 +53,17 @@ class DeliverableModel {
 
   factory DeliverableModel.fromMap(Map<String, dynamic> json) =>
       DeliverableModel(
-        id: json["id"],
-        booking: Booking.fromMap(json["booking"]),
-        folder: json["folder"] ?? "",
-        downloadLink: json["download_link"] ?? "",
-        totalFiles: json["totalFiles"] ?? 0,
-        downloadable: json["downloadable"] ?? false,
-      );
+          id: json["id"],
+          booking: Booking.fromMap(json["booking"]),
+          folder: json["folder"] ?? "",
+          downloadLink: json["download_link"] ?? "",
+          totalFiles: json["totalFiles"] ?? 0,
+          downloadable: json["downloadable"] ?? false,
+          externalLink: json["external_link"]);
 
   Map<String, dynamic> toMap() => {
         "id": id,
-        "booking": booking.toMap(),
+        "booking": booking!.toMap(),
         "folder": folder,
         "download_link": downloadLink,
         "totalFiles": totalFiles,
@@ -70,7 +76,6 @@ class Booking {
     required this.id,
     required this.photographer,
     required this.user,
-    required this.paymentStatus,
     required this.startDate,
     required this.endDate,
     this.bookingItemId,
@@ -81,7 +86,6 @@ class Booking {
   int id;
   Photographer photographer;
   UserModel user;
-  bool paymentStatus;
   DateTime startDate;
   DateTime endDate;
   BookingItemBookingModel? bookingItemId;
@@ -96,7 +100,6 @@ class Booking {
         id: json["id"],
         photographer: Photographer.fromJson(json["photographer"]),
         user: UserModel.fromMap(json["user"]),
-        paymentStatus: json["payment_status"],
         startDate: DateTime.parse(json["start_date"]),
         endDate: DateTime.parse(json["end_date"]),
         bookingItemId: BookingItemBookingModel.fromMap(json["bookingItem_id"]),
@@ -108,7 +111,6 @@ class Booking {
         "id": id,
         "photographer": photographer,
         "user": user,
-        "payment_status": paymentStatus,
         "start_date": startDate.toIso8601String(),
         "end_date": endDate.toIso8601String(),
         "bookingItem_id": bookingItemId,

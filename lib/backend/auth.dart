@@ -1,10 +1,10 @@
 import 'dart:convert';
-
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:http/http.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/Utils/api.dart';
-import 'package:nyoko/models/login.dart';
-import 'package:nyoko/models/signup.dart';
+import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/auth/models/login.dart';
+import 'package:nyoko/auth/models/signup.dart';
 
 class Auth {
   static final LocalStorage storage = LocalStorage('nyoko');
@@ -22,6 +22,17 @@ class Auth {
         final login = LoginModel.fromJson(data);
         storage.setItem('token', login.token);
         storage.setItem('refresh', login.refreshToken);
+        String deviceToken = await FirebaseMessaging.instance.getToken() ?? '';
+        if (deviceToken.isNotEmpty) {
+          await ApiWrapper.post(
+            '/user/add/device/token/',
+            body: {
+              'device_token': deviceToken,
+            },
+            isauthenticated: true,
+          );
+          storage.setItem('device_token', deviceToken);
+        }
 
         return response.statusCode;
       } else {
@@ -33,6 +44,7 @@ class Auth {
   }
 
   //sign up
+  // TODO: Not Tested in Integration Tests
   static Future<Response> signUp(SignupModel signup) async {
     try {
       final name = signup.fullName.split(' ');
@@ -63,22 +75,25 @@ class Auth {
   //refresh token
   static Future<int> refreshToken() async {
     try {
-      final response = await ApiWrapper.post(
-        '/auth/jwt/refresh',
-        body: {
-          'refresh': storage.getItem('refresh'),
-        },
-      );
-      if (response.statusCode == 200) {
-        final data = json.decode(utf8.decode(response.bodyBytes));
-        data['refresh'] = storage.getItem('refresh');
-        final login = LoginModel.fromJson(data);
-        storage.setItem('access', login.token);
-        return response.statusCode;
+      String? refreshToken = storage.getItem('refresh');
+      if (refreshToken != null) {
+        final response = await ApiWrapper.post(
+          '/auth/jwt/refresh',
+          body: {
+            'refresh': refreshToken,
+          },
+        );
+        if (response.statusCode == 200) {
+          final data = json.decode(utf8.decode(response.bodyBytes));
+          storage.setItem('token', data['access']);
+          return response.statusCode;
+        } else {
+          throw Exception('Token Refresh Failed');
+        }
       } else {
-        return response.statusCode;
+        return 400;
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -99,7 +114,7 @@ class Auth {
         await Auth.refreshToken();
       }
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -109,7 +124,7 @@ class Auth {
     try {
       final response = await ApiWrapper.get('/user/check/username/$username');
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -119,7 +134,7 @@ class Auth {
     try {
       final response = await ApiWrapper.get('/user/check/email/$email');
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -134,7 +149,7 @@ class Auth {
         },
       );
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -161,12 +176,13 @@ class Auth {
             json.decode(utf8.decode(response.bodyBytes))['currency']['code']);
       }
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
 
   //verify email
+  // TODO: Not Tested in Integration Tests
   static Future<int> verifyEmail(String email, String otp) async {
     try {
       final response = await ApiWrapper.post(
@@ -177,12 +193,13 @@ class Auth {
         },
       );
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
 
   // /resend_activation/
+  // TODO: Not Tested in Integration Tests
   static Future<Response> resendActivation(String email) async {
     try {
       final response = await ApiWrapper.post(
@@ -192,7 +209,7 @@ class Auth {
         },
       );
       return response;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -207,8 +224,24 @@ class Auth {
         },
       );
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
+    }
+  }
+
+  static Future<void> logout() async {
+    storage.clear();
+    String deviceToken = storage.getItem('device_token') ?? '';
+    if (deviceToken.isNotEmpty) {
+      //delete device token
+      await ApiWrapper.delete(
+        '/user/add/device/token/',
+        isauthenticated: true,
+        body: {
+          'device_token': storage.getItem('device_token'),
+        },
+      );
+      storage.deleteItem('device_token');
     }
   }
 }

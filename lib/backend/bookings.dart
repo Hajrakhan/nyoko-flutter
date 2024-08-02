@@ -1,15 +1,13 @@
 import 'dart:convert';
-
 import 'package:flutter/rendering.dart';
-import 'package:nyoko/Utils/api.dart';
-import 'package:nyoko/models/bookings.dart';
+import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/backend/dispute.dart';
+import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 
 class Bookings {
   //call the getBookings api on init
-  Bookings() {
-    getBookings();
-  }
+
   //get all bookings
   Future<List<BookingModel>> getBookings() async {
     try {
@@ -39,9 +37,10 @@ class Bookings {
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         // BookingModel? bookings;
-        List<BookingModel> bookings = bookingModelFromJson(response.body);
 
-        return bookings[0];
+        BookingModel booking = BookingModel.fromMap(data);
+
+        return booking;
       } else {
         return null;
       }
@@ -51,13 +50,65 @@ class Bookings {
   }
 
   //book a package
-  Future<int> bookPackage(BookingModel booking) async {
+  Future<String> bookPackage(
+    BookingModel booking,
+  ) async {
     try {
       final response = await ApiWrapper.post('/booking/',
           body: booking.toMap(), isauthenticated: true);
+      var decodedJson = json.decode(response.body);
+
+      if (response.statusCode == 201) {
+        return "success";
+      } else if (decodedJson.containsKey('message')) {
+        return decodedJson["message"];
+      } else {
+        return "Try again later";
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+      throw Exception(e);
+    }
+  }
+
+  Future<int> revisePackage(Map booking) async {
+    try {
+      print(booking);
+
+      final response = await ApiWrapper.put('/booking/',
+          body: booking, isauthenticated: true);
       return response.statusCode;
     } catch (e) {
       debugPrint(e.toString());
+      throw Exception(e);
+    }
+  }
+
+  Future<int> requestARevision(message) async {
+    try {
+      final response = await ApiWrapper.post('/chat/message/',
+          body: message, isauthenticated: true);
+      if (response.statusCode == 201) {
+        return response.statusCode;
+      } else {
+        return response.statusCode;
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<int> updateRevisionStatus(messageId, status) async {
+    try {
+      final response = await ApiWrapper.post('/chat/revision/',
+          body: {"message_id": messageId, "status": status},
+          isauthenticated: true);
+      if (response.statusCode == 201) {
+        return response.statusCode;
+      } else {
+        return response.statusCode;
+      }
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -78,7 +129,23 @@ class Bookings {
     }
   }
 
-  //get catagory by id ?id=1
+  getDisputeDetails(bookingId) async {
+    try {
+      final response = await ApiWrapper.get(
+          '/booking/dispute?booking_id=$bookingId',
+          isauthenticated: true);
+      final data = json.decode(utf8.decode(response.bodyBytes)) as List;
+
+      List<BookingDsipute> bookingDsipute =
+          data.map((json) => BookingDsipute.fromJson(json)).toList();
+
+      return bookingDsipute;
+    } catch (e) {
+      debugPrint(e.toString());
+      throw Exception(e);
+    }
+  }
+
   Future<BookingCatagory> getByCatagoryId(int id) async {
     try {
       final response = await ApiWrapper.get('/booking/catagory/?id=$id',
@@ -202,7 +269,7 @@ class Bookings {
     try {
       final response = await ApiWrapper.get(
           '/booking/bookingItem/photographer/$id/',
-          isauthenticated: false);
+          isauthenticated: true);
       // 2. If the response is successful, decode the JSON data and store it in a variable.
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
@@ -276,6 +343,17 @@ class Bookings {
     try {
       final response = await ApiWrapper.put('/booking/update/status/',
           body: {'id': id, 'status': status}, isauthenticated: true);
+      debugPrint(utf8.decode(response.bodyBytes));
+      return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<int> attachALink(int bookingId, String link) async {
+    try {
+      final response = await ApiWrapper.post('/files/external-link/',
+          body: {'booking_id': bookingId, 'link': link}, isauthenticated: true);
       debugPrint(utf8.decode(response.bodyBytes));
       return response.statusCode;
     } catch (e) {

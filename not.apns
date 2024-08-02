@@ -1,0 +1,1 @@
+{ "aps": { "alert": "Test Apns from files", "sound": "default", "badge": 0 } }

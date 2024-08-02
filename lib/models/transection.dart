@@ -12,17 +12,15 @@ class TransactionModel {
   String? currency;
   String? symbol;
   List<Transaction>? data;
+  int? total;
 
-  TransactionModel({
-    this.currency,
-    this.symbol,
-    this.data,
-  });
+  TransactionModel({this.currency, this.symbol, this.data, this.total});
 
   factory TransactionModel.fromJson(Map<String, dynamic> json) =>
       TransactionModel(
         currency: json["currency"],
         symbol: json["symbol"],
+        total: json["total_price"],
         data: json["data"] == null
             ? []
             : List<Transaction>.from(
@@ -43,8 +41,8 @@ class Transaction {
   int? user;
   int? photographer;
   BookingId? bookingId;
-  double? amount;
-  double? transactionFee;
+  int? amount;
+  int? transactionFee;
   StatusId? typeId;
   StatusId? statusId;
   DateTime? created;
@@ -70,7 +68,7 @@ class Transaction {
 
   factory Transaction.fromJson(Map<String, dynamic> json) => Transaction(
         id: json["id"],
-        user: json["user"],
+        user: json["user"] == null ? null : json["user"],
         photographer: json["photographer"],
         bookingId: json["bookingId"] == null
             ? null
@@ -147,7 +145,7 @@ class BookingId {
   factory BookingId.fromJson(Map<String, dynamic> json) => BookingId(
         id: json["id"],
         photographer: Photographer.fromJson(json["photographer"]),
-        user: UserModel.fromMap(json["user"]),
+        user: json["user"] == null ? null : UserModel.fromMap(json["user"]),
         paymentStatus: json["payment_status"],
         startDate: json["start_date"] == null
             ? null

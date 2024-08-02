@@ -1,13 +1,87 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/api.dart';
+import 'package:get/get.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/notification.dart';
+import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:web_socket_channel/io.dart';
+import 'package:web_socket_channel/status.dart' as status;
+import 'dart:async';
+import 'dart:convert';
 
 class Notifications {
-  Future<IOWebSocketChannel> _channel =
-      WebSocketWrapper.connect('/ws/notifications/');
+  static var channel;
+  static var sub;
+  static Timer? _timer;
+  static bool pongReceived = true;
+
+  static Future<IOWebSocketChannel> getNewNotifications() async {
+    try {
+      channel = WebSocketWrapper.connect('/ws/notifications/');
+      return channel;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<String?> checkSockets() async {
+    pongReceived = false;
+
+    await channel.sink.add("ping").then((v) {
+      return v;
+    });
+  }
+
+  static Future<void> initiateSocket() async {
+    if (channel != null && sub != null) {
+      return;
+    }
+    NotificationController notficationController = Get.find();
+    channel = await getNewNotifications();
+
+    sub = channel.stream.listen((event) {
+      final data = json.decode(event);
+      print(data);
+      if (data["message"] == "pong") {
+        pongReceived = true;
+      } else {
+        final notification =
+            NotificationModel.fromMap(data['new_notifications']);
+        notficationController.notificationRecieved(notification);
+      }
+    });
+
+    // Start the timer to check sockets every 30 seconds
+    // _timer = Timer.periodic(Duration(seconds: 30), (timer) async {
+    //   await checkSockets();
+    // });
+  }
+
+  static Future<void> disconnect() async {
+    try {
+      if (_timer != null) {
+        _timer!.cancel();
+        _timer = null;
+      }
+      if (sub != null) {
+        await sub!.cancel();
+        sub = null;
+      }
+      if (channel != null) {
+        await channel!.sink.close(status.goingAway);
+        channel = null;
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<void> reconnect() async {
+    await disconnect();
+    await initiateSocket();
+  }
+
   //get all notifications
   Future<List<NotificationModel>> getNotifications() async {
     try {
@@ -24,7 +98,7 @@ class Notifications {
       } else {
         return [];
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -39,7 +113,7 @@ class Notifications {
       } else {
         return false;
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -71,26 +145,10 @@ class Notifications {
       } else {
         return false;
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
 
   //get new notifications websocket
-  Future<IOWebSocketChannel> getNewNotifications() async {
-    try {
-      return _channel;
-    } catch (e, s) {
-      throw Exception(e);
-    }
-  }
-
-  //disconnect websocket
-  Future<void> disconnect() async {
-    try {
-      await _channel.then((value) => value.sink.close());
-    } catch (e, s) {
-      throw Exception(e);
-    }
-  }
 }

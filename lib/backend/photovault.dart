@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:nyoko/Utils/api.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/deliverable%20.dart';
 import 'package:nyoko/models/dropboxFile.dart';
 
@@ -33,11 +33,13 @@ class PhotovaultBackend {
   //get all pictures for a booking
   //get request
   //takes in the booking id
-  Future<List<DropboxFileModel>> getPictures(int bookingId) async {
+  Future<List<DropboxFileModel>> getPictures(int bookingId,
+      {String? token}) async {
     try {
       final response = await ApiWrapper.get(
           '/files/get-files-from-dropbox/?booking_id=$bookingId',
-          isauthenticated: true);
+          isauthenticated: true,
+          token1: token);
       if (response.statusCode == 200) {
         //from the files node in the json returnlist of Strings
         final data = json.decode(utf8.decode(response.bodyBytes));
@@ -80,6 +82,21 @@ class PhotovaultBackend {
       } else {
         return [];
       }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<DeliverableModel?> getFolder(bookingId) async {
+    try {
+      final response = await ApiWrapper.get('/files/get-dilivry/$bookingId',
+          isauthenticated: true);
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+
+        DeliverableModel folder = DeliverableModel.fromMap(data["dilerable"]);
+        return folder;
+      } else {}
     } catch (e) {
       throw Exception(e);
     }
