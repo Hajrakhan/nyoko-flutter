@@ -408,19 +408,21 @@ class _MyAppState extends State<MyApp> {
                       Get.put(BookingDetailController());
                   photoshootController.selectedBooking == null;
                   photoshootController.getBookingByIdBe(bookingId);
-
+                  print(__.extra);
                   return ViewBookingDetailScreen(
                     bookingId: bookingId,
                     onPressed: __.extra == null
                         ? () {
-                            BottombarController bottomBarController =
-                                Get.find();
-                            bottomBarController.onreset();
-                            PersistentNavBarNavigator.pushNewScreen(context,
-                                screen: BottomBarNew());
+                            GoRouter.of(context).pop();
+
+                            // BottombarController bottomBarController =
+                            //     Get.find();
+                            // bottomBarController.onreset();
+                            // PersistentNavBarNavigator.pushNewScreen(context,
+                            //     screen: BottomBarNew());
                           }
                         : () {
-                            context.pop();
+                            GoRouter.of(context).pop();
                           },
                   );
                 }),

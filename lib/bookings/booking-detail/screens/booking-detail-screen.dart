@@ -6,6 +6,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
@@ -480,10 +481,16 @@ class ViewBookingDetailScreen extends StatelessWidget {
           padding: const EdgeInsets.only(left: 10),
           child: IconButton(
               icon: const Icon(Icons.arrow_back_ios),
-              onPressed: onPressed ??
-                  () {
-                    Navigator.of(context).pop();
-                  })),
+              onPressed:
+                  // () {
+
+                  // }
+
+                  onPressed != null
+                      ? () => onPressed!()
+                      : () {
+                          Navigator.of(context).pop();
+                        })),
     );
   }
 
@@ -614,7 +621,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
           ),
           color: Colors.green.withOpacity(0.8),
           onPressed: () {
-            if (photovaultController.link.value != "" || photovaultController.folderName!.totalFiles !=0) {
+            if (photovaultController.link.value != "" ||
+                photovaultController.folderName!.totalFiles != 0) {
               EasyLoading.show(status: 'Please wait...');
               photovaultController.getDownloadLink(bookingId).then((value) => {
                     bookingDetailController
