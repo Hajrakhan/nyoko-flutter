@@ -19,9 +19,15 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/firebase_notifications.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/auth/controller/invite_controller.dart';
+import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/notification_controller.dart';
+import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
 import 'package:nyoko/auth/screens/forget_password_screen.dart';
@@ -46,6 +52,7 @@ import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/dashboard/screens/checklist.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
@@ -63,6 +70,8 @@ import 'package:nyoko/settings/screens/account-screen.dart';
 import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
+import 'package:nyoko/splash/lifecycle-controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:open_file_manager/open_file_manager.dart';
@@ -119,7 +128,6 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
@@ -474,7 +482,7 @@ class _MyAppState extends State<MyApp> {
         } else if (isAppLink(notificationResponse.payload!)) {
           String url = notificationResponse.payload!
               .replaceFirst('https://api.nyoko.com', "");
-          GoRouter.of(navigatorKey.currentContext!).push(url);
+          GoRouter.of(context).push(url, extra: {"app": true});
         }
       }
     });
@@ -589,6 +597,7 @@ class _MyAppState extends State<MyApp> {
       ],
       child: GetMaterialApp.router(
         key: Get.key,
+        initialBinding: InitialBindings(),
         debugShowCheckedModeBanner: false,
         navigatorObservers: [NavigatorObserver()],
         themeMode: ThemeMode.dark,
@@ -748,3 +757,54 @@ final AndroidNotificationDetails androidPlatformChannelSpecifics =
   priority: Priority.high,
   ticker: 'ticker',
 );
+
+class InitialBindings extends Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut<AuthController>(() => AuthController());
+    Get.lazyPut<PhotoshootController>(() => PhotoshootController());
+    Get.lazyPut<HomeController>(() => HomeController());
+    Get.lazyPut<NotificationController>(() => NotificationController());
+    Get.lazyPut<DashboardController>(() => DashboardController());
+    Get.lazyPut<BottombarController>(() => BottombarController());
+    Get.lazyPut<ChatControllerGetx>(() => ChatControllerGetx());
+
+    Get.put(InitializationController());
+    Get.put(LifecycleController());
+  }
+}
+
+class InitializationController extends GetxController {
+  final AuthController authController = Get.find();
+  final NotificationController notificationController = Get.find();
+  final PhotoshootController photoshootController = Get.find();
+  final ChatControllerGetx chatControllerGetx = Get.find();
+  final DashboardController dashboardController = Get.find();
+  @override
+  void onInit() {
+    super.onInit();
+    initializeApp();
+  }
+
+  Future<void> initializeApp() async {
+    bool? isLoggedIn = await authController.tryAutoLogin();
+
+    if (isLoggedIn == true) {
+      refreshApp();
+    }
+  }
+
+  refreshApp() {
+    notificationController.getNotifications();
+    chatControllerGetx.getChats();
+    if (ProfileController().isVerifiedPhotographer) {
+      photoshootController.getBookingsBe();
+      dashboardController.getDashboardData();
+    } else {}
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
+  }
+}

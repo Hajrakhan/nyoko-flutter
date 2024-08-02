@@ -25,4 +25,9 @@ class DashboardController extends GetxController {
     toptenLoading.value = false;
     topTenModel.refresh();
   }
+
+  void oninit() {
+    getDashboardData();
+    super.onInit();
+  }
 }

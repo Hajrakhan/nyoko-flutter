@@ -27,7 +27,6 @@ class SignupInviteController extends GetxController {
 
   @override
   void onInit() {
-    // TODO: implement onInit
     reset();
 
     super.onInit();

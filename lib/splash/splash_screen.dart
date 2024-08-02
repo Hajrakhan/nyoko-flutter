@@ -22,20 +22,14 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  DateTime? currentBackPressTime;
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
-  ChatControllerGetx chatControllerGetx = Get.put(ChatControllerGetx());
+  // PhotoshootController photoshootController = Get.find();
+  // ChatControllerGetx chatControllerGetx = Get.find();
+  AuthController controller = Get.find();
+  // HomeController homeController = Get.find();
+  // NotificationController notificationController = Get.find();
 
-  AuthController controller = Get.put(AuthController());
-  HomeController homeController = Get.put(HomeController());
-
-  NotificationController notificationController =
-      Get.put(NotificationController());
-
-  late DashboardController dashboardController;
-  Timer? timer;
-
-  late BottombarController bottombarController;
+  // late DashboardController dashboardController;
+  // late BottombarController bottombarController;
 
   @override
   void initState() {
@@ -46,27 +40,18 @@ class _SplashScreenState extends State<SplashScreen> {
     bool? isloggedIn = await controller.tryAutoLogin();
 
     if (isloggedIn == true) {
-      bottombarController = Get.put(BottombarController());
-      notificationController.getNotifications();
-      photoshootController.getBookingsBe();
-      chatControllerGetx.getChats();
-      Notifications.initiateSocket();
-      timer = Timer.periodic(const Duration(seconds: 120), (Timer t) {
-        Notifications.checkSockets().then((value) {
-          if (value != "pong") {
-            Notifications.disconnect();
-            Notifications.initiateSocket();
-          }
-        });
-      });
+      // bottombarController = Get.put(BottombarController());
+      // notificationController.getNotifications();
+      // photoshootController.getBookingsBe();
+      // chatControllerGetx.getChats();
 
-      if (ProfileController().isVerifiedPhotographer) {
-        dashboardController = Get.put(DashboardController());
-        dashboardController.getDashboardData();
-        photoshootController.getBookingsBe();
-      } else {
-        // homeController.pagingController1.value.refresh();
-      }
+      // if (ProfileController().isVerifiedPhotographer) {
+      //   dashboardController = Get.put(DashboardController());
+      //   dashboardController.getDashboardData();
+      //   photoshootController.getBookingsBe();
+      // } else {
+      //   // homeController.pagingController1.value.refresh();
+      // }
       return 1;
     } else {
       Notifications.disconnect();
@@ -115,7 +100,6 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void dispose() {
     // TODO: implement dispose
-    timer?.cancel();
     super.dispose();
   }
 }

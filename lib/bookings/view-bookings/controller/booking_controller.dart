@@ -21,10 +21,6 @@ class PhotoshootController extends GetxController {
     "Withdrawn",
     "Refunded ",
   ];
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   RxList<BookingModel> bookings = <BookingModel>[].obs;
 
@@ -34,10 +30,16 @@ class PhotoshootController extends GetxController {
 
   Rx<bool> isLoading = false.obs;
 
+  @override
+  void onInit() {
+    // TODO: implement onInit
+    getBookingsBe();
+
+    super.onInit();
+  }
+
   Future<void> getBookingsBe() async {
     isLoading.value = true;
-    print(pendingBookings.length);
-    pastBookings.refresh();
     await Bookings().getBookings().then((value) => {
           bookings.value = value,
           getPendingBookingsAndSet(),
@@ -77,6 +79,8 @@ class PhotoshootController extends GetxController {
     pendingBookings.sort((a, b) => b.id!.compareTo(a.id!));
     pendingBookings.refresh();
   }
+
+  get pendingBookings12 => bookings.length;
 
   bool get isPhotographer => ProfileController().isVerifiedPhotographer;
 }

@@ -1,4 +1,3 @@
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -25,11 +24,11 @@ import 'dashboard-controller.dart';
 
 class DashboardScreen extends StatelessWidget {
   DashboardScreen({super.key});
-  DashboardController dashboardCOntroller = Get.put(DashboardController());
+  DashboardController dashboardCOntroller = Get.find();
+  PhotoshootController photoshootController = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    PhotoshootController photoshootController = Get.find();
     return Scaffold(
         body: SingleChildScrollView(
             child: Obx(() => Container(

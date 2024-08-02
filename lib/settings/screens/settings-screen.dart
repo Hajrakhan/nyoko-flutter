@@ -15,6 +15,7 @@ import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/packages/packages-controller.dart';
+import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
@@ -252,6 +253,7 @@ class SettingScreen extends StatelessWidget {
                                       Get.delete<ProfileController>(),
                                       Get.delete<NotificationController>(),
                                       Get.delete<ChatControllerGetx>(),
+                                      Get.delete<HomeController>(),
                                       Get.delete<MessagingController>(),
                                       PersistentNavBarNavigator.pushNewScreen(
                                         context,

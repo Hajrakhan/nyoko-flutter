@@ -9,8 +9,14 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
+import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
+import 'package:nyoko/main.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
+import 'package:nyoko/search/controller/home_controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
 
@@ -56,9 +62,16 @@ class LoginController extends GetxController {
       EasyLoading.dismiss();
 
       if (status == 200) {
-        BottombarController bottombarController =
-            Get.put(BottombarController());
-
+        Get.lazyPut<PhotoshootController>(() => PhotoshootController());
+        Get.lazyPut<NotificationController>(() => NotificationController());
+        Get.lazyPut<DashboardController>(() => DashboardController());
+        Get.lazyPut<BottombarController>(() => BottombarController());
+        Get.lazyPut<ChatControllerGetx>(() => ChatControllerGetx());
+        Get.lazyPut<HomeController>(() => HomeController());
+        BottombarController bottombarController = Get.find();
+        InitializationController initializationController =
+            Get.find<InitializationController>();
+        initializationController.refreshApp();
         bottombarController.onreset();
         EasyLoading.dismiss();
         analytics.logLogin(loginMethod: "email");

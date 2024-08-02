@@ -24,7 +24,7 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 class BottombarController extends GetxController {
   RxInt selectedIndex = 0.obs;
   PersistentTabController controller = PersistentTabController(initialIndex: 0);
-  DashboardController dashboardController = Get.put(DashboardController());
+  DashboardController dashboardController = Get.find();
   FirebaseAnalytics instance = FirebaseAnalytics.instance;
   PhotoshootController photoshootController = Get.find();
   NotificationController notificationController = Get.find();
