@@ -22,13 +22,18 @@ class Auth {
         final login = LoginModel.fromJson(data);
         storage.setItem('token', login.token);
         storage.setItem('refresh', login.refreshToken);
-        await ApiWrapper.post(
-          '/user/add/device/token/',
-          body: {
-            'device_token': await FirebaseMessaging.instance.getToken(),
-          },
-          isauthenticated: true,
-        );
+        String deviceToken = await FirebaseMessaging.instance.getToken() ?? '';
+        if (deviceToken.isNotEmpty) {
+          await ApiWrapper.post(
+            '/user/add/device/token/',
+            body: {
+              'device_token': deviceToken,
+            },
+            isauthenticated: true,
+          );
+          storage.setItem('device_token', deviceToken);
+        }
+
         return response.statusCode;
       } else {
         return response.statusCode;
@@ -226,10 +231,17 @@ class Auth {
 
   static Future<void> logout() async {
     storage.clear();
-    //delete device token
-    await ApiWrapper.delete(
-      '/user/add/device/token/',
-      isauthenticated: true,
-    );
+    String deviceToken = storage.getItem('device_token') ?? '';
+    if (deviceToken.isNotEmpty) {
+      //delete device token
+      await ApiWrapper.delete(
+        '/user/add/device/token/',
+        isauthenticated: true,
+        body: {
+          'device_token': storage.getItem('device_token'),
+        },
+      );
+      storage.deleteItem('device_token');
+    }
   }
 }
