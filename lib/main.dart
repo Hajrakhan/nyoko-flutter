@@ -468,6 +468,7 @@ class _MyAppState extends State<MyApp> {
 
         /// if payload is file path or not
 
+        print("Massage clicked local notification");
         if (await isFilePath(notificationResponse.payload!)) {
           openFileManager(
             androidConfig: AndroidConfig(
@@ -482,9 +483,11 @@ class _MyAppState extends State<MyApp> {
           String _url = "photos-redirect://";
           launchUrl(Uri.parse(_url));
         } else if (isAppLink(notificationResponse.payload!)) {
+          print("Massage clicked local notification isAppLink");
           String url = notificationResponse.payload!
               .replaceFirst('https://api.nyoko.com', "");
-          GoRouter.of(context).push(url, extra: {"app": true});
+          print(url);
+          GoRouter.of(navigatorKey.currentContext!).push(url);
         }
       }
     });
@@ -548,6 +551,7 @@ class _MyAppState extends State<MyApp> {
 
     //on tap notification
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      print("Massage clicked");
       if (message.data['uri'] != null) {
         if (isAppLink(message.data['uri'])) {
           String url =
