@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -30,6 +32,7 @@ class MessagingController extends GetxController {
           final data = json.decode(event);
           for (var i = 0; i < data['messages_past'].length; i++) {
             final message = Message.fromJson(data['messages_past'][i]);
+
             if (!messages.any((msg) => msg.id == message.id)) {
               messages.add(message);
             }
@@ -84,6 +87,41 @@ class MessagingController extends GetxController {
       rethrow;
     }
   }
+
+  sendImage(
+    List<XFile> images,
+    chatId,
+    context,
+  ) async {
+    for (int i = 0; i < images.length; i++) {
+      try {
+        Message messageSent =
+            await chatController.sendFile(images[i].path, chatId);
+        if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
+        chatControllerGetx.pagingController.value.refresh();
+      } catch (e) {
+        rethrow;
+      }
+    }
+    EasyLoading.dismiss();
+  }
+
+  sendFile(
+    String file,
+    chatId,
+    context,
+  ) async {
+    try {
+      Message messageSent = await chatController.sendFile(file, chatId);
+      if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
+      chatControllerGetx.pagingController.value.refresh();
+    } catch (e) {
+      rethrow;
+    }
+    EasyLoading.dismiss();
+  }
+
+  downloadOneImage(String url) async {}
 
   Future<void> disconnectFromChat() async {
     try {

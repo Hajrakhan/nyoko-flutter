@@ -6,7 +6,6 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
@@ -24,12 +23,8 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/photovault/viewPhotos.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/notifications/widgets/nothing-found.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../../Utils/consts/alignment_consts.dart';
 import '../../../Utils/reused-widgets/infowidget.dart';
 
@@ -472,25 +467,57 @@ class ViewBookingDetailScreen extends StatelessWidget {
     });
   }
 
-  AppBar getAppBar(context) {
+  AppBar getAppBar(BuildContext context) {
     return AppBar(
       title: const Text(''),
       backgroundColor: Colors.transparent,
       elevation: 0,
+      // actions: [
+      //   Padding(
+      //     padding: const EdgeInsets.only(right: 20, top: 10, bottom: 10),
+      //     child: InkWell(
+      //         onTap: () {
+      //           // Handle View History button press
+      //         },
+      //         child: Container(
+      //             height: 20,
+      //             padding: EdgeInsets.symmetric(horizontal: 5),
+      //             decoration: BoxDecoration(
+      //                 color: ColorConsts
+      //                     .kCardsColor, // Customize button background color
+      //                 borderRadius: BorderRadius.circular(
+      //                     AlignmentConstants.borderRadius)),
+      //             child: Row(children: [
+      //               const Icon(
+      //                 Icons.history,
+      //                 size: 20,
+      //                 color: ColorConsts.kBodyTextColor,
+      //               ),
+      //               const SizedBox(
+      //                 width: 5,
+      //               ),
+      //               Text(
+      //                 "View History",
+      //                 style: AppStyles.captionBold().copyWith(
+      //                   color:
+      //                       ColorConsts.kBodyTextColor, // Customize text color
+      //                 ),
+      //               ),
+      //             ]))),
+      //   ),
+      // ],
+
       leading: Padding(
-          padding: const EdgeInsets.only(left: 10),
-          child: IconButton(
-              icon: const Icon(Icons.arrow_back_ios),
-              onPressed:
-                  // () {
-
-                  // }
-
-                  onPressed != null
-                      ? () => onPressed!()
-                      : () {
-                          Navigator.of(context).pop();
-                        })),
+        padding: const EdgeInsets.only(left: 10),
+        child: IconButton(
+          icon: const Icon(Icons.arrow_back_ios),
+          onPressed: onPressed != null
+              ? () => onPressed!()
+              : () {
+                  Navigator.of(context).pop();
+                },
+        ),
+      ),
     );
   }
 

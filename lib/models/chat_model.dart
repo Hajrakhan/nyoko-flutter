@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/notifications/messages/messaging.dart';
 
 List<ChatModel> chatMessageModelFromJson(String str) =>
     List<ChatModel>.from(json.decode(str).map((x) => ChatModel.fromJson(x)));
@@ -21,7 +23,9 @@ class ChatModel {
         chat: json["chat"] == null ? null : Chat.fromJson(json["chat"]),
         message: json["last_message"] == null
             ? null
-            : Message.fromJson(json["last_message"]),
+            : Message.fromJson(
+                json["last_message"],
+              ),
       );
 
   Map<String, dynamic> toJson() => {
@@ -173,7 +177,9 @@ class Message {
       this.message,
       this.created,
       this.updated,
+      this.latlng,
       this.bookingModel,
+      this.fileMessage,
       this.type});
 
   int? id;
@@ -185,16 +191,36 @@ class Message {
   DateTime? created;
   DateTime? updated;
   BookingModel? bookingModel;
+  FileMessage? fileMessage;
   String? type;
+  LatLng? latlng;
   String toJson() => json.encode(toMap());
 
-  factory Message.fromJson(Map<String, dynamic> json) => Message(
+  factory Message.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      Message(
         id: json["id"],
         type: json["type"],
+        latlng: json["type"] == "location"
+            ? json["message"].split(',').length == 2
+                ? LatLng(double.parse(json["message"].split(',')[0]),
+                    double.parse(json["message"].split(',')[1]))
+                : null
+            : null,
         chatId: json["chat_id"],
         userId: json["user_id"] == null ? null : ErId.fromMap(json["user_id"]),
-        bookingModel:
-            json["data"] == null ? null : BookingModel.fromMap(json["data"]),
+        bookingModel: json["data"] == null
+            ? null
+            : messageTypeBookings.contains(json["type"])
+                ? BookingModel.fromMap(json["data"])
+                : null,
+        fileMessage: json["data"] == null
+            ? null
+            : messageDocTypes.contains(json["type"]) ||
+                    messageImageTypes.contains(json["type"])
+                ? FileMessage.fromJson(json["data"])
+                : null,
         seen: json["seen"],
         seenByUser: json["seen_by_user"],
         message: json["message"],
@@ -213,5 +239,32 @@ class Message {
         "message": message,
         "created": created?.toIso8601String(),
         "updated": updated?.toIso8601String(),
+        "type": type,
+      };
+}
+
+class FileMessage {
+  FileMessage({this.id, this.chatId, this.userId, this.file, this.fileType});
+
+  int? id;
+  int? chatId;
+  ErId? userId;
+  String? fileType;
+  String? file;
+  String toJson() => json.encode(toMap());
+
+  factory FileMessage.fromJson(Map<String, dynamic> json) => FileMessage(
+      id: json["id"],
+      chatId: json["chat_id"],
+      fileType: json["file_type"],
+      userId: json["user_id"] == null ? null : ErId.fromMap(json["user_id"]),
+      // file: json["file"]
+      file: json["file"]);
+
+  Map<String, dynamic> toMap() => {
+        "id": id,
+        "chat_id": chatId,
+        "user_id": userId?.toMap(),
+        "file": file,
       };
 }

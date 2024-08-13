@@ -4,13 +4,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/backend/notifications.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/dashboard/dashboard-controller.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
-import 'package:nyoko/search/controller/home_controller.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 
@@ -22,14 +16,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  // PhotoshootController photoshootController = Get.find();
-  // ChatControllerGetx chatControllerGetx = Get.find();
   AuthController controller = Get.find();
-  // HomeController homeController = Get.find();
-  // NotificationController notificationController = Get.find();
-
-  // late DashboardController dashboardController;
-  // late BottombarController bottombarController;
 
   @override
   void initState() {
@@ -40,18 +27,6 @@ class _SplashScreenState extends State<SplashScreen> {
     bool? isloggedIn = await controller.tryAutoLogin();
 
     if (isloggedIn == true) {
-      // bottombarController = Get.put(BottombarController());
-      // notificationController.getNotifications();
-      // photoshootController.getBookingsBe();
-      // chatControllerGetx.getChats();
-
-      // if (ProfileController().isVerifiedPhotographer) {
-      //   dashboardController = Get.put(DashboardController());
-      //   dashboardController.getDashboardData();
-      //   photoshootController.getBookingsBe();
-      // } else {
-      //   // homeController.pagingController1.value.refresh();
-      // }
       return 1;
     } else {
       Notifications.disconnect();
@@ -68,7 +43,7 @@ class _SplashScreenState extends State<SplashScreen> {
             if (snapshot.data == 1) {
               FirebaseAnalytics.instance
                   .setUserId(id: controller.userId.toString());
-              // bottombarController.onUpdated(0);
+
               return BottomBarNew(
                 selectedIndex: 0,
               );
