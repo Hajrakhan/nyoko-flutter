@@ -17,6 +17,7 @@ dependencies:
   file_picker: ^7.0.2
   open_file: ^3.0.0
   flutter_pdfview: ^1.2.5
+  # syncfusion_flutter_pdfviewer: ^25.2.
   flutter_dotenv: ^5.0.2
   http: ^1.1.0
   localstorage: ^4.0.0+1

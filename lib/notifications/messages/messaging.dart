@@ -22,6 +22,7 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -66,7 +67,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
     canRequestFocus: true,
   );
   LatLng? myLocation = const LatLng(25.270192, 51.528550);
-
+  double _sizeKbs = 0;
+  final int maxSizeKbs = 19 * 1024;
   final TextEditingController _searchController = TextEditingController();
   bool isMapDragged = false;
   List<XFile> image = [];
@@ -499,7 +501,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
       ImagePicker()
-          .pickMultiImage(requestFullMetadata: false, imageQuality: 100)
+          .pickMultiImage(
+              requestFullMetadata: false, imageQuality: 100, limit: 10)
           .then((value) async {
         setState(() {
           bottomsheets = false;
@@ -548,9 +551,18 @@ class _MessagingScreenState extends State<MessagingScreen> {
       setState(() {
         bottomsheets = false;
       });
+
       if (result != null) {
-        filePicked = result;
-        _showPDFPreview(context, result);
+        final size = result!.files.first.size;
+        if (_sizeKbs > maxSizeKbs) {
+          showSnackBar(
+              "Unable to send file as the file size is greater than 16mb.",
+              false,
+              context);
+        } else {
+          filePicked = result;
+          _showPDFPreview(context, result);
+        }
       }
     }
   }
@@ -823,6 +835,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
       );
 
   void _showPDFPreview(BuildContext context, FilePickerResult imageFile) {
+    Timer(Duration(seconds: 1), () {});
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -907,7 +920,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       },
                       itemBuilder: (context, index) {
                         return PhotoView(
-                          imageProvider: FileImage(File(image[index].path)),
+                          imageProvider:
+                              FileImage(File(image[currentIndex].path)),
                           minScale: PhotoViewComputedScale.contained * 0.9,
                           maxScale: PhotoViewComputedScale.covered * 2,
                           enableRotation: true,
@@ -1039,10 +1053,15 @@ class _MessagingScreenState extends State<MessagingScreen> {
         mainAxisSize: MainAxisSize
             .min, // Ensures the Row only takes up the required space
         children: [
-          CircleAvatar(
-            radius: 10,
-            backgroundImage: NetworkImage(widget.avatar!),
-          ),
+          widget.avatar != null && widget.avatar != ''
+              ? CircleAvatar(
+                  radius: 10,
+                  backgroundImage: NetworkImage(widget.avatar!),
+                )
+              : const CircleAvatar(
+                  radius: 10,
+                  child: Icon(Icons.person),
+                ),
           const SizedBox(
               width: 8.0), // Adds some space between the avatar and the name
           Text(widget.name!,
@@ -1072,12 +1091,13 @@ class _MessagingScreenState extends State<MessagingScreen> {
           print(message.message);
           await messagingController.sendMessage(message);
           EasyLoading.dismiss();
-         setState(() {
+          setState(() {
             myLocation = const LatLng(25.270192, 51.528550);
-          _searchController.text = "";
-         });
+            _searchController.text = "";
+          });
         }
         onTap!();
+        setState(() {});
       },
       child: SizedBox(
         width: MediaQuery.of(context).size.width * 0.1,
@@ -1090,99 +1110,6 @@ class _MessagingScreenState extends State<MessagingScreen> {
       ),
     );
   }
-  // Widget mapTile(bool isMe, ){
-  //   return  Obx(() => Container(
-  //         // key: Key(widget.index.toString()),
-  //         margin: const EdgeInsets.symmetric(vertical: 10),
-  //         child: Row(
-  //           crossAxisAlignment: CrossAxisAlignment.end,
-  //           mainAxisAlignment:
-  //               isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
-  //           children: [
-  //             if (!isMe &&
-  //                 '${messagingController.messages[index!].userId!.profilePhoto}' !=
-  //                     '')
-  //               showProfileImage(
-  //                   '${messagingController.messages[index!].userId!.profilePhoto}'),
-  //             const SizedBox(width: 10),
-  //             InkWell(
-  //               onTap: () {
-  //                 PersistentNavBarNavigator.pushNewScreen(context,
-  //                     screen: MapViewScreen(
-  //                       myLocation:
-  //                           messagingController.messages[index!].latlng!,
-  //                     ));
-  //               },
-  //               child: Container(
-  //                 height: MediaQuery.of(context).size.height * 0.3,
-  //                 width: MediaQuery.of(context).size.width * 0.5,
-  //                 color: ColorConsts.kCardsColor,
-  //                 child: Stack(
-  //                   children: <Widget>[
-  //                     gms.GoogleMap(
-  //                       key: ValueKey(widget.index), // Ensure a unique key
-  //                       mapType: gms.MapType.normal,
-  //                       liteModeEnabled: false,
-  //                       initialCameraPosition: widget.cameraPosition!,
-  //                       mapToolbarEnabled: false,
-  //                       myLocationEnabled: false,
-  //                       myLocationButtonEnabled: false,
-  //                       buildingsEnabled: false,
-  //                       scrollGesturesEnabled: false,
-  //                       zoomControlsEnabled: false,
-  //                       zoomGesturesEnabled: true,
-  //                       cameraTargetBounds: gms.CameraTargetBounds.unbounded,
-
-  //                       onMapCreated: (gms.GoogleMapController controller) {
-  //                         _controller.complete(controller);
-  //                         _moveCamera();
-  //                       },
-  //                     ),
-
-  //                     //pick icon in center
-  //                     Container(
-  //                       alignment: Alignment.center,
-  //                       height: MediaQuery.of(context).size.height * 0.3,
-  //                       width: MediaQuery.of(context).size.width * 0.5,
-  //                       child: Container(
-  //                         height: 50,
-  //                         width: 50,
-  //                         decoration: BoxDecoration(
-  //                           borderRadius: BorderRadius.circular(50),
-  //                           //little shadow
-  //                           boxShadow: [
-  //                             BoxShadow(
-  //                               color: Colors.black.withOpacity(0.3),
-  //                               spreadRadius: 0.5,
-  //                               blurRadius: 10,
-  //                               offset: const Offset(
-  //                                   0, 25), // changes position of shadow
-  //                             ),
-  //                           ],
-  //                         ),
-  //                         child: const Icon(
-  //                           Icons.location_on,
-  //                           size: 40,
-  //                           color: ColorConsts.kCancelButtonColor,
-  //                         ),
-  //                       ),
-  //                     ),
-  //                   ],
-  //                 ),
-  //               ),
-  //             ),
-  //             const SizedBox(width: 10),
-  //             if (widget.isMe &&
-  //                 '${chatController.messages[widget.index!].userId!.profilePhoto}' !=
-  //                     '')
-  //               showProfileImage(
-  //                   '${chatController.messages[widget.index!].userId!.profilePhoto}'),
-  //           ],
-  //         ),
-  //       ));
-
-  // }
-
 }
 
 final messageImageTypes = [

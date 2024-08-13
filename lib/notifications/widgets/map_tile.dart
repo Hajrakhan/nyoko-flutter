@@ -33,31 +33,44 @@ class _MapTileState extends State<MapTile> {
 
   MessagingController chatController = Get.find();
 
-  @override
-  void dispose() {
-    // Dispose of the GoogleMapController when the widget is disposed
-    _controller.future.then((controller) => controller.dispose());
-    super.dispose();
-  }
+  // @override
+  // void dispose() {
+  //   // Dispose of the GoogleMapController when the widget is disposed
+  //   _controller.future.then((controller) => controller.dispose());
+  //   super.dispose();
+  // }
 
-  Future<void> _moveCamera() async {
-    final gms.GoogleMapController controller = await _controller.future;
-    controller.moveCamera(
-      gms.CameraUpdate.newCameraPosition(
-        gms.CameraPosition(
-          target: chatController.messages[widget.index!].latlng!,
-          zoom: 15,
-        ),
-      ),
-    );
-  }
+  // @override
+  // void initState() {
+  //   print('in init');
+  //   setState(() {
+  //     widget.cameraPosition = CameraPosition(
+  //       target: chatController.messages[widget.index!].latlng!,
+  //       zoom: 15,
+  //     );
+  //   });
+  //   _moveCamera();
+  //   super.initState();
+  // }
+
+  // Future<void> _moveCamera() async {
+  //   final gms.GoogleMapController controller = await _controller.future;
+  //   controller.moveCamera(
+  //     gms.CameraUpdate.newCameraPosition(
+  //       gms.CameraPosition(
+  //         target: chatController.messages[widget.index!].latlng!,
+  //         zoom: 15,
+  //       ),
+  //     ),
+  //   // );
+  // }
 
   @override
   Widget build(BuildContext context) {
     print(
         "${widget.index} : ${chatController.messages[widget.index!].latlng!}");
     return Obx(() => Container(
-          // key: Key(widget.index.toString()),
+          key: Key(widget.index.toString()),
           margin: const EdgeInsets.symmetric(vertical: 10),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -95,13 +108,13 @@ class _MapTileState extends State<MapTile> {
                         buildingsEnabled: false,
                         scrollGesturesEnabled: false,
                         zoomControlsEnabled: false,
-                        zoomGesturesEnabled: true,
+                        // zoomGesturesEnabled: true,
                         cameraTargetBounds: gms.CameraTargetBounds.unbounded,
 
-                        onMapCreated: (gms.GoogleMapController controller) {
-                          _controller.complete(controller);
-                          _moveCamera();
-                        },
+                        // onMapCreated: (gms.GoogleMapController controller) {
+                        //   _controller.complete(controller);
+                        //   _moveCamera();
+                        // },
                       ),
 
                       //pick icon in center

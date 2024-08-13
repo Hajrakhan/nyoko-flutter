@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
@@ -11,6 +12,7 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
+import 'package:nyoko/notifications/widgets/pdf_view_screen.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
@@ -51,7 +53,7 @@ class ImageTile extends StatelessWidget {
               if (type == "Photo")
                 showImageShared(
                     chatController.messages[index!].fileMessage!.file, context),
-              if (type == "File") showFileShared(),
+              if (type == "File") showFileShared(context),
               const SizedBox(width: 10),
               if (isMe &&
                   '${chatController.messages[index!].userId!.profilePhoto}' !=
@@ -114,25 +116,31 @@ class ImageTile extends StatelessWidget {
         ],
       );
 
-  Widget showFileShared() {
+  Widget showFileShared(context) {
     return Stack(
       children: [
-        Container(
-            width: 100,
-            height: 120,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: ColorConsts.kCardsColor,
-              borderRadius:
-                  BorderRadius.circular(AlignmentConstants.borderRadius),
-            ),
-            child: const Center(
-              child: Icon(
-                Icons.insert_drive_file,
-                color: const Color(0xff1FBAFF),
-                size: 45,
+        InkWell(
+          onTap: () {
+            PersistentNavBarNavigator.pushNewScreen(context,
+                screen: PDFViewScreen());
+          },
+          child: Container(
+              width: 100,
+              height: 120,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: ColorConsts.kCardsColor,
+                borderRadius:
+                    BorderRadius.circular(AlignmentConstants.borderRadius),
               ),
-            )),
+              child: const Center(
+                child: Icon(
+                  Icons.insert_drive_file,
+                  color: const Color(0xff1FBAFF),
+                  size: 45,
+                ),
+              )),
+        ),
         Positioned(
           right: 7,
           top: 7,
