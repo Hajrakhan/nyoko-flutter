@@ -21,7 +21,8 @@ import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/packages/widgets/cover.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+
 import 'package:shimmer/shimmer.dart';
 
 class EditPkgWidget extends StatelessWidget {

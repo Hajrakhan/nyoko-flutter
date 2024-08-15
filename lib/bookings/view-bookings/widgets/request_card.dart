@@ -12,7 +12,8 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+
 import 'package:shimmer/shimmer.dart';
 
 class RequestCard extends StatelessWidget {

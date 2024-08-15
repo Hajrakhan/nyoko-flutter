@@ -18,7 +18,7 @@ import 'package:nyoko/notifications/notification_screen.dart';
 import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class BottombarController extends GetxController {
@@ -168,7 +168,8 @@ class BottomBarNew extends StatelessWidget {
               context,
 
               controller: bottombarController.controller,
-              padding: const NavBarPadding.all(0),
+              padding: EdgeInsets.zero,
+
               margin: const EdgeInsets.all(0),
               bottomScreenMargin: 70,
               onItemSelected: (index) => bottombarController.onUpdated(index),
@@ -180,15 +181,17 @@ class BottomBarNew extends StatelessWidget {
                   ? _navBarsItemsPhotographer(
                       bottombarController.notificationOnOtherSide)
                   : _navBarsItems(bottombarController.notificationOnOtherSide),
-              confineInSafeArea: true,
+              confineToSafeArea: true,
               backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
               handleAndroidBackButtonPress: true,
               resizeToAvoidBottomInset: false,
-              hideNavigationBarWhenKeyboardShows: true,
-              stateManagement: true, popAllScreensOnTapAnyTabs: true,
+              hideNavigationBarWhenKeyboardAppears: true,
+              stateManagement: true,
+              // popAllScreensOnTapAnyTabs: true,
+              popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
 
-              hideNavigationBar: //hide if keyboard is open
-                  MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,
+              // hideNavigationBar: //hide if keyboard is open
+              // MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,
 
               decoration: const NavBarDecoration(
                 colorBehindNavBar: ColorConsts.kBackgroundColor,
@@ -200,19 +203,19 @@ class BottomBarNew extends StatelessWidget {
                 ),
               ), //if keyboard is open if open set margin to 0 else set margin to 50
 
-              popAllScreensOnTapOfSelectedTab: true,
-              popActionScreens: PopActionScreensType.all,
-              itemAnimationProperties: const ItemAnimationProperties(
-                duration: Duration(milliseconds: 200),
-                curve: Curves.ease,
-              ),
+              // popAllScreensOnTapOfSelectedTab: true,
+              // popActionScreens: PopActionScreensType.all,
+              // itemAnimationProperties: const ItemAnimationProperties(
+              //   duration: Duration(milliseconds: 200),
+              //   curve: Curves.ease,
+              // ),
               navBarHeight: 70,
 
-              screenTransitionAnimation: const ScreenTransitionAnimation(
-                animateTabTransition: true,
-                curve: Curves.ease,
-                duration: Duration(milliseconds: 200),
-              ),
+              // screenTransitionAnimation: const ScreenTransitionAnimation(
+              //   animateTabTransition: true,
+              //   curve: Curves.ease,
+              //   duration: Duration(milliseconds: 200),
+              // ),
 
               navBarStyle: NavBarStyle.style3,
             )));

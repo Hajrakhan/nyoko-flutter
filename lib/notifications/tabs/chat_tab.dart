@@ -10,7 +10,8 @@ import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/notifications/widgets/chattile.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class ChatTab extends StatefulWidget {

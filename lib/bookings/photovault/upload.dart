@@ -16,7 +16,7 @@ import 'package:nyoko/bookings/photovault/imageShow.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class UploadManagerScreen extends StatelessWidget {
   final int bookingId;

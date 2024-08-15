@@ -24,7 +24,7 @@ import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/photovault/viewPhotos.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import '../../../../Utils/consts/alignment_consts.dart';
 import '../../../Utils/reused-widgets/infowidget.dart';
 

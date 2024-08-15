@@ -35,10 +35,12 @@ import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class MessagingScreen extends StatefulWidget {
   final int chatId;
@@ -77,6 +79,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
   GoogleMapController? mapController;
   MessagingController messagingController = Get.put(MessagingController());
   int currentIndex = 0;
+  final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
 
   ChatControllerGetx chatControllerGetx = ChatControllerGetx();
 
@@ -333,11 +336,12 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                                 .userId
                                                 ?.username));
                                   } else {
+                                    // return
                                     return MapTile(
                                         cameraPosition: CameraPosition(
                                           target: messagingController
                                               .messages[index].latlng!,
-                                          zoom: 15,
+                                          zoom: 16,
                                         ),
                                         latLng: messagingController
                                             .messages[index!].latlng!,
@@ -850,6 +854,13 @@ class _MessagingScreenState extends State<MessagingScreen> {
                 width: MediaQuery.of(context).size.width,
                 color: ColorConsts.kBackgroundColor,
               ),
+              Container(
+                padding: EdgeInsets.only(bottom: 60),
+                child: SfPdfViewer.file(
+                  File(filePicked!.paths.first!),
+                  key: _pdfViewerKey,
+                ),
+              ),
               Positioned(
                   top: 10,
                   left: 10,
@@ -871,14 +882,6 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       ),
                     ),
                   )),
-              Container(
-                  padding: EdgeInsets.only(bottom: 60),
-                  child: const Center(
-                      child: Icon(
-                    Icons.insert_drive_file,
-                    color: ColorConsts.kBodyTextColor,
-                    size: 200,
-                  ))),
               Positioned(
                   bottom: 20,
                   right: 20,
@@ -1089,15 +1092,15 @@ class _MessagingScreenState extends State<MessagingScreen> {
             seenByUser: false,
           );
           print(message.message);
-          await messagingController.sendMessage(message);
+          await messagingController.sendLocation(message);
           EasyLoading.dismiss();
           setState(() {
+            bottomsheets = false;
             myLocation = const LatLng(25.270192, 51.528550);
             _searchController.text = "";
           });
         }
         onTap!();
-        setState(() {});
       },
       child: SizedBox(
         width: MediaQuery.of(context).size.width * 0.1,

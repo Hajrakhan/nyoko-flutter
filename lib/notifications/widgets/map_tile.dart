@@ -3,14 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gms;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
-class MapTile extends StatefulWidget {
-  final bool isMe;
+class MapTile extends StatelessWidget {
+  bool isMe;
   int? index;
   CameraPosition? cameraPosition;
   LatLng? latLng;
@@ -22,73 +23,38 @@ class MapTile extends StatefulWidget {
     this.index,
     required this.isMe,
   });
-
-  @override
-  State<MapTile> createState() => _MapTileState();
-}
-
-class _MapTileState extends State<MapTile> {
-  final Completer<gms.GoogleMapController> _controller =
-      Completer<gms.GoogleMapController>();
-
   MessagingController chatController = Get.find();
+  late final Completer<GoogleMapController> _controller =
+      Completer<GoogleMapController>();
 
-  // @override
-  // void dispose() {
-  //   // Dispose of the GoogleMapController when the widget is disposed
-  //   _controller.future.then((controller) => controller.dispose());
-  //   super.dispose();
-  // }
-
-  // @override
-  // void initState() {
-  //   print('in init');
-  //   setState(() {
-  //     widget.cameraPosition = CameraPosition(
-  //       target: chatController.messages[widget.index!].latlng!,
-  //       zoom: 15,
-  //     );
-  //   });
-  //   _moveCamera();
-  //   super.initState();
-  // }
-
-  // Future<void> _moveCamera() async {
-  //   final gms.GoogleMapController controller = await _controller.future;
-  //   controller.moveCamera(
-  //     gms.CameraUpdate.newCameraPosition(
-  //       gms.CameraPosition(
-  //         target: chatController.messages[widget.index!].latlng!,
-  //         zoom: 15,
-  //       ),
-  //     ),
-  //   // );
-  // }
+  Future<void> _goToTheLake() async {
+    final GoogleMapController controller = await _controller.future;
+    await controller
+        .animateCamera(CameraUpdate.newCameraPosition(cameraPosition!));
+  }
 
   @override
   Widget build(BuildContext context) {
-    print(
-        "${widget.index} : ${chatController.messages[widget.index!].latlng!}");
+    _goToTheLake();
     return Obx(() => Container(
-          key: Key(widget.index.toString()),
+          key: Key(index.toString()),
           margin: const EdgeInsets.symmetric(vertical: 10),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisAlignment:
-                widget.isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+                isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
             children: [
-              if (!widget.isMe &&
-                  '${chatController.messages[widget.index!].userId!.profilePhoto}' !=
+              if (!isMe &&
+                  '${chatController.messages[index!].userId!.profilePhoto}' !=
                       '')
                 showProfileImage(
-                    '${chatController.messages[widget.index!].userId!.profilePhoto}'),
+                    '${chatController.messages[index!].userId!.profilePhoto}'),
               const SizedBox(width: 10),
               InkWell(
                 onTap: () {
                   PersistentNavBarNavigator.pushNewScreen(context,
                       screen: MapViewScreen(
-                        myLocation:
-                            chatController.messages[widget.index!].latlng!,
+                        myLocation: chatController.messages[index!].latlng!,
                       ));
                 },
                 child: Container(
@@ -98,23 +64,23 @@ class _MapTileState extends State<MapTile> {
                   child: Stack(
                     children: <Widget>[
                       gms.GoogleMap(
-                        key: ValueKey(widget.index), // Ensure a unique key
+                        key: ValueKey(chatController.messages[index!]
+                            .latlng), // Unique key based on location
+
                         mapType: gms.MapType.normal,
                         liteModeEnabled: false,
-                        initialCameraPosition: widget.cameraPosition!,
+                        initialCameraPosition: cameraPosition!,
                         mapToolbarEnabled: false,
                         myLocationEnabled: false,
                         myLocationButtonEnabled: false,
                         buildingsEnabled: false,
                         scrollGesturesEnabled: false,
+                        onMapCreated: (GoogleMapController controller) {
+                          _controller.complete(controller);
+                        },
                         zoomControlsEnabled: false,
                         // zoomGesturesEnabled: true,
                         cameraTargetBounds: gms.CameraTargetBounds.unbounded,
-
-                        // onMapCreated: (gms.GoogleMapController controller) {
-                        //   _controller.complete(controller);
-                        //   _moveCamera();
-                        // },
                       ),
 
                       //pick icon in center
@@ -150,11 +116,11 @@ class _MapTileState extends State<MapTile> {
                 ),
               ),
               const SizedBox(width: 10),
-              if (widget.isMe &&
-                  '${chatController.messages[widget.index!].userId!.profilePhoto}' !=
+              if (isMe &&
+                  '${chatController.messages[index!].userId!.profilePhoto}' !=
                       '')
                 showProfileImage(
-                    '${chatController.messages[widget.index!].userId!.profilePhoto}'),
+                    '${chatController.messages[index!].userId!.profilePhoto}'),
             ],
           ),
         ));

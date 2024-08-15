@@ -14,7 +14,7 @@ import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/notifications/widgets/pdf_view_screen.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class ImageTile extends StatelessWidget {
   final bool isMe;
@@ -122,7 +122,8 @@ class ImageTile extends StatelessWidget {
         InkWell(
           onTap: () {
             PersistentNavBarNavigator.pushNewScreen(context,
-                screen: PDFViewScreen());
+                screen: HomePagePDFPDF(
+                    chatController.messages[index!].fileMessage!.file!));
           },
           child: Container(
               width: 100,

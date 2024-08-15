@@ -1,14 +1,12 @@
 import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/models/portfolio.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:transparent_image/transparent_image.dart';
+import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 
 class ImagesSlider extends StatefulWidget {
   ImagesSlider({this.portfolio, super.key});

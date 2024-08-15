@@ -9,7 +9,7 @@ import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class HomeController extends GetxController {
   int pageSize = 5;
