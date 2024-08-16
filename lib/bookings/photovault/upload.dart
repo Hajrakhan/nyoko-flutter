@@ -15,6 +15,7 @@ import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/bookings/photovault/imageShow.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/bookings/photovault/screens/booking-image-preview.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
@@ -91,15 +92,16 @@ class UploadManagerScreen extends StatelessWidget {
                           }
                           return Obx(() => GestureDetector(
                                 onTap: () {
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                      context,
-                                      screen: ViewPictureScreen(
-                                        url: filerManagerController
-                                            .allFiles[index - 1]['url'],
-                                        fromFile: filerManagerController
-                                            .allFiles
-                                            .value[index - 1]["isFile"],
-                                      ));
+                                  bookingImagePreview(context, index - 1);
+                                  // PersistentNavBarNavigator.pushNewScreen(
+                                  //     context,
+                                  //     screen: ViewPictureScreen(
+                                  //       url: filerManagerController
+                                  //           .allFiles[index - 1]['url'],
+                                  //       fromFile: filerManagerController
+                                  //           .allFiles
+                                  //           .value[index - 1]["isFile"],
+                                  //     ));
                                 },
                                 child: filerManagerController
                                             .allFiles[index - 1]["isFile"] ==
