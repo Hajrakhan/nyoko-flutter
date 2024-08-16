@@ -205,18 +205,22 @@ class BottomBarNew extends StatelessWidget {
 
               // popAllScreensOnTapOfSelectedTab: true,
               // popActionScreens: PopActionScreensType.all,
-              // itemAnimationProperties: const ItemAnimationProperties(
-              //   duration: Duration(milliseconds: 200),
-              //   curve: Curves.ease,
-              // ),
+
+              animationSettings: const NavBarAnimationSettings(
+                navBarItemAnimation: ItemAnimationSettings(
+                  // Navigation Bar's items animation properties.
+                  duration: Duration(milliseconds: 200),
+                  curve: Curves.ease,
+                ),
+                screenTransitionAnimation: ScreenTransitionAnimationSettings(
+                  // Screen transition animation on change of selected tab.
+                  animateTabTransition: true,
+                  duration: Duration(milliseconds: 200),
+                  screenTransitionAnimationType:
+                      ScreenTransitionAnimationType.fadeIn,
+                ),
+              ),
               navBarHeight: 70,
-
-              // screenTransitionAnimation: const ScreenTransitionAnimation(
-              //   animateTabTransition: true,
-              //   curve: Curves.ease,
-              //   duration: Duration(milliseconds: 200),
-              // ),
-
               navBarStyle: NavBarStyle.style3,
             )));
   }

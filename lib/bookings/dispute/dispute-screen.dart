@@ -132,7 +132,7 @@ class Dispute extends StatelessWidget {
                     ],
                   )
                 : Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Icon(
                         Icons.help_center,
@@ -145,7 +145,6 @@ class Dispute extends StatelessWidget {
                       InkWell(
                         onTap: () {
                           disputeController.reset();
-
                           showModalBottomSheet(
                               // enableDrag: true,
                               // isDismissible: true,
@@ -404,12 +403,20 @@ class Dispute extends StatelessWidget {
                                 );
                               });
                         },
-                        child: const Text(
-                          'Trouble With Booking? Start a Dispute',
-                          style: TextStyle(
-                              color: ColorConsts.kTextColor,
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold),
+                        child: Container(
+                          width: MediaQuery.of(context).size.width * 0.75,
+                          child: Text(
+                            controller.selectedBooking!.value.bookingStatus!
+                                        .name ==
+                                    "Completed"
+                                ? "Got feedback? Let us know by clicking here"
+                                : 'Trouble With Booking? Start a Dispute',
+                            maxLines: 2,
+                            style: const TextStyle(
+                                color: ColorConsts.kTextColor,
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold),
+                          ),
                         ),
                       ),
                     ],

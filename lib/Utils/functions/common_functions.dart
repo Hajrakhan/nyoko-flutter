@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 class CommonFunctions {
   static String formatTime(int? hour, int? minute) {
@@ -25,8 +26,12 @@ class CommonFunctions {
     return input; // Return the original string if no match is found
   }
 
-  void main() {
-    print(formatPrice('INR9.98')); // Output: INR 9.98
+  static String generateUniquePhotoName(
+    int folderId,
+  ) {
+    String randomNumber;
+    randomNumber = DateTime.now().microsecondsSinceEpoch.toString();
+    return "ps-${folderId}-$randomNumber";
   }
 
   static bool compareDateOnly(DateTime start, DateTime end) {

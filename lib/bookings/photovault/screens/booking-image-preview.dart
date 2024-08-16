@@ -9,9 +9,10 @@ import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:photo_view/photo_view.dart';
 
 bookingImagePreview(context, currentIndex) {
-  print(currentIndex);
   FileManagerController fileManagerController = Get.find();
   PageController pageController = PageController(initialPage: currentIndex);
+  print(fileManagerController.allFiles[currentIndex]["url"].split("/"));
+
   showDialog(
     context: context,
     builder: (BuildContext context) {
@@ -26,7 +27,7 @@ bookingImagePreview(context, currentIndex) {
                 Container(
                   color: Colors.black.withOpacity(0.8),
                   padding: const EdgeInsets.only(
-                      bottom: 60, top: 40), // Adjust for preview at the bottom
+                      bottom: 100, top: 40), // Adjust for preview at the bottom
                   child: PageView.builder(
                     controller: pageController,
                     itemCount: fileManagerController.allFiles.length,
@@ -55,35 +56,49 @@ bookingImagePreview(context, currentIndex) {
                               maxScale: PhotoViewComputedScale.covered * 2,
                               enableRotation: true,
                             );
-                      // return PhotoView(
-                      //   imageProvider: CachedNetworkImageProvider(
-                      //       fileManagerController.allFiles[currentIndex!].url),
-                      //   minScale: PhotoViewComputedScale.contained * 0.9,
-                      //   maxScale: PhotoViewComputedScale.covered * 2,
-                      //   enableRotation: true,
-                      // );
                     },
                   ),
                 ),
                 Positioned(
                   top: 10,
                   left: 10,
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.1,
-                      child: const CircleAvatar(
-                        backgroundColor: Color(0xff3A3B3B),
-                        child: ClipOval(
-                          child: Icon(Icons.close,
-                              color: ColorConsts.kHeadingsAndLogosColor),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          Navigator.of(context).pop();
+                        },
+                        child: SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.1,
+                          child: const CircleAvatar(
+                            backgroundColor: Color(0xff3A3B3B),
+                            child: ClipOval(
+                              child: Icon(Icons.close,
+                                  color: ColorConsts.kHeadingsAndLogosColor),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                      SizedBox(
+                        width: 50,
+                      ),
+                    ],
                   ),
                 ),
+                Positioned(
+                    bottom: 80,
+                    child: Text(
+                      fileManagerController.allFiles[currentIndex]['url']
+                          .split('/')
+                          .last
+                          .split('?')
+                          .first,
+                      style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: ColorConsts.kHeadingsAndLogosColor),
+                    )),
                 Positioned(
                   bottom: 0, // Adjust this for preview height
                   left: 10,

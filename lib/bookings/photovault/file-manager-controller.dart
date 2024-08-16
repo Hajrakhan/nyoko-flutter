@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+import 'package:path/path.dart';
 
 class FileManagerController extends GetxController {
   //this is a provider for file uploads it will have Queue of jobs to be uploaded which will be uploaded in the background
@@ -49,9 +53,26 @@ class FileManagerController extends GetxController {
 
   //add a list of files to a job
   void addFilesToJob(int bookingId, List<XFile> files) {
+    final updatedFiles = <XFile>[];
+
+    for (XFile file in files) {
+      // Generate a unique name for the file
+      String name = CommonFunctions.generateUniquePhotoName(bookingId);
+      String dir = dirname(file.path);
+      String newName = join(dir, name);
+
+      // Rename the file
+      File newFile = File(file.path).renameSync(newName);
+
+      // Add the renamed file to the updatedFiles list
+      updatedFiles.add(XFile(newFile.path));
+    }
+
+    // Assign the updated files to the job
+
     jobs
         .firstWhere((element) => element.bookingId == bookingId)
-        .assignPendingFiles(files);
+        .assignPendingFiles(updatedFiles);
   }
 
   //add a file to uploading files
@@ -147,6 +168,7 @@ class FileManagerController extends GetxController {
         // Add the file to uploading files
         addFileUploading(bookingId, file);
         // Upload the file
+
         int status =
             await photovaultBackend.uploadFileToDropbox(bookingId, file.path);
         // If the upload was successful

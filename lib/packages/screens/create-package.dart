@@ -142,6 +142,17 @@ class CreatePkgWidget extends StatelessWidget {
                                   ]),
                                 ),
                           const SizedBox(height: 20),
+
+                          // const SizedBox(height: 20),
+                          // Container(
+                          //     width: double.infinity,
+                          //     height: 50,
+                          //     decoration: BoxDecoration(
+                          //       color: ColorConsts.kCardsColor,
+                          //       borderRadius: BorderRadius.circular(
+                          //           AlignmentConstants.borderRadius),
+                          //     ),
+                          //     child: Text("Attach Portfolio Images")),
                           Container(
                               width: double.infinity,
                               height: 50,

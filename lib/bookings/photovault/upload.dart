@@ -93,15 +93,6 @@ class UploadManagerScreen extends StatelessWidget {
                           return Obx(() => GestureDetector(
                                 onTap: () {
                                   bookingImagePreview(context, index - 1);
-                                  // PersistentNavBarNavigator.pushNewScreen(
-                                  //     context,
-                                  //     screen: ViewPictureScreen(
-                                  //       url: filerManagerController
-                                  //           .allFiles[index - 1]['url'],
-                                  //       fromFile: filerManagerController
-                                  //           .allFiles
-                                  //           .value[index - 1]["isFile"],
-                                  //     ));
                                 },
                                 child: filerManagerController
                                             .allFiles[index - 1]["isFile"] ==
@@ -186,11 +177,21 @@ class UploadManagerScreen extends StatelessWidget {
         ['jpg', 'jpeg', 'png', 'gif'].contains(fileType.toLowerCase());
 
     return isLoading == false
-        ? Image.file(
-            File(url),
-            height: 130,
-            width: double.infinity,
-            fit: BoxFit.cover,
+        ? Container(
+            decoration: BoxDecoration(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+            ),
+            child: ClipRRect(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+              child: Image.file(
+                File(url),
+                height: 130,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ),
           )
         : Stack(
             children: [
@@ -203,11 +204,15 @@ class UploadManagerScreen extends StatelessWidget {
                       border: Border.all(
                         width: 1.0, // Specify the width of the border
                       )),
-                  child: Image.file(
-                    File(url),
-                    height: 130,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
+                  child: ClipRRect(
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                    child: Image.file(
+                      File(url),
+                      height: 130,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               ),
@@ -263,18 +268,18 @@ class UploadManagerScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              Positioned(
-                  bottom: 0,
-                  left: 0,
-                  child: Text(
-                    url.split('/').last,
-                    style: const TextStyle(
-                      overflow: TextOverflow.ellipsis,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      fontFamily: kFontFamily,
-                    ),
-                  ))
+              // Positioned(
+              //     bottom: 0,
+              //     left: 0,
+              //     child: Text(
+              //       url.split('/').last,
+              //       style: const TextStyle(
+              //         overflow: TextOverflow.ellipsis,
+              //         fontSize: 11,
+              //         fontWeight: FontWeight.w500,
+              //         fontFamily: kFontFamily,
+              //       ),
+              //     ))
             ],
           );
   }

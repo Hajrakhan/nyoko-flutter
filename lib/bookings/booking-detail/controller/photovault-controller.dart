@@ -85,8 +85,6 @@ class PhotovaultController extends GetxController {
             : filerManagerController.allFiles.length -
                 filerManagerController.pendingPhotos.value;
 
-    print(filerManagerController.allFiles.value);
-
     filerManagerController.allFiles.refresh();
   }
 

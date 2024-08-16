@@ -95,6 +95,8 @@ class PackagesScreen extends StatelessWidget {
                                   }
                                 }
                                 return packageCard(
+                                  id: packagesController
+                                      .packages[index - 1].bookingItem!.id!,
                                   title:
                                       '${packagesController.packages[index - 1].bookingItem!.name}',
                                   price:
@@ -189,14 +191,14 @@ class PackagesScreen extends StatelessWidget {
     );
   }
 
-  Widget packageCard({
-    required String title,
-    required String category,
-    required String price,
-    required String image,
-    required String location,
-    required Function() onPressed,
-  }) {
+  Widget packageCard(
+      {required String title,
+      required String category,
+      required String price,
+      required String image,
+      required String location,
+      required Function() onPressed,
+      required int id}) {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
@@ -210,7 +212,7 @@ class PackagesScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Hero(
-              tag: 'packageImage$image',
+              tag: 'packageImage$image$id',
               child: CachedNetworkImage(
                 imageUrl: image,
                 imageBuilder: (context, imageProvider) => Container(

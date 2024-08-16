@@ -421,39 +421,40 @@ class ViewPackage extends StatelessWidget {
                                     spacing: 10,
                                     children: [
                                       if (packagesController
-                                              .locationIds.value !=
-                                          -1)
-                                        Chip(
-                                          padding: EdgeInsets.zero,
-                                          shape: const RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(
-                                                      AlignmentConstants
-                                                          .borderRadius))),
-                                          backgroundColor: ColorConsts.other,
-                                          label: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Flexible(
-                                                child: Text(
-                                                  packagesController
-                                                          .packages[index]
-                                                          .location![0]
-                                                          .address ??
-                                                      "",
-                                                  style: const TextStyle(
-                                                      fontSize: 15,
-                                                      fontWeight:
-                                                          FontWeight.w400,
-                                                      color: ColorConsts
-                                                          .kHeadingsAndLogosColor),
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
+                                          .packages.isNotEmpty)
+                                        if (packagesController.packages[index]
+                                            .location!.isNotEmpty)
+                                          Chip(
+                                            padding: EdgeInsets.zero,
+                                            shape: const RoundedRectangleBorder(
+                                                borderRadius: BorderRadius.all(
+                                                    Radius.circular(
+                                                        AlignmentConstants
+                                                            .borderRadius))),
+                                            backgroundColor: ColorConsts.other,
+                                            label: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Flexible(
+                                                  child: Text(
+                                                    packagesController
+                                                            .packages[index]
+                                                            .location![0]
+                                                            .address ??
+                                                        "",
+                                                    style: const TextStyle(
+                                                        fontSize: 15,
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                        color: ColorConsts
+                                                            .kHeadingsAndLogosColor),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
                                                 ),
-                                              ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
-                                        ),
                                     ],
                                   ),
                                 ),

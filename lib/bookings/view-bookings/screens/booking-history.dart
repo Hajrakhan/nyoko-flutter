@@ -40,46 +40,48 @@ class BookingHistory extends StatelessWidget {
               flex: 9,
               child: Obx(() => controller.isLoading.value == true
                   ? loading()
-                  : ListView.builder(
-                      padding: EdgeInsets.zero,
-                      itemCount: controller.discardedBookings.length,
-                      itemBuilder: (context, index) {
-                        if (controller.discardedBookings.isEmpty) {
-                          return NoPhotoshoot(index: 3);
-                        }
-                        return RequestCard(
-                          booking: controller.discardedBookings[index],
-                          key: ValueKey(controller.discardedBookings[index].id),
-                          name: controller.isPhotographer
-                              ? '${controller.discardedBookings[index].user?.firstName}  ${controller.discardedBookings[index].user?.lastName}'
-                              : '${controller.discardedBookings[index].photographer?.firstName}  ${controller.discardedBookings[index].photographer?.lastName}',
-                          location: controller.discardedBookings[index]
-                                      .bookingLocation ==
-                                  ''
-                              ? 'No location'
-                              : '${controller.discardedBookings[index].bookingLocation}',
-                          avatar: controller.isPhotographer
-                              ? '${controller.discardedBookings[index].user?.profilePhoto}'
-                              : '${controller.discardedBookings[index].photographer?.profilePhoto}',
-                          time: CommonFunctions.formatTime(
-                              controller
-                                  .discardedBookings[index].startDate.hour,
-                              controller
-                                  .discardedBookings[index].startDate.minute),
-                          date: DateFormat('dd-MM-yyyy').format(
-                              controller.discardedBookings[index].startDate),
-                          message: controller.discardedBookings[index].about,
-                          price: '${controller.discardedBookings[index].price}',
-                          totalPrices:
-                              '${controller.discardedBookings[index].priceindigit}',
-                          isPhotographer: controller.isPhotographer,
-                          status: controller
-                              .discardedBookings[index].bookingStatus?.name,
-                          bookingItem:
-                              controller.discardedBookings[index].bookingItemId,
-                        );
-                      },
-                    )),
+                  : controller.discardedBookings.isEmpty
+                      ? NoPhotoshoot(index: 3)
+                      : ListView.builder(
+                          padding: EdgeInsets.zero,
+                          itemCount: controller.discardedBookings.length,
+                          itemBuilder: (context, index) {
+                            return RequestCard(
+                              booking: controller.discardedBookings[index],
+                              key: ValueKey(
+                                  controller.discardedBookings[index].id),
+                              name: controller.isPhotographer
+                                  ? '${controller.discardedBookings[index].user?.firstName}  ${controller.discardedBookings[index].user?.lastName}'
+                                  : '${controller.discardedBookings[index].photographer?.firstName}  ${controller.discardedBookings[index].photographer?.lastName}',
+                              location: controller.discardedBookings[index]
+                                          .bookingLocation ==
+                                      ''
+                                  ? 'No location'
+                                  : '${controller.discardedBookings[index].bookingLocation}',
+                              avatar: controller.isPhotographer
+                                  ? '${controller.discardedBookings[index].user?.profilePhoto}'
+                                  : '${controller.discardedBookings[index].photographer?.profilePhoto}',
+                              time: CommonFunctions.formatTime(
+                                  controller
+                                      .discardedBookings[index].startDate.hour,
+                                  controller.discardedBookings[index].startDate
+                                      .minute),
+                              date: DateFormat('dd-MM-yyyy').format(controller
+                                  .discardedBookings[index].startDate),
+                              message:
+                                  controller.discardedBookings[index].about,
+                              price:
+                                  '${controller.discardedBookings[index].price}',
+                              totalPrices:
+                                  '${controller.discardedBookings[index].priceindigit}',
+                              isPhotographer: controller.isPhotographer,
+                              status: controller
+                                  .discardedBookings[index].bookingStatus?.name,
+                              bookingItem: controller
+                                  .discardedBookings[index].bookingItemId,
+                            );
+                          },
+                        )),
             ),
           ],
         ),
