@@ -21,6 +21,7 @@ class PhotoshootController extends GetxController {
     "Withdrawn",
     "Refunded ",
   ];
+  RxList<BookingModel> discardedBookings = <BookingModel>[].obs;
 
   RxList<BookingModel> bookings = <BookingModel>[].obs;
 
@@ -47,6 +48,21 @@ class PhotoshootController extends GetxController {
           getCancelledBookingsAndSet(),
           getPastBookingsAndSet()
         });
+  }
+
+  setDiscardedBookings(bookingId) {
+    if (bookingId != null) {
+      BookingModel model = bookings
+          .where((element) =>
+              element.bookingStatus!.name == "Discarded" &&
+              element.id == bookingId)
+          .first;
+
+      discardedBookings.value.add(model);
+      if (model.revisedForm != null) {
+        setDiscardedBookings(model.revisedForm);
+      }
+    }
   }
 
   void getPastBookingsAndSet() async {

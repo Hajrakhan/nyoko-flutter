@@ -23,6 +23,7 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/photovault/viewPhotos.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import '../../../../Utils/consts/alignment_consts.dart';
@@ -472,41 +473,32 @@ class ViewBookingDetailScreen extends StatelessWidget {
       title: const Text(''),
       backgroundColor: Colors.transparent,
       elevation: 0,
-      // actions: [
-      //   Padding(
-      //     padding: const EdgeInsets.only(right: 20, top: 10, bottom: 10),
-      //     child: InkWell(
-      //         onTap: () {
-      //           // Handle View History button press
-      //         },
-      //         child: Container(
-      //             height: 20,
-      //             padding: EdgeInsets.symmetric(horizontal: 5),
-      //             decoration: BoxDecoration(
-      //                 color: ColorConsts
-      //                     .kCardsColor, // Customize button background color
-      //                 borderRadius: BorderRadius.circular(
-      //                     AlignmentConstants.borderRadius)),
-      //             child: Row(children: [
-      //               const Icon(
-      //                 Icons.history,
-      //                 size: 20,
-      //                 color: ColorConsts.kBodyTextColor,
-      //               ),
-      //               const SizedBox(
-      //                 width: 5,
-      //               ),
-      //               Text(
-      //                 "View History",
-      //                 style: AppStyles.captionBold().copyWith(
-      //                   color:
-      //                       ColorConsts.kBodyTextColor, // Customize text color
-      //                 ),
-      //               ),
-      //             ]))),
-      //   ),
-      // ],
-
+      actions: [
+        if (bookingDetailController
+                .selectedBooking!.value.bookingStatus!.name !=
+            "Discarded")
+          Padding(
+            padding: const EdgeInsets.only(right: 20, top: 10, bottom: 10),
+            child: InkWell(
+                onTap: () {
+                  photoshootController.discardedBookings.value = [];
+                  photoshootController.setDiscardedBookings(
+                      bookingDetailController
+                          .selectedBooking!.value.revisedForm);
+                  PersistentNavBarNavigator.pushNewScreen(context,
+                      screen: BookingHistory());
+                  // Handle View History button press
+                },
+                child: Container(
+                    height: 20,
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                    child: const Icon(
+                      Icons.history,
+                      size: 30,
+                      color: ColorConsts.kBodyTextColor,
+                    ))),
+          ),
+      ],
       leading: Padding(
         padding: const EdgeInsets.only(left: 10),
         child: IconButton(

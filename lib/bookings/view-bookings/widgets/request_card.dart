@@ -298,6 +298,9 @@ class RequestCard extends StatelessWidget {
         status == AppString.delivered) {
       icon = Icons.check_circle_outline;
       color = ColorConsts.kAcceptButtonColor;
+    } else if (status == "Discarded") {
+      icon = Icons.delete;
+      color = ColorConsts.kCancelButtonColor;
     } else if (status == AppString.withdrawn) {
       icon = Icons.history_rounded;
       color = ColorConsts.kCancelButtonColor;

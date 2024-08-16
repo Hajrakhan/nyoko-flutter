@@ -43,6 +43,7 @@ class BookingModel {
       this.bookingItemInt,
       this.userCurrencyPrice,
       this.photographerCurrencyPrice,
+      this.revisedForm,
       this.dispute});
 
   int? id;
@@ -68,12 +69,14 @@ class BookingModel {
   bool? dispute;
   int? photographerCurrencyPrice;
   int? userCurrencyPrice;
+  int? revisedForm;
 
   factory BookingModel.fromMap(Map<String, dynamic> json) => BookingModel(
         id: json["id"],
         photographer: json["photographer"] == null
             ? null
             : UserModel.fromMap(json["photographer"]),
+        revisedForm: json["revised_from"],
         user: json["user"] == null ? null : UserModel.fromMap(json["user"]),
         paymentStatus: json["payment_status"],
         startDate: DateTime.parse(json["start_date"]),

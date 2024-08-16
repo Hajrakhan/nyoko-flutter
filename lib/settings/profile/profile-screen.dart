@@ -82,7 +82,7 @@ class ProfileScreen extends StatelessWidget {
                   views: [
                     ProfileShow(),
                     EditProfile(),
-                    if (isVefiedPhotographer) const PotfolioWidget(),
+                    if (isVefiedPhotographer) PotfolioWidget(),
                   ],
                   tabBarViewProperties: const TabBarViewProperties(),
                 );
