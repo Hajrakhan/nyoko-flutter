@@ -164,6 +164,11 @@ class ApiWrapper {
           'cover_image', body['cover_image']));
     }
 
+    body['portfolio_images'] = body['portfolio_images']
+        .toString()
+        .replaceAll('[', '')
+        .replaceAll(']', '');
+
     //_InternalLinkedHashMap<String, dynamic> convert body to it
     //remove cover photo from body
     body.remove('cover_image');
@@ -206,6 +211,10 @@ class ApiWrapper {
     //remove bracket from location_ids
     body['location_ids'] =
         body['location_ids'].toString().replaceAll('[', '').replaceAll(']', '');
+    body['portfolio_images'] = body['portfolio_images']
+        .toString()
+        .replaceAll('[', '')
+        .replaceAll(']', '');
 
     var bodyMap = Map<String, String>.from(body);
     request.fields.addAll(bodyMap);

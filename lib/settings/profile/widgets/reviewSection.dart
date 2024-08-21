@@ -22,6 +22,8 @@ class ReviewSectionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ReviewsController reviewController = Get.put(ReviewsController());
+    SettingController settingController = Get.put(SettingController());
+
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -45,21 +47,32 @@ class ReviewSectionWidget extends StatelessWidget {
                     reviewController.selectedIndex.value = index;
                   },
                   tabs: [
+                    if (settingController.isAbleToRequest(context) != true)
+                      if (photographerProfile!.dataVerified == true)
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.42,
+                          child: const Tab(
+                            text: 'As a Photographer',
+                          ),
+                        ),
                     SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.42,
-                      child: const Tab(
-                        text: 'As a Photographer',
-                      ),
-                    ),
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.46,
+                      width:
+                          settingController.isAbleToRequest(context) != false ||
+                                  photographerProfile!.dataVerified == false
+                              ? MediaQuery.of(context).size.width * 0.9
+                              : MediaQuery.of(context).size.width * 0.46,
                       child: const Tab(
                         text: 'As a Client',
                       ),
                     ),
                   ],
                   tabBarProperties: tabBarProperties,
-                  views: [photographerReviews(), userReviews()]),
+                  views: [
+                    if (settingController.isAbleToRequest(context) != true)
+                      if (photographerProfile!.dataVerified == true)
+                        photographerReviews(),
+                    userReviews()
+                  ]),
             ),
           ],
         ));
@@ -82,6 +95,7 @@ class ReviewSectionWidget extends StatelessWidget {
                           context,
                           MaterialPageRoute(
                             builder: (context) => ReviewsScreen(
+                              dataVerified: photographerProfile!.dataVerified,
                               ratingAsUser:
                                   photographerProfile!.totalRatingAsUser,
                               totalReviewsAsUser:
@@ -142,6 +156,7 @@ class ReviewSectionWidget extends StatelessWidget {
                           context,
                           MaterialPageRoute(
                             builder: (context) => ReviewsScreen(
+                                dataVerified: photographerProfile!.dataVerified,
                                 ratingAsUser:
                                     photographerProfile!.totalRatingAsUser,
                                 totalReviewsAsUser:

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -13,15 +12,15 @@ import 'package:nyoko/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class CreateBookingScreen extends StatelessWidget {
-  CreateBookingScreen({super.key, required this.profile});
+  CreateBookingScreen({
+    super.key,
+    required this.profile,
+  });
   final PhotographerFullProfile profile;
   PhotoshootController photoshootController = Get.find();
-  CreateBookingController createBookingController =
-      Get.put(CreateBookingController());
+  CreateBookingController createBookingController = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -221,7 +220,7 @@ class CreateBookingScreen extends StatelessWidget {
                     keyboardType: TextInputType.text,
                     autofocus: false,
                     onFieldSubmitted: (value) {
-                      FocusScope.of(context!).nextFocus();
+                      FocusScope.of(context).nextFocus();
                     },
                     enableSuggestions: false,
                     cursorColor: ColorConsts.kHeadingsAndLogosColor,

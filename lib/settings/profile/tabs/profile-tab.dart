@@ -96,8 +96,8 @@ class ProfileShow extends StatelessWidget {
                   profileController
                           .photographerProfile.value.bookingItems!.isNotEmpty
                       ? PackagesSlider(
-                          bookingItem: profileController
-                              .photographerProfile.value.bookingItems!)
+                          photographerFullProfile:
+                              profileController.photographerProfile.value)
                       : const Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,

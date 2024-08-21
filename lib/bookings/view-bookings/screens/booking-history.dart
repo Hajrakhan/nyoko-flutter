@@ -63,13 +63,13 @@ class BookingHistory extends StatelessWidget {
                                   : '${controller.discardedBookings[index].photographer?.profilePhoto}',
                               time: CommonFunctions.formatTime(
                                   controller
-                                      .discardedBookings[index].startDate.hour,
-                                  controller.discardedBookings[index].startDate
+                                      .discardedBookings[index].startDate!.hour,
+                                  controller.discardedBookings[index].startDate!
                                       .minute),
                               date: DateFormat('dd-MM-yyyy').format(controller
-                                  .discardedBookings[index].startDate),
+                                  .discardedBookings[index].startDate!),
                               message:
-                                  controller.discardedBookings[index].about,
+                                  controller.discardedBookings[index].about!,
                               price:
                                   '${controller.discardedBookings[index].price}',
                               totalPrices:

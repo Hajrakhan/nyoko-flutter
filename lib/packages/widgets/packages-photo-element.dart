@@ -1,0 +1,119 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/packages/packages-controller.dart';
+import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
+import 'package:shimmer/shimmer.dart';
+
+class PackagesPortfolioElement extends StatefulWidget {
+  //id and image url
+  final String id;
+  final String url;
+  final String thumbnail;
+  final int index;
+  const PackagesPortfolioElement(
+      {super.key,
+      required this.index,
+      required this.id,
+      required this.url,
+      required this.thumbnail});
+
+  @override
+  State<PackagesPortfolioElement> createState() => _PortfolioElementState();
+}
+
+class _PortfolioElementState extends State<PackagesPortfolioElement> {
+  bool is_selected = false;
+  bool is_loading = false;
+  @override
+  Widget build(BuildContext context) {
+    PortfolioController portfolioController = Get.find();
+    PackagesController packagesController = Get.find();
+    return InkWell(
+      onTap: () => {
+        setState(() {
+          is_selected = !is_selected;
+          portfolioController.portfolio[widget.index].isSelected =
+              !portfolioController.portfolio[widget.index].isSelected!;
+        }),
+      },
+      child: Stack(
+        children: [
+          CachedNetworkImage(
+            imageUrl: widget.url,
+            placeholder: (context, url) => Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                image: DecorationImage(
+                  image: widget.thumbnail != ''
+                      ? NetworkImage(widget.thumbnail)
+                      : const NetworkImage('https://via.placeholder.com/150'),
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+            imageBuilder: (context, imageProvider) => Container(
+              decoration: BoxDecoration(
+                borderRadius:
+                    BorderRadius.circular(AlignmentConstants.borderRadius),
+                image: DecorationImage(
+                  image: imageProvider,
+                  fit: BoxFit.cover,
+                  opacity:
+                      portfolioController.portfolio[widget.index].isSelected!
+                          ? 0.5
+                          : 1,
+                ),
+              ),
+            ),
+            errorWidget: (context, url, error) => Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: Colors.grey[300],
+              ),
+              child: const Center(
+                child: Icon(
+                  Icons.error,
+                  color: ColorConsts.kCardsColor,
+                ),
+              ),
+            ),
+          ),
+          portfolioController.portfolio[widget.index].isSelected!
+              ? Positioned(
+                  top: 10,
+                  left: 10,
+                  child: Container(
+                    height: 30,
+                    width: 30,
+                    decoration: BoxDecoration(
+                      color: ColorConsts.kCardsColor,
+                      borderRadius: BorderRadius.circular(50),
+                    ),
+                    child: is_loading
+                        ? Center(
+                            child: Shimmer.fromColors(
+                              baseColor: Colors.white,
+                              highlightColor: Colors.grey,
+                              child: const Icon(
+                                Icons.done,
+                                color: Colors.white,
+                              ),
+                            ),
+                          )
+                        : const Icon(
+                            Icons.done,
+                            size: 15,
+                            color: Colors.white,
+                          ),
+                  ),
+                )
+              : Container(),
+        ],
+      ),
+    );
+  }
+}

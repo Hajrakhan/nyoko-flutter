@@ -1,15 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:flutter_pdfview/flutter_pdfview.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
@@ -19,9 +16,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
-import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
@@ -30,7 +25,6 @@ import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/booking_tile.dart';
 import 'package:nyoko/notifications/widgets/image_tile.dart';
 import 'package:nyoko/notifications/widgets/map_tile.dart';
-import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -38,7 +32,6 @@ import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 import 'package:photo_view/photo_view.dart';
-import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
@@ -366,6 +359,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                 child:
                                     const Icon(Icons.add, color: Colors.white),
                                 onTap: () => {
+                                      FocusScope.of(context).unfocus(),
                                       setState(() {
                                         bottomsheets = true;
                                       })
@@ -401,6 +395,11 @@ class _MessagingScreenState extends State<MessagingScreen> {
           maxLength: 1000,
           focusNode: _focusNode,
           style: const TextStyle(color: Colors.white),
+          onTap: () {
+            setState(() {
+              bottomsheets = false;
+            });
+          },
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(25),
@@ -410,7 +409,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
             ),
             contentPadding: const EdgeInsets.only(left: 10),
             filled: true,
-            fillColor: Color(0xff3A3B3B),
+            fillColor: const Color(0xff3A3B3B),
             hintText: 'Type a message',
             hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(25)),
@@ -428,11 +427,11 @@ class _MessagingScreenState extends State<MessagingScreen> {
         onTap: () async {
           if (_messageController.text.isNotEmpty) {
             final message = Message(
-              message: _messageController.text,
-              seen: false,
-              chatId: widget.chatId,
-              seenByUser: false,
-            );
+                message: _messageController.text,
+                seen: false,
+                chatId: widget.chatId,
+                seenByUser: false,
+                type: "text");
 
             setState(() {
               _messageController.clear();
@@ -1127,5 +1126,7 @@ final messageDocTypes = [
 final messageTypeBookings = [
   "booking",
   "revision_accepted",
-  "booking_revision_request"
+  "booking_revision_request",
+  "revision_request",
+  "revision_rejected"
 ];

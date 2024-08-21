@@ -32,10 +32,15 @@ class MessagingController extends GetxController {
         try {
           final data = json.decode(event);
           for (var i = 0; i < data['messages_past'].length; i++) {
-            final message = Message.fromJson(data['messages_past'][i]);
+            try {
+              print(i);
+              final message = Message.fromJson(data['messages_past'][i]);
 
-            if (!messages.any((msg) => msg.id == message.id)) {
-              messages.add(message);
+              if (!messages.any((msg) => msg.id == message.id)) {
+                messages.add(message);
+              }
+            } catch (e) {
+              print(e);
             }
           }
           chatIsLoading.value = false;

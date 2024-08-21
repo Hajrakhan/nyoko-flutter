@@ -324,13 +324,14 @@ class Bookings {
 
   //create a booking item
   Future<int> createnewBookingItem(CreateBookingItem bookingItem) async {
+    print(bookingItem.toMap());
     try {
       final response = await ApiWrapper.createPackageWithMultipart(
           '/booking/bookingItem/',
           body: bookingItem.toMap(),
           isauthenticated: true);
-      response.stream.transform(utf8.decoder).listen((value) {});
-      debugPrint(response.reasonPhrase);
+      // response.stream.transform(utf8.decoder).listen((value) {});
+      // debugPrint(response.reasonPhrase);
 
       return response.statusCode;
     } catch (e) {

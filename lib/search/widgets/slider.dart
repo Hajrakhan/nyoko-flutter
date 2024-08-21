@@ -27,7 +27,9 @@ class _ImagesSliderState extends State<ImagesSlider> {
                   BorderRadius.circular(AlignmentConstants.borderRadius),
               image: DecorationImage(
                 image: CachedNetworkImageProvider(
-                    "${widget.portfolio!.coverPhoto}"),
+                    widget.portfolio!.coverPhoto == null
+                        ? 'https://via.placeholder.com/150'
+                        : "${widget.portfolio!.coverPhoto}"),
                 fit: BoxFit.cover,
               ),
             ),

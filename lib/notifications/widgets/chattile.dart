@@ -11,7 +11,8 @@ Widget chatTile(
     required String? time,
     required String? image,
     required bool isSeen,
-    required Function onTap}) {
+    required Function onTap,
+    context}) {
   return ListTile(
       onTap: () => onTap(),
       selected: isSeen ? false : true,
@@ -106,15 +107,17 @@ Widget chatTile(
                 size: 15,
               ),
             ),
-          Text(subtitle ?? "",
-              maxLines: 2,
-              softWrap: true,
-              style: TextStyle(
-                color: ColorConsts.kBodyTextColor,
-                fontSize: 14,
-                fontWeight: isSeen ? FontWeight.normal : FontWeight.bold,
-              ),
-              overflow: TextOverflow.ellipsis)
+          SizedBox(
+            width: MediaQuery.of(context).size.width * 0.5,
+            child: Text(subtitle ?? "",
+                softWrap: true,
+                style: TextStyle(
+                  color: ColorConsts.kBodyTextColor,
+                  fontSize: 14,
+                  fontWeight: isSeen ? FontWeight.normal : FontWeight.bold,
+                ),
+                overflow: TextOverflow.ellipsis),
+          )
         ],
       ));
 }

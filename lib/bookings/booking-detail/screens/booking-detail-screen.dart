@@ -111,6 +111,12 @@ class ViewBookingDetailScreen extends StatelessWidget {
                               //                   // booking details card
                               photoshootController.isPhotographer == false
                                   ? CommonWidgets.topCard(
+                                      context: context,
+                                      id: bookingDetailController
+                                          .selectedBooking!
+                                          .value
+                                          .photographer
+                                          ?.id,
                                       profilePicture: bookingDetailController
                                           .selectedBooking!
                                           .value
@@ -124,6 +130,12 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                       name2:
                                           '${bookingDetailController.selectedBooking!.value.photographer!.firstName!} ${bookingDetailController.selectedBooking!.value.photographer!.lastName!}')
                                   : CommonWidgets.topCard(
+                                      context: context,
+                                      id: bookingDetailController
+                                          .selectedBooking!
+                                          .value
+                                          .photographer
+                                          ?.id,
                                       profilePicture: bookingDetailController
                                           .selectedBooking!
                                           .value
@@ -134,8 +146,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                           .value
                                           .bookingItemId
                                           ?.name,
-                                      name2:
-                                          "${bookingDetailController.selectedBooking!.value.user!.firstName!} ${bookingDetailController.selectedBooking!.value.user!.lastName!}"),
+                                      name2: "${bookingDetailController.selectedBooking!.value.user!.firstName!} ${bookingDetailController.selectedBooking!.value.user!.lastName!}"),
 
                               CommonWidgets.dateTimeDurationCard(context),
                               //devider line

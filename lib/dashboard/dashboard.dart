@@ -112,18 +112,18 @@ class DashboardScreen extends StatelessWidget {
                                   time: CommonFunctions.formatTime(
                                       photoshootController
                                           .pendingBookings[index - 1]
-                                          .startDate
+                                          .startDate!
                                           .hour,
                                       photoshootController
                                           .pendingBookings[index - 1]
-                                          .startDate
+                                          .startDate!
                                           .minute),
                                   date: DateFormat('dd-MM-yyyy').format(
                                       photoshootController
                                           .pendingBookings[index - 1]
-                                          .startDate),
+                                          .startDate!),
                                   message: photoshootController
-                                      .pendingBookings[index - 1].about,
+                                      .pendingBookings[index - 1].about!,
                                   price: photoshootController
                                           .pendingBookings[index - 1].price ??
                                       "",

@@ -8,9 +8,12 @@ import 'package:nyoko/packages/widgets/packagedetail.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PackagesSlider extends StatefulWidget {
-  List<BookingItem>? bookingItem;
+  PhotographerFullProfile? photographerFullProfile;
 
-  PackagesSlider({super.key, this.bookingItem});
+  PackagesSlider({
+    super.key,
+    this.photographerFullProfile,
+  });
 
   @override
   State<PackagesSlider> createState() => _PackagesSliderState();
@@ -26,48 +29,52 @@ class _PackagesSliderState extends State<PackagesSlider> {
         Container(
           height: 480,
           child: PageView(
-            onPageChanged: (i) {
-              setState(() {
-                _activePage = i;
-              });
-            },
-            controller: controller,
-            scrollDirection: Axis.horizontal,
-            children: widget.bookingItem!.map((i) {
-              return Builder(
-                builder: (BuildContext context) {
-                  return packageCardProfile(
-                    image: i.coverImage ?? '',
-                    title: i.name!.length > 20
-                        ? '${i.name!.substring(0, 20)}...'
-                        : i.name ?? '',
-                    price: i.price ?? '',
-                    category: i.catagoryId!.name ?? '',
-                    location: i.bookingLocations![0].address ?? '',
-                    about: i.description ?? '',
-                    onPressed: () => {
-                      //show bottom sheet for package details
-                      showModalBottomSheet(
-                        isScrollControlled: true,
-                        context: context,
-                        backgroundColor: ColorConsts.kCardsColor,
-                        constraints: BoxConstraints(),
-                        shape: const RoundedRectangleBorder(
-                          // <-- SEE HERE
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(20),
-                          ),
-                        ),
-                        builder: (context) => PackageDetails(bookingItem: i),
-                      )
-                    },
-                  );
-                },
-              );
-            }).toList(
-              growable: false,
-            ),
-          ),
+              onPageChanged: (i) {
+                setState(() {
+                  _activePage = i;
+                });
+              },
+              controller: controller,
+              scrollDirection: Axis.horizontal,
+              children: widget.photographerFullProfile!.bookingItems!
+                  .asMap()
+                  .map((i, element) => MapEntry(i, Builder(
+                        builder: (BuildContext context) {
+                          return packageCardProfile(
+                            image: element.coverImage ?? '',
+                            title: element.name!.length > 20
+                                ? '${element.name!.substring(0, 20)}...'
+                                : element.name ?? '',
+                            price: element.price ?? '',
+                            category: element.catagoryId!.name ?? '',
+                            location:
+                                element.bookingLocations![0].address ?? '',
+                            about: element.description ?? '',
+                            onPressed: () => {
+                              //show bottom sheet for package details
+                              showModalBottomSheet(
+                                useSafeArea: true,
+                                isScrollControlled: true,
+                                context: context,
+                                backgroundColor: ColorConsts.kCardsColor,
+                                constraints: BoxConstraints(),
+                                shape: const RoundedRectangleBorder(
+                                  // <-- SEE HERE
+                                  borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(20),
+                                  ),
+                                ),
+                                builder: (context) => PackageDetails(
+                                    photographerFullProfile:
+                                        widget.photographerFullProfile,
+                                    index: i),
+                              )
+                            },
+                          );
+                        },
+                      )))
+                  .values
+                  .toList()),
         ),
         Container(
             padding: EdgeInsets.only(top: 0),
@@ -75,7 +82,7 @@ class _PackagesSliderState extends State<PackagesSlider> {
             child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List<Widget>.generate(
-                    widget.bookingItem!.length,
+                    widget.photographerFullProfile!.bookingItems!.length,
                     (index) => Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 5),
                           child: InkWell(

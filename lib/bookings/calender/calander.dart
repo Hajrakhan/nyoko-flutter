@@ -68,9 +68,9 @@ class _CalenderScreenState extends State<CalenderScreen> {
                     eventLoader: (day) {
                       var events = <Widget>[];
                       for (var booking in bookings) {
-                        if (booking.startDate.day == day.day &&
-                            booking.startDate.month == day.month &&
-                            booking.startDate.year == day.year) {
+                        if (booking.startDate!.day == day.day &&
+                            booking.startDate!.month == day.month &&
+                            booking.startDate!.year == day.year) {
                           //if current day in between the selected range
                           if (day.isAfter(_rangeStart.subtract(
                                 const Duration(days: 1),
@@ -327,8 +327,8 @@ class _CalenderScreenState extends State<CalenderScreen> {
     //   builder: (context, BookingP bookingP, child) {
     List<BookingModel> bookings = photoshootController.pendingBookings;
     bookings = bookings.where((booking) {
-      DateTime bookingDate = DateTime(booking.startDate.year,
-          booking.startDate.month, booking.startDate.day);
+      DateTime bookingDate = DateTime(booking.startDate!.year,
+          booking.startDate!.month, booking.startDate!.day);
       DateTime rangeStartedNew =
           DateTime(_rangeStart.year, _rangeStart.month, _rangeStart.day);
       DateTime rangeEndNew =
@@ -338,7 +338,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
           bookingDate.isBefore(rangeEndNew.add(Duration(days: 1)));
     }).toList();
 
-    bookings.sort((a, b) => a.startDate.compareTo(b.startDate));
+    bookings.sort((a, b) => a.startDate!.compareTo(b.startDate!));
     return Column(
       children: [
         if (bookings.isEmpty)
@@ -398,9 +398,9 @@ class _CalenderScreenState extends State<CalenderScreen> {
                   : booking.user!.profilePhoto ??
                       'https://via.placeholder.com/150',
               time: CommonFunctions.formatTime(
-                  booking.startDate.hour, booking.startDate.minute),
-              date: DateFormat('dd-MM-yyyy').format(booking.startDate),
-              message: booking.about,
+                  booking.startDate!.hour, booking.startDate!.minute),
+              date: DateFormat('dd-MM-yyyy').format(booking.startDate!),
+              message: booking.about!,
               price: booking.price ?? "",
               isPhotographer: true,
               status: booking.bookingStatus!.name,

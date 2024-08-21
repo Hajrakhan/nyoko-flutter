@@ -8,6 +8,7 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class PackagesController extends GetxController {
@@ -44,6 +45,7 @@ class PackagesController extends GetxController {
   Rx<Location> location = Location().obs;
   // RxList<LocationsModel> locations = <LocationsModel>[].obs;
   Rx<int> locationIds = (-1).obs;
+  RxList portfolioIds = [].obs;
 
   Rx<FindAutocompletePredictionsResponse> predictions =
       const FindAutocompletePredictionsResponse([]).obs;
@@ -87,7 +89,7 @@ class PackagesController extends GetxController {
     predictions.value = const FindAutocompletePredictionsResponse([]);
     predictions.refresh();
     formKey = GlobalKey<FormState>();
-
+    portfolioIds.value = [];
     titleController.value.text = "";
     selectedCategory = null;
     priceController.value.text = "";
@@ -107,6 +109,22 @@ class PackagesController extends GetxController {
   }
 
   initializeEditPackage(index) async {
+    portfolioIds.value = [];
+    PortfolioController portfolioController = Get.find();
+    await portfolioController.getPortfolioBe();
+    packages[index].bookingItem!.portfolioImages!.forEach((element) {
+      portfolioController.portfolio.value
+          .where((element1) {
+            if (element.id == element1.id) {
+              portfolioIds.value.add(element1.id);
+              return true;
+            } else {
+              return false;
+            }
+          })
+          .first
+          .isSelected = true;
+    });
     isLoading.value = true;
 
     var localprice = packages[index].bookingItem?.price = packages[index]
@@ -142,6 +160,7 @@ class PackagesController extends GetxController {
     locationIds.value = packages[index].location![0].id!;
     isLoading.value = false;
     bookingItemToBeUpdated = UpdateBookingItem(
+      portfolioImages: portfolioIds.value,
       id: packages[index].bookingItem!.id ?? 0,
       catagoryId: packages[index].bookingItem!.catagoryId ?? 0,
       name: titleController.value.text,
@@ -162,6 +181,9 @@ class PackagesController extends GetxController {
     if (selectedImagePath.value == "") {
       error.value = "Please select a cover image";
       isError.value = true;
+    } else if (portfolioIds.isEmpty) {
+      error.value = "Please attach portfolio images";
+      isError.value = true;
     } else if (formKey.currentState!.validate()) {
       error.value = "";
       isError.value = false;
@@ -172,6 +194,7 @@ class PackagesController extends GetxController {
           ? durationController.value.text = '60'
           : durationController.value.text;
       bookingItemToBeUpdated = UpdateBookingItem(
+        portfolioImages: portfolioIds.value,
         id: packages[index].bookingItem!.id ?? 0,
         name: titleController.value.text,
         description: descriptionController.value.text,
@@ -187,9 +210,10 @@ class PackagesController extends GetxController {
       if (bookingItemToBeUpdated.coverImage!.startsWith('http')) {
         bookingItem.removeWhere((key, value) => key == 'cover_image');
       }
-      EasyLoading.dismiss();
 
       int status = await Bookings().updateBookingItem(bookingItem);
+      EasyLoading.dismiss();
+
       if (status == 200) {
         await getPackages();
         isLoading.value = false;
@@ -313,6 +337,9 @@ class PackagesController extends GetxController {
     if (selectedImagePath.value == "") {
       error.value = "Please select a cover image";
       isError.value = true;
+    } else if (portfolioIds.isEmpty) {
+      error.value = "Please attach portfolio images";
+      isError.value = true;
     } else if (selectedCategory == null) {
       error.value = "Please select a category";
       isError.value = true;
@@ -329,6 +356,7 @@ class PackagesController extends GetxController {
             ? durationController.value.text = '60'
             : durationController.value.text;
         CreateBookingItem bookingItem = CreateBookingItem(
+          portfolioImages: portfolioIds.value,
           name: titleController.value.text,
           description: descriptionController.value.text,
           locations: [locationIds.value],
@@ -338,8 +366,9 @@ class PackagesController extends GetxController {
           price: priceController.value.text,
           photos: photoController.value.text,
         );
-        EasyLoading.show(status: 'Creating package');
+        // EasyLoading.show(status: 'Creating package');
         int status = await Bookings().createnewBookingItem(bookingItem);
+
         EasyLoading.dismiss();
 
         if (status == 201) {
