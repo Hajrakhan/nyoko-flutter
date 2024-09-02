@@ -15,7 +15,7 @@ class AppStyles {
       TextStyle(
           color: color,
           fontSize: 22,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w500,
           fontFamily: kFontFamily);
 
   static TextStyle bodyLarge(
@@ -118,9 +118,12 @@ class AppStyles {
         fontSize: 12.0,
       );
 
-  static TextStyle caption({Color color = ColorConsts.kBodyTextColor}) =>
+  static TextStyle caption(
+          {Color color = ColorConsts.kBodyTextColor,
+          double letterSpacing = 0.0}) =>
       TextStyle(
         color: color,
+        letterSpacing: letterSpacing,
         fontFamily: kFontFamily,
         fontSize: 12,
       );

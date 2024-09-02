@@ -30,9 +30,9 @@ class ColorConsts {
 
   static const Color kInputFieldColor = Color(0x2EFFFFFF);
   static const Color kAuthButtonColor = Color(0x83FFFFFF);
-//  static const Color kCardsColor = Color.fromARGB(85, 87, 87, 87);
-//  static const Color kPortfolioButtonIconColor = Color.fromARGB(255, 167, 167, 167);
   static const Color kCommonContainerColor = Color(0xFF1A1A1A);
 
-// fonts
+  //webColors
+
+  static Color color1 = Color(0xffD9D9D9);
 }

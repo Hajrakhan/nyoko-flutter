@@ -226,7 +226,9 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) {
                   Get.delete<SignupInviteController>();
 
-                  return SignupInvitationScreen();
+                  return ResetPassScreen(
+                    code: "122211",
+                  );
                 }),
 
             GoRoute(

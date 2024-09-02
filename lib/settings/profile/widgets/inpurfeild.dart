@@ -57,10 +57,10 @@ Widget inputField(
             Text(
               title!,
               style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: ColorConsts.kBodyTextColor,
-              ),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: ColorConsts.kBodyTextColor,
+                  letterSpacing: 0.3),
             ),
             if (required) // Show red asterisk if required
               const Text(

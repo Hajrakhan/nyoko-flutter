@@ -1,4 +1,5 @@
 class AlignmentConstants {
+  static const formWidth = 432.0;
   static const topPadding = 75.0;
   static const bottomPadding = 100.0;
 

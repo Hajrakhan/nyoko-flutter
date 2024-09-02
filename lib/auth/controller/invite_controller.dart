@@ -28,7 +28,9 @@ class SignupInviteController extends GetxController {
   @override
   void onInit() {
     reset();
-
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      focusNode1.value.requestFocus();
+    });
     super.onInit();
   }
 

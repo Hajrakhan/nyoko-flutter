@@ -466,7 +466,7 @@ class Dispute extends StatelessWidget {
                 child: Container(
                   width: MediaQuery.of(context).size.width * 0.75,
                   child: const Text(
-                    "Got feedback? Let us know by clicking here",
+                    "Got feedback? Click here",
                     maxLines: 2,
                     style: const TextStyle(
                         color: ColorConsts.kTextColor,

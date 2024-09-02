@@ -1,6 +1,6 @@
 class AppString {
   //LOGIN
-  static String appName = 'Nyoko';
+  static String appName = 'NYOKO';
   static String recievedInvite = 'Recieved an invite? ';
   static String signupHere = 'Sign up here';
   static String signInButton = 'Sign in';

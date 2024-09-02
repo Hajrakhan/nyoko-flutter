@@ -13,7 +13,8 @@ class TextFieldHint {
       'Only letters(a-z), numbers(0-9), underscore(_), and periods(.) are allowed. Username cannot be less than 8 and greater than 20 characters.';
   static String passwordNote =
       "Note: Password should consist of at least 8 characters, including at least one lower case, one upper case, one numeric digit one special character.";
-
+  static String emailNote =
+      "The email address must be valid and follow the format: example@domain.com. It should include an @ symbol and a domain name with at least one dot (e.g., example.com).";
   static String currentPassword = 'Current Password';
   static String newEmail = 'New Email Address';
   static String repeatEmail = 'Repeat Email Address';
