@@ -275,19 +275,19 @@ class PhotographerFullProfile {
 }
 
 class BookingItem {
-  BookingItem({
-    this.id,
-    this.name,
-    this.catagoryId,
-    this.photographerId,
-    this.price,
-    this.priceindigits,
-    this.time,
-    this.photos,
-    this.description,
-    this.coverImage,
-    this.bookingLocations,this.portfolioImages
-  });
+  BookingItem(
+      {this.id,
+      this.name,
+      this.catagoryId,
+      this.photographerId,
+      this.price,
+      this.priceindigits,
+      this.time,
+      this.photos,
+      this.description,
+      this.coverImage,
+      this.bookingLocations,
+      this.portfolioImages});
 
   int? id;
   String? name;
@@ -302,8 +302,6 @@ class BookingItem {
   String? coverImage;
   List<BookingLocation>? bookingLocations;
   List<PortfolioModel>? portfolioImages;
-
-  
 
   factory BookingItem.fromJson(String str) =>
       BookingItem.fromMap(json.decode(str));
@@ -323,8 +321,8 @@ class BookingItem {
         photos: json["photos"],
         description: json["description"],
         coverImage: json["cover_image"],
- portfolioImages: List<PortfolioModel>.from(json["portfolio_images"]
-          .map((item) => PortfolioModel.fromMap(item))),
+        portfolioImages: List<PortfolioModel>.from(
+            json["related_images"].map((item) => PortfolioModel.fromMap(item))),
         bookingLocations: json["booking_locations"] == null
             ? []
             : List<BookingLocation>.from(json["booking_locations"]!

@@ -77,8 +77,8 @@ class BookingItem {
       photos: json["photos"],
       description: json["description"],
       coverImage: json["cover_image"],
-      portfolioImages: List<PortfolioModel>.from(json["portfolio_images"]
-          .map((item) => PortfolioModel.fromMap(item))));
+      portfolioImages: List<PortfolioModel>.from(
+          json["related_images"].map((item) => PortfolioModel.fromMap(item))));
 
   Map<String, dynamic> toMap() => {
         "id": id,
@@ -164,7 +164,7 @@ class CreateBookingItem {
         "description": description,
         "cover_image": coverImage,
         "location_ids": locations,
-        "portfolio_images": portfolioImages
+        "related_images": portfolioImages
       };
 
   factory CreateBookingItem.fromMap(Map<String, dynamic> json) =>
@@ -177,7 +177,7 @@ class CreateBookingItem {
         description: json["description"],
         coverImage: json["cover_image"],
         locations: List<int>.from(json["location_ids"].map((x) => x)),
-        portfolioImages: List<int>.from(json["portfolio_images"].map((x) => x)),
+        portfolioImages: List<int>.from(json["related_images"].map((x) => x)),
       );
 
   String toJson() => json.encode(toMap());
@@ -214,7 +214,7 @@ class UpdateBookingItem {
         "photos": photos.toString(),
         "description": description,
         "cover_image": coverImage,
-        "portfolio_images": portfolioImages
+        "related_images": portfolioImages
       };
 
   factory UpdateBookingItem.fromMap(Map<String, dynamic> json) =>

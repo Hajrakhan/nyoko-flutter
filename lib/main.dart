@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -123,6 +125,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
@@ -142,15 +145,29 @@ Future<void> main() async {
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   tz.initializeTimeZones();
   await dotenv.load(fileName: '.env');
+
   await SentryFlutter.init(
     (options) {
       options.dsn =
-          'https://c780748584d67e194713c67eb3151474@o4504820317224960.ingest.sentry.io/4506215563264000';
-      // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
+          'https://bc688e6121a1d219127986b5addc77c8@o4504820317224960.ingest.us.sentry.io/4507892897349632';
+      // Set tracesSampleRate to 1.0 to capture 100% of transactions for tracing.
       // We recommend adjusting this value in production.
       options.tracesSampleRate = 1.0;
+      // The sampling rate for profiling is relative to tracesSampleRate
+      // Setting to 1.0 will profile 100% of sampled transactions:
+      options.profilesSampleRate = 1.0;
     },
-    appRunner: () => runApp(const RestartWidget(child: MyApp())),
+    appRunner: () => runZonedGuarded(
+      () {
+        runApp(const RestartWidget(child: MyApp()));
+      },
+      (error, stackTrace) {
+        Sentry.captureException(
+          error,
+          stackTrace: stackTrace,
+        );
+      },
+    ),
   );
 }
 
