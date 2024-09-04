@@ -74,12 +74,12 @@ class SignupController extends GetxController {
             return OtpVerificationScreen();
           }));
         } else if (value != 200) {
-          FirebaseAnalytics.instance
-              .logSignUp(signUpMethod: 'email', parameters: {
-            'email': emailController.value.text,
-            'username': usernameController.value.text,
-            'name': nameController.value.text,
-          });
+          // FirebaseAnalytics.instance
+          //     .logSignUp(signUpMethod: 'email', parameters: {
+          //   'email': emailController.value.text,
+          //   'username': usernameController.value.text,
+          //   'name': nameController.value.text,
+          // });
           isError.value = true;
           error.value = MessageText.emailAlreadyExist;
           return;

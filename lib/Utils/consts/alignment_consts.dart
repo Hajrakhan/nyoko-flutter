@@ -1,5 +1,8 @@
+import 'package:flutter/material.dart';
+
 class AlignmentConstants {
   static const formWidth = 432.0;
+
   static const topPadding = 75.0;
   static const bottomPadding = 100.0;
 
@@ -11,4 +14,9 @@ class AlignmentConstants {
   static const paddingInsideCards = 20.0;
   static const indicatorPadding = 3.0;
   static const plusIconSize = 25.0;
+
+  // website padding
+  static double getHorizontalPaddingWeb(BuildContext context) {
+    return MediaQuery.of(context).size.width * 0.07;
+  }
 }

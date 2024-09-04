@@ -26,7 +26,7 @@ import 'package:nyoko/notifications/widgets/booking_tile.dart';
 import 'package:nyoko/notifications/widgets/image_tile.dart';
 import 'package:nyoko/notifications/widgets/map_tile.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/screens/photographer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
@@ -494,7 +494,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
             child: Icon(icon, size: 30, color: color),
           ),
           const SizedBox(height: 5),
-          Text(label, style: AppStyles.captionBold(color: Colors.white)),
+          Text(label, style: AppStyles.h10(color: Colors.white)),
         ],
       ),
     );
@@ -1067,7 +1067,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
           const SizedBox(
               width: 8.0), // Adds some space between the avatar and the name
           Text(widget.name!,
-              style: AppStyles.captionBold(color: ColorConsts.kBodyTextColor)),
+              style: AppStyles.h10(color: ColorConsts.kBodyTextColor)),
         ],
       ),
     );

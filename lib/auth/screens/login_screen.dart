@@ -70,7 +70,7 @@ class LoginScreen extends StatelessWidget {
                         children: [
                           Text(
                             AppString.recievedInvite,
-                            style: WebStyles.smallBody(
+                            style: WebStyles.h8(
                               ColorConsts.kBodyTextColor,
                             ),
                           ),
@@ -78,7 +78,7 @@ class LoginScreen extends StatelessWidget {
                             onTap: () => controller.signup(context),
                             child: Text(
                               AppString.signupHere,
-                              style: WebStyles.smallBodySemiBoldUnderlined(
+                              style: WebStyles.h8SemiBoldUnderlined(
                                   ColorConsts.kHeadingsAndLogosColor, true,
                                   letterspacing: 8),
                             ),
@@ -97,7 +97,7 @@ class LoginScreen extends StatelessWidget {
                       const SizedBox(
                         height: 10,
                       ),
-                      Text(TextFieldHint.emailNote, style: AppStyles.caption()),
+                      Text(TextFieldHint.emailNote, style: AppStyles.h10()),
                       const SizedBox(
                         height: 20,
                       ),
@@ -140,9 +140,10 @@ class LoginScreen extends StatelessWidget {
                         onTap: () => controller.forgetPassword(context),
                         child: Text(
                           AppString.forgetPassword,
-                          style: WebStyles.smallBodyBoldUnderlined(
+                          style: WebStyles.h8SemiBoldUnderlined(
                               ColorConsts.kHeadingsAndLogosColor
                                   .withOpacity(0.88),
+                              fontWeight: FontWeight.bold,
                               true),
                         ),
                       ),
@@ -191,10 +192,9 @@ class LoginScreen extends StatelessWidget {
                             GestureDetector(
                                 onTap: () => controller.signup(context),
                                 child: Text(AppString.signupHere,
-                                    style:
-                                        AppStyles.smallBodySemiBoldUnderlined(
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                            true))),
+                                    style: AppStyles.h8SemiBoldUnderlined(
+                                        ColorConsts.kHeadingsAndLogosColor,
+                                        true))),
                           ],
                         ),
                         const SizedBox(
@@ -249,7 +249,7 @@ class LoginScreen extends StatelessWidget {
                           onTap: () => controller.forgetPassword(context),
                           child: Text(
                             AppString.forgetPassword,
-                            style: AppStyles.smallBodySemiBoldUnderlined(
+                            style: AppStyles.h8SemiBoldUnderlined(
                                 ColorConsts.kHeadingsAndLogosColor, true),
                           ),
                         ),

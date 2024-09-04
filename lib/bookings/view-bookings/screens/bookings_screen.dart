@@ -76,7 +76,7 @@ class PhotoshootScreen extends StatelessWidget {
                   //         }
                   //       },
                   tabs: tabList,
-                  tabBarProperties: tabBarProperties,
+                  tabBarProperties: TabBarPropertiesGet.app,
                   views: [
                     Obx(() => controller.isLoading.value == true
                         ? loading()
@@ -249,10 +249,10 @@ class PhotoshootScreen extends StatelessWidget {
           children: [
             Text(
               '($length)',
-              style: AppStyles.captionSemiBold(
+              style: AppStyles.h10SemiBold(
                   color: ColorConsts.kHeadingsAndLogosColor),
             ),
-            Text(title, style: AppStyles.captionSemiBold()),
+            Text(title, style: AppStyles.h10SemiBold()),
           ],
         ),
       );

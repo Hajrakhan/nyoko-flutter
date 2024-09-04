@@ -66,7 +66,7 @@ class ReviewSectionWidget extends StatelessWidget {
                       ),
                     ),
                   ],
-                  tabBarProperties: tabBarProperties,
+                  tabBarProperties: TabBarPropertiesGet.app,
                   views: [
                     if (settingController.isAbleToRequest(context) != true)
                       if (photographerProfile!.dataVerified == true)
@@ -135,7 +135,7 @@ class ReviewSectionWidget extends StatelessWidget {
                   ProfileController().isMe(photographerProfile!.id)
                       ? "You don't have any reviews at the moment"
                       : "This user has no reviews at the moment",
-                  style: AppStyles.captionLightBold(
+                  style: AppStyles.h10LightBold(
                       color: ColorConsts.kBodyTextColor)),
             );
   Widget photographerReviews() => photographerProfile!.reviews != null
@@ -194,7 +194,7 @@ class ReviewSectionWidget extends StatelessWidget {
                   ProfileController().isMe(photographerProfile!.id)
                       ? "You don't have any reviews at the moment"
                       : "This user has no reviews at the moment",
-                  style: AppStyles.captionLightBold(
+                  style: AppStyles.h10LightBold(
                     color: ColorConsts.kBodyTextColor,
                   )),
             )

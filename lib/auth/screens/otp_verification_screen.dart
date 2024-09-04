@@ -57,7 +57,7 @@ class OtpVerificationScreen extends StatelessWidget {
                       RichText(
                         textAlign: TextAlign.center,
                         text: TextSpan(
-                          style: WebStyles.smallBody(ColorConsts.kBodyTextColor,
+                          style: WebStyles.h8(ColorConsts.kBodyTextColor,
                               letterspacing: 0.3),
                           children: [
                             TextSpan(
@@ -403,7 +403,7 @@ class OtpVerificationScreen extends StatelessWidget {
                   children: [
                     Text(
                       AppString.otpNotRecieved,
-                      style: AppStyles.captionSemiBold(),
+                      style: AppStyles.h10SemiBold(),
                     ),
                     TextButton(
                       onPressed: controller.resendOTP,

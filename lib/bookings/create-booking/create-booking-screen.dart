@@ -103,7 +103,7 @@ class CreateBookingScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 10),
-                          Text("LOCATION", style: AppStyles.captionSemiBold()),
+                          Text("LOCATION", style: AppStyles.h10SemiBold()),
                           const SizedBox(height: 8),
                           Row(
                             children: [
@@ -233,7 +233,7 @@ class CreateBookingScreen extends StatelessWidget {
                     ),
                     decoration: InputDecoration(
                       labelText: "BOOKING DESCRIPTION",
-                      labelStyle: AppStyles.captionSemiBold(),
+                      labelStyle: AppStyles.h10SemiBold(),
                       floatingLabelStyle: const TextStyle(
                         color: ColorConsts.kBodyTextColor,
                         fontWeight: FontWeight.w600,
@@ -280,7 +280,7 @@ class CreateBookingScreen extends StatelessWidget {
                         children: [
                           const SizedBox(height: 10),
                           Text("PAYMENT METHOD",
-                              style: AppStyles.captionSemiBold()),
+                              style: AppStyles.h10SemiBold()),
                           const SizedBox(height: 8),
                           const Row(
                             children: [
@@ -507,7 +507,7 @@ class CreateBookingScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text("DATE", style: AppStyles.captionSemiBold()),
+                            Text("DATE", style: AppStyles.h10SemiBold()),
                             const Icon(
                               Icons.date_range_outlined,
                               size: 11,
@@ -561,7 +561,7 @@ class CreateBookingScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text("TIME", style: AppStyles.captionSemiBold()),
+                            Text("TIME", style: AppStyles.h10SemiBold()),
                             const Icon(
                               Icons.access_time,
                               size: 11,

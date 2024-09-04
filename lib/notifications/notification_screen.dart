@@ -43,7 +43,7 @@ class NotificationsScreenPhotographer extends StatelessWidget {
                       child: Tab(text: AppString.notificationTab3),
                     ),
                   ],
-                  tabBarProperties: tabBarProperties,
+                  tabBarProperties: TabBarPropertiesGet.app,
                   views: [
                     ChatTab(),
                     NotificationTab(),

@@ -118,7 +118,7 @@ class BottomBarNew extends StatelessWidget {
 
   List<Widget> _buildScreens() {
     return [
-      HomeScreen(),
+      HomeScreenApp(),
       PhotoshootScreen(),
       ChatsScreen(),
       NotificationsScreenUser(),

@@ -10,6 +10,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -34,13 +35,14 @@ import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../Utils/consts/color_consts.dart';
+import '../../../../Utils/consts/color_consts.dart';
 
 class PhotographerProfile extends StatelessWidget {
   final int id;
   bool? fromChat;
   final TextEditingController _detailsController = TextEditingController();
-
+  PhotographerController photographerController =
+      Get.put(PhotographerController());
   PhotographerProfile({
     Key? key,
     required this.fromChat,
@@ -49,10 +51,8 @@ class PhotographerProfile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    PhotographerController profileController =
-        Get.put(PhotographerController());
-    profileController.getPhotographerProfileById(id);
-    return Obx(() => profileController.loading.value == true
+    photographerController.getPhotographerProfileById(id);
+    return Obx(() => photographerController.loading.value == true
         ? shimmerEffect(context)
         : Scaffold(
             backgroundColor: ColorConsts.kBackgroundColor,
@@ -61,11 +61,12 @@ class PhotographerProfile extends StatelessWidget {
               backgroundColor: Colors.transparent,
               elevation: 20,
               actions: [
-                if (!profileController.isMe(id))
+                if (!photographerController.isMe(id))
                   IconButton(
                       onPressed: () => {
                             _showBottomSheet(
-                                profileController.photographerProfile.value,
+                                photographerController
+                                    .photographerProfile.value,
                                 context)
                           },
                       icon: const Icon(Icons.more_vert)),
@@ -84,7 +85,7 @@ class PhotographerProfile extends StatelessWidget {
                   Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: AlignmentConstants.horizontalPadding),
-                      child: profileController.loading.value == true
+                      child: photographerController.loading.value == true
                           ? Shimmer.fromColors(
                               baseColor: Colors.grey,
                               highlightColor: Colors.white,
@@ -98,30 +99,31 @@ class PhotographerProfile extends StatelessWidget {
                               ),
                             )
                           : ImagesSlider(
-                              portfolio:
-                                  profileController.photographerProfile.value)),
+                              portfolio: photographerController
+                                  .photographerProfile.value)),
                   const SizedBox(
                     height: 40,
                   ),
                   Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: AlignmentConstants.horizontalPadding),
-                      child: header(profileController.photographerProfile.value,
+                      child: header(
+                          photographerController.photographerProfile.value,
                           context)),
-                  profileController.photographerProfile.value.about == null
+                  photographerController.photographerProfile.value.about == null
                       ? const SizedBox()
                       : Padding(
                           padding: const EdgeInsets.only(
                               left: AlignmentConstants.horizontalPadding,
                               right: AlignmentConstants.horizontalPadding,
                               top: 20),
-                          child: ProfileWidgets.about(profileController
+                          child: ProfileWidgets.about(photographerController
                               .photographerProfile.value.about!)),
                   const SizedBox(height: 20),
-                  if (profileController
+                  if (photographerController
                               .photographerProfile.value.dataVerified ==
                           true &&
-                      profileController
+                      photographerController
                           .photographerProfile.value.bookingItems!.isNotEmpty)
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -131,7 +133,8 @@ class PhotographerProfile extends StatelessWidget {
                                 horizontal:
                                     AlignmentConstants.horizontalPadding),
                             child: requestABooking(
-                                profileController.photographerProfile.value,
+                                photographerController
+                                    .photographerProfile.value,
                                 context)),
                         const SizedBox(height: 20),
                         Padding(
@@ -139,7 +142,7 @@ class PhotographerProfile extends StatelessWidget {
                               horizontal: AlignmentConstants.horizontalPadding),
                           child: ProfileWidgets.profileHeading('Packages'),
                         ),
-                        profileController.photographerProfile.value
+                        photographerController.photographerProfile.value
                                 .bookingItems!.isNotEmpty
                             ? Padding(
                                 padding: const EdgeInsets.symmetric(
@@ -147,8 +150,9 @@ class PhotographerProfile extends StatelessWidget {
                                         AlignmentConstants.horizontalPadding -
                                             5),
                                 child: PackagesSlider(
-                                  photographerFullProfile: profileController
-                                      .photographerProfile.value,
+                                  photographerFullProfile:
+                                      photographerController
+                                          .photographerProfile.value,
                                 ),
                               )
                             : const Center(
@@ -168,8 +172,8 @@ class PhotographerProfile extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: AlignmentConstants.horizontalPadding),
                       child: ReviewSectionWidget(
-                          photographerProfile:
-                              profileController.photographerProfile.value)),
+                          photographerProfile: photographerController
+                              .photographerProfile.value)),
                   const SizedBox(height: 20),
                 ]))));
   }
@@ -185,7 +189,7 @@ class PhotographerProfile extends StatelessWidget {
                 child: CachedNetworkImage(
                   imageUrl: profile.profilePhoto == null
                       ? 'https://via.placeholder.com/150'
-                      : '${profile.profilePhoto}',
+                      : photographerController.profilePhoto,
                   imageBuilder: (context, imageProvider) => Container(
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
@@ -217,7 +221,7 @@ class PhotographerProfile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${profile.firstName} ${profile.lastName}'.capitalize!,
+                  photographerController.fullName,
                   style: const TextStyle(
                     fontSize: 22,
                     fontFamily: kFontFamily,
@@ -261,9 +265,7 @@ class PhotographerProfile extends StatelessWidget {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      ProfileController().isVerifiedPhotographer
-                          ? '${profile.totalRatingAsUser} (${profile.totalReviewsAsUser})'
-                          : '${profile.totalRating} (${profile.totalReviews})',
+                      photographerController.getRating,
                       style: const TextStyle(
                         fontSize: 15,
                         fontFamily: kFontFamily,

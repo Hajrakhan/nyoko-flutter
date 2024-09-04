@@ -321,7 +321,7 @@ class RequestCard extends StatelessWidget {
       const SizedBox(
         width: 2,
       ),
-      Text(status!.toUpperCase(), style: AppStyles.caption(color: color)),
+      Text(status!.toUpperCase(), style: AppStyles.h10(color: color)),
     ]);
   }
 }

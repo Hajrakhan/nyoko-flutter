@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
-import 'package:nyoko/search/widgets/user_card.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/screens/photographer.dart';
+import 'package:nyoko/search/widgets/photographer_card_app.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
@@ -152,7 +152,7 @@ class BookMarkedUserScreen extends StatelessWidget {
                                                             .bookmarkedUser!
                                                             .id!));
                                           },
-                                          child: UserCard(
+                                          child: PhotographerCardApp(
                                             user: searchedUserModel,
                                             onBookmark: () {
                                               homeController.bookmarkUser(

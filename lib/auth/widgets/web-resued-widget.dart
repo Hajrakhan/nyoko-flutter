@@ -6,7 +6,7 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 
 class WebReusedWidgets {
   static Widget headingWidget(String title) =>
-      Text(title, style: WebStyles.headingSemiBold());
+      Text(title, style: WebStyles.h2SemiBold());
 
   static Widget bodyWidget(
       {required String title,
@@ -16,7 +16,7 @@ class WebReusedWidgets {
     return Text(title,
         maxLines: maxLines ?? 1,
         overflow: TextOverflow.ellipsis,
-        style: WebStyles.smallBody(color, letterspacing: 0.3));
+        style: WebStyles.h8(color, letterspacing: 0.3));
   }
 
   static Widget topBar({

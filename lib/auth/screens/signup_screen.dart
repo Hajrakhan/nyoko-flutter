@@ -76,7 +76,7 @@ class SignupScreen extends StatelessWidget {
                           children: [
                             Text(
                               "Sign up to Nyoko",
-                              style: WebStyles.bodyLargeBold(),
+                              style: WebStyles.h6Bold(),
                             ),
                             Row(
                               children: [
@@ -91,12 +91,10 @@ class SignupScreen extends StatelessWidget {
                                     },
                                     child: Text(
                                       AppString.signInButton,
-                                      style:
-                                          WebStyles.smallBodySemiBoldUnderlined(
-                                              ColorConsts
-                                                  .kHeadingsAndLogosColor,
-                                              true,
-                                              letterspacing: 8),
+                                      style: WebStyles.h8SemiBoldUnderlined(
+                                          ColorConsts.kHeadingsAndLogosColor,
+                                          true,
+                                          letterspacing: 8),
                                     )),
                               ],
                             ),
@@ -139,7 +137,7 @@ class SignupScreen extends StatelessWidget {
                           height: 10,
                         ),
                         Text(TextFieldHint.usernameNote,
-                            style: AppStyles.caption()),
+                            style: AppStyles.h10()),
                         const SizedBox(
                           height: 20,
                         ),
@@ -168,13 +166,13 @@ class SignupScreen extends StatelessWidget {
 
                         //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
                         Text(TextFieldHint.passwordNote,
-                            style: AppStyles.caption()),
+                            style: AppStyles.h10()),
                         const SizedBox(
                           height: 20,
                         ),
                         RichText(
                           text: TextSpan(
-                            style: AppStyles.caption(),
+                            style: AppStyles.h10(),
                             children: <TextSpan>[
                               const TextSpan(
                                   text:
@@ -259,10 +257,9 @@ class SignupScreen extends StatelessWidget {
                                       '/${AppRoutes.loginScreen}');
                                 },
                                 child: Text(AppString.signInButton,
-                                    style:
-                                        AppStyles.smallBodySemiBoldUnderlined(
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                            true))),
+                                    style: AppStyles.h8SemiBoldUnderlined(
+                                        ColorConsts.kHeadingsAndLogosColor,
+                                        true))),
                           ],
                         ),
                         controller.error.value != ""
@@ -312,7 +309,7 @@ class SignupScreen extends StatelessWidget {
                           height: 20,
                         ),
                         Text(TextFieldHint.usernameNote,
-                            style: AppStyles.caption()),
+                            style: AppStyles.h10()),
                         const SizedBox(
                           height: 20,
                         ),
@@ -341,13 +338,13 @@ class SignupScreen extends StatelessWidget {
 
                         //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
                         Text(TextFieldHint.passwordNote,
-                            style: AppStyles.caption()),
+                            style: AppStyles.h10()),
                         const SizedBox(
                           height: 40,
                         ),
                         RichText(
                           text: TextSpan(
-                            style: AppStyles.captionSemiBold(
+                            style: AppStyles.h10SemiBold(
                                 color: ColorConsts.kTextColor),
                             children: <TextSpan>[
                               const TextSpan(

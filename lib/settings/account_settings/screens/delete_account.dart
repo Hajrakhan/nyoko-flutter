@@ -111,7 +111,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                                     style: AppStyles.bodyBold()),
                                 Text(
                                   'Deactivating account is temporary.',
-                                  style: AppStyles.captionLightBold(),
+                                  style: AppStyles.h10LightBold(),
                                 ),
                                 SizedBox(
                                   width:
@@ -119,7 +119,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                                   child: Text(deactivateText,
                                       maxLines: 8,
                                       overflow: TextOverflow.ellipsis,
-                                      style: AppStyles.caption(
+                                      style: AppStyles.h10(
                                           color: ColorConsts.kBodyTextColor)),
                                 ),
                               ],
@@ -170,7 +170,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                                     style: AppStyles.bodyBold()),
                                 Text(
                                   'Deleting account is permanent.',
-                                  style: AppStyles.captionLightBold(),
+                                  style: AppStyles.h10LightBold(),
                                 ),
                                 Container(
                                   width:
@@ -178,7 +178,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                                   child: Text(deleteText,
                                       maxLines: 8,
                                       overflow: TextOverflow.ellipsis,
-                                      style: AppStyles.caption(
+                                      style: AppStyles.h10(
                                           color: ColorConsts.kBodyTextColor)),
                                 ),
                               ],

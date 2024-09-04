@@ -505,14 +505,14 @@ class DashboardScreen extends StatelessWidget {
         Row(
           children: [
             Text('($count)',
-                style: AppStyles.captionSemiBold(
+                style: AppStyles.h10SemiBold(
                     color: ColorConsts.kHeadingsAndLogosColor)),
             Text(
                 ' Active Requests'
                     .split(' ')
                     .map((word) => word.isNotEmpty ? word.toUpperCase() : word)
                     .join(' '),
-                style: AppStyles.captionSemiBold()),
+                style: AppStyles.h10SemiBold()),
           ],
         ),
         TextButton(
@@ -526,7 +526,7 @@ class DashboardScreen extends StatelessWidget {
               // GoRouter.of(context).push('/${AppRoutes.photoshootsScreen}');
             },
             child: Text('View All',
-                style: AppStyles.smallBodySemiBoldUnderlined(
+                style: AppStyles.h8SemiBoldUnderlined(
                     ColorConsts.kHeadingsAndLogosColor, true))),
       ],
     );

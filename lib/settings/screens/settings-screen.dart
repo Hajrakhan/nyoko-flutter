@@ -78,7 +78,7 @@ class SettingScreen extends StatelessWidget {
                     // Padding(
                     //   padding: const EdgeInsets.only(top: 20, bottom: 40),
                     //   child:
-                    //       Text('', style: AppStyles.captionBold()),
+                    //       Text('', style: AppStyles.h10()),
                     // ),
                     settingController.isAbleToRequest(context) == true
                         ? settingTile(

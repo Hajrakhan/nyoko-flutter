@@ -91,8 +91,7 @@ class AppStyles {
         fontFamily: kFontFamily,
       );
 
-  static TextStyle smallBodySemiBoldUnderlined(
-          Color? color, bool? underlined) =>
+  static TextStyle h8SemiBoldUnderlined(Color? color, bool? underlined) =>
       TextStyle(
         fontSize: 14,
         decoration: TextDecoration.underline,
@@ -103,22 +102,21 @@ class AppStyles {
         overflow: TextOverflow.ellipsis,
       );
 
-  static TextStyle captionBold({Color color = ColorConsts.kBodyTextColor}) =>
+  static TextStyle h10Bold({Color color = ColorConsts.kBodyTextColor}) =>
       TextStyle(
         color: color,
         fontWeight: FontWeight.w700,
         fontSize: 12.0,
       );
 
-  static TextStyle captionSemiBold(
-          {Color color = ColorConsts.kBodyTextColor}) =>
+  static TextStyle h10SemiBold({Color color = ColorConsts.kBodyTextColor}) =>
       TextStyle(
         color: color,
         fontWeight: FontWeight.w600,
         fontSize: 12.0,
       );
 
-  static TextStyle caption(
+  static TextStyle h10(
           {Color color = ColorConsts.kBodyTextColor,
           double letterSpacing = 0.0}) =>
       TextStyle(
@@ -127,7 +125,7 @@ class AppStyles {
         fontFamily: kFontFamily,
         fontSize: 12,
       );
-  static TextStyle captionLightBold({
+  static TextStyle h10LightBold({
     Color color = ColorConsts.kTextColor,
   }) =>
       TextStyle(

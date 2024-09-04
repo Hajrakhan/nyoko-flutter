@@ -192,7 +192,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                             ),
                           ),
                         ],
-                        tabBarProperties: tabBarProperties,
+                        tabBarProperties: TabBarPropertiesGet.app,
                         views: [
                           if (settingController.isAbleToRequest(context) !=
                               true)
@@ -213,7 +213,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                                 .isMe(int.parse(widget.userId!))
                                             ? "You don't have any reviews at the moment"
                                             : "This user has no reviews at the moment",
-                                        style: AppStyles.captionLightBold(
+                                        style: AppStyles.h10LightBold(
                                           color: ColorConsts.kBodyTextColor,
                                         )),
                                   ),
@@ -230,7 +230,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                   })
                               : Center(
                                   child: Text("No reviews",
-                                      style: AppStyles.captionLightBold(
+                                      style: AppStyles.h10LightBold(
                                         color: ColorConsts.kBodyTextColor,
                                       )),
                                 )

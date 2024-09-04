@@ -76,7 +76,7 @@ class LoginController extends GetxController {
         initializationController.refreshApp();
         bottombarController.onreset();
         EasyLoading.dismiss();
-        analytics.logLogin(loginMethod: "email");
+        // analytics.logLogin(loginMethod: "email");
 
         GoRouter.of(context).pushReplacement('/');
       }

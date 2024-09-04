@@ -323,7 +323,9 @@ class BookingItem {
         photos: json["photos"],
         description: json["description"],
         coverImage: json["cover_image"],
- portfolioImages: List<PortfolioModel>.from(json["portfolio_images"]
+ portfolioImages:
+ json["portfolio_images"]==null?null:
+  List<PortfolioModel>.from(json["portfolio_images"]
           .map((item) => PortfolioModel.fromMap(item))),
         bookingLocations: json["booking_locations"] == null
             ? []

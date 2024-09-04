@@ -35,7 +35,7 @@ Widget settingTile(
                   color: ColorConsts.kCancelButtonColor,
                   borderRadius: BorderRadius.circular(5)),
               child: Text('New',
-                  style: AppStyles.captionSemiBold(
+                  style: AppStyles.h10SemiBold(
                       color: ColorConsts.kHeadingsAndLogosColor)),
             ),
           ),

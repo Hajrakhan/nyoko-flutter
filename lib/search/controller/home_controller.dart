@@ -1,14 +1,19 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/user.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/photographer_controller.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/screens/photographer.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/screens/photographer_profile_web.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class HomeController extends GetxController {
@@ -16,9 +21,11 @@ class HomeController extends GetxController {
 
   Rx<PagingController<int, SearchedUserModel>> pagingController1 =
       Rx(PagingController(firstPageKey: 0));
+  late TabController tabController;
   List<SearchedUserModel>? allSearchedUsers;
   RxList<BookmarkedUserModel> bookmarkedUsers = <BookmarkedUserModel>[].obs;
   RxBool isLoading = false.obs;
+  RxList<BookingCatagory> catagories = <BookingCatagory>[].obs;
 
   Future<bool?>? bookmarkUser(photographerId) async {
     int? response = await UserData().bookmarkUser(photographerId);
@@ -31,6 +38,7 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     print('here');
+    getAllCatagories();
     pagingController1.value.addPageRequestListener((pageKey) {
       getPaginatedPhotographers(
         pageKey,
@@ -42,12 +50,20 @@ class HomeController extends GetxController {
   void reinitializePagingController() {
     pagingController1.value.itemList = null;
     pagingController1.value.dispose();
+    getAllCatagories();
+
     pagingController1.value = PagingController(firstPageKey: 0);
     pagingController1.value.addPageRequestListener((pageKey) {
       getPaginatedPhotographers(
         pageKey,
       );
     });
+  }
+
+  getAllCatagories() async {
+    catagories.value = await Bookings().getCatagories();
+
+    catagories.refresh();
   }
 
   Future<void> getPaginatedPhotographers(int pageKey) async {
@@ -77,12 +93,24 @@ class HomeController extends GetxController {
     }
   }
 
-  openPhotographerProfile(context, id, searched) {
-    PersistentNavBarNavigator.pushNewScreen(context,
-        screen: PhotographerProfile(
+  openPhotographerProfile(context, id, searched, bool? isWeb) {
+    if (isWeb == true) {
+      PhotographerController profileController =
+          Get.put(PhotographerController());
+      profileController.getPhotographerProfileById(id);
+      Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+        return PhotographerProfileWeb(
           fromChat: false,
           id: id,
-        ));
+        );
+      }));
+    } else {
+      PersistentNavBarNavigator.pushNewScreen(context,
+          screen: PhotographerProfile(
+            fromChat: false,
+            id: id,
+          ));
+    }
   }
 
   getBookMarkedPhotographers() async {

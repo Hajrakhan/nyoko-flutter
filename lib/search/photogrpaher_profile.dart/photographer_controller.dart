@@ -40,4 +40,15 @@ class PhotographerController extends GetxController {
     }
     return false;
   }
+
+  String get profilePhoto => photographerProfile.value.profilePhoto!;
+  String get fullName =>
+      "${photographerProfile.value.firstName} ${photographerProfile.value.lastName}"
+          .capitalize!;
+  String get coverPhoto => photographerProfile.value.coverPhoto!;
+  String get homeLocation => photographerProfile.value.homeLocation!;
+  String get about => photographerProfile.value.about!;
+  String get getRating => ProfileController().isVerifiedPhotographer
+      ? '${photographerProfile.value.totalRatingAsUser} (${photographerProfile.value.totalReviewsAsUser})'
+      : '${photographerProfile.value.totalRating} (${photographerProfile.value.totalReviews})';
 }

@@ -40,7 +40,7 @@ class NotificationsScreenUser extends StatelessWidget {
                     child: Tab(text: "Announcements"),
                   ),
                 ],
-                tabBarProperties: tabBarProperties,
+                tabBarProperties: TabBarPropertiesGet.app,
                 views: [
                   NotificationTab(),
                   AnnouncementsTab(),

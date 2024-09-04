@@ -22,17 +22,17 @@ class Auth {
         final login = LoginModel.fromJson(data);
         storage.setItem('token', login.token);
         storage.setItem('refresh', login.refreshToken);
-        String deviceToken = await FirebaseMessaging.instance.getToken() ?? '';
-        if (deviceToken.isNotEmpty) {
-          await ApiWrapper.post(
-            '/user/add/device/token/',
-            body: {
-              'device_token': deviceToken,
-            },
-            isauthenticated: true,
-          );
-          storage.setItem('device_token', deviceToken);
-        }
+        // String deviceToken = await FirebaseMessaging.instance.getToken() ?? '';.
+        // if (deviceToken.isNotEmpty) {
+        // await ApiWrapper.post(
+        //   '/user/add/device/token/',
+        //   body: {
+        //     'device_token': deviceToken,
+        //   },
+        //   isauthenticated: true,
+        // );
+        // storage.setItem('device_token', deviceToken);
+        // }
 
         return response.statusCode;
       } else {

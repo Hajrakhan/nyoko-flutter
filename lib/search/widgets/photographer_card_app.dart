@@ -9,8 +9,8 @@ import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
 import 'package:shimmer/shimmer.dart';
 
-class UserCard extends StatelessWidget {
-  UserCard({super.key, this.user, this.onBookmark});
+class PhotographerCardApp extends StatelessWidget {
+  PhotographerCardApp({super.key, this.user, this.onBookmark});
 
   Function()? onBookmark;
   SearchedUserModel? user;
@@ -141,7 +141,7 @@ class UserCard extends StatelessWidget {
                         CommonFunctions.formatPrice(
                           '${user!.minPrice}',
                         ),
-                        style: AppStyles.captionSemiBold())
+                        style: AppStyles.h10SemiBold())
                   ],
                 ),
               ],
@@ -154,13 +154,13 @@ class UserCard extends StatelessWidget {
             child: Row(
               children: [
                 Text(user!.rating.toString() ?? '0.0',
-                    style: AppStyles.caption(
+                    style: AppStyles.h10(
                         color: ColorConsts.kHeadingsAndLogosColor)),
                 const SizedBox(
                   width: 5,
                 ),
                 const Icon(
-                  Icons.star_border_outlined,
+                  Icons.star_outlined,
                   color: Color(0xffFF9500),
                   size: 20,
                 ),

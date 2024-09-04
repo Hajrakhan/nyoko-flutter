@@ -27,7 +27,7 @@ import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
 import 'package:nyoko/auth/screens/forget_password_screen.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/screens/photographer.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
 import 'package:nyoko/providers/profile_p.dart';
@@ -211,7 +211,7 @@ class _MyAppState extends State<MyApp> {
             ),
             GoRoute(
                 path: AppRoutes.homeScreenUser,
-                builder: (_, __) => HomeScreen()),
+                builder: (_, __) => HomeScreenApp()),
             GoRoute(
                 path: AppRoutes.loginScreen, builder: (_, __) => LoginScreen()),
             GoRoute(
@@ -226,9 +226,7 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) {
                   Get.delete<SignupInviteController>();
 
-                  return ResetPassScreen(
-                    code: "122211",
-                  );
+                  return SignupInvitationScreen();
                 }),
 
             GoRoute(

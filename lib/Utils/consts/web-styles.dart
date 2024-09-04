@@ -12,7 +12,7 @@ class WebStyles {
         fontWeight: FontWeight.w700,
         color: Color(0xffeeeeee),
       );
-  static TextStyle headingSemiBold(
+  static TextStyle h2SemiBold(
           {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
       TextStyle(
           color: color,
@@ -20,8 +20,7 @@ class WebStyles {
           fontWeight: FontWeight.w500,
           fontFamily: kFontFamily);
 
-  static TextStyle bodyLargeBold(
-          {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+  static TextStyle h3Bold({Color color = ColorConsts.kHeadingsAndLogosColor}) =>
       TextStyle(
         fontFamily: kFontFamily,
         fontSize: 26,
@@ -29,18 +28,30 @@ class WebStyles {
         fontWeight: FontWeight.w700,
       );
 
-  static TextStyle bodyLarge(
-          {Color color = ColorConsts.kBodyTextColor,
-          double lineHeight = 0.0}) =>
-      TextStyle(
+  static TextStyle h4({Color color = ColorConsts.kBodyTextColor}) => TextStyle(
         fontFamily: kFontFamily,
-        fontSize: 18,
-        height: lineHeight,
+        fontSize: 22,
         color: color,
         fontWeight: FontWeight.w400,
       );
 
-  static TextStyle body(
+  static TextStyle h4Bold({Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+      TextStyle(
+        fontFamily: kFontFamily1,
+        fontSize: 22,
+        color: color,
+        fontWeight: FontWeight.w700,
+      );
+
+  static TextStyle h5({Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+      TextStyle(
+        fontFamily: kFontFamily1,
+        fontSize: 20,
+        color: color,
+        fontWeight: FontWeight.w400,
+      );
+
+  static TextStyle h6(
           {Color color = ColorConsts.kTextColor, double letterSpacing = 0.0}) =>
       TextStyle(
           color: color,
@@ -48,28 +59,22 @@ class WebStyles {
           fontWeight: FontWeight.w400,
           fontFamily: kFontFamily,
           letterSpacing: letterSpacing);
-  static TextStyle bodyBold({Color color = ColorConsts.kTextColor}) =>
-      TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
-          color: color,
-          fontFamily: kFontFamily);
-  static TextStyle bodySemiBold({Color color = ColorConsts.kTextColor}) =>
-      TextStyle(
+
+  static TextStyle h6Bold({Color color = ColorConsts.kTextColor}) => TextStyle(
         color: color,
         fontSize: 16,
         fontWeight: FontWeight.w600,
         fontFamily: kFontFamily,
       );
 
-  static TextStyle mediumBody() => const TextStyle(
+  static TextStyle h7() => const TextStyle(
         fontSize: 15,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w400,
         color: ColorConsts.kBodyTextColor,
       );
 
-  static TextStyle mediumBoldBody() => const TextStyle(
+  static TextStyle h7bold() => const TextStyle(
         fontSize: 15,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w600,
@@ -85,17 +90,25 @@ class WebStyles {
           fontFamily: kFontFamily,
           letterSpacing: letterspacing);
 
-  static TextStyle smallBody(Color color, {double letterspacing = 0.0}) =>
-      TextStyle(
+  static TextStyle h8(Color color, {double letterspacing = 0.0}) => TextStyle(
         fontSize: 14,
         letterSpacing: letterspacing,
         color: color,
         fontWeight: FontWeight.w400,
         fontFamily: kFontFamily,
       );
+  static TextStyle h8Bold(Color color, {double letterspacing = 0.0}) =>
+      TextStyle(
+        fontSize: 14,
+        letterSpacing: letterspacing,
+        color: color,
+        fontWeight: FontWeight.w700,
+        fontFamily: kFontFamily,
+      );
 
-  static TextStyle smallBodySemiBoldUnderlined(Color? color, bool? underlined,
-          {double letterspacing = 0.0}) =>
+  static TextStyle h8SemiBoldUnderlined(Color? color, bool? underlined,
+          {double letterspacing = 0.0,
+          FontWeight fontWeight = FontWeight.w600}) =>
       TextStyle(
         fontSize: 14,
         decoration: TextDecoration.underline,
@@ -105,40 +118,39 @@ class WebStyles {
         color: color,
         overflow: TextOverflow.ellipsis,
       );
-  static TextStyle smallBodyBoldUnderlined(Color? color, bool? underlined,
-          {double letterspacing = 0.0}) =>
-      TextStyle(
-        fontSize: 14,
-        decoration: TextDecoration.underline,
-        decorationColor: ColorConsts.kHeadingsAndLogosColor,
-        fontWeight: FontWeight.w700,
-        fontFamily: kFontFamily,
+
+  static TextStyle h9(Color color, {double letterspacing = 0.0}) => TextStyle(
+        fontSize: 13,
+        letterSpacing: letterspacing,
         color: color,
-        overflow: TextOverflow.ellipsis,
+        fontWeight: FontWeight.w400,
+        fontFamily: kFontFamily,
       );
 
-  static TextStyle captionBold({Color color = ColorConsts.kBodyTextColor}) =>
+  static TextStyle h10Bold({Color color = ColorConsts.kBodyTextColor}) =>
       TextStyle(
         color: color,
         fontWeight: FontWeight.w700,
         fontSize: 12.0,
       );
 
-  static TextStyle captionSemiBold(
-          {Color color = ColorConsts.kBodyTextColor}) =>
+  static TextStyle h10SemiBold({Color color = ColorConsts.kBodyTextColor}) =>
       TextStyle(
         color: color,
         fontWeight: FontWeight.w600,
         fontSize: 12.0,
       );
 
-  static TextStyle caption({Color color = ColorConsts.kBodyTextColor}) =>
+  static TextStyle h10(
+          {Color color = ColorConsts.kBodyTextColor,
+          double? letterSpacing = 0.0}) =>
       TextStyle(
         color: color,
         fontFamily: kFontFamily,
+        letterSpacing: letterSpacing,
         fontSize: 12,
       );
-  static TextStyle captionLightBold({
+  static TextStyle h10LightBold({
     Color color = ColorConsts.kTextColor,
   }) =>
       TextStyle(

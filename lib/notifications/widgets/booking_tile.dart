@@ -163,7 +163,7 @@ class BookingTile extends StatelessWidget {
                                   child: Text(booking!.about!,
                                       maxLines: null,
                                       overflow: TextOverflow.visible,
-                                      style: AppStyles.caption()),
+                                      style: AppStyles.h10()),
                                 ),
                               ),
                             ],
@@ -329,8 +329,7 @@ class BookingTile extends StatelessWidget {
         ),
         child: Center(
           child: Text(text,
-              style: AppStyles.captionBold(
-                  color: ColorConsts.kHeadingsAndLogosColor)),
+              style: AppStyles.h10(color: ColorConsts.kHeadingsAndLogosColor)),
         ),
       ),
     );
@@ -347,7 +346,7 @@ class BookingTile extends StatelessWidget {
             padding: const EdgeInsets.only(left: 7, right: 10),
             child: Text(
                 '${booking!.startDate!.year}-${booking!.startDate!.month}-${booking!.startDate!.day}',
-                style: AppStyles.captionBold()),
+                style: AppStyles.h10()),
           ),
         ],
       );
@@ -362,7 +361,7 @@ class BookingTile extends StatelessWidget {
             padding: const EdgeInsets.only(left: 7),
             child: Text(
                 '${CommonFunctions.formatTime(booking!.startDate!.hour, booking!.startDate!.minute)} - ${CommonFunctions.formatTime(booking!.endDate!.hour, booking!.endDate!.minute)}',
-                style: AppStyles.captionBold()),
+                style: AppStyles.h10()),
           ),
         ],
       );
@@ -380,7 +379,7 @@ class BookingTile extends StatelessWidget {
                 return Padding(
                   padding: const EdgeInsets.only(left: 7),
                   child: Text('${snapshot.data} ${price!}',
-                      style: AppStyles.captionBold()),
+                      style: AppStyles.h10()),
                 );
               })
         ],

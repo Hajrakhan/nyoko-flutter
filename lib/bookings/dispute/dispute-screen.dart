@@ -206,7 +206,7 @@ class Dispute extends StatelessWidget {
                                             )),
                                         Text(
                                             "Your dispute is handled anonymously. If you're reporting an intellectual property infringement, your identity may be disclosed. For immediate danger, contact local emergency services—do not delay.",
-                                            style: AppStyles.caption(
+                                            style: AppStyles.h10(
                                                 color: ColorConsts
                                                     .kBodyTextColor)),
                                         const SizedBox(
@@ -495,8 +495,7 @@ class Dispute extends StatelessWidget {
                   fontFamily: kFontFamily),
             )),
         Text(t2!,
-            style:
-                AppStyles.captionSemiBold(color: ColorConsts.kBodyTextColor)),
+            style: AppStyles.h10SemiBold(color: ColorConsts.kBodyTextColor)),
       ],
     );
   }

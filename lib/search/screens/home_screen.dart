@@ -9,10 +9,10 @@ import 'package:nyoko/search/widgets/search_photographer.dart';
 import 'package:nyoko/search/widgets/user-lazy-loading.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
-import 'package:nyoko/search/widgets/user_card.dart';
+import 'package:nyoko/search/widgets/photographer_card_app.dart';
 
-class HomeScreen extends StatelessWidget {
-  HomeScreen({super.key});
+class HomeScreenApp extends StatelessWidget {
+  HomeScreenApp({super.key});
   HomeController controller = Get.find();
 
   @override
@@ -38,16 +38,19 @@ class HomeScreen extends StatelessWidget {
                             PagedChildBuilderDelegate<SearchedUserModel>(
                                 noItemsFoundIndicatorBuilder: (context) {
                           controller.pagingController1.value.refresh();
-                          return userCardLazyLoading();
+                          return UserCardLazyLoading.app();
                         }, firstPageProgressIndicatorBuilder: (context) {
-                          return userCardLazyLoading();
+                          return UserCardLazyLoading.app();
                         }, firstPageErrorIndicatorBuilder: (context) {
-                          return userCardLazyLoading();
+                          return UserCardLazyLoading.app();
                         }, itemBuilder: (context, searched, index) {
                           return GestureDetector(
                               onTap: () => controller.openPhotographerProfile(
-                                  context, searched.photographer!.id, searched),
-                              child: UserCard(
+                                  context,
+                                  searched.photographer!.id,
+                                  searched,
+                                  false),
+                              child: PhotographerCardApp(
                                 onBookmark: () async {
                                   bool? isBookmarked =
                                       await controller.bookmarkUser(controller
