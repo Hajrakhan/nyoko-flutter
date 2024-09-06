@@ -8,58 +8,87 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class BookingCradsList extends StatelessWidget {
   final List<BookingModel> bookings;
   final bool isPhotographer;
-
+  final int headingIndex;
   const BookingCradsList({
     super.key,
     required this.bookings,
     required this.isPhotographer,
+    required this.headingIndex,
   });
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      itemCount: bookings.length + 1,
-      padding: EdgeInsets.zero,
-      itemBuilder: (context, index) {
-        if (index == 0) {
-          if (bookings.isEmpty) {
-            return NoPhotoshoot(index: 1);
-          }
+    return Builder(builder: (context) {
+      if (bookings.isEmpty) {
+        return NoPhotoshoot(index: 3);
+      }
+      String typeText;
+      switch (headingIndex) {
+        case 1:
+          typeText = AppString.photoshootHeading1;
+          break;
+        case 2:
+          typeText = AppString.photoshootHeading2;
+          break;
+        case 3:
+          typeText = AppString.photoshootHeading3;
+          break;
+        default:
+          typeText = AppString.photoshootHeading1;
+          break;
+      }
 
-          return heading(bookings.length,
-              ' ${AppString.photoshootHeading1}${bookings.length > 1 ? 's' : ''}');
-        }
-        if (bookings.isNotEmpty) {
-          return RequestCard(
-            booking: bookings[index - 1],
-            key: ValueKey(bookings[index - 1].id),
-            name: isPhotographer
-                ? '${bookings[index - 1].user?.firstName}  ${bookings[index - 1].user?.lastName}'
-                : '${bookings[index - 1].photographer?.firstName}  ${bookings[index - 1].photographer?.lastName}',
-            location: '${bookings[index - 1].bookingLocation}',
-            avatar: isPhotographer
-                ? '${bookings[index - 1].user?.profilePhoto}'
-                : '${bookings[index - 1].photographer?.profilePhoto}',
-            time: CommonFunctions.formatTime(
-                bookings[index - 1].startDate!.hour,
-                bookings[index - 1].startDate!.minute),
-            date:
-                DateFormat('dd-MM-yyyy').format(bookings[index - 1].startDate!),
-            message: bookings[index - 1].about!,
-            isPhotographer: isPhotographer,
-            price: '${bookings[index - 1].price}',
-            totalPrices: '${bookings[index - 1].priceindigit}',
-            status: bookings[index - 1].bookingStatus?.name,
-            bookingItem: bookings[index - 1].bookingItemId,
-          );
-        }
-        return null;
-      },
-    );
+      return SingleChildScrollView(
+        child: Column(
+          children: [
+            heading(bookings.length, ' $typeText'),
+            Column(
+                children: bookings
+                    .asMap()
+                    .map(
+                      (index, element) {
+                        return MapEntry(
+                          index,
+                          RequestCard(
+                            booking: bookings[index],
+                            key: ValueKey(bookings[index].id),
+                            name: bookings[index].user != null
+                                ? '${bookings[index].user!.firstName}  ${bookings[index].user!.lastName}'
+                                : "",
+                            location: bookings[index].bookingLocation == ''
+                                ? 'No location'
+                                : '${bookings[index].bookingLocation}',
+                            totalPrices: '${bookings[index].priceindigit}',
+                            avatar: bookings[index].user == null
+                                ? "https://via.placeholder.com/150"
+                                : bookings[index].user!.profilePhoto ??
+                                    'https://via.placeholder.com/150',
+                            time: CommonFunctions.formatTime(
+                                bookings[index].startDate!.hour,
+                                bookings[index].startDate!.minute),
+                            date: DateFormat('dd-MM-yyyy')
+                                .format(bookings[index].startDate!),
+                            message: bookings[index].about!,
+                            price: bookings[index].price ?? "",
+                            isPhotographer:
+                                ProfileController().isVerifiedPhotographer,
+                            status: bookings[index].bookingStatus?.name,
+                            bookingItem: bookings[index].bookingItemId,
+                          ),
+                        );
+                      },
+                    )
+                    .values
+                    .toList()),
+          ],
+        ),
+      );
+    });
   }
 }
 
