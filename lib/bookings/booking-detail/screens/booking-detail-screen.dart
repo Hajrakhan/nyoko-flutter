@@ -55,7 +55,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
             child: Obx(() => bookingDetailController.isLoading.value == true
                 ? const SizedBox()
                 : bookingDetailController.selectedBooking == null
-                    ? Container(
+                    ? SizedBox(
                         height: MediaQuery.of(context).size.height * 0.7,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -486,9 +486,9 @@ class ViewBookingDetailScreen extends StatelessWidget {
       elevation: 0,
       actions: [
         if (bookingDetailController
-                .selectedBooking!.value.bookingStatus!.name !=
+                .selectedBooking?.value.bookingStatus!.name !=
             "Discarded")
-          if (bookingDetailController.selectedBooking!.value.revisedForm !=
+          if (bookingDetailController.selectedBooking?.value.revisedForm !=
               null)
             Padding(
               padding: const EdgeInsets.only(right: 20, top: 10, bottom: 10),
