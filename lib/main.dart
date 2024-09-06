@@ -421,7 +421,6 @@ class _MyAppState extends State<MyApp> {
                         Get.put(BookingDetailController());
                     photoshootController.selectedBooking == null;
                     photoshootController.getBookingByIdBe(bookingId);
-                    print(__.extra);
                     return ViewBookingDetailScreen(
                       bookingId: bookingId,
                       onPressed: __.extra == null
