@@ -11,7 +11,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
-import 'package:nyoko/models/deliverable%20.dart';
+import 'package:nyoko/models/deliverable.dart';
 import 'package:nyoko/models/dropboxFile.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:path_provider/path_provider.dart';

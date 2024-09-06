@@ -125,7 +125,7 @@ class SignupInvitationScreen extends GetView<SignupInviteController> {
                                       controller.focusNode6.value);
                                   break;
                                 case 5:
-                                  controller.focusNode6.value.unfocus();
+                                  FocusScope.of(context).unfocus();
                                   break;
                               }
                             }

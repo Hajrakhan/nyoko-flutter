@@ -11,7 +11,6 @@ dependencies:
   flutter:
     sdk: flutter
 
-
   cupertino_icons: ^1.0.2
   flutter_svg: ^2.0.7
   file_picker: ^7.0.2
@@ -37,7 +36,7 @@ dependencies:
     git:
       url: https://github.com/absar/flutter_workmanager.git
       ref: ios-bg-tasks-enh-final
-  flutter_local_notifications: ^15.1.1
+  flutter_local_notifications: ^17.2.2
   webview_flutter: ^4.7.0
   web_socket_channel: ^2.2.0
   dotted_border: ^2.0.0+3
@@ -46,7 +45,6 @@ dependencies:
   url_launcher: ^6.1.7
   flutter_spinkit: ^5.1.0
   badges: ^3.0.2
-  dio: ^4.0.6
   path_provider: ^2.1.1
   path: ^1.9.0
   flutter_easyloading: ^3.0.5
@@ -62,23 +60,22 @@ dependencies:
   go_router: ^13.0.1
   onboarding: ^3.1.0
   animated_text_kit: ^4.2.2
-  sentry_flutter: ^7.12.0
   infinite_scroll_pagination: ^4.0.0
   table_calendar: ^3.0.9
   geocoding: ^2.1.1
   google_maps_flutter: ^2.2.3
   google_places_flutter: ^2.0.6
   flutter_google_places_sdk: ^0.3.6
-  get:  ^4.6.6
+  get: ^4.6.6
   mockito: ^5.4.4
-  firebase_core: ^3.2.0 
-  firebase_analytics: ^11.2.0
+  firebase_core: ^3.4.0
+  firebase_analytics: ^11.3.0
   open_file_manager: ^1.0.2
   flutter_localizations: # Add this line
     sdk: flutter
-  firebase_messaging: ^15.0.3
+  firebase_messaging: ^15.1.0
   firebase_in_app_messaging: ^0.8.0+3
-
+  sentry_flutter: ^8.8.0
 
 dev_dependencies:
   flutter_test:

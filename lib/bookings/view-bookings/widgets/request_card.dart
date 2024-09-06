@@ -10,12 +10,12 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 import 'package:shimmer/shimmer.dart';
 
+// ignore: must_be_immutable
 class RequestCard extends StatelessWidget {
   final String name;
   final String location;
@@ -217,7 +217,7 @@ class RequestCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                        location == "null" || location == null
+                        location == "null"
                             ? 'No Location'
                             : location.split(' ').map((e) {
                                 if (wordIndex == 2) {
