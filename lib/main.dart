@@ -20,15 +20,17 @@ import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controll
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/bookings/view-bookings/screens/bookings-screen-web.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
-import 'package:nyoko/search/controller/home_controller.dart';
+import 'package:nyoko/homescreen/controller/home_controller.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_web.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
 import 'package:nyoko/auth/screens/forget_password_screen.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/screens/photographer.dart';
-import 'package:nyoko/search/screens/home_screen.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
+import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
@@ -180,6 +182,23 @@ class _MyAppState extends State<MyApp> {
             child: SplashScreen(),
           ),
           routes: [
+            //WEB ROUTES
+            GoRoute(
+                path: AppRoutes.photographerProfileWeb,
+                builder: (_, __) {
+                  int id = int.parse(__.pathParameters['id']!);
+                  bool fromChat = __.pathParameters['fromChat']! == 'true';
+
+                  return PhotographerProfileWeb(
+                    id: id,
+                    fromChat: fromChat,
+                  );
+                }),
+            GoRoute(
+              path: AppRoutes.bookingsWeb,
+              builder: (context, __) => PhotoshootScreenWeb(),
+            ),
+            //////////////
             GoRoute(
               path: AppRoutes.bottomBarNew,
               builder: (_, __) => BottomBarNew(

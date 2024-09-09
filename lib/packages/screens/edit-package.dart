@@ -391,8 +391,8 @@ class EditPkgWidget extends StatelessWidget {
                                     child: Text(
                                       packagesController.profileController
                                           .selectedCurrency.value,
-                                      style:
-                                          AppStyles.mediumBoldBody().copyWith(
+                                      style: AppStyles.mediumSemiBoldBody()
+                                          .copyWith(
                                         color:
                                             ColorConsts.kHeadingsAndLogosColor,
                                         fontSize: 14,

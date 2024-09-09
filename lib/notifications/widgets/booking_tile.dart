@@ -9,7 +9,7 @@ import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controll
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/revise-booking.dart';
+import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';

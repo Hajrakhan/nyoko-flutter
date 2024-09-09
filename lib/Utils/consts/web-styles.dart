@@ -35,20 +35,44 @@ class WebStyles {
         fontWeight: FontWeight.w400,
       );
 
-  static TextStyle h4Bold({Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+  static TextStyle h4BoldLato(
+          {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+      TextStyle(
+        fontFamily: kFontFamily,
+        fontSize: 22,
+        color: color,
+        fontWeight: FontWeight.w700,
+      );
+
+  static TextStyle h4BoldInter(
+          {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
       TextStyle(
         fontFamily: kFontFamily1,
         fontSize: 22,
         color: color,
         fontWeight: FontWeight.w700,
       );
-
-  static TextStyle h5({Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+  static TextStyle h20Bold(
+          {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
       TextStyle(
-        fontFamily: kFontFamily1,
+        fontFamily: kFontFamily,
         fontSize: 20,
         color: color,
+        fontWeight: FontWeight.w700,
+      );
+
+  static TextStyle h5({Color color = ColorConsts.kBodyTextColor}) => TextStyle(
+        fontFamily: kFontFamily,
+        fontSize: 18,
+        color: color,
         fontWeight: FontWeight.w400,
+      );
+  static TextStyle h5Bold({Color color = ColorConsts.kBodyTextColor}) =>
+      TextStyle(
+        fontFamily: kFontFamily,
+        fontSize: 18,
+        color: color,
+        fontWeight: FontWeight.w600,
       );
 
   static TextStyle h6(
@@ -60,6 +84,13 @@ class WebStyles {
           fontFamily: kFontFamily,
           letterSpacing: letterSpacing);
 
+  static TextStyle h6SemiBold({Color color = ColorConsts.kTextColor}) =>
+      TextStyle(
+        color: color,
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        fontFamily: kFontFamily,
+      );
   static TextStyle h6Bold({Color color = ColorConsts.kTextColor}) => TextStyle(
         color: color,
         fontSize: 16,
@@ -81,8 +112,7 @@ class WebStyles {
         color: ColorConsts.kHeadingsAndLogosColor,
       );
 
-  static TextStyle smallBodySemiBold(Color color,
-          {double letterspacing = 0.0}) =>
+  static TextStyle h8SemiBold(Color color, {double letterspacing = 0.0}) =>
       TextStyle(
           fontSize: 14,
           color: color,

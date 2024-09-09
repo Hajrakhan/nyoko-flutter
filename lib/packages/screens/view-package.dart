@@ -204,7 +204,7 @@ class ViewPackage extends StatelessWidget {
                                     height: 30,
                                   ),
                                   Text('Portfolio Images',
-                                      style: AppStyles.mediumBoldBody()),
+                                      style: AppStyles.mediumSemiBoldBody()),
                                   const SizedBox(
                                       height:
                                           AlignmentConstants.spaceBetweenCards +
@@ -263,7 +263,7 @@ class ViewPackage extends StatelessWidget {
                           ),
                           //heading for package details
                           Text('Package Details',
-                              style: AppStyles.mediumBoldBody()),
+                              style: AppStyles.mediumSemiBoldBody()),
 
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
@@ -276,7 +276,7 @@ class ViewPackage extends StatelessWidget {
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
-                          Text('Price', style: AppStyles.mediumBoldBody()),
+                          Text('Price', style: AppStyles.mediumSemiBoldBody()),
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
@@ -297,7 +297,8 @@ class ViewPackage extends StatelessWidget {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text('Location',
-                                          style: AppStyles.mediumBoldBody()),
+                                          style:
+                                              AppStyles.mediumSemiBoldBody()),
                                       //add location button
                                       InkWell(
                                         onTap: () {

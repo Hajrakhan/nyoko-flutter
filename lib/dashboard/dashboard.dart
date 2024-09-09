@@ -199,7 +199,7 @@ class DashboardScreen extends StatelessWidget {
                               fit: BoxFit.fitWidth,
                               child: Text(
                                 'Profile',
-                                style: AppStyles.mediumBoldBody(),
+                                style: AppStyles.mediumSemiBoldBody(),
                               )),
                           const SizedBox(
                             height: 20,
@@ -274,7 +274,7 @@ class DashboardScreen extends StatelessWidget {
                           ),
                           Text(
                             'Rank',
-                            style: AppStyles.mediumBoldBody(),
+                            style: AppStyles.mediumSemiBoldBody(),
                           ),
                           const SizedBox(
                             height: 20,
@@ -339,7 +339,7 @@ class DashboardScreen extends StatelessWidget {
                             ),
                             Text(
                               'Packages',
-                              style: AppStyles.mediumBoldBody(),
+                              style: AppStyles.mediumSemiBoldBody(),
                             ),
                             const SizedBox(
                               height: 20,
@@ -442,8 +442,8 @@ class DashboardScreen extends StatelessWidget {
                         const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
                     childrenPadding:
                         const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
-                    title:
-                        Text('Statistics', style: AppStyles.mediumBoldBody()),
+                    title: Text('Statistics',
+                        style: AppStyles.mediumSemiBoldBody()),
                     maintainState: true,
                     expandedCrossAxisAlignment: CrossAxisAlignment.end,
                     children: [

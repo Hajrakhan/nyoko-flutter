@@ -1,0 +1,79 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/bookings/create-booking/widgets/header.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
+
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+class CreateBookingScreen extends StatelessWidget {
+  CreateBookingScreen({
+    super.key,
+    required this.profile,
+  });
+  final PhotographerFullProfile profile;
+  PhotoshootController photoshootController = Get.find();
+  CreateBookingController createBookingController = Get.find();
+
+  @override
+  Widget build(BuildContext context) {
+    createBookingController.getCurrency();
+    return Scaffold(
+      appBar: AppBar(),
+      body: SingleChildScrollView(
+        child: GestureDetector(
+          onTap: (() => FocusScope.of(context).unfocus()),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CreateReusedWidget.header(
+                  profilePhoto: profile.profilePhoto,
+                  name: '${profile.firstName ?? ''} ${profile.lastName ?? ''}'),
+              CreateReusedWidget.divider(),
+              CreateReusedWidget.ratingAndPrice(
+                  price: profile.bookingItems!.first.price!,
+                  totalRating: profile.totalRating!,
+                  totalReview: profile.totalReviews!),
+              CreateReusedWidget.errorSuccess(),
+              CreateReusedWidget.dateTimePackageForm(context, profile, false),
+              CreateReusedWidget.locationWidget(
+                context,
+                () => onLocationTap(
+                  context,
+                ),
+              ),
+              CreateReusedWidget.bookingDescriptionWidget(context),
+              CreateReusedWidget.paymentMethod(),
+              CreateReusedWidget.requestABookingButton(context, true),
+              CreateReusedWidget.divider(),
+              CreateReusedWidget.PriceWidget(),
+              const SizedBox(height: 40),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  onLocationTap(context) => Navigator.push(
+      context,
+      MaterialPageRoute(
+          builder: (context) => MapScreen(
+                myLocation: createBookingController.myLocation.value,
+                isMapDragged:
+                    createBookingController.location.value == "" ? true : false,
+                location: createBookingController.location.value,
+                onLocationSelected: (value, _myLocation) {
+                  String lat = _myLocation.latitude.toString();
+                  String lng = _myLocation.longitude.toString();
+                  createBookingController.location.value = value;
+                  createBookingController.myLocation.value = LatLng(
+                      double.parse(lat.length > 9 ? lat.substring(0, 9) : lat),
+                      double.parse(lng.length > 9 ? lng.substring(0, 9) : lng));
+                },
+              )));
+}

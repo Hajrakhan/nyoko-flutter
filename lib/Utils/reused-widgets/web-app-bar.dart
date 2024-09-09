@@ -1,10 +1,14 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 
 class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   const MyAppBar({super.key});
@@ -28,7 +32,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
               title: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Text(AppString.appName, style: WebStyles.h4Bold()),
+                  Text(AppString.appName, style: WebStyles.h4BoldInter()),
                   const SizedBox(
                     width: 20,
                   ),
@@ -49,7 +53,11 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ],
               ),
               actions: [
-                actionButton('Bookings', () {}),
+                actionButton('Bookings', () {
+                  PhotoshootController photoshootController = Get.find();
+                  photoshootController.getBookingsBe();
+                  GoRouter.of(context).push('/${AppRoutes.bookingsWeb}');
+                }),
                 actionButton('Notifications', () {}),
                 actionButton('Inbox', () {}),
                 actionButton('Profile', () {}),
@@ -72,7 +80,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
           padding: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           alignment: Alignment.centerLeft),
-      onPressed: () => onPressed,
+      onPressed: () => onPressed(),
       child: Text(text, style: WebStyles.h6()),
     );
   }

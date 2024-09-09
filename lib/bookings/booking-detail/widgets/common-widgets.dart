@@ -7,19 +7,41 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/screens/photographer.dart';
+import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:shimmer/shimmer.dart';
 
-class CommonWidgets {
+class BookingDetailWidgets {
+  static BookingDetailController bookingDetailController = Get.find();
+
+  static Widget errorCard() {
+    return bookingDetailController.error.value != ""
+        ? Container(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: InfoWidget(
+              content: bookingDetailController.error.value,
+              type: bookingDetailController.isError.value == true
+                  ? AppString.error
+                  : AppString.success,
+            ),
+          )
+        : const SizedBox.shrink();
+  }
+
   static Widget topCard(
-      {String? profilePicture, String? name, String? name2, context, id}) {
+      {String? profilePicture,
+      String? name,
+      String? name2,
+      context,
+      id,
+      bool? isWeb}) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
       decoration: BoxDecoration(
@@ -319,7 +341,7 @@ class CommonWidgets {
       children: [
         Padding(
             padding: const EdgeInsets.only(bottom: 27),
-            child: CommonWidgets.smallHeading('DESCRIPTION')),
+            child: BookingDetailWidgets.smallHeading('DESCRIPTION')),
         //description text
         Text(
           bookingDetailController.selectedBooking!.value!.about!,
@@ -342,7 +364,7 @@ class CommonWidgets {
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: 27),
-          child: CommonWidgets.smallHeading('PAYMENT METHOD'),
+          child: BookingDetailWidgets.smallHeading('PAYMENT METHOD'),
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.start,

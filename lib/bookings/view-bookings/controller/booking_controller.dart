@@ -30,6 +30,7 @@ class PhotoshootController extends GetxController {
   RxList<BookingModel> cancelledBookings = <BookingModel>[].obs;
 
   Rx<bool> isLoading = false.obs;
+  RxInt selectedIndex = 0.obs;
 
   @override
   void onInit() {

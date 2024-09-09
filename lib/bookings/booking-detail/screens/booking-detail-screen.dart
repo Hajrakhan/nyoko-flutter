@@ -10,15 +10,15 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
-import 'package:nyoko/bookings/booking-detail/screens/external-linkk-screen.dart';
-import 'package:nyoko/bookings/booking-detail/screens/shoot-detail-photographer.dart';
+import 'package:nyoko/bookings/photovault/screens/external-linkk-screen.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/upload-photos.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/revise-booking.dart';
+import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
-import 'package:nyoko/bookings/reviews/add-review-screen.dart';
-import 'package:nyoko/bookings/reviews/reviews-controller.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/reviews/screens/add-review-screen.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/photovault/viewPhotos.dart';
@@ -79,38 +79,16 @@ class ViewBookingDetailScreen extends StatelessWidget {
                           ],
                         ),
                       )
-
-                    //  Column(
-                    //     mainAxisAlignment: MainAxisAlignment.center,
-                    //     children: [
-                    //         nothingFound(
-                    //             "This user’s account may have been deleted or disabled. Please contact support for further queries."),
-                    //       ])
-
                     : Column(
                         children: [
                           Column(
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              bookingDetailController.error.value != ""
-                                  ? Container(
-                                      padding:
-                                          const EdgeInsets.only(bottom: 10),
-                                      child: InfoWidget(
-                                        content:
-                                            bookingDetailController.error.value,
-                                        type: bookingDetailController
-                                                    .isError.value ==
-                                                true
-                                            ? AppString.error
-                                            : AppString.success,
-                                      ),
-                                    )
-                                  : const SizedBox.shrink(),
-                              //                   // booking details card
+                              BookingDetailWidgets.errorCard(),
                               photoshootController.isPhotographer == false
-                                  ? CommonWidgets.topCard(
+                                  ? BookingDetailWidgets.topCard(
+                                      isWeb: false,
                                       context: context,
                                       id: bookingDetailController
                                           .selectedBooking!
@@ -129,7 +107,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                           ?.name,
                                       name2:
                                           '${bookingDetailController.selectedBooking!.value.photographer!.firstName!} ${bookingDetailController.selectedBooking!.value.photographer!.lastName!}')
-                                  : CommonWidgets.topCard(
+                                  : BookingDetailWidgets.topCard(
+                                      isWeb: false,
                                       context: context,
                                       id: bookingDetailController
                                           .selectedBooking!
@@ -148,18 +127,19 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                           ?.name,
                                       name2: "${bookingDetailController.selectedBooking!.value.user!.firstName!} ${bookingDetailController.selectedBooking!.value.user!.lastName!}"),
 
-                              CommonWidgets.dateTimeDurationCard(context),
+                              BookingDetailWidgets.dateTimeDurationCard(
+                                  context),
                               //devider line
-                              CommonWidgets.dividerLine(),
-                              CommonWidgets.locationWidget(context),
-                              CommonWidgets.dividerLine(),
+                              BookingDetailWidgets.dividerLine(),
+                              BookingDetailWidgets.locationWidget(context),
+                              BookingDetailWidgets.dividerLine(),
 
-                              CommonWidgets.description(),
+                              BookingDetailWidgets.description(),
 
-                              CommonWidgets.dividerLine(),
-                              CommonWidgets.paymentMethod(),
-                              CommonWidgets.dividerLine(),
-                              CommonWidgets.statusCard(),
+                              BookingDetailWidgets.dividerLine(),
+                              BookingDetailWidgets.paymentMethod(),
+                              BookingDetailWidgets.dividerLine(),
+                              BookingDetailWidgets.statusCard(),
                             ],
                           ),
                           Column(
@@ -200,7 +180,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
         children: [
           Padding(
               padding: const EdgeInsets.only(top: 27, bottom: 27),
-              child: CommonWidgets.smallHeading('ACTIONS')),
+              child: BookingDetailWidgets.smallHeading('ACTIONS')),
           if (bookingDetailController.bookingStatus == 'Pending')
             withdrawOrRevise(context),
           if (bookingDetailController.bookingStatus == 'Delivered')
@@ -221,7 +201,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
         children: [
           SizedBox(
               width: MediaQuery.of(context).size.width,
-              child: CommonWidgets.actionButton(
+              child: BookingDetailWidgets.actionButton(
                   title: 'Withdraw Booking Request',
                   icon: SvgPicture.asset(
                     'assets/icons/withdraw.svg',
@@ -239,7 +219,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
           ),
           SizedBox(
               width: MediaQuery.of(context).size.width,
-              child: CommonWidgets.actionButton(
+              child: BookingDetailWidgets.actionButton(
                   title: 'Revise Booking Request',
                   icon: const Icon(
                     Icons.edit,
@@ -533,7 +513,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
         children: [
           Padding(
               padding: const EdgeInsets.only(top: 20),
-              child: CommonWidgets.smallHeading('ACTIONS')),
+              child: BookingDetailWidgets.smallHeading('ACTIONS')),
           if (bookingDetailController.bookingStatus == 'Pending')
             acceptCancelRevise(context),
           if (bookingDetailController.bookingStatus == 'Confirmed')
@@ -578,7 +558,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: CommonWidgets.actionButton(
+                child: BookingDetailWidgets.actionButton(
                     title: 'Accept',
                     icon: const Icon(Icons.check_circle_outline,
                         color: ColorConsts.kAcceptButtonColor),
@@ -602,7 +582,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: CommonWidgets.actionButton(
+                child: BookingDetailWidgets.actionButton(
                     title: 'Cancel',
                     icon: const Icon(Icons.cancel_outlined,
                         color: ColorConsts.kCancelButtonColor),
@@ -641,7 +621,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
 
     return SizedBox(
       width: MediaQuery.of(context).size.width,
-      child: CommonWidgets.actionButton(
+      child: BookingDetailWidgets.actionButton(
           title: 'Deliver Photos',
           icon: SvgPicture.asset(
             'assets/icons/deliver.svg',

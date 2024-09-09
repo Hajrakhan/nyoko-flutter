@@ -26,7 +26,7 @@ import 'package:nyoko/notifications/widgets/booking_tile.dart';
 import 'package:nyoko/notifications/widgets/image_tile.dart';
 import 'package:nyoko/notifications/widgets/map_tile.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/screens/photographer.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';

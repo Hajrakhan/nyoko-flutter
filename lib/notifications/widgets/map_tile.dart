@@ -5,7 +5,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart' as gms;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
+import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';

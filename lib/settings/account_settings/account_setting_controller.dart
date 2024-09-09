@@ -10,7 +10,7 @@ import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/settings/account_settings/blocked_model.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/search/controller/home_controller.dart';
+import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/providers/profile_p.dart';

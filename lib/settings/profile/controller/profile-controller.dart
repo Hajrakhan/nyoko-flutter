@@ -14,7 +14,7 @@ import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/search/controller/home_controller.dart';
+import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';

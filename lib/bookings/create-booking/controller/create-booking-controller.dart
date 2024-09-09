@@ -13,7 +13,7 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/photographer_controller.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
@@ -34,6 +34,9 @@ class CreateBookingController extends GetxController {
   RxString currency = "".obs;
   Rx<TextEditingController> descriptionController = TextEditingController().obs;
   PhotographerController profileController = Get.put(PhotographerController());
+  final TextEditingController searchController = TextEditingController();
+  GoogleMapController? mapController;
+
   onRefresh() async {}
   @override
   void onInit() {

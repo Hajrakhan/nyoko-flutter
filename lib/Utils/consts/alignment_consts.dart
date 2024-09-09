@@ -17,6 +17,6 @@ class AlignmentConstants {
 
   // website padding
   static double getHorizontalPaddingWeb(BuildContext context) {
-    return MediaQuery.of(context).size.width * 0.07;
+    return MediaQuery.of(context).size.width * 0.08;
   }
 }

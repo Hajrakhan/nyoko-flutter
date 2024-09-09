@@ -4,7 +4,7 @@ import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/user.dart';
-import 'package:nyoko/search/models/searchedUser.dart';
+import 'package:nyoko/homescreen/models/searchedUser.dart';
 
 void main() {
   setUpAll(() async {

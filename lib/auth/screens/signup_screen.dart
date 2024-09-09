@@ -76,7 +76,7 @@ class SignupScreen extends StatelessWidget {
                           children: [
                             Text(
                               "Sign up to Nyoko",
-                              style: WebStyles.h6Bold(),
+                              style: WebStyles.h6SemiBold(),
                             ),
                             Row(
                               children: [

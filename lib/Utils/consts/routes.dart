@@ -65,4 +65,8 @@ class AppRoutes {
   static String privacyPolicyScreen = 'privacy-policy';
 
   static const leaderBoardScreen = 'leaderboard';
+
+  //web routes
+  static const photographerProfileWeb = 'photographerProfileWeb/:id/:fromChat';
+  static const bookingsWeb = 'bookingsWeb';
 }

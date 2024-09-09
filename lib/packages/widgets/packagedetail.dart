@@ -6,7 +6,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/create-booking-screen.dart';
+import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
@@ -138,7 +138,7 @@ class PackageDetails extends StatelessWidget {
                                     height: 30,
                                   ),
                                   Text('Portfolio Images',
-                                      style: AppStyles.mediumBoldBody()),
+                                      style: AppStyles.mediumSemiBoldBody()),
                                   const SizedBox(
                                       height:
                                           AlignmentConstants.spaceBetweenCards +
@@ -195,7 +195,7 @@ class PackageDetails extends StatelessWidget {
                             height: 30,
                           ),
                           Text('Package Details',
-                              style: AppStyles.mediumBoldBody()),
+                              style: AppStyles.mediumSemiBoldBody()),
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
@@ -207,7 +207,8 @@ class PackageDetails extends StatelessWidget {
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
-                          Text('Category', style: AppStyles.mediumBoldBody()),
+                          Text('Category',
+                              style: AppStyles.mediumSemiBoldBody()),
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
@@ -219,7 +220,7 @@ class PackageDetails extends StatelessWidget {
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
-                          Text('Price', style: AppStyles.mediumBoldBody()),
+                          Text('Price', style: AppStyles.mediumSemiBoldBody()),
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
@@ -231,7 +232,8 @@ class PackageDetails extends StatelessWidget {
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
-                          Text('Duration', style: AppStyles.mediumBoldBody()),
+                          Text('Duration',
+                              style: AppStyles.mediumSemiBoldBody()),
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),

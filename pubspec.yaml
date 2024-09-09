@@ -97,9 +97,9 @@ flutter:
       fonts:
         - asset: assets/fonts/Inter/Inter-Bold.otf
           weight: 700
-        - asset: assets/fonts/Inter/Inter-ExtraLightItalic-BETA.otf
+        - asset: assets/fonts/Inter/Inter-Regular.otf
           weight: 400
-          style: italic
+       
     - family: Lato
       fonts:
         - asset: assets/fonts/lato/Lato-Bold.ttf

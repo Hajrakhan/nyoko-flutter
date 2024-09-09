@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
-import 'package:nyoko/search/screens/web_home_screeb.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/bookings/view-bookings/screens/bookings-screen-web.dart';
+import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
@@ -51,8 +53,16 @@ class _SplashScreenState extends State<SplashScreen> {
                   if (ProfileController().isVerifiedPhotographer) {
                     // return BottomBarNew();
                     return HomeScreenWeb();
+                    // PhotoshootController photoshootController = Get.find();
+                    // photoshootController.getBookingsBe();
+
+                    return PhotoshootScreenWeb();
                   } else {
                     return HomeScreenWeb();
+                    // PhotoshootController photoshootController = Get.find();
+                    // photoshootController.getBookingsBe();
+
+                    return PhotoshootScreenWeb();
                   }
                 } else {
                   if (ProfileController().isVerifiedPhotographer) {

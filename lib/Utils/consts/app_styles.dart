@@ -68,7 +68,7 @@ class AppStyles {
         color: ColorConsts.kBodyTextColor,
       );
 
-  static TextStyle mediumBoldBody() => const TextStyle(
+  static TextStyle mediumSemiBoldBody() => const TextStyle(
         fontSize: 15,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w600,

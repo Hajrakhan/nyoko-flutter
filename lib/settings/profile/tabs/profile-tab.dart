@@ -10,7 +10,8 @@ import 'package:nyoko/models/portfolio.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
-import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewSection-app.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShow extends StatelessWidget {
@@ -90,7 +91,7 @@ class ProfileShow extends StatelessWidget {
                 children: [
                   //if you are a photographer
                   ProfileController().isVerifiedPhotographer
-                      ? ProfileWidgets.profileHeading('Packages')
+                      ? ProfileHeading.app('Packages')
                       : const SizedBox(),
 
                   profileController
@@ -266,35 +267,13 @@ class ProfileShow extends StatelessWidget {
               const SizedBox(
                 height: 10,
               ),
-              ratingWidget(rating: rating, totalReviews: totalReviews)
+              RatingWidgets.app(rating: rating, totalReviews: totalReviews)
             ],
           ),
         ),
       ],
     );
   }
-}
-
-Widget ratingWidget({int? totalReviews, String? rating}) {
-  return Row(
-    children: [
-      const Icon(
-        Icons.star_rounded,
-        size: 16,
-        color: ColorConsts.kPendingButtonColor,
-      ),
-      const SizedBox(width: 5),
-      Text(
-        '$rating ($totalReviews)',
-        style: const TextStyle(
-          fontSize: 12,
-          fontFamily: kFontFamily,
-          color: ColorConsts.kHeadingsAndLogosColor,
-          fontWeight: FontWeight.w400,
-        ),
-      ),
-    ],
-  );
 }
 
 class PortfolioScroll extends StatefulWidget {

@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
 
 class TimeRangePickCustom extends StatefulWidget {
   final DateTime selectedDate;
   final List<DateTime> busyHours;
+  final bool isWeb;
   final void Function(DateTime, DateTime) onDateRangeSelected;
 
   const TimeRangePickCustom({
     Key? key,
+    required this.isWeb,
     required this.selectedDate,
     required this.busyHours,
     required this.onDateRangeSelected,
@@ -87,35 +93,42 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
 
   @override
   Widget build(BuildContext context) {
+    double width = widget.isWeb
+        ? MediaQuery.of(context).size.width * 0.33
+        : MediaQuery.of(context).size.width * 0.9;
     return Dialog(
-      backgroundColor: ColorConsts.kCardsColor,
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      // backgroundColor: ColorConsts.kCardsColor,
       insetPadding: const EdgeInsets.all(16),
       shadowColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: SizedBox(
-        width: MediaQuery.of(context).size.width,
+      shape: widget.isWeb
+          ? null
+          : RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+      child: Container(
+        color: ColorConsts.kCardsColor,
+        padding: widget.isWeb
+            ? const EdgeInsets.all(30)
+            : const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        width: width,
         child: ListView.builder(
           shrinkWrap: true,
           itemCount: 1,
           itemBuilder: (context, index) {
             return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Padding(
-                  padding: EdgeInsets.all(16.0),
-                  child: Text(
-                    'Select Time',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                Text('Select Time',
+                    style:
+                        WebStyles.h20Bold(color: ColorConsts.kBodyTextColor)),
+                const SizedBox(
+                  height: 25,
                 ),
                 Container(
                   constraints: BoxConstraints(
-                    maxWidth: MediaQuery.of(context).size.width * 0.9,
+                    maxWidth: width,
                   ),
                   child: Wrap(
                     spacing: 8.0,
@@ -123,27 +136,45 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                     children: _buildChips(),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      ElevatedButton(
+                const SizedBox(
+                  height: 25,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 110,
+                      height: 36,
+                      child: ElevatedButton(
                         onPressed: () {
                           Navigator.pop(context);
                         },
                         style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all(
-                            Colors.black,
+                          padding: WidgetStateProperty.all(EdgeInsets.zero),
+                          shape: WidgetStateProperty.all(RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                                7), // Optional: Add rounded corners
+                          )),
+                          backgroundColor:
+                              WidgetStateProperty.all(ColorConsts.kCardsColor),
+                          side: WidgetStateProperty.all(
+                            const BorderSide(
+                                color: ColorConsts.kBodyTextColor,
+                                width: 1), // Customize color and width
                           ),
                         ),
-                        child: const Text('Cancel',
-                            style: TextStyle(color: Colors.white)),
+                        child: Text('Cancel',
+                            style: AppStyles.h10Bold(
+                                color: ColorConsts.kBodyTextColor)),
                       ),
-                      const SizedBox(
-                        width: 16,
-                      ),
-                      TextButton(
+                    ),
+                    const SizedBox(
+                      width: 16,
+                    ),
+                    Container(
+                      width: 110,
+                      height: 36,
+                      child: ElevatedButton(
                         onPressed: _start != null && _end != null
                             ? () {
                                 //if tim.hour is less than _start.hour, swap them
@@ -158,15 +189,20 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                               }
                             : null,
                         style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all(
-                            ColorConsts.kHeadingsAndLogosColor,
-                          ),
+                          padding: WidgetStateProperty.all(EdgeInsets.zero),
+                          shape: WidgetStateProperty.all(RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                                7), // Optional: Add rounded corners
+                          )),
+                          backgroundColor: WidgetStateProperty.all(
+                              ColorConsts.kPrimaryButtonColor),
                         ),
-                        child: const Text('Done',
-                            style: TextStyle(color: Colors.black)),
+                        child: Text('Done',
+                            style: AppStyles.h10Bold(
+                                color: ColorConsts.kBackgroundColor)),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ],
             );
@@ -176,7 +212,9 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
     );
   }
 
-  Widget _buildChip(DateTime time) {
+  Widget _buildChip(
+    DateTime time,
+  ) {
     final bool isSelected = _start != null &&
             _end != null &&
             time.isAfter(_start!) &&
@@ -190,58 +228,82 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
         : _isBusy(time)
             ? Colors.red
             : ColorConsts.kCardsColor;
-    return ElevatedButton(
-      onPressed: isInRange
-          ? () {
-              setState(() {
-                if (_isBusy(time)) {
-                  return;
-                }
-                if (_start == null) {
-                  _start = time;
-                  return;
-                }
-                if (_start != null) {
-                  //if tim.hour is less than _start.hour, swap them
-
-                  if (_isJumpingOveraBusyHour(_start!, time)) {
-                    _start = time;
-                    _end = null;
+    return Container(
+      margin: widget.isWeb
+          ? EdgeInsets.zero
+          : const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+      decoration: BoxDecoration(
+        color: ColorConsts.kBackgroundColor,
+        borderRadius: BorderRadius.circular(
+            AlignmentConstants.borderRadius), //border corner radius
+        boxShadow: [
+          BoxShadow(
+            color:
+                ColorConsts.kBackgroundColor.withOpacity(0.3), //color of shadow
+            spreadRadius: 3,
+            blurRadius: 5,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: ElevatedButton(
+        onPressed: isInRange
+            ? () {
+                setState(() {
+                  if (_isBusy(time)) {
                     return;
                   }
+                  if (_start == null) {
+                    _start = time;
+                    return;
+                  }
+                  if (_start != null) {
+                    //if tim.hour is less than _start.hour, swap them
+
+                    if (_isJumpingOveraBusyHour(_start!, time)) {
+                      _start = time;
+                      _end = null;
+                      return;
+                    }
+                  }
+                  if (_end == null) {
+                    _end = time;
+                    return;
+                  }
+                });
+                if (_start != null && _end != null) {
+                  //if tim.hour is less than _start.hour, swap them
+                  if (_start!.hour > _end!.hour) {
+                    var temp = _start;
+                    _start = _end;
+                    _end = temp;
+                    //clear temp
+                  }
+                  widget.onDateRangeSelected(_start!, _end!);
+                  Navigator.pop(context);
                 }
-                if (_end == null) {
-                  _end = time;
-                  return;
-                }
-              });
-              if (_start != null && _end != null) {
-                //if tim.hour is less than _start.hour, swap them
-                if (_start!.hour > _end!.hour) {
-                  var temp = _start;
-                  _start = _end;
-                  _end = temp;
-                  //clear temp
-                }
-                widget.onDateRangeSelected(_start!, _end!);
-                Navigator.pop(context);
               }
-            }
-          : null,
-      style: ButtonStyle(
-        backgroundColor: MaterialStateProperty.all(color),
-        shape: MaterialStateProperty.all(
-          RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(6),
+            : null,
+        style: ButtonStyle(
+          padding: WidgetStateProperty.all(EdgeInsets.zero),
+          elevation: WidgetStateProperty.all(50),
+          backgroundColor: WidgetStateProperty.all(color),
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(6),
+            ),
           ),
         ),
-      ),
-      child: Container(
-        width: MediaQuery.of(context).size.width * 0.12,
-        padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
-        child: Text(
-          label,
-          style: const TextStyle(color: ColorConsts.kBodyTextColor),
+        child: Container(
+          padding: EdgeInsets.symmetric(
+              vertical: 8.0,
+              horizontal: (widget.isWeb
+                  ? MediaQuery.of(context).size.width * 0.032
+                  : MediaQuery.of(context).size.width * 0.07)),
+          child: Text(
+            label,
+            style: WebStyles.h8(ColorConsts.kBodyTextColor),
+          ),
         ),
       ),
     );

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/search/controller/home_controller.dart';
-import 'package:nyoko/search/models/searchedUser.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/screens/photographer.dart';
-import 'package:nyoko/search/widgets/photographer_card_app.dart';
+import 'package:nyoko/homescreen/controller/home_controller.dart';
+import 'package:nyoko/homescreen/models/searchedUser.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
+import 'package:nyoko/homescreen/widgets/photographer_card_app.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';

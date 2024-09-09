@@ -32,7 +32,7 @@ Widget priceFeildPkg(
     enableSuggestions: true,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
-    style: AppStyles.mediumBoldBody(),
+    style: AppStyles.mediumSemiBoldBody(),
     decoration: InputDecoration(
       contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
 
@@ -54,7 +54,7 @@ Widget priceFeildPkg(
             onTap: onTap,
             child: Text(
               currency,
-              style: AppStyles.mediumBoldBody().copyWith(
+              style: AppStyles.mediumSemiBoldBody().copyWith(
                 color: ColorConsts.kHeadingsAndLogosColor,
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
