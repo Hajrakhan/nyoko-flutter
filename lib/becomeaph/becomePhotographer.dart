@@ -20,6 +20,7 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/packages/packages-controller.dart';
+import 'package:nyoko/packages/widgets/attach-potfolio.dart';
 import 'package:nyoko/packages/widgets/cover.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
@@ -277,6 +278,55 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                         ),
                                       ]),
                                     ),
+                              const SizedBox(height: 20),
+                              Container(
+                                  width: double.infinity,
+                                  height: 50,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: ColorConsts.kCardsColor,
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
+                                  ),
+                                  child: InkWell(
+                                    onTap: () {
+                                      attachPortfolio(context);
+                                    },
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        const Padding(
+                                          padding: EdgeInsets.only(left: 20),
+                                          child: Text(
+                                            "Attach Portfolio Images",
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w400,
+                                              color: ColorConsts.kBodyTextColor,
+                                            ),
+                                          ),
+                                        ),
+                                        Padding(
+                                            padding: const EdgeInsets.only(
+                                                right: 20),
+                                            child: packagesController
+                                                    .portfolioIds
+                                                    .value
+                                                    .isNotEmpty
+                                                ? const Icon(
+                                                    Icons.done,
+                                                    color: ColorConsts
+                                                        .kAcceptButtonColor,
+                                                  )
+                                                : const Icon(
+                                                    Icons.link,
+                                                    color: ColorConsts
+                                                        .kBodyTextColor,
+                                                  ))
+                                      ],
+                                    ),
+                                  )),
 
                               const SizedBox(height: 20),
                               Container(

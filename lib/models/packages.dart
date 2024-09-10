@@ -164,7 +164,7 @@ class CreateBookingItem {
         "description": description,
         "cover_image": coverImage,
         "location_ids": locations,
-        "related_images": portfolioImages
+        "related_images": portfolioImages.join(',')
       };
 
   factory CreateBookingItem.fromMap(Map<String, dynamic> json) =>
