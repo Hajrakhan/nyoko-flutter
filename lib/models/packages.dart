@@ -214,7 +214,7 @@ class UpdateBookingItem {
         "photos": photos.toString(),
         "description": description,
         "cover_image": coverImage,
-        "related_images": portfolioImages
+        "related_images": portfolioImages.join(',')
       };
 
   factory UpdateBookingItem.fromMap(Map<String, dynamic> json) =>
