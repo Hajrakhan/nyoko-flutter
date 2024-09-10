@@ -43,50 +43,51 @@ class BookingCradsList extends StatelessWidget {
           break;
       }
 
-      return SingleChildScrollView(
-        child: Column(
-          children: [
-            heading(bookings.length, ' $typeText'),
-            Column(
-                children: bookings
-                    .asMap()
-                    .map(
-                      (index, element) {
-                        return MapEntry(
-                          index,
-                          RequestCard(
-                            booking: bookings[index],
-                            key: ValueKey(bookings[index].id),
-                            name: bookings[index].user != null
-                                ? '${bookings[index].user!.firstName}  ${bookings[index].user!.lastName}'
-                                : "",
-                            location: bookings[index].bookingLocation == ''
-                                ? 'No location'
-                                : '${bookings[index].bookingLocation}',
-                            totalPrices: '${bookings[index].priceindigit}',
-                            avatar: bookings[index].user == null
-                                ? "https://via.placeholder.com/150"
-                                : bookings[index].user!.profilePhoto ??
-                                    'https://via.placeholder.com/150',
-                            time: CommonFunctions.formatTime(
-                                bookings[index].startDate!.hour,
-                                bookings[index].startDate!.minute),
-                            date: DateFormat('dd-MM-yyyy')
-                                .format(bookings[index].startDate!),
-                            message: bookings[index].about!,
-                            price: bookings[index].price ?? "",
-                            isPhotographer:
-                                ProfileController().isVerifiedPhotographer,
-                            status: bookings[index].bookingStatus?.name,
-                            bookingItem: bookings[index].bookingItemId,
-                          ),
-                        );
-                      },
-                    )
-                    .values
-                    .toList()),
-          ],
-        ),
+      return ListView(
+        scrollDirection: Axis.vertical,
+        physics: BouncingScrollPhysics(),
+        children: bookings
+            .asMap()
+            .map(
+              (index, element) {
+                if (index == 0) {
+                  return MapEntry(
+                    index,
+                    heading(bookings.length, ' $typeText'),
+                  );
+                }
+                return MapEntry(
+                  index,
+                  RequestCard(
+                    booking: bookings[index - 1],
+                    key: ValueKey(bookings[index - 1].id),
+                    name: bookings[index - 1].user != null
+                        ? '${bookings[index - 1].user!.firstName}  ${bookings[index - 1].user!.lastName}'
+                        : "",
+                    location: bookings[index - 1].bookingLocation == ''
+                        ? 'No location'
+                        : '${bookings[index - 1].bookingLocation}',
+                    totalPrices: '${bookings[index - 1].priceindigit}',
+                    avatar: bookings[index - 1].user == null
+                        ? "https://via.placeholder.com/150"
+                        : bookings[index - 1].user!.profilePhoto ??
+                            'https://via.placeholder.com/150',
+                    time: CommonFunctions.formatTime(
+                        bookings[index - 1].startDate!.hour,
+                        bookings[index - 1].startDate!.minute),
+                    date: DateFormat('dd-MM-yyyy')
+                        .format(bookings[index - 1].startDate!),
+                    message: bookings[index - 1].about!,
+                    price: bookings[index - 1].price ?? "",
+                    isPhotographer: ProfileController().isVerifiedPhotographer,
+                    status: bookings[index - 1].bookingStatus?.name,
+                    bookingItem: bookings[index - 1].bookingItemId,
+                  ),
+                );
+              },
+            )
+            .values
+            .toList(),
       );
     });
   }

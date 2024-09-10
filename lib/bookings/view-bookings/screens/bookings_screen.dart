@@ -70,42 +70,44 @@ class PhotoshootScreen extends StatelessWidget {
                   chatRefreshController.refreshCompleted();
                 },
                 child: Obx(
-                  () => ContainedTabBarView(
-                    //       onChange: (int index) {
-                    //         if (index == 0) {
-                    //           controller.getPendingBookingsAndSet();
-                    //         } else if (index == 1) {
-                    //           controller.getPastBookingsAndSet();
-                    //         } else if (index == 2) {
-                    //           controller.getCancelledBookingsAndSet();
-                    //         }
-                    //       },
-                    tabs: tabList,
-                    tabBarProperties: tabBarProperties,
-                    views: [
-                      controller.isLoading.value == true
-                          ? loading()
-                          : BookingCradsList(
-                              bookings: controller.pendingBookings,
-                              isPhotographer: controller.isPhotographer,
-                              headingIndex: 1,
-                            ),
-                      controller.isLoading.value == true
-                          ? loading()
-                          : BookingCradsList(
-                              bookings: controller.pastBookings,
-                              isPhotographer: controller.isPhotographer,
-                              headingIndex: 2,
-                            ),
-                      controller.isLoading.value == true
-                          ? loading()
-                          : BookingCradsList(
-                              bookings: controller.cancelledBookings,
-                              isPhotographer: controller.isPhotographer,
-                              headingIndex: 3,
-                            ),
-                    ],
-                  ),
+                  () {
+                    return ContainedTabBarView(
+                      //       onChange: (int index) {
+                      //         if (index == 0) {
+                      //           controller.getPendingBookingsAndSet();
+                      //         } else if (index == 1) {
+                      //           controller.getPastBookingsAndSet();
+                      //         } else if (index == 2) {
+                      //           controller.getCancelledBookingsAndSet();
+                      //         }
+                      //       },
+                      tabs: tabList,
+                      tabBarProperties: tabBarProperties,
+                      views: [
+                        controller.isLoading.value == true
+                            ? loading()
+                            : BookingCradsList(
+                                bookings: controller.pendingBookings,
+                                isPhotographer: controller.isPhotographer,
+                                headingIndex: 1,
+                              ),
+                        controller.isLoading.value == true
+                            ? loading()
+                            : BookingCradsList(
+                                bookings: controller.pastBookings,
+                                isPhotographer: controller.isPhotographer,
+                                headingIndex: 2,
+                              ),
+                        controller.isLoading.value == true
+                            ? loading()
+                            : BookingCradsList(
+                                bookings: controller.cancelledBookings,
+                                isPhotographer: controller.isPhotographer,
+                                headingIndex: 3,
+                              ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),

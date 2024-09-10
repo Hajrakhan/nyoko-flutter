@@ -171,7 +171,7 @@ class BottomBarNew extends StatelessWidget {
               padding: EdgeInsets.zero,
 
               margin: const EdgeInsets.all(0),
-              bottomScreenMargin: 100,
+              bottomScreenMargin: 70,
               onItemSelected: (index) => bottombarController.onUpdated(index),
 
               screens: ProfileController().isVerifiedPhotographer
