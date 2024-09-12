@@ -61,7 +61,6 @@ class BookingCradsList extends StatelessWidget {
           itemCount: bookings.length + 1,
           restorationId: "bookings",
           itemBuilder: (context, index) {
-            print("render");
             if (index == 0) {
               return heading(bookings.length, typeText);
             }
