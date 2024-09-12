@@ -901,6 +901,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
+        const maxKb = 19 * 1024; // 19mb
+
         return Dialog(
           backgroundColor: Colors.transparent,
           insetPadding: const EdgeInsets.only(bottom: 69),
@@ -936,6 +938,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     left: 10,
                     child: InkWell(
                       onTap: () {
+                        //clear all images when user closes the dialog
+                        image.clear();
                         Navigator.of(context).pop();
                       },
                       child: SizedBox(
@@ -950,6 +954,32 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       ),
                     ),
                   ),
+                  //size of image
+                  Positioned(
+                    top: 20,
+                    right: 20,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: maxKb >
+                                File(image[currentIndex].path).lengthSync() ~/
+                                    1024
+                            ? Colors.black.withOpacity(0.5)
+                            : Colors.red.withOpacity(0.5),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        File(image[currentIndex].path).lengthSync() ~/ 1024 >
+                                1024
+                            ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
+                            : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
+                        style: AppStyles.captionBold(
+                            color: ColorConsts.kBodyTextColor),
+                      ),
+                    ),
+                  ),
+
                   Positioned(
                       bottom: 20,
                       right: 20,
