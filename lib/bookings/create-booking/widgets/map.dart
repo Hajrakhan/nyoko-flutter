@@ -3,6 +3,7 @@ import 'dart:async' show Completer, Future;
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
@@ -15,6 +16,7 @@ typedef OnLocationSelected = void Function(
   LatLng myLocation,
 );
 
+// ignore: must_be_immutable
 class MapScreen extends StatefulWidget {
   final OnLocationSelected? onLocationSelected;
   LatLng? myLocation;
@@ -114,23 +116,46 @@ class _MapScreenState extends State<MapScreen> {
 
                               final LatLng latLng = await controller.getLatLng(
                                 ScreenCoordinate(
-                                  x: (MediaQuery.of(context).size.width * 0.5)
-                                      .floor(),
-                                  y: ((MediaQuery.of(context).size.height) *
-                                          0.70 /
-                                          2)
-                                      .floor(),
+                                  x: (Get.size.width * 0.5).floor(),
+                                  y: ((Get.size.height) * 0.70 / 2).floor(),
                                 ),
                               );
 
                               final List<Placemark> placemarks =
                                   await placemarkFromCoordinates(
                                       latLng.latitude, latLng.longitude);
+
+                              String address = '';
+                              if (placemarks.first.street != null &&
+                                  placemarks.first.street!.isNotEmpty) {
+                                address += '${placemarks.first.street!}, ';
+                              }
+
+                              if (placemarks.first.subLocality != null &&
+                                  placemarks.first.subLocality!.isNotEmpty) {
+                                address += '${placemarks.first.subLocality!}, ';
+                              }
+
+                              if (placemarks.first.locality != null &&
+                                  placemarks.first.locality!.isNotEmpty) {
+                                address += '${placemarks.first.locality!}, ';
+                              }
+
+                              if (placemarks.first.administrativeArea != null &&
+                                  placemarks
+                                      .first.administrativeArea!.isNotEmpty) {
+                                address +=
+                                    '${placemarks.first.administrativeArea!}, ';
+                              }
+
+                              if (placemarks.first.country != null) {
+                                address += placemarks.first.country!;
+                              }
+                              // if between , two names are same, remove one
+                              List<String> addressList = address.split(', ');
+                              addressList = addressList.toSet().toList();
                               setState(() {
-                                // ignore: unnecessary_null_comparison
-                                _searchController.text = placemarks.first != ""
-                                    ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
-                                    : '';
+                                _searchController.text = addressList.join(', ');
                               });
                             }
                             //location changed programatically

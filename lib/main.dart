@@ -84,19 +84,17 @@ import 'package:workmanager/workmanager.dart';
 //firebase notifications
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:flutter_uxcam/flutter_uxcam.dart';
 
 const fetchBackground = "fetchBackground";
 // Mandatory if the App is obfuscated or using Flutter 3.1+
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
-    print(task);
     if (task == fetchBackground) {
       if (inputData != null && inputData.containsKey('bookingId')) {
         await PhotovaultController().downloadImagesIOSAndSaveToGallery(
             inputData['bookingId'], inputData['token']);
-      } else {
-        print('BookingId not found in inputData');
-      }
+      } else {}
     }
     return Future.value(true);
   });
@@ -479,11 +477,8 @@ class _MyAppState extends State<MyApp> {
         ), onDidReceiveNotificationResponse:
             (NotificationResponse notificationResponse) async {
       if (notificationResponse.payload != null) {
-        print(notificationResponse.payload);
-
         /// if payload is file path or not
 
-        print("Massage clicked local notification");
         if (await isFilePath(notificationResponse.payload!)) {
           openFileManager(
             androidConfig: AndroidConfig(
@@ -498,10 +493,9 @@ class _MyAppState extends State<MyApp> {
           String _url = "photos-redirect://";
           launchUrl(Uri.parse(_url));
         } else if (isAppLink(notificationResponse.payload!)) {
-          print("Massage clicked local notification isAppLink");
           String url = notificationResponse.payload!
               .replaceFirst('https://api.nyoko.com', "");
-          print(url);
+
           GoRouter.of(navigatorKey.currentContext!).push(url);
         }
       }
@@ -509,16 +503,14 @@ class _MyAppState extends State<MyApp> {
     super.initState();
     FirebaseMessaging.instance
         .requestPermission(
-      alert: true,
-      badge: true,
-      sound: true,
-    )
-        .then((NotificationSettings settings) {
-      debugPrint('User granted permission: ${settings.authorizationStatus}');
-    });
+          alert: true,
+          badge: true,
+          sound: true,
+        )
+        .then((NotificationSettings settings) {});
     FirebaseMessaging.instance.getToken().then((String? token) {
       assert(token != null);
-      debugPrint("FCM Token: $token");
+
       // Store the token or send it to your server
     });
 
@@ -566,7 +558,6 @@ class _MyAppState extends State<MyApp> {
 
     //on tap notification
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      print("Massage clicked");
       if (message.data['uri'] != null) {
         if (isAppLink(message.data['uri'])) {
           String url =
@@ -589,6 +580,18 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    FlutterUxcam
+        .optIntoSchematicRecordings(); // Confirm that you have user permission for screen recording
+    FlutterUxConfig config = FlutterUxConfig(
+      userAppKey: dotenv.env['UX_CAM_APP_KEY'] ?? '',
+      enableAutomaticScreenNameTagging: true,
+      enableCrashHandling: true,
+      enableNetworkLogging: true,
+    );
+    FlutterUxcam.setUserIdentity(
+      LocalStorage('nyoko').getItem('username') ?? '',
+    );
+    FlutterUxcam.startWithConfiguration(config);
     EasyLoading.instance
       ..displayDuration = const Duration(milliseconds: 2000)
       ..indicatorType = EasyLoadingIndicatorType.wave
@@ -612,6 +615,7 @@ class _MyAppState extends State<MyApp> {
         size: 100.0,
       )
       ..dismissOnTap = false;
+
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ProfileP()),
