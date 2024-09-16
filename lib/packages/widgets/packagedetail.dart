@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -356,13 +355,13 @@ class PackageDetails extends StatelessWidget {
         },
         style: ButtonStyle(
           backgroundColor:
-              MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
-          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+              WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
+          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(7),
             ),
           ),
-          padding: MaterialStateProperty.all(
+          padding: WidgetStateProperty.all(
             const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
           ),
         ),

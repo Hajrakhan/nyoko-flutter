@@ -76,7 +76,7 @@ class _PackagesSliderState extends State<PackagesSlider> {
                   .toList()),
         ),
         Container(
-            padding: EdgeInsets.only(top: 0),
+            padding: const EdgeInsets.only(top: 0),
             color: Colors.black54,
             child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,

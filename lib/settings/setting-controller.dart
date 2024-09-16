@@ -198,7 +198,7 @@ class SettingController extends GetxController {
       bottombarController.onUpdated(0);
       // NotificationC
       PersistentNavBarNavigator.pushNewScreen(context,
-          withNavBar: false, screen: SplashScreen());
+          withNavBar: false, screen: const SplashScreen());
     });
   }
 }

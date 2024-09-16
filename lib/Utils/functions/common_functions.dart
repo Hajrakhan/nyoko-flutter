@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:math';
 
 class CommonFunctions {
   static String formatTime(int? hour, int? minute) {
@@ -31,7 +30,7 @@ class CommonFunctions {
   ) {
     String randomNumber;
     randomNumber = DateTime.now().microsecondsSinceEpoch.toString();
-    return "ps-${folderId}-$randomNumber";
+    return "ps-$folderId-$randomNumber";
   }
 
   static bool compareDateOnly(DateTime start, DateTime end) {

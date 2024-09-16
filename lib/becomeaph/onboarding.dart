@@ -1,5 +1,4 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
-import 'package:carousel_slider_plus/carousel_options.dart';
 import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
@@ -81,7 +80,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                   ),
                 ),
                 body: SingleChildScrollView(
-                    child: Container(
+                    child: SizedBox(
                   height: 500,
                   child: Onboarding(
                     startPageIndex: currentIndex1,
@@ -229,7 +228,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
     return PageModel(
       widget: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,

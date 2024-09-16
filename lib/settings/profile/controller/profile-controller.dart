@@ -2,7 +2,6 @@ import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/backend/profile.dart';
@@ -15,8 +14,6 @@ import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/search/controller/home_controller.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 

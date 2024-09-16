@@ -250,7 +250,7 @@ class DashboardScreen extends StatelessWidget {
                   child: GestureDetector(
                     onTap: () async {
                       await PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: LeaderBoardScreen());
+                          screen: const LeaderBoardScreen());
                       dashboardCOntroller.getDashboardData();
                     },
                     child: Container(
@@ -360,7 +360,7 @@ class DashboardScreen extends StatelessWidget {
                                     style: AppStyles.smallBody(
                                       ColorConsts.kHeadingsAndLogosColor,
                                     ))
-                                : SizedBox(),
+                                : const SizedBox(),
                             const SizedBox(
                               height: 20,
                             ),
@@ -405,7 +405,7 @@ class DashboardScreen extends StatelessWidget {
                 baseColor: Colors.black38,
                 highlightColor: Colors.white38,
                 child: Container(
-                  margin: EdgeInsets.symmetric(horizontal: 5),
+                  margin: const EdgeInsets.symmetric(horizontal: 5),
                   height: 140,
                   decoration: BoxDecoration(
                     color: ColorConsts.kCardsColor,

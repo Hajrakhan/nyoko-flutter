@@ -192,7 +192,7 @@ class _MyAppState extends State<MyApp> {
           path: AppRoutes.splash,
           pageBuilder: (context, GoRouterState state) => MaterialPage<void>(
             key: state.pageKey,
-            child: SplashScreen(),
+            child: const SplashScreen(),
           ),
           routes: [
             GoRoute(
@@ -222,7 +222,7 @@ class _MyAppState extends State<MyApp> {
             ),
             GoRoute(
               path: AppRoutes.splashScreen,
-              builder: (context, __) => SplashScreen(),
+              builder: (context, __) => const SplashScreen(),
             ),
             GoRoute(
                 path: AppRoutes.homeScreenUser,
@@ -231,7 +231,7 @@ class _MyAppState extends State<MyApp> {
                 path: AppRoutes.loginScreen, builder: (_, __) => LoginScreen()),
             GoRoute(
                 path: AppRoutes.viewPhotosScreen,
-                builder: (_, __) => ViewPhotosScreen()),
+                builder: (_, __) => const ViewPhotosScreen()),
 
             GoRoute(
                 path: AppRoutes.otpScreen,
@@ -273,7 +273,7 @@ class _MyAppState extends State<MyApp> {
 
             GoRoute(
                 path: AppRoutes.settingsScreen,
-                builder: (context, __) => SettingScreen()),
+                builder: (context, __) => const SettingScreen()),
 
             GoRoute(
                 path: AppRoutes.signupScreen,
@@ -298,11 +298,11 @@ class _MyAppState extends State<MyApp> {
                 path: AppRoutes.feedbackScreen,
                 builder: (_, __) {
                   Get.put(SettingController());
-                  return FeedBackScreen();
+                  return const FeedBackScreen();
                 }),
             GoRoute(
                 path: AppRoutes.inviteScreen,
-                builder: (_, __) => InviteScreen()),
+                builder: (_, __) => const InviteScreen()),
 
             //selectedIndex for dashboard is 0
             GoRoute(
@@ -327,10 +327,10 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => ChangeCurrency()),
             GoRoute(
                 path: AppRoutes.blockedUsersScreen,
-                builder: (_, __) => BlockedUsersScreen()),
+                builder: (_, __) => const BlockedUsersScreen()),
             GoRoute(
                 path: AppRoutes.changeUsernameScreen,
-                builder: (_, __) => ChangeUsernameScreen()),
+                builder: (_, __) => const ChangeUsernameScreen()),
             GoRoute(
                 path: AppRoutes.changepasswordScreen,
                 builder: (_, __) => ChangePassword()),
@@ -355,26 +355,20 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: AppRoutes.photographerProfileScreen,
                 builder: (context, __) {
-                  if (__.pathParameters != null) {
-                    int id = int.parse(__.pathParameters['id']!);
-                    if (__.extra != null) {
-                      Map map = __.extra as Map;
-                      return PhotographerProfile(
-                        fromChat: false,
-                        id: id,
-                      );
-                    } else {
-                      return PhotographerProfile(
-                        fromChat: false,
-                        id: id,
-                      );
-                    }
+                  int id = int.parse(__.pathParameters['id']!);
+                  if (__.extra != null) {
+                    Map map = __.extra as Map;
+                    return PhotographerProfile(
+                      fromChat: false,
+                      id: id,
+                    );
                   } else {
                     return PhotographerProfile(
-                        fromChat: false,
-                        id: ModalRoute.of(context)!.settings.arguments as int);
+                      fromChat: false,
+                      id: id,
+                    );
                   }
-                }),
+                                }),
             GoRoute(
                 path: AppRoutes.editPackageScreen,
                 builder: (context, __) => EditPkgWidget(index: 0)),
@@ -395,13 +389,13 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => CreatePkgWidget()),
             GoRoute(
                 path: AppRoutes.bookmarkedUserScreen,
-                builder: (_, __) => BookMarkedUserScreen()),
+                builder: (_, __) => const BookMarkedUserScreen()),
             GoRoute(
                 path: AppRoutes.termsAndConditions,
                 builder: (_, __) => TermsAndConditions()),
             GoRoute(
                 path: AppRoutes.privacyPolicyScreen,
-                builder: (_, __) => PrivacyPolicy()),
+                builder: (_, __) => const PrivacyPolicy()),
 
             GoRoute(
                 path: AppRoutes.viewPictureScreen,
@@ -436,7 +430,7 @@ class _MyAppState extends State<MyApp> {
                             },
                     );
                   } catch (e) {
-                    return SplashScreen();
+                    return const SplashScreen();
                   }
                 }),
             GoRoute(
@@ -447,7 +441,7 @@ class _MyAppState extends State<MyApp> {
 
             GoRoute(
                 path: AppRoutes.leaderBoardScreen,
-                builder: (_, __) => LeaderBoardScreen()),
+                builder: (_, __) => const LeaderBoardScreen()),
             GoRoute(
                 path: AppRoutes.resetPasswordScreen,
                 builder: (context, __) => ResetPassScreen(
@@ -490,8 +484,8 @@ class _MyAppState extends State<MyApp> {
             ),
           );
         } else if (notificationResponse.payload == 'photos-redirect://') {
-          String _url = "photos-redirect://";
-          launchUrl(Uri.parse(_url));
+          String url0 = "photos-redirect://";
+          launchUrl(Uri.parse(url0));
         } else if (isAppLink(notificationResponse.payload!)) {
           String url = notificationResponse.payload!
               .replaceFirst('https://api.nyoko.com', "");
@@ -668,9 +662,9 @@ class _MyAppState extends State<MyApp> {
             dayPeriodColor: ColorConsts.kHeadingsAndLogosColor,
             cancelButtonStyle: ButtonStyle(
               backgroundColor:
-                  MaterialStateProperty.all(ColorConsts.kCardsColor),
+                  WidgetStateProperty.all(ColorConsts.kCardsColor),
               foregroundColor:
-                  MaterialStateProperty.all(ColorConsts.kCardsColor),
+                  WidgetStateProperty.all(ColorConsts.kCardsColor),
             ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
@@ -706,16 +700,16 @@ class _MyAppState extends State<MyApp> {
               fontFamily: kFontFamily,
             ),
             todayForegroundColor:
-                MaterialStateProperty.all(ColorConsts.kCardsColor),
+                WidgetStateProperty.all(ColorConsts.kCardsColor),
             todayBackgroundColor:
-                MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
+                WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
             yearStyle: const TextStyle(
               color: ColorConsts.kHeadingsAndLogosColor,
               fontWeight: FontWeight.w500,
               fontFamily: kFontFamily,
             ),
             dayForegroundColor:
-                MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
+                WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
           ),
           dialogTheme: DialogTheme(
             backgroundColor: ColorConsts.kHeadingsAndLogosColor,
@@ -828,8 +822,4 @@ class InitializationController extends GetxController {
     } else {}
   }
 
-  @override
-  void onClose() {
-    super.onClose();
-  }
 }

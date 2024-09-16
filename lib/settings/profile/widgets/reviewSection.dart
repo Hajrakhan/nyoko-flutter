@@ -39,7 +39,7 @@ class ReviewSectionWidget extends StatelessWidget {
             const SizedBox(
               height: 20,
             ),
-            Container(
+            SizedBox(
               height: 470,
               child: ContainedTabBarView(
                   initialIndex: reviewController.selectedIndex.value,
@@ -199,5 +199,5 @@ class ReviewSectionWidget extends StatelessWidget {
                     color: ColorConsts.kBodyTextColor,
                   )),
             )
-      : SizedBox();
+      : const SizedBox();
 }

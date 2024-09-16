@@ -1,10 +1,8 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
-import 'package:shimmer/shimmer.dart';
 
 Widget chatTile(
     {required String? title,
@@ -68,7 +66,7 @@ Widget chatTile(
         children: [
           if (subtitle == "Photo")
             const Padding(
-              padding: const EdgeInsets.only(right: 5),
+              padding: EdgeInsets.only(right: 5),
               child: Icon(
                 Icons.image,
                 color: ColorConsts.kBodyTextColor,
@@ -77,7 +75,7 @@ Widget chatTile(
             ),
           if (subtitle == "File")
             const Padding(
-              padding: const EdgeInsets.only(right: 5),
+              padding: EdgeInsets.only(right: 5),
               child: Icon(
                 Icons.insert_drive_file,
                 color: ColorConsts.kBodyTextColor,
@@ -86,7 +84,7 @@ Widget chatTile(
             ),
           if (subtitle == "Location")
             const Padding(
-              padding: const EdgeInsets.only(right: 5),
+              padding: EdgeInsets.only(right: 5),
               child: Icon(
                 Icons.location_on,
                 color: ColorConsts.kCancelButtonColor,

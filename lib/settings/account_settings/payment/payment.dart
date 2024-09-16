@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/settings/account_settings/payment/widgets/add_creditcard.dart';
 import 'package:nyoko/settings/account_settings/payment/widgets/paypal_connect.dart';
 

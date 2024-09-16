@@ -36,7 +36,7 @@ class MapScreen extends StatefulWidget {
 }
 
 class _MapScreenState extends State<MapScreen> {
-  Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
+  final Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
   GoogleMapController? mapController;
   //input field controller
   final TextEditingController _searchController = TextEditingController();
@@ -244,7 +244,7 @@ class _MapScreenState extends State<MapScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: 20)
+                const SizedBox(height: 20)
               ],
             ),
           ),
@@ -322,7 +322,7 @@ class _MapScreenState extends State<MapScreen> {
               padding: const EdgeInsets.all(0),
               margin: const EdgeInsets.symmetric(horizontal: 10),
               child: ListTile(
-                contentPadding: EdgeInsets.all(0),
+                contentPadding: const EdgeInsets.all(0),
                 leading: const Icon(
                   Icons.location_on_outlined,
                   color: ColorConsts.kCancelButtonColor,

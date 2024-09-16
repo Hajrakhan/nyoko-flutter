@@ -9,14 +9,12 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
-import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
 
@@ -83,7 +81,6 @@ class LoginController extends GetxController {
       if (status == 401) {
         EasyLoading.dismiss();
         error.value = MessageText.invalidPassword;
-        ;
       }
       if (status == 500) {
         EasyLoading.showError(MessageText.internalServerError);

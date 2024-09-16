@@ -3,18 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/profile.dart';
-import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/dashboard-data.dart';
-import 'package:nyoko/models/portfolio.dart';
 import 'package:nyoko/models/profile.dart';
-import 'package:nyoko/models/template.dart';
-import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
-import 'package:nyoko/models/user.dart';
-import 'package:nyoko/settings/account_settings/blocked_model.dart';
 
 void main() {
   setUpAll(() async {

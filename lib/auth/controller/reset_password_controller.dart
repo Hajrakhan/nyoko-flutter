@@ -8,12 +8,9 @@ import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/message.dart';
-import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 
 class ResetPasswordController extends GetxController {
   Rx<TextEditingController> emailController = TextEditingController().obs;
@@ -66,7 +63,7 @@ class ResetPasswordController extends GetxController {
                   else
                     {
                       iserr.value = true,
-                      error.value = ' ${value}',
+                      error.value = ' $value',
                     }
                 });
       }

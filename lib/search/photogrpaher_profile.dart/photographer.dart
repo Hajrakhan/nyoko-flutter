@@ -1,6 +1,4 @@
-import 'dart:ui';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -29,11 +27,8 @@ import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
 import 'package:nyoko/settings/setting-controller.dart';
-import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
-import 'package:provider/provider.dart';
-import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../Utils/consts/color_consts.dart';
 
@@ -318,7 +313,7 @@ class PhotographerProfile extends StatelessWidget {
                 ),
               ],
             )
-          : Container(
+          : SizedBox(
               width: MediaQuery.of(context).size.width,
               child: TextButton(
                 onPressed: () {
@@ -327,14 +322,14 @@ class PhotographerProfile extends StatelessWidget {
                   //     screen: ProfileScreen());
                 },
                 style: ButtonStyle(
-                  backgroundColor: MaterialStateProperty.all(
+                  backgroundColor: WidgetStateProperty.all(
                       ColorConsts.kHeadingsAndLogosColor),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                     RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(7),
                     ),
                   ),
-                  padding: MaterialStateProperty.all(
+                  padding: WidgetStateProperty.all(
                     const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
                   ),
                 ),
@@ -365,13 +360,13 @@ class PhotographerProfile extends StatelessWidget {
         },
         style: ButtonStyle(
           backgroundColor:
-              MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
-          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+              WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
+          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(7),
             ),
           ),
-          padding: MaterialStateProperty.all(
+          padding: WidgetStateProperty.all(
             const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
           ),
         ),
@@ -391,7 +386,7 @@ class PhotographerProfile extends StatelessWidget {
     return showModalBottomSheet(
         context: context,
         backgroundColor: ColorConsts.kBackgroundColor,
-        constraints: BoxConstraints(),
+        constraints: const BoxConstraints(),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(AlignmentConstants.borderRadius),
@@ -517,9 +512,9 @@ class PhotographerProfile extends StatelessWidget {
                 Center(
                   child: Container(
                     alignment: Alignment.center,
-                    padding: EdgeInsets.only(top: 7),
+                    padding: const EdgeInsets.only(top: 7),
                     width: 40,
-                    child: Divider(thickness: 5, color: ColorConsts.other),
+                    child: const Divider(thickness: 5, color: ColorConsts.other),
                   ),
                 ),
                 Container(
@@ -623,12 +618,12 @@ class PhotographerProfile extends StatelessWidget {
         _showReportTextBoxBottomSheet(template, snapshot, context, blockAsWell);
       },
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(template.title!),
-            Icon(Icons.chevron_right, color: ColorConsts.kBodyTextColor)
+            const Icon(Icons.chevron_right, color: ColorConsts.kBodyTextColor)
           ],
         ),
       ),
@@ -642,7 +637,7 @@ class PhotographerProfile extends StatelessWidget {
         // isDismissible: true,
         isScrollControlled: true,
         context: context,
-        constraints: BoxConstraints(),
+        constraints: const BoxConstraints(),
         backgroundColor: ColorConsts.kCardsColor,
         shape: const RoundedRectangleBorder(
           // <-- SEE HERE
@@ -712,7 +707,7 @@ class PhotographerProfile extends StatelessWidget {
         isScrollControlled: true,
         context: context,
         backgroundColor: ColorConsts.kCardsColor,
-        constraints: BoxConstraints(),
+        constraints: const BoxConstraints(),
         shape: const RoundedRectangleBorder(
           // <-- SEE HERE
           borderRadius: BorderRadius.vertical(
@@ -735,9 +730,9 @@ class PhotographerProfile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
                 Container(
-                  padding: EdgeInsets.only(top: 7),
+                  padding: const EdgeInsets.only(top: 7),
                   width: 40,
-                  child: Divider(thickness: 5, color: ColorConsts.other),
+                  child: const Divider(thickness: 5, color: ColorConsts.other),
                 ),
                 const SizedBox(
                   height: 20,
@@ -896,14 +891,14 @@ class PhotographerProfile extends StatelessWidget {
                       });
                     },
                     style: ButtonStyle(
-                      backgroundColor: MaterialStateProperty.all(
+                      backgroundColor: WidgetStateProperty.all(
                           ColorConsts.kHeadingsAndLogosColor),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                         RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(7),
                         ),
                       ),
-                      padding: MaterialStateProperty.all(
+                      padding: WidgetStateProperty.all(
                         const EdgeInsets.symmetric(
                             vertical: 10, horizontal: 25),
                       ),
@@ -961,7 +956,7 @@ class PhotographerProfile extends StatelessWidget {
         // isDismissible: true,
         isScrollControlled: true,
         context: context,
-        constraints: BoxConstraints(),
+        constraints: const BoxConstraints(),
         backgroundColor: ColorConsts.kCardsColor,
         shape: const RoundedRectangleBorder(
           // <-- SEE HERE
@@ -1095,14 +1090,14 @@ class PhotographerProfile extends StatelessWidget {
                       });
                     },
                     style: ButtonStyle(
-                      backgroundColor: MaterialStateProperty.all(
+                      backgroundColor: WidgetStateProperty.all(
                           ColorConsts.kHeadingsAndLogosColor),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                         RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(7),
                         ),
                       ),
-                      padding: MaterialStateProperty.all(
+                      padding: WidgetStateProperty.all(
                         const EdgeInsets.symmetric(
                             vertical: 10, horizontal: 25),
                       ),

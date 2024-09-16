@@ -14,7 +14,7 @@ List<BookingModel> bookingModelFromJson(String str) {
     return [BookingModel.fromMap(jsonData)];
   } else {
     // Handle other cases as needed, such as throwing an exception
-    throw FormatException("Invalid JSON format");
+    throw const FormatException("Invalid JSON format");
   }
 }
 

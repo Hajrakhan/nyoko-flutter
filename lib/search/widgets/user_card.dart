@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
@@ -8,7 +7,6 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
-import 'package:shimmer/shimmer.dart';
 
 class UserCard extends StatelessWidget {
   UserCard({super.key, this.user, this.onBookmark});

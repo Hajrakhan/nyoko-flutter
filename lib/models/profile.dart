@@ -78,7 +78,7 @@ class ProfileModel {
         "last_name": lastName,
         "gender": gender,
         "languages": languages,
-        "date_birth": dateBirth != null ? dateBirth!.toIso8601String() : null,
+        "date_birth": dateBirth?.toIso8601String(),
         "home_location": homeLocation,
         "phone": phone,
         "camera": camera,

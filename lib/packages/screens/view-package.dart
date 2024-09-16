@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -12,7 +11,6 @@ import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:photo_view/photo_view.dart';
-import 'package:shimmer/shimmer.dart';
 
 import '../../Utils/consts/color_consts.dart';
 
@@ -293,7 +291,7 @@ class ViewPackage extends StatelessWidget {
                                             builder: (BuildContext context) =>
                                                 Container(
                                               padding: const EdgeInsets.all(10),
-                                              child: Container(
+                                              child: SizedBox(
                                                 height: MediaQuery.of(context)
                                                         .size
                                                         .height *

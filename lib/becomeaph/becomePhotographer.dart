@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -10,7 +9,6 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -26,7 +24,6 @@ import 'package:nyoko/packages/widgets/attach-potfolio.dart';
 import 'package:nyoko/packages/widgets/cover.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/settings/profile/widgets/cover_image.dart';
@@ -34,7 +31,6 @@ import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
 import 'package:nyoko/settings/profile/widgets/profilepic.dart';
-import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:onboarding/onboarding.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
@@ -612,7 +608,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               //show locations selected in chips
 
                               packagesController.locationIds.value == -1
-                                  ? SizedBox()
+                                  ? const SizedBox()
                                   : Chip(
                                       backgroundColor:
                                           ColorConsts.kBackgroundColor,
@@ -661,7 +657,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                         EasyLoading.showSuccess(
                                             "Package updated successfully");
                                         await Future.delayed(
-                                            Duration(seconds: 2));
+                                            const Duration(seconds: 2));
                                         setState(() {
                                           currentIndex = 4;
                                         });
@@ -675,7 +671,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                         EasyLoading.showSuccess(
                                             "Package created successfully");
                                         await Future.delayed(
-                                            Duration(seconds: 2));
+                                            const Duration(seconds: 2));
                                         setState(() {
                                           currentIndex = 4;
                                         });
@@ -1367,7 +1363,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                     barrierColor: Colors.black.withOpacity(0.6),
                                     context: context,
                                     builder: (context) {
-                                      int? _currentIndex = profileController
+                                      int? currentIndex = profileController
                                           .portfolioController.portfolio
                                           .indexWhere((element) =>
                                               element.id ==
@@ -1405,7 +1401,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                                           profileController
                                                               .portfolioController
                                                               .portfolio[
-                                                                  _currentIndex!]
+                                                                  currentIndex!]
                                                               .file,
                                                         ),
                                                       ),
@@ -1421,8 +1417,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                                         ),
                                                         onPressed: () {
                                                           setState(() {
-                                                            _currentIndex =
-                                                                ((_currentIndex! -
+                                                            currentIndex =
+                                                                ((currentIndex! -
                                                                         1) %
                                                                     profileController
                                                                         .portfolioController
@@ -1444,8 +1440,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                                         ),
                                                         onPressed: () {
                                                           setState(() {
-                                                            _currentIndex =
-                                                                ((_currentIndex! +
+                                                            currentIndex =
+                                                                ((currentIndex! +
                                                                         1) %
                                                                     profileController
                                                                         .portfolioController
@@ -1572,7 +1568,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
     return PageModel(
         widget: SingleChildScrollView(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1659,7 +1655,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                       profileController.profile.value.idCard != null) {
                     EasyLoading.showSuccess(
                         "ID Card has been uploaded successfully");
-                    await Future.delayed(Duration(seconds: 2));
+                    await Future.delayed(const Duration(seconds: 2));
                     EasyLoading.dismiss();
                     if (profileController.profile.value.profileImage != "" &&
                         profileController.profile.value.coverImage != "" &&
@@ -1759,7 +1755,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
     return PageModel(
       widget: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 30),
+          padding: const EdgeInsets.symmetric(horizontal: 30),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,

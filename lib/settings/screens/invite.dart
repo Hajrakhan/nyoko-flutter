@@ -12,7 +12,7 @@ import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class InviteScreen extends StatelessWidget {
-  InviteScreen({super.key});
+  const InviteScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

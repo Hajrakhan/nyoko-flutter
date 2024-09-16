@@ -15,7 +15,7 @@ import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class ChatTab extends StatefulWidget {
-  ChatTab({super.key});
+  const ChatTab({super.key});
 
   @override
   State<ChatTab> createState() => _ChatTabState();

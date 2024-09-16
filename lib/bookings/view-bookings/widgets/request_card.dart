@@ -1,5 +1,4 @@
 import 'package:badges/badges.dart' as badges;
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
@@ -14,7 +13,6 @@ import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
-import 'package:shimmer/shimmer.dart';
 
 // ignore: must_be_immutable
 class RequestCard extends StatelessWidget {

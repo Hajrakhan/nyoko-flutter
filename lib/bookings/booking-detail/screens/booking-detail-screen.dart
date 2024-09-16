@@ -410,7 +410,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
                     child: GestureDetector(
                       onTap: () async {
                         PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: ViewPhotosScreen());
+                            screen: const ViewPhotosScreen());
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 10),
@@ -499,7 +499,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
                         bookingDetailController
                             .selectedBooking!.value.revisedForm);
                     PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: BookingHistory());
+                        screen: const BookingHistory());
                     // Handle View History button press
                   },
                   child: Container(

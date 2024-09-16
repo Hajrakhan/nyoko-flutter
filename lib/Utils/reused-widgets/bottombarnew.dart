@@ -2,7 +2,6 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -32,10 +31,6 @@ class BottombarController extends GetxController {
   HomeController homeController = Get.find();
 
   oninit() {}
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   get notificationOnOtherSide =>
       notificationController.haveNewNotificationsOnOtherSide == null
@@ -122,7 +117,7 @@ class BottomBarNew extends StatelessWidget {
       PhotoshootScreen(),
       ChatsScreen(),
       NotificationsScreenUser(),
-      SettingScreen(),
+      const SettingScreen(),
     ];
   }
 
@@ -132,7 +127,7 @@ class BottomBarNew extends StatelessWidget {
       PhotoshootScreen(),
       const CalenderScreen(),
       NotificationsScreenPhotographer(),
-      SettingScreen(),
+      const SettingScreen(),
     ];
   }
 

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:http/src/response.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookmark.dart';
@@ -14,7 +15,7 @@ class SearchData {
     int? pageSize,
   }) async {
     try {
-      final response;
+      final Response response;
       if (pageKey != null) {
         response = await ApiWrapper.get(
             '/search/user?format=json&searchterm=$search&offset=$pageKey&limit=$pageSize',

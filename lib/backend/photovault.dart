@@ -25,7 +25,7 @@ class PhotovaultBackend {
         isauthenticated: true,
       );
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -100,6 +100,7 @@ class PhotovaultBackend {
     } catch (e) {
       throw Exception(e);
     }
+    return null;
   }
 
   //{{BASE_URL}}/files/upload-file-to-dropbox/

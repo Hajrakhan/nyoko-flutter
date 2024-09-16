@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -13,6 +12,8 @@ import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:shimmer/shimmer.dart';
 
 class BlockedUsersScreen extends GetView {
+  const BlockedUsersScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     AccountController accountController = Get.put(AccountController());
@@ -46,7 +47,7 @@ class BlockedUsersScreen extends GetView {
                             ? Container(
                                 padding: const EdgeInsets.only(bottom: 10),
                                 child: InfoWidget(
-                                  content: accountController.error.value!,
+                                  content: accountController.error.value,
                                   type: accountController.isError.value == true
                                       ? AppString.error
                                       : AppString.success,
@@ -113,17 +114,17 @@ class BlockedUsersScreen extends GetView {
                                                   context),
                                           style: ButtonStyle(
                                             backgroundColor:
-                                                MaterialStateProperty.all(
+                                                WidgetStateProperty.all(
                                                     ColorConsts
                                                         .kHeadingsAndLogosColor),
-                                            shape: MaterialStateProperty.all<
+                                            shape: WidgetStateProperty.all<
                                                 RoundedRectangleBorder>(
                                               RoundedRectangleBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(7),
                                               ),
                                             ),
-                                            padding: MaterialStateProperty.all(
+                                            padding: WidgetStateProperty.all(
                                               const EdgeInsets.symmetric(
                                                   vertical: 0, horizontal: 15),
                                             ),

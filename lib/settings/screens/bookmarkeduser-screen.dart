@@ -12,7 +12,8 @@ import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:shimmer/shimmer.dart';
 
 class BookMarkedUserScreen extends StatelessWidget {
-  BookMarkedUserScreen({super.key});
+  const BookMarkedUserScreen({super.key});
+  @override
   Widget build(BuildContext context) {
     HomeController homeController = Get.find();
     homeController.getBookMarkedPhotographers();
@@ -139,7 +140,6 @@ class BookMarkedUserScreen extends StatelessWidget {
                                           ),
                                         );
 
-                                        ;
                                         return GestureDetector(
                                           onTap: () {
                                             PersistentNavBarNavigator

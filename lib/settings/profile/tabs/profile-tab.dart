@@ -19,6 +19,7 @@ class ProfileShow extends StatelessWidget {
   });
   ProfileController profileController = Get.find();
 
+  @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
         child: ProfileController().isVerifiedPhotographer == true
@@ -161,7 +162,7 @@ class ProfileShow extends StatelessWidget {
                   BorderRadius.circular(AlignmentConstants.borderRadius),
               child: FadeInImage.memoryNetwork(
                 placeholder: kTransparentImage,
-                image: profileController.profile!.value.coverImage == ""
+                image: profileController.profile.value.coverImage == ""
                     ? 'https://via.placeholder.com/150'
                     : profileController.profile.value.coverImage!,
                 width: double.infinity,

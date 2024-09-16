@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
 
 Widget withdrawCard(String? symbol, BuildContext context, int? amount) {
   return Container(
@@ -19,7 +18,7 @@ Widget withdrawCard(String? symbol, BuildContext context, int? amount) {
       children: [
         Center(
           child: Text(
-            '${symbol} ${amount!.toStringAsFixed(0)}',
+            '$symbol ${amount!.toStringAsFixed(0)}',
             style: const TextStyle(
               color: ColorConsts.kHeadingsAndLogosColor,
               fontSize: 22,

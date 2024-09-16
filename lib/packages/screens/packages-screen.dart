@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -21,6 +20,8 @@ class PackagesScreen extends StatelessWidget {
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
   PackagesController packagesController = Get.find();
+
+  PackagesScreen({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(

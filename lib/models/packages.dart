@@ -5,8 +5,6 @@
 import 'dart:convert';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/portfolio.dart';
-import 'package:nyoko/models/profile.dart';
-import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 
 class PackageModel {
   PackageModel({

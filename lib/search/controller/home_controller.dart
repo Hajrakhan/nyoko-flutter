@@ -1,11 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookmark.dart';
-import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
@@ -26,6 +23,7 @@ class HomeController extends GetxController {
     if (response == 200) {
       return true;
     }
+    return null;
   }
 
   @override

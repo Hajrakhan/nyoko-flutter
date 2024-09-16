@@ -17,6 +17,8 @@ import 'package:shimmer/shimmer.dart';
 class NotificationsScreenPhotographer extends StatelessWidget {
   NotificationController notificationController = Get.find();
   ChatControllerGetx chatControllerGetx = Get.find();
+
+  NotificationsScreenPhotographer({super.key});
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
@@ -45,7 +47,7 @@ class NotificationsScreenPhotographer extends StatelessWidget {
                   ],
                   tabBarProperties: tabBarProperties,
                   views: [
-                    ChatTab(),
+                    const ChatTab(),
                     NotificationTab(),
                     AnnouncementsTab(),
                   ],
@@ -122,7 +124,7 @@ class NotificationsScreenPhotographer extends StatelessWidget {
               borderSide: const BorderSide(
                   color: ColorConsts.kCancelButtonColor, width: 1),
             ),
-            child: Text('title'),
+            child: const Text('title'),
           ),
         ),
       );

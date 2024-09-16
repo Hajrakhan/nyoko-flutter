@@ -2,13 +2,11 @@ import 'dart:typed_data';
 import 'dart:io';
 import 'dart:async';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:gal/gal.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/models/deliverable.dart';
@@ -17,7 +15,6 @@ import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:workmanager/workmanager.dart';
 
 class PhotovaultController extends GetxController {
   List<String> files = [];
@@ -29,10 +26,6 @@ class PhotovaultController extends GetxController {
       "https://ucee38c67402d5c0a083fdeba4a7.dl.dropboxusercontent.com/cd/0/inline/CUvOhRo1IvD6-JXXsjsR0nMYEDdo7KSLAnqtnNPZAgOsJLaCTZsyXHaSRfz69T9BGLLovKRwThgDoNGam6xyK_KPKKWnmtuVLTzWB2SZ9jUB5kLmbkG7v2mfnSQj0J0CUmPHwN5vB1iGanePcXDfAH_F/file#";
   FileManagerController filerManagerController =
       Get.put(FileManagerController());
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   setVariables(bookingId) {
     filerManagerController.allFiles.value = [];
@@ -214,7 +207,7 @@ class PhotovaultController extends GetxController {
           notify(
               text1: 'Downloading',
               text2:
-                  'Downloaded $progress% (${rec! ~/ 1024}KB / ${total! ~/ 1024}KB)',
+                  'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)',
               sound: false,
               progress: progress,
               filePath: filePath);
@@ -358,7 +351,7 @@ class PhotovaultController extends GetxController {
         text2: '',
         sound: false);
     var dio = Dio();
-    var filePath;
+    String filePath;
     var fileName = "${DateTime.now().toString()}.pdf";
     if (Platform.isIOS) {
       var dir = await getApplicationDocumentsDirectory();

@@ -423,4 +423,5 @@ Future<bool?> checkForPermissions(context) async {
   } else {
     await Permission.photos.request();
   }
+  return null;
 }

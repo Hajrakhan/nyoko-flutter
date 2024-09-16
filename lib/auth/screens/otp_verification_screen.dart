@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
@@ -33,7 +32,7 @@ class OtpVerificationScreen extends StatelessWidget {
                         padding: const EdgeInsets.only(
                             bottom: 10, left: 10, right: 10),
                         child: InfoWidget(
-                          content: controller.error!.value,
+                          content: controller.error.value,
                           type: controller.isError.value == true
                               ? AppString.error
                               : AppString.success,

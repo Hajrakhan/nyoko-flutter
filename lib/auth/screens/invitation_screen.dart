@@ -10,6 +10,7 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class SignupInvitationScreen extends GetView<SignupInviteController> {
   SignupInvitationScreen({super.key});
+  @override
   SignupInviteController controller = Get.put(SignupInviteController());
 
   @override

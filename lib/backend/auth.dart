@@ -38,7 +38,7 @@ class Auth {
       } else {
         return response.statusCode;
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -67,7 +67,7 @@ class Auth {
         },
       );
       return response;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }

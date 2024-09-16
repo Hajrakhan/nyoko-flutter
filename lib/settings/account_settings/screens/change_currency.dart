@@ -14,6 +14,8 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 class ChangeCurrency extends StatelessWidget {
   ProfileController profileController = Get.put(ProfileController());
 
+  ChangeCurrency({super.key});
+
   @override
   Widget build(BuildContext context) {
     profileController.getMyCurrency();
@@ -40,7 +42,7 @@ class ChangeCurrency extends StatelessWidget {
                           ? Container(
                               padding: const EdgeInsets.only(bottom: 10),
                               child: InfoWidget(
-                                content: profileController.error.value!,
+                                content: profileController.error.value,
                                 type: profileController.isError.value == true
                                     ? AppString.error
                                     : AppString.success,
