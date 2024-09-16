@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
@@ -86,8 +87,8 @@ class ImageTile extends StatelessWidget {
               child: ClipRRect(
                 borderRadius:
                     BorderRadius.circular(AlignmentConstants.borderRadius),
-                child: CachedNetworkImage(
-                  imageUrl: imageUrl,
+                child: imageLoader(
+                  imageUrl,
                   fit: BoxFit.cover,
                 ),
               ),

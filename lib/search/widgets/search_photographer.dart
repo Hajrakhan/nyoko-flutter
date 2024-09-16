@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
@@ -94,33 +95,10 @@ class SearchPhotographer extends StatelessWidget {
             leading: CircleAvatar(
               radius: 30,
               child: ClipOval(
-                child: CachedNetworkImage(
-                  placeholder: (context, url) => Center(
-                    child: Shimmer.fromColors(
-                      baseColor: Colors.black,
-                      highlightColor: Colors.grey,
-                      child: const SizedBox(
-                        height: 70,
-                        width: 70,
-                      ),
-                    ),
-                  ),
-                  errorWidget: (context, url, c) => Center(
-                    child: Shimmer.fromColors(
-                      baseColor: Colors.black,
-                      highlightColor: Colors.grey,
-                      child: const SizedBox(
-                        height: 70,
-                        width: 70,
-                      ),
-                    ),
-                  ),
-                  fit: BoxFit.cover,
-                  width: 70,
+                child: imageLoader(
+                  suggestion.profilePhoto ?? "",
                   height: 70,
-                  imageUrl: suggestion.profilePhoto! != ""
-                      ? suggestion.profilePhoto!
-                      : 'assets/spinner.gif',
+                  width: 70,
                 ),
               ),
             ),

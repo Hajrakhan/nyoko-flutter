@@ -14,6 +14,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
+import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
@@ -185,11 +187,11 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                         bool? temp =
                                             await checkForPermissions(context);
                                         if (temp == true) {
-                                          ImagePicker()
-                                              .pickImage(
-                                                  source: ImageSource.gallery,
-                                                  requestFullMetadata: false)
-                                              .then((value) {
+                                          pickImage(
+                                            maxWidth: 1920,
+                                            maxHeight: 1080,
+                                            imageQuality: 80,
+                                          ).then((value) {
                                             packagesController.selectedImagePath
                                                 .value = value!.path;
                                           });
@@ -201,11 +203,11 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                         bool? temp =
                                             await checkForPermissions(context);
                                         if (temp == true) {
-                                          ImagePicker()
-                                              .pickImage(
-                                                  source: ImageSource.gallery,
-                                                  requestFullMetadata: false)
-                                              .then((value) {
+                                          pickImage(
+                                            maxWidth: 1920,
+                                            maxHeight: 1080,
+                                            imageQuality: 80,
+                                          ).then((value) {
                                             packagesController.selectedImagePath
                                                 .value = value!.path;
                                           });
@@ -1399,20 +1401,12 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                                         height: 350,
                                                         color: ColorConsts
                                                             .kBackgroundColor,
-                                                        child:
-                                                            CachedNetworkImage(
-                                                          imageUrl: profileController
+                                                        child: imageLoader(
+                                                          profileController
                                                               .portfolioController
                                                               .portfolio[
                                                                   _currentIndex!]
                                                               .file,
-                                                          fit: BoxFit
-                                                              .contain, // Use BoxFit.contain to center and prevent stretching
-                                                          width: MediaQuery.of(
-                                                                      context)
-                                                                  .size
-                                                                  .width *
-                                                              0.95,
                                                         ),
                                                       ),
                                                     ),
@@ -1625,13 +1619,12 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                             profileController.profile.value.idCard != null
                         ? GestureDetector(
                             onTap: uploadIdCard,
-                            child: Container(
-                                height: 250,
-                                width: double.infinity,
-                                child: CachedNetworkImage(
-                                    fit: BoxFit.fitWidth,
-                                    imageUrl: profileController
-                                        .profile.value.idCard!)),
+                            child: SizedBox(
+                              height: 250,
+                              width: double.infinity,
+                              child: imageLoader(
+                                  profileController.profile.value.idCard!),
+                            ),
                           )
                         : Container(
                             height: 250,
@@ -1721,9 +1714,11 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   uploadIdCard() async {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker()
-          .pickImage(source: ImageSource.gallery, requestFullMetadata: false)
-          .then((value) async {
+      pickImage(
+        maxWidth: 1920,
+        maxHeight: 1080,
+        imageQuality: 80,
+      ).then((value) async {
         if (value != null) {
           EasyLoading.show(status: "Uploading");
           String status = await ProfileController().uplaodIdCard(value.path);

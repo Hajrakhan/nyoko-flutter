@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/backend/user.dart';
@@ -182,26 +183,19 @@ class PhotographerProfile extends StatelessWidget {
               SizedBox(
                 height: 100,
                 width: 100,
-                child: CachedNetworkImage(
-                  imageUrl: profile.profilePhoto == null
+                child: imageLoader(
+                  profile.profilePhoto == null
                       ? 'https://via.placeholder.com/150'
                       : '${profile.profilePhoto}',
-                  imageBuilder: (context, imageProvider) => Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        image: DecorationImage(
-                          image: imageProvider,
-                          fit: BoxFit.cover,
-                        )),
-                  ),
-                  errorWidget: (context, url, error) => Icon(Icons.error),
+                  fit: BoxFit.cover,
+                  borderRadius: [12, 12, 12, 12],
                 ),
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
               if (profile.dataVerified == true)
                 const Text(
                   'Photographer',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     color: ColorConsts.kBodyTextColor,
                     fontFamily: kFontFamily,
@@ -749,20 +743,12 @@ class PhotographerProfile extends StatelessWidget {
                   height: 20,
                 ),
                 ClipOval(
-                  child: CachedNetworkImage(
-                    imageUrl: '${snapshot.profilePhoto}',
-                    imageBuilder: (context, imageProvider) => Container(
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          image: DecorationImage(
-                            image: imageProvider,
-                            fit: BoxFit.cover,
-                          )),
-                    ),
-                    errorWidget: (context, url, error) => Icon(Icons.error),
-                    fit: BoxFit.cover,
-                    width: 90,
+                  child: imageLoader(
+                    snapshot.profilePhoto ?? 'https://via.placeholder.com/150',
                     height: 90,
+                    width: 90,
+                    fit: BoxFit.cover,
+                    borderRadius: [12, 12, 12, 12],
                   ),
                 ),
                 Container(

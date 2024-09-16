@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/view-package.dart';
@@ -215,36 +216,8 @@ class PackagesScreen extends StatelessWidget {
           children: [
             Hero(
               tag: 'packageImage$image$id',
-              child: CachedNetworkImage(
-                imageUrl: image,
-                imageBuilder: (context, imageProvider) => Container(
-                  height: 200,
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(7),
-                      topRight: Radius.circular(7),
-                    ),
-                    image: DecorationImage(
-                      image: imageProvider,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                placeholder: (context, url) => Center(
-                  child: Shimmer.fromColors(
-                    baseColor: Colors.black,
-                    highlightColor: Colors.grey,
-                    child: const SizedBox(
-                      height: 200,
-                      child: Icon(
-                        Icons.image,
-                        size: 50,
-                      ),
-                    ),
-                  ),
-                ),
-                errorWidget: (context, url, error) => const Icon(Icons.error),
-              ),
+              child:
+                  imageLoader(image, borderRadius: [10, 10, 0, 0], height: 200),
             ),
             const SizedBox(height: 20),
             Row(

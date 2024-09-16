@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/create-booking-screen.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
@@ -175,13 +176,11 @@ class PackageDetails extends StatelessWidget {
                                                   BorderRadius.circular(
                                                       AlignmentConstants
                                                           .borderRadius),
-                                              child: CachedNetworkImage(
-                                                imageUrl:
-                                                    photographerFullProfile!
-                                                        .bookingItems![index!]!
-                                                        .portfolioImages![
-                                                            index1]
-                                                        .file,
+                                              child: imageLoader(
+                                                photographerFullProfile!
+                                                    .bookingItems![index!]
+                                                    .portfolioImages![index1]
+                                                    .file,
                                                 fit: BoxFit.cover,
                                               ),
                                             ),
@@ -301,7 +300,7 @@ class PackageDetails extends StatelessWidget {
                       },
                       itemBuilder: (context, index1) {
                         return PhotoView(
-                          imageProvider: CachedNetworkImageProvider(
+                          imageProvider: imageLoaderProvider(
                               photographerFullProfile!.bookingItems![index!]
                                   .portfolioImages![currentIndex!].file),
                           minScale: PhotoViewComputedScale.contained * 0.9,

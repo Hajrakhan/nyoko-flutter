@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
@@ -64,25 +65,12 @@ class BlockedUsersScreen extends GetView {
                                 child: Row(
                                   children: [
                                     ClipOval(
-                                      child: CachedNetworkImage(
-                                        imageUrl:
-                                            '${accountController.blockedUsers[i].blockedUser!.profilePhoto}',
-                                        imageBuilder:
-                                            (context, imageProvider) =>
-                                                Container(
-                                          decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
-                                              image: DecorationImage(
-                                                image: imageProvider,
-                                                fit: BoxFit.cover,
-                                              )),
-                                        ),
-                                        errorWidget: (context, url, error) =>
-                                            const Icon(Icons.error),
-                                        fit: BoxFit.cover,
-                                        width: 60,
+                                      child: imageLoader(
+                                        '${accountController.blockedUsers[i].blockedUser!.profilePhoto}',
                                         height: 60,
+                                        width: 60,
+                                        fit: BoxFit.cover,
+                                        borderRadius: [6, 6, 6, 6],
                                       ),
                                     ),
                                     const SizedBox(

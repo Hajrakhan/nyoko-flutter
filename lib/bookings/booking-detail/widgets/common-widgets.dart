@@ -7,6 +7,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
@@ -52,27 +53,8 @@ class CommonWidgets {
                     radius: 50,
                     backgroundColor: ColorConsts.kCardsColor,
                     child: ClipOval(
-                      child: CachedNetworkImage(
-                        imageUrl: profilePicture!,
-                        fit: BoxFit.cover,
-                        width: 90,
-                        height: 90,
-                        placeholder: (context, url) => Center(
-                          child: Shimmer.fromColors(
-                            baseColor: Colors.grey,
-                            highlightColor: Colors.white,
-                            child: const Icon(
-                              Icons.person,
-                              color: Colors.black,
-                              size: 30,
-                            ),
-                          ),
-                        ),
-                        errorWidget: (context, url, error) => const Icon(
-                          Icons.error,
-                          color: Colors.red,
-                        ),
-                      ),
+                      child:
+                          imageLoader(profilePicture!, width: 90, height: 90),
                     ),
                   ),
                 ),

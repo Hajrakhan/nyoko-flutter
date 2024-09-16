@@ -4,6 +4,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/transactions.dart';
@@ -118,8 +119,8 @@ class ProfileController extends GetxController {
     homeAdress.text = profile.value.homeLocation!;
     if (profile.value.dateBirth != null) {
       dobController.value.text =
-          '${profile.value.dateBirth!.day} ${monthName(profile.value.dateBirth!.month!)} ${profile.value.dateBirth!.year}';
-      initialValue!.value = profile.value.dateBirth!;
+          '${profile.value.dateBirth!.day} ${monthName(profile.value.dateBirth!.month)} ${profile.value.dateBirth!.year}';
+      initialValue.value = profile.value.dateBirth!;
     }
     selectedDate = profile.value.dateBirth;
     phoneController.text = profile.value.phone!;
@@ -239,7 +240,6 @@ class ProfileController extends GetxController {
   Future<String> uplaodIdCard(
     String nationalId,
   ) async {
-    print('nation id is $nationalId, ');
     String status = await Profile.uploadIdCard(nationalId);
     return status;
   }
@@ -247,22 +247,19 @@ class ProfileController extends GetxController {
   Future<String> uplaodPortfolioPdf(
     String portfolio,
   ) async {
-    print('nation id is $portfolio, ');
     String status = await Profile.uploadPortfoliopdf(portfolio);
     return status;
   }
 
   Future<String> becomePhotographer() async {
     String? status = await Profile.becomeAPhotographer();
-    return status!;
+    return status;
   }
 
   uploadCoverPhoto(context) async {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker()
-          .pickImage(source: ImageSource.gallery, requestFullMetadata: false)
-          .then((value) {
+      await pickImage().then((value) {
         if (value != null) {
           EasyLoading.show(status: 'Uploading');
           Profile.updateCoverPhoto(value.path).then((value) async => {
@@ -281,6 +278,10 @@ class ProfileController extends GetxController {
                   }
               });
         }
+      }).onError((err, stackTrace) {
+        EasyLoading.dismiss();
+        error.value = err.toString();
+        isError.value = true;
       });
     }
   }
@@ -303,9 +304,12 @@ class ProfileController extends GetxController {
   uploadProfileImage(context) async {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker()
-          .pickImage(source: ImageSource.gallery, requestFullMetadata: false)
-          .then((value) {
+      await pickImage(
+        maxSizeMB: 10,
+        maxWidth: 600,
+        maxHeight: 600,
+        imageQuality: 80,
+      ).then((value) {
         if (value != null) {
           EasyLoading.show(status: 'Uploading');
           Profile.updateProfileImage(value.path).then((value) => {
@@ -324,6 +328,10 @@ class ProfileController extends GetxController {
                   }
               });
         }
+      }).onError((err, stackTrace) {
+        EasyLoading.dismiss();
+        error.value = err.toString();
+        isError.value = true;
       });
     }
   }

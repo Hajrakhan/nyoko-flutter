@@ -15,6 +15,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -503,20 +504,24 @@ class _MessagingScreenState extends State<MessagingScreen> {
   selectImageFromGallery() async {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker()
-          .pickMultiImage(
-              requestFullMetadata: false, imageQuality: 100, limit: 10)
-          .then((value) async {
-        setState(() {
-          bottomsheets = false;
-        });
-        if (value.isNotEmpty) {
+      pickImages(
+        maxWidth: 1920,
+        maxHeight: 1080,
+        imageQuality: 80,
+      ).then((value) async {
+        if (value != null) {
           setState(() {
-            image = value;
-            currentIndex = 0;
+            bottomsheets = false;
           });
-
-          _showImagePreview(context);
+          if (value.isNotEmpty) {
+            setState(() {
+              image = value;
+              currentIndex = 0;
+            });
+            if (mounted) {
+              _showImagePreview(context);
+            }
+          }
         }
       });
     }
@@ -525,9 +530,12 @@ class _MessagingScreenState extends State<MessagingScreen> {
   selectImageFromCamera() async {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker()
-          .pickImage(source: ImageSource.camera, requestFullMetadata: false)
-          .then((value) async {
+      pickImage(
+        source: ImageSource.camera,
+        maxWidth: 1920,
+        maxHeight: 1080,
+        imageQuality: 80,
+      ).then((value) async {
         setState(() {
           bottomsheets = false;
         });
@@ -536,7 +544,9 @@ class _MessagingScreenState extends State<MessagingScreen> {
             image = [value];
             currentIndex = 0;
           });
-          _showImagePreview(context);
+          if (mounted) {
+            _showImagePreview(context);
+          }
         }
       });
     }

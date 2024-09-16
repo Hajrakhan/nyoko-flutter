@@ -1,16 +1,15 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/packages/widgets/packagedetail.dart';
-import 'package:shimmer/shimmer.dart';
 
 class PackagesSlider extends StatefulWidget {
-  PhotographerFullProfile? photographerFullProfile;
+  final PhotographerFullProfile? photographerFullProfile;
 
-  PackagesSlider({
+  const PackagesSlider({
     super.key,
     this.photographerFullProfile,
   });
@@ -26,7 +25,7 @@ class _PackagesSliderState extends State<PackagesSlider> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Container(
+        SizedBox(
           height: 480,
           child: PageView(
               onPageChanged: (i) {
@@ -57,7 +56,7 @@ class _PackagesSliderState extends State<PackagesSlider> {
                                 isScrollControlled: true,
                                 context: context,
                                 backgroundColor: ColorConsts.kCardsColor,
-                                constraints: BoxConstraints(),
+                                constraints: const BoxConstraints(),
                                 shape: const RoundedRectangleBorder(
                                   // <-- SEE HERE
                                   borderRadius: BorderRadius.vertical(
@@ -128,31 +127,11 @@ Widget packageCardProfile({
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CachedNetworkImage(
-            imageUrl: image,
-            imageBuilder: (context, imageProvider) => Container(
-              height: 300,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: imageProvider,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-            placeholder: (context, url) => Center(
-              child: Shimmer.fromColors(
-                baseColor: Colors.black,
-                highlightColor: Colors.grey,
-                child: const SizedBox(
-                  height: 300,
-                  child: Icon(
-                    Icons.image,
-                    size: 50,
-                  ),
-                ),
-              ),
-            ),
-            errorWidget: (context, url, error) => const Icon(Icons.error),
+          imageLoader(
+            image,
+            height: 300,
+            width: Get.width,
+            fit: BoxFit.cover,
           ),
           const SizedBox(height: 10),
           Padding(

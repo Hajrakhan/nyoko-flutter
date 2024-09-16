@@ -91,6 +91,7 @@ class ReviewSectionWidget extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 10),
                     child: GestureDetector(
                       onTap: () {
+                        print(photographerProfile!.dataVerified);
                         Navigator.push(
                           context,
                           MaterialPageRoute(

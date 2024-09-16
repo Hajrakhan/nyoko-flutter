@@ -7,6 +7,7 @@ import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
@@ -47,36 +48,12 @@ class ViewPackage extends StatelessWidget {
                   Hero(
                     tag:
                         'packageImage${packagesController.packages[index].bookingItem?.coverImage}',
-                    child: CachedNetworkImage(
-                      imageUrl: packagesController
+                    child: imageLoader(
+                      packagesController
                               .packages[index].bookingItem?.coverImage ??
                           "",
-                      placeholder: (context, url) => Center(
-                        child: Shimmer.fromColors(
-                          baseColor: Colors.black,
-                          highlightColor: Colors.grey,
-                          child: SizedBox(
-                            height: MediaQuery.of(context).size.height * 0.4,
-                            child: const Icon(
-                              Icons.image,
-                              size: 50,
-                            ),
-                          ),
-                        ),
-                      ),
-                      imageBuilder: (context, imageProvider) => Container(
-                        height: MediaQuery.of(context).size.height * 0.4,
-                        decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(10),
-                            topRight: Radius.circular(10),
-                          ),
-                          image: DecorationImage(
-                            image: imageProvider,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
+                      height: MediaQuery.of(context).size.height * 0.4,
+                      borderRadius: [10, 10, 0, 0],
                     ),
                   ),
                   const SizedBox(
@@ -242,14 +219,13 @@ class ViewPackage extends StatelessWidget {
                                                       BorderRadius.circular(
                                                           AlignmentConstants
                                                               .borderRadius),
-                                                  child: CachedNetworkImage(
-                                                    imageUrl: packagesController
+                                                  child: imageLoader(
+                                                    packagesController
                                                         .packages[index]
                                                         .bookingItem!
                                                         .portfolioImages![
                                                             index1]
                                                         .file,
-                                                    fit: BoxFit.cover,
                                                   ),
                                                 ),
                                               ),
@@ -593,9 +569,11 @@ class ViewPackage extends StatelessWidget {
                       },
                       itemBuilder: (context, index1) {
                         return PhotoView(
-                          imageProvider: CachedNetworkImageProvider(
-                              packagesController.packages[index].bookingItem!
-                                  .portfolioImages![currentIndex].file),
+                          imageProvider: imageLoaderProvider(packagesController
+                              .packages[index]
+                              .bookingItem!
+                              .portfolioImages![currentIndex]
+                              .file),
                           minScale: PhotoViewComputedScale.contained * 0.9,
                           maxScale: PhotoViewComputedScale.covered * 2,
                           enableRotation: true,
