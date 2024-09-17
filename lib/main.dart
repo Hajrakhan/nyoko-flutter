@@ -368,7 +368,7 @@ class _MyAppState extends State<MyApp> {
                       id: id,
                     );
                   }
-                                }),
+                }),
             GoRoute(
                 path: AppRoutes.editPackageScreen,
                 builder: (context, __) => EditPkgWidget(index: 0)),
@@ -661,10 +661,8 @@ class _MyAppState extends State<MyApp> {
             hourMinuteColor: ColorConsts.kHeadingsAndLogosColor,
             dayPeriodColor: ColorConsts.kHeadingsAndLogosColor,
             cancelButtonStyle: ButtonStyle(
-              backgroundColor:
-                  WidgetStateProperty.all(ColorConsts.kCardsColor),
-              foregroundColor:
-                  WidgetStateProperty.all(ColorConsts.kCardsColor),
+              backgroundColor: WidgetStateProperty.all(ColorConsts.kCardsColor),
+              foregroundColor: WidgetStateProperty.all(ColorConsts.kCardsColor),
             ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
@@ -821,5 +819,4 @@ class InitializationController extends GetxController {
       dashboardController.getDashboardData();
     } else {}
   }
-
 }

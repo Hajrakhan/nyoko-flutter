@@ -9,7 +9,6 @@ import 'package:nyoko/search/controller/home_controller.dart';
 class LifecycleController extends GetxController with WidgetsBindingObserver {
   @override
   void onInit() {
-    print('hiiidsdddddddd');
     super.onInit();
     WidgetsBinding.instance.addObserver(this);
   }
