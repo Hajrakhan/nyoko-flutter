@@ -2,7 +2,7 @@ name: nyoko
 description: A new Flutter project.
 publish_to: "none"
 
-version: 1.1.1+11
+version: 1.1.1+25
 
 environment:
   sdk: ">=2.18.4 <3.0.0"
@@ -10,7 +10,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
 
   cupertino_icons: ^1.0.2
   flutter_svg: ^2.0.7
@@ -42,7 +41,9 @@ dependencies:
   web_socket_channel: ^2.2.0
   dotted_border: ^2.0.0+3
   readmore: ^2.2.0
+
   carousel_slider_plus: ^6.0.0
+
   url_launcher: ^6.1.7
   flutter_spinkit: ^5.1.0
   badges: ^3.0.2
@@ -62,24 +63,23 @@ dependencies:
   go_router: ^13.0.1
   onboarding: ^3.1.0
   animated_text_kit: ^4.2.2
-  sentry_flutter: ^7.12.0
+  sentry_flutter: ^8.8.0
   infinite_scroll_pagination: ^4.0.0
   table_calendar: ^3.0.9
   geocoding: ^2.1.1
   google_maps_flutter: ^2.2.3
   google_places_flutter: ^2.0.6
   flutter_google_places_sdk: ^0.3.6
-  get:  ^4.6.6
+  get: ^4.6.6
   mockito: ^5.4.4
-  firebase_core: ^3.2.0 
+  firebase_core: ^3.2.0
   firebase_analytics: ^11.2.0
   open_file_manager: ^1.0.2
   flutter_localizations: # Add this line
     sdk: flutter
   firebase_messaging: ^15.0.3
   firebase_in_app_messaging: ^0.8.0+3
-
-
+  flutter_uxcam: ^2.5.4
 dev_dependencies:
   flutter_test:
     sdk: flutter
