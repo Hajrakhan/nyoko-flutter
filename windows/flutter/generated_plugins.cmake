@@ -8,7 +8,9 @@ list(APPEND FLUTTER_PLUGIN_LIST
   firebase_core
   gal
   permission_handler_windows
+  sentry_flutter
   syncfusion_pdfviewer_windows
+
   url_launcher_windows
 )
 

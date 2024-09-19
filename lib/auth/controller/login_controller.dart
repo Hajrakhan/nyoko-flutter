@@ -1,8 +1,10 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -76,6 +78,9 @@ class LoginController extends GetxController {
         EasyLoading.dismiss();
         analytics.logLogin(loginMethod: "email");
 
+        FlutterUxcam.setUserIdentity(
+          loginModel.email,
+        );
         GoRouter.of(context).pushReplacement('/');
       }
       if (status == 401) {
