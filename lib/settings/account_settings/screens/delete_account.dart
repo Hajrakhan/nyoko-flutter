@@ -172,7 +172,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                                   'Deleting account is permanent.',
                                   style: AppStyles.captionLightBold(),
                                 ),
-                                Container(
+                                SizedBox(
                                   width:
                                       MediaQuery.of(context).size.width * 0.7,
                                   child: Text(deleteText,
@@ -263,7 +263,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
         // isDismissible: true,
         isScrollControlled: true,
         context: context,
-        constraints: BoxConstraints(),
+        constraints: const BoxConstraints(),
         backgroundColor: ColorConsts.kCardsColor,
         shape: const RoundedRectangleBorder(
           // <-- SEE HERE
@@ -330,7 +330,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                         )
                       : const SizedBox.shrink(),
                   Padding(
-                    padding: EdgeInsets.only(top: 20),
+                    padding: const EdgeInsets.only(top: 20),
                     child: inputField(
                         title: 'Current Password',
                         controller: _passController,
@@ -387,7 +387,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                                     PersistentNavBarNavigator.pushNewScreen(
                                       context,
                                       withNavBar: false,
-                                      screen: SplashScreen(),
+                                      screen: const SplashScreen(),
                                     ),
                                   });
                             } else if (value == 403) {
@@ -408,15 +408,15 @@ class _DeleteAccountState extends State<DeleteAccount> {
                         }
                       },
                       style: ButtonStyle(
-                        backgroundColor: MaterialStateProperty.all(
+                        backgroundColor: WidgetStateProperty.all(
                             ColorConsts.kHeadingsAndLogosColor),
                         shape:
-                            MaterialStateProperty.all<RoundedRectangleBorder>(
+                            WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(7),
                           ),
                         ),
-                        padding: MaterialStateProperty.all(
+                        padding: WidgetStateProperty.all(
                           const EdgeInsets.symmetric(
                               vertical: 10, horizontal: 25),
                         ),

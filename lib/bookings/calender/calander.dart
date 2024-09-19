@@ -260,7 +260,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                     onRangeSelected: (start, end, focusedDay) async {
                       setState(() {
                         _rangeStart = start!;
-                        _date = start!;
+                        _date = start;
                         _rangeEnd = end ?? start;
                       });
                     },
@@ -334,8 +334,8 @@ class _CalenderScreenState extends State<CalenderScreen> {
       DateTime rangeEndNew =
           DateTime(_rangeEnd.year, _rangeEnd.month, _rangeEnd.day);
 
-      return bookingDate.isAfter(rangeStartedNew.subtract(Duration(days: 1))) &&
-          bookingDate.isBefore(rangeEndNew.add(Duration(days: 1)));
+      return bookingDate.isAfter(rangeStartedNew.subtract(const Duration(days: 1))) &&
+          bookingDate.isBefore(rangeEndNew.add(const Duration(days: 1)));
     }).toList();
 
     bookings.sort((a, b) => a.startDate!.compareTo(b.startDate!));

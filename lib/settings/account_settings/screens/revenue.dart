@@ -208,7 +208,7 @@ class RevenueScreen extends StatelessWidget {
                                             dateConverterdMMMYY(
                                                 profileController
                                                     .transactions
-                                                    .value!
+                                                    .value
                                                     .data![index - 1]
                                                     .created!),
                                           ),

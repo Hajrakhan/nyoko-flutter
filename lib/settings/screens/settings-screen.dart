@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -31,10 +30,9 @@ import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
-import 'package:provider/provider.dart';
 
 class SettingScreen extends StatelessWidget {
-  SettingScreen({super.key});
+  const SettingScreen({super.key});
   final bool isSwitching = false;
 
   @override
@@ -92,7 +90,7 @@ class SettingScreen extends StatelessWidget {
                                   ProfileController().ableToRequest;
                               if (ableToRequest) {
                                 PersistentNavBarNavigator.pushNewScreen(context,
-                                    screen: OnboardasPhotographer());
+                                    screen: const OnboardasPhotographer());
                               } else {
                                 settingController.switchProfile(context);
                               }
@@ -148,7 +146,7 @@ class SettingScreen extends StatelessWidget {
                             ),
                             onTap: () {
                               PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: BookMarkedUserScreen());
+                                  screen: const BookMarkedUserScreen());
                             },
                           )
                         : const SizedBox(),
@@ -185,7 +183,7 @@ class SettingScreen extends StatelessWidget {
                         settingController.clearFeilds();
 
                         PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: FeedBackScreen());
+                            screen: const FeedBackScreen());
                       },
                     ),
                     divider(),
@@ -209,7 +207,7 @@ class SettingScreen extends StatelessWidget {
                         settingController.clearFeilds();
 
                         PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: InviteScreen());
+                            screen: const InviteScreen());
                       },
                     ),
                     divider(),
@@ -219,7 +217,7 @@ class SettingScreen extends StatelessWidget {
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: PrivacyPolicy());
+                            screen: const PrivacyPolicy());
                       },
                     ),
 
@@ -234,7 +232,7 @@ class SettingScreen extends StatelessWidget {
                       },
                     ),
                     divider(),
-                    settingController.isLogedIn!
+                    settingController.isLogedIn
                         ? settingTile(
                             title: 'Logout',
                             icon: const Icon(Icons.logout_outlined,
@@ -259,7 +257,7 @@ class SettingScreen extends StatelessWidget {
                                       PersistentNavBarNavigator.pushNewScreen(
                                         context,
                                         withNavBar: false,
-                                        screen: SplashScreen(),
+                                        screen: const SplashScreen(),
                                       )
                                     },
                                   );

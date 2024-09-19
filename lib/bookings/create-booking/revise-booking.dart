@@ -145,11 +145,11 @@ class ReviseBookingScreen extends StatelessWidget {
                                                       createBookingController
                                                           .location.value,
                                                   onLocationSelected:
-                                                      (value, _myLocation) {
-                                                    String lat = _myLocation
+                                                      (value, myLocation) {
+                                                    String lat = myLocation
                                                         .latitude
                                                         .toString();
-                                                    String lng = _myLocation
+                                                    String lng = myLocation
                                                         .longitude
                                                         .toString();
                                                     createBookingController
@@ -202,7 +202,7 @@ class ReviseBookingScreen extends StatelessWidget {
               ),
             ),
 
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Container(
@@ -227,7 +227,7 @@ class ReviseBookingScreen extends StatelessWidget {
                   keyboardType: TextInputType.text,
                   autofocus: false,
                   onFieldSubmitted: (value) {
-                    FocusScope.of(context!).nextFocus();
+                    FocusScope.of(context).nextFocus();
                   },
                   enableSuggestions: false,
                   cursorColor: ColorConsts.kHeadingsAndLogosColor,
@@ -248,7 +248,7 @@ class ReviseBookingScreen extends StatelessWidget {
                     ),
                     alignLabelWithHint: true,
                     isDense: true,
-                    contentPadding: EdgeInsets.only(
+                    contentPadding: const EdgeInsets.only(
                         left: 20, top: 0, bottom: 10, right: 20),
                     filled: true,
                     counterStyle: const TextStyle(
@@ -263,7 +263,7 @@ class ReviseBookingScreen extends StatelessWidget {
                   )),
             ),
 
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
 
@@ -275,14 +275,14 @@ class ReviseBookingScreen extends StatelessWidget {
                 onPressed: () => createBookingController.revise(
                     context, bookingModel.id, chatId),
                 style: ButtonStyle(
-                  backgroundColor: MaterialStateProperty.all(
+                  backgroundColor: WidgetStateProperty.all(
                       ColorConsts.kHeadingsAndLogosColor),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                     RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(7),
                     ),
                   ),
-                  padding: MaterialStateProperty.all(
+                  padding: WidgetStateProperty.all(
                     const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
                   ),
                 ),
@@ -357,7 +357,7 @@ class ReviseBookingScreen extends StatelessWidget {
               child: createBookingController.selectedPkg != null
                   ? RichText(
                       text: TextSpan(
-                        text: createBookingController.selectedPkg!.value!.name,
+                        text: createBookingController.selectedPkg!.value.name,
                         style: const TextStyle(
                           fontSize: 15,
                           fontFamily: kFontFamily,
@@ -492,7 +492,7 @@ class ReviseBookingScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text("TIME", style: AppStyles.captionSemiBold()),
-                            Icon(
+                            const Icon(
                               Icons.access_time,
                               size: 11,
                               color: ColorConsts.kBodyTextColor,

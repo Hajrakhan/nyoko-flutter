@@ -324,7 +324,6 @@ class Bookings {
 
   //create a booking item
   Future<int> createnewBookingItem(CreateBookingItem bookingItem) async {
-    print(bookingItem.toMap());
     try {
       final response = await ApiWrapper.createPackageWithMultipart(
           '/booking/bookingItem/',

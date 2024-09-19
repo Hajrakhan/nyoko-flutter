@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -15,6 +14,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -62,13 +62,13 @@ class _MessagingScreenState extends State<MessagingScreen> {
     canRequestFocus: true,
   );
   LatLng? myLocation = const LatLng(25.270192, 51.528550);
-  double _sizeKbs = 0;
+  final double _sizeKbs = 0;
   final int maxSizeKbs = 19 * 1024;
   final TextEditingController _searchController = TextEditingController();
   bool isMapDragged = false;
   List<XFile> image = [];
   FilePickerResult? filePicked;
-  Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
+  final Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
   GoogleMapController? mapController;
   MessagingController messagingController = Get.put(MessagingController());
   int currentIndex = 0;
@@ -181,7 +181,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                   return Shimmer.fromColors(
                                     baseColor: Colors.grey[300]!,
                                     highlightColor:
-                                        const Color.fromRGBO(245, 245, 245, 1)!,
+                                        const Color.fromRGBO(245, 245, 245, 1),
                                     child: Container(
                                       padding: const EdgeInsets.only(
                                           top: 8, left: 8, right: 8),
@@ -337,7 +337,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                           zoom: 16,
                                         ),
                                         latLng: messagingController
-                                            .messages[index!].latlng!,
+                                            .messages[index].latlng!,
                                         index: index,
                                         isMe: ProfileController().isMe(null,
                                             username: messagingController
@@ -503,20 +503,24 @@ class _MessagingScreenState extends State<MessagingScreen> {
   selectImageFromGallery() async {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker()
-          .pickMultiImage(
-              requestFullMetadata: false, imageQuality: 100, limit: 10)
-          .then((value) async {
-        setState(() {
-          bottomsheets = false;
-        });
-        if (value.isNotEmpty) {
+      pickImages(
+        maxWidth: 1920,
+        maxHeight: 1080,
+        imageQuality: 80,
+      ).then((value) async {
+        if (value != null) {
           setState(() {
-            image = value;
-            currentIndex = 0;
+            bottomsheets = false;
           });
-
-          _showImagePreview(context);
+          if (value.isNotEmpty) {
+            setState(() {
+              image = value;
+              currentIndex = 0;
+            });
+            if (mounted) {
+              _showImagePreview(context);
+            }
+          }
         }
       });
     }
@@ -525,9 +529,12 @@ class _MessagingScreenState extends State<MessagingScreen> {
   selectImageFromCamera() async {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker()
-          .pickImage(source: ImageSource.camera, requestFullMetadata: false)
-          .then((value) async {
+      pickImage(
+        source: ImageSource.camera,
+        maxWidth: 1920,
+        maxHeight: 1080,
+        imageQuality: 80,
+      ).then((value) async {
         setState(() {
           bottomsheets = false;
         });
@@ -536,7 +543,9 @@ class _MessagingScreenState extends State<MessagingScreen> {
             image = [value];
             currentIndex = 0;
           });
-          _showImagePreview(context);
+          if (mounted) {
+            _showImagePreview(context);
+          }
         }
       });
     }
@@ -556,7 +565,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
       });
 
       if (result != null) {
-        final size = result!.files.first.size;
+        final size = result.files.first.size;
         if (_sizeKbs > maxSizeKbs) {
           showSnackBar(
               "Unable to send file as the file size is greater than 16mb.",
@@ -587,7 +596,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                   Positioned(
                       top: 10,
                       left: 10,
-                      child: Container(
+                      child: SizedBox(
                         width: MediaQuery.of(context).size.width,
                         child: Row(children: [
                           Expanded(
@@ -661,7 +670,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                             onCameraIdle: () async {
                               FocusManager.instance.primaryFocus?.unfocus();
                               //user dragged map
-                              if (isMapDragged!) {
+                              if (isMapDragged) {
                                 final GoogleMapController controller =
                                     await _controller.future;
 
@@ -779,7 +788,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
             ),
           ),
         ),
-        boxDecoration: BoxDecoration(border: null),
+        boxDecoration: const BoxDecoration(border: null),
         debounceTime: 500, // default 600 ms,
         isLatLngRequired: true, // if you required coordinates from place detail
         getPlaceDetailWithLatLng: (Prediction prediction) async {
@@ -816,7 +825,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
               padding: const EdgeInsets.all(0),
               margin: const EdgeInsets.symmetric(horizontal: 10),
               child: ListTile(
-                contentPadding: EdgeInsets.all(0),
+                contentPadding: const EdgeInsets.all(0),
                 leading: const Icon(
                   Icons.location_on_outlined,
                   color: ColorConsts.kCancelButtonColor,
@@ -838,7 +847,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
       );
 
   void _showPDFPreview(BuildContext context, FilePickerResult imageFile) {
-    Timer(Duration(seconds: 1), () {});
+    Timer(const Duration(seconds: 1), () {});
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -854,7 +863,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                 color: ColorConsts.kBackgroundColor,
               ),
               Container(
-                padding: EdgeInsets.only(bottom: 60),
+                padding: const EdgeInsets.only(bottom: 60),
                 child: SfPdfViewer.file(
                   File(filePicked!.paths.first!),
                   key: _pdfViewerKey,
@@ -901,6 +910,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
+        const maxKb = 19 * 1024; // 19mb
+
         return Dialog(
           backgroundColor: Colors.transparent,
           insetPadding: const EdgeInsets.only(bottom: 69),
@@ -936,6 +947,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     left: 10,
                     child: InkWell(
                       onTap: () {
+                        //clear all images when user closes the dialog
+                        image.clear();
                         Navigator.of(context).pop();
                       },
                       child: SizedBox(
@@ -950,6 +963,32 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       ),
                     ),
                   ),
+                  //size of image
+                  Positioned(
+                    top: 20,
+                    right: 20,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: maxKb >
+                                File(image[currentIndex].path).lengthSync() ~/
+                                    1024
+                            ? Colors.black.withOpacity(0.5)
+                            : Colors.red.withOpacity(0.5),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        File(image[currentIndex].path).lengthSync() ~/ 1024 >
+                                1024
+                            ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
+                            : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
+                        style: AppStyles.captionBold(
+                            color: ColorConsts.kBodyTextColor),
+                      ),
+                    ),
+                  ),
+
                   Positioned(
                       bottom: 20,
                       right: 20,
@@ -961,7 +1000,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     bottom: 60, // Adjust this for preview height
                     left: 20,
                     right: 0,
-                    child: Container(
+                    child: SizedBox(
                       height: 50,
                       child: ListView.builder(
                         scrollDirection: Axis.horizontal,
@@ -977,7 +1016,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                               children: [
                                 Container(
                                   width: 50,
-                                  margin: EdgeInsets.only(right: 5),
+                                  margin: const EdgeInsets.only(right: 5),
                                   height: 45,
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(
@@ -1008,7 +1047,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                       },
                                       child: Container(
                                         width: 50,
-                                        margin: EdgeInsets.only(right: 5),
+                                        margin: const EdgeInsets.only(right: 5),
                                         height: 45,
                                         alignment: Alignment.center,
                                         decoration: BoxDecoration(

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:readmore/readmore.dart';

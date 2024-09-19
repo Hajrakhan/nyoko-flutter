@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
@@ -51,7 +49,7 @@ class AccountScreen extends StatelessWidget {
                       color: ColorConsts.kHeadingsAndLogosColor,
                     )),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               if (settingController.isPhotographer)
@@ -104,7 +102,7 @@ class AccountScreen extends StatelessWidget {
                     Get.delete<AccountController>();
 
                     PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: ChangeUsernameScreen());
+                        screen: const ChangeUsernameScreen());
                   }),
               divider(),
               settingTile(
@@ -131,7 +129,7 @@ class AccountScreen extends StatelessWidget {
                     Get.delete<AccountController>();
 
                     PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: BlockedUsersScreen());
+                        screen: const BlockedUsersScreen());
                   }),
               divider(),
               settingTile(
@@ -144,7 +142,7 @@ class AccountScreen extends StatelessWidget {
                     Get.delete<AccountController>();
 
                     PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: DeleteAccount());
+                        screen: const DeleteAccount());
                   }),
               divider()
             ],

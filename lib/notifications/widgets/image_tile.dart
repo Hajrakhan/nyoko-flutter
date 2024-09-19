@@ -1,19 +1,14 @@
-import 'dart:io';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/backend/chat.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/notifications/widgets/pdf_view_screen.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class ImageTile extends StatelessWidget {
@@ -86,8 +81,8 @@ class ImageTile extends StatelessWidget {
               child: ClipRRect(
                 borderRadius:
                     BorderRadius.circular(AlignmentConstants.borderRadius),
-                child: CachedNetworkImage(
-                  imageUrl: imageUrl,
+                child: imageLoader(
+                  imageUrl,
                   fit: BoxFit.cover,
                 ),
               ),
@@ -137,7 +132,7 @@ class ImageTile extends StatelessWidget {
               child: const Center(
                 child: Icon(
                   Icons.insert_drive_file,
-                  color: const Color(0xff1FBAFF),
+                  color: Color(0xff1FBAFF),
                   size: 45,
                 ),
               )),

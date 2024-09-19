@@ -10,6 +10,7 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class SignupInvitationScreen extends GetView<SignupInviteController> {
   SignupInvitationScreen({super.key});
+  @override
   SignupInviteController controller = Get.put(SignupInviteController());
 
   @override
@@ -125,7 +126,7 @@ class SignupInvitationScreen extends GetView<SignupInviteController> {
                                       controller.focusNode6.value);
                                   break;
                                 case 5:
-                                  controller.focusNode6.value.unfocus();
+                                  FocusScope.of(context).unfocus();
                                   break;
                               }
                             }

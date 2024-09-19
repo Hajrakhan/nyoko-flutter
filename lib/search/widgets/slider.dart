@@ -62,7 +62,7 @@ class _ImagesSliderState extends State<ImagesSlider> {
                             barrierColor: Colors.black.withOpacity(0.6),
                             context: context,
                             builder: (context) {
-                              int? _currentIndex = widget
+                              int? currentIndex = widget
                                   .portfolio!.portfolioImages!
                                   .indexWhere((element) => element.id == i.id);
 
@@ -89,8 +89,8 @@ class _ImagesSliderState extends State<ImagesSlider> {
                                               child: CachedNetworkImage(
                                                 imageUrl: widget
                                                         .portfolio!
-                                                        ?.portfolioImages![
-                                                            _currentIndex!]
+                                                        .portfolioImages![
+                                                            currentIndex!]
                                                         .file ??
                                                     '',
                                                 fit: BoxFit.contain,
@@ -112,8 +112,8 @@ class _ImagesSliderState extends State<ImagesSlider> {
                                                 ),
                                                 onPressed: () {
                                                   setState(() {
-                                                    _currentIndex =
-                                                        ((_currentIndex! - 1) %
+                                                    currentIndex =
+                                                        ((currentIndex! - 1) %
                                                             (widget
                                                                 .portfolio!
                                                                 .portfolioImages!
@@ -133,8 +133,8 @@ class _ImagesSliderState extends State<ImagesSlider> {
                                                 ),
                                                 onPressed: () {
                                                   setState(() {
-                                                    _currentIndex =
-                                                        ((_currentIndex! + 1) %
+                                                    currentIndex =
+                                                        ((currentIndex! + 1) %
                                                             (widget
                                                                 .portfolio!
                                                                 .portfolioImages!

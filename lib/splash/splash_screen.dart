@@ -3,13 +3,17 @@ import 'dart:async';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
+
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
+import 'package:nyoko/main.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/splash/no_connection.dart';
 
 class SplashScreen extends StatefulWidget {
-  SplashScreen({Key? key}) : super(key: key);
+  const SplashScreen({Key? key}) : super(key: key);
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -17,10 +21,28 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   AuthController controller = Get.find();
+  InitializationController initializationController = Get.find();
+  bool isLoading = true;
 
   @override
   void initState() {
     super.initState();
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    await Future.delayed(
+        const Duration(seconds: 2)); // Show splash for 2 seconds
+    bool hasConnection = await _checkInternetConnection();
+    if (hasConnection) {
+      setState(() {
+        isLoading = false;
+      });
+    } else {
+      setState(() {
+        isLoading = false;
+      });
+    }
   }
 
   Future<int> _checkLoginStatus() async {
@@ -34,47 +56,76 @@ class _SplashScreenState extends State<SplashScreen> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder(
-        future: _checkLoginStatus(),
-        builder: (context, AsyncSnapshot<int> snapshot) {
-          if (snapshot.hasData) {
-            if (snapshot.data == 1) {
-              FirebaseAnalytics.instance
-                  .setUserId(id: controller.userId.toString());
+  Future<void> _retry() async {
+    setState(() {
+      isLoading = true;
+    });
+    initializationController.refreshApp();
+    setState(() {
+      isLoading = false;
+    });
+  }
 
-              return BottomBarNew(
-                selectedIndex: 0,
-              );
-            } else {
-              return LoginScreen();
-            }
-          }
-          if (snapshot.hasError) {
-            return LoginScreen();
-          }
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return Scaffold(
-              body: Center(
-                child: Container(
-                  decoration: const BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage('assets/splash.gif'),
-                      fit: BoxFit.fitWidth,
-                    ),
-                  ),
-                ),
-              ),
-            );
-          }
-          return LoginScreen();
-        });
+  Future<bool> _checkInternetConnection() async {
+    bool result = await InternetConnectionChecker().hasConnection;
+    return result;
   }
 
   @override
-  void dispose() {
-    // TODO: implement dispose
-    super.dispose();
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: isLoading
+          ? SplashScreenBody()
+          : FutureBuilder(
+              future: _checkInternetConnection(),
+              builder: (context, AsyncSnapshot<bool> snapshot) {
+                if (snapshot.hasData) {
+                  if (snapshot.data == true) {
+                    return FutureBuilder(
+                      future: _checkLoginStatus(),
+                      builder: (context, AsyncSnapshot<int> snapshot) {
+                        if (snapshot.hasData) {
+                          if (snapshot.data == 1) {
+                            FirebaseAnalytics.instance
+                                .setUserId(id: controller.userId.toString());
+
+                            return BottomBarNew(
+                              selectedIndex: 0,
+                            );
+                          } else {
+                            return LoginScreen();
+                          }
+                        }
+                        if (snapshot.hasError) {
+                          return LoginScreen();
+                        }
+                        return SplashScreenBody();
+                      },
+                    );
+                  } else {
+                    return NoInternetPage(onRetry: _retry);
+                  }
+                }
+                if (snapshot.hasError) {
+                  return NoInternetPage(onRetry: _retry);
+                }
+                return SplashScreenBody();
+              },
+            ),
+    );
+  }
+
+  // ignore: non_constant_identifier_names
+  Widget SplashScreenBody() {
+    return Container(
+      height: Get.height,
+      width: Get.width,
+      decoration: const BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage('assets/splash.gif'),
+          fit: BoxFit.fitWidth,
+        ),
+      ),
+    );
   }
 }

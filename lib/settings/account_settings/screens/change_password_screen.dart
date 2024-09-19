@@ -13,6 +13,8 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class ChangePassword extends StatelessWidget {
   final formKey = GlobalKey<FormState>();
+
+  ChangePassword({super.key});
   @override
   Widget build(BuildContext context) {
     AccountController accountController = Get.put(AccountController());
@@ -45,7 +47,7 @@ class ChangePassword extends StatelessWidget {
                             ? Container(
                                 padding: const EdgeInsets.only(bottom: 10),
                                 child: InfoWidget(
-                                  content: accountController.error.value!,
+                                  content: accountController.error.value,
                                   type: accountController.isError.value == true
                                       ? AppString.error
                                       : AppString.success,

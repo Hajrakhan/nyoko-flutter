@@ -69,9 +69,9 @@ class SignupInviteController extends GetxController {
 
   reset() {
     isError.value = false;
-    otpControllers.forEach((element) {
+    for (var element in otpControllers) {
       element.text = "";
-    });
+    }
 
     error = ''.obs;
   }

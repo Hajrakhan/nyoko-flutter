@@ -68,7 +68,7 @@ class Transaction {
 
   factory Transaction.fromJson(Map<String, dynamic> json) => Transaction(
         id: json["id"],
-        user: json["user"] == null ? null : json["user"],
+        user: json["user"],
         photographer: json["photographer"],
         bookingId: json["bookingId"] == null
             ? null
@@ -112,8 +112,8 @@ class BookingId {
   int? bookingStatus;
   String? price;
   String? location;
-  dynamic? lat;
-  dynamic? lng;
+  dynamic lat;
+  dynamic lng;
   DateTime? created;
   DateTime? updated;
   StatusId? status;

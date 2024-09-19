@@ -6,7 +6,7 @@ Widget shimmerEffect(context) => Scaffold(
       appBar: AppBar(),
       body: SingleChildScrollView(
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           child: Column(
             children: [
               Shimmer.fromColors(
@@ -87,7 +87,7 @@ Widget shimmerEffect(context) => Scaffold(
                   ],
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               Shimmer.fromColors(

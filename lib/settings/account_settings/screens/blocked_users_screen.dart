@@ -1,9 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
@@ -12,6 +12,8 @@ import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:shimmer/shimmer.dart';
 
 class BlockedUsersScreen extends GetView {
+  const BlockedUsersScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     AccountController accountController = Get.put(AccountController());
@@ -45,7 +47,7 @@ class BlockedUsersScreen extends GetView {
                             ? Container(
                                 padding: const EdgeInsets.only(bottom: 10),
                                 child: InfoWidget(
-                                  content: accountController.error.value!,
+                                  content: accountController.error.value,
                                   type: accountController.isError.value == true
                                       ? AppString.error
                                       : AppString.success,
@@ -64,25 +66,12 @@ class BlockedUsersScreen extends GetView {
                                 child: Row(
                                   children: [
                                     ClipOval(
-                                      child: CachedNetworkImage(
-                                        imageUrl:
-                                            '${accountController.blockedUsers[i].blockedUser!.profilePhoto}',
-                                        imageBuilder:
-                                            (context, imageProvider) =>
-                                                Container(
-                                          decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
-                                              image: DecorationImage(
-                                                image: imageProvider,
-                                                fit: BoxFit.cover,
-                                              )),
-                                        ),
-                                        errorWidget: (context, url, error) =>
-                                            const Icon(Icons.error),
-                                        fit: BoxFit.cover,
-                                        width: 60,
+                                      child: imageLoader(
+                                        '${accountController.blockedUsers[i].blockedUser!.profilePhoto}',
                                         height: 60,
+                                        width: 60,
+                                        fit: BoxFit.cover,
+                                        borderRadius: [6, 6, 6, 6],
                                       ),
                                     ),
                                     const SizedBox(
@@ -125,17 +114,17 @@ class BlockedUsersScreen extends GetView {
                                                   context),
                                           style: ButtonStyle(
                                             backgroundColor:
-                                                MaterialStateProperty.all(
+                                                WidgetStateProperty.all(
                                                     ColorConsts
                                                         .kHeadingsAndLogosColor),
-                                            shape: MaterialStateProperty.all<
+                                            shape: WidgetStateProperty.all<
                                                 RoundedRectangleBorder>(
                                               RoundedRectangleBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(7),
                                               ),
                                             ),
-                                            padding: MaterialStateProperty.all(
+                                            padding: WidgetStateProperty.all(
                                               const EdgeInsets.symmetric(
                                                   vertical: 0, horizontal: 15),
                                             ),

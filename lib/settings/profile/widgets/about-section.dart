@@ -7,7 +7,7 @@ class ProfileWidgets {
     return about == ''
         ? const SizedBox()
         : Container(
-            padding: EdgeInsets.only(top: 20, bottom: 20),
+            padding: const EdgeInsets.only(top: 20, bottom: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

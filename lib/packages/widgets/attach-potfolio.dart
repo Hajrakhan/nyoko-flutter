@@ -80,8 +80,8 @@ attachPortfolio(context) {
                               //   ),
                               // ),
                               Padding(
-                                  padding: const EdgeInsets.only(right: 20),
-                                  child: const Icon(
+                                  padding: EdgeInsets.only(right: 20),
+                                  child: Icon(
                                     Icons.open_in_new,
                                     color: ColorConsts.kHeadingsAndLogosColor,
                                   ))
@@ -93,7 +93,7 @@ attachPortfolio(context) {
                       top: 15,
                       left: 5,
                       right: 5,
-                      child: Container(
+                      child: SizedBox(
                         width: MediaQuery.of(context).size.width,
                         child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -118,13 +118,12 @@ attachPortfolio(context) {
                               InkWell(
                                 onTap: () {
                                   packagesController.portfolioIds.value = [];
-                                  portfolioController.portfolio
-                                      .forEach((element) {
+                                  for (var element in portfolioController.portfolio) {
                                     if (element.isSelected == true) {
                                       packagesController.portfolioIds
                                           .add(element.id);
                                     }
-                                  });
+                                  }
 
                                   Navigator.of(context).pop();
                                 },

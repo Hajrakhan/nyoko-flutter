@@ -38,7 +38,7 @@ class ProfileScreen extends StatelessWidget {
             child: Obx(() {
               if (profileController.isLoading.value == true) {
                 EasyLoading.show(status: 'Loading');
-                return SizedBox();
+                return const SizedBox();
               } else {
                 EasyLoading.dismiss();
                 return ContainedTabBarView(

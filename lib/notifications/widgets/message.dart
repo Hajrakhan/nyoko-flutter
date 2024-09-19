@@ -1,11 +1,7 @@
-import 'dart:io';
 
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:shimmer/shimmer.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 
 class MessageTile extends StatelessWidget {
   final String message;
@@ -118,20 +114,5 @@ Widget showProfileImage(profileImageUrl) => Container(
         shape: BoxShape.circle,
       ),
       clipBehavior: Clip.antiAlias,
-      child: CachedNetworkImage(
-        imageUrl: profileImageUrl ?? "",
-        fit: BoxFit.cover,
-        width: 20,
-        height: 20,
-        placeholder: (context, url) => Shimmer.fromColors(
-          baseColor: Colors.grey[300]!,
-          highlightColor: const Color.fromARGB(255, 104, 91, 91)!,
-          child: Container(
-            color: Colors.grey,
-            width: 20,
-            height: 20,
-          ),
-        ),
-        errorWidget: (context, url, error) => const Icon(Icons.error),
-      ),
+      child: imageLoader(profileImageUrl, height: 20, width: 20),
     );

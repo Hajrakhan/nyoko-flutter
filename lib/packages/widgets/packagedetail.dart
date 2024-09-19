@@ -1,10 +1,10 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/create-booking-screen.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
@@ -175,13 +175,11 @@ class PackageDetails extends StatelessWidget {
                                                   BorderRadius.circular(
                                                       AlignmentConstants
                                                           .borderRadius),
-                                              child: CachedNetworkImage(
-                                                imageUrl:
-                                                    photographerFullProfile!
-                                                        .bookingItems![index!]!
-                                                        .portfolioImages![
-                                                            index1]
-                                                        .file,
+                                              child: imageLoader(
+                                                photographerFullProfile!
+                                                    .bookingItems![index!]
+                                                    .portfolioImages![index1]
+                                                    .file,
                                                 fit: BoxFit.cover,
                                               ),
                                             ),
@@ -301,7 +299,7 @@ class PackageDetails extends StatelessWidget {
                       },
                       itemBuilder: (context, index1) {
                         return PhotoView(
-                          imageProvider: CachedNetworkImageProvider(
+                          imageProvider: imageLoaderProvider(
                               photographerFullProfile!.bookingItems![index!]
                                   .portfolioImages![currentIndex!].file),
                           minScale: PhotoViewComputedScale.contained * 0.9,
@@ -357,13 +355,13 @@ class PackageDetails extends StatelessWidget {
         },
         style: ButtonStyle(
           backgroundColor:
-              MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
-          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+              WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
+          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(7),
             ),
           ),
-          padding: MaterialStateProperty.all(
+          padding: WidgetStateProperty.all(
             const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
           ),
         ),

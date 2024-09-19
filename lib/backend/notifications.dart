@@ -8,7 +8,6 @@ import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/status.dart' as status;
 import 'dart:async';
-import 'dart:convert';
 
 class Notifications {
   static var channel;
@@ -31,6 +30,7 @@ class Notifications {
     await channel.sink.add("ping").then((v) {
       return v;
     });
+    return null;
   }
 
   static Future<void> initiateSocket() async {
@@ -121,14 +121,14 @@ class Notifications {
   //mark all notifications as read
   Future<bool> markNotificationAsRead(int? id) async {
     try {
-      final response = await ApiWrapper.post('/notification/read/${id}/',
+      final response = await ApiWrapper.post('/notification/read/$id/',
           isauthenticated: true);
       if (response.statusCode == 200) {
         return true;
       } else {
         return false;
       }
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }

@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
@@ -74,11 +75,12 @@ class CreatePkgWidget extends StatelessWidget {
                                     bool? temp =
                                         await checkForPermissions(context);
                                     if (temp == true) {
-                                      ImagePicker()
-                                          .pickImage(
-                                              source: ImageSource.gallery,
-                                              requestFullMetadata: false)
-                                          .then((value) {
+                                      pickImage(
+                                        source: ImageSource.gallery,
+                                        maxWidth: 1920,
+                                        maxHeight: 1080,
+                                        imageQuality: 80,
+                                      ).then((value) {
                                         packagesController.selectedImagePath
                                             .value = value!.path;
                                       });
@@ -90,11 +92,12 @@ class CreatePkgWidget extends StatelessWidget {
                                     bool? temp =
                                         await checkForPermissions(context);
                                     if (temp == true) {
-                                      ImagePicker()
-                                          .pickImage(
-                                              source: ImageSource.gallery,
-                                              requestFullMetadata: false)
-                                          .then((value) {
+                                      pickImage(
+                                        source: ImageSource.gallery,
+                                        maxWidth: 1920,
+                                        maxHeight: 1080,
+                                        imageQuality: 80,
+                                      ).then((value) {
                                         packagesController.selectedImagePath
                                             .value = value!.path;
                                       });
