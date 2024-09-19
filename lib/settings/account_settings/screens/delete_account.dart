@@ -16,7 +16,7 @@ import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/splash/splash_screen.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 // Your imports remain the same...
 

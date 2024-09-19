@@ -14,7 +14,7 @@ import 'package:nyoko/bookings/photovault/upload.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 Widget uploadPhotosButton(bookingStatus, bookingId, context) {
   final formKey = GlobalKey<FormState>();

@@ -4,6 +4,9 @@
 
 import 'dart:convert';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/models/profile.dart';
+import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 
 class PackageModel {
   PackageModel({
@@ -33,18 +36,18 @@ class PackageModel {
 }
 
 class BookingItem {
-  BookingItem({
-    this.id,
-    this.name,
-    this.catagoryId,
-    this.photographerId,
-    this.price,
-    this.time,
-    this.priceindigit,
-    this.photos,
-    this.description,
-    this.coverImage,
-  });
+  BookingItem(
+      {this.id,
+      this.name,
+      this.catagoryId,
+      this.photographerId,
+      this.price,
+      this.time,
+      this.priceindigit,
+      this.photos,
+      this.description,
+      this.coverImage,
+      this.portfolioImages});
 
   int? id;
   String? name;
@@ -56,6 +59,7 @@ class BookingItem {
   String? photos;
   String? description;
   String? coverImage;
+  List<PortfolioModel>? portfolioImages;
 
   factory BookingItem.fromJson(String str) =>
       BookingItem.fromMap(json.decode(str));
@@ -63,17 +67,18 @@ class BookingItem {
   String toJson() => json.encode(toMap());
 
   factory BookingItem.fromMap(Map<String, dynamic> json) => BookingItem(
-        id: json["id"],
-        name: json["name"],
-        catagoryId: json["catagory_id"],
-        photographerId: json["photographer_id"],
-        price: json["price"],
-        time: json["time"],
-        priceindigit: json["priceindigit"].toString(),
-        photos: json["photos"],
-        description: json["description"],
-        coverImage: json["cover_image"],
-      );
+      id: json["id"],
+      name: json["name"],
+      catagoryId: json["catagory_id"],
+      photographerId: json["photographer_id"],
+      price: json["price"],
+      time: json["time"],
+      priceindigit: json["priceindigit"].toString(),
+      photos: json["photos"],
+      description: json["description"],
+      coverImage: json["cover_image"],
+      portfolioImages: List<PortfolioModel>.from(json["portfolio_images"]
+          .map((item) => PortfolioModel.fromMap(item))));
 
   Map<String, dynamic> toMap() => {
         "id": id,
@@ -129,16 +134,16 @@ class Location {
 }
 
 class CreateBookingItem {
-  CreateBookingItem({
-    required this.name,
-    required this.catagoryId,
-    required this.price,
-    required this.time,
-    required this.photos,
-    required this.description,
-    required this.coverImage,
-    required this.locations,
-  });
+  CreateBookingItem(
+      {required this.name,
+      required this.catagoryId,
+      required this.price,
+      required this.time,
+      required this.photos,
+      required this.description,
+      required this.coverImage,
+      required this.locations,
+      required this.portfolioImages});
 
   String name;
   int catagoryId;
@@ -148,6 +153,8 @@ class CreateBookingItem {
   String description;
   String? coverImage;
   List<int> locations;
+  List<dynamic> portfolioImages;
+
   Map<String, dynamic> toMap() => {
         "name": name,
         "catagory_id": catagoryId.toString(),
@@ -157,6 +164,7 @@ class CreateBookingItem {
         "description": description,
         "cover_image": coverImage,
         "location_ids": locations,
+        "portfolio_images": portfolioImages
       };
 
   factory CreateBookingItem.fromMap(Map<String, dynamic> json) =>
@@ -169,26 +177,29 @@ class CreateBookingItem {
         description: json["description"],
         coverImage: json["cover_image"],
         locations: List<int>.from(json["location_ids"].map((x) => x)),
+        portfolioImages: List<int>.from(json["portfolio_images"].map((x) => x)),
       );
 
   String toJson() => json.encode(toMap());
 }
 
 class UpdateBookingItem {
-  UpdateBookingItem({
-    required this.id,
-    required this.name,
-    required this.catagoryId,
-    required this.price,
-    required this.time,
-    required this.photos,
-    required this.description,
-    this.coverImage,
-  });
+  UpdateBookingItem(
+      {required this.id,
+      required this.name,
+      required this.catagoryId,
+      required this.price,
+      required this.time,
+      required this.photos,
+      required this.description,
+      this.coverImage,
+      required this.portfolioImages});
 
   int id;
   String name;
   int catagoryId;
+  List<dynamic> portfolioImages;
+
   String price;
   int time;
   String photos;
@@ -203,6 +214,7 @@ class UpdateBookingItem {
         "photos": photos.toString(),
         "description": description,
         "cover_image": coverImage,
+        "portfolio_images": portfolioImages
       };
 
   factory UpdateBookingItem.fromMap(Map<String, dynamic> json) =>
@@ -215,6 +227,7 @@ class UpdateBookingItem {
         photos: json["photos"],
         description: json["description"],
         coverImage: json["cover_image"],
+        portfolioImages: List<int>.from(json["portfolio_images"].map((x) => x)),
       );
 
   String toJson() => json.encode(toMap());

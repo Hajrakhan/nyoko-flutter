@@ -30,7 +30,7 @@ class BookingModel {
       required this.startDate,
       required this.endDate,
       this.bookingItemId,
-      required this.about,
+      this.about,
       this.price,
       this.priceindigit,
       this.bookingStatus,
@@ -43,6 +43,7 @@ class BookingModel {
       this.bookingItemInt,
       this.userCurrencyPrice,
       this.photographerCurrencyPrice,
+      this.revisedForm,
       this.dispute});
 
   int? id;
@@ -50,12 +51,12 @@ class BookingModel {
   UserModel? photographer;
   UserModel? user;
   bool? paymentStatus;
-  final DateTime startDate;
-  final DateTime endDate;
-  final BookingItemBookingModel? bookingItemId;
-  final int? bookingItemInt;
+  DateTime? startDate;
+  DateTime? endDate;
+  BookingItemBookingModel? bookingItemId;
+  int? bookingItemInt;
 
-  final String about;
+  String? about;
   String? price;
   String? priceindigit;
   BookingStatus? bookingStatus;
@@ -68,16 +69,21 @@ class BookingModel {
   bool? dispute;
   int? photographerCurrencyPrice;
   int? userCurrencyPrice;
+  int? revisedForm;
 
   factory BookingModel.fromMap(Map<String, dynamic> json) => BookingModel(
         id: json["id"],
         photographer: json["photographer"] == null
             ? null
             : UserModel.fromMap(json["photographer"]),
+        revisedForm: json["revised_from"],
         user: json["user"] == null ? null : UserModel.fromMap(json["user"]),
         paymentStatus: json["payment_status"],
-        startDate: DateTime.parse(json["start_date"]),
-        endDate: DateTime.parse(json["end_date"]),
+        startDate: json["start_date"] != null
+            ? DateTime.parse(json["start_date"])
+            : null,
+        endDate:
+            json["end_date"] != null ? DateTime.parse(json["end_date"]) : null,
         bookingItemId:
             json["bookingItem_id"] == null || json["bookingItem_id"] is int
                 ? null
@@ -101,8 +107,8 @@ class BookingModel {
       );
 
   Map<String, dynamic> toMap() => {
-        "start_date": startDate.toIso8601String(),
-        "end_date": endDate.toIso8601String(),
+        "start_date": startDate!.toIso8601String(),
+        "end_date": endDate!.toIso8601String(),
         "location": bookingLocation,
         "bookingItem_id":
             bookingItemId == null ? bookingItemInt : bookingItemId?.id as int,

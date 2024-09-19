@@ -164,6 +164,11 @@ class ApiWrapper {
           'cover_image', body['cover_image']));
     }
 
+    body['portfolio_images'] = body['portfolio_images']
+        .toString()
+        .replaceAll('[', '')
+        .replaceAll(']', '');
+
     //_InternalLinkedHashMap<String, dynamic> convert body to it
     //remove cover photo from body
     body.remove('cover_image');
@@ -206,6 +211,10 @@ class ApiWrapper {
     //remove bracket from location_ids
     body['location_ids'] =
         body['location_ids'].toString().replaceAll('[', '').replaceAll(']', '');
+    body['portfolio_images'] = body['portfolio_images']
+        .toString()
+        .replaceAll('[', '')
+        .replaceAll(']', '');
 
     var bodyMap = Map<String, String>.from(body);
     request.fields.addAll(bodyMap);
@@ -233,6 +242,10 @@ class ApiWrapper {
     var request =
         http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
     //nationalIdCard policeClearance portfolio
+    if (body['chat_id'] != null) {
+      request.fields['chat_id'] = body['chat_id'].toString();
+    }
+
     if (body['id_card'] != null) {
       request.files
           .add(await http.MultipartFile.fromPath('id_card', body['id_card']));
@@ -241,6 +254,10 @@ class ApiWrapper {
     if (body['pdf_portfolio'] != null) {
       request.files.add(await http.MultipartFile.fromPath(
           'pdf_portfolio', body['pdf_portfolio']));
+    }
+    if (body['file'] != null) {
+      request.files
+          .add(await http.MultipartFile.fromPath('file', body['file']));
     }
     //_InternalLinkedHashMap<String, dynamic> convert body to it
     print(body);
@@ -266,6 +283,7 @@ class ApiWrapper {
     } else {
       throw Exception('Not authenticated');
     }
+
     var request =
         http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
     if (body['files'] != null) {

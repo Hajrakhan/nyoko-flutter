@@ -9,6 +9,7 @@ class PortfolioModel {
     this.thumbnail,
     this.details,
     this.featured,
+    this.isSelected,
     this.tags,
   });
 
@@ -20,6 +21,7 @@ class PortfolioModel {
   String? details;
   bool? featured;
   String? tags;
+  bool? isSelected;
 
   factory PortfolioModel.fromJson(String str) =>
       PortfolioModel.fromMap(json.decode(str));
@@ -27,15 +29,15 @@ class PortfolioModel {
   String toJson() => json.encode(toMap());
 
   factory PortfolioModel.fromMap(Map<String, dynamic> json) => PortfolioModel(
-        id: json["id"],
-        user: json["user"],
-        type: json["type"] ?? '',
-        file: json["file"],
-        thumbnail: json["thumbnail"] ?? '',
-        details: json["details"] ?? '',
-        featured: json["featured"] ?? false,
-        tags: json["tags"] ?? '',
-      );
+      id: json["id"],
+      user: json["user"],
+      type: json["type"] ?? '',
+      file: json["file"],
+      thumbnail: json["thumbnail"] ?? '',
+      details: json["details"] ?? '',
+      featured: json["featured"] ?? false,
+      tags: json["tags"] ?? '',
+      isSelected: false);
 
   Map<String, dynamic> toMap() => {
         "id": id,

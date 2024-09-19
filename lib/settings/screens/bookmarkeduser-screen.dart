@@ -7,7 +7,8 @@ import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/widgets/user_card.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+
 import 'package:shimmer/shimmer.dart';
 
 class BookMarkedUserScreen extends StatelessWidget {

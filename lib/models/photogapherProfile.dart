@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:nyoko/models/portfolio.dart';
+
 ReviewByUserId reviewByUserIdFromJson(String str) =>
     ReviewByUserId.fromJson(json.decode(str));
 
@@ -284,7 +286,7 @@ class BookingItem {
     this.photos,
     this.description,
     this.coverImage,
-    this.bookingLocations,
+    this.bookingLocations,this.portfolioImages
   });
 
   int? id;
@@ -299,6 +301,9 @@ class BookingItem {
   String? description;
   String? coverImage;
   List<BookingLocation>? bookingLocations;
+  List<PortfolioModel>? portfolioImages;
+
+  
 
   factory BookingItem.fromJson(String str) =>
       BookingItem.fromMap(json.decode(str));
@@ -318,6 +323,8 @@ class BookingItem {
         photos: json["photos"],
         description: json["description"],
         coverImage: json["cover_image"],
+ portfolioImages: List<PortfolioModel>.from(json["portfolio_images"]
+          .map((item) => PortfolioModel.fromMap(item))),
         bookingLocations: json["booking_locations"] == null
             ? []
             : List<BookingLocation>.from(json["booking_locations"]!

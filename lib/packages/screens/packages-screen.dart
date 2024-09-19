@@ -1,6 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
@@ -9,8 +8,9 @@ import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/view-package.dart';
 import 'package:nyoko/packages/widgets/createpackagebtn.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -86,6 +86,9 @@ class PackagesScreen extends StatelessWidget {
                                           .packages.length <
                                       4) {
                                     return createpkgButton(context, () {
+                                      PortfolioController portfolioController =
+                                          Get.find();
+                                      portfolioController.getPortfolioBe();
                                       packagesController.resetControllers();
                                       PersistentNavBarNavigator.pushNewScreen(
                                           context,
@@ -94,6 +97,8 @@ class PackagesScreen extends StatelessWidget {
                                   }
                                 }
                                 return packageCard(
+                                  id: packagesController
+                                      .packages[index - 1].bookingItem!.id!,
                                   title:
                                       '${packagesController.packages[index - 1].bookingItem!.name}',
                                   price:
@@ -188,14 +193,14 @@ class PackagesScreen extends StatelessWidget {
     );
   }
 
-  Widget packageCard({
-    required String title,
-    required String category,
-    required String price,
-    required String image,
-    required String location,
-    required Function() onPressed,
-  }) {
+  Widget packageCard(
+      {required String title,
+      required String category,
+      required String price,
+      required String image,
+      required String location,
+      required Function() onPressed,
+      required int id}) {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
@@ -209,7 +214,7 @@ class PackagesScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Hero(
-              tag: 'packageImage$image',
+              tag: 'packageImage$image$id',
               child: CachedNetworkImage(
                 imageUrl: image,
                 imageBuilder: (context, imageProvider) => Container(

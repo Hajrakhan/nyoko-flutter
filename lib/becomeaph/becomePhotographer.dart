@@ -33,7 +33,8 @@ import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
 import 'package:nyoko/settings/profile/widgets/profilepic.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:onboarding/onboarding.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+
 import 'package:shimmer/shimmer.dart';
 
 class BecomePhotographerScreen extends StatefulWidget {

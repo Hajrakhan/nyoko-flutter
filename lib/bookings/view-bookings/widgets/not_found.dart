@@ -17,6 +17,9 @@ class NoPhotoshoot extends StatelessWidget {
       case 3:
         text = 'You currently don\'t have any cancelled photoshoots';
         break;
+      case 4:
+        text = 'You currently don\'t have any cancelled photoshoots';
+        break;
       default:
         text = 'You currently don\'t have any photoshoots';
     }

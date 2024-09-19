@@ -10,7 +10,8 @@ import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/notifications/widgets/chattile.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class ChatTab extends StatefulWidget {
@@ -59,9 +60,19 @@ class _ChatTabState extends State<ChatTab> {
                       ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
                       : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
                   time: timeAgo(chats.message?.created),
-                  subtitle: chats.message!.type != 'text'
-                      ? chats.message!.bookingModel!.about!
-                      : chats.message?.message ?? '',
+                  context: context,
+                  subtitle:
+                      // chats.message!.type,
+                      chats.message!.type == 'text'
+                          ? chats.message?.message
+                          : messageTypeBookings.contains(chats.message!.type)
+                              ? chats.message!.bookingModel!.about!
+                              : messageImageTypes.contains(chats.message!.type)
+                                  ? "Photo"
+                                  : messageDocTypes
+                                          .contains(chats.message!.type)
+                                      ? "File"
+                                      : "Location",
                   isSeen: isPhotographer
                       ? (chats.message?.seen == false &&
                               chats.message?.userId!.id !=

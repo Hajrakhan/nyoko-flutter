@@ -6,7 +6,6 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
@@ -24,12 +23,9 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/photovault/viewPhotos.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/notifications/widgets/nothing-found.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
+import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import '../../../../Utils/consts/alignment_consts.dart';
 import '../../../Utils/reused-widgets/infowidget.dart';
 
@@ -115,6 +111,12 @@ class ViewBookingDetailScreen extends StatelessWidget {
                               //                   // booking details card
                               photoshootController.isPhotographer == false
                                   ? CommonWidgets.topCard(
+                                      context: context,
+                                      id: bookingDetailController
+                                          .selectedBooking!
+                                          .value
+                                          .photographer
+                                          ?.id,
                                       profilePicture: bookingDetailController
                                           .selectedBooking!
                                           .value
@@ -128,6 +130,12 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                       name2:
                                           '${bookingDetailController.selectedBooking!.value.photographer!.firstName!} ${bookingDetailController.selectedBooking!.value.photographer!.lastName!}')
                                   : CommonWidgets.topCard(
+                                      context: context,
+                                      id: bookingDetailController
+                                          .selectedBooking!
+                                          .value
+                                          .photographer
+                                          ?.id,
                                       profilePicture: bookingDetailController
                                           .selectedBooking!
                                           .value
@@ -138,8 +146,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                           .value
                                           .bookingItemId
                                           ?.name,
-                                      name2:
-                                          "${bookingDetailController.selectedBooking!.value.user!.firstName!} ${bookingDetailController.selectedBooking!.value.user!.lastName!}"),
+                                      name2: "${bookingDetailController.selectedBooking!.value.user!.firstName!} ${bookingDetailController.selectedBooking!.value.user!.lastName!}"),
 
                               CommonWidgets.dateTimeDurationCard(context),
                               //devider line
@@ -472,25 +479,48 @@ class ViewBookingDetailScreen extends StatelessWidget {
     });
   }
 
-  AppBar getAppBar(context) {
+  AppBar getAppBar(BuildContext context) {
     return AppBar(
       title: const Text(''),
       backgroundColor: Colors.transparent,
       elevation: 0,
+      actions: [
+        if (bookingDetailController
+                .selectedBooking!.value.bookingStatus!.name !=
+            "Discarded")
+          Padding(
+            padding: const EdgeInsets.only(right: 20, top: 10, bottom: 10),
+            child: InkWell(
+                onTap: () {
+                  photoshootController.discardedBookings.value = [];
+                  photoshootController.setDiscardedBookings(
+                      bookingDetailController
+                          .selectedBooking!.value.revisedForm);
+                  PersistentNavBarNavigator.pushNewScreen(context,
+                      screen: BookingHistory());
+                  // Handle View History button press
+                },
+                child: Container(
+                    height: 20,
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                    child: const Icon(
+                      Icons.history,
+                      size: 30,
+                      color: ColorConsts.kBodyTextColor,
+                    ))),
+          ),
+      ],
       leading: Padding(
-          padding: const EdgeInsets.only(left: 10),
-          child: IconButton(
-              icon: const Icon(Icons.arrow_back_ios),
-              onPressed:
-                  // () {
-
-                  // }
-
-                  onPressed != null
-                      ? () => onPressed!()
-                      : () {
-                          Navigator.of(context).pop();
-                        })),
+        padding: const EdgeInsets.only(left: 10),
+        child: IconButton(
+          icon: const Icon(Icons.arrow_back_ios),
+          onPressed: onPressed != null
+              ? () => onPressed!()
+              : () {
+                  Navigator.of(context).pop();
+                },
+        ),
+      ),
     );
   }
 

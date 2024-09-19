@@ -29,7 +29,8 @@ import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+
 import 'package:provider/provider.dart';
 import 'package:readmore/readmore.dart';
 import 'package:shimmer/shimmer.dart';
@@ -146,10 +147,9 @@ class PhotographerProfile extends StatelessWidget {
                                         AlignmentConstants.horizontalPadding -
                                             5),
                                 child: PackagesSlider(
-                                    bookingItem: profileController
-                                        .photographerProfile
-                                        .value
-                                        .bookingItems!),
+                                  photographerFullProfile: profileController
+                                      .photographerProfile.value,
+                                ),
                               )
                             : const Center(
                                 child: Text(
@@ -198,15 +198,16 @@ class PhotographerProfile extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 10),
-              Text(
-                profile.dataVerified == true ? 'Photographer' : 'Member',
-                style: const TextStyle(
-                  fontSize: 15,
-                  color: ColorConsts.kBodyTextColor,
-                  fontFamily: kFontFamily,
-                  fontWeight: FontWeight.w600,
-                ),
-              )
+              if (profile.dataVerified == true)
+                const Text(
+                  'Photographer',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    color: ColorConsts.kBodyTextColor,
+                    fontFamily: kFontFamily,
+                    fontWeight: FontWeight.w600,
+                  ),
+                )
             ],
           ),
           const SizedBox(width: 20),
@@ -280,41 +281,7 @@ class PhotographerProfile extends StatelessWidget {
       !ProfileController().isMe(id)
           ? Column(
               children: [
-                SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  child: TextButton(
-                    onPressed: () {
-                      FirebaseAnalytics.instance.logEvent(
-                          name: 'RequestBooking',
-                          parameters: {'photographerId': snapshot.id ?? 0});
-                      Get.delete<CreateBookingController>();
-
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: CreateBookingScreen(profile: snapshot));
-                    },
-                    style: ButtonStyle(
-                      backgroundColor: MaterialStateProperty.all(
-                          ColorConsts.kHeadingsAndLogosColor),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                        RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(7),
-                        ),
-                      ),
-                      padding: MaterialStateProperty.all(
-                        const EdgeInsets.symmetric(
-                            vertical: 13, horizontal: 40),
-                      ),
-                    ),
-                    child: const Text(
-                      'Request a Booking',
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                      ),
-                    ),
-                  ),
-                ),
+                requestABookingButton(snapshot, context),
                 const SizedBox(height: 20),
                 InkWell(
                   onTap: () {
@@ -387,6 +354,45 @@ class PhotographerProfile extends StatelessWidget {
                 ),
               ),
             );
+
+  requestABookingButton(PhotographerFullProfile snapshot, context) {
+    return SizedBox(
+      width: MediaQuery.of(context).size.width,
+      child: TextButton(
+        onPressed: () {
+          FirebaseAnalytics.instance.logEvent(
+              name: 'RequestBooking',
+              parameters: {'photographerId': snapshot.id ?? 0});
+          Get.delete<CreateBookingController>();
+          CreateBookingController createBookingControlelr =
+              Get.put(CreateBookingController());
+          PersistentNavBarNavigator.pushNewScreen(context,
+              screen: CreateBookingScreen(profile: snapshot));
+        },
+        style: ButtonStyle(
+          backgroundColor:
+              MaterialStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
+          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7),
+            ),
+          ),
+          padding: MaterialStateProperty.all(
+            const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
+          ),
+        ),
+        child: const Text(
+          'Request a Booking',
+          style: TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+          ),
+        ),
+      ),
+    );
+  }
+
   _showBottomSheet(snapshot, context) {
     return showModalBottomSheet(
         context: context,

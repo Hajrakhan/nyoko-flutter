@@ -109,14 +109,14 @@ class PhotoshootScreen extends StatelessWidget {
                                       : '${controller.pendingBookings[index - 1].photographer?.profilePhoto}',
                                   time: CommonFunctions.formatTime(
                                       controller.pendingBookings[index - 1]
-                                          .startDate.hour,
+                                          .startDate!.hour,
                                       controller.pendingBookings[index - 1]
-                                          .startDate.minute),
+                                          .startDate!.minute),
                                   date: DateFormat('dd-MM-yyyy').format(
                                       controller.pendingBookings[index - 1]
-                                          .startDate),
+                                          .startDate!),
                                   message: controller
-                                      .pendingBookings[index - 1].about,
+                                      .pendingBookings[index - 1].about!,
                                   isPhotographer: controller.isPhotographer,
                                   price:
                                       '${controller.pendingBookings[index - 1].price}',
@@ -159,14 +159,14 @@ class PhotoshootScreen extends StatelessWidget {
                                     ? '${controller.pastBookings[index - 1].user?.profilePhoto}'
                                     : '${controller.pastBookings[index - 1].photographer?.profilePhoto}',
                                 time: CommonFunctions.formatTime(
-                                    controller
-                                        .pastBookings[index - 1].startDate.hour,
-                                    controller.pastBookings[index - 1].startDate
-                                        .minute),
+                                    controller.pastBookings[index - 1]
+                                        .startDate!.hour,
+                                    controller.pastBookings[index - 1]
+                                        .startDate!.minute),
                                 date: DateFormat('dd-MM-yyyy').format(controller
-                                    .pastBookings[index - 1].startDate),
+                                    .pastBookings[index - 1].startDate!),
                                 message:
-                                    controller.pastBookings[index - 1].about,
+                                    controller.pastBookings[index - 1].about!,
                                 price:
                                     '${controller.pastBookings[index - 1].price}',
                                 totalPrices:
@@ -213,13 +213,13 @@ class PhotoshootScreen extends StatelessWidget {
                                     : '${controller.cancelledBookings[index - 1].photographer?.profilePhoto}',
                                 time: CommonFunctions.formatTime(
                                     controller.cancelledBookings[index - 1]
-                                        .startDate.hour,
+                                        .startDate!.hour,
                                     controller.cancelledBookings[index - 1]
-                                        .startDate.minute),
+                                        .startDate!.minute),
                                 date: DateFormat('dd-MM-yyyy').format(controller
-                                    .cancelledBookings[index - 1].startDate),
+                                    .cancelledBookings[index - 1].startDate!),
                                 message: controller
-                                    .cancelledBookings[index - 1].about,
+                                    .cancelledBookings[index - 1].about!,
                                 price:
                                     '${controller.cancelledBookings[index - 1].price}',
                                 totalPrices:

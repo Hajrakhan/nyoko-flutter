@@ -37,11 +37,30 @@ class ChatController {
     }
   }
 
-  //create a chat
-  /// {
-//   "user_id": 0,
-//   "photographer_id": 0
-// }
+  Future<Message> sendFile(String file, int chatId) async {
+    try {
+      final response = await ApiWrapper.becomeaPhotographer('/chat/file/',
+          isauthenticated: true, body: {'chat_id': chatId, 'file': file});
+
+      if (response.statusCode == 201) {
+        String m = await response.stream.bytesToString();
+        Map<String, dynamic> map = json.decode(m);
+        final message = Message.fromJson(map);
+        return message;
+      } else {
+        String? m = await response.stream.bytesToString();
+        Map map = json.decode(m);
+        if (map.containsKey('error')) {
+          throw Exception(map["error"]);
+        } else {
+          throw Exception("Failed to send message. Try again");
+        }
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   Future<ChatModel> createChat(int id, int? u) async {
     try {
       final response = await ApiWrapper.post('/chat/',

@@ -85,8 +85,6 @@ class PhotovaultController extends GetxController {
             : filerManagerController.allFiles.length -
                 filerManagerController.pendingPhotos.value;
 
-    print(filerManagerController.allFiles.value);
-
     filerManagerController.allFiles.refresh();
   }
 
@@ -309,27 +307,8 @@ class PhotovaultController extends GetxController {
     }
   }
 
-  void startBackgroundDownload(int bookingId) async {
-    final hasAccess = await Gal.hasAccess();
-    print(hasAccess);
-    final LocalStorage storage = LocalStorage('nyoko');
-    final token = storage.getItem('token');
-    Workmanager()
-        .registerOneOffTask("fetchBackground", "downloadImages${DateTime.now}",
-            constraints: Constraints(
-              networkType: NetworkType.connected,
-            ),
-            initialDelay: Duration.zero,
-            inputData: {"bookingId": bookingId, 'token': token});
-  }
-
   Future<void> downloadImagesIOSAndSaveToGallery(bookingId, token) async {
-    // await dotenv.load(fileName: '.env');
-    // PhotovaultBackend photovaultBackend = PhotovaultBackend();
-
-    // dropboxFile = await photovaultBackend.getPictures(bookingId, token: token);
     var dio = Dio();
-    // Check for access premission
 
     notify(
         text1: 'Downloading started',
@@ -356,9 +335,50 @@ class PhotovaultController extends GetxController {
   }
 
   downloadOneImage(String dropboxFile) async {
+    notify(
+        filePath: '',
+        text1: 'Downloading',
+        progress: 1,
+        text2: '',
+        sound: false);
     await downloadAndSaveToGallery(dropboxFile);
     notify(
         filePath: 'photos-redirect://',
+        text1: 'Downloaded',
+        progress: 100,
+        text2: 'Download successful',
+        sound: true);
+  }
+
+  downloadOnePDF(String dropboxFile) async {
+    notify(
+        filePath: '',
+        text1: 'Downloading',
+        progress: 1,
+        text2: '',
+        sound: false);
+    var dio = Dio();
+    var filePath;
+    var fileName = "${DateTime.now().toString()}.pdf";
+    if (Platform.isIOS) {
+      var dir = await getApplicationDocumentsDirectory();
+      filePath = '${dir.path}/$fileName';
+    } else {
+      var dir = await getExternalStorageDirectory();
+      filePath = '${dir!.path}/$fileName';
+    }
+    if (await Permission.storage.request().isGranted) {
+      try {
+        await dio.download(dropboxFile, filePath,
+            onReceiveProgress: (rec, total) {});
+      } catch (e) {
+        print(e);
+      }
+    } else {
+      print('Permission not granted');
+    }
+    notify(
+        filePath: "",
         text1: 'Downloaded',
         progress: 100,
         text2: 'Download successful',

@@ -15,8 +15,9 @@ import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/bookings/photovault/imageShow.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/bookings/photovault/screens/booking-image-preview.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class UploadManagerScreen extends StatelessWidget {
   final int bookingId;
@@ -91,15 +92,7 @@ class UploadManagerScreen extends StatelessWidget {
                           }
                           return Obx(() => GestureDetector(
                                 onTap: () {
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                      context,
-                                      screen: ViewPictureScreen(
-                                        url: filerManagerController
-                                            .allFiles[index - 1]['url'],
-                                        fromFile: filerManagerController
-                                            .allFiles
-                                            .value[index - 1]["isFile"],
-                                      ));
+                                  bookingImagePreview(context, index - 1);
                                 },
                                 child: filerManagerController
                                             .allFiles[index - 1]["isFile"] ==
@@ -184,11 +177,21 @@ class UploadManagerScreen extends StatelessWidget {
         ['jpg', 'jpeg', 'png', 'gif'].contains(fileType.toLowerCase());
 
     return isLoading == false
-        ? Image.file(
-            File(url),
-            height: 130,
-            width: double.infinity,
-            fit: BoxFit.cover,
+        ? Container(
+            decoration: BoxDecoration(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+            ),
+            child: ClipRRect(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+              child: Image.file(
+                File(url),
+                height: 130,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ),
           )
         : Stack(
             children: [
@@ -201,11 +204,15 @@ class UploadManagerScreen extends StatelessWidget {
                       border: Border.all(
                         width: 1.0, // Specify the width of the border
                       )),
-                  child: Image.file(
-                    File(url),
-                    height: 130,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
+                  child: ClipRRect(
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                    child: Image.file(
+                      File(url),
+                      height: 130,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               ),
@@ -261,18 +268,18 @@ class UploadManagerScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              Positioned(
-                  bottom: 0,
-                  left: 0,
-                  child: Text(
-                    url.split('/').last,
-                    style: const TextStyle(
-                      overflow: TextOverflow.ellipsis,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      fontFamily: kFontFamily,
-                    ),
-                  ))
+              // Positioned(
+              //     bottom: 0,
+              //     left: 0,
+              //     child: Text(
+              //       url.split('/').last,
+              //       style: const TextStyle(
+              //         overflow: TextOverflow.ellipsis,
+              //         fontSize: 11,
+              //         fontWeight: FontWeight.w500,
+              //         fontFamily: kFontFamily,
+              //       ),
+              //     ))
             ],
           );
   }

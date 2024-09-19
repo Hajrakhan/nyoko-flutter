@@ -7,18 +7,15 @@ import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer_controller.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class CreateBookingController extends GetxController {
   //create booking
@@ -55,8 +52,8 @@ class CreateBookingController extends GetxController {
           .where((element) => element.id == bookingModel.bookingItemId!.id)
           .first;
     }
-    startDateTime.value = bookingModel.startDate;
-    endDateTime.value = bookingModel.endDate;
+    startDateTime.value = bookingModel.startDate!;
+    endDateTime.value = bookingModel.endDate!;
 
     location.value = bookingModel.bookingLocation!;
     descriptionController.value.text = bookingModel.about!;

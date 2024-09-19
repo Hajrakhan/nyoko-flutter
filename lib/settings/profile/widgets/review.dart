@@ -13,6 +13,7 @@ import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
 import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 
 import '../../../models/photogapherProfile.dart';
 
@@ -23,9 +24,11 @@ class ReviewsScreen extends StatefulWidget {
   int? totalReviewsAsUser;
   double? ratingAsUser;
   double? rating = 0.0;
+  bool? dataVerified;
   int? selectedTab;
   ReviewsScreen(
       {super.key,
+      this.dataVerified,
       this.totalReviewsAsUser,
       this.ratingAsUser,
       this.userId,
@@ -39,6 +42,7 @@ class ReviewsScreen extends StatefulWidget {
 
 class _ReviewsScreenState extends State<ReviewsScreen> {
   ReviewsController reviewController = Get.put(ReviewsController());
+  SettingController settingController = Get.put(SettingController());
   bool loading = true;
   @override
   void initState() {
@@ -169,14 +173,20 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                         },
                         initialIndex: widget.selectedTab!,
                         tabs: [
+                          if (settingController.isAbleToRequest(context) !=
+                              true)
+                            if (widget.dataVerified == false)
+                              SizedBox(
+                                width: MediaQuery.of(context).size.width * 0.42,
+                                child: const Tab(
+                                  text: 'As a Photographer',
+                                ),
+                              ),
                           SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.42,
-                            child: const Tab(
-                              text: 'As a Photographer',
-                            ),
-                          ),
-                          SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.46,
+                            width: settingController.isAbleToRequest(context) !=
+                                    true
+                                ? MediaQuery.of(context).size.width * 0.46
+                                : MediaQuery.of(context).size.width * 0.9,
                             child: const Tab(
                               text: 'As a Client',
                             ),
@@ -184,27 +194,30 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                         ],
                         tabBarProperties: tabBarProperties,
                         views: [
-                          reviewController
-                                  .reviewsByUserId!.photographer!.isNotEmpty
-                              ? ListView.builder(
-                                  itemCount: reviewController
-                                      .reviewsByUserId!.photographer!.length,
-                                  itemBuilder: (context, i) {
-                                    return reviewCard(
-                                        reviewController
-                                            .reviewsByUserId!.photographer![i],
-                                        true);
-                                  })
-                              : Center(
-                                  child: Text(
-                                      ProfileController()
-                                              .isMe(int.parse(widget.userId!))
-                                          ? "You don't have any reviews at the moment"
-                                          : "This user has no reviews at the moment",
-                                      style: AppStyles.captionLightBold(
-                                        color: ColorConsts.kBodyTextColor,
-                                      )),
-                                ),
+                          if (settingController.isAbleToRequest(context) !=
+                              true)
+                            reviewController
+                                    .reviewsByUserId!.photographer!.isNotEmpty
+                                ? ListView.builder(
+                                    itemCount: reviewController
+                                        .reviewsByUserId!.photographer!.length,
+                                    itemBuilder: (context, i) {
+                                      return reviewCard(
+                                          reviewController.reviewsByUserId!
+                                              .photographer![i],
+                                          true);
+                                    })
+                                : Center(
+                                    child: Text(
+                                        ProfileController()
+                                                .isMe(int.parse(widget.userId!))
+                                            ? "You don't have any reviews at the moment"
+                                            : "This user has no reviews at the moment",
+                                        style: AppStyles.captionLightBold(
+                                          color: ColorConsts.kBodyTextColor,
+                                        )),
+                                  ),
+
                           reviewController.reviewsByUserId!.user!.isNotEmpty
                               ? ListView.builder(
                                   itemCount: reviewController

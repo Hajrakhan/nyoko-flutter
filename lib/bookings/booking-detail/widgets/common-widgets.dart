@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -6,15 +7,19 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
+import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:shimmer/shimmer.dart';
 
 class CommonWidgets {
-  static Widget topCard({String? profilePicture, String? name, String? name2}) {
+  static Widget topCard(
+      {String? profilePicture, String? name, String? name2, context, id}) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
       decoration: BoxDecoration(
@@ -34,29 +39,39 @@ class CommonWidgets {
                     size: 50,
                   ),
                 )
-              : CircleAvatar(
-                  radius: 50,
-                  backgroundColor: ColorConsts.kCardsColor,
-                  child: ClipOval(
-                    child: CachedNetworkImage(
-                      imageUrl: profilePicture!,
-                      fit: BoxFit.cover,
-                      width: 90,
-                      height: 90,
-                      placeholder: (context, url) => Center(
-                        child: Shimmer.fromColors(
-                          baseColor: Colors.grey,
-                          highlightColor: Colors.white,
-                          child: const Icon(
-                            Icons.person,
-                            color: Colors.black,
-                            size: 30,
+              : InkWell(
+                  onTap: () {
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        withNavBar: true,
+                        screen: PhotographerProfile(
+                          id: id!,
+                          fromChat: true,
+                        ));
+                  },
+                  child: CircleAvatar(
+                    radius: 50,
+                    backgroundColor: ColorConsts.kCardsColor,
+                    child: ClipOval(
+                      child: CachedNetworkImage(
+                        imageUrl: profilePicture!,
+                        fit: BoxFit.cover,
+                        width: 90,
+                        height: 90,
+                        placeholder: (context, url) => Center(
+                          child: Shimmer.fromColors(
+                            baseColor: Colors.grey,
+                            highlightColor: Colors.white,
+                            child: const Icon(
+                              Icons.person,
+                              color: Colors.black,
+                              size: 30,
+                            ),
                           ),
                         ),
-                      ),
-                      errorWidget: (context, url, error) => const Icon(
-                        Icons.error,
-                        color: Colors.red,
+                        errorWidget: (context, url, error) => const Icon(
+                          Icons.error,
+                          color: Colors.red,
+                        ),
                       ),
                     ),
                   ),
@@ -82,7 +97,16 @@ class CommonWidgets {
                             style: AppStyles.bodyLarge(lineHeight: 1.2)),
                         TextSpan(
                             text: "$name2".capitalize,
-                            style: AppStyles.bodyLargeBold()),
+                            style: AppStyles.bodyLargeBold(),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                PersistentNavBarNavigator.pushNewScreen(context,
+                                    withNavBar: true,
+                                    screen: PhotographerProfile(
+                                      id: id!,
+                                      fromChat: true,
+                                    ));
+                              }),
                       ],
                       style: AppStyles.bodyLargeBold()),
                 ),
@@ -133,7 +157,7 @@ class CommonWidgets {
                     Text(
                         bookingDetailController.selectedBooking == null
                             ? ""
-                            : '${monthNameShort(bookingDetailController.selectedBooking!.value.startDate.month)} ${bookingDetailController.selectedBooking!.value.startDate.day}',
+                            : '${monthNameShort(bookingDetailController.selectedBooking!.value.startDate!.month)} ${bookingDetailController.selectedBooking!.value.startDate!.day}',
                         style: AppStyles.bodySemiBold(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   ],
@@ -163,9 +187,9 @@ class CommonWidgets {
                             //time
                             CommonFunctions.formatTime(
                                 bookingDetailController
-                                    .selectedBooking!.value.startDate.hour,
+                                    .selectedBooking!.value.startDate!.hour,
                                 bookingDetailController
-                                    .selectedBooking!.value.startDate.minute),
+                                    .selectedBooking!.value.startDate!.minute),
                             style: AppStyles.bodySemiBold(
                                 color: ColorConsts.kHeadingsAndLogosColor)),
                   ],
@@ -192,7 +216,7 @@ class CommonWidgets {
                     Text(
                         bookingDetailController.selectedBooking == null
                             ? ""
-                            : '${(bookingDetailController.selectedBooking!.value!.startDate.difference(bookingDetailController.selectedBooking!.value!.endDate).inHours * -1)} ${bookingDetailController.selectedBooking!.value!.startDate.difference(bookingDetailController.selectedBooking!.value!.endDate).inHours * -1 == 1 ? 'hour' : 'hours'}',
+                            : '${(bookingDetailController.selectedBooking!.value!.startDate!.difference(bookingDetailController.selectedBooking!.value!.endDate!).inHours * -1)} ${bookingDetailController.selectedBooking!.value!.startDate!.difference(bookingDetailController.selectedBooking!.value!.endDate!).inHours * -1 == 1 ? 'hour' : 'hours'}',
                         style: AppStyles.bodySemiBold(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   ],
@@ -298,7 +322,7 @@ class CommonWidgets {
             child: CommonWidgets.smallHeading('DESCRIPTION')),
         //description text
         Text(
-          bookingDetailController.selectedBooking!.value!.about,
+          bookingDetailController.selectedBooking!.value!.about!,
           style: const TextStyle(
             fontFamily: kFontFamily,
             fontSize: 16,
@@ -372,30 +396,32 @@ class CommonWidgets {
                   fontWeight: FontWeight.w400,
                 ),
               ),
-              Row(
-                children: [
-                  SvgPicture.asset(
-                    'assets/icons/sucess.svg',
-                    height: 10,
-                    color: getColor(bookingDetailController
-                        .selectedBooking!.value.bookingStatus!.name),
-                    width: 10,
-                  ),
-                  const SizedBox(width: 5),
-                  Text(
-                    bookingDetailController
-                        .selectedBooking!.value.bookingStatus!.name
-                        .toUpperCase(),
-                    style: TextStyle(
-                      fontFamily: kFontFamily,
-                      fontSize: 12,
-                      color: getColor(bookingDetailController
-                          .selectedBooking!.value.bookingStatus!.name),
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
+              statusWidget(bookingDetailController
+                  .selectedBooking!.value.bookingStatus!.name)
+              // Row(
+              //   children: [
+              //     SvgPicture.asset(
+              //       'assets/icons/sucess.svg',
+              //       height: 10,
+              //       color: getColor(bookingDetailController
+              //           .selectedBooking!.value.bookingStatus!.name),
+              //       width: 10,
+              //     ),
+              //     const SizedBox(width: 5),
+              //     Text(
+              //       bookingDetailController
+              //           .selectedBooking!.value.bookingStatus!.name
+              //           .toUpperCase(),
+              //       style: TextStyle(
+              //         fontFamily: kFontFamily,
+              //         fontSize: 12,
+              //         color: getColor(bookingDetailController
+              //             .selectedBooking!.value.bookingStatus!.name),
+              //         fontWeight: FontWeight.w400,
+              //       ),
+              //     ),
+              //   ],
+              // ),
             ],
           ),
           SizedBox(height: 27),
@@ -412,6 +438,44 @@ class CommonWidgets {
         ],
       ),
     );
+  }
+
+  static Widget statusWidget(status) {
+    IconData icon;
+    Color color;
+    if (status == AppString.pending) {
+      icon = Icons.schedule;
+      color = ColorConsts.kPendingButtonColor;
+    } else if (status == AppString.confirmed ||
+        status == AppString.completed ||
+        status == AppString.delivered) {
+      icon = Icons.check_circle_outline;
+      color = ColorConsts.kAcceptButtonColor;
+    } else if (status == "Discarded") {
+      icon = Icons.delete;
+      color = ColorConsts.kCancelButtonColor;
+    } else if (status == AppString.withdrawn) {
+      icon = Icons.history_rounded;
+      color = ColorConsts.kCancelButtonColor;
+    } else if (status == AppString.cancelled || status == AppString.rejected) {
+      icon = Icons.cancel_outlined;
+      color = ColorConsts.kCancelButtonColor;
+    } else {
+      icon = Icons.device_unknown;
+      color = ColorConsts.kPendingButtonColor;
+    }
+    return Row(children: [
+      Icon(
+        icon,
+        weight: 0.2,
+        color: color,
+        size: 12,
+      ),
+      const SizedBox(
+        width: 2,
+      ),
+      Text(status!.toUpperCase(), style: AppStyles.caption(color: color)),
+    ]);
   }
 
   static getColor(String bookingStatus) {

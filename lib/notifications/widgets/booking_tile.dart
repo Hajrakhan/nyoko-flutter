@@ -14,7 +14,7 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class BookingTile extends StatelessWidget {
   final bool isMe;
@@ -160,7 +160,7 @@ class BookingTile extends StatelessWidget {
                                         color: ColorConsts.otherGrey),
                                     borderRadius: BorderRadius.circular(5.0),
                                   ),
-                                  child: Text(booking!.about,
+                                  child: Text(booking!.about!,
                                       maxLines: null,
                                       overflow: TextOverflow.visible,
                                       style: AppStyles.caption()),
@@ -251,16 +251,20 @@ class BookingTile extends StatelessWidget {
                                   messageId,
                                   "accepted",
                                   BookingModel(
-                                      startDate: DateTime(
-                                          booking!.startDate.year,
-                                          booking!.startDate.month,
-                                          booking!.startDate.day,
-                                          booking!.startDate.hour),
-                                      endDate: DateTime(
-                                          booking!.endDate.year,
-                                          booking!.endDate.month,
-                                          booking!.endDate.day,
-                                          booking!.endDate.hour),
+                                      startDate: booking!.startDate == null
+                                          ? null
+                                          : DateTime(
+                                              booking!.startDate!.year,
+                                              booking!.startDate!.month,
+                                              booking!.startDate!.day,
+                                              booking!.startDate!.hour),
+                                      endDate: booking!.endDate == null
+                                          ? null
+                                          : DateTime(
+                                              booking!.endDate!.year,
+                                              booking!.endDate!.month,
+                                              booking!.endDate!.day,
+                                              booking!.endDate!.hour),
                                       bookingLocation: booking!.bookingLocation,
                                       bookingItemInt: booking!.bookingItemInt,
                                       price: booking!.price,
@@ -342,7 +346,7 @@ class BookingTile extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(left: 7, right: 10),
             child: Text(
-                '${booking!.startDate.year}-${booking!.startDate.month}-${booking!.startDate.day}',
+                '${booking!.startDate!.year}-${booking!.startDate!.month}-${booking!.startDate!.day}',
                 style: AppStyles.captionBold()),
           ),
         ],
@@ -357,7 +361,7 @@ class BookingTile extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(left: 7),
             child: Text(
-                '${CommonFunctions.formatTime(booking!.startDate.hour, booking!.startDate.minute)} - ${CommonFunctions.formatTime(booking!.endDate.hour, booking!.endDate.minute)}',
+                '${CommonFunctions.formatTime(booking!.startDate!.hour, booking!.startDate!.minute)} - ${CommonFunctions.formatTime(booking!.endDate!.hour, booking!.endDate!.minute)}',
                 style: AppStyles.captionBold()),
           ),
         ],
