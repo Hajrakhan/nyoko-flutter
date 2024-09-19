@@ -6,6 +6,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
@@ -596,6 +597,19 @@ class _MyAppState extends State<MyApp> {
         size: 100.0,
       )
       ..dismissOnTap = false;
+    FlutterUxcam
+        .optIntoSchematicRecordings(); // Confirm that you have user permission for screen recording
+    FlutterUxConfig config = FlutterUxConfig(
+      userAppKey: dotenv.get('UX_CAM_APP_KEY'),
+      enableAutomaticScreenNameTagging: false,
+      enableCrashHandling: true,
+      enableNetworkLogging: true,
+    );
+    FlutterUxcam.setUserIdentity(
+      LocalStorage('nyoko').getItem('username') ?? 'Unknown User',
+    );
+
+    FlutterUxcam.startWithConfiguration(config);
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ProfileP()),
