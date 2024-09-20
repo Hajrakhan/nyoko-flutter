@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/app.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
@@ -48,285 +49,279 @@ import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
 
-GoRouter routes(
-  GlobalKey<NavigatorState> navigatorKey,
-) {
-  return GoRouter(
-      navigatorKey: navigatorKey,
-      debugLogDiagnostics: true,
-      routerNeglect: true,
-      onException:
-          (BuildContext context, GoRouterState state, dynamic exception) {},
-      routes: [
-        GoRoute(
-          path: AppRoutes.splash,
-          pageBuilder: (context, GoRouterState state) => MaterialPage<void>(
-            key: state.pageKey,
-            child: const SplashScreen(),
+GoRouter routes = GoRouter(
+    navigatorKey: navigatorKey,
+    debugLogDiagnostics: true,
+    routerNeglect: true,
+    onException:
+        (BuildContext context, GoRouterState state, dynamic exception) {},
+    routes: [
+      GoRoute(
+        path: AppRoutes.splash,
+        pageBuilder: (context, GoRouterState state) => MaterialPage<void>(
+          key: state.pageKey,
+          child: const SplashScreen(),
+        ),
+        routes: [
+          GoRoute(
+            path: AppRoutes.bottomBarNew,
+            builder: (_, __) => BottomBarNew(
+              selectedIndex: __.pathParameters['selectedIndex'] != null
+                  ? int.parse(__.pathParameters['selectedIndex']!)
+                  : 0,
+            ),
           ),
-          routes: [
-            GoRoute(
-              path: AppRoutes.bottomBarNew,
-              builder: (_, __) => BottomBarNew(
-                selectedIndex: __.pathParameters['selectedIndex'] != null
-                    ? int.parse(__.pathParameters['selectedIndex']!)
-                    : 0,
-              ),
+          GoRoute(
+            path: AppRoutes.uploadPhotosScreen,
+            builder: (_, __) {
+              Map map = __.extra as Map;
+              return UploadManagerScreen(
+                  bookingStatus: map['bookingStatus'],
+                  folderName: map['folderName'] ?? '',
+                  bookingId: map['bookingId']);
+            },
+          ),
+
+          GoRoute(
+            path: AppRoutes.successMessageScreen,
+            builder: (context, __) => SuccessMessageScreen(
+              args: __.extra as ScreenArguments,
             ),
-            GoRoute(
-              path: AppRoutes.uploadPhotosScreen,
+          ),
+          GoRoute(
+            path: AppRoutes.splashScreen,
+            builder: (context, __) => const SplashScreen(),
+          ),
+          GoRoute(
+              path: AppRoutes.homeScreenUser, builder: (_, __) => HomeScreen()),
+          GoRoute(
+              path: AppRoutes.loginScreen, builder: (_, __) => LoginScreen()),
+          GoRoute(
+              path: AppRoutes.viewPhotosScreen,
+              builder: (_, __) => const ViewPhotosScreen()),
+
+          GoRoute(
+              path: AppRoutes.otpScreen,
+              builder: (_, __) => OtpVerificationScreen(
+                    email: __.extra as String,
+                  )),
+          GoRoute(
+              path: AppRoutes.inviteScreen,
               builder: (_, __) {
-                Map map = __.extra as Map;
-                return UploadManagerScreen(
-                    bookingStatus: map['bookingStatus'],
-                    folderName: map['folderName'] ?? '',
-                    bookingId: map['bookingId']);
-              },
-            ),
+                Get.delete<SignupInviteController>();
 
-            GoRoute(
-              path: AppRoutes.successMessageScreen,
-              builder: (context, __) => SuccessMessageScreen(
-                args: __.extra as ScreenArguments,
-              ),
-            ),
-            GoRoute(
-              path: AppRoutes.splashScreen,
-              builder: (context, __) => const SplashScreen(),
-            ),
-            GoRoute(
-                path: AppRoutes.homeScreenUser,
-                builder: (_, __) => HomeScreen()),
-            GoRoute(
-                path: AppRoutes.loginScreen, builder: (_, __) => LoginScreen()),
-            GoRoute(
-                path: AppRoutes.viewPhotosScreen,
-                builder: (_, __) => const ViewPhotosScreen()),
+                return SignupInvitationScreen();
+              }),
 
-            GoRoute(
-                path: AppRoutes.otpScreen,
-                builder: (_, __) => OtpVerificationScreen()),
-            GoRoute(
-                path: AppRoutes.inviteScreen,
-                builder: (_, __) {
-                  Get.delete<SignupInviteController>();
+          GoRoute(
+              path: AppRoutes.messageDetailScreen,
+              builder: (_, __) {
+                int? id;
+                int? chatId;
+                String? name;
+                String? avatar;
 
-                  return SignupInvitationScreen();
-                }),
-
-            GoRoute(
-                path: AppRoutes.messageDetailScreen,
-                builder: (_, __) {
-                  int? id;
-                  int? chatId;
-                  String? name;
-                  String? avatar;
-
-                  if (__.pathParameters['id'] != null) {
-                    id = int.parse(__.pathParameters['id']!);
-                    chatId = int.parse(__.pathParameters['chatId']!);
-                    if (__.extra != null) {
-                      Map map = __.extra as Map;
-                      name = map["name"];
-                      avatar = map["avatar"];
-                    }
-                    return MessagingScreen(
-                      id: id,
-                      chatId: chatId,
-                      name: name,
-                      avatar: avatar,
-                    );
-                  } else {
-                    return NotificationsScreenPhotographer();
-                  }
-                }),
-
-            GoRoute(
-                path: AppRoutes.settingsScreen,
-                builder: (context, __) => const SettingScreen()),
-
-            GoRoute(
-                path: AppRoutes.signupScreen,
-                builder: (_, __) => SignupScreen()),
-            GoRoute(
-                path: AppRoutes.forgotPassword,
-                builder: (_, __) {
-                  return ForgotPasswordScreen();
-                }),
-            // ignore: equal_keys_in_map
-
-            GoRoute(
-                path: AppRoutes.profileScreen,
-                builder: (_, __) => ProfileScreen(
-                    onPressed: () =>
-                        GoRouter.of(_).push('/bottombarnew/${0}'))),
-            GoRoute(
-                path: AppRoutes.accountScreen,
-                builder: (_, __) => const AccountScreen()),
-
-            GoRoute(
-                path: AppRoutes.feedbackScreen,
-                builder: (_, __) {
-                  Get.put(SettingController());
-                  return const FeedBackScreen();
-                }),
-            GoRoute(
-                path: AppRoutes.inviteScreen,
-                builder: (_, __) => const InviteScreen()),
-
-            //selectedIndex for dashboard is 0
-            GoRoute(
-                path: AppRoutes.homeScreenPhotographer,
-                builder: (_, __) => BottomBarNew(
-                      selectedIndex: 0,
-                    )),
-            GoRoute(
-                path: AppRoutes.packagesScreen,
-                builder: (_, __) => PackagesScreen()),
-            //index is 2 for photoshoots
-            GoRoute(
-                path: AppRoutes.photoshootsScreen,
-                builder: (_, __) => BottomBarNew(
-                      selectedIndex: 1,
-                    )),
-            GoRoute(
-                path: AppRoutes.chatsScreen,
-                builder: (_, __) => NotificationsScreenPhotographer()),
-            GoRoute(
-                path: AppRoutes.changeCurrencyScreen,
-                builder: (_, __) => ChangeCurrency()),
-            GoRoute(
-                path: AppRoutes.blockedUsersScreen,
-                builder: (_, __) => const BlockedUsersScreen()),
-            GoRoute(
-                path: AppRoutes.changeUsernameScreen,
-                builder: (_, __) => const ChangeUsernameScreen()),
-            GoRoute(
-                path: AppRoutes.changepasswordScreen,
-                builder: (_, __) => ChangePassword()),
-            GoRoute(
-                path: AppRoutes.changeEmailScreen,
-                builder: (_, __) => ChangeEmailScreen()),
-            GoRoute(
-                path: AppRoutes.addPaymentScreen,
-                builder: (_, __) => const PaymentsScreen()),
-            GoRoute(
-                path: AppRoutes.revenueScreenScreen,
-                builder: (_, __) => const RevenueScreen()),
-            GoRoute(
-                path: AppRoutes.deleteAccountScreen,
-                builder: (_, __) => const DeleteAccount()),
-            GoRoute(
-                path: AppRoutes.viewPackageScreen,
-                builder: (_, __) => ViewPackage(
-                      index: 0,
-                    )),
-
-            GoRoute(
-                path: AppRoutes.photographerProfileScreen,
-                builder: (context, __) {
-                  int id = int.parse(__.pathParameters['id']!);
+                if (__.pathParameters['id'] != null) {
+                  id = int.parse(__.pathParameters['id']!);
+                  chatId = int.parse(__.pathParameters['chatId']!);
                   if (__.extra != null) {
                     Map map = __.extra as Map;
-                    return PhotographerProfile(
-                      fromChat: false,
-                      id: id,
-                    );
-                  } else {
-                    return PhotographerProfile(
-                      fromChat: false,
-                      id: id,
-                    );
+                    name = map["name"];
+                    avatar = map["avatar"];
                   }
-                }),
-            GoRoute(
-                path: AppRoutes.editPackageScreen,
-                builder: (context, __) => EditPkgWidget(index: 0)),
-            GoRoute(
-                path: AppRoutes.viewPictureScreen,
-                builder: (context, __) {
-                  Map map = __.extra as Map;
-                  return ViewPictureScreen(
-                    url: map["url"],
-                    fromFile: map["fromFile"],
+                  return MessagingScreen(
+                    id: id,
+                    chatId: chatId,
+                    name: name,
+                    avatar: avatar,
                   );
-                }),
-            GoRoute(
-                path: AppRoutes.exploreScreen,
-                builder: (_, __) => BottomBarNew(selectedIndex: 2)),
-            GoRoute(
-                path: AppRoutes.createPackageScreen,
-                builder: (_, __) => CreatePkgWidget()),
-            GoRoute(
-                path: AppRoutes.bookmarkedUserScreen,
-                builder: (_, __) => const BookMarkedUserScreen()),
-            GoRoute(
-                path: AppRoutes.termsAndConditions,
-                builder: (_, __) => TermsAndConditions()),
-            GoRoute(
-                path: AppRoutes.privacyPolicyScreen,
-                builder: (_, __) => const PrivacyPolicy()),
+                } else {
+                  return NotificationsScreenPhotographer();
+                }
+              }),
 
-            GoRoute(
-                path: AppRoutes.viewPictureScreen,
-                builder: (context, __) => ViewPictureScreen(
-                      url: ModalRoute.of(context)!.settings.arguments as String,
-                    )),
+          GoRoute(
+              path: AppRoutes.settingsScreen,
+              builder: (context, __) => const SettingScreen()),
 
-            GoRoute(
-                path: AppRoutes.photoshootDetailScreen,
-                builder: (context, __) {
-                  try {
-                    int bookingId = int.parse(__.pathParameters['id']!);
-                    Get.delete<BookingDetailController>();
-                    BookingDetailController photoshootController =
-                        Get.put(BookingDetailController());
-                    photoshootController.selectedBooking == null;
-                    photoshootController.getBookingByIdBe(bookingId);
-                    return ViewBookingDetailScreen(
-                      bookingId: bookingId,
-                      onPressed: __.extra == null
-                          ? () {
-                              GoRouter.of(context).pop();
+          GoRoute(
+              path: AppRoutes.signupScreen, builder: (_, __) => SignupScreen()),
+          GoRoute(
+              path: AppRoutes.forgotPassword,
+              builder: (_, __) {
+                return ForgotPasswordScreen();
+              }),
+          // ignore: equal_keys_in_map
 
-                              // BottombarController bottomBarController =
-                              //     Get.find();
-                              // bottomBarController.onreset();
-                              // PersistentNavBarNavigator.pushNewScreen(context,
-                              //     screen: BottomBarNew());
-                            }
-                          : () {
-                              GoRouter.of(context).pop();
-                            },
-                    );
-                  } catch (e) {
-                    return const SplashScreen();
-                  }
-                }),
-            GoRoute(
-                path: AppRoutes.becomePhotographerScreen,
-                builder: (_, __) => BecomePhotographerScreen(
-                    onPressed: () =>
-                        GoRouter.of(_).push('/bottombarnew/${0}'))),
+          GoRoute(
+              path: AppRoutes.profileScreen,
+              builder: (_, __) => ProfileScreen(
+                  onPressed: () => GoRouter.of(_).push('/bottombarnew/${0}'))),
+          GoRoute(
+              path: AppRoutes.accountScreen,
+              builder: (_, __) => const AccountScreen()),
 
-            GoRoute(
-                path: AppRoutes.leaderBoardScreen,
-                builder: (_, __) => const LeaderBoardScreen()),
-            GoRoute(
-                path: AppRoutes.resetPasswordScreen,
-                builder: (context, __) => ResetPassScreen(
-                      code: __.pathParameters['code']!,
-                    )),
-            GoRoute(
-                path: AppRoutes.calenderScreen,
-                builder: (_, __) => const CalenderScreen()),
-            GoRoute(
-                path: AppRoutes.checklistScreen,
-                builder: (_, __) => const ChecklistScreen()),
-            GoRoute(
-                path: AppRoutes.onBoardAsPhotographerScreen,
-                builder: (_, __) => const OnboardasPhotographer()),
-          ],
-        ),
-      ]);
-}
+          GoRoute(
+              path: AppRoutes.feedbackScreen,
+              builder: (_, __) {
+                Get.put(SettingController());
+                return const FeedBackScreen();
+              }),
+          GoRoute(
+              path: AppRoutes.inviteScreen,
+              builder: (_, __) => const InviteScreen()),
+
+          //selectedIndex for dashboard is 0
+          GoRoute(
+              path: AppRoutes.homeScreenPhotographer,
+              builder: (_, __) => BottomBarNew(
+                    selectedIndex: 0,
+                  )),
+          GoRoute(
+              path: AppRoutes.packagesScreen,
+              builder: (_, __) => PackagesScreen()),
+          //index is 2 for photoshoots
+          GoRoute(
+              path: AppRoutes.photoshootsScreen,
+              builder: (_, __) => BottomBarNew(
+                    selectedIndex: 1,
+                  )),
+          GoRoute(
+              path: AppRoutes.chatsScreen,
+              builder: (_, __) => NotificationsScreenPhotographer()),
+          GoRoute(
+              path: AppRoutes.changeCurrencyScreen,
+              builder: (_, __) => ChangeCurrency()),
+          GoRoute(
+              path: AppRoutes.blockedUsersScreen,
+              builder: (_, __) => const BlockedUsersScreen()),
+          GoRoute(
+              path: AppRoutes.changeUsernameScreen,
+              builder: (_, __) => const ChangeUsernameScreen()),
+          GoRoute(
+              path: AppRoutes.changepasswordScreen,
+              builder: (_, __) => ChangePassword()),
+          GoRoute(
+              path: AppRoutes.changeEmailScreen,
+              builder: (_, __) => ChangeEmailScreen()),
+          GoRoute(
+              path: AppRoutes.addPaymentScreen,
+              builder: (_, __) => const PaymentsScreen()),
+          GoRoute(
+              path: AppRoutes.revenueScreenScreen,
+              builder: (_, __) => const RevenueScreen()),
+          GoRoute(
+              path: AppRoutes.deleteAccountScreen,
+              builder: (_, __) => const DeleteAccount()),
+          GoRoute(
+              path: AppRoutes.viewPackageScreen,
+              builder: (_, __) => ViewPackage(
+                    index: 0,
+                  )),
+
+          GoRoute(
+              path: AppRoutes.photographerProfileScreen,
+              builder: (context, __) {
+                int id = int.parse(__.pathParameters['id']!);
+                if (__.extra != null) {
+                  Map map = __.extra as Map;
+                  return PhotographerProfile(
+                    fromChat: false,
+                    id: id,
+                  );
+                } else {
+                  return PhotographerProfile(
+                    fromChat: false,
+                    id: id,
+                  );
+                }
+              }),
+          GoRoute(
+              path: AppRoutes.editPackageScreen,
+              builder: (context, __) => EditPkgWidget(index: 0)),
+          GoRoute(
+              path: AppRoutes.viewPictureScreen,
+              builder: (context, __) {
+                Map map = __.extra as Map;
+                return ViewPictureScreen(
+                  url: map["url"],
+                  fromFile: map["fromFile"],
+                );
+              }),
+          GoRoute(
+              path: AppRoutes.exploreScreen,
+              builder: (_, __) => BottomBarNew(selectedIndex: 2)),
+          GoRoute(
+              path: AppRoutes.createPackageScreen,
+              builder: (_, __) => CreatePkgWidget()),
+          GoRoute(
+              path: AppRoutes.bookmarkedUserScreen,
+              builder: (_, __) => const BookMarkedUserScreen()),
+          GoRoute(
+              path: AppRoutes.termsAndConditions,
+              builder: (_, __) => TermsAndConditions()),
+          GoRoute(
+              path: AppRoutes.privacyPolicyScreen,
+              builder: (_, __) => const PrivacyPolicy()),
+
+          GoRoute(
+              path: AppRoutes.viewPictureScreen,
+              builder: (context, __) => ViewPictureScreen(
+                    url: ModalRoute.of(context)!.settings.arguments as String,
+                  )),
+
+          GoRoute(
+              path: AppRoutes.photoshootDetailScreen,
+              builder: (context, __) {
+                try {
+                  int bookingId = int.parse(__.pathParameters['id']!);
+                  Get.delete<BookingDetailController>();
+                  BookingDetailController photoshootController =
+                      Get.put(BookingDetailController());
+                  photoshootController.selectedBooking == null;
+                  photoshootController.getBookingByIdBe(bookingId);
+                  return ViewBookingDetailScreen(
+                    bookingId: bookingId,
+                    onPressed: __.extra == null
+                        ? () {
+                            GoRouter.of(context).pop();
+
+                            // BottombarController bottomBarController =
+                            //     Get.find();
+                            // bottomBarController.onreset();
+                            // PersistentNavBarNavigator.pushNewScreen(context,
+                            //     screen: BottomBarNew());
+                          }
+                        : () {
+                            GoRouter.of(context).pop();
+                          },
+                  );
+                } catch (e) {
+                  return const SplashScreen();
+                }
+              }),
+          GoRoute(
+              path: AppRoutes.becomePhotographerScreen,
+              builder: (_, __) => BecomePhotographerScreen(
+                  onPressed: () => GoRouter.of(_).push('/bottombarnew/${0}'))),
+
+          GoRoute(
+              path: AppRoutes.leaderBoardScreen,
+              builder: (_, __) => const LeaderBoardScreen()),
+          GoRoute(
+              path: AppRoutes.resetPasswordScreen,
+              builder: (context, __) => ResetPassScreen(
+                    code: __.pathParameters['code']!,
+                  )),
+          GoRoute(
+              path: AppRoutes.calenderScreen,
+              builder: (_, __) => const CalenderScreen()),
+          GoRoute(
+              path: AppRoutes.checklistScreen,
+              builder: (_, __) => const ChecklistScreen()),
+          GoRoute(
+              path: AppRoutes.onBoardAsPhotographerScreen,
+              builder: (_, __) => const OnboardasPhotographer()),
+        ],
+      ),
+    ]);
