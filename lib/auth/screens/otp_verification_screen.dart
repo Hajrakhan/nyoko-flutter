@@ -9,8 +9,9 @@ import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class OtpVerificationScreen extends StatelessWidget {
-  OtpVerificationScreen({super.key});
-  SignupController controller = Get.put(SignupController());
+  final String email;
+  OtpVerificationScreen({super.key, required this.email});
+  final SignupController controller = Get.put(SignupController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(

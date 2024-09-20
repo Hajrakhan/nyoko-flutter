@@ -71,7 +71,7 @@ class SignupController extends GetxController {
           }
           Navigator.of(context)
               .push(MaterialPageRoute(builder: (BuildContext context) {
-            return OtpVerificationScreen();
+            return OtpVerificationScreen(email: emailController.value.text);
           }));
         } else if (value != 200) {
           FirebaseAnalytics.instance
@@ -107,7 +107,8 @@ class SignupController extends GetxController {
                         error.value = "",
                         Navigator.of(context).push(
                             MaterialPageRoute(builder: (BuildContext context) {
-                          return OtpVerificationScreen();
+                          return OtpVerificationScreen(
+                              email: emailController.value.text);
                         }))
                       },
                     if (value.statusCode == 400)
