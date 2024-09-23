@@ -25,6 +25,7 @@ class MessagingController extends GetxController {
       messages.value = [];
       messages.refresh();
       final chat = await chatController.connectToChat(id);
+
       chat.stream
           .where((event) => event != 'messages_past')
           .listen((event) async {

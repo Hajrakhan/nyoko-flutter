@@ -193,9 +193,7 @@ class Bookings {
     try {
       final response =
           await ApiWrapper.get('/booking/bookingItem/', isauthenticated: true);
-      //check if the response was successfull
       if (response.statusCode == 200) {
-        //decode the response data
         final data = json.decode(utf8.decode(response.bodyBytes));
         //create a list of packages
         final List<PackageModel> packages = [];
@@ -330,8 +328,8 @@ class Bookings {
           '/booking/bookingItem/',
           body: bookingItem.toMap(),
           isauthenticated: true);
-      // response.stream.transform(utf8.decoder).listen((value) {});
-      // debugPrint(response.reasonPhrase);
+      response.stream.transform(utf8.decoder).listen((value) {});
+      debugPrint(response.reasonPhrase);
 
       return response.statusCode;
     } catch (e) {

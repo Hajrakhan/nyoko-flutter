@@ -6,13 +6,15 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class addReviewScreen extends StatelessWidget {
   addReviewScreen({super.key});
@@ -22,7 +24,7 @@ class addReviewScreen extends StatelessWidget {
   ReviewsController reviewsController = Get.put(ReviewsController());
   @override
   Widget build(BuildContext context) {
-    return photoshootController.isPhotographer
+    return ProfileController().isVerifiedPhotographer
         ? reviewSectionPhotographer(
             'Completed', bookingDetailController.selectedBooking!.value.id!)
         : reviewSectionUser(
@@ -36,10 +38,11 @@ class addReviewScreen extends StatelessWidget {
       future: reviewsController.fetchReviewsByBookingId(bookingId),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
+          //if review exists
           if (snapshot.data!.isNotEmpty) {
             return Column(
               children: [
-                SizedBox(
+                const SizedBox(
                   height: 20,
                 ),
                 reviewCard(snapshot.data![0], true),
@@ -55,7 +58,7 @@ class addReviewScreen extends StatelessWidget {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          BookingDetailWidgets.smallHeading(
+                          BookingDetailCommonWidgets.smallHeading(
                             'PHOTOGRAPHER REVIEW',
                           ),
                           reviewCard(reply, true),
@@ -67,7 +70,11 @@ class addReviewScreen extends StatelessWidget {
             );
           } else {
             //if review is empty then show add review
-            return addRatingFormUser(bookingId, photographerId, context);
+            return addRatingForm(
+                isForPhotographer: false,
+                bookingId: bookingId,
+                photographerId: photographerId,
+                context: context);
           }
         }
         return reviewLazyLoadin();
@@ -88,7 +95,10 @@ class addReviewScreen extends StatelessWidget {
           if (snapshot.hasData) {
             if (snapshot.data!.isNotEmpty) {
               if (snapshot.data![0].reviewReply == null) {
-                return addRatingFormPhotographer(snapshot.data![0].id, context);
+                return addRatingForm(
+                    isForPhotographer: true,
+                    userId: snapshot.data![0].id,
+                    context: context);
               } else {
                 return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,7 +106,7 @@ class addReviewScreen extends StatelessWidget {
                       const SizedBox(
                         height: 20,
                       ),
-                      BookingDetailWidgets.smallHeading('CLIENT REVIEW'),
+                      BookingDetailCommonWidgets.smallHeading('CLIENT REVIEW'),
                       reviewCard(snapshot.data![0], true),
                       if (snapshot.data![0].reviewReply != null)
                         Builder(builder: (context) {
@@ -110,7 +120,8 @@ class addReviewScreen extends StatelessWidget {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              BookingDetailWidgets.smallHeading('YOUR REPLY'),
+                              BookingDetailCommonWidgets.smallHeading(
+                                  'YOUR REPLY'),
                               reviewCard(reply, true),
                             ],
                           );
@@ -130,8 +141,12 @@ class addReviewScreen extends StatelessWidget {
     }
   }
 
-  Widget addRatingFormUser(bookingid, photgrapherid, context) {
-    BookingDetailController bookingDetailController = Get.find();
+  Widget addRatingForm(
+      {required bool isForPhotographer,
+      int? bookingId,
+      int? photographerId,
+      int? userId,
+      required BuildContext context}) {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -143,91 +158,11 @@ class addReviewScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          //ask user to review the photoshoot
-          BookingDetailWidgets.smallHeading(
-            'RATE & REVIEW THE PHOTOGRAPHER',
-          ),
-          const SizedBox(height: 20),
-          RatingBar.builder(
-              initialRating: 0,
-              minRating: 1,
-              direction: Axis.horizontal,
-              allowHalfRating: true,
-              itemCount: 5,
-              itemSize: 30,
-              unratedColor: const Color(0xffFF9500),
-              itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
-              itemBuilder: (context, index) => Icon(
-                    index < bookingDetailController.ratingSelected.value
-                        ? Icons.star_rounded // Use filled star for rated items
-                        : Icons.star_border_rounded,
-                    color: const Color(0xffFF9500),
-                  ),
-              onRatingUpdate: bookingDetailController.onRatingUpdate),
-          const SizedBox(height: 20),
-          Container(
-            child: TextFormField(
-              textCapitalization: TextCapitalization.sentences,
-              controller: bookingDetailController.reviewController,
-              cursorColor: ColorConsts.kHeadingsAndLogosColor,
-              validator: Validators.reviewValidation,
-              decoration: InputDecoration(
-                hintText: 'Write a Review',
-                hintStyle:
-                    AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
-                fillColor: ColorConsts.kCardsColor,
-                filled: true,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: const BorderSide(
-                    color: ColorConsts.kCardsColor,
-                  ),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: const BorderSide(
-                    color: ColorConsts.kCardsColor,
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: const BorderSide(
-                    color: ColorConsts.kBodyTextColor,
-                  ),
-                ),
-              ),
-              textInputAction: TextInputAction.done,
-              maxLines: 5,
-              minLines: 3,
-            ),
-          ),
-          const SizedBox(height: 30),
-          buttonCustom(
-              context: context,
-              title: 'Submit',
-              onPressed: bookingDetailController.onRatingSubmit),
-
-          //
-        ],
-      ),
-    );
-  }
-
-  Widget addRatingFormPhotographer(int? id, context) {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-      ),
-      margin: const EdgeInsets.only(top: 10),
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          //ask user to review the photoshoot
-          BookingDetailWidgets.smallHeading(
-            'RATE & REVIEW THE USER',
+          // Ask the user to review based on the flag
+          BookingDetailCommonWidgets.smallHeading(
+            isForPhotographer
+                ? 'RATE & REVIEW THE USER'
+                : 'RATE & REVIEW THE PHOTOGRAPHER',
           ),
           const SizedBox(height: 20),
           RatingBar.builder(
@@ -283,11 +218,13 @@ class addReviewScreen extends StatelessWidget {
             minLines: 3,
           ),
           const SizedBox(height: 30),
-
           buttonCustom(
-              context: context,
-              title: 'Submit',
-              onPressed: () => bookingDetailController.onRatingReply(id))
+            context: context,
+            title: 'Submit',
+            onPressed: isForPhotographer
+                ? () => bookingDetailController.onRatingReply(userId)
+                : () => bookingDetailController.onRatingSubmit(),
+          ),
         ],
       ),
     );

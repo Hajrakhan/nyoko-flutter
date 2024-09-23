@@ -54,6 +54,7 @@ class PackagesController extends GetxController {
   @override
   void onInit() {
     // TODO: implement onInit
+    getPackages();
     profileController.getMyCurrency();
     getAllCatagories();
 

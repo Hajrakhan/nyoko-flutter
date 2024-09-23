@@ -77,8 +77,8 @@ class BookingItem {
       photos: json["photos"],
       description: json["description"],
       coverImage: json["cover_image"],
-      portfolioImages: List<PortfolioModel>.from(json["portfolio_images"]
-          .map((item) => PortfolioModel.fromMap(item))));
+      portfolioImages: List<PortfolioModel>.from(
+          json["related_images"].map((item) => PortfolioModel.fromMap(item))));
 
   Map<String, dynamic> toMap() => {
         "id": id,

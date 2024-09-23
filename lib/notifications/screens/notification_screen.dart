@@ -5,22 +5,41 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
+import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/notification_controller.dart';
+import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/tabs/annoucements_tab.dart';
 import 'package:nyoko/notifications/tabs/notification_tab.dart';
-import 'package:nyoko/notifications/tabs/chat_tab.dart';
 import 'package:shimmer/shimmer.dart';
 
-class NotificationsScreenPhotographer extends StatelessWidget {
+class NotificationsScreenUser extends StatelessWidget {
   NotificationController notificationController = Get.find();
-  ChatControllerGetx chatControllerGetx = Get.find();
+
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        return web(context, width);
+      } else {
+        return app(context, width);
+      }
+    });
+  }
 
+  Widget web(context, width) {
+    return Scaffold(
+        appBar: MyAppBar(),
+        body: Padding(
+            padding: EdgeInsets.only(
+                left: AlignmentConstants.getHorizontalPaddingWeb(context),
+                right: AlignmentConstants.getHorizontalPaddingWeb(context),
+                top: 60),
+            child: containedTabBarWidget(width, true)));
+  }
+
+  Widget app(context, width) {
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.only(
@@ -31,30 +50,34 @@ class NotificationsScreenPhotographer extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ReusedWidgets.topBar(title: AppString.inbox),
-            Expanded(
-                flex: 9,
-                child: ContainedTabBarView(
-                  tabs: [
-                    getChatTab(width * 0.28, context),
-                    getNotificationTab(width * 0.39),
-                    SizedBox(
-                      width: width * 0.21,
-                      child: Tab(text: AppString.notificationTab3),
-                    ),
-                  ],
-                  tabBarProperties: TabBarPropertiesGet.app,
-                  views: [
-                    ChatTab(),
-                    NotificationTab(),
-                    AnnouncementsTab(),
-                  ],
-                )),
+            ReusedWidgets.topBar(title: "Notifications"),
+            Expanded(flex: 9, child: containedTabBarWidget(width, false)),
           ],
         ),
       ),
     );
   }
+
+  containedTabBarWidget(width, isWeb) => ContainedTabBarView(
+        tabBarViewProperties: isWeb == true
+            ? const TabBarViewProperties(
+                physics: NeverScrollableScrollPhysics())
+            : const TabBarViewProperties(),
+        tabs: [
+          getNotificationTab(isWeb ? width * 0.42 : width * 0.37),
+          SizedBox(
+            width: isWeb ? width * 0.42 : width * 0.5,
+            child: const Tab(text: "Announcements"),
+          ),
+        ],
+        tabBarProperties: TabBarPropertiesGet.app,
+        views: [
+          NotificationTab(
+            isWeb: isWeb,
+          ),
+          AnnouncementsTab(),
+        ],
+      );
 
   getNotificationTab(tabWidth) => Obx(() => SizedBox(
         width: tabWidth,
@@ -69,16 +92,6 @@ class NotificationsScreenPhotographer extends StatelessWidget {
           '${notificationController.notifications.isNotEmpty ? notificationController.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
         ),
       ));
-
-  getChatTab(double tabWidth, context) => SizedBox(
-      width: tabWidth,
-      child: Obx(() {
-        return getTab(
-          AppString.notificationTab1,
-          chatControllerGetx.newMessagesCount > 0 ? true : false,
-          chatControllerGetx.newMessagesCount.toString(),
-        );
-      }));
 
   Widget getTab(title, bool showBadge, String text) => Tab(
         child: badges.Badge(

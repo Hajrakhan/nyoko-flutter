@@ -20,7 +20,7 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:nyoko/packages/widgets/cover.dart';
+import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
@@ -79,7 +79,7 @@ class EditPkgWidget extends StatelessWidget {
                           children: [
                             const SizedBox(height: 20),
                             packagesController.selectedImagePath.value == ""
-                                ? pkgCoverButton(
+                                ? PackagesWidgets.pkgCoverButton(
                                     context,
                                     () async {
                                       bool? temp =

@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/auth/message.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
 
 class WebReusedWidgets {
   static Widget headingWidget(String title) =>
-      Text(title, style: WebStyles.h2SemiBold());
+      Text(title, style: WebStyles.h2SemiBold(letterspacing: 0.2));
 
   static Widget bodyWidget(
       {required String title,
@@ -19,24 +21,91 @@ class WebReusedWidgets {
         style: WebStyles.h8(color, letterspacing: 0.3));
   }
 
-  static Widget topBar({
-    required String title,
-  }) {
-    return Expanded(
-      flex: 1,
-      child: Container(
-        margin: const EdgeInsets.symmetric(
-          vertical: AlignmentConstants.spaceBetweenCards,
+  Widget backButton(context) {
+    return Positioned(
+      right: 0,
+      child: InkResponse(
+        onTap: () {
+          Navigator.of(context).pop();
+        },
+        child: const Icon(
+          Icons.close,
+          color: ColorConsts.kBodyTextColor,
         ),
-        child: Text(title,
-            style: TextStyle(
-              fontFamily: kFontFamily,
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 2,
-              color: ColorConsts.kHeadingsAndLogosColor,
-            )),
       ),
     );
+  }
+
+  successMessageBox(context, ScreenArguments args) {
+    return showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+            backgroundColor: ColorConsts.popupColor,
+            content: StatefulBuilder(builder: (context, setState) {
+              return SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.28,
+                  child: ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: 1,
+                      itemBuilder: (context, index) {
+                        return Container(
+                          width: MediaQuery.of(context).size.width,
+                          //background image
+
+                          padding: const EdgeInsets.only(
+                              left: 20,
+                              right: 20,
+                              top: AlignmentConstants.topPadding - 50),
+                          child: SingleChildScrollView(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                headingWidget(args.title),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                Text(args.message,
+                                    maxLines: 8,
+                                    textAlign: TextAlign.center,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: WebStyles.h8(
+                                        ColorConsts.kBodyTextColor,
+                                        letterspacing: 0.3)),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                args.message2 != null
+                                    ? Padding(
+                                        padding: const EdgeInsets.only(
+                                          bottom: 20,
+                                        ),
+                                        child: Text(args.message,
+                                            maxLines: 8,
+                                            textAlign: TextAlign.center,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: WebStyles.h8(
+                                                ColorConsts.kBodyTextColor,
+                                                letterspacing: 0.3)),
+                                      )
+                                    : const SizedBox(),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                args.button != null
+                                    ? WebbuttonCustom(
+                                        context: context,
+                                        title: args.button!,
+                                        onPressed: args.onPressed)
+                                    : const SizedBox(),
+                                const SizedBox(
+                                  height: 20,
+                                )
+                              ],
+                            ),
+                          ),
+                        );
+                      }));
+            })));
   }
 }

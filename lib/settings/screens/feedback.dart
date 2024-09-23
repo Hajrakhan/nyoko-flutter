@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/setting-controller.dart';
@@ -17,11 +20,22 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:shimmer/shimmer.dart';
 
 class FeedBackScreen extends StatelessWidget {
+  ProfileController profileController = Get.put(ProfileController());
+  SettingController settingController = Get.find();
   FeedBackScreen({super.key});
   Widget build(BuildContext context) {
-    ProfileController profileController = Get.put(ProfileController());
     profileController.getProfile();
-    SettingController settingController = Get.find();
+
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        return web(context);
+      } else {
+        return app(context);
+      }
+    });
+  }
+
+  Widget app(context) {
     return GestureDetector(
       onTap: (() => FocusScope.of(context).unfocus()),
       child: Scaffold(
@@ -38,97 +52,134 @@ class FeedBackScreen extends StatelessWidget {
               children: [
                 ReusedWidgets.headingWidget('Share Feedback'),
                 const SizedBox(height: 20),
-                Obx(
-                  () => Form(
-                    key: settingController.formKey,
-                    child: Column(
-                      children: [
-                        settingController.error.value != ""
-                            ? Container(
-                                padding: const EdgeInsets.only(bottom: 10),
-                                child: InfoWidget(
-                                  content: settingController.error.value,
-                                  type: settingController.isError.value == true
-                                      ? AppString.error
-                                      : AppString.success,
-                                ),
-                              )
-                            : const SizedBox.shrink(),
-                        const SizedBox(height: 20),
-                        profileController.isLoading.value == false
-                            ? inputField(
-                                title: "Full Name",
-                                readOnly: true,
-                                initialValue:
-                                    "${profileController.profile.value.firstName} ${profileController.profile.value.lastName}",
-                                controller: null,
-                                obscureText: false,
-                                trailingIcon: null,
-                                inputType: TextInputType.name,
-                                validator: Validators.validateFirstName)
-                            : textFieldLoading(),
-                        const SizedBox(height: 20),
-                        profileController.isLoading.value == false
-                            ? inputField(
-                                title: TextFieldHint.emailFeildHint,
-                                readOnly: true,
-                                initialValue:
-                                    profileController.profile.value.email,
-                                controller: null,
-                                obscureText: false,
-                                trailingIcon: null,
-                                inputType: TextInputType.name,
-                                validator: Validators.validateFirstName)
-                            : textFieldLoading(),
-                        const SizedBox(height: 20),
-                        inputField(
-                            title: TextFieldHint.question,
-                            controller: settingController.questionController,
-                            obscureText: false,
-                            trailingIcon: null,
-                            inputType: TextInputType.text,
-                            validator: Validators.questionValidation),
-                        const SizedBox(height: 20),
-                        inputField(
-                            title: TextFieldHint.aditionalinformation,
-                            maxLines: 5,
-                            controller: settingController.detailsController,
-                            obscureText: false,
-                            trailingIcon: null,
-                            inputType: TextInputType.text,
-                            validator: Validators.detailValidation),
-                        const SizedBox(height: 20),
-                        SettingsReusedWidgets.checkboxCommon(
-                          value: settingController.areYouPhotographer.value,
-                          onChanged: (value) {
-                            settingController.areYouPhotographer.value = value!;
-                          },
-                        ),
-                        const SizedBox(height: 30),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            SettingButtons.cancelBtnCommon(
-                                text: AppString.accountSettingCancelButton,
-                                onPressed: () =>
-                                    settingController.onCancel(context)),
-                            SettingButtons.submitBtnCommon(
-                                text: AppString.accountSettingSubmitButton,
-                                onPressed: () => settingController.shareFeedback(
-                                    context,
-                                    "${profileController.profile.value.firstName} ${profileController.profile.value.lastName}",
-                                    profileController.profile.value.email!)),
-                          ],
-                        ),
-                        const SizedBox(height: 20),
-                      ],
-                    ),
-                  ),
-                )
+                getForm(context, false),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget getForm(context, isWeb) {
+    return Obx(() => Form(
+          key: settingController.formKey,
+          child: Column(
+            children: [
+              settingController.error.value != ""
+                  ? Container(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: InfoWidget(
+                        content: settingController.error.value,
+                        type: settingController.isError.value == true
+                            ? AppString.error
+                            : AppString.success,
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+              const SizedBox(height: 20),
+              profileController.isLoading.value == false
+                  ? inputField(
+                      isWeb: isWeb,
+                      title: "Full Name",
+                      readOnly: true,
+                      initialValue:
+                          "${profileController.profile.value.firstName} ${profileController.profile.value.lastName}",
+                      controller: null,
+                      obscureText: false,
+                      trailingIcon: null,
+                      inputType: TextInputType.name,
+                      validator: Validators.validateFirstName)
+                  : textFieldLoading(),
+              const SizedBox(height: 20),
+              profileController.isLoading.value == false
+                  ? inputField(
+                      isWeb: isWeb,
+                      title: TextFieldHint.emailFeildHint,
+                      readOnly: true,
+                      initialValue: profileController.profile.value.email,
+                      controller: null,
+                      obscureText: false,
+                      trailingIcon: null,
+                      inputType: TextInputType.name,
+                      validator: Validators.validateFirstName)
+                  : textFieldLoading(),
+              const SizedBox(height: 20),
+              inputField(
+                  isWeb: isWeb,
+                  title: TextFieldHint.question,
+                  controller: settingController.questionController,
+                  obscureText: false,
+                  trailingIcon: null,
+                  inputType: TextInputType.text,
+                  validator: Validators.questionValidation),
+              const SizedBox(height: 20),
+              inputField(
+                  isWeb: isWeb,
+                  title: TextFieldHint.aditionalinformation,
+                  maxLines: 5,
+                  controller: settingController.detailsController,
+                  obscureText: false,
+                  trailingIcon: null,
+                  inputType: TextInputType.text,
+                  validator: Validators.detailValidation),
+              const SizedBox(height: 20),
+              SettingsReusedWidgets.checkboxCommon(
+                value: settingController.areYouPhotographer.value,
+                onChanged: (value) {
+                  settingController.areYouPhotographer.value = value!;
+                },
+              ),
+              const SizedBox(height: 30),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: SettingButtons.cancelBtnCommon(
+                        isWeb: isWeb,
+                        text: AppString.accountSettingCancelButton,
+                        onPressed: () => settingController.onCancel(context)),
+                  ),
+                  const SizedBox(
+                    width: 40,
+                  ),
+                  Expanded(
+                    child: SettingButtons.submitBtnCommon(
+                        text: AppString.accountSettingSubmitButton,
+                        isWeb: isWeb,
+                        onPressed: () => settingController.shareFeedback(
+                            context,
+                            "${profileController.profile.value.firstName} ${profileController.profile.value.lastName}",
+                            profileController.profile.value.email!,
+                            isWeb)),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
+        ));
+  }
+
+  Widget web(context) {
+    return Scaffold(
+      appBar: MyAppBar(),
+      body: Center(
+        child: Container(
+            width: AlignmentConstants.formWidth,
+            child: SingleChildScrollView(
+                child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                WebReusedWidgets.headingWidget(
+                  "Share Feedback",
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                getForm(context, true),
+              ],
+            ))),
       ),
     );
   }

@@ -12,8 +12,9 @@ import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
 import 'package:photo_view/photo_view.dart';
 
 class PotfolioWidget extends StatelessWidget {
-  PotfolioWidget({super.key});
+  PotfolioWidget({super.key, isWeb});
   int? currentIndex = 0;
+  bool? isWeb;
   PortfolioController portfolioController = Get.find();
 
   @override
@@ -59,8 +60,10 @@ class PotfolioWidget extends StatelessWidget {
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: ColorConsts.kCardsColor,
-                      borderRadius: BorderRadius.circular(
-                          AlignmentConstants.borderRadius),
+                      borderRadius: isWeb!
+                          ? null
+                          : BorderRadius.circular(
+                              AlignmentConstants.borderRadius),
                       //dash border
                       border: Border.all(
                           color: ColorConsts.kCardsColor,
@@ -82,7 +85,7 @@ class PotfolioWidget extends StatelessWidget {
                 }
                 return GestureDetector(
                     onTap: () async {
-                      portfolioController.uploadPortfolio(context);
+                      portfolioController.uploadPortfolio(context, isWeb);
                     },
                     child: potfolioButton2());
               }
@@ -146,7 +149,7 @@ class PotfolioWidget extends StatelessWidget {
                   ),
                   Positioned(
                     top: 10,
-                    left: 10,
+                    right: 10,
                     child: InkWell(
                       onTap: () {
                         Navigator.of(context).pop();

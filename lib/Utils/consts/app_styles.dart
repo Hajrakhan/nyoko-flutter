@@ -68,11 +68,13 @@ class AppStyles {
         color: ColorConsts.kBodyTextColor,
       );
 
-  static TextStyle mediumSemiBoldBody() => const TextStyle(
+  static TextStyle mediumSemiBoldBody(
+          {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+      TextStyle(
         fontSize: 15,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w600,
-        color: ColorConsts.kHeadingsAndLogosColor,
+        color: color,
       );
 
   static TextStyle smallBodySemiBold(Color color,
@@ -107,6 +109,16 @@ class AppStyles {
         color: color,
         fontWeight: FontWeight.w700,
         fontSize: 12.0,
+      );
+
+  static TextStyle h10SemiBoldAlphabatic(
+          {Color color = ColorConsts.kBodyTextColor}) =>
+      TextStyle(
+        fontFamily: kFontFamily,
+        fontSize: 12,
+        color: color,
+        textBaseline: TextBaseline.alphabetic,
+        fontWeight: FontWeight.w600,
       );
 
   static TextStyle h10SemiBold({Color color = ColorConsts.kBodyTextColor}) =>

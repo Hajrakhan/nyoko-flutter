@@ -2,14 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 
-Widget nothingFound(String message) => Container(
+Widget nothingFound(String message, bool isWeb, context) => Container(
       padding: const EdgeInsets.only(
         top: 20,
       ),
       child: Container(
         // padding: EdgeInsets.symmetric(horizontal: 22),
+        margin: EdgeInsets.symmetric(
+          vertical: isWeb ? 30 : 0,
+        ),
         width: double.infinity,
-        height: 200,
+        height: isWeb ? 320 : 200,
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: ColorConsts.kCardsColor,

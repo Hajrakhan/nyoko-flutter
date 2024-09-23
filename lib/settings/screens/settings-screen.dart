@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
@@ -13,7 +14,7 @@ import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
-import 'package:nyoko/notifications/notification_controller.dart';
+import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -74,19 +75,10 @@ class SettingScreen extends StatelessWidget {
                             color: ColorConsts.kHeadingsAndLogosColor,
                           )),
                     ),
-
-                    // Padding(
-                    //   padding: const EdgeInsets.only(top: 20, bottom: 40),
-                    //   child:
-                    //       Text('', style: AppStyles.h10()),
-                    // ),
-                    settingController.isAbleToRequest(context) == true
+                    ProfileController().ableToRequest == true
                         ? settingTile(
                             title: 'Become a Photographer',
-                            icon: const Icon(
-                              Icons.camera_alt_outlined,
-                              color: ColorConsts.kBodyTextColor,
-                            ),
+                            icon: Icons.camera_alt_outlined,
                             onTap: () {
                               var ableToRequest =
                                   ProfileController().ableToRequest;
@@ -105,19 +97,13 @@ class SettingScreen extends StatelessWidget {
                                     null
                                 ? false
                                 : true,
-                            icon: const Icon(
-                              Icons.toggle_on_outlined,
-                              color: ColorConsts.kBodyTextColor,
-                            ),
+                            iconPath: AppIcons.switchAccount,
                             onTap: () =>
                                 settingController.switchProfile(context)),
                     if (settingController.isLogedIn) divider(),
                     settingTile(
                       title: 'Profile',
-                      icon: const Icon(
-                        Icons.person_outline,
-                        color: ColorConsts.kBodyTextColor,
-                      ),
+                      iconPath: AppIcons.profileIcon,
                       onTap: () {
                         Get.delete<ProfileController>();
                         PersistentNavBarNavigator.pushNewScreen(context,
@@ -128,11 +114,10 @@ class SettingScreen extends StatelessWidget {
                     divider(),
                     settingTile(
                       title: 'Account',
-                      icon: const Icon(Icons.settings_outlined,
-                          color: ColorConsts.kBodyTextColor),
+                      iconPath: AppIcons.settingsIcon,
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: const AccountScreen());
+                            screen: AccountScreen());
                       },
                     ),
 
@@ -142,10 +127,7 @@ class SettingScreen extends StatelessWidget {
                             !settingController.isPhotographer
                         ? settingTile(
                             title: 'Saved Photographers',
-                            icon: const Icon(
-                              Icons.favorite_border_outlined,
-                              color: ColorConsts.kBodyTextColor,
-                            ),
+                            icon: Icons.favorite_border_outlined,
                             onTap: () {
                               PersistentNavBarNavigator.pushNewScreen(context,
                                   screen: BookMarkedUserScreen());
@@ -157,17 +139,8 @@ class SettingScreen extends StatelessWidget {
                         settingController.isPhotographer)
                       settingTile(
                         title: 'Packages',
-                        icon: SvgPicture.asset(
-                          'assets/icons/packages.svg',
-                          color: ColorConsts.kBodyTextColor,
-                          theme: const SvgTheme(
-                            currentColor: ColorConsts.kBodyTextColor,
-                          ),
-                        ),
+                        iconPath: AppIcons.packagesIcon,
                         onTap: () {
-                          PackagesController packagesController =
-                              Get.put(PackagesController());
-                          packagesController.getPackages();
                           PersistentNavBarNavigator.pushNewScreen(context,
                               screen: PackagesScreen());
                         },
@@ -179,8 +152,7 @@ class SettingScreen extends StatelessWidget {
                     ),
                     settingTile(
                       title: 'Feedback',
-                      icon: const Icon(Icons.feedback_outlined,
-                          color: ColorConsts.kBodyTextColor),
+                      iconPath: AppIcons.feedbackIcon,
                       onTap: () {
                         settingController.clearFeilds();
 
@@ -189,22 +161,9 @@ class SettingScreen extends StatelessWidget {
                       },
                     ),
                     divider(),
-                    // settingTile(
-                    //   title: 'Contact',
-                    //   icon: const Icon(Icons.phone_outlined,
-                    //       color: ColorConsts.kBodyTextColor),
-                    //   onTap: () {
-                    //     settingController.clearFeilds();
-
-                    //     PersistentNavBarNavigator.pushNewScreen(context,
-                    //         screen: ContactUs());
-                    //   },
-                    // ),
-                    // divider(),
                     settingTile(
                       title: 'Invite Others',
-                      icon: const Icon(Icons.share_outlined,
-                          color: ColorConsts.kBodyTextColor),
+                      iconPath: AppIcons.inviteIcon,
                       onTap: () {
                         settingController.clearFeilds();
 
@@ -215,8 +174,7 @@ class SettingScreen extends StatelessWidget {
                     divider(),
                     settingTile(
                       title: 'Privacy Policy',
-                      icon: const Icon(Icons.feedback_outlined,
-                          color: ColorConsts.kBodyTextColor),
+                      iconPath: AppIcons.privacyPolicyIcon,
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: PrivacyPolicy());
@@ -226,8 +184,7 @@ class SettingScreen extends StatelessWidget {
                     divider(),
                     settingTile(
                       title: 'Terms and conditions',
-                      icon: const Icon(Icons.feedback_outlined,
-                          color: ColorConsts.kBodyTextColor),
+                      iconPath: AppIcons.termsandconditionsIcon,
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(context,
                             screen: TermsAndConditions());
@@ -237,11 +194,8 @@ class SettingScreen extends StatelessWidget {
                     settingController.isLogedIn!
                         ? settingTile(
                             title: 'Logout',
-                            icon: const Icon(Icons.logout_outlined,
-                                color: ColorConsts.kBodyTextColor),
+                            iconPath: AppIcons.logoutIcon,
                             onTap: () {
-                              print("signing out");
-
                               AuthController().logout().then(
                                     (value) => {
                                       Notifications.disconnect(),

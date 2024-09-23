@@ -46,10 +46,9 @@ class BookingHistory extends StatelessWidget {
                           padding: EdgeInsets.zero,
                           itemCount: controller.discardedBookings.length,
                           itemBuilder: (context, index) {
-                            return RequestCard(
+                            return RequestCard().view(
+                              context: context,
                               booking: controller.discardedBookings[index],
-                              key: ValueKey(
-                                  controller.discardedBookings[index].id),
                               name: controller.isPhotographer
                                   ? '${controller.discardedBookings[index].user?.firstName}  ${controller.discardedBookings[index].user?.lastName}'
                                   : '${controller.discardedBookings[index].photographer?.firstName}  ${controller.discardedBookings[index].photographer?.lastName}',

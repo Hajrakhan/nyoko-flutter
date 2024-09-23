@@ -174,8 +174,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                         },
                         initialIndex: widget.selectedTab!,
                         tabs: [
-                          if (settingController.isAbleToRequest(context) !=
-                              true)
+                          if (ProfileController().ableToRequest != true)
                             if (widget.dataVerified == false)
                               SizedBox(
                                 width: MediaQuery.of(context).size.width * 0.42,
@@ -184,8 +183,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                 ),
                               ),
                           SizedBox(
-                            width: settingController.isAbleToRequest(context) !=
-                                    true
+                            width: ProfileController().ableToRequest != true
                                 ? MediaQuery.of(context).size.width * 0.46
                                 : MediaQuery.of(context).size.width * 0.9,
                             child: const Tab(
@@ -195,8 +193,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                         ],
                         tabBarProperties: TabBarPropertiesGet.app,
                         views: [
-                          if (settingController.isAbleToRequest(context) !=
-                              true)
+                          if (ProfileController().ableToRequest != true)
                             reviewController
                                     .reviewsByUserId!.photographer!.isNotEmpty
                                 ? ListView.builder(

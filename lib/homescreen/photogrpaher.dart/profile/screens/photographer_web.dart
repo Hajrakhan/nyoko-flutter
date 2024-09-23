@@ -4,10 +4,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
@@ -18,7 +16,6 @@ import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/review-section-web.dart';
 import 'package:nyoko/homescreen/widgets/package_slider_web.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -54,7 +51,7 @@ class PhotographerProfileWeb extends StatelessWidget {
           if (constraints.maxWidth > 600) {
             // Use a wider layout for larger screens
             return Scaffold(
-                appBar: const MyAppBar(),
+                appBar: MyAppBar(),
                 body: Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal:
@@ -367,11 +364,14 @@ class PhotographerProfileWeb extends StatelessWidget {
                       // FirebaseAnalytics.instance.logEvent(
                       //     name: 'RequestBooking',
                       //     parameters: {'photographerId': snapshot.id ?? 0});
-                      Get.delete<CreateBookingController>();
+
                       CreateBookingController createBookingControlelr =
                           Get.put(CreateBookingController());
 
-                      CreateBookingWeb(context: context, profile: snapshot);
+                      createBookingControlelr.reset();
+
+                      CreateBookingWidgets()
+                          .CreateBooking(context: context, profile: snapshot);
                     },
                   ),
                 ),

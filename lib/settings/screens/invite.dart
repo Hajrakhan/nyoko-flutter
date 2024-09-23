@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
@@ -12,12 +14,96 @@ import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class InviteScreen extends StatelessWidget {
+  final inviteOtherFormKey = GlobalKey<FormState>();
+
   InviteScreen({super.key});
+  SettingController settingController = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    SettingController settingController = Get.find();
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        return web(context);
+      } else {
+        return app(context);
+      }
+    });
+  }
 
+  Widget web(context) {
+    return Scaffold(
+        appBar: MyAppBar(),
+        body: Obx(() => Form(
+              key: settingController.formKey,
+              child: Center(
+                child: SizedBox(
+                    width: AlignmentConstants.formWidth,
+                    child: SingleChildScrollView(
+                        child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        WebReusedWidgets.headingWidget(
+                          "Share Feedback",
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        getForm(context, true),
+                      ],
+                    ))),
+              ),
+            )));
+  }
+
+  Widget getForm(context, isWeb) {
+    return Column(
+      children: [
+        settingController.error.value != ""
+            ? Container(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: InfoWidget(
+                  content: settingController.error.value,
+                  type: settingController.isError.value == true
+                      ? AppString.error
+                      : AppString.success,
+                ),
+              )
+            : const SizedBox.shrink(),
+        const SizedBox(height: 20),
+        inputField(
+            isWeb: isWeb,
+            title: TextFieldHint.emailFeildHint,
+            controller: settingController.emailController,
+            obscureText: false,
+            trailingIcon: null,
+            inputType: TextInputType.text,
+            validator: Validators.validateEmail),
+        const SizedBox(height: 30),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: SettingButtons.cancelBtnCommon(
+                  isWeb: isWeb,
+                  text: 'Cancel',
+                  onPressed: (() => {Navigator.of(context).pop()})),
+            ),
+            const SizedBox(
+              width: 30,
+            ),
+            Expanded(
+                child: SettingButtons.submitBtnCommon(
+                    text: 'Submit',
+                    isWeb: isWeb,
+                    onPressed: () =>
+                        settingController.inviteOther(context, isWeb))),
+          ],
+        )
+      ],
+    );
+  }
+
+  Widget app(context) {
     return Scaffold(
       appBar: AppBar(
         leading: backButton(context),
@@ -40,44 +126,7 @@ class InviteScreen extends StatelessWidget {
                         'Spread the Word',
                       ),
                       const SizedBox(height: 20),
-                      Column(
-                        children: [
-                          settingController.error.value != ""
-                              ? Container(
-                                  padding: const EdgeInsets.only(bottom: 10),
-                                  child: InfoWidget(
-                                    content: settingController.error.value,
-                                    type:
-                                        settingController.isError.value == true
-                                            ? AppString.error
-                                            : AppString.success,
-                                  ),
-                                )
-                              : const SizedBox.shrink(),
-                          const SizedBox(height: 20),
-                          inputField(
-                              title: TextFieldHint.emailFeildHint,
-                              controller: settingController.emailController,
-                              obscureText: false,
-                              trailingIcon: null,
-                              inputType: TextInputType.text,
-                              validator: Validators.validateEmail),
-                          const SizedBox(height: 30),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              SettingButtons.cancelBtnCommon(
-                                  text: 'Cancel',
-                                  onPressed: (() =>
-                                      {Navigator.of(context).pop()})),
-                              SettingButtons.submitBtnCommon(
-                                  text: 'Submit',
-                                  onPressed: () =>
-                                      settingController.inviteOther(context)),
-                            ],
-                          )
-                        ],
-                      ),
+                      getForm(context, false)
                     ],
                   ),
                 ),

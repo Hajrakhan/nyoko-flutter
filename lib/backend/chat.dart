@@ -1,12 +1,17 @@
 import 'dart:convert';
 
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/src/response.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:web_socket_channel/io.dart';
+import 'package:web_socket_channel/web_socket_channel.dart';
 
 class ChatController {
-  late IOWebSocketChannel channel;
+  late WebSocketChannel channel;
+  late IOWebSocketChannel channel1;
+
   static Future<List<ChatModel>> getChats(pageKey, pageSize) async {
     try {
       final Response response;
@@ -99,7 +104,7 @@ class ChatController {
   }
 
   //conect to chat websocket
-  Future<IOWebSocketChannel> connectToChat(int id) async {
+  Future<WebSocketChannel> connectToChat(int id) async {
     try {
       final response = await WebSocketWrapper.connect('/ws/chat/$id/');
       channel = response;

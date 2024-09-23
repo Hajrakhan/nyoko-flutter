@@ -94,11 +94,10 @@ class PhotoshootScreen extends StatelessWidget {
                                     ' ${AppString.photoshootHeading1}${controller.pendingBookings.length > 1 ? 's' : ''}');
                               }
                               if (controller.pendingBookings.isNotEmpty) {
-                                return RequestCard(
+                                return RequestCard().view(
+                                  context: context,
                                   booking:
                                       controller.pendingBookings[index - 1],
-                                  key: ValueKey(
-                                      controller.pendingBookings[index - 1].id),
                                   name: controller.isPhotographer
                                       ? '${controller.pendingBookings[index - 1].user?.firstName}  ${controller.pendingBookings[index - 1].user?.lastName}'
                                       : '${controller.pendingBookings[index - 1].photographer?.firstName}  ${controller.pendingBookings[index - 1].photographer?.lastName}',
@@ -143,10 +142,9 @@ class PhotoshootScreen extends StatelessWidget {
                                 return heading(controller.pastBookings.length,
                                     ' ${AppString.photoshootHeading2}');
                               }
-                              return RequestCard(
+                              return RequestCard().view(
+                                context: context,
                                 booking: controller.pastBookings[index - 1],
-                                key: ValueKey(
-                                    controller.pastBookings[index - 1].id),
                                 name: controller.isPhotographer
                                     ? '${controller.pastBookings[index - 1].user?.firstName}  ${controller.pastBookings[index - 1].user?.lastName}'
                                     : '${controller.pastBookings[index - 1].photographer?.firstName}  ${controller.pastBookings[index - 1].photographer?.lastName}',
@@ -194,11 +192,10 @@ class PhotoshootScreen extends StatelessWidget {
                                     controller.cancelledBookings.length,
                                     ' ${AppString.photoshootHeading3}');
                               }
-                              return RequestCard(
+                              return RequestCard().view(
+                                context: context,
                                 booking:
                                     controller.cancelledBookings[index - 1],
-                                key: ValueKey(
-                                    controller.cancelledBookings[index - 1].id),
                                 name: controller.isPhotographer
                                     ? '${controller.cancelledBookings[index - 1].user?.firstName}  ${controller.cancelledBookings[index - 1].user?.lastName}'
                                     : '${controller.cancelledBookings[index - 1].photographer?.firstName}  ${controller.cancelledBookings[index - 1].photographer?.lastName}',

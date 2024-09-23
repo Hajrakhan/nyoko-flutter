@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/services.dart';
 // ignore: implementation_imports
 import 'package:http/src/streamed_response.dart';
 import 'package:nyoko/models/portfolio.dart';
@@ -45,6 +46,20 @@ class Portfolio {
           'file': path,
         },
       );
+      debugPrint(response.reasonPhrase.toString());
+      return response;
+    } catch (e, s) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<StreamedResponse> addPortfolioWeb(Uint8List? bytes) async {
+    try {
+      final response = await ApiWrapper.uploadImageByUint8('/user/portfolio/',
+          isauthenticated: true,
+          imagesBytes: bytes!,
+          fieldName: 'file',
+          imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.png');
       debugPrint(response.reasonPhrase.toString());
       return response;
     } catch (e, s) {

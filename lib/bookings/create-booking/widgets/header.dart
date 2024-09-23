@@ -408,7 +408,8 @@ class CreateReusedWidget {
       height: isWeb == true ? 40 : null,
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: TextButton(
-        onPressed: () => createBookingController.createPhotoshoot(context),
+        onPressed: () =>
+            createBookingController.createPhotoshoot(context, isWeb),
         style: ButtonStyle(
           backgroundColor:
               WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),

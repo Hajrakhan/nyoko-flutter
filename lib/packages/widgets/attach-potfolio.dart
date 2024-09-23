@@ -68,17 +68,17 @@ attachPortfolio(context) {
                           child: const Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              // Padding(
-                              //   padding: EdgeInsets.only(left: 20),
-                              //   child: Text(
-                              //     "Upload From Gallery",
-                              //     style: TextStyle(
-                              //       fontSize: 14,
-                              //       fontWeight: FontWeight.w400,
-                              //       color: ColorConsts.kHeadingsAndLogosColor,
-                              //     ),
-                              //   ),
-                              // ),
+                              Padding(
+                                padding: EdgeInsets.only(left: 20),
+                                child: Text(
+                                  "Upload From Gallery",
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                  ),
+                                ),
+                              ),
                               Padding(
                                   padding: const EdgeInsets.only(right: 20),
                                   child: const Icon(

@@ -2,6 +2,7 @@ import 'package:badges/badges.dart' as badges;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -121,16 +122,18 @@ class RequestCardWeb extends StatelessWidget {
                           borderRadius: BorderRadius.circular(
                               AlignmentConstants.borderRadius)),
                     ),
-                    onPressed: () {
+                    onPressed: () async {
                       Get.delete<BookingDetailController>();
                       Get.delete<PhotovaultController>();
                       BookingDetailController bookingDetailController =
                           Get.put(BookingDetailController());
                       bookingDetailController.setSelectedBooking(booking!);
                       BookingDetailWeb.show(context: context);
-                      // await GoRouter.of(context).push(
-                      //     '/photoshoot-details/${(key as ValueKey).value}',
-                      //     extra: {"app": true});
+                      print(bookingDetailController.bookingStatus);
+                      // PersistentNavBarNavigator.pushNewScreen(context,
+                      //     screen: ViewBookingDetailScreen(
+                      //         bookingId: (key as ValueKey).value,
+                      //         onPressed: null));
                     },
                     child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -227,7 +230,7 @@ class RequestCardWeb extends StatelessWidget {
               ),
               SizedBox(
                 height: 40,
-                width: MediaQuery.of(context).size.width * 0.2,
+                width: MediaQuery.of(context).size.width * 0.15,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

@@ -90,6 +90,7 @@ flutter:
     - assets/icons/
     - assets/charts/
     - assets/explore/
+    - assets/onboard/
     - .env
   
   fonts:

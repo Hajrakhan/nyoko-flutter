@@ -27,6 +27,8 @@ class DashboardController extends GetxController {
   }
 
   void oninit() {
+    getTop10();
+
     getDashboardData();
     super.onInit();
   }

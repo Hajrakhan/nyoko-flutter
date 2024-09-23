@@ -51,6 +51,61 @@ class NotificationController extends GetxController {
     }
   }
 
+  List<NotificationModel> get todayNotifications {
+    final now = DateTime.now();
+    return notifications
+        .where((n) =>
+            n.created != null &&
+            n.created!.year == now.year &&
+            n.created!.month == now.month &&
+            n.created!.day == now.day)
+        .toList();
+  }
+
+  List<NotificationModel> get thisWeekNotifications {
+    final now = DateTime.now();
+    final startOfWeek = now.subtract(
+        Duration(days: now.weekday - 1)); // Start of the week (Monday)
+    return notifications
+        .where((n) =>
+            n.created != null &&
+            n.created!.isAfter(startOfWeek) &&
+            n.created!.isBefore(now) &&
+            !todayNotifications.contains(n))
+        .toList();
+  }
+
+  List<NotificationModel> get thisMonthNotifications {
+    final now = DateTime.now();
+    return notifications
+        .where((n) =>
+            n.created != null &&
+            n.created!.year == now.year &&
+            n.created!.month == now.month &&
+            !thisWeekNotifications.contains(n) &&
+            !todayNotifications.contains(n))
+        .toList();
+  }
+
+  List<NotificationModel> get thisYearNotifications {
+    final now = DateTime.now();
+    return notifications
+        .where((n) =>
+            n.created != null &&
+            n.created!.year == now.year &&
+            !thisMonthNotifications.contains(n) &&
+            !thisWeekNotifications.contains(n) &&
+            !todayNotifications.contains(n))
+        .toList();
+  }
+
+  List<NotificationModel> get previousYearsNotifications {
+    final now = DateTime.now();
+    return notifications
+        .where((n) => n.created != null && n.created!.year < now.year)
+        .toList();
+  }
+
   void addNotification(NotificationModel notification) {
     if (!notificationsList
         .contains((element) => element.id != notification.id)) {

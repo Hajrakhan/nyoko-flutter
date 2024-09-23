@@ -13,11 +13,20 @@ class WebStyles {
         color: Color(0xffeeeeee),
       );
   static TextStyle h2SemiBold(
+          {Color color = ColorConsts.kHeadingsAndLogosColor,
+          double? letterspacing=0.0}) =>
+      TextStyle(
+          color: color,
+          letterSpacing: letterspacing,
+          fontSize: 32,
+          fontWeight: FontWeight.w500,
+          fontFamily: kFontFamily);
+  static TextStyle h30Bold(
           {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
       TextStyle(
           color: color,
-          fontSize: 32,
-          fontWeight: FontWeight.w500,
+          fontSize: 30,
+          fontWeight: FontWeight.w700,
           fontFamily: kFontFamily);
 
   static TextStyle h3Bold({Color color = ColorConsts.kHeadingsAndLogosColor}) =>
@@ -61,6 +70,23 @@ class WebStyles {
         fontWeight: FontWeight.w700,
       );
 
+  static TextStyle h20({Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+      TextStyle(
+        fontFamily: kFontFamily,
+        fontSize: 20,
+        color: color,
+        fontWeight: FontWeight.w400,
+      );
+
+  static TextStyle h20SemiBold(
+          {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+      TextStyle(
+        fontFamily: kFontFamily,
+        fontSize: 20,
+        color: color,
+        fontWeight: FontWeight.w500,
+      );
+
   static TextStyle h5({Color color = ColorConsts.kBodyTextColor}) => TextStyle(
         fontFamily: kFontFamily,
         fontSize: 18,
@@ -94,15 +120,24 @@ class WebStyles {
   static TextStyle h6Bold({Color color = ColorConsts.kTextColor}) => TextStyle(
         color: color,
         fontSize: 16,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w700,
         fontFamily: kFontFamily,
       );
 
-  static TextStyle h7() => const TextStyle(
+  static TextStyle h7({Color color = ColorConsts.kBodyTextColor}) =>
+      const TextStyle(
         fontSize: 15,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w400,
         color: ColorConsts.kBodyTextColor,
+      );
+  static TextStyle h7Semibold(
+          {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+      TextStyle(
+        fontSize: 15,
+        fontFamily: kFontFamily,
+        fontWeight: FontWeight.w500,
+        color: color,
       );
 
   static TextStyle h7bold() => const TextStyle(
@@ -148,7 +183,15 @@ class WebStyles {
         color: color,
         overflow: TextOverflow.ellipsis,
       );
-
+  static TextStyle h8SemiBoldAlphabatic(
+          {Color color = ColorConsts.kBodyTextColor}) =>
+      TextStyle(
+        fontFamily: kFontFamily,
+        fontSize: 14,
+        color: color,
+        textBaseline: TextBaseline.alphabetic,
+        fontWeight: FontWeight.w600,
+      );
   static TextStyle h9(Color color, {double letterspacing = 0.0}) => TextStyle(
         fontSize: 13,
         letterSpacing: letterspacing,

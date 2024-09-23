@@ -75,7 +75,6 @@ autoCompleteTextField(bool isMapDragged) {
             color: ColorConsts.kCardsColor.withOpacity(0.8),
           ),
           padding: const EdgeInsets.all(0),
-          margin: const EdgeInsets.symmetric(horizontal: 10),
           child: ListTile(
             contentPadding: EdgeInsets.all(0),
             leading: const Icon(

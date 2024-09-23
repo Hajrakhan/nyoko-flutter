@@ -1,12 +1,17 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/view-package.dart';
+import 'package:nyoko/packages/screens/view-web.dart';
 import 'package:nyoko/packages/widgets/createpackagebtn.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
@@ -19,9 +24,160 @@ import 'create-package.dart';
 class PackagesScreen extends StatelessWidget {
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
-  PackagesController packagesController = Get.find();
+  PackagesController packagesController = Get.put(PackagesController());
+
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        return web(context);
+      } else {
+        return app(context);
+      }
+    });
+  }
+
+  Widget web(context) {
+    return Scaffold(
+      appBar: MyAppBar(),
+      body: Padding(
+        padding: EdgeInsets.only(
+            top: 30,
+            left: AlignmentConstants.getHorizontalPaddingWeb(context),
+            right: AlignmentConstants.getHorizontalPaddingWeb(context)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            WebReusedWidgets.headingWidget("Packages"),
+            const SizedBox(
+              height: 30,
+            ),
+            Expanded(
+                flex: 9,
+                child: Obx(() => packagesController.isLoading.value == true
+                    ? Shimmer.fromColors(
+                        baseColor: ColorConsts.kCardsColor,
+                        highlightColor: Colors.grey[100]!,
+                        child: Container(
+                          margin: const EdgeInsets.only(bottom: 20),
+                          width: MediaQuery.of(context).size.width * 0.8,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Container(
+                                    height: 300,
+                                    child: shimmerPackageCard(context)),
+                              ),
+                              const SizedBox(
+                                width: 20,
+                              ),
+                              Expanded(
+                                child: Container(
+                                    height: 300,
+                                    child: shimmerPackageCard(context)),
+                              ),
+                              const SizedBox(
+                                width: 20,
+                              ),
+                              Expanded(
+                                child: Container(
+                                    height: 300,
+                                    child: shimmerPackageCard(context)),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                    : GridView.builder(
+                        shrinkWrap: true,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount:
+                              MediaQuery.of(context).size.width > 900
+                                  ? 3
+                                  : 2, // Adjust the number of items per row
+                          mainAxisSpacing: 40.0,
+                          crossAxisSpacing: 40.0,
+                          childAspectRatio: 0.77 / 0.65,
+                        ),
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: packagesController.packages.length + 1,
+                        padding: EdgeInsets.zero,
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            if (packagesController.packages.length >= 4) {
+                              return Container();
+                            } else if (packagesController.packages.length < 4) {
+                              return GestureDetector(
+                                onTap: () {
+                                  PortfolioController portfolioController =
+                                      Get.find();
+                                  portfolioController.getPortfolioBe();
+                                  packagesController.resetControllers();
+                                  PersistentNavBarNavigator.pushNewScreen(
+                                      context,
+                                      screen: CreatePkgWidget());
+                                },
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: ColorConsts.kCardsColor,
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SvgPicture.asset(
+                                        'assets/icons/addicon.svg',
+                                        height: 50,
+                                      ),
+                                      const SizedBox(
+                                        height: 20,
+                                      ),
+                                      Center(
+                                        child: Text('Add Package',
+                                            textAlign: TextAlign.center,
+                                            style: WebStyles.h5(
+                                                color: ColorConsts
+                                                    .kHeadingsAndLogosColor)),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            }
+                          }
+                          return packageCard(
+                            isWeb: true,
+                            id: packagesController
+                                .packages[index - 1].bookingItem!.id!,
+                            title:
+                                '${packagesController.packages[index - 1].bookingItem!.name}',
+                            price:
+                                ' ${packagesController.packages[index - 1].bookingItem!.price}',
+                            image:
+                                '${packagesController.packages[index - 1].bookingItem!.coverImage}',
+                            location:
+                                '${packagesController.packages[index - 1].location?.first.address}',
+                            category:
+                                '${packagesController.packages[index - 1].catagory?.name}',
+                            onPressed: () async {
+                              return ViewPackageWeb(
+                                context,
+                                index - 1,
+                              );
+                            },
+                          );
+                        },
+                      ))),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget app(context) {
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.only(
@@ -97,6 +253,7 @@ class PackagesScreen extends StatelessWidget {
                                   }
                                 }
                                 return packageCard(
+                                  isWeb: false,
                                   id: packagesController
                                       .packages[index - 1].bookingItem!.id!,
                                   title:
@@ -105,8 +262,10 @@ class PackagesScreen extends StatelessWidget {
                                       ' ${packagesController.packages[index - 1].bookingItem!.price}',
                                   image:
                                       '${packagesController.packages[index - 1].bookingItem!.coverImage}',
-                                  location:
-                                      '${packagesController.packages[index - 1].location?.first.address}',
+                                  location: packagesController
+                                          .packages[index - 1].location!.isEmpty
+                                      ? ""
+                                      : '${packagesController.packages[index - 1].location?.first.address}',
                                   category:
                                       '${packagesController.packages[index - 1].catagory?.name}',
                                   onPressed: () async {
@@ -128,7 +287,9 @@ class PackagesScreen extends StatelessWidget {
     );
   }
 
-  Widget shimmerPackageCard(BuildContext context) {
+  Widget shimmerPackageCard(
+    BuildContext context,
+  ) {
     return Shimmer.fromColors(
       baseColor: ColorConsts.kCardsColor,
       highlightColor: ColorConsts.kBodyTextColor.withOpacity(0.3),
@@ -196,146 +357,149 @@ class PackagesScreen extends StatelessWidget {
   Widget packageCard(
       {required String title,
       required String category,
+      bool? isWeb,
       required String price,
       required String image,
       required String location,
       required Function() onPressed,
       required int id}) {
     return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-        margin: const EdgeInsets.symmetric(
-            vertical: AlignmentConstants.spaceBetweenCards),
-        decoration: BoxDecoration(
-            color: ColorConsts.kCardsColor,
-            borderRadius:
-                BorderRadius.circular(AlignmentConstants.borderRadius)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Hero(
-              tag: 'packageImage$image$id',
-              child: CachedNetworkImage(
-                imageUrl: image,
-                imageBuilder: (context, imageProvider) => Container(
-                  height: 200,
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(7),
-                      topRight: Radius.circular(7),
-                    ),
-                    image: DecorationImage(
-                      image: imageProvider,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                placeholder: (context, url) => Center(
-                  child: Shimmer.fromColors(
-                    baseColor: Colors.black,
-                    highlightColor: Colors.grey,
-                    child: const SizedBox(
-                      height: 200,
-                      child: Icon(
-                        Icons.image,
-                        size: 50,
+        onTap: onPressed,
+        child: Container(
+          margin: EdgeInsets.symmetric(
+              vertical: isWeb! ? 0 : AlignmentConstants.spaceBetweenCards),
+          decoration: BoxDecoration(
+              color: ColorConsts.kCardsColor,
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Hero(
+                tag: 'packageImage$image$id',
+                child: CachedNetworkImage(
+                  imageUrl: image,
+                  imageBuilder: (context, imageProvider) => Container(
+                    height: isWeb ? 210 : 200,
+                    decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(7),
+                        topRight: Radius.circular(7),
+                      ),
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.cover,
                       ),
                     ),
                   ),
+                  placeholder: (context, url) => Center(
+                    child: Shimmer.fromColors(
+                      baseColor: Colors.black,
+                      highlightColor: Colors.grey,
+                      child: SizedBox(
+                        height: isWeb ? 210 : 200,
+                        child: const Icon(
+                          Icons.image,
+                          size: 50,
+                        ),
+                      ),
+                    ),
+                  ),
+                  errorWidget: (context, url, error) => const Icon(Icons.error),
                 ),
-                errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
-            ),
-            const SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Text(
-                      title.capitalize!,
-                      style: const TextStyle(
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: kFontFamily,
-                      ),
-                    ),
-                  ),
-                ),
-                Container(
-                  width: 150,
-                  margin: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      const Icon(
-                        Icons.location_on_outlined,
-                        size: 17,
-                        color: ColorConsts.kCancelButtonColor,
-                      ),
-                      const SizedBox(width: 3),
-                      Text(
-                        location.length > 10
-                            ? '${location.substring(0, 10)}...'
-                            : location,
-                        style: const TextStyle(
-                            color: ColorConsts.kBodyTextColor,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            fontFamily: kFontFamily,
-                            overflow: TextOverflow.ellipsis),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                )
-              ],
-            ),
-            const SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
+              SizedBox(height: isWeb ? 15 : 20),
+              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                mainAxisSize: MainAxisSize.max,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    flex: 4,
-                    child: Text(
-                      category.capitalize!,
+                    child: Container(
+                      child: Padding(
+                        padding: isWeb
+                            ? const EdgeInsets.only(left: 15, right: 10)
+                            : const EdgeInsets.symmetric(horizontal: 20),
+                        child: Text(title.capitalize!,
+                            style: isWeb
+                                ? WebStyles.h6Bold()
+                                : WebStyles.h7bold()),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Container(
+                      margin: isWeb
+                          ? const EdgeInsets.only(left: 10, right: 15)
+                          : const EdgeInsets.symmetric(horizontal: 20),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          const Icon(
+                            Icons.location_on_outlined,
+                            size: 17,
+                            color: ColorConsts.kCancelButtonColor,
+                          ),
+                          const SizedBox(width: 3),
+                          Text(
+                            isWeb
+                                ? location.length > 20
+                                    ? '${location.substring(0, 20)}...'
+                                    : location
+                                : location.length > 10
+                                    ? '${location.substring(0, 10)}...'
+                                    : location,
+                            style: isWeb
+                                ? AppStyles.smallBody(
+                                    ColorConsts.kBodyTextColor)
+                                : AppStyles.smallBodySemiBold(
+                                    ColorConsts.kBodyTextColor),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                ],
+              ),
+              const SizedBox(height: 10),
+              Padding(
+                padding: isWeb
+                    ? const EdgeInsets.symmetric(horizontal: 15)
+                    : const EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Expanded(
+                      flex: 4,
+                      child: Text(category.capitalize!,
+                          style: isWeb
+                              ? WebStyles.h7(color: ColorConsts.kBodyTextColor)
+                              : WebStyles.h7Semibold(
+                                  color: ColorConsts.kBodyTextColor)),
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      price.replaceAllMapped(
+                        RegExp(r'QAR(\d+)'),
+                        (match) => 'QAR ${match.group(1)}',
+                      ),
+                      textAlign: TextAlign.end,
                       style: const TextStyle(
-                        color: ColorConsts.kBodyTextColor,
-                        fontSize: 15,
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         fontFamily: kFontFamily,
                       ),
                     ),
-                  ),
-                  const SizedBox(
-                    width: 10,
-                  ),
-                  Text(
-                    price.replaceAllMapped(
-                      RegExp(r'QAR(\d+)'),
-                      (match) => 'QAR ${match.group(1)}',
-                    ),
-                    textAlign: TextAlign.end,
-                    style: const TextStyle(
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: kFontFamily,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 20),
-          ],
-        ),
-      ),
-    );
+              SizedBox(height: isWeb ? 10 : 20),
+            ],
+          ),
+        ));
   }
 }

@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 Widget inputField(
     {String? title,
     String? initialValue,
+    bool isWeb = false,
     String? errorText,
     int? maxLines = 1,
     bool? enabled,
@@ -75,8 +76,8 @@ Widget inputField(
         ),
         alignLabelWithHint: true,
         isDense: true,
-        contentPadding:
-            const EdgeInsets.only(left: 20, top: 20, bottom: 10, right: 20),
+        contentPadding: EdgeInsets.only(
+            left: 20, top: isWeb ? 20 : 20, bottom: isWeb ? 15 : 10, right: 20),
         fillColor: ColorConsts.kCardsColor,
         filled: true,
         counterStyle: showCounter == false

@@ -47,7 +47,7 @@ class ReviewSectionWidget extends StatelessWidget {
                     reviewController.selectedIndex.value = index;
                   },
                   tabs: [
-                    if (settingController.isAbleToRequest(context) != true)
+                    if (ProfileController().ableToRequest != true)
                       if (photographerProfile!.dataVerified == true)
                         SizedBox(
                           width: MediaQuery.of(context).size.width * 0.42,
@@ -56,11 +56,10 @@ class ReviewSectionWidget extends StatelessWidget {
                           ),
                         ),
                     SizedBox(
-                      width:
-                          settingController.isAbleToRequest(context) != false ||
-                                  photographerProfile!.dataVerified == false
-                              ? MediaQuery.of(context).size.width * 0.9
-                              : MediaQuery.of(context).size.width * 0.46,
+                      width: ProfileController().ableToRequest != false ||
+                              photographerProfile!.dataVerified == false
+                          ? MediaQuery.of(context).size.width * 0.9
+                          : MediaQuery.of(context).size.width * 0.46,
                       child: const Tab(
                         text: 'As a Client',
                       ),
@@ -68,7 +67,7 @@ class ReviewSectionWidget extends StatelessWidget {
                   ],
                   tabBarProperties: TabBarPropertiesGet.app,
                   views: [
-                    if (settingController.isAbleToRequest(context) != true)
+                    if (ProfileController().ableToRequest != true)
                       if (photographerProfile!.dataVerified == true)
                         photographerReviews(),
                     userReviews()

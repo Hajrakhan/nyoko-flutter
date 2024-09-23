@@ -1,11 +1,16 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/message.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -34,7 +39,7 @@ class CreateBookingController extends GetxController {
   RxString currency = "".obs;
   Rx<TextEditingController> descriptionController = TextEditingController().obs;
   PhotographerController profileController = Get.put(PhotographerController());
-  final TextEditingController searchController = TextEditingController();
+  TextEditingController searchController = TextEditingController();
   GoogleMapController? mapController;
 
   onRefresh() async {}
@@ -60,6 +65,17 @@ class CreateBookingController extends GetxController {
 
     location.value = bookingModel.bookingLocation!;
     descriptionController.value.text = bookingModel.about!;
+  }
+
+  reset() {
+    isError.value = false;
+    error.value = "";
+    selectedPkg!.value = BookingItem();
+    startDateTime = DateTime.now().add(const Duration(hours: 1)).obs;
+    endDateTime = DateTime.now().add(const Duration(hours: 2)).obs;
+    location.value = "";
+    descriptionController.value.text = "";
+    searchController.text = "";
   }
 
   onDateChanged(DateTime value) {
@@ -91,7 +107,7 @@ class CreateBookingController extends GetxController {
     currency.value = storage.getItem('currency') ?? 'USD';
   }
 
-  createPhotoshoot(context) async {
+  createPhotoshoot(context, isWeb) async {
     //check if the package is selected
     if (selectedPkg!.value.id == null) {
       isError.value = true;
@@ -126,37 +142,45 @@ class CreateBookingController extends GetxController {
       EasyLoading.dismiss();
 
       if (status == "success") {
-        chatControllerGetx.pagingController.value.refresh();
+        ScreenArguments args = ScreenArguments(
+          onBack: () {
+            Navigator.pop(context);
+            Navigator.pop(context);
 
-        PhotoshootController photoshootController = Get.find();
-        photoshootController.getBookingsBe();
-        PersistentNavBarNavigator.pushNewScreen(context,
-            screen: SuccessMessageScreen(
-                args: ScreenArguments(
-                    onBack: () {
-                      Navigator.pop(context);
-                      Navigator.pop(context);
+            Navigator.pop(context);
+          },
+          title: 'Booking Request Sent',
+          message:
+              'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+          message2:
+              'Your request will be automatically rejected if no response is received from the photographer within 24 hours.',
+          button: 'Go To Photoshoots',
+        );
+        if (isWeb) {
+          Navigator.pop(context);
 
-                      Navigator.pop(context);
-                    },
-                    title: 'Booking Request Sent',
-                    message:
-                        'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
-                    message2:
-                        'Your request will be automatically rejected if no response is received from the photographer within 24 hours.',
-                    button: 'Go To Photoshoots',
-                    onPressed: () {
-                      Navigator.pop(context);
-                      Navigator.pop(context);
+          args.onPressed = () {
+            GoRouter.of(context).push('/${AppRoutes.bookingsWeb}');
+          };
+          WebReusedWidgets().successMessageBox(context, args);
+        } else {
+          args.onPressed = () {
+            Navigator.pop(context);
+            Navigator.pop(context);
 
-                      Navigator.pop(context);
-                      BottombarController bottombarController = Get.find();
+            Navigator.pop(context);
+            BottombarController bottombarController = Get.find();
 
-                      bottombarController.onUpdated(1);
-                      // PersistentNavBarNavigator.pushNewScreen(context,
-                      //     withNavBar: false, screen: BottomBarNew());
-                    })));
+            bottombarController.onUpdated(1);
+          };
+          chatControllerGetx.pagingController.value.refresh();
 
+          PhotoshootController photoshootController = Get.find();
+          photoshootController.getBookingsBe();
+
+          PersistentNavBarNavigator.pushNewScreen(context,
+              screen: SuccessMessageScreen(args: args));
+        }
         // ignore: use_build_context_synchronously
       } else {
         isError.value = true;

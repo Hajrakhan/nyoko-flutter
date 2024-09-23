@@ -1,0 +1,152 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
+import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/backend/profile.dart';
+import 'package:nyoko/packages/packages-controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:path/path.dart';
+
+class BecomePhotographerController extends GetxController {
+  ProfileController profileController = Get.find();
+  PackagesController packagesController = Get.find();
+  RxString nationalId = "".obs;
+  RxInt currentIndex = 0.obs;
+  final RegExp urlRegex = RegExp(r'^(?:[a-z]+:)?//', caseSensitive: false);
+  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  File? portfolio;
+  RxString error = "".obs;
+
+  RxBool isError = false.obs;
+
+  Future<String> becomePhotographer() async {
+    String? status = await Profile.becomeAPhotographer();
+    return status!;
+  }
+
+  Future<bool> updateProfile(context) async {
+    var status =
+        await profileController.editProfile(context, goBackToFirstTab: false);
+    if (status == true) {
+      profileController.isError.value = false;
+      profileController.error.value = "";
+
+      EasyLoading.showSuccess("Your profile has been updated successfully");
+      await Future.delayed(const Duration(seconds: 3));
+      EasyLoading.dismiss();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  uploadPortfolioPdf(isWeb) async {
+    bool? temp = isWeb ? true : await checkForPermissions(context);
+    if (temp == true) {
+      FilePickerResult? result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: [
+          'pdf',
+        ],
+      );
+      if (result != null) {
+        EasyLoading.show(status: "uploading");
+
+        if (isWeb) {
+          Uint8List imageBytes = result.files.single.bytes!;
+
+          int status1 = await Profile.updatePortfolioWeb(imageBytes);
+          if (status1 == 200) {
+            EasyLoading.dismiss();
+            EasyLoading.showSuccess("Uploaded");
+
+            portfolio = File(result.files.single.path!);
+          }
+        } else {
+          String status = await profileController
+              .uplaodPortfolioPdf(result.files.single.path!);
+          EasyLoading.dismiss();
+          EasyLoading.showSuccess("Uploaded");
+
+          if (status == "success") {
+            portfolio = File(result.files.single.path!);
+          } else {}
+        }
+      }
+    }
+  }
+
+  uploadIdCardWeb() async {
+    ImagePicker()
+        .pickImage(source: ImageSource.gallery, requestFullMetadata: false)
+        .then((value) async {
+      if (value != null) {
+        EasyLoading.show(status: "Uploading");
+        Uint8List bytes = await value.readAsBytes();
+        String status = await Profile.uploadIdCardWeb(bytes);
+        if (status == "success") {
+          nationalId.value = value.path;
+          EasyLoading.dismiss();
+          profileController.isError.value = false;
+          profileController.profile.value.cardAttached = true;
+        } else {
+          profileController.error.value = status;
+          profileController.isError.value = false;
+        }
+      }
+    });
+  }
+
+  Future<bool> updatePackage(context) async {
+    bool status;
+    if (packagesController.packages.isNotEmpty) {
+      status = await packagesController.updatePackage(pop: false, context, 0);
+      if (status == true) {
+        packagesController.error.value = "";
+        EasyLoading.showSuccess("Package updated successfully");
+        await Future.delayed(Duration(seconds: 2));
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      status = await packagesController.createPackage(context, pop: false);
+      if (status == true) {
+        packagesController.error.value = "";
+
+        EasyLoading.showSuccess("Package created successfully");
+        await Future.delayed(Duration(seconds: 2));
+        return true;
+      } else {
+        return false;
+      }
+    }
+  }
+
+  get isChecklistComplete =>
+      isProfileComplete == true &&
+      isPortfolioComplete &&
+      isPackageUploaded &&
+      isCardAttached;
+
+  get isPortfolioComplete =>
+      profileController.portfolioController.portfolio.isNotEmpty;
+
+  get isPackageUploaded => packagesController.packages.isNotEmpty;
+
+  get isCardAttached => profileController.profile.value.cardAttached!;
+
+  get isProfileComplete =>
+      profileController.profile.value.profileImage != "" &&
+      profileController.profile.value.coverImage != "" &&
+      profileController.profile.value.firstName != "" &&
+      profileController.profile.value.lastName != "" &&
+      profileController.profile.value.homeLocation != "" &&
+      profileController.profile.value.about != "";
+}

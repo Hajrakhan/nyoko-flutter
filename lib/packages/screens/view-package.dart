@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
+import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:shimmer/shimmer.dart';
@@ -28,8 +29,6 @@ class ViewPackage extends StatelessWidget {
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
-    // packagesController.location.value =
-    //     packagesController.packages[index].location!;
     return SafeArea(
       child: Scaffold(
           extendBodyBehindAppBar: true,
@@ -43,42 +42,7 @@ class ViewPackage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  //cover image 30 percent of screen
-                  Hero(
-                    tag:
-                        'packageImage${packagesController.packages[index].bookingItem?.coverImage}',
-                    child: CachedNetworkImage(
-                      imageUrl: packagesController
-                              .packages[index].bookingItem?.coverImage ??
-                          "",
-                      placeholder: (context, url) => Center(
-                        child: Shimmer.fromColors(
-                          baseColor: Colors.black,
-                          highlightColor: Colors.grey,
-                          child: SizedBox(
-                            height: MediaQuery.of(context).size.height * 0.4,
-                            child: const Icon(
-                              Icons.image,
-                              size: 50,
-                            ),
-                          ),
-                        ),
-                      ),
-                      imageBuilder: (context, imageProvider) => Container(
-                        height: MediaQuery.of(context).size.height * 0.4,
-                        decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(10),
-                            topRight: Radius.circular(10),
-                          ),
-                          image: DecorationImage(
-                            image: imageProvider,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+                  PackagesWidgets.coverImage(index),
                   const SizedBox(
                     height: 30,
                   ),
@@ -258,6 +222,7 @@ class ViewPackage extends StatelessWidget {
                                         ),
                                       )),
                                 ]),
+
                           const SizedBox(
                             height: 30,
                           ),

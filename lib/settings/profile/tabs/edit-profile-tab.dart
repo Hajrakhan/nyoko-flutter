@@ -54,8 +54,8 @@ class EditProfile extends StatelessWidget {
                     children: [
                       textfieldHeading('Profile Photo', true),
                       TextButton(
-                        onPressed: () =>
-                            profileController.uploadProfileImage(context),
+                        onPressed: () => profileController.uploadProfileImage(
+                            context, false),
                         child: const Text(
                           'Edit Photo',
                           style: TextStyle(
@@ -81,7 +81,7 @@ class EditProfile extends StatelessWidget {
                       textfieldHeading('Cover Photo', true),
                       TextButton(
                         onPressed: () =>
-                            profileController.uploadCoverPhoto(context),
+                            profileController.uploadCoverPhoto(context, true),
                         child: const Text(
                           'Edit Photo',
                           style: TextStyle(

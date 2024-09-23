@@ -1,14 +1,20 @@
 import 'dart:async';
-
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/bookings/view-bookings/screens/bookings-screen-web.dart';
+import 'package:nyoko/becomeaph/become-photographer-web.dart';
+import 'package:nyoko/dashboard/screens/dashboard.dart';
 import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
+import 'package:nyoko/notifications/screens/chats_screen.dart';
+import 'package:nyoko/packages/packages-controller.dart';
+import 'package:nyoko/packages/screens/packages-screen.dart';
+import 'package:nyoko/settings/account_settings/account-web.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/profile-screen-web.dart';
+import 'package:nyoko/settings/screens/feedback.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 
@@ -47,29 +53,16 @@ class _SplashScreenState extends State<SplashScreen> {
             if (snapshot.data == 1) {
               // FirebaseAnalytics.instance
               //     .setUserId(id: controller.userId.toString());
-
+              return AccountScreenWeb();
               return LayoutBuilder(builder: (context, constraints) {
                 if (constraints.maxWidth > 600) {
                   if (ProfileController().isVerifiedPhotographer) {
-                    // return BottomBarNew();
-                    return HomeScreenWeb();
-                    // PhotoshootController photoshootController = Get.find();
-                    // photoshootController.getBookingsBe();
-
-                    return PhotoshootScreenWeb();
+                    return DashboardScreen();
                   } else {
                     return HomeScreenWeb();
-                    // PhotoshootController photoshootController = Get.find();
-                    // photoshootController.getBookingsBe();
-
-                    return PhotoshootScreenWeb();
                   }
                 } else {
-                  if (ProfileController().isVerifiedPhotographer) {
-                    return BottomBarNew();
-                  } else {
-                    return BottomBarNew();
-                  }
+                  return BottomBarNew();
                 }
               });
             } else {
@@ -111,7 +104,6 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void dispose() {
-    // TODO: implement dispose
     super.dispose();
   }
 }

@@ -2,7 +2,9 @@ class AppRoutes {
   static String splash = '/';
   static String splashScreen = 'splash';
   static String loginScreen = 'login';
-  static String inviteScreen = 'sign-up-invitation';
+  static String signupinviteScreen = 'sign-up-invitation';
+  static String inviteScreen = 'invitation';
+
   static String forgotPassword = 'forgotpass';
   static String signupScreen = 'signup';
   static String otpScreen = 'otp-screen';
@@ -10,10 +12,13 @@ class AppRoutes {
   static String successMessageScreen = 'message';
 
   static const messageDetailScreen = 'Messages-screen/:id/:chatId';
+  static const inboxScreen = 'Messages-screen';
 
   static const bottomBarNew = 'bottombarnew/:selectedIndex';
 
   static const String becomePhotographerScreen = 'become-photographer';
+  static const String becomePhotographerScreenWeb = 'become-photographerWeb';
+
   static const String onBoardAsPhotographerScreen = 'onboard-as-photographer';
 
   static const checklistScreen = 'checklist';
@@ -23,6 +28,7 @@ class AppRoutes {
   static const homeScreenUser = 'home';
   static const searchScreen = 'searched/:searched';
   static const String calenderScreen = 'calender';
+  static const homeScreenWeb = 'homeScreenWeb';
 
   static const bookingDetailsScreen = 'booking-details';
 
@@ -41,14 +47,17 @@ class AppRoutes {
 
   static const settingsScreen = 'settings';
   static const accountScreen = 'account';
+  static const accountScreenWeb = 'accountWeb';
+
   static const profileScreen = 'profile';
+  static const profileScreenWeb = 'profileWeb';
 
   static const blockedUsersScreen = 'Blocked-users';
   static const changeCurrencyScreen = 'change_currency';
   static const changeEmailScreen = 'change_email';
   static const changepasswordScreen = 'change_password';
   static const chatsScreen = 'notifications';
-  static const sendInviteScreen = 'invite';
+  static const notificationUser = 'notificationUser';
 
   static const contactUsScreen = 'contactUs';
   static const feedbackScreen = 'feedback';

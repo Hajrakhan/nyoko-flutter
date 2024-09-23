@@ -1,9 +1,11 @@
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:localstorage/localstorage.dart';
-import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/status.dart' as status;
+import 'package:web_socket_channel/web_socket_channel.dart';
+import 'package:http_parser/http_parser.dart';
 
 class ApiWrapper {
   static final String? _baseUrl = dotenv.env['BASE_URL'];
@@ -295,12 +297,42 @@ class ApiWrapper {
     request.headers.addAll(headers);
     return await request.send();
   }
+
+  static Future<http.StreamedResponse> uploadImageByUint8(String path,
+      {required Uint8List imagesBytes,
+      Map<String, String>? headers,
+      String? fieldName,
+      imageName,
+      bool isauthenticated = false}) async {
+    var request =
+        http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
+
+    final LocalStorage storage = LocalStorage('nyoko');
+    final token = storage.getItem('token');
+    headers = {
+      'Content-Type': 'multipart/form-data',
+      'Authorization': 'Bearer $token',
+      'Connection': 'keep-alive'
+    };
+
+    request.files.add(http.MultipartFile.fromBytes(
+      fieldName!,
+      imagesBytes,
+      filename: imageName,
+      contentType: MediaType(
+        'image',
+        'jpg',
+      ),
+    ));
+    request.headers.addAll(headers);
+    return await request.send();
+  }
 }
 
 class WebSocketWrapper {
   static final String? _baseUrl = dotenv.env['WSS_URL'];
 
-  static Future<IOWebSocketChannel> connect(String path) async {
+  static Future<WebSocketChannel> connect(String path) async {
     final LocalStorage storage = LocalStorage('nyoko');
     final token = storage.getItem('token');
     //add token to query params
@@ -308,10 +340,10 @@ class WebSocketWrapper {
     final uri = Uri.parse(_baseUrl! + path);
     final uriWithQueryParams = uri.replace(queryParameters: queryParams);
     //dont connect if already connected
-    return IOWebSocketChannel.connect(uriWithQueryParams);
+    return WebSocketChannel.connect(uriWithQueryParams);
   }
 
-  static Future<void> close(IOWebSocketChannel channel) async {
+  static Future<void> close(WebSocketChannel channel) async {
     await channel.sink.close(status.goingAway);
   }
 }

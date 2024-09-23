@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/message.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/common.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -10,7 +13,7 @@ import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/notification_controller.dart';
+import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/profile-screen.dart';
@@ -21,6 +24,7 @@ import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class SettingController extends GetxController {
   AuthController authController = Get.find();
+  RxInt isSelected = 0.obs;
 
   bool get isLogedIn => authController.isAuth;
   bool get isPhotographer => authController.isVerifiedPhotographer();
@@ -30,16 +34,14 @@ class SettingController extends GetxController {
   ChatControllerGetx chatControllerGetx = Get.find();
   NotificationController notificationController = Get.find();
 
-  // AuthController authController=Get.find();
-  bool? isAbleToRequest(context) => ProfileController().ableToRequest;
-
   //contact us
   final TextEditingController emailController = TextEditingController();
   final TextEditingController questionController = TextEditingController();
   final TextEditingController detailsController = TextEditingController();
 
   RxBool areYouPhotographer = false.obs;
-  final formKey = GlobalKey<FormState>();
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
   bool isLoading = false;
   RxString error = "".obs;
   RxBool isError = false.obs;
@@ -53,7 +55,7 @@ class SettingController extends GetxController {
     areYouPhotographer = false.obs;
   }
 
-  shareFeedback(context, String fullname, String email) {
+  shareFeedback(context, String fullname, String email, isWeb) {
     if (questionController.text.isEmpty || detailsController.text.isEmpty) {
       isError.value = true;
       error.value = 'Please fill out all required fields';
@@ -66,23 +68,35 @@ class SettingController extends GetxController {
           message: detailsController.text,
           email: email,
         );
+        ScreenArguments args;
         CommonFunctinalities.sendFeedback(feedbackModel).then((value) => {
               if (value == 201)
                 {
                   EasyLoading.dismiss(),
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: SuccessMessageScreen(
-                        args: ScreenArguments(
-                            message2: null,
-                            title: 'Thank you',
-                            message:
-                                'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
-                            button: 'Back',
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                              Navigator.of(context).pop();
-                            }),
-                      ))
+                  args = ScreenArguments(
+                      message2: null,
+                      title: 'Thank you',
+                      message:
+                          'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+                      button: 'Back',
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        Navigator.of(context).pop();
+                      }),
+                  if (isWeb)
+                    {
+                      args.onPressed = () {
+                        GoRouter.of(context)
+                            .replace('/${AppRoutes.homeScreenWeb}');
+                      },
+                      args.button = "Go back to Homapage",
+                      WebReusedWidgets().successMessageBox(context, args)
+                    }
+                  else
+                    {
+                      PersistentNavBarNavigator.pushNewScreen(context,
+                          screen: SuccessMessageScreen(args: args))
+                    }
                 }
               else
                 {
@@ -105,30 +119,42 @@ class SettingController extends GetxController {
     return status;
   }
 
-  inviteOther(context) {
+  inviteOther(context, isWeb) {
     if (emailController.text.isNotEmpty) {
       isError.value = false;
       error.value = '';
       if (formKey.currentState!.validate()) {
         EasyLoading.show(status: 'Inviting...');
+        ScreenArguments args;
         CommonFunctinalities.sendInvite(
                 InviteModel(email: emailController.text))
             .then((value) => {
                   if (value == 201)
                     {
                       EasyLoading.dismiss(),
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: SuccessMessageScreen(
-                            args: ScreenArguments(
-                                message2: null,
-                                title: 'Invitation Sent',
-                                message: 'Invitation sent successfully.',
-                                button: 'Back',
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                  Navigator.of(context).pop();
-                                }),
-                          ))
+                      args = ScreenArguments(
+                          message2: null,
+                          title: 'Invitation Sent',
+                          message: 'Invitation sent successfully.',
+                          button: 'Back',
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                            Navigator.of(context).pop();
+                          }),
+                      if (isWeb)
+                        {
+                          args.onPressed = () {
+                            GoRouter.of(context)
+                                .replace('/${AppRoutes.homeScreenWeb}');
+                          },
+                          args.button = "Go back to Homapage",
+                          WebReusedWidgets().successMessageBox(context, args)
+                        }
+                      else
+                        {
+                          PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: SuccessMessageScreen(args: args))
+                        }
                     }
                   else
                     {

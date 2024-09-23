@@ -3,8 +3,6 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/models/chat_model.dart';
-import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/homescreen/widgets/search_photographer.dart';
 import 'package:nyoko/homescreen/widgets/user-lazy-loading.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';

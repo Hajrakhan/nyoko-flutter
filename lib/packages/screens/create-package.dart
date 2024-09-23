@@ -14,7 +14,7 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/packages/widgets/attach-potfolio.dart';
-import 'package:nyoko/packages/widgets/cover.dart';
+import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
@@ -68,7 +68,7 @@ class CreatePkgWidget extends StatelessWidget {
                           const SizedBox(height: 20),
 
                           packagesController.selectedImagePath.value == ""
-                              ? pkgCoverButton(
+                              ? PackagesWidgets.pkgCoverButton(
                                   context,
                                   () async {
                                     bool? temp =

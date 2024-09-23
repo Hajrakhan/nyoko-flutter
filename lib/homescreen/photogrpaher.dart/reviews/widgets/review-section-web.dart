@@ -24,7 +24,7 @@ class ReviewSectionWeb extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SettingController settingController = Get.put(SettingController());
-
+    print(photographerProfile!.totalRatingAsUser!.toInt() * 20);
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -38,7 +38,9 @@ class ReviewSectionWeb extends StatelessWidget {
               height: 20,
             ),
             Container(
-              height: 700,
+              height: reviewController.selectedIndex.value == 0
+                  ? 300 + photographerProfile!.totalRatingAsUser!.toInt() * 10
+                  : 300 + photographerProfile!.totalRating!.toInt() * 10,
               child: ContainedTabBarView(
                   tabBarViewProperties: const TabBarViewProperties(
                       physics: NeverScrollableScrollPhysics()),
@@ -47,7 +49,7 @@ class ReviewSectionWeb extends StatelessWidget {
                     reviewController.selectedIndex.value = index;
                   },
                   tabs: [
-                    if (settingController.isAbleToRequest(context) != true)
+                    if (ProfileController().ableToRequest != true)
                       if (photographerProfile!.dataVerified == true)
                         SizedBox(
                           width: MediaQuery.of(context).size.width * 0.2,
@@ -56,11 +58,10 @@ class ReviewSectionWeb extends StatelessWidget {
                           ),
                         ),
                     SizedBox(
-                      width:
-                          settingController.isAbleToRequest(context) != false ||
-                                  photographerProfile!.dataVerified == false
-                              ? MediaQuery.of(context).size.width * 0.3
-                              : MediaQuery.of(context).size.width * 0.2,
+                      width: ProfileController().ableToRequest != false ||
+                              photographerProfile!.dataVerified == false
+                          ? MediaQuery.of(context).size.width * 0.3
+                          : MediaQuery.of(context).size.width * 0.2,
                       child: const Tab(
                         text: 'As a Client',
                       ),
@@ -87,7 +88,7 @@ class ReviewSectionWeb extends StatelessWidget {
                           color: ColorConsts.kHeadingsAndLogosColor),
                       unselectedLabelStyle: WebStyles.h6()),
                   views: [
-                    if (settingController.isAbleToRequest(context) != true)
+                    if (ProfileController().ableToRequest != true)
                       if (photographerProfile!.dataVerified == true)
                         photographerReviews(),
                     userReviews()

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -18,8 +20,8 @@ class PortfolioController extends GetxController {
     return portfolio.value;
   }
 
-  uploadPortfolio(context) async {
-    bool? temp = await checkForPermissions(context);
+  uploadPortfolio(context, isWeb) async {
+    bool? temp = isWeb ? true : await checkForPermissions(context);
     if (temp == true) {
       ImagePicker()
           .pickMultiImage(
@@ -35,7 +37,7 @@ class PortfolioController extends GetxController {
           }
           EasyLoading.show(status: 'Uploading...');
           for (var i = 0; i < value.length; i++) {
-            addPortfolioBe(value[i]).then((value) => {
+            addPortfolioBe(value[i], isWeb).then((value) => {
                   EasyLoading.dismiss(),
                   isError.value = false,
                   error.value = 'Portfolio images have been added successfully'
@@ -58,9 +60,14 @@ class PortfolioController extends GetxController {
         });
   }
 
-  Future<int> addPortfolioBe(XFile pf) async {
-    var response = await Portfolio.addPortfolio(pf.path);
-    //if the portfolio is added successfully
+  Future<int> addPortfolioBe(XFile pf, isWeb) async {
+    var response;
+    if (isWeb) {
+      Uint8List imageBytes = await pf.readAsBytes();
+      response = await Portfolio.addPortfolioWeb(imageBytes);
+    } else {
+      response = await Portfolio.addPortfolio(pf.path);
+    }
     if (response.statusCode == 201) {
       getPortfolioBe();
     }

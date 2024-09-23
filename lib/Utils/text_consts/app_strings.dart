@@ -88,4 +88,6 @@ class AppString {
   static const String profile = 'Profile';
   static const String calender = 'Calender';
   static const String bottombarnew = 'bottombarnew';
+
+  static const String dateTimeAndDuration = 'DATE, TIME & DURATION';
 }

@@ -16,22 +16,27 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/auth/controller/invite_controller.dart';
+import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings-screen-web.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
+import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/notification_controller.dart';
+import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_web.dart';
+import 'package:nyoko/notifications/screens/chats_screen.dart';
+import 'package:nyoko/notifications/screens/notification_screen.dart';
+import 'package:nyoko/settings/account_settings/account-web.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
 import 'package:nyoko/auth/screens/forget_password_screen.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
-import 'package:nyoko/notifications/notification_screen.dart';
+import 'package:nyoko/notifications/screens/notification_screen_photographer.dart';
 import 'package:nyoko/providers/profile_p.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
@@ -51,6 +56,7 @@ import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/dashboard/screens/checklist.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/profile-screen-web.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
@@ -231,6 +237,10 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: AppRoutes.homeScreenUser,
                 builder: (_, __) => HomeScreenApp()),
+
+            GoRoute(
+                path: AppRoutes.homeScreenWeb,
+                builder: (_, __) => HomeScreenWeb()),
             GoRoute(
                 path: AppRoutes.loginScreen, builder: (_, __) => LoginScreen()),
             GoRoute(
@@ -240,8 +250,12 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: AppRoutes.otpScreen,
                 builder: (_, __) => OtpVerificationScreen()),
+
             GoRoute(
-                path: AppRoutes.inviteScreen,
+                path: AppRoutes.inboxScreen, builder: (_, __) => ChatsScreen()),
+
+            GoRoute(
+                path: AppRoutes.signupinviteScreen,
                 builder: (_, __) {
                   Get.delete<SignupInviteController>();
 
@@ -287,8 +301,9 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) {
                   return ForgotPasswordScreen();
                 }),
-            // ignore: equal_keys_in_map
-
+            GoRoute(
+                path: AppRoutes.profileScreenWeb,
+                builder: (_, __) => ProfileScreenWeb()),
             GoRoute(
                 path: AppRoutes.profileScreen,
                 builder: (_, __) => ProfileScreen(
@@ -296,7 +311,11 @@ class _MyAppState extends State<MyApp> {
                         GoRouter.of(_).push('/bottombarnew/${0}'))),
             GoRoute(
                 path: AppRoutes.accountScreen,
-                builder: (_, __) => const AccountScreen()),
+                builder: (_, __) => AccountScreen()),
+
+            GoRoute(
+                path: AppRoutes.accountScreenWeb,
+                builder: (_, __) => AccountScreenWeb()),
 
             GoRoute(
                 path: AppRoutes.feedbackScreen,
@@ -326,6 +345,9 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: AppRoutes.chatsScreen,
                 builder: (_, __) => NotificationsScreenPhotographer()),
+            GoRoute(
+                path: AppRoutes.notificationUser,
+                builder: (_, __) => NotificationsScreenUser()),
             GoRoute(
                 path: AppRoutes.changeCurrencyScreen,
                 builder: (_, __) => ChangeCurrency()),
@@ -447,6 +469,12 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: AppRoutes.becomePhotographerScreen,
                 builder: (_, __) => BecomePhotographerScreen(
+                    onPressed: () =>
+                        GoRouter.of(_).push('/bottombarnew/${0}'))),
+
+            GoRoute(
+                path: AppRoutes.becomePhotographerScreenWeb,
+                builder: (_, __) => BecomePhotographerScreenWeb(
                     onPressed: () =>
                         GoRouter.of(_).push('/bottombarnew/${0}'))),
 

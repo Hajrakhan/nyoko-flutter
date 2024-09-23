@@ -57,10 +57,7 @@ class AccountScreen extends StatelessWidget {
               if (settingController.isPhotographer)
                 settingTile(
                     title: 'Revenue',
-                    icon: const Icon(
-                      Icons.attach_money_outlined,
-                      color: ColorConsts.kBodyTextColor,
-                    ),
+                    icon: Icons.attach_money_outlined,
                     onTap: () {
                       Get.delete<AccountController>();
 
@@ -70,10 +67,7 @@ class AccountScreen extends StatelessWidget {
               if (settingController.isPhotographer) divider(),
               settingTile(
                   title: 'Change Email Address',
-                  icon: const Icon(
-                    Icons.email_outlined,
-                    color: ColorConsts.kBodyTextColor,
-                  ),
+                  icon: Icons.email_outlined,
                   onTap: () {
                     Get.delete<AccountController>();
                     PersistentNavBarNavigator.pushNewScreen(context,
@@ -82,11 +76,7 @@ class AccountScreen extends StatelessWidget {
               divider(),
               settingTile(
                   title: 'Change Password',
-                  icon: const Icon(
-                    Icons.lock_outlined,
-                    weight: 0.001,
-                    color: ColorConsts.kBodyTextColor,
-                  ),
+                  icon: Icons.lock_outlined,
                   onTap: () {
                     Get.delete<AccountController>();
 
@@ -96,10 +86,7 @@ class AccountScreen extends StatelessWidget {
               divider(),
               settingTile(
                   title: 'Change Username',
-                  icon: const Icon(
-                    Icons.person_outline,
-                    color: ColorConsts.kBodyTextColor,
-                  ),
+                  icon: Icons.person_outline,
                   onTap: () {
                     Get.delete<AccountController>();
 
@@ -109,10 +96,7 @@ class AccountScreen extends StatelessWidget {
               divider(),
               settingTile(
                   title: 'Change Currency',
-                  icon: const Icon(
-                    Icons.attach_money_outlined,
-                    color: ColorConsts.kBodyTextColor,
-                  ),
+                  icon: Icons.attach_money_outlined,
                   onTap: () {
                     Get.delete<AccountController>();
                     Get.delete<ProfileController>();
@@ -123,10 +107,7 @@ class AccountScreen extends StatelessWidget {
               divider(),
               settingTile(
                   title: 'Blocked',
-                  icon: const Icon(
-                    Icons.block,
-                    color: ColorConsts.kBodyTextColor,
-                  ),
+                  icon: Icons.block,
                   onTap: () {
                     Get.delete<AccountController>();
 
@@ -136,10 +117,7 @@ class AccountScreen extends StatelessWidget {
               divider(),
               settingTile(
                   title: 'Delete Account',
-                  icon: const Icon(
-                    Icons.delete,
-                    color: ColorConsts.kBodyTextColor,
-                  ),
+                  icon: Icons.delete,
                   onTap: () {
                     Get.delete<AccountController>();
 

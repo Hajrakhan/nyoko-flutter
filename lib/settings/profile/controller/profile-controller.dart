@@ -1,5 +1,9 @@
+import 'dart:io';
+
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -9,6 +13,8 @@ import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/transactions.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
+import 'package:http/http.dart' as http;
+
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/profile.dart';
@@ -18,6 +24,7 @@ import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:http_parser/http_parser.dart';
 
 class ProfileController extends GetxController {
   var formKey = GlobalKey<FormState>();
@@ -89,7 +96,7 @@ class ProfileController extends GetxController {
               photographerProfile.value = value,
             });
     if (isVerifiedPhotographer == true) {
-      await getPortfolio();
+      await portfolioController.getPortfolioBe();
     }
     isLoading.value = false;
   }
@@ -98,11 +105,9 @@ class ProfileController extends GetxController {
     isLoading.value = true;
     await getProfile();
 
-    await getPortfolio();
+    await portfolioController.getPortfolioBe();
     isLoading.value = false;
   }
-
-  getPortfolio() => portfolioController.getPortfolioBe();
 
   get portflio => portfolioController.portfolio;
 
@@ -247,39 +252,37 @@ class ProfileController extends GetxController {
   Future<String> uplaodPortfolioPdf(
     String portfolio,
   ) async {
-    print('nation id is $portfolio, ');
     String status = await Profile.uploadPortfoliopdf(portfolio);
     return status;
   }
 
-  Future<String> becomePhotographer() async {
-    String? status = await Profile.becomeAPhotographer();
-    return status!;
-  }
-
-  uploadCoverPhoto(context) async {
-    bool? temp = await checkForPermissions(context);
+  uploadCoverPhoto(context, isWeb) async {
+    bool? temp;
+    temp = !isWeb ? await checkForPermissions(context) : temp = true;
     if (temp == true) {
       ImagePicker()
           .pickImage(source: ImageSource.gallery, requestFullMetadata: false)
-          .then((value) {
+          .then((value) async {
         if (value != null) {
           EasyLoading.show(status: 'Uploading');
-          Profile.updateCoverPhoto(value.path).then((value) async => {
-                if (value == 200)
-                  {
-                    getProfile(),
-                    EasyLoading.dismiss(),
-                    error.value = "Cover photo updated successfuly",
-                    isError.value = false
-                  }
-                else
-                  {
-                    EasyLoading.dismiss(),
-                    error.value = "Failed to update cover photo. Try again",
-                    isError.value = true
-                  }
-              });
+          int status;
+          if (isWeb) {
+            Uint8List imageBytes = await value.readAsBytes();
+
+            status = await Profile.updateCoverImageWeb(imageBytes);
+          } else {
+            status = await Profile.updateCoverPhoto(value.path);
+          }
+          if (status == 200) {
+            getProfile();
+            EasyLoading.dismiss();
+            error.value = "Cover photo updated successfuly";
+            isError.value = false;
+          } else {
+            EasyLoading.dismiss();
+            error.value = "Failed to update cover photo. Try again";
+            isError.value = true;
+          }
         }
       });
     }
@@ -300,31 +303,61 @@ class ProfileController extends GetxController {
     return false;
   }
 
-  uploadProfileImage(context) async {
-    bool? temp = await checkForPermissions(context);
+  uploadProfileImage(context, isWeb) async {
+    bool? temp;
+    temp = !isWeb ? await checkForPermissions(context) : temp = true;
     if (temp == true) {
       ImagePicker()
           .pickImage(source: ImageSource.gallery, requestFullMetadata: false)
-          .then((value) {
+          .then((value) async {
         if (value != null) {
           EasyLoading.show(status: 'Uploading');
-          Profile.updateProfileImage(value.path).then((value) => {
-                if (value == 200)
-                  {
-                    getProfile(),
-                    EasyLoading.dismiss(),
-                    error.value = "Profile photo updated successfully",
-                    isError.value = false
-                  }
-                else
-                  {
-                    EasyLoading.dismiss(),
-                    error.value = "Failed to update profile photo. Try again",
-                    isError.value = true
-                  }
-              });
+
+          int status;
+          if (isWeb) {
+            Uint8List imageBytes = await value.readAsBytes();
+
+            status = await Profile.updateProfileImageWeb(imageBytes);
+          } else {
+            status = await Profile.updateProfileImage(value.path);
+          }
+          if (status == 200) {
+            getProfile();
+            EasyLoading.dismiss();
+            error.value = "Profile photo updated successfully";
+            isError.value = false;
+          } else {
+            EasyLoading.dismiss();
+            error.value = "Failed to update profile photo. Try again";
+            isError.value = true;
+          }
         }
       });
+    }
+  }
+
+  Future<void> uploadProfileImageForWeb(BuildContext context) async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+
+    if (image != null) {
+      Uint8List imageBytes = await image.readAsBytes();
+
+      Profile.updateProfileImageWeb(imageBytes).then((value) => {
+            if (value == 200)
+              {
+                getProfile(),
+                EasyLoading.dismiss(),
+                error.value = "Profile photo updated successfully",
+                isError.value = false
+              }
+            else
+              {
+                EasyLoading.dismiss(),
+                error.value = "Failed to update profile photo. Try again",
+                isError.value = true
+              }
+          });
     }
   }
 

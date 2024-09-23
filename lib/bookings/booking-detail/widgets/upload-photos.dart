@@ -8,13 +8,11 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
-import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/photovault/upload.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
-import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:shimmer/shimmer.dart';
 
 Widget uploadPhotosButton(bookingStatus, bookingId, context) {
   final formKey = GlobalKey<FormState>();
@@ -296,3 +294,16 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
     ],
   );
 }
+
+Widget uploadButtonShimmer(context) => Shimmer.fromColors(
+      baseColor: Colors.grey.withOpacity(0.5),
+      highlightColor: Colors.grey.withOpacity(0.3),
+      child: Container(
+        width: MediaQuery.of(context).size.width,
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: ColorConsts.kCardsColor,
+        ),
+      ),
+    );

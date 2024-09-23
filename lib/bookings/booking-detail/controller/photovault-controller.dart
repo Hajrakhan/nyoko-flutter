@@ -91,6 +91,8 @@ class PhotovaultController extends GetxController {
   Future getDeliverables(bookingId) async {
     isLoading.value = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
+    await photovaultBackend.getFolders();
+
     folderName = await photovaultBackend.getFolder(bookingId);
     if (folderName!.externalLink != null) {
       link.value = folderName!.externalLink!;

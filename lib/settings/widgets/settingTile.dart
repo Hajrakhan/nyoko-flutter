@@ -1,15 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 
 Widget settingTile(
     {required String title,
-    required Widget icon,
+    IconData? icon,
+    String? iconPath,
     required Function() onTap,
     bool? haveUpdate}) {
   return ListTile(
     onTap: onTap,
-    leading: icon,
+    leading: iconPath == null
+        ? Icon(
+            icon!,
+            color: ColorConsts.kBodyTextColor,
+          )
+        : SvgPicture.asset(
+            iconPath!,
+            height: 20,
+            fit: BoxFit.fitWidth,
+            allowDrawingOutsideViewBox: true,
+          ),
     title: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -146,4 +148,37 @@ class BookingDetailController extends GetxController {
     }
     return response;
   }
+
+  String? get profilePicture =>
+      ProfileController().isVerifiedPhotographer == false
+          ? selectedBooking!.value.photographer?.profilePhoto!
+          : selectedBooking!.value.user!.profilePhoto!;
+
+  int? get id => ProfileController().isVerifiedPhotographer
+      ? selectedBooking!.value.user?.id!
+      : selectedBooking!.value.photographer?.id;
+
+  String? get pacakgeName => selectedBooking!.value.bookingItemId?.name;
+
+  String? get name => ProfileController().isVerifiedPhotographer
+      ? "${selectedBooking!.value.user!.firstName!} ${selectedBooking!.value.user!.lastName!}"
+      : '${selectedBooking!.value.photographer!.firstName!} ${selectedBooking!.value.photographer!.lastName!}';
+
+  String get duration => selectedBooking == null
+      ? ""
+      : '${(selectedBooking!.value!.startDate!.difference(selectedBooking!.value!.endDate!).inHours * -1)} ${selectedBooking!.value!.startDate!.difference(selectedBooking!.value!.endDate!).inHours * -1 == 1 ? 'hour' : 'hours'}';
+
+  String get time => selectedBooking == null
+      ? ""
+      : '${monthNameShort(selectedBooking!.value.startDate!.month)} ${selectedBooking!.value.startDate!.day}';
+
+  String get date => CommonFunctions.formatTime(
+      selectedBooking!.value.startDate!.hour,
+      selectedBooking!.value.startDate!.minute);
+
+  String get location =>
+      selectedBooking!.value.bookingLocation ??
+      'No location provided by the client';
+
+  bool get dispute => selectedBooking!.value.dispute!;
 }
