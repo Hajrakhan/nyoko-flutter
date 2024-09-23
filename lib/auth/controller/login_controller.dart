@@ -50,12 +50,12 @@ class LoginController extends GetxController {
     GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
   }
 
-  Future<void> login(context) async {
+  Future<int> login(context, {String? email, String? password}) async {
     try {
       EasyLoading.show(status: LoadingMessage.signingIn);
       LoginModel loginModel = LoginModel(
-        email: emailController.value.text,
-        password: passwordController.value.text,
+        email: email ?? emailController.value.text,
+        password: password ?? passwordController.value.text,
       );
       int status = await Auth.login(loginModel.email, loginModel.password);
       await Auth.me();
@@ -82,14 +82,18 @@ class LoginController extends GetxController {
           loginModel.email,
         );
         GoRouter.of(context).pushReplacement('/');
+        return 200;
       }
       if (status == 401) {
         EasyLoading.dismiss();
         error.value = MessageText.invalidPassword;
+        return 401;
       }
       if (status == 500) {
         EasyLoading.showError(MessageText.internalServerError);
+        return 500;
       }
+      return 401;
     } catch (e) {
       Get.back();
       showDialog(
@@ -101,6 +105,7 @@ class LoginController extends GetxController {
               children: [Text(e.toString())],
             );
           });
+      return 401;
     }
   }
 
