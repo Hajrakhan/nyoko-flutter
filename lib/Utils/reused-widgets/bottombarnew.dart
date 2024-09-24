@@ -160,8 +160,7 @@ class BottomBarNew extends StatelessWidget {
     return Scaffold(
         restorationId: 'bottombarnew',
         body: Obx(() => PersistentTabView(
-              Get.context ?? context,
-
+              context,
               controller: bottombarController.controller,
               padding: EdgeInsets.zero,
 
@@ -182,6 +181,7 @@ class BottomBarNew extends StatelessWidget {
               resizeToAvoidBottomInset: false,
               hideNavigationBarWhenKeyboardAppears: true,
               stateManagement: true,
+              isVisible: !isKeyboardOpen(context),
               // popAllScreensOnTapAnyTabs: true,
               popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
 
@@ -458,4 +458,8 @@ class BottomBarNew extends StatelessWidget {
         activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorSecondary: ColorConsts.otherGrey,
       );
+}
+
+bool isKeyboardOpen(BuildContext context) {
+  return MediaQuery.of(Get.context ?? context).viewInsets.bottom > 10;
 }
