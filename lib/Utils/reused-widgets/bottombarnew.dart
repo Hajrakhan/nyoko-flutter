@@ -160,7 +160,7 @@ class BottomBarNew extends StatelessWidget {
     return Scaffold(
         restorationId: 'bottombarnew',
         body: Obx(() => PersistentTabView(
-              context,
+              Get.context ?? context,
 
               controller: bottombarController.controller,
               padding: EdgeInsets.zero,
