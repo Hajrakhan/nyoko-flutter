@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -29,49 +31,52 @@ class ResetPasswordController extends GetxController {
   @override
   void dispose() {
     emailController.value.dispose();
+    codeController.value.dispose();
+    passController.value.dispose();
+    npassController.value.dispose();
+    super.dispose();
   }
 
   Future<void> resetPassword(context) async {
-    iserr.value = false;
-    if (formKey.currentState!.validate()) {
-      if (passController.value.text.isEmpty ||
-          npassController.value.text.isEmpty) {
-        iserr.value = true;
-        error.value = MessageText.pleaseFillAllFields;
-      } else if (passController.value.text != npassController.value.text) {
-        iserr.value = true;
-        error.value = MessageText.passwordsDoNotMatch;
-      } else {
-        FocusScope.of(context).unfocus();
+    try {
+      iserr.value = false;
+      if (formKey.currentState!.validate()) {
+        if (passController.value.text.isEmpty ||
+            npassController.value.text.isEmpty) {
+          iserr.value = true;
+          error.value = MessageText.pleaseFillAllFields;
+        } else if (passController.value.text != npassController.value.text) {
+          iserr.value = true;
+          error.value = MessageText.passwordsDoNotMatch;
+        } else {
+          FocusScope.of(context).unfocus();
 
-        EasyLoading.show(status: LoadingMessage.inProgress);
-        //close the keyboard
-        BottombarController bottombarController =
-            Get.put(BottombarController());
-        UserData()
-            .resetPassword(codeController.value.text, passController.value.text)
-            .then((value) => {
-                  EasyLoading.dismiss(),
-                  if (value == "success")
-                    {
-                      showSnackBar(
-                          "Password reset successfully", true, context),
-                      bottombarController.onreset(),
-                      Get.delete<LoginController>(),
-                      GoRouter.of(context).replace('/${AppRoutes.loginScreen}')
-                    }
-                  else
-                    {
-                      iserr.value = true,
-                      error.value = ' $value',
-                    }
-                });
+          EasyLoading.show(status: LoadingMessage.inProgress);
+
+          String? value = await UserData().resetPassword(
+              codeController.value.text, passController.value.text);
+
+          EasyLoading.dismiss();
+
+          if (value == "success") {
+            showSnackBar("Password reset successfully", true, context);
+            Get.delete<LoginController>();
+            GoRouter.of(context).replace('/${AppRoutes.loginScreen}');
+          } else {
+            iserr.value = true;
+            error.value = value ?? 'Unknown error please contact support';
+          }
+        }
       }
+    } catch (e) {
+      EasyLoading.dismiss();
+      iserr.value = true;
+      //if err ir list of strings
+      error.value = jsonEncode(e);
+    } finally {
+      FocusScope.of(context).unfocus();
+      EasyLoading.dismiss();
     }
-    EasyLoading.show(status: LoadingMessage.inProgress);
-    EasyLoading.dismiss();
-    //close the keyboard
-    FocusScope.of(context).unfocus();
   }
 
   Future<void> forgetPassword(context) async {
