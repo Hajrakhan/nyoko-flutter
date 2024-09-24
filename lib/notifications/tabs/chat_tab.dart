@@ -66,7 +66,7 @@ class _ChatTabState extends State<ChatTab> {
                       chats.message!.type == 'text'
                           ? chats.message?.message
                           : messageTypeBookings.contains(chats.message!.type)
-                              ? chats.message!.bookingModel!.about!
+                              ? chats.message!.bookingModel!.about ?? ""
                               : messageImageTypes.contains(chats.message!.type)
                                   ? "Photo"
                                   : messageDocTypes
