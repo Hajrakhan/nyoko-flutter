@@ -28,6 +28,7 @@ class SearchPhotographer extends StatelessWidget {
       minCharsForSuggestions: 3,
       debounceDuration: const Duration(milliseconds: 500),
       textFieldConfiguration: TextFieldConfiguration(
+        onTapOutside: (event) => FocusScope.of(context).unfocus(),
         controller: _typeAheadController,
         decoration: InputDecoration(
           contentPadding:
