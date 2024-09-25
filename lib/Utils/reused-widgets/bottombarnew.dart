@@ -157,6 +157,7 @@ class BottomBarNew extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(MediaQuery.of(context).viewInsets.bottom);
     return Scaffold(
         restorationId: 'bottombarnew',
         body: Obx(() => PersistentTabView(

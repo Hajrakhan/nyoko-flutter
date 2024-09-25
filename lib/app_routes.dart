@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
@@ -41,6 +42,7 @@ import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/no_connection.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
@@ -48,6 +50,19 @@ import 'package:nyoko/auth/screens/forget_password_screen.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
+
+Future<bool> internetConnection() async {
+  bool result = await InternetConnectionChecker().hasConnection;
+  return result;
+}
+
+void retryInternetConnection(BuildContext context) async {
+  bool result = await InternetConnectionChecker().hasConnection;
+  if (result == true) {
+    Navigator.push(
+        context, MaterialPageRoute(builder: (context) => const SplashScreen()));
+  }
+}
 
 GoRouter routes = GoRouter(
     navigatorKey: navigatorKey,
@@ -60,7 +75,18 @@ GoRouter routes = GoRouter(
         path: AppRoutes.splash,
         pageBuilder: (context, GoRouterState state) => MaterialPage<void>(
           key: state.pageKey,
-          child: const SplashScreen(),
+          child: FutureBuilder(
+            future: internetConnection(),
+            builder: (context, snapshot) {
+              if (snapshot.hasData && snapshot.data == true) {
+                return const SplashScreen();
+              } else {
+                return NoInternetPage(
+                  onRetry: () => retryInternetConnection(context),
+                );
+              }
+            },
+          ),
         ),
         routes: [
           GoRoute(
