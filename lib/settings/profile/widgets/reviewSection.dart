@@ -11,7 +11,6 @@ import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/settings/profile/widgets/review.dart';
 import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
-import 'package:nyoko/settings/setting-controller.dart';
 
 class ReviewSectionWidget extends StatelessWidget {
   ReviewSectionWidget({
@@ -23,53 +22,58 @@ class ReviewSectionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     ReviewsController reviewController = Get.put(ReviewsController());
     bool dataVerified = photographerProfile.dataVerified ?? false;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ProfileWidgets.profileHeading('Reviews'),
-        ratingWidget(
-          rating: dataVerified && reviewController.selectedIndex.value == 0
-              ? photographerProfile.totalRating.toString()
-              : photographerProfile.totalRatingAsUser.toString(),
-          totalReviews:
-              dataVerified && reviewController.selectedIndex.value == 0
-                  ? photographerProfile.totalReviews
-                  : photographerProfile.totalReviewsAsUser,
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-        SizedBox(
-          height: 470,
-          child: ContainedTabBarView(
-              initialIndex:
-                  dataVerified ? reviewController.selectedIndex.value : 0,
-              onChange: (index) {
-                if (dataVerified) {
-                  reviewController.selectedIndex.value = index;
-                }
-              },
-              tabs: [
-                if (dataVerified)
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ProfileWidgets.profileHeading('Reviews'),
+          ratingWidget(
+            rating: dataVerified && reviewController.selectedIndex.value == 0
+                ? photographerProfile.totalRating.toString()
+                : photographerProfile.totalRatingAsUser.toString(),
+            totalReviews:
+                dataVerified && reviewController.selectedIndex.value == 0
+                    ? photographerProfile.totalReviews
+                    : photographerProfile.totalReviewsAsUser,
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+          SizedBox(
+            height: 470,
+            child: ContainedTabBarView(
+                initialIndex:
+                    dataVerified ? reviewController.selectedIndex.value : 0,
+                onChange: (index) {
+                  if (dataVerified) {
+                    reviewController.selectedIndex.value = index;
+                  }
+                },
+                tabs: [
+                  if (dataVerified)
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.42,
+                      child: const Tab(
+                        text: 'As a Photographer',
+                      ),
+                    ),
                   SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.42,
+                    width: dataVerified
+                        ? MediaQuery.of(context).size.width * 0.46
+                        : MediaQuery.of(context).size.width * 0.9,
                     child: const Tab(
-                      text: 'As a Photographer',
+                      text: 'As a Client',
                     ),
                   ),
-                SizedBox(
-                  width: dataVerified
-                      ? MediaQuery.of(context).size.width * 0.46
-                      : MediaQuery.of(context).size.width * 0.9,
-                  child: const Tab(
-                    text: 'As a Client',
-                  ),
-                ),
-              ],
-              tabBarProperties: tabBarProperties,
-              views: [if (dataVerified) photographerReviews(), userReviews()]),
-        ),
-      ],
+                ],
+                tabBarProperties: tabBarProperties,
+                views: [
+                  if (dataVerified) photographerReviews(),
+                  userReviews()
+                ]),
+          ),
+        ],
+      ),
     );
   }
 
