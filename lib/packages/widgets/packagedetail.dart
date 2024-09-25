@@ -12,6 +12,7 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:photo_view/photo_view.dart';
 
+// ignore: must_be_immutable
 class PackageDetails extends StatelessWidget {
   PhotographerFullProfile? photographerFullProfile;
 

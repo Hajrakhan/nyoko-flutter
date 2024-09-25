@@ -181,7 +181,7 @@ class BottomBarNew extends StatelessWidget {
               resizeToAvoidBottomInset: false,
               hideNavigationBarWhenKeyboardAppears: true,
               stateManagement: true,
-              isVisible: !isKeyboardOpen(context),
+              isVisible: !isKeyboardOpen(Get.context ?? context),
               // popAllScreensOnTapAnyTabs: true,
               popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
 
@@ -460,6 +460,6 @@ class BottomBarNew extends StatelessWidget {
       );
 }
 
-bool isKeyboardOpen(BuildContext context) {
-  return MediaQuery.of(Get.context ?? context).viewInsets.bottom > 10;
+bool isKeyboardOpen(context) {
+  return MediaQuery.of(context).viewInsets.bottom > 0;
 }

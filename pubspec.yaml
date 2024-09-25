@@ -77,7 +77,7 @@ dependencies:
   firebase_messaging: ^15.1.0
   firebase_in_app_messaging: ^0.8.0+3
   rxdart: ^0.27.7
-  internet_connection_checker: ^2.0.0
+  internet_connection_checker: 1.0.0+1
   dio: any
   timezone: any
   flutter_uxcam: ^2.5.5
