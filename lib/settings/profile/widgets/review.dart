@@ -136,14 +136,13 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
 
   List<Widget> _buildTabHeaders() {
     List<Widget> tabs = [];
-    if (settingController.isAbleToRequest(context) != true) {
-      // This condition should be reversed
-      if (widget.dataVerified == true) {
-        tabs.add(_buildTabHeader('As a Photographer', 0.42));
-      }
+
+    if (widget.dataVerified == true) {
+      tabs.add(_buildTabHeader('As a Photographer', 0.42));
     }
-    tabs.add(_buildTabHeader('As a Client',
-        settingController.isAbleToRequest(context) != true ? 0.46 : 0.9));
+
+    tabs.add(_buildTabHeader(
+        'As a Client', widget.dataVerified == true ? 0.46 : 0.9));
     return tabs;
   }
 
@@ -156,7 +155,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
 
   List<Widget> _buildTabViews() {
     List<Widget> views = [];
-    if (settingController.isAbleToRequest(context) != true) {
+    if (widget.dataVerified == true) {
       views.add(ReviewListWidget(
         reviews: reviewController.reviewsByUserId!.photographer!,
         isPhotographer: true,
