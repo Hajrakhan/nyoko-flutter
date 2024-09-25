@@ -1,18 +1,12 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/messages/messages-web.dart';
 import 'package:nyoko/notifications/tabs/chat_tab.dart';
-import 'package:shimmer/shimmer.dart';
 
 class ChatsScreen extends StatelessWidget {
   NotificationController notificationController = Get.find();
@@ -24,7 +18,7 @@ class ChatsScreen extends StatelessWidget {
       if (constraints.maxWidth > 600) {
         return web(context);
       } else {
-        return web(context);
+        return app(context);
       }
     });
   }

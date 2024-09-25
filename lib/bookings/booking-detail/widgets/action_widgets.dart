@@ -100,7 +100,7 @@ class UserActionButtons {
         const SizedBox(
           height: 10,
         ),
-        // deliverPhotos(bookingId, context)
+        ActionButtons().deliverPhotos(bookingDetailController.id, context)
       ],
     );
   }

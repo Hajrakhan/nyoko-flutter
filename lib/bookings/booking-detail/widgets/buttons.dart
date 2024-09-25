@@ -16,6 +16,8 @@ import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dar
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
 import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/bookings/photovault/screens/external-linkk-screen.dart';
 import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
@@ -197,6 +199,86 @@ class ActionButtons {
           bookingDetailController.updateBookingStatus(status: 'Completed');
         },
         context: context);
+  }
+
+  Widget deliverPhotos(bookingId, context) {
+    FileManagerController filerManagerController = Get.find();
+    PhotovaultController photovaultController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
+
+    return SizedBox(
+      width: MediaQuery.of(context).size.width,
+      child: BookingDetailWidgets.actionButton(
+          title: 'Deliver Photos',
+          icon: SvgPicture.asset(
+            'assets/icons/deliver.svg',
+            height: 20,
+            fit: BoxFit.fitWidth,
+            allowDrawingOutsideViewBox: true,
+          ),
+          color: Colors.green.withOpacity(0.8),
+          onPressed: () {
+            if (photovaultController.link.value != "" ||
+                photovaultController.folderName!.totalFiles != 0) {
+              EasyLoading.show(status: 'Please wait...');
+              photovaultController.getDownloadLink(bookingId).then((value) => {
+                    bookingDetailController
+                        .updateBookingStatus(status: 'Delivered')
+                        .then((value) => {
+                              EasyLoading.dismiss(),
+                              if (value == 400)
+                                {
+                                  bookingDetailController.isError.value = true,
+                                  bookingDetailController.error.value =
+                                      'Please upload images before marking the job as done'
+                                }
+                              else
+                                {
+                                  photovaultController
+                                      .getDeliverables(bookingId),
+                                  bookingDetailController.isError.value = false,
+                                  bookingDetailController.error.value = "",
+                                }
+                            })
+                  });
+            } else if ((filerManagerController.jobs.isEmpty ||
+                filerManagerController.jobs
+                        .firstWhereOrNull((a) => a.bookingId == bookingId) ==
+                    null)) {
+              showSnackBar(
+                  'Please upload images before marking the job as done',
+                  false,
+                  context);
+            } else if (filerManagerController.jobs
+                    .firstWhereOrNull((a) => a.bookingId == bookingId)!
+                    .uploading ==
+                true) {
+              showSnackBar('Images uploading', false, context);
+            } else {
+              EasyLoading.show(status: 'Please wait...');
+              photovaultController.getDownloadLink(bookingId).then((value) => {
+                    bookingDetailController
+                        .updateBookingStatus(status: 'Delivered')
+                        .then((value) => {
+                              EasyLoading.dismiss(),
+                              if (value == 400)
+                                {
+                                  bookingDetailController.isError.value = true,
+                                  bookingDetailController.error.value =
+                                      'Please upload images before marking the job as done'
+                                }
+                              else
+                                {
+                                  photovaultController
+                                      .getDeliverables(bookingId),
+                                  bookingDetailController.isError.value = false,
+                                  bookingDetailController.error.value = "",
+                                }
+                            })
+                  });
+            }
+          }),
+    );
   }
 
   Widget acceptButton(bookingid) {

@@ -1,7 +1,7 @@
 class AppIcons {
   static String homeIcon = 'assets/icons/home.svg';
   static String photoshootIcon = 'assets/icons/photoshoot.svg';
-  static String inboxIcon = 'assets/icons/inbox.svg';
+  static String chatIcon = 'assets/icons/chat.svg';
   static String withdrawIcon = 'assets/icons/withdraw.svg';
 
   static String helpIcon = 'assets/icons/help.svg';

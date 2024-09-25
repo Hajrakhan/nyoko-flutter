@@ -37,10 +37,10 @@ class SignupScreen extends StatelessWidget {
 
   Widget web(context) {
     return Scaffold(
-      body: Center(
-        child: Container(
-            width: AlignmentConstants.formWidth,
-            child: SingleChildScrollView(
+      body: SingleChildScrollView(
+        child: Center(
+          child: Container(
+              width: AlignmentConstants.formWidth,
               child: Obx(() => Form(
                     key: controller.formKey1,
                     child: Column(
@@ -211,8 +211,8 @@ class SignupScreen extends StatelessWidget {
                         const SizedBox(height: 20)
                       ],
                     ),
-                  )),
-            )),
+                  ))),
+        ),
       ),
     );
   }

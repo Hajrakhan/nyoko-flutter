@@ -294,16 +294,28 @@ class BottomBarNew extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 SvgPicture.asset(
-                  'assets/icons/inbox.svg',
+                  AppIcons.chatIcon,
                   height: 26,
                   fit: BoxFit.fitWidth,
                   allowDrawingOutsideViewBox: true,
                   colorFilter: ColorFilter.mode(
-                      bottombarController.selectedIndex.value == index
-                          ? ColorConsts.kHeadingsAndLogosColor
-                          : ColorConsts.otherGrey,
+                      // bottombarController.selectedIndex == index
+                      //     ? ColorConsts.kHeadingsAndLogosColor
+                      //     :
+                      ColorConsts.otherGrey,
                       BlendMode.srcATop),
                 ),
+                // SvgPicture.asset(
+                //   'assets/icons/inbox.svg',
+                //   height: 26,
+                //   fit: BoxFit.fitWidth,
+                //   allowDrawingOutsideViewBox: true,
+                //   colorFilter: ColorFilter.mode(
+                //       bottombarController.selectedIndex.value == index
+                //           ? ColorConsts.kHeadingsAndLogosColor
+                //           : ColorConsts.otherGrey,
+                //       BlendMode.srcATop),
+                // ),
                 const SizedBox(
                   height: 5,
                 ),
@@ -416,6 +428,10 @@ class BottomBarNew extends StatelessWidget {
                   height: 26,
                   fit: BoxFit.fitWidth,
                   allowDrawingOutsideViewBox: true,
+                  // color: bottombarController.selectedIndex.value == index
+                  //     ? ColorConsts.kHeadingsAndLogosColor
+                  //     : ColorConsts.otherGrey,
+
                   colorFilter: ColorFilter.mode(
                       bottombarController.selectedIndex.value == index
                           ? ColorConsts.kHeadingsAndLogosColor
