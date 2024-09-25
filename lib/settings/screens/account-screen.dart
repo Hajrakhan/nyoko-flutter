@@ -24,7 +24,7 @@ class AccountScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SettingController settingController = Get.put(SettingController());
+    SettingController settingController = Get.find();
     return Scaffold(
       appBar: AppBar(
         leading: backButton((context)),

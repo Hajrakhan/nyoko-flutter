@@ -302,6 +302,7 @@ class ApiWrapper {
       {required Uint8List imagesBytes,
       Map<String, String>? headers,
       String? fieldName,
+      body,
       imageName,
       bool isauthenticated = false}) async {
     var request =
@@ -324,6 +325,10 @@ class ApiWrapper {
         'jpg',
       ),
     ));
+    if (body != null) {
+      var bodyMap = Map<String, String>.from(body);
+      request.fields.addAll(bodyMap);
+    }
     request.headers.addAll(headers);
     return await request.send();
   }

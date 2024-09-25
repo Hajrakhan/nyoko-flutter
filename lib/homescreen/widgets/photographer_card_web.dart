@@ -107,10 +107,25 @@ class PhotographerCardWeb extends StatelessWidget {
                     ),
                   ))),
           // Favorite Icon
-          const Positioned(
+          Positioned(
             right: 10.0,
             top: 10.0,
-            child: Icon(Icons.favorite_border, color: Colors.white),
+            child: InkWell(
+                onTap: onBookmark,
+                child: user!.isBookmarked! == true
+                    ? const Icon(
+                        Icons.favorite,
+                        size: 30,
+                        weight: 0.1,
+                        color: ColorConsts.kCancelButtonColor,
+                      )
+                    : const Icon(
+                        Icons.favorite_border,
+                        size: 27,
+                        weight: 0.1,
+                        grade: 0.1,
+                        color: ColorConsts.kBodyTextColor,
+                      )),
           ),
         ],
       ),

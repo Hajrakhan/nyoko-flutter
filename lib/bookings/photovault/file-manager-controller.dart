@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
@@ -52,7 +53,7 @@ class FileManagerController extends GetxController {
   }
 
   //add a list of files to a job
-  void addFilesToJob(int bookingId, List<XFile> files) {
+  Future<void> addFilesToJob(int bookingId, List<XFile> files, isWeb) async {
     final updatedFiles = <XFile>[];
 
     for (XFile file in files) {
@@ -61,11 +62,22 @@ class FileManagerController extends GetxController {
       String dir = dirname(file.path);
       String newName = join(dir, name);
 
-      // Rename the file
-      File newFile = File(file.path).renameSync(newName);
+      if (isWeb) {
+        Uint8List fileBytes = await file.readAsBytes();
+        XFile newFile = XFile.fromData(
+          fileBytes,
+          name: name,
+          mimeType: file.mimeType,
+        );
 
-      // Add the renamed file to the updatedFiles list
-      updatedFiles.add(XFile(newFile.path));
+        updatedFiles.add(newFile);
+      } else {
+        // Rename the file
+        File newFile = File(file.path).renameSync(newName);
+
+        // Add the renamed file to the updatedFiles list
+        updatedFiles.add(XFile(newFile.path));
+      }
     }
 
     // Assign the updated files to the job
@@ -168,9 +180,15 @@ class FileManagerController extends GetxController {
         // Add the file to uploading files
         addFileUploading(bookingId, file);
         // Upload the file
-
-        int status =
-            await photovaultBackend.uploadFileToDropbox(bookingId, file.path);
+        int status;
+        if (!kIsWeb) {
+          status =
+              await photovaultBackend.uploadFileToDropbox(bookingId, file.path);
+        } else {
+          Uint8List imageBytes = await file.readAsBytes();
+          status = await photovaultBackend.uploadFileToDropboxFromWeb(
+              bookingId, imageBytes);
+        }
         // If the upload was successful
         if (status == 200) {
           // Add the file to uploaded files

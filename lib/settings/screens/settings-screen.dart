@@ -40,7 +40,7 @@ class SettingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SettingController settingController = Get.put(SettingController());
+    SettingController settingController = Get.find();
     NotificationController notificationController = Get.find();
     return isSwitching
         ? const Scaffold(

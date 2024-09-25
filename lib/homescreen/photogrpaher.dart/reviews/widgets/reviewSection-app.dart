@@ -23,7 +23,7 @@ class ReviewSectionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ReviewsController reviewController = Get.put(ReviewsController());
-    SettingController settingController = Get.put(SettingController());
+    SettingController settingController = Get.find();
 
     return Obx(() => Column(
           children: [

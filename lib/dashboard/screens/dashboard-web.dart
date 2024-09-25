@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
@@ -16,14 +16,9 @@ import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/reused-widgets.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
-import 'package:nyoko/dashboard/screens/checklist.dart';
 import 'package:nyoko/dashboard/screens/leaderboard.dart';
-import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
-import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
-
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
@@ -238,16 +233,12 @@ class DashboardWebScreen extends StatelessWidget {
                               100) {
                             Get.delete<ProfileController>();
 
-                            await PersistentNavBarNavigator.pushNewScreen(
-                                context,
-                                screen: ProfileScreen(
-                                  currentIndex: 0,
-                                ));
+                            GoRouter.of(context)
+                                .push('/${AppRoutes.profileScreenWeb}');
                             dashboardCOntroller.getDashboardData();
                           } else {
-                            await PersistentNavBarNavigator.pushNewScreen(
-                                context,
-                                screen: const ChecklistScreen());
+                            GoRouter.of(context)
+                                .pushNamed('/${AppRoutes.checklistScreen}');
                             dashboardCOntroller.getDashboardData();
                           }
                         },
@@ -270,8 +261,8 @@ class DashboardWebScreen extends StatelessWidget {
                             ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
                             : '0',
                         onTap: () async {
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: LeaderBoardScreen());
+                          GoRouter.of(context)
+                              .push('/${AppRoutes.leaderBoardScreen}');
                           dashboardCOntroller.getDashboardData();
                         },
                       ),
@@ -298,8 +289,8 @@ class DashboardWebScreen extends StatelessWidget {
                           PackagesController packagesController =
                               Get.put(PackagesController());
                           packagesController.getPackages();
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: PackagesScreen());
+                          GoRouter.of(context)
+                              .push('/${AppRoutes.packagesScreen}');
                           dashboardCOntroller.getDashboardData();
                         },
                       ),

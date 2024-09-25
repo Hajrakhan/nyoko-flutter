@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'dart:io';
 import 'dart:async';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -127,8 +128,8 @@ class PhotovaultController extends GetxController {
         .then((value) => {if (value == 200) {}});
   }
 
-  uploadImages(context, bookingId) async {
-    bool? temp = await checkForPermissions(context);
+  uploadImages(context, bookingId, isWeb) async {
+    bool? temp = kIsWeb ? true : await checkForPermissions(context);
     if (temp == true) {
       ImagePicker()
           .pickMultiImage(imageQuality: 100, requestFullMetadata: false)
@@ -138,15 +139,15 @@ class PhotovaultController extends GetxController {
                     .any((element) => element.bookingId == bookingId))
                   {
                     //add the files to the job
-                    filerManagerController.addFilesToJob(bookingId, value),
+                    filerManagerController.addFilesToJob(
+                        bookingId, value, isWeb),
                     setVariables(bookingId),
                   }
                 else
                   {
-                    //create a new job
                     filerManagerController.createJob(bookingId),
-                    //add the files to the job
-                    filerManagerController.addFilesToJob(bookingId, value),
+                    filerManagerController.addFilesToJob(
+                        bookingId, value, isWeb),
                     setVariables(bookingId),
                   },
 

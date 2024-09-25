@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
@@ -53,7 +52,6 @@ class _SplashScreenState extends State<SplashScreen> {
             if (snapshot.data == 1) {
               // FirebaseAnalytics.instance
               //     .setUserId(id: controller.userId.toString());
-              return AccountScreenWeb();
               return LayoutBuilder(builder: (context, constraints) {
                 if (constraints.maxWidth > 600) {
                   if (ProfileController().isVerifiedPhotographer) {

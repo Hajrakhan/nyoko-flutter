@@ -13,8 +13,6 @@ class BookingDetailWeb {
   static show({
     context,
   }) {
-    BookingDetailController bookingDetailController = Get.find();
-
     return showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(

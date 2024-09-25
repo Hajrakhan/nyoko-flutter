@@ -1,29 +1,38 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
+import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
-import 'package:nyoko/bookings/booking-detail/widgets/buttons.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/screens/add-review-section.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:shimmer/shimmer.dart';
 
-class BookingDetailWidgets {
-  static late BookingDetailController bookingDetailController;
+import '../../../settings/profile/widgets/inpurfeild.dart';
 
+class BookingDetailWidgets {
   static Widget errorCard() {
-    bookingDetailController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
+
     return bookingDetailController.error.value != ""
         ? Container(
             padding: const EdgeInsets.only(bottom: 10),
@@ -38,7 +47,7 @@ class BookingDetailWidgets {
   }
 
   Widget topCard({context, bool? isWeb}) {
-    bookingDetailController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
 
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
@@ -140,7 +149,7 @@ class BookingDetailWidgets {
   }
 
   static Widget dateTimeDurationCard(context, isWeb, width) {
-    bookingDetailController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
@@ -181,7 +190,8 @@ class BookingDetailWidgets {
   }
 
   static Widget locationWidget(context, isWeb) {
-    bookingDetailController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
+
     return InkWell(
       onTap: () {
         Navigator.of(context).push(MaterialPageRoute(
@@ -207,7 +217,7 @@ class BookingDetailWidgets {
   }
 
   static Widget description(isWeb, context) {
-    bookingDetailController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
 
     return BookingDetailCommonWidgets.headingAndText(
         isWeb: isWeb,
@@ -227,6 +237,8 @@ class BookingDetailWidgets {
           bodyText: 'Cash');
 
   static Widget statusCard() {
+    BookingDetailController bookingDetailController = Get.find();
+
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -296,12 +308,13 @@ class BookingDetailWidgets {
   }
 
   static Widget actionsWidget({bool? isWeb, context}) {
+    BookingDetailController bookingDetailController = Get.find();
+
     if (bookingDetailController.dispute == true) {
       return const SizedBox.shrink();
     } else {
       if (ProfileController().isVerifiedPhotographer == true) {
-        return SizedBox.shrink();
-        // return actionsPhotographer(bookingId, context);
+        return UserActionButtons().show(context, isWeb);
       } else {
         return UserActionButtons().show(context, isWeb);
       }
@@ -309,12 +322,204 @@ class BookingDetailWidgets {
   }
 
   static Widget? reviewWidget() {
-    bookingDetailController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
+
     if (bookingDetailController.bookingStatus == 'Completed' &&
         bookingDetailController.dispute == false) {
       return addReviewScreen();
     } else {
       return SizedBox();
     }
+  }
+
+  static attachALinkPopup(isWeb, context, bookingId, bookingStatus) {
+    if (!isWeb) {
+      showModalBottomSheet(
+          // enableDrag: true,
+          // isDismissible: true,
+          isScrollControlled: true,
+          context: context,
+          backgroundColor: ColorConsts.kCardsColor,
+          constraints: const BoxConstraints(),
+          shape: const RoundedRectangleBorder(
+            // <-- SEE HERE
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(20),
+            ),
+          ),
+          builder: (context) {
+            return Container(
+                decoration: const BoxDecoration(
+                  color: ColorConsts.kCardsColor,
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(20),
+                  ),
+                ),
+                padding: EdgeInsets.only(
+                    bottom: MediaQuery.of(context).viewInsets.bottom,
+                    left: 20,
+                    right: 20),
+                width: MediaQuery.of(context).size.width,
+                child: Column(
+                  children: [
+                    Center(
+                      child: Container(
+                        alignment: Alignment.center,
+                        padding: EdgeInsets.only(top: 7),
+                        width: 40,
+                        child: const Divider(
+                            thickness: 5, color: ColorConsts.other),
+                      ),
+                    ),
+                    attachALinkWidget(context, bookingId, bookingStatus, isWeb),
+                  ],
+                ));
+          });
+    } else {
+      return showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+              backgroundColor: ColorConsts.kCardsColor,
+              content: StatefulBuilder(builder: (context, setState) {
+                return SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.3,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          WebReusedWidgets().backButton(context),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Flexible(
+                        child: ScrollbarTheme(
+                          data: ScrollbarThemeData(
+                            thumbColor: WidgetStateProperty.all(
+                                ColorConsts.kBackgroundColor),
+                            radius: const Radius.circular(20),
+                          ),
+                          child: Scrollbar(
+                            child: ListView.builder(
+                              shrinkWrap: true,
+                              itemCount: 1,
+                              itemBuilder: (context, index) {
+                                return Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 0,
+                                      horizontal: 20,
+                                    ),
+                                    child: attachALinkWidget(context, bookingId,
+                                        bookingStatus, isWeb));
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              })));
+    }
+  }
+
+  static Widget attachALinkWidget(context, bookingId, bookingStatus, isWeb) {
+    TextEditingController link = TextEditingController();
+    PhotovaultController photovaultController = Get.find();
+
+    link.text = photovaultController.link.value;
+    final formKey = GlobalKey<FormState>();
+
+    return Form(
+        key: formKey,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Container(
+                padding: EdgeInsets.only(top: isWeb ? 0 : 20, bottom: 5),
+                child: Text('Attach a link',
+                    style: isWeb
+                        ? WebStyles.h6Bold(
+                            color: ColorConsts.kHeadingsAndLogosColor)
+                        : AppStyles.bodyBold(
+                            color: ColorConsts.kHeadingsAndLogosColor))),
+            Text("Attach a link to photos here",
+                style: isWeb == true
+                    ? WebStyles.h9(ColorConsts.kBodyTextColor,
+                        letterspacing: 0.5)
+                    : AppStyles.h10(color: ColorConsts.kBodyTextColor)),
+            const SizedBox(
+              height: 15,
+            ),
+            inputField(
+              isWeb: isWeb,
+              title: 'Add a link here',
+              controller: link,
+              inputType: TextInputType.text,
+              obscureText: false,
+              maxLines: 1,
+              validator: Validators.attachALinkValidation,
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: SettingButtons.cancelBtnCommon(
+                      isWeb: isWeb,
+                      text: AppString.accountSettingCancelButton,
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      }),
+                ),
+                SizedBox(
+                  width: isWeb ? 30 : 20,
+                ),
+                Expanded(
+                  child: SettingButtons.submitBtnCommon(
+                      isWeb: isWeb,
+                      text: AppString.accountSettingSubmitButton,
+                      onPressed: () async {
+                        if (formKey.currentState!.validate()) {
+                          EasyLoading.show(status: 'Adding link');
+                          int status = await Bookings()
+                              .attachALink(bookingId, link.text);
+                          EasyLoading.dismiss();
+                          if (status == 200) {
+                            photovaultController.link.value = link.text;
+                            Navigator.of(context).pop();
+                            if (bookingStatus == "Confirmed") {
+                              showSnackBar(
+                                  "Link successfully attached, now you can deliver the booking",
+                                  true,
+                                  context);
+                            } else {
+                              showSnackBar(
+                                  "Link successfully updated", true, context);
+                            }
+                          } else {
+                            if (isWeb) {
+                              Navigator.of(context).pop();
+                            }
+                            showSnackBar(
+                                "Failed to attach Link. Try again later",
+                                false,
+                                context);
+                          }
+                        }
+                      }),
+                ),
+              ],
+            ),
+            SizedBox(
+              height: isWeb ? 20 : 40,
+            ),
+          ],
+        ));
   }
 }

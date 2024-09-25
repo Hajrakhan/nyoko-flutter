@@ -18,6 +18,7 @@ import 'package:provider/provider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class AccountController extends GetxController {
+  RxInt isSelected = 0.obs;
   RxBool showPassword = false.obs;
   RxBool showPassword1 = false.obs;
   RxBool showPassword2 = false.obs;
@@ -196,9 +197,11 @@ class AccountController extends GetxController {
     }
   }
 
-  onCancel(context) {
-    emptyAllFields();
-    FocusScope.of(context).unfocus();
+  onCancel(context, isWeb) {
+    if (!isWeb) {
+      emptyAllFields();
+      FocusScope.of(context).unfocus();
+    }
     Navigator.of(context).pop();
   }
 

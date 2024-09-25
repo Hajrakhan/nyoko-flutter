@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/web-styles.dart';
 
 Widget inputField(
     {String? title,
@@ -115,29 +116,18 @@ Widget inputField(
   );
 }
 
-Widget textfieldHeading(title, required) {
+Widget textfieldHeading(title, required, {bool isWeb = false}) {
   return Padding(
     padding: const EdgeInsets.only(left: 2),
     child: Row(
       children: [
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            fontFamily: kFontFamily,
-            color: ColorConsts.kBodyTextColor,
-          ),
-        ),
+        Text(title,
+            style: isWeb == false
+                ? WebStyles.h8Bold(ColorConsts.kBodyTextColor)
+                : WebStyles.h6(color: ColorConsts.kHeadingsAndLogosColor)),
         if (required) // Show red asterisk if required
-          const Text(
-            ' *',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: Colors.red,
-            ),
-          ),
+          Text(' *',
+              style: WebStyles.h6(color: ColorConsts.kCancelButtonColor)),
       ],
     ),
   );

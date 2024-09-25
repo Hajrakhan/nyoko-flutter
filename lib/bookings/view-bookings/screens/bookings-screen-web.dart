@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
@@ -30,62 +31,81 @@ class PhotoshootScreenWeb extends StatelessWidget {
     double width2 = MediaQuery.of(context).size.width * 0.64;
 
     return Scaffold(
-      appBar: MyAppBar(),
-      body: Container(
-        padding: EdgeInsets.only(
-          top: 50,
-          left: AlignmentConstants.getHorizontalPaddingWeb(context),
-          right: AlignmentConstants.getHorizontalPaddingWeb(context),
-        ),
-        child: Obx(() {
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: width1,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    WebReusedWidgets.headingWidget("Bookings"),
-                    Container(
-                        padding: EdgeInsets.only(top: 45),
-                        height: 400,
-                        child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              inActiveTab('Active Bookings', 0),
-                              inActiveTab('Past Bookings', 1),
-                              inActiveTab('Cancelled Bookings', 2),
-                            ])),
-                  ],
+        resizeToAvoidBottomInset: false,
+        extendBodyBehindAppBar: true,
+        extendBody: true,
+        body: LayoutBuilder(builder: (context, constraints) {
+          if (constraints.maxWidth > 600) {
+            return Scaffold(
+              appBar: MyAppBar(),
+              body: Container(
+                padding: EdgeInsets.only(
+                  top: 50,
+                  left: AlignmentConstants.getHorizontalPaddingWeb(context),
+                  right: AlignmentConstants.getHorizontalPaddingWeb(context),
                 ),
+                child: Obx(() {
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: width1,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            WebReusedWidgets.headingWidget("Bookings"),
+                            Container(
+                                padding: const EdgeInsets.only(top: 45),
+                                height: 400,
+                                child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      inActiveTab('Active Bookings', 0),
+                                      inActiveTab('Past Bookings', 1),
+                                      inActiveTab('Cancelled Bookings', 2),
+                                    ])),
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        width:
+                            AlignmentConstants.getHorizontalPaddingWeb(context),
+                      ),
+                      controller.pendingBookings.isEmpty ||
+                              controller.isLoading.value == true
+                          ? loading(width2)
+                          : SingleChildScrollView(
+                              child: controller.selectedIndex.value == 0
+                                  ? Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        itemGrid(
+                                            width2,
+                                            AppString.photoshootHeading1,
+                                            controller.pendingBookings),
+                                      ],
+                                    )
+                                  : controller.selectedIndex.value == 1
+                                      ? itemGrid(
+                                          width2,
+                                          AppString.photoshootHeading2,
+                                          controller.pastBookings)
+                                      : itemGrid(
+                                          width2,
+                                          AppString.photoshootHeading3,
+                                          controller.cancelledBookings))
+                    ],
+                  );
+                }),
               ),
-              SizedBox(
-                width: AlignmentConstants.getHorizontalPaddingWeb(context),
-              ),
-              controller.pendingBookings.isEmpty ||
-                      controller.isLoading.value == true
-                  ? loading(width2)
-                  : SingleChildScrollView(
-                      child: controller.selectedIndex.value == 0
-                          ? Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                itemGrid(width2, AppString.photoshootHeading1,
-                                    controller.pendingBookings),
-                              ],
-                            )
-                          : controller.selectedIndex.value == 1
-                              ? itemGrid(width2, AppString.photoshootHeading2,
-                                  controller.pastBookings)
-                              : itemGrid(width2, AppString.photoshootHeading3,
-                                  controller.cancelledBookings))
-            ],
-          );
-        }),
-      ),
-    );
+            );
+          } else {
+            return BottomBarNew();
+          }
+        }));
   }
 
   Widget loading(double width) {

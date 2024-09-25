@@ -1,9 +1,12 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
@@ -14,12 +17,107 @@ import 'package:nyoko/bookings/create-booking/controller/create-booking-controll
 import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
 import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
 import 'package:nyoko/bookings/photovault/screens/external-linkk-screen.dart';
-import 'package:nyoko/bookings/photovault/viewPhotos.dart';
+import 'package:nyoko/bookings/photovault/screens/upload.dart';
+import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ActionButtons {
-  static late BookingDetailController bookingDetailController;
+  uploadPhotos(context, isWeb) {
+    PhotovaultController photovaultController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
+
+    return Expanded(
+      child: photovaultController.isLoading.value == true
+          ? ActionButtons().uploadButtonShimmer(context)
+          : GestureDetector(
+              onTap: () {
+                PersistentNavBarNavigator.pushNewScreen(context,
+                    screen: UploadManagerScreen(
+                      bookingStatus: bookingDetailController.bookingStatus,
+                      bookingId: int.parse(photovaultController
+                          .folderName!.folder!
+                          .split('/')[1]),
+                      folderName: photovaultController.folderName!.folder ?? '',
+                    ));
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                // margin: const EdgeInsets.only(right: 10),
+                decoration: BoxDecoration(
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                    border: Border.all(
+                        color: ColorConsts.kHighlightColor, width: 0.9)),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SvgPicture.asset(
+                      'assets/icons/upload.svg',
+                      height: 20,
+                      fit: BoxFit.fitWidth,
+                      allowDrawingOutsideViewBox: true,
+                      colorFilter: const ColorFilter.mode(
+                          ColorConsts.kHighlightColor, BlendMode.srcATop),
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                        bookingDetailController.bookingStatus != 'Confirmed'
+                            ? 'Edit Photos'
+                            : 'Upload Photos',
+                        style: AppStyles.body()),
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
+
+  attachLink(bookingStatus, bookingId, context, isWeb) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: () => BookingDetailWidgets.attachALinkPopup(
+            isWeb, context, bookingId, bookingStatus),
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          margin: const EdgeInsets.only(right: 10),
+          decoration: BoxDecoration(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+              border:
+                  Border.all(color: ColorConsts.kAuthButtonColor, width: 0.9)),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.visibility,
+                  color: ColorConsts.kAuthButtonColor, size: 15),
+              const SizedBox(
+                width: 10,
+              ),
+              Text('Attach Link',
+                  style: AppStyles.bodySemiBold(
+                      color: ColorConsts.kBodyTextColor)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget uploadButtonShimmer(context) => Shimmer.fromColors(
+        baseColor: Colors.grey.withOpacity(0.5),
+        highlightColor: Colors.grey.withOpacity(0.3),
+        child: Container(
+          width: MediaQuery.of(context).size.width,
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: ColorConsts.kCardsColor,
+          ),
+        ),
+      );
 
   Widget viewButton(context, isWeb) => Expanded(
         child: BookingDetailWidgets.actionButton(
@@ -91,7 +189,8 @@ class ActionButtons {
   }
 
   Widget completeButton(context) {
-    bookingDetailController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
+
     return buttonCustom(
         title: 'Complete Photoshoot',
         onPressed: () {
@@ -100,8 +199,69 @@ class ActionButtons {
         context: context);
   }
 
+  Widget acceptButton(bookingid) {
+    BookingDetailController bookingDetailController = Get.find();
+
+    PhotovaultController photovaultController = Get.find();
+
+    return Expanded(
+      child: BookingDetailWidgets.actionButton(
+          title: 'Accept',
+          icon: const Icon(Icons.check_circle_outline,
+              color: ColorConsts.kAcceptButtonColor),
+          color: const Color.fromRGBO(52, 199, 89, 1),
+          onPressed: () async {
+            EasyLoading.show(status: 'Confirming your booking...');
+            int status = await bookingDetailController.updateBookingStatus(
+                status: 'Confirmed');
+            if (status == 200) {
+              photovaultController.getDeliverables(bookingid);
+            } else if (status == 406) {
+              bookingDetailController.isError.value = true;
+              bookingDetailController.error.value =
+                  'You have already confirmed a booking at this time and slot';
+            } else {
+              bookingDetailController.isError.value = true;
+              bookingDetailController.error.value = 'Failed to update status';
+            }
+          }),
+    );
+  }
+
+  Widget cancelButton(isWeb) {
+    BookingDetailController bookingDetailController = Get.find();
+
+    return Expanded(
+      child: BookingDetailWidgets.actionButton(
+          title: 'Cancel',
+          isWeb: isWeb,
+          icon: const Icon(Icons.cancel_outlined,
+              color: ColorConsts.kCancelButtonColor),
+          color: ColorConsts.kCancelButtonColor,
+          onPressed: () {
+            EasyLoading.show(status: 'Cancelling your booking...');
+
+            bookingDetailController
+                .updateBookingStatus(status: 'Cancelled')
+                .then((status) {
+              if (status == 200) {
+                EasyLoading.dismiss();
+              } else if (status == 406) {
+                EasyLoading.dismiss();
+
+                bookingDetailController.isError.value = true;
+                bookingDetailController.error.value =
+                    'You have already confirmed a booking at this time and slot';
+              } else {
+                EasyLoading.showError('Failed to update status');
+              }
+            });
+          }),
+    );
+  }
+
   Widget withdrawButton(context, isWeb) {
-    bookingDetailController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
 
     return SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -121,7 +281,7 @@ class ActionButtons {
   }
 
   Widget reviseButton(context, isWeb) {
-    bookingDetailController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
 
     return SizedBox(
         width: MediaQuery.of(context).size.width,

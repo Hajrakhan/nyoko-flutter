@@ -23,6 +23,8 @@ import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class SettingController extends GetxController {
+  RxInt selectedTab = 0.obs;
+
   AuthController authController = Get.find();
   RxInt isSelected = 0.obs;
 
@@ -215,6 +217,7 @@ class SettingController extends GetxController {
 
     Profile.switchProfile().then((value) {
       EasyLoading.dismiss();
+      isSelected.value = 0;
       BottombarController bottombarController = Get.find();
       if (value == "user") {
         HomeController homeController = Get.find();

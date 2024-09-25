@@ -9,7 +9,6 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 
-import 'package:nyoko/settings/profile/widgets/cover_image.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/profilepic.dart';
 
@@ -82,7 +81,7 @@ class UpdateProfile {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        profilePic(
+                        ProfileWidgets().profilePic(
                           url: controller.profileController.profile.value
                                   .profileImage ??
                               '',
@@ -112,7 +111,7 @@ class UpdateProfile {
                     const SizedBox(
                       height: 20,
                     ),
-                    coverPic(
+                    ProfileWidgets().coverPic(
                         url: controller
                                 .profileController.profile.value.coverImage ??
                             ''),
@@ -192,7 +191,7 @@ class UpdateProfile {
                             ),
 
                             InkWell(
-                              onTap:()=> uploadPortfolioPDF(),
+                              onTap: () => uploadPortfolioPDF(),
                               child: Container(
                                 width: MediaQuery.of(context).size.width * 0.9,
                                 decoration: BoxDecoration(

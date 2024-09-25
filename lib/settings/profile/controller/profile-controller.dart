@@ -336,31 +336,6 @@ class ProfileController extends GetxController {
     }
   }
 
-  Future<void> uploadProfileImageForWeb(BuildContext context) async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
-
-    if (image != null) {
-      Uint8List imageBytes = await image.readAsBytes();
-
-      Profile.updateProfileImageWeb(imageBytes).then((value) => {
-            if (value == 200)
-              {
-                getProfile(),
-                EasyLoading.dismiss(),
-                error.value = "Profile photo updated successfully",
-                isError.value = false
-              }
-            else
-              {
-                EasyLoading.dismiss(),
-                error.value = "Failed to update profile photo. Try again",
-                isError.value = true
-              }
-          });
-    }
-  }
-
   bool get ableToRequest {
     LocalStorage storage = LocalStorage('nyoko');
     if (storage.getItem('data_verified') != null) {

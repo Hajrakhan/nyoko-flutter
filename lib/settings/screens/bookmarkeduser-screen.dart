@@ -1,21 +1,142 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/widgets/photographer_card_app.dart';
+import 'package:nyoko/homescreen/widgets/photographer_card_web.dart';
+import 'package:nyoko/homescreen/widgets/user-lazy-loading.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 import 'package:shimmer/shimmer.dart';
 
+import '../../auth/widgets/web-resued-widget.dart';
+
 class BookMarkedUserScreen extends StatelessWidget {
+  HomeController homeController = Get.find();
+
   BookMarkedUserScreen({super.key});
   Widget build(BuildContext context) {
-    HomeController homeController = Get.find();
     homeController.getBookMarkedPhotographers();
+    return Scaffold(
+        resizeToAvoidBottomInset: false,
+        extendBodyBehindAppBar: true,
+        extendBody: true,
+        body: LayoutBuilder(builder: (context, constraints) {
+          if (constraints.maxWidth > 600) {
+            // Use a wider layout for larger screens
+            return web(context);
+          } else {
+            // Use a narrower layout for smaller screens
+            return app(context);
+          }
+        }));
+  }
+
+  Widget web(context) {
+    return Scaffold(
+        appBar: MyAppBar(),
+        body: Padding(
+            padding: EdgeInsets.only(
+              top: 20,
+              // left: AlignmentConstants.getHorizontalPaddingWeb(context),
+              // right: AlignmentConstants.getHorizontalPaddingWeb(context),
+            ),
+            child: Obx(() => SingleChildScrollView(
+                  child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 60, vertical: 20),
+                          child: WebReusedWidgets.headingWidget(
+                              "Saved Photographers"),
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        GridView.builder(
+                            shrinkWrap: true,
+                            itemCount: homeController.bookmarkedUsers.length,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 60,
+                            ),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount:
+                                  MediaQuery.of(context).size.width > 900
+                                      ? 3
+                                      : 2, // Adjust the number of items per row
+                              mainAxisSpacing: 30.0,
+                              crossAxisSpacing: 30.0,
+                              childAspectRatio:
+                                  447 / 337, // Adjust to control the card size
+                            ),
+                            itemBuilder: (context, index) {
+                              SearchedUserModel searchedUserModel =
+                                  SearchedUserModel(
+                                minPrice:
+                                    "${homeController.bookmarkedUsers[index].currency} ${homeController.bookmarkedUsers[index].price}",
+                                isBookmarked: true,
+                                photographer: Photographer(
+                                    firstName: homeController
+                                        .bookmarkedUsers[index]
+                                        .bookmarkedUser!
+                                        .firstName,
+                                    lastName: homeController
+                                        .bookmarkedUsers[index]
+                                        .bookmarkedUser!
+                                        .lastName,
+                                    coverPhoto: homeController
+                                        .bookmarkedUsers[index]
+                                        .bookmarkedUser!
+                                        .coverPhoto,
+                                    profilePhoto: homeController
+                                        .bookmarkedUsers[index]
+                                        .bookmarkedUser!
+                                        .profilePhoto),
+                                rating: double.parse(
+                                  homeController.bookmarkedUsers[index].rating!,
+                                ),
+                              );
+
+                              ;
+                              return GestureDetector(
+                                  onTap: () =>
+                                      homeController.openPhotographerProfile(
+                                          context,
+                                          searchedUserModel.photographer!.id,
+                                          searchedUserModel,
+                                          true),
+                                  child: PhotographerCardWeb(
+                                      onBookmark: () {
+                                        homeController.bookmarkUser(
+                                            homeController
+                                                .bookmarkedUsers[index]
+                                                .bookmarkedUser!
+                                                .id);
+                                        homeController.pagingController1.value
+                                            .refresh();
+                                        homeController.bookmarkedUsers
+                                            .removeAt(index);
+
+                                        homeController.bookmarkedUsers
+                                            .refresh();
+                                      },
+                                      user: searchedUserModel));
+                            }),
+                      ]),
+                ))));
+  }
+
+  Widget app(context) {
     return Scaffold(
         appBar: AppBar(
           leading: backButton(context),

@@ -43,7 +43,7 @@ class ReviewsScreen extends StatefulWidget {
 
 class _ReviewsScreenState extends State<ReviewsScreen> {
   ReviewsController reviewController = Get.put(ReviewsController());
-  SettingController settingController = Get.put(SettingController());
+  SettingController settingController = Get.find();
   bool loading = true;
   @override
   void initState() {

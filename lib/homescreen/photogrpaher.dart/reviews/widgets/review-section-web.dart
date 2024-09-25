@@ -23,7 +23,7 @@ class ReviewSectionWeb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SettingController settingController = Get.put(SettingController());
+    SettingController settingController = Get.find();
     print(photographerProfile!.totalRatingAsUser!.toInt() * 20);
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -40,7 +40,7 @@ class LoginController extends GetxController {
 
   signup(context) {
     reset();
-    GoRouter.of(context).push('/${AppRoutes.inviteScreen}');
+    GoRouter.of(context).push('/${AppRoutes.signupinviteScreen}');
   }
 
   forgetPassword(context) {

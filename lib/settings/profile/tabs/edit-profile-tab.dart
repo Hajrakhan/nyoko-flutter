@@ -11,7 +11,6 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/profile/widgets/cover_image.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/profilepic.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -69,7 +68,7 @@ class EditProfile extends StatelessWidget {
                   const SizedBox(
                     height: 10,
                   ),
-                  profilePic(
+                  ProfileWidgets().profilePic(
                     url: profileController.profile.value.profileImage ?? '',
                   ),
                   const SizedBox(
@@ -81,7 +80,7 @@ class EditProfile extends StatelessWidget {
                       textfieldHeading('Cover Photo', true),
                       TextButton(
                         onPressed: () =>
-                            profileController.uploadCoverPhoto(context, true),
+                            profileController.uploadCoverPhoto(context, false),
                         child: const Text(
                           'Edit Photo',
                           style: TextStyle(
@@ -92,7 +91,7 @@ class EditProfile extends StatelessWidget {
                       ),
                     ],
                   ),
-                  coverPic(
+                  ProfileWidgets().coverPic(
                       url: profileController.profile.value.coverImage ?? ''),
                   const SizedBox(
                     height: 20,

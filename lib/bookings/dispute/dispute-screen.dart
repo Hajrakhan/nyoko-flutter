@@ -46,7 +46,8 @@ class Dispute extends StatelessWidget {
                   disputeController.getDisputeDetails(
                       context, controller.selectedBooking!.value.id);
                   if (isWeb == true) {
-                    bookingInDisputePopup(context);
+                    DisputeReusedWidgets().alertBox(
+                        context, DisputeReusedWidgets().bookingInDispute(true));
                   } else {
                     bookingInDisputeBottomSheet(context, width);
                   }
@@ -107,9 +108,6 @@ class Dispute extends StatelessWidget {
     return DisputeReusedWidgets()
         .alertBox(context, DisputeReusedWidgets().disputeSubmitted(isWeb));
   }
-
-  bookingInDisputePopup(context) => DisputeReusedWidgets()
-      .alertBox(context, DisputeReusedWidgets().bookingInDispute(true));
 
   startADisputeBottomSheet(context, width) {
     return showModalBottomSheet(

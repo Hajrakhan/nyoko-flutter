@@ -10,7 +10,6 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
-import 'package:nyoko/bookings/booking-detail/widgets/upload-photos.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
@@ -156,51 +155,6 @@ class ViewBookingDetailScreen extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  actionsPhotographer(int bookingId, context) {
-    if (bookingDetailController.photographerActionStatuses
-            .contains(bookingDetailController.bookingStatus) &&
-        bookingDetailController.selectedBooking!.value.dispute != true) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-              padding: const EdgeInsets.only(top: 20),
-              child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
-          if (bookingDetailController.bookingStatus == 'Pending')
-            acceptCancelRevise(context),
-          if (bookingDetailController.bookingStatus == 'Confirmed')
-            Column(
-              children: [
-                const SizedBox(
-                  height: 10,
-                ),
-                uploadPhotosButton(
-                    bookingDetailController.bookingStatus, bookingId, context),
-                const SizedBox(
-                  height: 10,
-                ),
-                deliverPhotos(bookingId, context)
-              ],
-            ),
-          if (bookingDetailController.bookingStatus == 'Delivered')
-            Padding(
-              padding: const EdgeInsets.only(top: 27),
-              child: uploadPhotosButton(
-                  bookingDetailController.bookingStatus, bookingId, context),
-            ),
-          if (bookingDetailController.bookingStatus == 'Completed')
-            Container(
-                padding: const EdgeInsets.only(top: 27),
-                width: MediaQuery.of(context).size.width,
-                child: uploadPhotosButton(
-                    bookingDetailController.bookingStatus, bookingId, context)),
-        ],
-      );
-    } else {
-      return const SizedBox();
-    }
   }
 
   Widget acceptCancelRevise(context) {

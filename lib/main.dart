@@ -23,6 +23,7 @@ import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings-screen-web.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
+import 'package:nyoko/dashboard/screens/dashboard.dart';
 import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
@@ -66,8 +67,8 @@ import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/screens/view-package.dart';
-import 'package:nyoko/bookings/photovault/upload.dart';
-import 'package:nyoko/bookings/photovault/viewPhotos.dart';
+import 'package:nyoko/bookings/photovault/screens/upload.dart';
+import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
 import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/settings/screens/account-screen.dart';
@@ -302,6 +303,9 @@ class _MyAppState extends State<MyApp> {
                   return ForgotPasswordScreen();
                 }),
             GoRoute(
+                path: AppRoutes.savedPhotographerWeb,
+                builder: (_, __) => BookMarkedUserScreen()),
+            GoRoute(
                 path: AppRoutes.profileScreenWeb,
                 builder: (_, __) => ProfileScreenWeb()),
             GoRoute(
@@ -333,6 +337,10 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => BottomBarNew(
                       selectedIndex: 0,
                     )),
+
+            GoRoute(
+                path: AppRoutes.dashbaordScreen,
+                builder: (_, __) => DashboardScreen()),
             GoRoute(
                 path: AppRoutes.packagesScreen,
                 builder: (_, __) => PackagesScreen()),
@@ -371,7 +379,7 @@ class _MyAppState extends State<MyApp> {
                 builder: (_, __) => const RevenueScreen()),
             GoRoute(
                 path: AppRoutes.deleteAccountScreen,
-                builder: (_, __) => const DeleteAccount()),
+                builder: (_, __) => DeleteAccount()),
             GoRoute(
                 path: AppRoutes.viewPackageScreen,
                 builder: (_, __) => ViewPackage(
@@ -814,6 +822,8 @@ class InitialBindings extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<AuthController>(() => AuthController());
+    Get.lazyPut<SettingController>(() => SettingController());
+
     Get.lazyPut<PhotoshootController>(() => PhotoshootController());
     Get.lazyPut<HomeController>(() => HomeController());
     Get.lazyPut<NotificationController>(() => NotificationController());
@@ -832,6 +842,7 @@ class InitializationController extends GetxController {
   final PhotoshootController photoshootController = Get.find();
   final ChatControllerGetx chatControllerGetx = Get.find();
   final DashboardController dashboardController = Get.find();
+  final SettingController settingController = Get.find();
   @override
   void onInit() {
     super.onInit();

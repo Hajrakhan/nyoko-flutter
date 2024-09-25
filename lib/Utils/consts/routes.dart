@@ -24,6 +24,8 @@ class AppRoutes {
   static const checklistScreen = 'checklist';
 
   static const homeScreenPhotographer = 'dashboard';
+  static const dashbaordScreen = 'dashboardScreen';
+
   static const exploreScreen = 'explore';
   static const homeScreenUser = 'home';
   static const searchScreen = 'searched/:searched';
@@ -78,4 +80,5 @@ class AppRoutes {
   //web routes
   static const photographerProfileWeb = 'photographerProfileWeb/:id/:fromChat';
   static const bookingsWeb = 'bookingsWeb';
+  static const savedPhotographerWeb = 'saved-photographers';
 }

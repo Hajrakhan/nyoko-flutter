@@ -5,31 +5,116 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/buttons.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 import 'common-widgets.dart';
 
 class UserActionButtons {
   show(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
-    if (bookingDetailController.userActionStatuses
-        .contains(bookingDetailController.bookingStatus)) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-              padding: const EdgeInsets.only(top: 22, bottom: 22),
-              child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
-          if (bookingDetailController.bookingStatus == 'Pending')
-            UserActionButtons().pending(context: context, isWeb: isWeb!),
-          if (bookingDetailController.bookingStatus == 'Delivered')
-            UserActionButtons().delivered(context, isWeb),
-          if (bookingDetailController.bookingStatus == 'Completed')
-            viewPhotosandDownload(bookingDetailController.id, context, isWeb),
-        ],
-      );
+
+    if (!ProfileController().isVerifiedPhotographer) {
+      if (bookingDetailController.userActionStatuses
+          .contains(bookingDetailController.bookingStatus)) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+                padding: const EdgeInsets.only(top: 22, bottom: 22),
+                child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
+            if (bookingDetailController.bookingStatus == 'Pending')
+              UserActionButtons().pending(context: context, isWeb: isWeb!),
+            if (bookingDetailController.bookingStatus == 'Delivered')
+              UserActionButtons().delivered(context, isWeb),
+            if (bookingDetailController.bookingStatus == 'Completed')
+              viewPhotosandDownload(bookingDetailController.id, context, isWeb),
+          ],
+        );
+      } else {
+        return const SizedBox.shrink();
+      }
     } else {
-      return const SizedBox.shrink();
+      if (bookingDetailController.photographerActionStatuses
+              .contains(bookingDetailController.bookingStatus) &&
+          bookingDetailController.selectedBooking!.value.dispute != true) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+                padding: const EdgeInsets.only(top: 22, bottom: 22),
+                child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
+
+            if (bookingDetailController.bookingStatus == 'Pending')
+              UserActionButtons().pendingPhotographer(
+                  context: context,
+                  isWeb: isWeb,
+                  bookingid: bookingDetailController.id),
+
+            if (bookingDetailController.bookingStatus == 'Confirmed')
+              UserActionButtons().confirmed(context, isWeb)
+
+            // if (bookingDetailController.bookingStatus == 'Delivered')
+            //   Padding(
+            //     padding: const EdgeInsets.only(top: 27),
+            //     child: uploadPhotosButton(
+            //         bookingDetailController.bookingStatus, bookingId, context),
+            //   ),
+            // if (bookingDetailController.bookingStatus == 'Completed')
+            //   Container(
+            //       padding: const EdgeInsets.only(top: 27),
+            //       width: MediaQuery.of(context).size.width,
+            //       child: uploadPhotosButton(
+            //           bookingDetailController.bookingStatus,
+            //           bookingId,
+            //           context)),
+          ],
+        );
+      } else {
+        return const SizedBox();
+      }
     }
+  }
+
+  Widget confirmed(context, isWeb) {
+    BookingDetailController bookingDetailController = Get.find();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        Text(
+          'You can either attach an external link or upload photos directly through Nyoko.',
+          style: AppStyles.smallBody(ColorConsts.kBodyTextColor),
+        ),
+        const SizedBox(
+          height: 20,
+        ),
+        Row(
+          children: [
+            ActionButtons().attachLink(bookingDetailController.bookingStatus,
+                bookingDetailController.id, context, isWeb),
+            ActionButtons().uploadPhotos(context, isWeb)
+          ],
+        ),
+
+        const SizedBox(
+          height: 10,
+        ),
+        // deliverPhotos(bookingId, context)
+      ],
+    );
+  }
+
+  Widget pendingPhotographer({context, required bool isWeb, bookingid}) {
+    return Row(
+      children: [
+        ActionButtons().acceptButton(bookingid),
+        SizedBox(
+          width: isWeb ? 20 : 10,
+        ),
+        ActionButtons().cancelButton(isWeb),
+      ],
+    );
   }
 
   Widget pending({context, required bool isWeb}) => Column(

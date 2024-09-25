@@ -118,6 +118,24 @@ class PhotovaultBackend {
     }
   }
 
+  Future<int> uploadFileToDropboxFromWeb(int bookingId, Uint8List file) async {
+    try {
+      final response = await ApiWrapper.uploadImageByUint8(
+          '/files/upload-file-to-dropbox/',
+          isauthenticated: true,
+          body: {'booking_id': bookingId.toString()},
+          imagesBytes: file!,
+          fieldName: 'files',
+          imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.png');
+      debugPrint(response.reasonPhrase.toString());
+
+      debugPrint(response.statusCode.toString());
+      return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   //{{BASE_URL}}/files/download-files/?booking_id=6
   //download files
   //takes in the booking id
