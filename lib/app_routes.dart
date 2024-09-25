@@ -81,6 +81,12 @@ GoRouter routes = GoRouter(
               if (snapshot.hasData && snapshot.data == true) {
                 return const SplashScreen();
               } else {
+                if (snapshot.hasError) {
+                  return const SplashScreen();
+                }
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const SplashScreen();
+                }
                 return NoInternetPage(
                   onRetry: () => retryInternetConnection(context),
                 );
