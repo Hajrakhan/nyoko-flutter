@@ -157,10 +157,10 @@ class BottomBarNew extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(MediaQuery.of(context).viewInsets.bottom);
     return Scaffold(
         restorationId: 'bottombarnew',
-        body: Obx(() => PersistentTabView(
+        body: Obx(() => SafeArea(
+                child: PersistentTabView(
               context,
               controller: bottombarController.controller,
               padding: EdgeInsets.zero,
@@ -218,7 +218,7 @@ class BottomBarNew extends StatelessWidget {
               ),
               navBarHeight: 70,
               navBarStyle: NavBarStyle.style3,
-            )));
+            ))));
   }
 
   PersistentBottomNavBarItem customNavBarItem(

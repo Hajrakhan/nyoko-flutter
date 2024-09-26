@@ -127,7 +127,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
   Widget _buildReviewTabs() {
     return ContainedTabBarView(
       onChange: _handleTabChange,
-      initialIndex: widget.selectedTab!,
+      initialIndex: widget.dataVerified == true ? widget.selectedTab! : 0,
       tabs: _buildTabHeaders(),
       tabBarProperties: tabBarProperties,
       views: _buildTabViews(),
@@ -139,10 +139,10 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
 
     if (widget.dataVerified == true) {
       tabs.add(_buildTabHeader('As a Photographer', 0.42));
+      tabs.add(_buildTabHeader('As a Client', 0.46));
+    } else {
+      tabs.add(_buildTabHeader('As a Client', 0.9));
     }
-
-    tabs.add(_buildTabHeader(
-        'As a Client', widget.dataVerified == true ? 0.46 : 0.9));
     return tabs;
   }
 
@@ -172,8 +172,8 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
 
   void _handleTabChange(int index) {
     setState(() {
-      widget.selectedTab = index;
-      reviewController.reviews = widget.selectedTab == 0
+      widget.selectedTab = widget.dataVerified == true ? index : 0;
+      reviewController.reviews = widget.dataVerified == true && index == 0
           ? reviewController.allReviews!.photographer!
           : reviewController.allReviews!.user!;
     });
