@@ -18,21 +18,15 @@ import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/messages/Widgets/show_messages.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
-import 'package:nyoko/notifications/widgets/booking_tile.dart';
-import 'package:nyoko/notifications/widgets/image_tile.dart';
-import 'package:nyoko/notifications/widgets/map_tile.dart';
-import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 import 'package:photo_view/photo_view.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class MessagingScreen extends StatefulWidget {
@@ -55,7 +49,6 @@ class MessagingScreen extends StatefulWidget {
 
 class _MessagingScreenState extends State<MessagingScreen> {
   bool? bottomsheets = false;
-  final ScrollController _scrollController = ScrollController();
   final TextEditingController _messageController = TextEditingController();
   bool isLoading = false;
   final FocusNode _focusNode = FocusNode(
@@ -68,7 +61,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
   bool isMapDragged = false;
   List<XFile> image = [];
   FilePickerResult? filePicked;
-  final Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
+  final Completer<GoogleMapController> _controller =
+      Completer<GoogleMapController>();
   GoogleMapController? mapController;
   MessagingController messagingController = Get.put(MessagingController());
   int currentIndex = 0;
@@ -105,11 +99,32 @@ class _MessagingScreenState extends State<MessagingScreen> {
   }
 
   @override
+  void dispose() {
+    messagingController.disconnectFromChat();
+
+    super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    messagingController.currentChatId.value = widget.chatId;
+    messagingController.initMessagesPagingController();
+    messagingController.messagesPagingController.value
+        .addPageRequestListener((pageKey) {
+      if (messagingController.currentChatId.value != 0) {
+        messagingController.getPaginatedMessages(pageKey, widget.chatId);
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-        onWillPop: () async {
+    return PopScope(
+        onPopInvokedWithResult: (did, data) {
+          messagingController.currentChatId.value = 0;
           messagingController.disconnectFromChat();
-          return true;
+          messagingController.clearMessages();
         },
         child: Obx(
           () => Scaffold(
@@ -147,12 +162,24 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     const SizedBox(
                       width: 10,
                     ),
-                    Text(
-                      '${widget.name}'.capitalize!,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${widget.name}'.capitalize!,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          messagingController.connectingToChat.value,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -174,178 +201,9 @@ class _MessagingScreenState extends State<MessagingScreen> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Expanded(
-                        child: messagingController.chatIsLoading.value == true
-                            ? ListView.builder(
-                                itemCount: 10,
-                                itemBuilder: (context, index) {
-                                  return Shimmer.fromColors(
-                                    baseColor: Colors.grey[300]!,
-                                    highlightColor:
-                                        const Color.fromRGBO(245, 245, 245, 1),
-                                    child: Container(
-                                      padding: const EdgeInsets.only(
-                                          top: 8, left: 8, right: 8),
-                                      margin: const EdgeInsets.only(bottom: 10),
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Container(
-                                            width: 40,
-                                            height: 40,
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              borderRadius:
-                                                  BorderRadius.circular(40),
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            width: 8,
-                                          ),
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Container(
-                                                  width: double.infinity,
-                                                  height: 8,
-                                                  color: Colors.white,
-                                                ),
-                                                const SizedBox(
-                                                  height: 8,
-                                                ),
-                                                Container(
-                                                  width: double.infinity,
-                                                  height: 8,
-                                                  color: Colors.white,
-                                                ),
-                                                const SizedBox(
-                                                  height: 8,
-                                                ),
-                                                Container(
-                                                  width: 40,
-                                                  height: 8,
-                                                  color: Colors.white,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  );
-                                },
-                              )
-                            : ListView.builder(
-                                controller: _scrollController,
-                                itemCount: messagingController.messages.length,
-                                reverse: true,
-                                itemBuilder: (context, index) {
-                                  if (messagingController
-                                          .messages[index].type ==
-                                      "text") {
-                                    return MessageTile(
-                                        isRead: messagingController
-                                                .messages[index].seen ??
-                                            false,
-                                        time: timeAgo(messagingController
-                                            .messages[index].created),
-                                        profileImageUrl:
-                                            '${messagingController.messages[index].userId!.profilePhoto}',
-                                        message: messagingController
-                                                .messages[index].message ??
-                                            '',
-                                        isMe: ProfileController().isMe(null,
-                                            username: messagingController
-                                                .messages[index]
-                                                .userId
-                                                ?.username));
-                                  } else if (messageTypeBookings.contains(
-                                      messagingController
-                                          .messages[index].type)) {
-                                    return BookingTile(
-                                        price: ProfileController()
-                                                .isVerifiedPhotographer
-                                            ? messagingController
-                                                .messages[index]
-                                                .bookingModel!
-                                                .photographerCurrencyPrice!
-                                                .toString()
-                                            : messagingController
-                                                .messages[index]
-                                                .bookingModel!
-                                                .userCurrencyPrice!
-                                                .toString(),
-                                        index: index,
-                                        messageId: messagingController
-                                            .messages[index].id,
-                                        type: messagingController
-                                            .messages[index].type!,
-                                        name: widget.name,
-                                        chatId: messagingController
-                                            .messages[index].chatId!,
-                                        isMe: ProfileController().isMe(null,
-                                            username: messagingController
-                                                .messages[index]
-                                                .userId
-                                                ?.username),
-                                        booking: messagingController
-                                            .messages[index].bookingModel,
-                                        bookingId: int.parse(messagingController
-                                            .messages[index].message!));
-                                  } else if (messageImageTypes.contains(
-                                      messagingController
-                                          .messages[index].type)) {
-                                    return ImageTile(
-                                        index: index,
-                                        messageId: messagingController
-                                            .messages[index].id,
-                                        type: "Photo",
-                                        name: widget.name,
-                                        chatId: messagingController
-                                            .messages[index].chatId!,
-                                        isMe: ProfileController().isMe(null,
-                                            username: messagingController
-                                                .messages[index]
-                                                .userId
-                                                ?.username));
-                                  } else if (messageDocTypes.contains(
-                                      messagingController
-                                          .messages[index].type)) {
-                                    print(messagingController
-                                        .messages[index].fileMessage!.file);
-                                    return ImageTile(
-                                        index: index,
-                                        messageId: messagingController
-                                            .messages[index].id,
-                                        type: "File",
-                                        name: widget.name,
-                                        chatId: messagingController
-                                            .messages[index].chatId!,
-                                        isMe: ProfileController().isMe(null,
-                                            username: messagingController
-                                                .messages[index]
-                                                .userId
-                                                ?.username));
-                                  } else {
-                                    // return
-                                    return MapTile(
-                                        cameraPosition: CameraPosition(
-                                          target: messagingController
-                                              .messages[index].latlng!,
-                                          zoom: 16,
-                                        ),
-                                        latLng: messagingController
-                                            .messages[index].latlng!,
-                                        index: index,
-                                        isMe: ProfileController().isMe(null,
-                                            username: messagingController
-                                                .messages[index]
-                                                .userId
-                                                ?.username));
-                                  }
-                                })),
+                      child: showMessages(
+                          widget.chatId, messagingController, widget.name!),
+                    ),
                     Container(
                       padding: MediaQuery.of(context).viewInsets,
                       decoration: const BoxDecoration(

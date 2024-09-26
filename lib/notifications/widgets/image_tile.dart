@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -28,39 +27,49 @@ class ImageTile extends StatelessWidget {
     required this.isMe,
     required this.chatId,
   });
-  MessagingController chatController = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => Container(
-          margin: const EdgeInsets.symmetric(vertical: 10),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisAlignment:
-                isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
-            children: [
-              if (!isMe &&
-                  '${chatController.messages[index!].userId!.profilePhoto}' !=
-                      '')
-                showProfileImage(
-                    '${chatController.messages[index!].userId!.profilePhoto}'),
-              const SizedBox(width: 10),
-              if (type == "Photo")
-                showImageShared(
-                    chatController.messages[index!].fileMessage!.file, context),
-              if (type == "File") showFileShared(context),
-              const SizedBox(width: 10),
-              if (isMe &&
-                  '${chatController.messages[index!].userId!.profilePhoto}' !=
-                      '')
-                showProfileImage(
-                    '${chatController.messages[index!].userId!.profilePhoto}'),
-            ],
-          ),
-        ));
+    MessagingController chatController = Get.find();
+
+    return Obx(() {
+      final messages = chatController.messagesPagingController.value.itemList;
+      if (messages == null || index == null || index! >= messages.length) {
+        return SizedBox(); // Return an empty widget if the data is not available yet
+      }
+
+      final message = messages[index!];
+      final userId = message.userId;
+      final fileMessage = message.fileMessage;
+
+      return Container(
+        margin: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment:
+              isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+          children: [
+            if (!isMe &&
+                userId?.profilePhoto != null &&
+                userId!.profilePhoto!.isNotEmpty)
+              showProfileImage(userId.profilePhoto),
+            const SizedBox(width: 10),
+            if (type == "Photo" && fileMessage?.file != null)
+              showImageShared(fileMessage!.file!, context),
+            if (type == "File" && fileMessage?.file != null)
+              showFileShared(context, fileMessage!.file!),
+            const SizedBox(width: 10),
+            if (isMe &&
+                userId?.profilePhoto != null &&
+                userId!.profilePhoto!.isNotEmpty)
+              showProfileImage(userId.profilePhoto),
+          ],
+        ),
+      );
+    });
   }
 
-  Widget showImageShared(imageUrl, context) => Stack(
+  Widget showImageShared(String imageUrl, BuildContext context) => Stack(
         children: [
           InkWell(
             onTap: () {
@@ -111,14 +120,13 @@ class ImageTile extends StatelessWidget {
         ],
       );
 
-  Widget showFileShared(context) {
+  Widget showFileShared(BuildContext context, String fileUrl) {
     return Stack(
       children: [
         InkWell(
           onTap: () {
             PersistentNavBarNavigator.pushNewScreen(context,
-                screen: HomePagePDFPDF(
-                    chatController.messages[index!].fileMessage!.file!));
+                screen: HomePagePDFPDF(fileUrl));
           },
           child: Container(
               width: 100,
@@ -142,8 +150,7 @@ class ImageTile extends StatelessWidget {
           top: 7,
           child: GestureDetector(
             onTap: () async {
-              await PhotovaultController().downloadOnePDF(
-                  chatController.messages[index!].fileMessage!.file!);
+              await PhotovaultController().downloadOnePDF(fileUrl);
             },
             child: CircleAvatar(
               radius: 15,

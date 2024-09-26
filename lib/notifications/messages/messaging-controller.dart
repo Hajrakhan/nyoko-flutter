@@ -2,47 +2,44 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 
 class MessagingController extends GetxController {
+  static const _pageSize = 10;
   ChatController chatController = ChatController();
   List<ChatModel> chats = [];
   List<ChatModel> paginatedChats = [];
   ChatControllerGetx chatControllerGetx = Get.find();
   int? unreadMessageLength;
   RxList<Message> messages = <Message>[].obs;
-  RxBool chatIsLoading = false.obs;
+  Rx<PagingController<int, Message>> messagesPagingController =
+      Rx(PagingController(firstPageKey: 0, invisibleItemsThreshold: 5));
+  RxInt currentChatId = 0.obs;
+  RxBool messagesIsLoading = true.obs;
+  RxString connectingToChat = 'Connecting...'.obs;
+
+  final ScrollController scrollController = ScrollController();
+  @override
+  void onInit() {
+    super.onInit();
+  }
 
   Future<void> connectToChat(int id) async {
-    chatIsLoading.value = true;
-
+    connectingToChat.value = 'Connecting...';
     try {
-      messages.value = [];
-      messages.refresh();
       final chat = await chatController.connectToChat(id);
       chat.stream
           .where((event) => event != 'messages_past')
           .listen((event) async {
         //listen to new messages
         try {
-          final data = json.decode(event);
-          for (var i = 0; i < data['messages_past'].length; i++) {
-            try {
-              print(i);
-              final message = Message.fromJson(data['messages_past'][i]);
-
-              if (!messages.any((msg) => msg.id == message.id)) {
-                messages.add(message);
-              }
-            } catch (e) {
-              print(e);
-            }
-          }
-          chatIsLoading.value = false;
+          connectingToChat.value = 'Connected';
         } catch (e) {
           debugPrint(e.toString());
         }
@@ -55,8 +52,13 @@ class MessagingController extends GetxController {
       });
       messages.refresh();
     } catch (e) {
-      print(e);
+      FlutterUxcam.logEvent('Error connecting to chat $e');
     }
+  }
+
+  void initMessagesPagingController() {
+    messagesPagingController.value =
+        PagingController(firstPageKey: 0, invisibleItemsThreshold: 5);
   }
 
   void addMessage(Message message) {
@@ -64,8 +66,9 @@ class MessagingController extends GetxController {
     bool isMessagePresent = messages.any((msg) => msg.id == message.id);
     if (!isMessagePresent) {
       messages.insert(0, message);
+      messagesPagingController.value.itemList?.insert(0, message);
     }
-    messages.refresh();
+    messagesPagingController.value.notifyListeners();
   }
 
   Future<void> seen(int id) async {
@@ -102,6 +105,31 @@ class MessagingController extends GetxController {
       chatControllerGetx.pagingController.value.refresh();
     } catch (e) {
       rethrow;
+    }
+  }
+
+  Future<void> getPaginatedMessages(int pageKey, int chatId) async {
+    try {
+      final skip = pageKey * _pageSize;
+
+      List<Message> newMessages = await chatController.getPaginatedMessages(
+        chatId,
+        _pageSize,
+        skip,
+      );
+
+      if (newMessages.isEmpty && pageKey == 0) {
+        // No messages at all
+        messagesPagingController.value.appendLastPage([]);
+      } else if (newMessages.isEmpty) {
+        // No more messages, but we had some before
+        messagesPagingController.value.appendLastPage([]);
+      } else {
+        final nextPageKey = pageKey + 1;
+        messagesPagingController.value.appendPage(newMessages, nextPageKey);
+      }
+    } catch (e) {
+      messagesPagingController.value.error = e;
     }
   }
 
@@ -143,8 +171,24 @@ class MessagingController extends GetxController {
   Future<void> disconnectFromChat() async {
     try {
       await chatController.disconnectFromChat();
+      //clear messages
+      clearMessages();
     } catch (e) {
       rethrow;
     }
+  }
+
+  void clearMessages() {
+    messages.value = [];
+    messagesPagingController.value.itemList?.clear();
+    messagesPagingController.value.refresh();
+    messagesPagingController.value.dispose();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    clearMessages();
+    chatController.disconnectFromChat();
   }
 }

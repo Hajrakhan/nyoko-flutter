@@ -133,4 +133,32 @@ class ChatController {
       throw Exception(e);
     }
   }
+
+  Future<List<Message>> getPaginatedMessages(
+      int chatId, int take, int skip) async {
+    try {
+      final response = await ApiWrapper.get(
+          '/chat/message/$take/$skip/$chatId/',
+          isauthenticated: true);
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        List<Message> messages = [];
+        for (var i = 0; i < data.length; i++) {
+          try {
+            Message message = Message.fromJson(data[i]);
+            messages.add(message);
+          } catch (e) {
+            //skip the message
+            continue;
+          }
+        }
+
+        return messages;
+      } else {
+        throw Exception('Failed to get paginated messages');
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
 }
