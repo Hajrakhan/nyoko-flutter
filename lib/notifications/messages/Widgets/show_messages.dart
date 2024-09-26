@@ -3,6 +3,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
+import 'package:nyoko/notifications/messages/Widgets/chat_loading.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/notifications/widgets/booking_tile.dart';
@@ -18,6 +19,12 @@ Widget showMessages(
     reverse: true,
     restorationId: "messages",
     builderDelegate: PagedChildBuilderDelegate<Message>(
+      //loading initial
+      firstPageProgressIndicatorBuilder: (context) => Scaffold(
+        body: Center(
+          child: shimmerMessages,
+        ),
+      ),
       itemBuilder: (context, message, index) {
         if (message.type == "text") {
           return MessageTile(
