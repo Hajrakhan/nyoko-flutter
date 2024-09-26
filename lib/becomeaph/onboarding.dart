@@ -16,6 +16,7 @@ import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/becomeaph/becomePhotographer.dart';
+import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
@@ -381,43 +382,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
   PageModel profileSubmitted(context) {
     return PageModel(
       widget: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ReusedWidgets.headingWidget("Your Application is in Review "),
-              const SizedBox(height: 27),
-              Text(
-                  'We’re still reviewing your application and appreciate your patience. Once approved, we’ll let you know.',
-                  style: AppStyles.smallBody(ColorConsts.kBodyTextColor)),
-              const SizedBox(height: 50),
-              Container(
-                height: 140, // Adjust the height as needed
-                decoration: const BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage("assets/charts/checklist_100.png"),
-                    fit: BoxFit.fitHeight,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 70),
-              buttonCustom(
-                context: context,
-                title: 'Done',
-                onPressed: () async {
-                  //pop two screens
-                  Navigator.pop(context);
-                },
-              ),
-              const SizedBox(
-                height: 30,
-              ),
-            ],
-          ),
-        ),
-      ),
+          child: MessageBecomePhotographer().profileInReview(context, false)),
     );
   }
 }

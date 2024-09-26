@@ -53,6 +53,7 @@ class AppRoutes {
 
   static const profileScreen = 'profile';
   static const profileScreenWeb = 'profileWeb';
+  static const profileScreenWebId = 'profileWeb/:id';
 
   static const blockedUsersScreen = 'Blocked-users';
   static const changeCurrencyScreen = 'change_currency';

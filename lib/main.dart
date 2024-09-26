@@ -305,9 +305,24 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
                 path: AppRoutes.savedPhotographerWeb,
                 builder: (_, __) => BookMarkedUserScreen()),
+
             GoRoute(
                 path: AppRoutes.profileScreenWeb,
                 builder: (_, __) => ProfileScreenWeb()),
+            GoRoute(
+                path: AppRoutes.profileScreenWebId,
+                builder: (_, __) {
+                  Map map = __.pathParameters as Map;
+
+                  if (map.isNotEmpty) {
+                    int id = int.parse(map['id']!);
+                    return ProfileScreenWeb(
+                      currentIndex: id,
+                    );
+                  } else {
+                    return ProfileScreenWeb();
+                  }
+                }),
             GoRoute(
                 path: AppRoutes.profileScreen,
                 builder: (_, __) => ProfileScreen(

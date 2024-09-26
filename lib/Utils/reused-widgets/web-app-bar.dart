@@ -13,6 +13,8 @@ import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
+import 'package:nyoko/becomeaph/become-photographer-web.dart';
+import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -234,13 +236,25 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget getButton(context) {
     if (ProfileController().ableToRequest == true) {
       return ElevatedButton(
-        onPressed: () {
-          GoRouter.of(context)
-              .push('/${AppRoutes.onBoardAsPhotographerScreen}');
+        onPressed: () async {
+          var snapshot =
+              await settingController.isProfileSubmittedForApproval();
+          if (snapshot == "success") {
+            return alertBox(
+                width: MediaQuery.of(context).size.width * 0.4,
+                context: context,
+                widget: MessageBecomePhotographer().profileInReview(
+                  context,
+                  true,
+                ));
+          } else {
+            GoRouter.of(context)
+                .push('/${AppRoutes.onBoardAsPhotographerScreen}');
+          }
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color.fromARGB(255, 53, 50, 50),
-          padding:const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+          padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
         ),
         child: FittedBox(
           // Adjust text size to fit the button

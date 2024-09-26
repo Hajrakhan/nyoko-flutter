@@ -13,8 +13,6 @@ import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
-import 'package:nyoko/providers/profile_p.dart';
-import 'package:provider/provider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class AccountController extends GetxController {

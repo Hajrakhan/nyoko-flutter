@@ -14,6 +14,7 @@ import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
 import 'package:nyoko/becomeaph/widgets/Update-profile.dart';
 import 'package:nyoko/becomeaph/widgets/add-idcard.dart';
 import 'package:nyoko/becomeaph/widgets/add-package.dart';
+import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/becomeaph/widgets/portfolio-uplaod.dart';
 
 class BecomePhotographerScreenWeb extends StatefulWidget {
@@ -171,7 +172,13 @@ class _BecomePhotographerScreenState
                                     await becomePhotographerController
                                         .becomePhotographer();
                                 if (status == "success") {
-                                  FocusScope.of(context).unfocus();
+                                  alertBox(
+                                      context: context,
+                                      showCrossButton: false,
+                                      width: MediaQuery.of(context).size.width *
+                                          0.4,
+                                      widget: MessageBecomePhotographer()
+                                          .sumbitProfileMessage(context, true));
                                 } else {
                                   becomePhotographerController.error.value =
                                       status;
@@ -200,6 +207,7 @@ class _BecomePhotographerScreenState
   }
 
   updateProfile() => alertBox(
+      context: context,
       width: MediaQuery.of(context).size.width * 0.4,
       widget: UpdateProfile().view(
           context: context,
@@ -218,6 +226,7 @@ class _BecomePhotographerScreenState
           isWeb: true));
 
   addPortfolio() => alertBox(
+      context: context,
       width: becomePhotographerController.isPortfolioComplete
           ? MediaQuery.of(context).size.width * 0.8
           : MediaQuery.of(context).size.width * 0.4,
@@ -242,6 +251,7 @@ class _BecomePhotographerScreenState
       }, true));
 
   addPackage() => alertBox(
+      context: context,
       width: MediaQuery.of(context).size.width * 0.4,
       widget: AddPackage().view(context, ScrollController(), () async {
         bool status = await becomePhotographerController.updatePackage(context);
@@ -252,6 +262,7 @@ class _BecomePhotographerScreenState
       }, true));
 
   addIdCard() => alertBox(
+      context: context,
       width: MediaQuery.of(context).size.width * 0.4,
       widget: AddIdCard().view(context, true, () {
         if (becomePhotographerController.nationalId.value != "" ||
@@ -266,54 +277,53 @@ class _BecomePhotographerScreenState
       }, () {
         becomePhotographerController.uploadIdCardWeb();
       }));
+}
 
-  alertBox({
-    double? width,
-    Widget? widget,
-  }) {
-    return showDialog<void>(
-        context: context,
-        builder: (context) => AlertDialog(
-            backgroundColor: ColorConsts.popupColor,
-            content: StatefulBuilder(builder: (context, setState) {
-              return SizedBox(
-                width: width,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
+alertBox(
+    {double? width, Widget? widget, bool showCrossButton = true, context}) {
+  return showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+          backgroundColor: ColorConsts.popupColor,
+          content: StatefulBuilder(builder: (context, setState) {
+            return SizedBox(
+              width: width,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (showCrossButton)
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         WebReusedWidgets().backButton(context),
                       ],
                     ),
-                    const SizedBox(height: 10),
-                    Flexible(
-                      child: ScrollbarTheme(
-                        data: ScrollbarThemeData(
-                          thumbColor: WidgetStateProperty.all(
-                              ColorConsts.kBackgroundColor),
-                          radius: const Radius.circular(20),
-                        ),
-                        child: Scrollbar(
-                          child: ListView.builder(
-                            shrinkWrap: true,
-                            itemCount: 1,
-                            itemBuilder: (context, index) {
-                              return Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical: 0,
-                                    horizontal: 20,
-                                  ),
-                                  child: widget);
-                            },
-                          ),
+                  const SizedBox(height: 10),
+                  Flexible(
+                    child: ScrollbarTheme(
+                      data: ScrollbarThemeData(
+                        thumbColor: WidgetStateProperty.all(
+                            ColorConsts.kBackgroundColor),
+                        radius: const Radius.circular(20),
+                      ),
+                      child: Scrollbar(
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: 1,
+                          itemBuilder: (context, index) {
+                            return Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 0,
+                                  horizontal: 20,
+                                ),
+                                child: widget);
+                          },
                         ),
                       ),
                     ),
-                  ],
-                ),
-              );
-            })));
-  }
+                  ),
+                ],
+              ),
+            );
+          })));
 }

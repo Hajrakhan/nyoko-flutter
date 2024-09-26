@@ -238,7 +238,7 @@ class DashboardWebScreen extends StatelessWidget {
                             dashboardCOntroller.getDashboardData();
                           } else {
                             GoRouter.of(context)
-                                .pushNamed('/${AppRoutes.checklistScreen}');
+                                .push('/${AppRoutes.checklistScreen}');
                             dashboardCOntroller.getDashboardData();
                           }
                         },

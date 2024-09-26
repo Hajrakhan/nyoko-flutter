@@ -13,6 +13,7 @@ import 'package:nyoko/settings/account_settings/screens/change_username_screen.d
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/account_settings/screens/revenue.dart';
 import 'package:nyoko/settings/account_settings/widgets/account-setting-list.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 
 class AccountScreenWeb extends StatelessWidget {
@@ -22,6 +23,8 @@ class AccountScreenWeb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    accountController.isSelected.value =
+        ProfileController().isVerifiedPhotographer ? 0 : 1;
     return Scaffold(
         appBar: MyAppBar(),
         body: SingleChildScrollView(

@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
+
+class MessageBecomePhotographer {
+  sumbitProfileMessage(context, isWeb) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 30),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment:
+            isWeb ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+        children: [
+          ReusedWidgets.headingWidget("Application Submitted Successfully"),
+          const SizedBox(height: 27),
+          Text(
+              'Thanks for completing all required steps to become a photographer. We’ll get back to you within 24 hours.',
+              textAlign: isWeb ? TextAlign.center : TextAlign.start,
+              style: AppStyles.smallBody(
+                ColorConsts.kBodyTextColor,
+              )),
+          const SizedBox(height: 50),
+          BecomePhotographerReusedWidgets().getImage(140),
+          const SizedBox(height: 50),
+          buttonCustom(
+            context: context,
+            title: 'Done',
+            onPressed: () async {
+              //pop two screens
+              if (isWeb) {
+                GoRouter.of(context).push('/${AppRoutes.homeScreenWeb}');
+              } else {
+                GoRouter.of(context).push('/bottombarnew/${0}');
+              }
+            },
+          ),
+          const SizedBox(
+            height: 30,
+          )
+        ],
+      ),
+    );
+  }
+
+  profileInReview(context, isWeb) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment:
+            isWeb ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+        children: [
+          ReusedWidgets.headingWidget("Your Application is in Review "),
+          const SizedBox(height: 27),
+          Text(
+              'We’re still reviewing your application and appreciate your patience. Once approved, we’ll let you know.',
+              textAlign: isWeb ? TextAlign.center : TextAlign.start,
+              style: AppStyles.smallBody(ColorConsts.kBodyTextColor)),
+          const SizedBox(height: 50),
+          Container(
+            height: 140, // Adjust the height as needed
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/charts/checklist_100.png"),
+                fit: BoxFit.fitHeight,
+              ),
+            ),
+          ),
+          const SizedBox(height: 70),
+          buttonCustom(
+            context: context,
+            title: 'Done',
+            onPressed: () async {
+              //pop two screens
+              Navigator.pop(context);
+            },
+          ),
+          const SizedBox(
+            height: 30,
+          ),
+        ],
+      ),
+    );
+  }
+}

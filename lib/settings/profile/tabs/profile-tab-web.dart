@@ -2,19 +2,14 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/review-section-web.dart';
 import 'package:nyoko/homescreen/widgets/package_slider_web.dart';
-import 'package:nyoko/models/portfolio.dart';
-import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewSection-app.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShowWeb extends StatelessWidget {
@@ -196,14 +191,16 @@ class ProfileShowWeb extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              margin: EdgeInsets.only(right: 25),
+              margin: const EdgeInsets.only(right: 25),
               height: 150,
               width: 150,
               child: ClipRRect(
                 borderRadius:
                     BorderRadius.circular(AlignmentConstants.borderRadius),
                 child: CachedNetworkImage(
-                  imageUrl: profileController.profile.value.profileImage!,
+                  imageUrl: profileController.profile.value.profileImage == ""
+                      ? 'https://via.placeholder.com/150'
+                      : profileController.profile.value.profileImage!,
                   fit: BoxFit.cover,
                   height: 150,
                   width: 150,
@@ -220,26 +217,30 @@ class ProfileShowWeb extends StatelessWidget {
                       '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
                       style: WebStyles.h3Bold()),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 10, bottom: 10),
-                  child: Text(profileController.profile.value.homeLocation!,
-                      style: WebStyles.h4()),
-                ),
+                if (profileController.photographerProfile.value.homeLocation !=
+                    null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10, bottom: 10),
+                    child: Text(profileController.profile.value.homeLocation!,
+                        style: WebStyles.h4()),
+                  ),
                 RatingWidgets.web(rating: rating)
               ],
             )
           ],
         ),
-        ProfileHeading.web("About"),
-        Padding(
-          padding: const EdgeInsets.only(
-            bottom: 20,
+        if (profileController.photographerProfile.value.about != null)
+          ProfileHeading.web("About"),
+        if (profileController.photographerProfile.value.about != null)
+          Padding(
+            padding: const EdgeInsets.only(
+              bottom: 20,
+            ),
+            child: Text(
+              profileController.photographerProfile.value.about ?? "",
+              style: WebStyles.h7(),
+            ),
           ),
-          child: Text(
-            profileController.photographerProfile.value.about!,
-            style: WebStyles.h7(),
-          ),
-        ),
       ]),
     );
   }

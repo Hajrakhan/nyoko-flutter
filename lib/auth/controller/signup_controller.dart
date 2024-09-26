@@ -143,6 +143,7 @@ class SignupController extends GetxController {
         emailController.value.text,
         otpControllers.map((controller) => controller.text).join(),
       ).then((value) => {
+            EasyLoading.dismiss(),
             if (value == 200)
               {
                 if (passwordController.value.text != "")

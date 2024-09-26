@@ -1,8 +1,6 @@
-import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
@@ -14,8 +12,9 @@ import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card_web.dart';
-import 'package:nyoko/homescreen/widgets/user-lazy-loading.dart';
+import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class PhotoshootScreenWeb extends StatelessWidget {
@@ -73,30 +72,44 @@ class PhotoshootScreenWeb extends StatelessWidget {
                         width:
                             AlignmentConstants.getHorizontalPaddingWeb(context),
                       ),
-                      controller.pendingBookings.isEmpty ||
-                              controller.isLoading.value == true
+                      controller.isLoading.value == true
                           ? loading(width2)
                           : SingleChildScrollView(
                               child: controller.selectedIndex.value == 0
-                                  ? Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        itemGrid(
-                                            width2,
-                                            AppString.photoshootHeading1,
-                                            controller.pendingBookings),
-                                      ],
-                                    )
+                                  ? controller.pendingBookings.isEmpty
+                                      ? NoPhotoshoot(
+                                          index: 1,
+                                          isWeb: true,
+                                        )
+                                      : Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            itemGrid(
+                                                width2,
+                                                AppString.photoshootHeading1,
+                                                controller.pendingBookings),
+                                          ],
+                                        )
                                   : controller.selectedIndex.value == 1
-                                      ? itemGrid(
-                                          width2,
-                                          AppString.photoshootHeading2,
-                                          controller.pastBookings)
-                                      : itemGrid(
-                                          width2,
-                                          AppString.photoshootHeading3,
-                                          controller.cancelledBookings))
+                                      ? controller.pastBookings.isEmpty
+                                          ? NoPhotoshoot(
+                                              index: 2,
+                                              isWeb: true,
+                                            )
+                                          : itemGrid(
+                                              width2,
+                                              AppString.photoshootHeading2,
+                                              controller.pastBookings)
+                                      : controller.cancelledBookings.isEmpty
+                                          ? NoPhotoshoot(
+                                              index: 3,
+                                              isWeb: true,
+                                            )
+                                          : itemGrid(
+                                              width2,
+                                              AppString.photoshootHeading3,
+                                              controller.cancelledBookings))
                     ],
                   );
                 }),

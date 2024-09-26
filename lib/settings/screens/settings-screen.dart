@@ -80,14 +80,8 @@ class SettingScreen extends StatelessWidget {
                             title: 'Become a Photographer',
                             icon: Icons.camera_alt_outlined,
                             onTap: () {
-                              var ableToRequest =
-                                  ProfileController().ableToRequest;
-                              if (ableToRequest) {
-                                PersistentNavBarNavigator.pushNewScreen(context,
-                                    screen: OnboardasPhotographer());
-                              } else {
-                                settingController.switchProfile(context);
-                              }
+                              PersistentNavBarNavigator.pushNewScreen(context,
+                                  screen: OnboardasPhotographer());
                             },
                           )
                         : settingTile(

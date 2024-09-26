@@ -47,6 +47,7 @@ class ProfileScreenWeb extends StatelessWidget {
                         children: [
                           Expanded(
                             child: ContainedTabBarView(
+                              initialIndex: currentIndex!,
                               onChange: (index) {
                                 profileController.error.value = "";
                                 profileController.isError.value = false;
@@ -60,14 +61,14 @@ class ProfileScreenWeb extends StatelessWidget {
                                       ProfileController().isVerifiedPhotographer
                                           ? size * 0.28
                                           : size * 0.4,
-                                  child: Tab(text: "Profile"),
+                                  child: const Tab(text: "Profile"),
                                 ),
                                 SizedBox(
                                   width:
                                       ProfileController().isVerifiedPhotographer
                                           ? size * 0.28
                                           : size * 0.4,
-                                  child: Tab(text: "Edit Profile"),
+                                  child: const Tab(text: "Edit Profile"),
                                 ),
                                 if (ProfileController().isVerifiedPhotographer)
                                   SizedBox(

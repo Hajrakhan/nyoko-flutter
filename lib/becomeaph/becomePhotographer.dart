@@ -16,6 +16,7 @@ import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
 import 'package:nyoko/becomeaph/widgets/Update-profile.dart';
 import 'package:nyoko/becomeaph/widgets/add-idcard.dart';
 import 'package:nyoko/becomeaph/widgets/add-package.dart';
+import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/becomeaph/widgets/portfolio-uplaod.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -364,37 +365,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   PageModel success(context) {
     return PageModel(
       widget: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 30),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ReusedWidgets.headingWidget("Application Submitted Successfully"),
-              const SizedBox(height: 27),
-              Text(
-                  'Thanks for completing all required steps to become a photographer. We’ll get back to you within 24 hours.',
-                  style: AppStyles.smallBody(
-                    ColorConsts.kBodyTextColor,
-                  )),
-              const SizedBox(height: 50),
-              BecomePhotographerReusedWidgets().getImage(140),
-              const SizedBox(height: 50),
-              buttonCustom(
-                context: context,
-                title: 'Done',
-                onPressed: () async {
-                  //pop two screens
-                  GoRouter.of(context).push('/bottombarnew/${0}');
-                },
-              ),
-              const SizedBox(
-                height: 30,
-              )
-            ],
-          ),
-        ),
-      ),
+          child:
+              MessageBecomePhotographer().sumbitProfileMessage(context, false)),
     );
   }
 }
