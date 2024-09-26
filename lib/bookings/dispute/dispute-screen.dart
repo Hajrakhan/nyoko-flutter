@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
@@ -78,8 +80,13 @@ class Dispute extends StatelessWidget {
           .contains(controller.selectedBooking!.value.bookingStatus!.name))
         InkWell(
           onTap: () {
-            PersistentNavBarNavigator.pushNewScreen(context,
-                screen: FeedBackScreen());
+            if (isWeb! == true) {
+              Navigator.of(context).pop();
+              GoRouter.of(context).replace('/${AppRoutes.feedbackScreen}');
+            } else {
+              PersistentNavBarNavigator.pushNewScreen(context,
+                  screen: FeedBackScreen());
+            }
           },
           child: DisputeReusedWidgets().getText(
               icon: SvgPicture.asset(
