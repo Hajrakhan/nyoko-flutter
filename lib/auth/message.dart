@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
@@ -16,38 +18,34 @@ class SuccessMessageScreen extends StatelessWidget {
               backButton(context, onPressed: args.onBack ?? args.onPressed)),
       body: Container(
         width: MediaQuery.of(context).size.width,
-        //background image
-
-        padding: const EdgeInsets.only(
-            left: 20, right: 20, top: AlignmentConstants.topPadding - 50),
+        padding: EdgeInsets.only(
+          left: 20,
+          right: 20,
+          top: max(AlignmentConstants.topPadding - 50, 0),
+        ),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               ReusedWidgets.headingWidget(args.title),
-              const SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 20),
               ReusedWidgets.bodyWidget(title: args.message, maxLines: 8),
-              const SizedBox(
-                height: 20,
-              ),
-              args.message2 != null
-                  ? Padding(
-                      padding: const EdgeInsets.only(
-                        bottom: 20,
-                      ),
-                      child: ReusedWidgets.bodyWidget(
-                          title: args.message2!, maxLines: 8),
-                    )
-                  : const SizedBox(),
-              args.button != null
-                  ? buttonCustom(
-                      context: context,
-                      title: args.button!,
-                      onPressed: args.onPressed)
-                  : const SizedBox(),
+              const SizedBox(height: 20),
+              if (args.message2 != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 20),
+                  child: ReusedWidgets.bodyWidget(
+                    title: args.message2!,
+                    maxLines: 8,
+                  ),
+                ),
+              if (args.button != null)
+                buttonCustom(
+                  context: context,
+                  title: args.button!,
+                  onPressed: args.onPressed,
+                ),
             ],
           ),
         ),
