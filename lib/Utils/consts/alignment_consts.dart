@@ -1,5 +1,5 @@
 class AlignmentConstants {
-  static const topPadding = 75.0;
+  static const topPadding = 5.0;
   static const bottomPadding = 100.0;
 
   static const horizontalPadding = 22.0;
