@@ -88,10 +88,11 @@ class SettingController extends GetxController {
                   if (isWeb)
                     {
                       args.onPressed = () {
+                        Navigator.of(context).pop();
                         GoRouter.of(context)
                             .replace('/${AppRoutes.homeScreenWeb}');
                       },
-                      args.button = "Go back to Homapage",
+                      args.button = "Go back to Homepage",
                       WebReusedWidgets().successMessageBox(context, args)
                     }
                   else
@@ -146,10 +147,12 @@ class SettingController extends GetxController {
                       if (isWeb)
                         {
                           args.onPressed = () {
+                            Navigator.of(context).pop();
+
                             GoRouter.of(context)
                                 .replace('/${AppRoutes.homeScreenWeb}');
                           },
-                          args.button = "Go back to Homapage",
+                          args.button = "Go back to Homepage",
                           WebReusedWidgets().successMessageBox(context, args)
                         }
                       else
