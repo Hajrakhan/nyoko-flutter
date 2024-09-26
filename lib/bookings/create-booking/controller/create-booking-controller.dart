@@ -158,7 +158,7 @@ class CreateBookingController extends GetxController {
         );
         if (isWeb) {
           Navigator.pop(context);
-
+          photoshootController.getBookingsBe();
           args.onPressed = () {
             GoRouter.of(context).push('/${AppRoutes.bookingsWeb}');
           };
