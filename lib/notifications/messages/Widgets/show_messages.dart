@@ -25,6 +25,7 @@ Widget showMessages(
           child: shimmerMessages,
         ),
       ),
+      noItemsFoundIndicatorBuilder: (context) => Center(child: Container()),
       itemBuilder: (context, message, index) {
         if (message.type == "text") {
           return MessageTile(
