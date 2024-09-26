@@ -95,18 +95,12 @@ class HomeController extends GetxController {
     }
   }
 
-  openPhotographerProfile(context, id, searched, bool? isWeb) {
+  openPhotographerProfile(context, id, bool? isWeb) {
     if (isWeb == true) {
       PhotographerController profileController =
           Get.put(PhotographerController());
       profileController.getPhotographerProfileById(id);
       GoRouter.of(context).push('/photographerProfileWeb/${id}/${false}');
-      // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
-      //   return PhotographerProfileWeb(
-      //     fromChat: false,
-      //     id: id,
-      //   );
-      // }));
     } else {
       PersistentNavBarNavigator.pushNewScreen(context,
           screen: PhotographerProfile(
@@ -120,14 +114,6 @@ class HomeController extends GetxController {
     isLoading.value = true;
     bookmarkedUsers.value = await UserData().getBookmarkUser();
     isLoading.value = false;
-  }
-
-  onSugestionSelected(UserModel suggestion, context) {
-    PersistentNavBarNavigator.pushNewScreen(context,
-        screen: PhotographerProfile(
-          id: suggestion.id!,
-          fromChat: false,
-        ));
   }
 
   //get searched photographers bu username retern usermodel list

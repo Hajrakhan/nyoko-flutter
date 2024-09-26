@@ -19,7 +19,7 @@ import 'package:shimmer/shimmer.dart';
 import 'screens/leaderboard.dart';
 
 class DashboardReusedWidgets {
-  Widget topGridDesktop(context, {bool isWeb = true}) {
+  Widget topGridDesktop(context, {bool isWeb = false}) {
     DashboardController dashboardCOntroller = Get.find();
 
     return Obx(() => dashboardCOntroller.isLoading.value == true

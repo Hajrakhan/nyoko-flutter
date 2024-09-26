@@ -140,6 +140,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                                       profileController.photographerProfile
                                               .value.bookingItems!.isNotEmpty
                                           ? PackagesSliderWeb(
+                                              isWeb: true,
                                               width1: width1,
                                               photographerFullProfile:
                                                   profileController

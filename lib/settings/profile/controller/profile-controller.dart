@@ -1,7 +1,4 @@
-import 'dart:io';
-
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -13,18 +10,14 @@ import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/transactions.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
-import 'package:http/http.dart' as http;
 
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
-import 'package:http_parser/http_parser.dart';
 
 class ProfileController extends GetxController {
   var formKey = GlobalKey<FormState>();
@@ -175,12 +168,12 @@ class ProfileController extends GetxController {
         int status = await Profile.updateProfile(profileModel);
         EasyLoading.dismiss();
         if (status == 200) {
-          error.value = "Your profile has been updated successfully";
-          isError.value = false;
-          getProfile();
           if (goBackToFirstTab) {
             key.currentState!.previous();
           }
+          error.value = "Your profile has been updated successfully";
+          isError.value = false;
+          getProfile();
           return true;
 
           //alert
@@ -321,6 +314,10 @@ class ProfileController extends GetxController {
           } else {
             status = await Profile.updateProfileImage(value.path);
           }
+          Future.delayed(const Duration(seconds: 4), () {
+            error.value = "";
+            isError.value = false;
+          });
           if (status == 200) {
             getProfile();
             EasyLoading.dismiss();

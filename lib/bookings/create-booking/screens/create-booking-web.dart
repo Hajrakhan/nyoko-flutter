@@ -126,30 +126,30 @@ class CreateBookingWidgets {
         builder: (context) => AlertDialog(
               backgroundColor: ColorConsts.kBackgroundColor,
               content: StatefulBuilder(builder: (context, setState) {
-                return Obx(() => SingleChildScrollView(
-                      child: SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.4,
-                        child: Stack(
-                          clipBehavior: Clip.none,
-                          children: <Widget>[
-                            Positioned(
-                              right: 10,
-                              top: 10,
-                              child: InkResponse(
-                                onTap: () {
-                                  Navigator.of(context).pop();
-                                },
-                                child: const Icon(
-                                  Icons.close,
-                                  color: ColorConsts.kBodyTextColor,
-                                ),
-                              ),
+                return SingleChildScrollView(
+                  child: SizedBox(
+                    width: MediaQuery.of(context).size.width * 0.4,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: <Widget>[
+                        Positioned(
+                          right: 10,
+                          top: 10,
+                          child: InkResponse(
+                            onTap: () {
+                              Navigator.of(context).pop();
+                            },
+                            child: const Icon(
+                              Icons.close,
+                              color: ColorConsts.kBodyTextColor,
                             ),
-                            widget
-                          ],
+                          ),
                         ),
-                      ),
-                    ));
+                        widget
+                      ],
+                    ),
+                  ),
+                );
               }),
             ));
   }

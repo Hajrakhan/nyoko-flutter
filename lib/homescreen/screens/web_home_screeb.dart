@@ -29,7 +29,10 @@ class HomeScreenWeb extends StatelessWidget {
               alignment: Alignment.center,
               width: 700,
               padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 30),
-              child: Expanded(child: SearchPhotographer()),
+              child: Expanded(
+                  child: SearchPhotographer(
+                isWeb: true,
+              )),
             ),
             Obx(() => controller.catagories.isEmpty
                 ? loading()
@@ -117,7 +120,7 @@ class HomeScreenWeb extends StatelessWidget {
             }, itemBuilder: (context, searched, index) {
               return GestureDetector(
                   onTap: () => controller.openPhotographerProfile(
-                      context, searched.photographer!.id, searched, true),
+                      context, searched.photographer!.id, true),
                   child: PhotographerCardWeb(
                     onBookmark: () async {
                       bool? isBookmarked = await controller.bookmarkUser(

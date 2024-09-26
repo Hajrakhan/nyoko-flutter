@@ -43,7 +43,7 @@ class InviteScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         WebReusedWidgets.headingWidget(
-                          "Share Feedback",
+                          'Spread the Word',
                         ),
                         const SizedBox(
                           height: 10,

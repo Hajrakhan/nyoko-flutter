@@ -139,6 +139,7 @@ class PhotovaultController extends GetxController {
                     .any((element) => element.bookingId == bookingId))
                   {
                     //add the files to the job
+                    print("file uploaded "),
                     filerManagerController.addFilesToJob(
                         bookingId, value, isWeb),
                     setVariables(bookingId),
@@ -150,9 +151,11 @@ class PhotovaultController extends GetxController {
                         bookingId, value, isWeb),
                     setVariables(bookingId),
                   },
+                print("moving to upload "),
 
                 await filerManagerController.uploadFiles(bookingId),
               });
+
       setVariables(bookingId);
     }
     EasyLoading.dismiss();

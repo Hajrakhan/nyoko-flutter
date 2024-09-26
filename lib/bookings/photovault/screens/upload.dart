@@ -53,7 +53,7 @@ class UploadManagerScreen extends StatelessWidget {
     return FlutterEasyLoading(
         child: Scaffold(
             appBar: MyAppBar(),
-            body: Container(
+            body: Obx(() => Container(
                 padding: EdgeInsets.only(
                   top: 30,
                   left: AlignmentConstants.getHorizontalPaddingWeb(context),
@@ -72,7 +72,7 @@ class UploadManagerScreen extends StatelessWidget {
                       imagesGridView(true)
                     ],
                   ),
-                ))));
+                )))));
   }
 
   getError() {
@@ -129,8 +129,49 @@ class UploadManagerScreen extends StatelessWidget {
 
   Widget imagesGridView(isWeb) {
     return GridView.builder(
+      shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: photovaultController.files.length + 1,
+      itemCount: filerManagerController.allFiles.length + 1,
+      padding: const EdgeInsets.only(top: 10),
+      gridDelegate: //auto increase the main axis count
+          const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 300,
+        childAspectRatio: 1 / 1,
+        crossAxisSpacing: 20,
+        mainAxisSpacing: 20,
+      ),
+      itemBuilder: (context, index) {
+        if (index == 0) {
+          return uploadPhotosButton(context, isWeb);
+        }
+        return Obx(() => GestureDetector(
+              onTap: () {
+                bookingImagePreview(context, index - 1);
+              },
+              child: filerManagerController.allFiles[index - 1]["isFile"] ==
+                      true
+                  ? fileShowWidget(
+                      url: filerManagerController.allFiles[index - 1]['url'],
+                      isLoading: filerManagerController.allFiles[index - 1]
+                          ['isLoading'],
+                      context: context,
+                      isWeb: isWeb)
+                  : webImage(
+                      // booking÷Status: bookingStatus,
+                      // deliverableId: photovaultController.folderName!.id!,
+                      // url:
+                      filerManagerController.allFiles[index - 1]["url"]!,
+                      // thumbnail: '',
+                      // id: filerManagerController.allFiles[index - 1]["id"]
+                      //     .toString(),
+                    ),
+            ));
+      },
+    );
+
+    return GridView.builder(
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: filerManagerController.allFiles.length + 1,
       shrinkWrap: true,
       gridDelegate: //auto increase the main axis count
           const SliverGridDelegateWithMaxCrossAxisExtent(
@@ -146,78 +187,184 @@ class UploadManagerScreen extends StatelessWidget {
         return GestureDetector(
           onTap: () {
             bookingImagePreview(context, index - 1);
-          }
-          // PersistentNavBarNavigator.pushNewScreen(context,
-          //     screen: ViewPictureScreen(
-          //       url: photovaultController.files[index],
-          //       fromFile: false,
-          // )
-          // )
-          ,
-          child: Stack(
-            children: [
-              CachedNetworkImage(
-                imageUrl: photovaultController.files[index - 1],
-                placeholder: (context, url) => Shimmer.fromColors(
-                  baseColor: ColorConsts.kCardsColor,
-                  highlightColor: ColorConsts.kBodyTextColor.withOpacity(0.3),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: ColorConsts.kCardsColor,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
+          },
+          child: filerManagerController.allFiles[index - 1]["isFile"] == true
+              ? fileShowWidget(
+                  isWeb: isWeb,
+                  url: filerManagerController.allFiles[index - 1]['url'],
+                  isLoading: filerManagerController.allFiles[index - 1]
+                      ['isLoading'],
+                  context: context)
+              : webImage(
+                  filerManagerController.allFiles[index - 1]["url"]!,
                 ),
-                imageBuilder: (context, imageProvider) => Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    image: DecorationImage(
-                      image: imageProvider,
+        );
+      },
+    );
+  }
+
+  Widget fileShowWidget(
+      {String? url, context, required bool isLoading, required bool isWeb}) {
+    String filename = url!.split('/').last;
+
+    print("heyuejrkwelew");
+
+    if (filename.contains('?')) {
+      filename = filename.split('?').first;
+    }
+    String fileType = filename.split('.').last;
+    //remove ?raw=1 from the end of filetypes if they exist
+    if (fileType.contains('?')) {
+      fileType = fileType.split('?').first;
+    }
+    bool isImage =
+        ['jpg', 'jpeg', 'png', 'gif'].contains(fileType.toLowerCase());
+
+    return isLoading == false
+        ? Container(
+            decoration: BoxDecoration(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+            ),
+            child: ClipRRect(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+              child: isWeb
+                  ? Image.network(
+                      url,
+                      height: 130,
+                      width: double.infinity,
                       fit: BoxFit.cover,
-                      opacity: 1,
+                    )
+                  : Image.file(
+                      File(url),
+                      height: 130,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
                     ),
-                  ),
-                ),
-                errorWidget: (context, url, error) => Container(
+            ),
+          )
+        : Stack(
+            children: [
+              ImageFiltered(
+                imageFilter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
+                child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: Colors.grey[300],
-                  ),
-                  child: const Center(
-                    child: Icon(
-                      Icons.error,
-                      color: Color.fromARGB(255, 18, 7, 7),
-                    ),
+                      color: Colors.white.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(7),
+                      border: Border.all(
+                        width: 1.0, // Specify the width of the border
+                      )),
+                  child: ClipRRect(
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                    child: isWeb
+                        ? Image.network(
+                            url,
+                            height: 130,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          )
+                        : Image.file(
+                            File(url),
+                            height: 130,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
                   ),
                 ),
               ),
               Positioned(
-                right: 7,
-                top: 7,
-                child: GestureDetector(
-                  onTap: () {
-                    //   // Handle download logic here
-                    photovaultController.downloadOneImage(
-                      photovaultController.files[index],
-                    );
-                  },
-                  child: CircleAvatar(
-                    radius: 15,
-                    backgroundColor: Colors.white.withOpacity(0.5),
-                    child: const Center(
-                      child: Icon(
-                        Icons.download,
-                        size: 18,
-                        color: Color.fromARGB(255, 64, 82, 64),
-                      ),
+                left: 9,
+                right: 9,
+                bottom: 40,
+                child: Column(
+                  children: [
+                    const Text(
+                      '533kb/2mb',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: 11,
+                          fontFamily: kFontFamily,
+                          fontWeight: FontWeight.w700,
+                          color: ColorConsts.kBackgroundColor),
                     ),
-                  ),
+                    const SizedBox(
+                      height: 5,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 50,
+                          decoration: const BoxDecoration(
+                              color: ColorConsts.kBackgroundColor,
+                              borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(
+                                      AlignmentConstants.borderRadius),
+                                  bottomLeft: Radius.circular(
+                                      AlignmentConstants.borderRadius))),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 4,
+                          ),
+                        ),
+                        Container(
+                          width: 50,
+                          decoration: BoxDecoration(
+                              color: ColorConsts.kBodyTextColor,
+                              borderRadius: const BorderRadius.only(
+                                  bottomRight: Radius.circular(
+                                      AlignmentConstants.borderRadius),
+                                  topRight: Radius.circular(
+                                      AlignmentConstants.borderRadius)),
+                              border: Border.all(
+                                  color: ColorConsts.kBodyTextColor)),
+                          padding: const EdgeInsets.symmetric(vertical: 3),
+                        )
+                      ],
+                    ),
+                  ],
                 ),
-              )
+              ),
             ],
+          );
+  }
+
+  Widget webImage(String image) {
+    return CachedNetworkImage(
+      imageUrl: image,
+      placeholder: (context, url) => Shimmer.fromColors(
+        baseColor: ColorConsts.kCardsColor,
+        highlightColor: ColorConsts.kBodyTextColor.withOpacity(0.3),
+        child: Container(
+          decoration: BoxDecoration(
+            color: ColorConsts.kCardsColor,
+            borderRadius: BorderRadius.circular(10),
           ),
-        );
-      },
+        ),
+      ),
+      imageBuilder: (context, imageProvider) => Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          image: DecorationImage(
+            image: imageProvider,
+            fit: BoxFit.cover,
+            opacity: 1,
+          ),
+        ),
+      ),
+      errorWidget: (context, url, error) => Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: Colors.grey[300],
+        ),
+        child: const Center(
+          child: Icon(
+            Icons.error,
+            color: Color.fromARGB(255, 18, 7, 7),
+          ),
+        ),
+      ),
     );
   }
 

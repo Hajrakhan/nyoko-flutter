@@ -11,6 +11,8 @@ import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class SearchPhotographer extends StatelessWidget {
+  SearchPhotographer({required this.isWeb});
+  bool isWeb;
   final TextEditingController _typeAheadController = TextEditingController();
 
   @override
@@ -125,8 +127,8 @@ class SearchPhotographer extends StatelessWidget {
               ),
             ),
             trailing: IconButton(
-              onPressed: () =>
-                  exploreController.onSugestionSelected(suggestion, context),
+              onPressed: () => exploreController.openPhotographerProfile(
+                  context, suggestion.id, isWeb),
               icon: const Icon(
                 Icons.arrow_forward_ios,
                 color: ColorConsts.kHeadingsAndLogosColor,
@@ -153,7 +155,8 @@ class SearchPhotographer extends StatelessWidget {
       },
       onSuggestionSelected: (suggestion) {
         _typeAheadController.clear();
-        exploreController.onSugestionSelected(suggestion, context);
+        exploreController.openPhotographerProfile(
+            context, suggestion.id, isWeb);
       },
     );
   }

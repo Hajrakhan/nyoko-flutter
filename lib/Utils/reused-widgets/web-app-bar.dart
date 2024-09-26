@@ -49,6 +49,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
               children: [
                 InkWell(
                     onTap: () {
+                      settingController.isSelected.value = 0;
+
                       if (ProfileController().isVerifiedPhotographer) {
                         GoRouter.of(context)
                             .push('/${AppRoutes.dashbaordScreen}');

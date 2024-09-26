@@ -26,7 +26,9 @@ class HomeScreenApp extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.only(bottom: 20),
-                child: SearchPhotographer(),
+                child: SearchPhotographer(
+                  isWeb: false,
+                ),
               ),
               Obx(() => Expanded(
                     child: PagedListView<int, SearchedUserModel>(
@@ -44,10 +46,7 @@ class HomeScreenApp extends StatelessWidget {
                         }, itemBuilder: (context, searched, index) {
                           return GestureDetector(
                               onTap: () => controller.openPhotographerProfile(
-                                  context,
-                                  searched.photographer!.id,
-                                  searched,
-                                  false),
+                                  context, searched.photographer!.id, false),
                               child: PhotographerCardApp(
                                 onBookmark: () async {
                                   bool? isBookmarked =

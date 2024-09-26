@@ -404,7 +404,7 @@ class EditProfileWeb extends StatelessWidget {
                                     child: ElevatedButton(
                                       onPressed: () {
                                         _scrollToTop();
-                                        profileController.editProfile(context);
+                                        profileController.editProfile(context,goBackToFirstTab: true);
                                       },
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor:

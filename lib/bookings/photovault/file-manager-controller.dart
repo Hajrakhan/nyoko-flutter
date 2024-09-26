@@ -71,6 +71,7 @@ class FileManagerController extends GetxController {
         );
 
         updatedFiles.add(newFile);
+        print("is added to job");
       } else {
         // Rename the file
         File newFile = File(file.path).renameSync(newName);
