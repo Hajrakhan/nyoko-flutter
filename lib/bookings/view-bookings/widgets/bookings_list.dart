@@ -50,6 +50,43 @@ class BookingCradsList extends StatelessWidget {
           break;
       }
 
+      String getname(BookingModel booking) {
+        try {
+          String name = '';
+          if (controller.isOwner(booking.user!.id!)) {
+            name =
+                "${booking.photographer!.firstName} ${booking.photographer!.lastName}";
+          } else {
+            name = "${booking.user!.firstName} ${booking.user!.lastName}";
+          }
+          return name;
+        } catch (e) {
+          return "No name";
+        }
+      }
+
+      String getProfilePhoto(BookingModel booking) {
+        try {
+          if (controller.isOwner(booking.user!.id!)) {
+            return booking.photographer!.profilePhoto ??
+                "https://via.placeholder.com/150";
+          } else {
+            return booking.user!.profilePhoto ??
+                "https://via.placeholder.com/150";
+          }
+        } catch (e) {
+          return "https://via.placeholder.com/150";
+        }
+      }
+
+      String getLocation(BookingModel booking) {
+        try {
+          return booking.bookingLocation ?? "No location";
+        } catch (e) {
+          return "No location";
+        }
+      }
+
       return SmartRefresher(
         controller: refreshController,
         onRefresh: () async {
@@ -67,17 +104,10 @@ class BookingCradsList extends StatelessWidget {
             return RequestCard(
               booking: bookings[index - 1],
               key: ValueKey(bookings[index - 1].id),
-              name: bookings[index - 1].user != null
-                  ? '${bookings[index - 1].user!.firstName}  ${bookings[index - 1].user!.lastName}'
-                  : "",
-              location: bookings[index - 1].bookingLocation == ''
-                  ? 'No location'
-                  : '${bookings[index - 1].bookingLocation}',
+              name: getname(bookings[index - 1]),
+              location: getLocation(bookings[index - 1]),
               totalPrices: '${bookings[index - 1].priceindigit}',
-              avatar: bookings[index - 1].user == null
-                  ? "https://via.placeholder.com/150"
-                  : bookings[index - 1].user!.profilePhoto ??
-                      'https://via.placeholder.com/150',
+              avatar: getProfilePhoto(bookings[index - 1]),
               time: CommonFunctions.formatTime(
                   bookings[index - 1].startDate!.hour,
                   bookings[index - 1].startDate!.minute),

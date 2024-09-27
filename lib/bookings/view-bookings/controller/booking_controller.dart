@@ -97,4 +97,7 @@ class PhotoshootController extends GetxController {
   get pendingBookings12 => bookings.length;
 
   bool get isPhotographer => ProfileController().isVerifiedPhotographer;
+  bool isOwner(int id) {
+    return ProfileController().isMe(id);
+  }
 }
