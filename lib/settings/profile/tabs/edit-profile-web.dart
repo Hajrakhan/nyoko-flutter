@@ -57,8 +57,10 @@ class EditProfileWeb extends StatelessWidget {
                             height: 10,
                           ),
                           TextButton(
-                            onPressed: () => profileController
-                                .uploadProfileImage(context, true),
+                            onPressed: () =>
+                                profileController.uploadProfileImage(
+                              context,
+                            ),
                             child: const Text(
                               'Edit Photo',
                               style: TextStyle(
@@ -404,7 +406,8 @@ class EditProfileWeb extends StatelessWidget {
                                     child: ElevatedButton(
                                       onPressed: () {
                                         _scrollToTop();
-                                        profileController.editProfile(context,goBackToFirstTab: true);
+                                        profileController.editProfile(context,
+                                            goBackToFirstTab: true);
                                       },
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor:

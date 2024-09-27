@@ -1,4 +1,5 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -296,9 +297,11 @@ class ProfileController extends GetxController {
     return false;
   }
 
-  uploadProfileImage(context, isWeb) async {
+  uploadProfileImage(
+    context,
+  ) async {
     bool? temp;
-    temp = !isWeb ? await checkForPermissions(context) : temp = true;
+    temp = !kIsWeb ? await checkForPermissions(context) : temp = true;
     if (temp == true) {
       ImagePicker()
           .pickImage(source: ImageSource.gallery, requestFullMetadata: false)
@@ -307,7 +310,7 @@ class ProfileController extends GetxController {
           EasyLoading.show(status: 'Uploading');
 
           int status;
-          if (isWeb) {
+          if (kIsWeb) {
             Uint8List imageBytes = await value.readAsBytes();
 
             status = await Profile.updateProfileImageWeb(imageBytes);

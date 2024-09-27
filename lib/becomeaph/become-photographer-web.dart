@@ -228,19 +228,18 @@ class _BecomePhotographerScreenState
   addPortfolio() => alertBox(
       context: context,
       width: becomePhotographerController.isPortfolioComplete
-          ? MediaQuery.of(context).size.width * 0.8
+          ? MediaQuery.of(context).size.width * 0.6
           : MediaQuery.of(context).size.width * 0.4,
       widget: PortfolioUpload().view(context, () {
         if (becomePhotographerController
             .profileController.portfolioController.portfolio.isNotEmpty) {
+          Navigator.of(context).pop();
           if (becomePhotographerController
               .packagesController.packages.isNotEmpty) {
-            Navigator.of(context).pop();
-
             becomePhotographerController.packagesController
                 .initializeEditPackage(0);
-            addPackage();
           }
+          addPackage();
         } else {
           becomePhotographerController
                   .profileController.portfolioController.error.value =

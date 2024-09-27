@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
@@ -45,53 +46,59 @@ class AddIdCard {
                 )
               : const SizedBox.shrink(),
           const SizedBox(height: 10),
-          Stack(
-            children: [
-              controller.nationalId.value != ""
-                  ? GestureDetector(
-                      onTap: () => uploadIdCard(),
-                      child: Container(
-                        height: 250,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          image: DecorationImage(
-                            image: FileImage(File(controller.nationalId.value)),
-                            fit: BoxFit.fitWidth,
-                          ),
-                        ),
-                      ),
-                    )
-                  : controller.profileController.profile.value.idCard != "" &&
-                          controller.profileController.profile.value.idCard !=
-                              null
+          Obx(() => Stack(
+                children: [
+                  controller.nationalId.value != ""
                       ? GestureDetector(
                           onTap: () => uploadIdCard(),
-                          child: Container(
+                          child: kIsWeb
+                              ? Image.network(controller.nationalId.value)
+                              : Container(
+                                  height: 250,
+                                  width: double.infinity,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    image: DecorationImage(
+                                      image: FileImage(
+                                          File(controller.nationalId.value)),
+                                      fit: BoxFit.fitWidth,
+                                    ),
+                                  ),
+                                ),
+                        )
+                      : controller.profileController.profile.value.idCard !=
+                                  "" &&
+                              controller
+                                      .profileController.profile.value.idCard !=
+                                  null
+                          ? GestureDetector(
+                              onTap: () => uploadIdCard(),
+                              child: Container(
+                                  height: 250,
+                                  width: double.infinity,
+                                  child: CachedNetworkImage(
+                                      fit: BoxFit.fitWidth,
+                                      imageUrl: controller.profileController
+                                          .profile.value.idCard!)),
+                            )
+                          : Container(
                               height: 250,
                               width: double.infinity,
-                              child: CachedNetworkImage(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                image: DecorationImage(
+                                  image: controller.nationalId.value == ''
+                                      ? const AssetImage(
+                                          'assets/idacrd-placeholder.png')
+                                      : FileImage(
+                                              File(controller.nationalId.value))
+                                          as ImageProvider,
                                   fit: BoxFit.fitWidth,
-                                  imageUrl: controller.profileController.profile
-                                      .value.idCard!)),
-                        )
-                      : Container(
-                          height: 250,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            image: DecorationImage(
-                              image: controller.nationalId.value == ''
-                                  ? const AssetImage(
-                                      'assets/idacrd-placeholder.png')
-                                  : FileImage(File(controller.nationalId.value))
-                                      as ImageProvider,
-                              fit: BoxFit.fitWidth,
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-            ],
-          ),
+                ],
+              )),
           const SizedBox(height: 20),
           buttonCustom(
               context: context,
