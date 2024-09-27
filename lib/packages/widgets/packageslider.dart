@@ -39,6 +39,14 @@ class _PackagesSliderState extends State<PackagesSlider> {
                   .asMap()
                   .map((i, element) => MapEntry(i, Builder(
                         builder: (BuildContext context) {
+                          String address = '';
+                          if (element.bookingLocations == null ||
+                              element.bookingLocations!.isEmpty) {
+                            address = 'No location added';
+                          } else {
+                            address =
+                                element.bookingLocations![0].address ?? '';
+                          }
                           return packageCardProfile(
                             image: element.coverImage ?? '',
                             title: element.name!.length > 20
@@ -46,8 +54,7 @@ class _PackagesSliderState extends State<PackagesSlider> {
                                 : element.name ?? '',
                             price: element.price ?? '',
                             category: element.catagoryId!.name ?? '',
-                            location:
-                                element.bookingLocations![0].address ?? '',
+                            location: address,
                             about: element.description ?? '',
                             onPressed: () => {
                               //show bottom sheet for package details
