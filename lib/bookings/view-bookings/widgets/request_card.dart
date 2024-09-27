@@ -13,7 +13,6 @@ import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
-
 // ignore: must_be_immutable
 class RequestCard extends StatelessWidget {
   final String name;
@@ -210,7 +209,6 @@ class RequestCard extends StatelessWidget {
                 width: 4,
               ),
               SizedBox(
-                height: 40,
                 width: MediaQuery.of(context).size.width * 0.5,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
