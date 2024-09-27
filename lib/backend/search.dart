@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:http/src/response.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/backend/user.dart';
@@ -15,65 +16,52 @@ class SearchData {
     int? pageSize,
   }) async {
     try {
-      final Response response;
-      if (pageKey != null) {
-        response = await ApiWrapper.get(
-            '/search/user?format=json&searchterm=$search&offset=$pageKey&limit=$pageSize',
-            isauthenticated: true);
-      } else {
-        response = await ApiWrapper.get(
-            '/search/user?format=json&searchterm=$search/',
-            isauthenticated: true);
-      }
+      final String url =
+          '/search/user?format=json&searchterm=$search${pageKey != null ? '&offset=$pageKey&limit=$pageSize' : '/'}';
+
+      final response = await ApiWrapper.get(url, isauthenticated: true);
+
       if (response.statusCode == 200) {
-        final data = json.decode(utf8.decode(response.bodyBytes));
-        List<BookmarkedUserModel> bookmarkedUsers =
+        final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
+        final List<int> savedUserIds = [];
+        List<BookmarkedUserModel> bookmarkedusers =
             await UserData().getBookmarkUser();
-        List<int> savedUsers =
-            bookmarkedUsers.map((user) => user.bookmarkedUser!.id!).toList();
-        List<SearchedUserModel> searched = [];
-        for (var userData in data) {
-          try {
-            SearchedUserModel searchedUser =
-                SearchedUserModel.fromMap(userData);
-            searchedUser.isBookmarked =
-                savedUsers.contains(searchedUser.photographer!.id);
-            searched.add(searchedUser);
-          } catch (e) {
-            print('Error parsing searched user data: $e');
-            // Handle the error or skip the problematic data
-          }
+        for (BookmarkedUserModel user in bookmarkedusers) {
+          savedUserIds.add(user.bookmarkedUser!.id!);
         }
-        return searched;
-      } else {
-        return [];
+
+        return data.map((userData) {
+          final searchedUser = SearchedUserModel.fromMap(userData);
+          searchedUser.isBookmarked =
+              savedUserIds.contains(searchedUser.photographer?.id);
+          return searchedUser;
+        }).toList();
       }
+
+      return [];
     } catch (e) {
-      throw Exception(e);
+      debugPrint('Error searching users: $e');
+      return [];
     }
   }
-
-  ///search/photographer/searched/alif
-  /// search/photographer/searched/{searchterm}
 
   Future<List<UserModel>> searchPhotographerUsername(String search) async {
     try {
       final response = await ApiWrapper.get(
           '/search/photographer/searched/$search?name=$search',
           isauthenticated: true);
+
       if (response.statusCode == 200) {
-        final data = json.decode(utf8.decode(response.bodyBytes));
-        List<UserModel> searched = [];
-        for (var i = 0; i < data.length; i++) {
-          searched.add(UserModel.fromMap(data[i]));
-        }
-        return searched;
-      } else {
-        print(response.statusCode);
-        return [];
+        final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
+        return data.map((user) => UserModel.fromMap(user)).toList();
       }
+
+      debugPrint(
+          'Photographer search failed with status: ${response.statusCode}');
+      return [];
     } catch (e) {
-      throw Exception(e);
+      debugPrint('Error searching photographers: $e');
+      return [];
     }
   }
 
