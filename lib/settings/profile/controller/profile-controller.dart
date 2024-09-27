@@ -157,8 +157,7 @@ class ProfileController extends GetxController {
             lastName: lastName.text,
             gender: gender.value,
             homeLocation: homeAdress.text,
-            // dateBirth: selectedDate ??
-            //     DateTime.now().subtract(const Duration(days: 18 * 365)),
+            dateBirth: selectedDate,
             phone: phoneController.text,
             languages: languageController.text,
             about: bioController.text,
