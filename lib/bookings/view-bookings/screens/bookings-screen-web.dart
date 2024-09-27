@@ -73,7 +73,7 @@ class PhotoshootScreenWeb extends StatelessWidget {
                             AlignmentConstants.getHorizontalPaddingWeb(context),
                       ),
                       controller.isLoading.value == true
-                          ? loading(width2)
+                          ? loading(context)
                           : SingleChildScrollView(
                               child: controller.selectedIndex.value == 0
                                   ? controller.pendingBookings.isEmpty
@@ -86,7 +86,7 @@ class PhotoshootScreenWeb extends StatelessWidget {
                                               CrossAxisAlignment.start,
                                           children: [
                                             itemGrid(
-                                                width2,
+                                                context,
                                                 AppString.photoshootHeading1,
                                                 controller.pendingBookings),
                                           ],
@@ -98,7 +98,7 @@ class PhotoshootScreenWeb extends StatelessWidget {
                                               isWeb: true,
                                             )
                                           : itemGrid(
-                                              width2,
+                                              context,
                                               AppString.photoshootHeading2,
                                               controller.pastBookings)
                                       : controller.cancelledBookings.isEmpty
@@ -107,7 +107,7 @@ class PhotoshootScreenWeb extends StatelessWidget {
                                               isWeb: true,
                                             )
                                           : itemGrid(
-                                              width2,
+                                              context,
                                               AppString.photoshootHeading3,
                                               controller.cancelledBookings))
                     ],
@@ -121,41 +121,39 @@ class PhotoshootScreenWeb extends StatelessWidget {
         }));
   }
 
-  Widget loading(double width) {
+  Widget loading(BuildContext context) {
     const int itemsPerRow = 2;
-    const double ratio = 1 / 0.65;
-    const double horizontalPadding = 0;
-    final double calcHeight = ((width / itemsPerRow) - (horizontalPadding)) *
-        (4 / itemsPerRow).ceil() *
-        (1 / ratio);
+
+    var size = MediaQuery.of(context).size;
+    final double itemHeight = (size.height - kToolbarHeight - 80) / 2;
+    final double itemWidth = (size.width * 0.64) / 2;
     return SizedBox(
-      width: width,
-      height: calcHeight,
-      child: GridView.builder(
-        itemCount: 4,
-        physics: NeverScrollableScrollPhysics(),
+      width: size.width,
+      child: GridView.count(
+        crossAxisCount: 2,
+        mainAxisSpacing: 15,
+        crossAxisSpacing: 15,
+        childAspectRatio: (itemWidth / itemHeight),
+        controller: new ScrollController(keepScrollOffset: false),
         shrinkWrap: true,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            mainAxisSpacing: 15,
-            crossAxisSpacing: 15,
-            crossAxisCount: itemsPerRow,
-            childAspectRatio: ratio),
-        itemBuilder: (context, index) {
-          return ShimmerBookingCard();
-        },
+        scrollDirection: Axis.vertical,
+        physics: const NeverScrollableScrollPhysics(),
+        children: const [
+          ShimmerBookingCard(),
+          ShimmerBookingCard(),
+          ShimmerBookingCard(),
+          ShimmerBookingCard()
+        ],
       ),
     );
   }
 
-  Widget itemGrid(double width, String? title, List<BookingModel> bookings) {
+  Widget itemGrid(context, String? title, List<BookingModel> bookings) {
     int count = bookings.length;
-    const int itemsPerRow = 2;
-    const double ratio = 1 / 0.65;
-    const double horizontalPadding = 0;
-    final double calcHeight = ((width / itemsPerRow) - (horizontalPadding)) *
-        (count / itemsPerRow).ceil() *
-        (1 / ratio);
 
+    var size = MediaQuery.of(context).size;
+    final double itemHeight = (size.height - kToolbarHeight - 80) / 2;
+    final double itemWidth = (size.width * 0.64) / 2;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -175,41 +173,48 @@ class PhotoshootScreenWeb extends StatelessWidget {
           ),
         ),
         SizedBox(
-          width: width,
-          height: calcHeight,
-          child: GridView.builder(
-            itemCount: count,
-            physics: NeverScrollableScrollPhysics(),
+          width: size.width * 0.64,
+          // height: calcHeight,
+          child: GridView.count(
+            crossAxisCount: 2,
+            mainAxisSpacing: 15,
+            crossAxisSpacing: 15,
+            childAspectRatio: (itemWidth / itemHeight),
+            controller: new ScrollController(keepScrollOffset: false),
             shrinkWrap: true,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                mainAxisSpacing: 15,
-                crossAxisSpacing: 15,
-                crossAxisCount: itemsPerRow,
-                childAspectRatio: ratio),
-            itemBuilder: (context, index) {
-              return RequestCardWeb(
-                booking: bookings[index],
-                key: ValueKey(bookings[index].id),
-                name: controller.isPhotographer
-                    ? '${bookings[index].user?.firstName}  ${bookings[index].user?.lastName}'
-                    : '${bookings[index].photographer?.firstName}  ${bookings[index].photographer?.lastName}',
-                location: '${bookings[index].bookingLocation}',
-                avatar: controller.isPhotographer
-                    ? '${bookings[index].user?.profilePhoto}'
-                    : '${bookings[index].photographer?.profilePhoto}',
-                time: CommonFunctions.formatTime(
-                    bookings[index].startDate!.hour,
-                    bookings[index].startDate!.minute),
-                date:
-                    DateFormat('dd-MM-yyyy').format(bookings[index].startDate!),
-                message: bookings[index].about!,
-                isPhotographer: controller.isPhotographer,
-                price: '${bookings[index].price}',
-                totalPrices: '${bookings[index].priceindigit}',
-                status: bookings[index].bookingStatus?.name,
-                bookingItem: bookings[index].bookingItemId,
-              );
-            },
+            scrollDirection: Axis.vertical,
+            children: bookings
+                .asMap()
+                .map((index, element) {
+                  return MapEntry(index, Builder(
+                    builder: (context) {
+                      return RequestCardWeb(
+                        booking: bookings[index],
+                        key: ValueKey(bookings[index].id),
+                        name: controller.isPhotographer
+                            ? '${bookings[index].user?.firstName}  ${bookings[index].user?.lastName}'
+                            : '${bookings[index].photographer?.firstName}  ${bookings[index].photographer?.lastName}',
+                        location: '${bookings[index].bookingLocation}',
+                        avatar: controller.isPhotographer
+                            ? '${bookings[index].user?.profilePhoto}'
+                            : '${bookings[index].photographer?.profilePhoto}',
+                        time: CommonFunctions.formatTime(
+                            bookings[index].startDate!.hour,
+                            bookings[index].startDate!.minute),
+                        date: DateFormat('dd-MM-yyyy')
+                            .format(bookings[index].startDate!),
+                        message: bookings[index].about!,
+                        isPhotographer: controller.isPhotographer,
+                        price: '${bookings[index].price}',
+                        totalPrices: '${bookings[index].priceindigit}',
+                        status: bookings[index].bookingStatus?.name,
+                        bookingItem: bookings[index].bookingItemId,
+                      );
+                    },
+                  ));
+                })
+                .values
+                .toList(),
           ),
         ),
       ],

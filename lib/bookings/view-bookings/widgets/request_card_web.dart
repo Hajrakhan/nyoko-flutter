@@ -2,20 +2,16 @@ import 'package:badges/badges.dart' as badges;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
-import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 import 'package:shimmer/shimmer.dart';
 
@@ -49,109 +45,89 @@ class RequestCardWeb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return badges.Badge(
-      badgeStyle: const badges.BadgeStyle(
-        padding: EdgeInsets.all(5),
-        shape: badges.BadgeShape.square,
-        badgeColor: Colors.transparent,
-        borderRadius:
-            BorderRadius.all(Radius.circular(AlignmentConstants.borderRadius)),
-      ),
-      position: badges.BadgePosition.topEnd(top: 28, end: 15),
-      badgeContent: statusWidget(),
-      child: Container(
-        width: double.infinity,
-        margin: const EdgeInsets.symmetric(
-            vertical: AlignmentConstants.spaceBetweenCards),
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          color: ColorConsts.kCardsColor,
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+    return Container(
+      child: badges.Badge(
+        badgeStyle: const badges.BadgeStyle(
+          padding: EdgeInsets.all(5),
+          shape: badges.BadgeShape.square,
+          badgeColor: Colors.transparent,
+          borderRadius: BorderRadius.all(
+              Radius.circular(AlignmentConstants.borderRadius)),
         ),
+        position: badges.BadgePosition.topEnd(top: 28, end: 15),
+        badgeContent: statusWidget(),
         child: Container(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  image(),
-                  const SizedBox(
-                    width: 10,
-                  ),
-                  nameAndLocation(name, context)
-                ],
-              ),
-              Padding(
-                  padding: const EdgeInsets.only(top: 25, bottom: 15),
-                  child: bookingMessage()),
-              dateAndTime(),
-              //Devider
-              Container(
-                margin:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-                height: 1,
-                color: ColorConsts.kCardsColor,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  // WebbuttonCustom(
-                  //     title: "View Details",
-                  //     onPressed: () {
-                  //       Get.delete<BookingDetailController>();
-                  //       Get.delete<PhotovaultController>();
-                  //       BookingDetailController bookingDetailController =
-                  //           Get.put(BookingDetailController());
-                  //       bookingDetailController.setSelectedBooking(booking!);
-                  //       PersistentNavBarNavigator.pushNewScreen(context,
-                  //           screen: ViewBookingDetailScreen(
-                  //               bookingId: (key as ValueKey).value,
-                  //               onPressed: null));
-                  //       // await GoRouter.of(context).push(
-                  //       //     '/photoshoot-details/${(key as ValueKey).value}',
-                  //       //     extra: {"app": true});
-                  //     },
-                  // context: context),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      backgroundColor: ColorConsts.kSecondaryButtonColor,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                              AlignmentConstants.borderRadius)),
+          width: double.infinity,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: ColorConsts.kCardsColor,
+            borderRadius:
+                BorderRadius.circular(AlignmentConstants.borderRadius),
+          ),
+          child: Container(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    image(),
+                    const SizedBox(
+                      width: 10,
                     ),
-                    onPressed: () async {
-                      Get.delete<BookingDetailController>();
-                      Get.delete<PhotovaultController>();
-                      BookingDetailController bookingDetailController =
-                          Get.put(BookingDetailController());
-                      bookingDetailController.setSelectedBooking(booking!);
-                      BookingDetailWeb.show(context: context);
-                      print(bookingDetailController.bookingStatus);
-                      // PersistentNavBarNavigator.pushNewScreen(context,
-                      //     screen: ViewBookingDetailScreen(
-                      //         bookingId: (key as ValueKey).value,
-                      //         onPressed: null));
-                    },
-                    child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 45, vertical: 12),
-                        child: Text('View Details',
-                            style: AppStyles.smallBodySemiBold(
-                              ColorConsts.kBackgroundColor,
-                            ))),
-                  ),
-                  Text(
-                    CommonFunctions.formatPrice(price),
-                    style: AppStyles.smallBodySemiBold(
-                      ColorConsts.kBodyTextColor,
+                    nameAndLocation(name, context)
+                  ],
+                ),
+                Padding(
+                    padding: const EdgeInsets.only(top: 25, bottom: 15),
+                    child: bookingMessage()),
+                dateAndTime(),
+                //Devider
+                Container(
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                  height: 1,
+                  color: ColorConsts.kCardsColor,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        backgroundColor: ColorConsts.kSecondaryButtonColor,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                                AlignmentConstants.borderRadius)),
+                      ),
+                      onPressed: () async {
+                        Get.delete<BookingDetailController>();
+                        Get.delete<PhotovaultController>();
+                        BookingDetailController bookingDetailController =
+                            Get.put(BookingDetailController());
+                        bookingDetailController.setSelectedBooking(booking!);
+                        BookingDetailWeb.show(context: context);
+                        print(bookingDetailController.bookingStatus);
+                      },
+                      child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 45, vertical: 12),
+                          child: Text('View Details',
+                              style: AppStyles.smallBodySemiBold(
+                                ColorConsts.kBackgroundColor,
+                              ))),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                    Text(
+                      CommonFunctions.formatPrice(price),
+                      style: AppStyles.smallBodySemiBold(
+                        ColorConsts.kBodyTextColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
