@@ -29,52 +29,53 @@ class ActionButtons {
     PhotovaultController photovaultController = Get.find();
     BookingDetailController bookingDetailController = Get.find();
 
-    return Expanded(
-      child: photovaultController.isLoading.value == true
-          ? ActionButtons().uploadButtonShimmer(context)
-          : GestureDetector(
-              onTap: () {
-                PersistentNavBarNavigator.pushNewScreen(context,
-                    screen: UploadManagerScreen(
-                      bookingStatus: bookingDetailController.bookingStatus,
-                      bookingId: int.parse(photovaultController
-                          .folderName!.folder!
-                          .split('/')[1]),
-                      folderName: photovaultController.folderName!.folder ?? '',
-                    ));
-              },
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                // margin: const EdgeInsets.only(right: 10),
-                decoration: BoxDecoration(
-                    borderRadius:
-                        BorderRadius.circular(AlignmentConstants.borderRadius),
-                    border: Border.all(
-                        color: ColorConsts.kHighlightColor, width: 0.9)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SvgPicture.asset(
-                      'assets/icons/upload.svg',
-                      height: 20,
-                      fit: BoxFit.fitWidth,
-                      allowDrawingOutsideViewBox: true,
-                      colorFilter: const ColorFilter.mode(
-                          ColorConsts.kHighlightColor, BlendMode.srcATop),
+    return Obx(() => Expanded(
+          child: photovaultController.isLoading.value == true
+              ? ActionButtons().uploadButtonShimmer(context)
+              : GestureDetector(
+                  onTap: () {
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: UploadManagerScreen(
+                          bookingStatus: bookingDetailController.bookingStatus,
+                          bookingId: int.parse(photovaultController
+                              .folderName!.folder!
+                              .split('/')[1]),
+                          folderName:
+                              photovaultController.folderName!.folder ?? '',
+                        ));
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    // margin: const EdgeInsets.only(right: 10),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius),
+                        border: Border.all(
+                            color: ColorConsts.kHighlightColor, width: 0.9)),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          'assets/icons/upload.svg',
+                          height: 20,
+                          fit: BoxFit.fitWidth,
+                          allowDrawingOutsideViewBox: true,
+                          colorFilter: const ColorFilter.mode(
+                              ColorConsts.kHighlightColor, BlendMode.srcATop),
+                        ),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        Text(
+                            bookingDetailController.bookingStatus != 'Confirmed'
+                                ? 'Edit Photos'
+                                : 'Upload Photos',
+                            style: AppStyles.body()),
+                      ],
                     ),
-                    const SizedBox(
-                      width: 10,
-                    ),
-                    Text(
-                        bookingDetailController.bookingStatus != 'Confirmed'
-                            ? 'Edit Photos'
-                            : 'Upload Photos',
-                        style: AppStyles.body()),
-                  ],
+                  ),
                 ),
-              ),
-            ),
-    );
+        ));
   }
 
   attachLink(bookingStatus, bookingId, context, isWeb) {

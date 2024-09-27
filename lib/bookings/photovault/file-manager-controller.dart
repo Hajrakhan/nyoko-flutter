@@ -53,7 +53,10 @@ class FileManagerController extends GetxController {
   }
 
   //add a list of files to a job
-  Future<void> addFilesToJob(int bookingId, List<XFile> files, isWeb) async {
+  Future<void> addFilesToJob(
+    int bookingId,
+    List<XFile> files,
+  ) async {
     final updatedFiles = <XFile>[];
 
     for (XFile file in files) {
@@ -62,7 +65,7 @@ class FileManagerController extends GetxController {
       String dir = dirname(file.path);
       String newName = join(dir, name);
 
-      if (isWeb) {
+      if (kIsWeb) {
         Uint8List fileBytes = await file.readAsBytes();
         XFile newFile = XFile.fromData(
           fileBytes,

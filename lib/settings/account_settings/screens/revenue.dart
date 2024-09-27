@@ -70,194 +70,159 @@ Widget revenueScreenWidget(context, bool isWeb) {
           ),
         profileController.isLoading.value == true
             ? Shimmer.fromColors(
+                direction: ShimmerDirection.ltr,
                 baseColor: Colors.black38,
-                highlightColor: Colors.grey[700]!,
+                highlightColor: Colors.white38,
                 child: Container(
-                  width: MediaQuery.of(context).size.width,
-                  margin: const EdgeInsets.only(top: 20),
-                  // padding: const EdgeInsets.all(15),
+                  height: 140,
+                  // width: 200,
                   decoration: BoxDecoration(
-                    color: Colors.black,
-                    borderRadius: BorderRadius.circular(15),
-                    //kCardsColor border
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: 200,
-                        height: 41,
-                        color: Colors.white,
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Container(
-                        width: 200,
-                        height: 30,
-                        color: Colors.white,
-                      ),
-                      const SizedBox(
-                        height: 30,
-                      ),
-                      //full width rounded corner white button
-                    ],
+                    color: ColorConsts.kCardsColor,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(6),
+                    ),
+                    border: Border.all(
+                      color: ColorConsts.kCardsColor,
+                      width: 0,
+                    ),
                   ),
                 ),
               )
             : withdrawCard(profileController.transactions.value.currency,
                 context, profileController.transactions.value.total!, isWeb),
         const SizedBox(height: 22),
-        Container(
-          padding:
-              const EdgeInsets.only(left: 10, right: 10, bottom: 20, top: 12),
-          decoration: BoxDecoration(
-            color: ColorConsts.kCardsColor,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: profileController.isLoading.value == true
-              ? ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: 8,
-                  itemBuilder: (context, index) {
-                    return Container(
+        profileController.isLoading.value == true
+            ? Shimmer.fromColors(
+                direction: ShimmerDirection.ltr,
+                baseColor: Colors.black38,
+                highlightColor: Colors.white38,
+                child: Container(
+                  height: 340,
+                  // width: 200,
+                  decoration: BoxDecoration(
+                    color: ColorConsts.kCardsColor,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(6),
+                    ),
+                    border: Border.all(
+                      color: ColorConsts.kCardsColor,
+                      width: 0,
+                    ),
+                  ),
+                ),
+              )
+            : Container(
+                padding: const EdgeInsets.only(
+                    left: 10, right: 10, bottom: 20, top: 12),
+                decoration: BoxDecoration(
+                  color: ColorConsts.kCardsColor,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: profileController.transactions.value.data!.isEmpty
+                    ? Container(
+                        height: 300,
+                        width: MediaQuery.of(context).size.width,
                         padding: const EdgeInsets.symmetric(vertical: 10),
-                        decoration: const BoxDecoration(
-                          border: Border(
-                            bottom: BorderSide(
-                              color: ColorConsts.kCardsColor,
-                              width: 1,
-                            ),
-                          ),
-                        ),
-                        child: Shimmer.fromColors(
-                            baseColor: Colors.black38,
-                            highlightColor: Colors.grey[700]!,
-                            child: Container(
-                              width: MediaQuery.of(context).size.width,
-                              decoration: BoxDecoration(
-                                color: Colors.black,
-                                borderRadius: BorderRadius.circular(15),
-                                //kCardsColor border
+                        child: const Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            //No Transactions
+                            Text(
+                              'No Transactions',
+                              style: TextStyle(
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
+                                fontFamily: kFontFamily,
                               ),
+                            ),
+
+                            SizedBox(
+                              height: 10,
+                            ),
+
+                            //No Transactions
+                          ],
+                        ),
+                      )
+                    : ListView.builder(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount:
+                            profileController.transactions.value.data!.length +
+                                1,
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            return Padding(
+                              padding:
+                                  const EdgeInsets.only(bottom: 12, left: 9),
                               child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
-                                  Container(
-                                    width: 80,
-                                    height: 30,
-                                    color: Colors.black38,
-                                  ),
+                                  Expanded(flex: 3, child: heading('Date')),
+                                  Expanded(flex: 3, child: heading('Time')),
+                                  Expanded(flex: 3, child: heading('Mode')),
+                                  Expanded(flex: 2, child: heading('Amount')),
                                 ],
                               ),
-                            )));
-                  })
-              : profileController.transactions.value.data!.isEmpty
-                  ? Container(
-                      height: 300,
-                      width: MediaQuery.of(context).size.width,
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      child: const Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          //No Transactions
-                          Text(
-                            'No Transactions',
-                            style: TextStyle(
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              fontFamily: kFontFamily,
+                            );
+                          }
+                          return Container(
+                            margin: const EdgeInsets.symmetric(vertical: 5),
+                            padding: const EdgeInsets.only(
+                                top: 8, left: 9, bottom: 8),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                  AlignmentConstants.borderRadius),
+                              border: Border.all(color: ColorConsts.otherGrey),
                             ),
-                          ),
-
-                          SizedBox(
-                            height: 10,
-                          ),
-
-                          //No Transactions
-                        ],
-                      ),
-                    )
-                  : ListView.builder(
-                      padding: EdgeInsets.zero,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount:
-                          profileController.transactions.value.data!.length + 1,
-                      itemBuilder: (context, index) {
-                        if (index == 0) {
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 12, left: 9),
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Expanded(flex: 3, child: heading('Date')),
-                                Expanded(flex: 3, child: heading('Time')),
-                                Expanded(flex: 3, child: heading('Mode')),
-                                Expanded(flex: 2, child: heading('Amount')),
+                                Expanded(
+                                  flex: 3,
+                                  child: bodyText(
+                                    dateConverterdMMMYY(profileController
+                                        .transactions
+                                        .value!
+                                        .data![index - 1]
+                                        .created!),
+                                  ),
+                                ),
+                                Expanded(
+                                  flex: 3,
+                                  child: bodyText(
+                                    dateTimeConverterWhole(
+                                      profileController.transactions.value
+                                          .data![index - 1].created!,
+                                      timeOnly: true,
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  flex: 3,
+                                  child: bodyText(
+                                    'Cash',
+                                  ),
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: bodyText(
+                                      profileController.transactions.value
+                                          .data![index - 1].amount
+                                          .toString(),
+                                      isPrice: true),
+                                ),
                               ],
                             ),
                           );
-                        }
-                        return Container(
-                          margin: const EdgeInsets.symmetric(vertical: 5),
-                          padding:
-                              const EdgeInsets.only(top: 8, left: 9, bottom: 8),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                                AlignmentConstants.borderRadius),
-                            border: Border.all(color: ColorConsts.otherGrey),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                flex: 3,
-                                child: bodyText(
-                                  dateConverterdMMMYY(profileController
-                                      .transactions
-                                      .value!
-                                      .data![index - 1]
-                                      .created!),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 3,
-                                child: bodyText(
-                                  dateTimeConverterWhole(
-                                    profileController.transactions.value
-                                        .data![index - 1].created!,
-                                    timeOnly: true,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 3,
-                                child: bodyText(
-                                  'Cash',
-                                ),
-                              ),
-                              Expanded(
-                                flex: 2,
-                                child: bodyText(
-                                    profileController.transactions.value
-                                        .data![index - 1].amount
-                                        .toString(),
-                                    isPrice: true),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
+                        },
+                      ),
 
-          //if we have no data
-        ),
+                //if we have no data
+              ),
       ],
     ),
   );

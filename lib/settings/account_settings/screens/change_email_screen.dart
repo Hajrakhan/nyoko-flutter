@@ -131,7 +131,8 @@ Widget changeEmailWidget(context, isWeb) {
             child: SettingButtons.submitBtnCommon(
                 isWeb: isWeb,
                 text: AppString.accountSettingSubmitButton,
-                onPressed: () => accountController.onChangeEmail(context)),
+                onPressed: () =>
+                    accountController.onChangeEmail(context, isWeb)),
           ),
         ],
       )

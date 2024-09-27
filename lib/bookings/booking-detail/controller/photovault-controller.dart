@@ -140,15 +140,19 @@ class PhotovaultController extends GetxController {
                   {
                     //add the files to the job
                     print("file uploaded "),
-                    filerManagerController.addFilesToJob(
-                        bookingId, value, isWeb),
+                    await filerManagerController.addFilesToJob(
+                      bookingId,
+                      value,
+                    ),
                     setVariables(bookingId),
                   }
                 else
                   {
                     filerManagerController.createJob(bookingId),
-                    filerManagerController.addFilesToJob(
-                        bookingId, value, isWeb),
+                    await filerManagerController.addFilesToJob(
+                      bookingId,
+                      value,
+                    ),
                     setVariables(bookingId),
                   },
                 print("moving to upload "),

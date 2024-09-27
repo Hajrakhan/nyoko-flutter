@@ -67,9 +67,10 @@ class AccountSettinWidgets {
     required Function() onTap,
   }) {
     AccountController accountController = Get.find();
-
     return InkWell(
       onTap: () {
+        accountController.restartController();
+
         accountController.isSelected.value = number!;
       },
       child: Row(

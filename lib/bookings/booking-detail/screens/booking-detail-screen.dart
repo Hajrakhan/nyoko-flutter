@@ -1,9 +1,6 @@
 // ignore: must_be_immutable
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -12,7 +9,6 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
@@ -153,71 +149,6 @@ class ViewBookingDetailScreen extends StatelessWidget {
                   Navigator.of(context).pop();
                 },
         ),
-      ),
-    );
-  }
-
-  Widget acceptCancelRevise(context) {
-    return Container(
-      padding: const EdgeInsets.only(top: 27),
-      width: MediaQuery.of(context).size.width,
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: BookingDetailWidgets.actionButton(
-                    title: 'Accept',
-                    icon: const Icon(Icons.check_circle_outline,
-                        color: ColorConsts.kAcceptButtonColor),
-                    color: const Color.fromRGBO(52, 199, 89, 1),
-                    onPressed: () async {
-                      EasyLoading.show(status: 'Confirming your booking...');
-                      int status = await bookingDetailController
-                          .updateBookingStatus(status: 'Confirmed');
-                      if (status == 200) {
-                        photovaultController.getDeliverables(bookingId);
-                      } else if (status == 406) {
-                        bookingDetailController.isError.value = true;
-                        bookingDetailController.error.value =
-                            'You have already confirmed a booking at this time and slot';
-                      } else {
-                        bookingDetailController.isError.value = true;
-                        bookingDetailController.error.value =
-                            'Failed to update status';
-                      }
-                    }),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: BookingDetailWidgets.actionButton(
-                    title: 'Cancel',
-                    icon: const Icon(Icons.cancel_outlined,
-                        color: ColorConsts.kCancelButtonColor),
-                    color: ColorConsts.kCancelButtonColor,
-                    onPressed: () async {
-                      EasyLoading.show(status: 'Cancelling your booking...');
-
-                      int status = await bookingDetailController
-                          .updateBookingStatus(status: 'Cancelled');
-
-                      if (status == 200) {
-                        EasyLoading.dismiss();
-                        //add the event to the calendar
-                      } else if (status == 406) {
-                        EasyLoading.dismiss();
-
-                        bookingDetailController.isError.value = true;
-                        bookingDetailController.error.value =
-                            'You have already confirmed a booking at this time and slot';
-                      } else {
-                        EasyLoading.showError('Failed to update status');
-                      }
-                    }),
-              )
-            ],
-          ),
-        ],
       ),
     );
   }

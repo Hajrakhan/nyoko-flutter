@@ -89,6 +89,7 @@ class SettingController extends GetxController {
                     {
                       args.onPressed = () {
                         Navigator.of(context).pop();
+                        isSelected.value = 0;
                         GoRouter.of(context)
                             .replace('/${AppRoutes.homeScreenWeb}');
                       },
@@ -148,7 +149,7 @@ class SettingController extends GetxController {
                         {
                           args.onPressed = () {
                             Navigator.of(context).pop();
-
+                            isSelected.value = 0;
                             GoRouter.of(context)
                                 .replace('/${AppRoutes.homeScreenWeb}');
                           },

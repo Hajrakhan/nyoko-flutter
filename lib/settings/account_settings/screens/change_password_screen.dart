@@ -138,7 +138,8 @@ Widget changePassword(context, isWeb) {
             child: SettingButtons.submitBtnCommon(
                 isWeb: isWeb,
                 text: 'Submit',
-                onPressed: () => accountController.onChangePassword(context)),
+                onPressed: () =>
+                    accountController.onChangePassword(context, isWeb)),
           )
         ],
       )

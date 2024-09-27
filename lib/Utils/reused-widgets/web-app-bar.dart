@@ -20,6 +20,7 @@ import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
+import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -119,6 +120,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                             text: 'Account',
                             iconPath: AppIcons.settingsIcon,
                             onPressed: () {
+                              Get.delete<AccountController>();
+
                               GoRouter.of(context)
                                   .push('/${AppRoutes.accountScreenWeb}');
                             }),

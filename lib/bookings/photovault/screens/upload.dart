@@ -128,23 +128,24 @@ class UploadManagerScreen extends StatelessWidget {
       );
 
   Widget imagesGridView(isWeb) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: filerManagerController.allFiles.length + 1,
-      padding: const EdgeInsets.only(top: 10),
-      gridDelegate: //auto increase the main axis count
-          const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 300,
-        childAspectRatio: 1 / 1,
-        crossAxisSpacing: 20,
-        mainAxisSpacing: 20,
-      ),
-      itemBuilder: (context, index) {
-        if (index == 0) {
-          return uploadPhotosButton(context, isWeb);
-        }
-        return Obx(() => GestureDetector(
+    print('length is ${filerManagerController.allFiles.length}');
+    return Obx(() => GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: filerManagerController.allFiles.length + 1,
+          padding: const EdgeInsets.only(top: 10),
+          gridDelegate: //auto increase the main axis count
+              const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 300,
+            childAspectRatio: 1 / 1,
+            crossAxisSpacing: 20,
+            mainAxisSpacing: 20,
+          ),
+          itemBuilder: (context, index) {
+            if (index == 0) {
+              return uploadPhotosButton(context, isWeb);
+            }
+            return GestureDetector(
               onTap: () {
                 bookingImagePreview(context, index - 1);
               },
@@ -157,57 +158,16 @@ class UploadManagerScreen extends StatelessWidget {
                       context: context,
                       isWeb: isWeb)
                   : webImage(
-                      // booking÷Status: bookingStatus,
-                      // deliverableId: photovaultController.folderName!.id!,
-                      // url:
                       filerManagerController.allFiles[index - 1]["url"]!,
-                      // thumbnail: '',
-                      // id: filerManagerController.allFiles[index - 1]["id"]
-                      //     .toString(),
                     ),
-            ));
-      },
-    );
-
-    return GridView.builder(
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: filerManagerController.allFiles.length + 1,
-      shrinkWrap: true,
-      gridDelegate: //auto increase the main axis count
-          const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 300,
-        childAspectRatio: 1 / 1,
-        crossAxisSpacing: 20,
-        mainAxisSpacing: 20,
-      ),
-      itemBuilder: (context, index) {
-        if (index == 0) {
-          return uploadPhotosButton(context, isWeb);
-        }
-        return GestureDetector(
-          onTap: () {
-            bookingImagePreview(context, index - 1);
+            );
           },
-          child: filerManagerController.allFiles[index - 1]["isFile"] == true
-              ? fileShowWidget(
-                  isWeb: isWeb,
-                  url: filerManagerController.allFiles[index - 1]['url'],
-                  isLoading: filerManagerController.allFiles[index - 1]
-                      ['isLoading'],
-                  context: context)
-              : webImage(
-                  filerManagerController.allFiles[index - 1]["url"]!,
-                ),
-        );
-      },
-    );
+        ));
   }
 
   Widget fileShowWidget(
       {String? url, context, required bool isLoading, required bool isWeb}) {
     String filename = url!.split('/').last;
-
-    print("heyuejrkwelew");
 
     if (filename.contains('?')) {
       filename = filename.split('?').first;
@@ -217,9 +177,6 @@ class UploadManagerScreen extends StatelessWidget {
     if (fileType.contains('?')) {
       fileType = fileType.split('?').first;
     }
-    bool isImage =
-        ['jpg', 'jpeg', 'png', 'gif'].contains(fileType.toLowerCase());
-
     return isLoading == false
         ? Container(
             decoration: BoxDecoration(
@@ -247,33 +204,30 @@ class UploadManagerScreen extends StatelessWidget {
         : Stack(
             children: [
               ImageFiltered(
-                imageFilter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
-                child: Container(
-                  decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(7),
-                      border: Border.all(
-                        width: 1.0, // Specify the width of the border
-                      )),
-                  child: ClipRRect(
-                    borderRadius:
-                        BorderRadius.circular(AlignmentConstants.borderRadius),
-                    child: isWeb
-                        ? Image.network(
-                            url,
-                            height: 130,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                          )
-                        : Image.file(
-                            File(url),
-                            height: 130,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                          ),
-                  ),
-                ),
-              ),
+                  imageFilter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
+                      child: isWeb
+                          ? Image.network(
+                              url,
+                              height: double.infinity,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            )
+                          : Image.file(
+                              File(url),
+                              height: 130,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            ),
+                    ),
+                  )),
               Positioned(
                 left: 9,
                 right: 9,

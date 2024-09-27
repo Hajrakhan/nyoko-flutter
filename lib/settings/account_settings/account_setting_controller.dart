@@ -60,9 +60,9 @@ class AccountController extends GetxController {
     showPassword2.value = !showPassword2.value;
   }
 
-  onChangeEmail(context) {
+  onChangeEmail(context, isWeb) {
     error.value = "";
-    FocusScope.of(context).unfocus();
+    if (!isWeb) FocusScope.of(context).unfocus();
 
     if (passwordController.text.isNotEmpty &&
         newEmailController.text.isNotEmpty &&
@@ -101,8 +101,8 @@ class AccountController extends GetxController {
     }
   }
 
-  onChangePassword(context) {
-    FocusScope.of(context).unfocus();
+  onChangePassword(context, isWeb) {
+    if (!isWeb) FocusScope.of(context).unfocus();
 
     error.value = "";
     if (newPasswordController.text.isNotEmpty &&
@@ -209,6 +209,15 @@ class AccountController extends GetxController {
     repatEmailController.text = "";
     confirmPasswordController.text = "";
     newPasswordController.text = "";
+  }
+
+  restartController() {
+    emptyAllFields();
+    error.value = "";
+    isError.value = false;
+    showPassword = false.obs;
+    showPassword1 = false.obs;
+    showPassword2 = false.obs;
   }
 
   @override

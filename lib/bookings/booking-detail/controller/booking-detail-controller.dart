@@ -130,6 +130,9 @@ class BookingDetailController extends GetxController {
     EasyLoading.dismiss();
 
     if (response == 200) {
+      if (status == 'Confirmed') {
+        photovaultController.getDeliverables(selectedBooking!.value.id);
+      }
       selectedBooking!.value.bookingStatus!.name = status;
 
       photoshootController.bookings

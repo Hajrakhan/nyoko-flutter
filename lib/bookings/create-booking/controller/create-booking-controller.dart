@@ -20,6 +20,7 @@ import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class CreateBookingController extends GetxController {
@@ -160,6 +161,8 @@ class CreateBookingController extends GetxController {
           Navigator.pop(context);
           photoshootController.getBookingsBe();
           args.onPressed = () {
+            SettingController settingController = Get.find();
+            settingController.isSelected.value = 1;
             GoRouter.of(context).push('/${AppRoutes.bookingsWeb}');
           };
           WebReusedWidgets().successMessageBox(context, args);

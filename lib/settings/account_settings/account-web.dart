@@ -80,7 +80,7 @@ class AccountScreenWeb extends StatelessWidget {
                         }
                         if (accountController.isSelected.value == 6) {
                           return Container(
-                              width: AlignmentConstants.formWidth,
+                              width: MediaQuery.of(context).size.width * 0.5,
                               child: DeleteAccountWidget(isWeb: true));
                         }
                         return SizedBox();
