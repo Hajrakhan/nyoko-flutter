@@ -30,83 +30,52 @@ class ActionButtons {
     BookingDetailController bookingDetailController = Get.find();
 
     return Obx(() => Expanded(
-          child: photovaultController.isLoading.value == true
-              ? ActionButtons().uploadButtonShimmer(context)
-              : GestureDetector(
-                  onTap: () {
+        child: photovaultController.isLoading.value == true
+            ? ActionButtons().uploadButtonShimmer(context)
+            : BookingDetailWidgets.actionButton(
+                isWeb: isWeb,
+                fill: false,
+                title: bookingDetailController.bookingStatus != 'Confirmed'
+                    ? 'Edit Photos'
+                    : 'Upload Photos',
+                icon: SvgPicture.asset(
+                  'assets/icons/upload.svg',
+                  height: 20,
+                  fit: BoxFit.fitWidth,
+                  allowDrawingOutsideViewBox: true,
+                  colorFilter: const ColorFilter.mode(
+                      ColorConsts.kHighlightColor, BlendMode.srcATop),
+                ),
+                color: ColorConsts.kHighlightColor,
+                onPressed: () {
+                  if (isWeb) {
+                    GoRouter.of(context).push(
+                        '/upload-screen/${photovaultController.folderName!.folder!.split('/')[1]}/${bookingDetailController.bookingStatus}');
+                  } else {
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: UploadManagerScreen(
                           bookingStatus: bookingDetailController.bookingStatus,
                           bookingId: int.parse(photovaultController
                               .folderName!.folder!
                               .split('/')[1]),
-                          folderName:
-                              photovaultController.folderName!.folder ?? '',
                         ));
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    // margin: const EdgeInsets.only(right: 10),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                            AlignmentConstants.borderRadius),
-                        border: Border.all(
-                            color: ColorConsts.kHighlightColor, width: 0.9)),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SvgPicture.asset(
-                          'assets/icons/upload.svg',
-                          height: 20,
-                          fit: BoxFit.fitWidth,
-                          allowDrawingOutsideViewBox: true,
-                          colorFilter: const ColorFilter.mode(
-                              ColorConsts.kHighlightColor, BlendMode.srcATop),
-                        ),
-                        const SizedBox(
-                          width: 10,
-                        ),
-                        Text(
-                            bookingDetailController.bookingStatus != 'Confirmed'
-                                ? 'Edit Photos'
-                                : 'Upload Photos',
-                            style: AppStyles.body()),
-                      ],
-                    ),
-                  ),
-                ),
-        ));
+                  }
+                },
+              )));
   }
 
   attachLink(bookingStatus, bookingId, context, isWeb) {
     return Expanded(
-      child: GestureDetector(
-        onTap: () => BookingDetailWidgets.attachALinkPopup(
-            isWeb, context, bookingId, bookingStatus),
-        child: Container(
-          padding: const EdgeInsets.all(10),
-          margin: const EdgeInsets.only(right: 10),
-          decoration: BoxDecoration(
-              borderRadius:
-                  BorderRadius.circular(AlignmentConstants.borderRadius),
-              border:
-                  Border.all(color: ColorConsts.kAuthButtonColor, width: 0.9)),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.visibility,
-                  color: ColorConsts.kAuthButtonColor, size: 15),
-              const SizedBox(
-                width: 10,
-              ),
-              Text('Attach Link',
-                  style: AppStyles.bodySemiBold(
-                      color: ColorConsts.kBodyTextColor)),
-            ],
-          ),
-        ),
-      ),
-    );
+        child: BookingDetailWidgets.actionButton(
+      icon: const Icon(Icons.visibility,
+          color: ColorConsts.kAuthButtonColor, size: 15),
+      isWeb: isWeb,
+      fill: false,
+      title: 'Attach Link',
+      color: ColorConsts.kBodyTextColor,
+      onPressed: () => BookingDetailWidgets.attachALinkPopup(
+          isWeb, context, bookingId, bookingStatus),
+    ));
   }
 
   Widget uploadButtonShimmer(context) => Shimmer.fromColors(
@@ -202,7 +171,7 @@ class ActionButtons {
         context: context);
   }
 
-  Widget deliverPhotos(bookingId, context) {
+  Widget deliverPhotos(bookingId, context, isWeb) {
     FileManagerController filerManagerController = Get.find();
     PhotovaultController photovaultController = Get.find();
     BookingDetailController bookingDetailController = Get.find();
@@ -210,6 +179,7 @@ class ActionButtons {
     return SizedBox(
       width: MediaQuery.of(context).size.width,
       child: BookingDetailWidgets.actionButton(
+          isWeb: isWeb,
           title: 'Deliver Photos',
           icon: SvgPicture.asset(
             'assets/icons/deliver.svg',

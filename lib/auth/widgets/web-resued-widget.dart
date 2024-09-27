@@ -80,7 +80,7 @@ class WebReusedWidgets {
                                         padding: const EdgeInsets.only(
                                           bottom: 20,
                                         ),
-                                        child: Text(args.message,
+                                        child: Text(args.message2!,
                                             maxLines: 8,
                                             textAlign: TextAlign.center,
                                             overflow: TextOverflow.ellipsis,

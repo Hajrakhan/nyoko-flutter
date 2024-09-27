@@ -13,6 +13,7 @@ import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
+import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
@@ -22,23 +23,21 @@ import 'package:shimmer/shimmer.dart';
 
 class UploadManagerScreen extends StatelessWidget {
   final int bookingId;
-  final String folderName;
   final String bookingStatus;
   UploadManagerScreen(
-      {super.key,
-      required this.bookingId,
-      required this.folderName,
-      required this.bookingStatus});
+      {super.key, required this.bookingId, required this.bookingStatus});
 
   bool? blur = false;
   PhotovaultController photovaultController = Get.find();
+  BookingDetailController bookingDetailController = Get.find();
+
   FileManagerController filerManagerController =
       Get.put(FileManagerController());
 
   @override
   Widget build(BuildContext context) {
     filerManagerController.reset();
-    photovaultController.setVariables(bookingId);
+    photovaultController.setVariables(bookingDetailController.id);
 
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {

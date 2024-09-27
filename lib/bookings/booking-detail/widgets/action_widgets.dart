@@ -93,14 +93,17 @@ class UserActionButtons {
           children: [
             ActionButtons().attachLink(bookingDetailController.bookingStatus,
                 bookingDetailController.id, context, isWeb),
+            SizedBox(
+              width: isWeb ? 30 : 20,
+            ),
             ActionButtons().uploadPhotos(context, isWeb)
           ],
         ),
-
         const SizedBox(
           height: 10,
         ),
-        ActionButtons().deliverPhotos(bookingDetailController.id, context)
+        ActionButtons()
+            .deliverPhotos(bookingDetailController.id, context, isWeb)
       ],
     );
   }
