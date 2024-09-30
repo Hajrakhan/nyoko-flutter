@@ -12,7 +12,7 @@ class HomeController extends GetxController {
   int pageSize = 5;
 
   Rx<PagingController<int, SearchedUserModel>> pagingController1 =
-      Rx(PagingController(firstPageKey: 0));
+      Rx(PagingController(firstPageKey: 0, invisibleItemsThreshold: 2));
   List<SearchedUserModel>? allSearchedUsers;
   RxList<BookmarkedUserModel> bookmarkedUsers = <BookmarkedUserModel>[].obs;
   RxBool isLoading = false.obs;
@@ -28,7 +28,6 @@ class HomeController extends GetxController {
 
   @override
   void onInit() {
-    print('here');
     pagingController1.value.addPageRequestListener((pageKey) {
       getPaginatedPhotographers(
         pageKey,
@@ -51,14 +50,13 @@ class HomeController extends GetxController {
   Future<void> getPaginatedPhotographers(int pageKey) async {
     try {
       List<SearchedUserModel> newItems = await SearchData()
-          .searchUser('Doha, Qatar', pageKey: pageKey, pageSize: pageSize);
+          .searchUser('Qatar', pageKey: pageKey, pageSize: pageSize);
       List<SearchedUserModel> filteredNewItems = newItems;
       if (pagingController1.value.itemList != null) {
         filteredNewItems = newItems.where((newItem) {
           return !pagingController1.value.itemList!.any((currentItem) =>
               currentItem.photographer!.id == newItem.photographer!.id);
         }).toList();
-        print("filteredNewItems.length ${filteredNewItems.length}");
       } else {
         filteredNewItems = newItems;
       }

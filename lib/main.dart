@@ -49,51 +49,50 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  // Wrap everything in a single zone
+  runZonedGuarded(() async {
+    WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
 
-  Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
+    Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
 
-  Workmanager().registerPeriodicTask(
-    "1",
-    "simpleTask",
-    frequency: const Duration(seconds: 15),
-    initialDelay: const Duration(seconds: 10),
-    constraints: Constraints(
-      networkType: NetworkType.connected,
-    ),
-  );
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  tz.initializeTimeZones();
-  await dotenv.load(fileName: '.env');
+    Workmanager().registerPeriodicTask(
+      "1",
+      "simpleTask",
+      frequency: const Duration(seconds: 15),
+      initialDelay: const Duration(seconds: 10),
+      constraints: Constraints(
+        networkType: NetworkType.connected,
+      ),
+    );
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+    tz.initializeTimeZones();
+    await dotenv.load(fileName: '.env');
 
-  await SentryFlutter.init(
-    (options) {
-      options.dsn =
-          'https://bc688e6121a1d219127986b5addc77c8@o4504820317224960.ingest.us.sentry.io/4507892897349632';
-      // Set tracesSampleRate to 1.0 to capture 100% of transactions for tracing.
-      // We recommend adjusting this value in production.
-      options.tracesSampleRate = 1.0;
-      // The sampling rate for profiling is relative to tracesSampleRate
-      // Setting to 1.0 will profile 100% of sampled transactions:
-      options.profilesSampleRate = 1.0;
-    },
-    appRunner: () => runZonedGuarded(
-      () {
-        runApp(const RestartWidget(child: MyApp()));
+    await SentryFlutter.init(
+      (options) {
+        options.dsn =
+            'https://bc688e6121a1d219127986b5addc77c8@o4504820317224960.ingest.us.sentry.io/4507892897349632';
+        // Set tracesSampleRate to 1.0 to capture 100% of transactions for tracing.
+        // We recommend adjusting this value in production.
+        options.tracesSampleRate = 1.0;
+        // The sampling rate for profiling is relative to tracesSampleRate
+        // Setting to 1.0 will profile 100% of sampled transactions:
+        options.profilesSampleRate = 1.0;
       },
-      (error, stackTrace) {
-        Sentry.captureException(
-          error,
-          stackTrace: stackTrace,
-        );
-      },
-    ),
-  );
+    );
+
+    runApp(const RestartWidget(child: MyApp()));
+  }, (error, stackTrace) {
+    Sentry.captureException(
+      error,
+      stackTrace: stackTrace,
+    );
+  });
 }
 
 final AndroidNotificationDetails androidPlatformChannelSpecifics =

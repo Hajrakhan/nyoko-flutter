@@ -34,7 +34,9 @@ Widget inputField(
     validator: (value) => validator(value!),
     autofocus: false,
     onFieldSubmitted: (value) {
-      FocusScope.of(context!).nextFocus();
+      if (context != null) {
+        FocusScope.of(context).nextFocus();
+      }
     },
     enableSuggestions: false,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,

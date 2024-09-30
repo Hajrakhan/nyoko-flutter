@@ -791,23 +791,31 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     color: Colors.black.withOpacity(0.8),
                     padding: const EdgeInsets.only(
                         bottom: 120), // Adjust for preview at the bottom
-                    child: PageView.builder(
-                      itemCount: image.length,
-                      onPageChanged: (index) {
-                        setState(() {
-                          currentIndex = index;
-                        });
-                      },
-                      itemBuilder: (context, index) {
-                        return PhotoView(
-                          imageProvider:
-                              FileImage(File(image[currentIndex].path)),
-                          minScale: PhotoViewComputedScale.contained * 0.9,
-                          maxScale: PhotoViewComputedScale.covered * 2,
-                          enableRotation: true,
-                        );
-                      },
-                    ),
+                    child: image.isNotEmpty
+                        ? PageView.builder(
+                            itemCount: image.length,
+                            onPageChanged: (index) {
+                              setState(() {
+                                currentIndex = index;
+                              });
+                            },
+                            itemBuilder: (context, index) {
+                              return PhotoView(
+                                imageProvider:
+                                    FileImage(File(image[index].path)),
+                                minScale:
+                                    PhotoViewComputedScale.contained * 0.9,
+                                maxScale: PhotoViewComputedScale.covered * 2,
+                                enableRotation: true,
+                              );
+                            },
+                          )
+                        : const Center(
+                            child: Text(
+                              'No images to display',
+                              style: TextStyle(color: Colors.white),
+                            ),
+                          ),
                   ),
                   Positioned(
                     top: 10,
@@ -831,30 +839,31 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     ),
                   ),
                   //size of image
-                  Positioned(
-                    top: 20,
-                    right: 20,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: maxKb >
-                                File(image[currentIndex].path).lengthSync() ~/
-                                    1024
-                            ? Colors.black.withOpacity(0.5)
-                            : Colors.red.withOpacity(0.5),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text(
-                        File(image[currentIndex].path).lengthSync() ~/ 1024 >
-                                1024
-                            ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
-                            : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
-                        style: AppStyles.captionBold(
-                            color: ColorConsts.kBodyTextColor),
+                  if (image.isNotEmpty)
+                    Positioned(
+                      top: 20,
+                      right: 20,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: maxKb >
+                                  File(image[currentIndex].path).lengthSync() ~/
+                                      1024
+                              ? Colors.black.withOpacity(0.5)
+                              : Colors.red.withOpacity(0.5),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          File(image[currentIndex].path).lengthSync() ~/ 1024 >
+                                  1024
+                              ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
+                              : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
+                          style: AppStyles.captionBold(
+                              color: ColorConsts.kBodyTextColor),
+                        ),
                       ),
                     ),
-                  ),
 
                   Positioned(
                       bottom: 20,
@@ -904,11 +913,10 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                       onTap: () {
                                         setState(() {
                                           image.removeAt(index);
-                                          if (currentIndex >= image.length) {
-                                            currentIndex = image.length - 1;
-                                          }
                                           if (image.isEmpty) {
                                             Navigator.of(context).pop();
+                                          } else {
+                                            currentIndex = image.length - 1;
                                           }
                                         });
                                       },
