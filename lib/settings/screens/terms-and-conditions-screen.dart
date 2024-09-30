@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -38,7 +37,7 @@ class _TermsAndConditionsState extends State<TermsAndConditions> {
           },
         ),
       )
-      ..loadRequest(Uri.parse(SettingController().termsAndConditionsUrl));
+      ..loadRequest(Uri.parse('https://nyoko.com/terms-and-conditions'));
   }
 
   @override
