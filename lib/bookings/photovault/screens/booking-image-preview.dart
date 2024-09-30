@@ -11,8 +11,6 @@ import 'package:photo_view/photo_view.dart';
 bookingImagePreview(context, currentIndex) {
   FileManagerController fileManagerController = Get.find();
   PageController pageController = PageController(initialPage: currentIndex);
-  print(fileManagerController.allFiles[currentIndex]["url"].split("/"));
-
   showDialog(
     context: context,
     builder: (BuildContext context) {

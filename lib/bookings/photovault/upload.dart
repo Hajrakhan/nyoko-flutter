@@ -88,7 +88,11 @@ class UploadManagerScreen extends StatelessWidget {
                           }
                           return Obx(() => GestureDetector(
                                 onTap: () {
-                                  bookingImagePreview(context, index - 1);
+                                  // Add a check to ensure the index is valid
+                                  if (index - 1 <
+                                      filerManagerController.allFiles.length) {
+                                    bookingImagePreview(context, index - 1);
+                                  }
                                 },
                                 child: filerManagerController
                                             .allFiles[index - 1]["isFile"] ==

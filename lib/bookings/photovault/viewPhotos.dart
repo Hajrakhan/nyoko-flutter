@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/photovault/screens/booking-image-preview.dart';
+import 'package:nyoko/bookings/photovault/screens/user-booking-image-preview.dart';
 
 class ViewPhotosScreen extends StatelessWidget {
   const ViewPhotosScreen({super.key});
@@ -48,15 +49,9 @@ class ViewPhotosScreen extends StatelessWidget {
                       itemBuilder: (context, index) {
                         return GestureDetector(
                           onTap: () {
-                            bookingImagePreview(context, index - 1);
-                          }
-                          // PersistentNavBarNavigator.pushNewScreen(context,
-                          //     screen: ViewPictureScreen(
-                          //       url: photovaultController.files[index],
-                          //       fromFile: false,
-                          // )
-                          // )
-                          ,
+                            userBookingImagesPreview(
+                                context, index, photovaultController.files);
+                          },
                           child: Stack(
                             children: [
                               CachedNetworkImage(
