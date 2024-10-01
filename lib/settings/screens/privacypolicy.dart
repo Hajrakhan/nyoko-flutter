@@ -39,7 +39,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
           },
         ),
       )
-      ..loadRequest(Uri.parse(SettingController().privacyPolicyUrl));
+      ..loadRequest(Uri.parse('https://nyoko.com/privacy-policy'));
   }
 
   @override
