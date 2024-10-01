@@ -295,29 +295,17 @@ class BottomBarNew extends StatelessWidget {
               children: [
                 SvgPicture.asset(
                   AppIcons.chatIcon,
-                  height: 26,
+                  height: 30,
                   fit: BoxFit.fitWidth,
                   allowDrawingOutsideViewBox: true,
                   colorFilter: ColorFilter.mode(
-                      // bottombarController.selectedIndex == index
-                      //     ? ColorConsts.kHeadingsAndLogosColor
-                      //     :
-                      ColorConsts.otherGrey,
+                      bottombarController.selectedIndex == index
+                          ? ColorConsts.kHeadingsAndLogosColor
+                          : ColorConsts.otherGrey,
                       BlendMode.srcATop),
                 ),
-                // SvgPicture.asset(
-                //   'assets/icons/inbox.svg',
-                //   height: 26,
-                //   fit: BoxFit.fitWidth,
-                //   allowDrawingOutsideViewBox: true,
-                //   colorFilter: ColorFilter.mode(
-                //       bottombarController.selectedIndex.value == index
-                //           ? ColorConsts.kHeadingsAndLogosColor
-                //           : ColorConsts.otherGrey,
-                //       BlendMode.srcATop),
-                // ),
                 const SizedBox(
-                  height: 5,
+                  height: 1,
                 ),
                 Text(
                   "Inbox",

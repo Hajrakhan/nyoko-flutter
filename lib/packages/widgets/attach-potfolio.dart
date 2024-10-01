@@ -16,7 +16,7 @@ attachPortfolio(context) {
     builder: (BuildContext context) {
       return Dialog(
         backgroundColor: ColorConsts.kBackgroundColor,
-        insetPadding: const EdgeInsets.only(bottom: 69, left: 10, right: 10),
+        insetPadding: const EdgeInsets.only(bottom: 15, left: 10, right: 10),
         child: StatefulBuilder(
           builder: (context, setState) {
             return Container(
@@ -52,45 +52,45 @@ attachPortfolio(context) {
                       },
                     ),
                   ),
+                  // Positioned(
+                  //   top: 75,
+                  //   child: Container(
+                  //       width: MediaQuery.of(context).size.width * 0.9,
+                  //       height: 50,
+                  //       alignment: Alignment.center,
+                  //       decoration: BoxDecoration(
+                  //         color: ColorConsts.kCardsColor,
+                  //         borderRadius: BorderRadius.circular(
+                  //             AlignmentConstants.borderRadius),
+                  //       ),
+                  // child: InkWell(
+                  //   onTap: () {},
+                  //   child: const Row(
+                  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //     children: [
+                  // Padding(
+                  //   padding: EdgeInsets.only(left: 20),
+                  //   child: Text(
+                  //     "Upload From Gallery",
+                  //     style: TextStyle(
+                  //       fontSize: 14,
+                  //       fontWeight: FontWeight.w400,
+                  //       color: ColorConsts.kHeadingsAndLogosColor,
+                  //     ),
+                  //   ),
+                  // ),
+                  // Padding(
+                  //     padding: const EdgeInsets.only(right: 20),
+                  //     child: const Icon(
+                  //       Icons.open_in_new,
+                  //       color: ColorConsts.kHeadingsAndLogosColor,
+                  //     ))
+                  //           ],
+                  //         ),
+                  //       )),
+                  // ),
                   Positioned(
-                    top: 75,
-                    child: Container(
-                        width: MediaQuery.of(context).size.width * 0.9,
-                        height: 50,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: ColorConsts.kCardsColor,
-                          borderRadius: BorderRadius.circular(
-                              AlignmentConstants.borderRadius),
-                        ),
-                        child: InkWell(
-                          onTap: () {},
-                          child: const Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Padding(
-                                padding: EdgeInsets.only(left: 20),
-                                child: Text(
-                                  "Upload From Gallery",
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                  padding: const EdgeInsets.only(right: 20),
-                                  child: const Icon(
-                                    Icons.open_in_new,
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                  ))
-                            ],
-                          ),
-                        )),
-                  ),
-                  Positioned(
-                      top: 15,
+                      top: 0,
                       left: 5,
                       right: 5,
                       child: Container(
