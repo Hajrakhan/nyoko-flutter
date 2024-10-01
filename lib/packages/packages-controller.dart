@@ -366,7 +366,7 @@ class PackagesController extends GetxController {
           price: priceController.value.text,
           photos: photoController.value.text,
         );
-        // EasyLoading.show(status: 'Creating package');
+        EasyLoading.show(status: 'Creating package');
         int status = await Bookings().createnewBookingItem(bookingItem);
 
         EasyLoading.dismiss();
