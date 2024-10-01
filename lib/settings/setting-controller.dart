@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/common.dart';
 import 'package:nyoko/backend/profile.dart';
@@ -191,14 +193,15 @@ class SettingController extends GetxController {
       EasyLoading.dismiss();
       BottombarController bottombarController = Get.find();
       if (value == "user") {
-        HomeController homeController = Get.find();
-        homeController.reinitializePagingController();
+        // HomeController homeController = Get.find();
+        // homeController.reinitializePagingController();
       } else {}
       chatControllerGetx.reinitializePagingController();
       bottombarController.onUpdated(0);
       // NotificationC
-      PersistentNavBarNavigator.pushNewScreen(context,
-          withNavBar: false, screen: const SplashScreen());
+      GoRouter.of(context).replace('${AppRoutes.splash}');
+      // PersistentNavBarNavigator.pushNewScreen(context,
+      //     withNavBar: false, screen: const SplashScreen());
     });
   }
 }
