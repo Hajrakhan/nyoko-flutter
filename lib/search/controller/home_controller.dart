@@ -4,9 +4,9 @@ import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/user.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class HomeController extends GetxController {
   int pageSize = 5;

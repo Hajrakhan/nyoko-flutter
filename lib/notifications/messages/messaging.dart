@@ -24,7 +24,7 @@ import 'package:nyoko/notifications/messages/Widgets/show_messages.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:photo_view/photo_view.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
@@ -650,7 +650,6 @@ class _MessagingScreenState extends State<MessagingScreen> {
   autoCompleteTextField(FocusNode focus) => GooglePlaceAutoCompleteTextField(
         textEditingController: _searchController,
         googleAPIKey: dotenv.env['GOOGLE_MAP_API_KEY']!, showError: false,
-        focusNode: focus,
 
         inputDecoration: InputDecoration(
           contentPadding:

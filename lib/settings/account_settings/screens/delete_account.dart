@@ -16,7 +16,7 @@ import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/splash/splash_screen.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 // Your imports remain the same...
 
@@ -410,8 +410,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                       style: ButtonStyle(
                         backgroundColor: WidgetStateProperty.all(
                             ColorConsts.kHeadingsAndLogosColor),
-                        shape:
-                            WidgetStateProperty.all<RoundedRectangleBorder>(
+                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(7),
                           ),

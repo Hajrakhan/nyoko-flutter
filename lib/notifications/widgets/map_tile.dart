@@ -7,7 +7,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class MapTile extends StatelessWidget {
   final bool isMe;

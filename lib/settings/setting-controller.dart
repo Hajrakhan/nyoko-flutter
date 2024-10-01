@@ -19,7 +19,7 @@ import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class SettingController extends GetxController {
   AuthController authController = Get.find();
@@ -198,10 +198,21 @@ class SettingController extends GetxController {
       } else {}
       chatControllerGetx.reinitializePagingController();
       bottombarController.onUpdated(0);
+
+      // PersistentNavBarNavigator.pushNewScreen(
+      //   context,
+      //   withNavBar: false,
+      //   screen: const SplashScreen(),
+      // );
+      GoRouter.of(context).replace('/');
+
       // NotificationC
-      GoRouter.of(context).replace('${AppRoutes.splash}');
+      // Navigator.of(context).popUntil((route) => route.isFirst);
+
+      // GoRouter.of(context).replace('/${AppRoutes.splashScreen}');
+
       // PersistentNavBarNavigator.pushNewScreen(context,
-      //     withNavBar: false, screen: const SplashScreen());
+      // withNavBar: false, screen: const SplashScreen());
     });
   }
 }

@@ -11,13 +11,13 @@ import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/dashboard/dashboard.dart';
 import 'package:nyoko/notifications/chats_screen.dart';
 import 'package:nyoko/notifications/notification_screen_user.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
 import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class BottombarController extends GetxController {
@@ -198,7 +198,7 @@ class BottomBarNew extends StatelessWidget {
                   ),
                 ),
               ), //if keyboard is open if open set margin to 0 else set margin to 50
-
+              popAllScreensOnTapAnyTabs: true,
               // popAllScreensOnTapOfSelectedTab: true,
               // popActionScreens: PopActionScreensType.all,
 

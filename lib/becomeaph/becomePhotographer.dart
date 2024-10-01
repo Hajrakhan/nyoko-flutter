@@ -32,7 +32,7 @@ import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
 import 'package:nyoko/settings/profile/widgets/profilepic.dart';
 import 'package:onboarding/onboarding.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:shimmer/shimmer.dart';
 
@@ -1417,13 +1417,12 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                                         ),
                                                         onPressed: () {
                                                           setState(() {
-                                                            currentIndex =
-                                                                ((currentIndex! -
-                                                                        1) %
-                                                                    profileController
-                                                                        .portfolioController
-                                                                        .portfolio
-                                                                        .length);
+                                                            currentIndex = ((currentIndex! -
+                                                                    1) %
+                                                                profileController
+                                                                    .portfolioController
+                                                                    .portfolio
+                                                                    .length);
                                                           });
                                                         },
                                                       ),
@@ -1440,13 +1439,12 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                                         ),
                                                         onPressed: () {
                                                           setState(() {
-                                                            currentIndex =
-                                                                ((currentIndex! +
-                                                                        1) %
-                                                                    profileController
-                                                                        .portfolioController
-                                                                        .portfolio
-                                                                        .length);
+                                                            currentIndex = ((currentIndex! +
+                                                                    1) %
+                                                                profileController
+                                                                    .portfolioController
+                                                                    .portfolio
+                                                                    .length);
                                                           });
                                                         },
                                                       ),
