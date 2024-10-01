@@ -204,8 +204,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Expanded(
-                      child: showMessages(
-                          widget.chatId, messagingController, widget.name!),
+                      child: showMessages(widget.chatId, messagingController,
+                          widget.name ?? ''),
                     ),
                     Container(
                       padding: MediaQuery.of(context).viewInsets,
