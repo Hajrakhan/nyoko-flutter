@@ -43,30 +43,18 @@ class UserActionButtons {
             Padding(
                 padding: const EdgeInsets.only(top: 22, bottom: 22),
                 child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
-
             if (bookingDetailController.bookingStatus == 'Pending')
               UserActionButtons().pendingPhotographer(
                   context: context,
                   isWeb: isWeb,
                   bookingid: bookingDetailController.id),
-
             if (bookingDetailController.bookingStatus == 'Confirmed')
-              UserActionButtons().confirmed(context, isWeb)
-
-            // if (bookingDetailController.bookingStatus == 'Delivered')
-            //   Padding(
-            //     padding: const EdgeInsets.only(top: 27),
-            //     child: uploadPhotosButton(
-            //         bookingDetailController.bookingStatus, bookingId, context),
-            //   ),
-            // if (bookingDetailController.bookingStatus == 'Completed')
-            //   Container(
-            //       padding: const EdgeInsets.only(top: 27),
-            //       width: MediaQuery.of(context).size.width,
-            //       child: uploadPhotosButton(
-            //           bookingDetailController.bookingStatus,
-            //           bookingId,
-            //           context)),
+              UserActionButtons()
+                  .confirmedAndDelivered(context, isWeb, 'Confirmed'),
+            if (bookingDetailController.bookingStatus == 'Delivered')
+              confirmedAndDelivered(context, isWeb, 'Delivered'),
+            if (bookingDetailController.bookingStatus == 'Completed')
+              confirmedAndDelivered(context, isWeb, 'Completed'),
           ],
         );
       } else {
@@ -75,7 +63,7 @@ class UserActionButtons {
     }
   }
 
-  Widget confirmed(context, isWeb) {
+  Widget confirmedAndDelivered(context, isWeb, bookingStatus) {
     BookingDetailController bookingDetailController = Get.find();
 
     return Column(
@@ -102,8 +90,9 @@ class UserActionButtons {
         const SizedBox(
           height: 10,
         ),
-        ActionButtons()
-            .deliverPhotos(bookingDetailController.id, context, isWeb)
+        if (bookingStatus == 'Confirmed')
+          ActionButtons()
+              .deliverPhotos(bookingDetailController.id, context, isWeb)
       ],
     );
   }

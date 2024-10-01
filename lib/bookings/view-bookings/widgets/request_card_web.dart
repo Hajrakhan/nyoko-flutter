@@ -66,7 +66,7 @@ class RequestCardWeb extends StatelessWidget {
           ),
           child: Container(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(

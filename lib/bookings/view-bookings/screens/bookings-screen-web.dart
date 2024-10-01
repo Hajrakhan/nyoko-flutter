@@ -128,7 +128,7 @@ class PhotoshootScreenWeb extends StatelessWidget {
     final double itemHeight = (size.height - kToolbarHeight - 80) / 2;
     final double itemWidth = (size.width * 0.64) / 2;
     return SizedBox(
-      width: size.width,
+      width: size.width * 0.64,
       child: GridView.count(
         crossAxisCount: 2,
         mainAxisSpacing: 15,
