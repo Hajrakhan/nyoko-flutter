@@ -170,8 +170,11 @@ class ViewPackage extends StatelessWidget {
                           ),
 
                           //heading for package details
-                          if (packagesController.packages[index].bookingItem!
-                              .portfolioImages!.isNotEmpty)
+                          if (packagesController.packages[index].bookingItem
+                                      ?.portfolioImages !=
+                                  null &&
+                              packagesController.packages[index].bookingItem!
+                                  .portfolioImages!.isNotEmpty)
                             Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -184,53 +187,60 @@ class ViewPackage extends StatelessWidget {
                                       height:
                                           AlignmentConstants.spaceBetweenCards +
                                               10),
-                                  Obx(() => SizedBox(
-                                        height: 110,
-                                        child: ListView.builder(
-                                          scrollDirection: Axis.horizontal,
-                                          itemCount: packagesController
-                                              .packages[index]
-                                              .bookingItem!
-                                              .portfolioImages!
-                                              .length,
-                                          itemBuilder: (context, index1) {
-                                            return GestureDetector(
-                                              onTap: () {
-                                                currentIndex = index1;
-                                                _showImagePreview(
-                                                  context,
-                                                );
-                                              },
-                                              child: Container(
-                                                width: 120,
-                                                margin: const EdgeInsets.only(
-                                                    right: 10),
-                                                height: 115,
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          AlignmentConstants
-                                                              .borderRadius),
-                                                ),
-                                                child: ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          AlignmentConstants
-                                                              .borderRadius),
-                                                  child: imageLoader(
-                                                    packagesController
-                                                        .packages[index]
-                                                        .bookingItem!
-                                                        .portfolioImages![
-                                                            index1]
-                                                        .file,
-                                                  ),
-                                                ),
+                                  Obx(() {
+                                    // Prepare the portfolio images list
+                                    final portfolioImages = packagesController
+                                                .packages.isNotEmpty &&
+                                            packagesController.packages[index]
+                                                    .bookingItem !=
+                                                null &&
+                                            packagesController
+                                                    .packages[index]
+                                                    .bookingItem!
+                                                    .portfolioImages !=
+                                                null
+                                        ? packagesController.packages[index]
+                                            .bookingItem!.portfolioImages!
+                                        : [];
+
+                                    return SizedBox(
+                                      height: 110,
+                                      child: ListView.builder(
+                                        scrollDirection: Axis.horizontal,
+                                        itemCount: portfolioImages
+                                            .length, // Use the prepared list
+                                        itemBuilder: (context, index1) {
+                                          return GestureDetector(
+                                            onTap: () {
+                                              currentIndex = index1;
+                                              _showImagePreview(context);
+                                            },
+                                            child: Container(
+                                              width: 120,
+                                              margin: const EdgeInsets.only(
+                                                  right: 10),
+                                              height: 115,
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                        AlignmentConstants
+                                                            .borderRadius),
                                               ),
-                                            );
-                                          },
-                                        ),
-                                      )),
+                                              child: ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                        AlignmentConstants
+                                                            .borderRadius),
+                                                child: imageLoader(portfolioImages[
+                                                        index1]
+                                                    .file), // Use the prepared list
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  }),
                                 ]),
                           const SizedBox(
                             height: 30,
