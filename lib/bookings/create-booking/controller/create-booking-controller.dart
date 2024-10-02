@@ -178,19 +178,16 @@ class CreateBookingController extends GetxController {
     }
   }
 
-  acceptARevison(messageId, status, model, context, index) async {
+  acceptARevison(messageId, model, context, index) async {
     MessagingController chatController = Get.find();
+    chatController.messagesPagingController.value.itemList![index].type =
+        "revision_accepted";
 
     int status = await Bookings().revisePackage(model.toMap());
-
     EasyLoading.dismiss();
-    status = 200;
-    if (status == 200) {
-      chatController.messages.value[index].type = "revision_accepted";
-      int status = await Bookings().updateRevisionStatus(messageId, "accepted");
-      chatController.messages.refresh();
-      chatController.messages.value[index].type = "revision_accepted";
 
+    if (status == 200) {
+      int status = await Bookings().updateRevisionStatus(messageId, "accepted");
       showSnackBar("Booking revision accepted", true, context);
     } else {
       showSnackBar("This booking has already been revised", false, context);
