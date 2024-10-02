@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -157,29 +159,21 @@ class SettingController extends GetxController {
   }
 
   Future<void> switchToEditProfile(context) async {
+    BottombarController bottombarController = Get.find();
     EasyLoading.show(status: 'Switching');
 
     Profile.switchProfile().then((value) async {
-      BottombarController bottombarController = Get.find();
-      // bottombarController.isVerifiedPhotographer.value = true;
-
-      // NotificationC
-      try {} catch (e) {
-        print(e);
-      }
       ProfileController profileController = Get.put(ProfileController());
       await profileController.getFullProfile();
-      Navigator.of(context).pop();
 
       profileController.initializeController();
-      DashboardController dashboardController = Get.put(DashboardController());
-      dashboardController.getDashboardData();
-      PhotoshootController photoshootController = Get.find();
-      photoshootController.getBookingsBe();
+      Navigator.of(context).pop();
+      EasyLoading.dismiss();
       chatControllerGetx.reinitializePagingController();
-
+      Timer(const Duration(milliseconds: 100), () {
+        bottombarController.selectedIndex.refresh();
+      });
       PersistentNavBarNavigator.pushNewScreen(context,
-          withNavBar: true,
           screen: ProfileScreen(
             currentIndex: 1,
           ));
