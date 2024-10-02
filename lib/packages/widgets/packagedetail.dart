@@ -8,8 +8,8 @@ import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/create-booking-screen.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:photo_view/photo_view.dart';
 
 // ignore: must_be_immutable

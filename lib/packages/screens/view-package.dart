@@ -9,7 +9,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:photo_view/photo_view.dart';
 
 import '../../Utils/consts/color_consts.dart';
