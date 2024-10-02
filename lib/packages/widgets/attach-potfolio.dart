@@ -26,7 +26,7 @@ attachPortfolio(context) {
                 alignment: Alignment.topCenter,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 130),
+                    padding: const EdgeInsets.only(top: 80),
                     child: GridView.builder(
                       shrinkWrap: true,
                       scrollDirection: Axis.vertical,
@@ -52,43 +52,44 @@ attachPortfolio(context) {
                       },
                     ),
                   ),
-                  Positioned(
-                    top: 75,
-                    child: Container(
-                        width: MediaQuery.of(context).size.width * 0.9,
-                        height: 50,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: ColorConsts.kCardsColor,
-                          borderRadius: BorderRadius.circular(
-                              AlignmentConstants.borderRadius),
-                        ),
-                        child: InkWell(
-                          onTap: () {},
-                          child: const Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              // Padding(
-                              //   padding: EdgeInsets.only(left: 20),
-                              //   child: Text(
-                              //     "Upload From Gallery",
-                              //     style: TextStyle(
-                              //       fontSize: 14,
-                              //       fontWeight: FontWeight.w400,
-                              //       color: ColorConsts.kHeadingsAndLogosColor,
-                              //     ),
-                              //   ),
-                              // ),
-                              Padding(
-                                  padding: EdgeInsets.only(right: 20),
-                                  child: Icon(
-                                    Icons.open_in_new,
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                  ))
-                            ],
-                          ),
-                        )),
-                  ),
+                  // Positioned(
+                  //   top: 75,
+                  //   child: Container(
+                  //       width: MediaQuery.of(context).size.width * 0.9,
+                  //       height: 50,
+                  //       alignment: Alignment.center,
+                  //       decoration: BoxDecoration(
+                  //         color: ColorConsts.kCardsColor,
+                  //         borderRadius: BorderRadius.circular(
+                  //             AlignmentConstants.borderRadius),
+                  //       ),
+                  //       child: InkWell(
+                  //         onTap: () {},
+                  //         child: const Row(
+                  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //           children: [
+                  //             Padding(
+                  //               padding: EdgeInsets.only(left: 20),
+                  //               child: Text(
+                  //                 "Upload From Gallery",
+                  //                 style: TextStyle(
+                  //                   fontSize: 14,
+                  //                   fontWeight: FontWeight.w400,
+                  //                   color: ColorConsts.kHeadingsAndLogosColor,
+                  //                 ),
+                  //               ),
+                  //             ),
+                  //             Padding(
+                  //                 padding: EdgeInsets.only(right: 20),
+                  //                 child: Icon(
+                  //                   Icons.open_in_new,
+                  //                   color: ColorConsts.kHeadingsAndLogosColor,
+                  //                 ))
+                  //           ],
+                  //         ),
+                  //       )),
+                  // ),
+
                   Positioned(
                       top: 15,
                       left: 5,
@@ -118,7 +119,8 @@ attachPortfolio(context) {
                               InkWell(
                                 onTap: () {
                                   packagesController.portfolioIds.value = [];
-                                  for (var element in portfolioController.portfolio) {
+                                  for (var element
+                                      in portfolioController.portfolio) {
                                     if (element.isSelected == true) {
                                       packagesController.portfolioIds
                                           .add(element.id);
