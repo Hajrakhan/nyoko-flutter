@@ -1,4 +1,3 @@
-import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:intl/intl.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/functions/api.dart';
@@ -169,17 +168,6 @@ String timeAgo(DateTime? date) {
 String priceFormatter(int price) {
   final formatter = NumberFormat('#,###');
   return formatter.format(price);
-}
-
-Future<XFile> testCompressAndGetFile(XFile file, String targetPath) async {
-  var result = await FlutterImageCompress.compressAndGetFile(
-    file.path,
-    targetPath,
-    quality: 50,
-    rotate: 180,
-  );
-
-  return result!;
 }
 
 //get month
