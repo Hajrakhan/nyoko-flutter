@@ -25,7 +25,6 @@ import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
-import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 
 import 'package:photo_view/photo_view.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
@@ -209,6 +208,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                           widget.name ?? ''),
                     ),
                     Container(
+                      // padding: MediaQuery.of(context).viewInsets,
                       decoration: const BoxDecoration(
                         color: ColorConsts.kCardsColor,
                       ),
@@ -250,11 +250,11 @@ class _MessagingScreenState extends State<MessagingScreen> {
           textCapitalization: TextCapitalization.sentences,
           controller: _messageController,
           readOnly: isLoading,
-          // autofocus: true,
+          autofocus: true,
           maxLines: 3,
           minLines: 1,
           maxLength: 1000,
-          // focusNode: _focusNode,
+          focusNode: _focusNode,
           style: const TextStyle(color: Colors.white),
           onTap: () {
             setState(() {

@@ -12,6 +12,7 @@ import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 
 class Dispute extends StatelessWidget {
   BookingDetailController controller = Get.find();
@@ -462,6 +463,8 @@ class Dispute extends StatelessWidget {
               ),
               InkWell(
                 onTap: () {
+                  SettingController settingController =
+                      Get.put(SettingController());
                   PersistentNavBarNavigator.pushNewScreen(context,
                       screen: const FeedBackScreen());
                 },

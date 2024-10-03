@@ -356,7 +356,7 @@ class BookingTile extends StatelessWidget {
     );
   }
 
-  Widget bookingMessage() {
+  Widget bookingMessage(context) {
     return Row(
       children: [
         const Icon(
@@ -364,9 +364,11 @@ class BookingTile extends StatelessWidget {
           color: ColorConsts.kBodyTextColor,
           size: 16,
         ),
-        Padding(
+        Container(
+          width: MediaQuery.of(context).size.width * 0.65,
           padding: const EdgeInsets.only(left: 7, right: 10),
           child: Text(booking!.about!,
+              maxLines: 5,
               overflow: TextOverflow.visible,
               style: AppStyles.caption(
                 color: ColorConsts.kHeadingsAndLogosColor,
@@ -428,7 +430,7 @@ class BookingTile extends StatelessWidget {
           const SizedBox(
             height: 12,
           ),
-          bookingMessage(),
+          bookingMessage(context),
         ],
       ),
     );
