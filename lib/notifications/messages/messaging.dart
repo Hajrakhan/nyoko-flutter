@@ -16,6 +16,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/models/chat_model.dart';
@@ -158,10 +159,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                             radius: 20,
                             backgroundImage: NetworkImage(widget.avatar!),
                           )
-                        : const Icon(
-                            Icons.person,
-                            size: 40,
-                          ),
+                        : defaultUserIcon(size: 20),
                     const SizedBox(
                       width: 10,
                     ),
@@ -998,10 +996,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                   radius: 10,
                   backgroundImage: NetworkImage(widget.avatar!),
                 )
-              : const CircleAvatar(
-                  radius: 10,
-                  child: Icon(Icons.person),
-                ),
+              : defaultUserIcon(size: 10),
           const SizedBox(
               width: 8.0), // Adds some space between the avatar and the name
           Text(widget.name!,

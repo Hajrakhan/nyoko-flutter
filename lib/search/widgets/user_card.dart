@@ -5,6 +5,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
 
@@ -74,27 +75,30 @@ class UserCard extends StatelessWidget {
             left: 0,
             child: Row(
               children: [
-                Container(
-                  height: 84,
-                  width: 84,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(42),
-                    border: Border.all(
-                      color: ColorConsts.kCardsColor,
-                      width: 1,
-                    ),
-                    image: DecorationImage(
-                      image: user!.photographer!.profilePhoto != null
-                          ? imageLoaderProvider(
-                              user!.photographer!.profilePhoto!,
-                            )
-                          : imageLoaderProvider(
-                              'https://picsum.photos/250?image=9',
-                            ),
-                      fit: BoxFit.cover,
+                if (user!.photographer!.profilePhoto == null)
+                  defaultUserIcon(size: 42)
+                else
+                  Container(
+                    height: 84,
+                    width: 84,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(42),
+                      border: Border.all(
+                        color: ColorConsts.kCardsColor,
+                        width: 1,
+                      ),
+                      image: DecorationImage(
+                        image: user!.photographer!.profilePhoto != null
+                            ? imageLoaderProvider(
+                                user!.photographer!.profilePhoto!,
+                              )
+                            : imageLoaderProvider(
+                                'https://picsum.photos/250?image=9',
+                              ),
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
-                ),
               ],
             ),
           ),

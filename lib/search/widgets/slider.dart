@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/default_image_placeholder.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:carousel_slider_plus/carousel_slider_plus.dart';
@@ -20,20 +21,22 @@ class _ImagesSliderState extends State<ImagesSlider> {
   @override
   Widget build(BuildContext context) {
     return widget.portfolio!.portfolioImages!.isEmpty
-        ? Container(
-            height: 200,
-            decoration: BoxDecoration(
-              borderRadius:
-                  BorderRadius.circular(AlignmentConstants.borderRadius),
-              image: DecorationImage(
-                image: CachedNetworkImageProvider(
-                    widget.portfolio!.coverPhoto == null
-                        ? 'https://via.placeholder.com/150'
-                        : "${widget.portfolio!.coverPhoto}"),
-                fit: BoxFit.cover,
-              ),
-            ),
-          )
+        ? widget.portfolio!.coverPhoto == null
+            ? defaultImagePlaceholder()
+            : Container(
+                height: 200,
+                decoration: BoxDecoration(
+                  borderRadius:
+                      BorderRadius.circular(AlignmentConstants.borderRadius),
+                  image: DecorationImage(
+                    image: CachedNetworkImageProvider(
+                        widget.portfolio!.coverPhoto == null
+                            ? 'https://via.placeholder.com/150'
+                            : "${widget.portfolio!.coverPhoto}"),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              )
         : CarouselSlider(
             options: CarouselOptions(
               aspectRatio: 16 / 9,

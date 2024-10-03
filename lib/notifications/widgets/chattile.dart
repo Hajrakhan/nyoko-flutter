@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 
 Widget chatTile(
     {required String? title,
@@ -19,15 +20,7 @@ Widget chatTile(
       contentPadding: const EdgeInsets.symmetric(
           vertical: AlignmentConstants.spaceBetweenCards, horizontal: 0),
       leading: image == '' || image == null
-          ? const CircleAvatar(
-              radius: 30,
-              backgroundColor: ColorConsts.kCardsColor,
-              child: Icon(
-                Icons.person,
-                color: Colors.black,
-                size: 30,
-              ),
-            )
+          ? defaultUserIcon()
           : Container(
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,

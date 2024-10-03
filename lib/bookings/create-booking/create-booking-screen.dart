@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
@@ -381,10 +382,12 @@ class CreateBookingScreen extends StatelessWidget {
         padding: const EdgeInsets.all(27),
         child: Row(
           children: [
-            CircleAvatar(
-              radius: 40,
-              backgroundImage: NetworkImage(profile.profilePhoto ?? ''),
-            ),
+            profile.profilePhoto == null
+                ? defaultUserIcon(size: 40)
+                : CircleAvatar(
+                    radius: 40,
+                    backgroundImage: NetworkImage(profile.profilePhoto ?? ''),
+                  ),
             const SizedBox(
               width: 10,
             ),
@@ -392,8 +395,7 @@ class CreateBookingScreen extends StatelessWidget {
               child: createBookingController.selectedPkg != null
                   ? RichText(
                       text: TextSpan(
-                        text: createBookingController
-                                    .selectedPkg!.value.name !=
+                        text: createBookingController.selectedPkg!.value.name !=
                                 null
                             ? '${createBookingController.selectedPkg!.value.name} '
                             : "",

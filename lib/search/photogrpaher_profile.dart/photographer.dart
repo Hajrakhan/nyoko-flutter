@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -174,17 +175,20 @@ class PhotographerProfile extends StatelessWidget {
         children: [
           Column(
             children: [
-              SizedBox(
-                height: 100,
-                width: 100,
-                child: imageLoader(
-                  profile.profilePhoto == null
-                      ? 'https://via.placeholder.com/150'
-                      : '${profile.profilePhoto}',
-                  fit: BoxFit.cover,
-                  borderRadius: [12, 12, 12, 12],
+              if (profile.profilePhoto == null)
+                defaultUserIcon(size: 100, square: true)
+              else
+                SizedBox(
+                  height: 100,
+                  width: 100,
+                  child: imageLoader(
+                    profile.profilePhoto == null
+                        ? 'https://via.placeholder.com/150'
+                        : '${profile.profilePhoto}',
+                    fit: BoxFit.cover,
+                    borderRadius: [12, 12, 12, 12],
+                  ),
                 ),
-              ),
               const SizedBox(height: 10),
               if (profile.dataVerified == true)
                 const Text(
@@ -740,16 +744,19 @@ class PhotographerProfile extends StatelessWidget {
                   const SizedBox(
                     height: 20,
                   ),
-                  ClipOval(
-                    child: imageLoader(
-                      snapshot.profilePhoto ??
-                          'https://via.placeholder.com/150',
-                      height: 90,
-                      width: 90,
-                      fit: BoxFit.cover,
-                      borderRadius: [12, 12, 12, 12],
+                  if (snapshot.profilePhoto == null)
+                    defaultUserIcon(size: 90, square: true)
+                  else
+                    ClipOval(
+                      child: imageLoader(
+                        snapshot.profilePhoto ??
+                            'https://via.placeholder.com/150',
+                        height: 90,
+                        width: 90,
+                        fit: BoxFit.cover,
+                        borderRadius: [12, 12, 12, 12],
+                      ),
                     ),
-                  ),
                   Container(
                       padding: const EdgeInsets.only(top: 10, bottom: 5),
                       child: Text(

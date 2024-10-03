@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -345,15 +346,7 @@ class ReviseBookingScreen extends StatelessWidget {
         child: Row(
           children: [
             bookingModel.user!.profilePhoto == ""
-                ? const CircleAvatar(
-                    radius: 35,
-                    backgroundColor: ColorConsts.darkGrey,
-                    child: Icon(
-                      Icons.person,
-                      color: Colors.black,
-                      size: 50,
-                    ),
-                  )
+                ? defaultUserIcon(size: 40)
                 : CircleAvatar(
                     radius: 40,
                     backgroundImage: ProfileController().isVerifiedPhotographer
@@ -368,7 +361,8 @@ class ReviseBookingScreen extends StatelessWidget {
               child: createBookingController.selectedPkg != null
                   ? RichText(
                       text: TextSpan(
-                        text: createBookingController.selectedPkg!.value.name!.capitalize,
+                        text: createBookingController
+                            .selectedPkg!.value.name!.capitalize,
                         style: const TextStyle(
                           fontSize: 15,
                           fontFamily: kFontFamily,
@@ -396,8 +390,10 @@ class ReviseBookingScreen extends StatelessWidget {
                           ),
                           TextSpan(
                             text: ProfileController().isVerifiedPhotographer
-                                ? '${bookingModel.user!.firstName ?? ''} ${bookingModel.user!.lastName ?? ''}'.capitalize
-                                : '${bookingModel.photographer!.firstName ?? ''} ${bookingModel.photographer!.lastName ?? ''}'.capitalize,
+                                ? '${bookingModel.user!.firstName ?? ''} ${bookingModel.user!.lastName ?? ''}'
+                                    .capitalize
+                                : '${bookingModel.photographer!.firstName ?? ''} ${bookingModel.photographer!.lastName ?? ''}'
+                                    .capitalize,
                             style: const TextStyle(
                               fontSize: 15,
                               fontFamily: kFontFamily,

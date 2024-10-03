@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:readmore/readmore.dart';
@@ -27,13 +28,28 @@ Widget reviewCard(Review review, bool asPhotographer) {
           children: [
             Row(
               children: [
-                CircleAvatar(
-                  radius: 35,
-                  backgroundImage: NetworkImage((asPhotographer == true
-                          ? review.userId!.profilePhoto
-                          : review.photographerId!.profilePhoto) ??
-                      'https://www.pngitem.com/pimgs/m/146-1468479_my-profile-icon-blank-profile-picture-circle-hd.png'),
-                ),
+                if (asPhotographer == true)
+                  review.userId!.profilePhoto == null
+                      ? defaultUserIcon(
+                          size: 35,
+                        )
+                      : CircleAvatar(
+                          radius: 35,
+                          backgroundImage: NetworkImage(review
+                                  .userId!.profilePhoto ??
+                              'https://www.pngitem.com/pimgs/m/146-1468479_my-profile-icon-blank-profile-picture-circle-hd.png'),
+                        )
+                else
+                  review.photographerId!.profilePhoto == null
+                      ? defaultUserIcon(
+                          size: 35,
+                        )
+                      : CircleAvatar(
+                          radius: 35,
+                          backgroundImage: NetworkImage(review
+                                  .photographerId!.profilePhoto ??
+                              'https://www.pngitem.com/pimgs/m/146-1468479_my-profile-icon-blank-profile-picture-circle-hd.png'),
+                        ),
                 const SizedBox(
                   width: 10,
                 ),
