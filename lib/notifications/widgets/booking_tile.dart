@@ -322,7 +322,8 @@ class BookingTile extends StatelessWidget {
                 builder: (context, snapshot) {
                   return Padding(
                     padding: const EdgeInsets.only(left: 7),
-                    child: Text('${snapshot.data} ${bookingModel.price!}',
+                    child: Text(
+                        '${snapshot.data} ${ProfileController().isVerifiedPhotographer ? bookingModel.photographerCurrencyPrice : bookingModel.userCurrencyPrice!}',
                         style: AppStyles.caption(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   );
