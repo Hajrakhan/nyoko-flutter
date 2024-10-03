@@ -205,13 +205,14 @@ class CreateBookingController extends GetxController {
 
     EasyLoading.dismiss();
     if (status == 201) {
+      Navigator.of(context).pop();
+
       FirebaseAnalytics.instance
           .logEvent(name: 'booking_request_sent', parameters: {
         'package_id': selectedPkg!.value.id ?? 0,
         'location': location.value,
       });
       showSnackBar("Booking revision request sent", true, context);
-      Navigator.of(context).pop();
     } else {
       isError.value = true;
       error.value = "This slot is not available";

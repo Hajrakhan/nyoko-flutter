@@ -344,12 +344,23 @@ class ReviseBookingScreen extends StatelessWidget {
             const EdgeInsets.only(top: 27, bottom: 20, left: 20, right: 20),
         child: Row(
           children: [
-            CircleAvatar(
-              radius: 40,
-              backgroundImage: ProfileController().isVerifiedPhotographer
-                  ? NetworkImage(bookingModel.user!.profilePhoto ?? '')
-                  : NetworkImage(bookingModel.photographer!.profilePhoto ?? ''),
-            ),
+            bookingModel.user!.profilePhoto == ""
+                ? const CircleAvatar(
+                    radius: 35,
+                    backgroundColor: ColorConsts.darkGrey,
+                    child: Icon(
+                      Icons.person,
+                      color: Colors.black,
+                      size: 50,
+                    ),
+                  )
+                : CircleAvatar(
+                    radius: 40,
+                    backgroundImage: ProfileController().isVerifiedPhotographer
+                        ? NetworkImage(bookingModel.user!.profilePhoto ?? '')
+                        : NetworkImage(
+                            bookingModel.photographer!.profilePhoto ?? ''),
+                  ),
             const SizedBox(
               width: 10,
             ),
@@ -357,7 +368,7 @@ class ReviseBookingScreen extends StatelessWidget {
               child: createBookingController.selectedPkg != null
                   ? RichText(
                       text: TextSpan(
-                        text: createBookingController.selectedPkg!.value.name,
+                        text: createBookingController.selectedPkg!.value.name!.capitalize,
                         style: const TextStyle(
                           fontSize: 15,
                           fontFamily: kFontFamily,
@@ -385,8 +396,8 @@ class ReviseBookingScreen extends StatelessWidget {
                           ),
                           TextSpan(
                             text: ProfileController().isVerifiedPhotographer
-                                ? '${bookingModel.user!.firstName ?? ''} ${bookingModel.user!.lastName ?? ''}'
-                                : '${bookingModel.photographer!.firstName ?? ''} ${bookingModel.photographer!.lastName ?? ''}',
+                                ? '${bookingModel.user!.firstName ?? ''} ${bookingModel.user!.lastName ?? ''}'.capitalize
+                                : '${bookingModel.photographer!.firstName ?? ''} ${bookingModel.photographer!.lastName ?? ''}'.capitalize,
                             style: const TextStyle(
                               fontSize: 15,
                               fontFamily: kFontFamily,
