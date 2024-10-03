@@ -132,7 +132,7 @@ class BookingTile extends StatelessWidget {
                   screen: ReviseBookingScreen(
                       bookingModel: booking!, chatId: chatId));
             },
-            text: "Request a revision",
+            text: "Request a Revision",
           ),
         ],
       ),

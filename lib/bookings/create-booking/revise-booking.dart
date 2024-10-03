@@ -288,7 +288,7 @@ class ReviseBookingScreen extends StatelessWidget {
                 ),
                 child: Text(
                   ProfileController().isVerifiedPhotographer
-                      ? 'Request a revision'
+                      ? 'Request a Revision'
                       : 'Send Revision Request',
                   style: const TextStyle(
                     color: Colors.black,
