@@ -5,7 +5,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import '../dashboard-controller.dart';
 
 class LeaderBoardScreen extends StatelessWidget {
-  LeaderBoardScreen({super.key});
+  const LeaderBoardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +86,7 @@ class LeaderBoardScreen extends StatelessWidget {
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: dashboardController
-                                .topTenModel.value!.data!.length,
+                                .topTenModel.value.data!.length,
                             itemBuilder: (context, index) {
                               return Container(
                                 margin:
@@ -135,7 +135,7 @@ class LeaderBoardScreen extends StatelessWidget {
                                     Expanded(
                                       flex: 3,
                                       child: Text(
-                                        '${dashboardController.topTenModel.value!.data![index].photographerFirstName!.trim()} ${dashboardController.topTenModel.value!.data![index].photographerLastName!.trim()}',
+                                        '${dashboardController.topTenModel.value.data![index].photographerFirstName!.trim()} ${dashboardController.topTenModel.value.data![index].photographerLastName!.trim()}',
                                         textAlign: TextAlign.center,
                                         style: const TextStyle(
                                           color: ColorConsts
@@ -150,7 +150,7 @@ class LeaderBoardScreen extends StatelessWidget {
                                         padding:
                                             const EdgeInsets.only(right: 10),
                                         child: Text(
-                                          '${dashboardController.topTenModel.value.data![index].completedBookings.toString()}',
+                                          dashboardController.topTenModel.value.data![index].completedBookings.toString(),
                                           textAlign: TextAlign.center,
                                           style: const TextStyle(
                                             color: ColorConsts

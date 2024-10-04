@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
@@ -14,10 +13,10 @@ import 'package:nyoko/settings/widgets/field-shimmer-loader.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:shimmer/shimmer.dart';
 
 class FeedBackScreen extends StatelessWidget {
-  FeedBackScreen({super.key});
+  const FeedBackScreen({super.key});
+  @override
   Widget build(BuildContext context) {
     ProfileController profileController = Get.put(ProfileController());
     profileController.getProfile();

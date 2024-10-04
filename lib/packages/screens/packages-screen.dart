@@ -1,15 +1,15 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/view-package.dart';
 import 'package:nyoko/packages/widgets/createpackagebtn.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
@@ -20,6 +20,8 @@ class PackagesScreen extends StatelessWidget {
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
   PackagesController packagesController = Get.find();
+
+  PackagesScreen({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -215,36 +217,8 @@ class PackagesScreen extends StatelessWidget {
           children: [
             Hero(
               tag: 'packageImage$image$id',
-              child: CachedNetworkImage(
-                imageUrl: image,
-                imageBuilder: (context, imageProvider) => Container(
-                  height: 200,
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(7),
-                      topRight: Radius.circular(7),
-                    ),
-                    image: DecorationImage(
-                      image: imageProvider,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                placeholder: (context, url) => Center(
-                  child: Shimmer.fromColors(
-                    baseColor: Colors.black,
-                    highlightColor: Colors.grey,
-                    child: const SizedBox(
-                      height: 200,
-                      child: Icon(
-                        Icons.image,
-                        size: 50,
-                      ),
-                    ),
-                  ),
-                ),
-                errorWidget: (context, url, error) => const Icon(Icons.error),
-              ),
+              child:
+                  imageLoader(image, borderRadius: [10, 10, 0, 0], height: 200),
             ),
             const SizedBox(height: 20),
             Row(

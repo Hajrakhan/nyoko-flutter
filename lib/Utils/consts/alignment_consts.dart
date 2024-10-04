@@ -1,6 +1,6 @@
 class AlignmentConstants {
-  static const topPadding = 75.0;
-  static const bottomPadding = 100.0;
+  static const topPadding = 35.0;
+  static const bottomPadding = 35.0;
 
   static const horizontalPadding = 22.0;
   static const spaceBetweenCards = 10.0;

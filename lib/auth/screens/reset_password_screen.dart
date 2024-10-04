@@ -93,7 +93,7 @@ class ResetPassScreen extends StatelessWidget {
                                 obscureText: false,
                                 inputType: TextInputType.emailAddress,
                                 validator: (value) {
-                                  if (value!.isEmpty) {}
+                                  if (value.isEmpty) {}
                                   return null;
                                 },
                                 readOnly: true),

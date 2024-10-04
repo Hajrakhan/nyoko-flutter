@@ -1,18 +1,16 @@
 import 'dart:io';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:photo_view/photo_view.dart';
 
 bookingImagePreview(context, currentIndex) {
   FileManagerController fileManagerController = Get.find();
   PageController pageController = PageController(initialPage: currentIndex);
-  print(fileManagerController.allFiles[currentIndex]["url"].split("/"));
-
   showDialog(
     context: context,
     builder: (BuildContext context) {
@@ -49,7 +47,7 @@ bookingImagePreview(context, currentIndex) {
                               enableRotation: true,
                             )
                           : PhotoView(
-                              imageProvider: CachedNetworkImageProvider(
+                              imageProvider: imageLoaderProvider(
                                   fileManagerController.allFiles[currentIndex]
                                       ['url']),
                               minScale: PhotoViewComputedScale.contained * 0.8,
@@ -80,7 +78,7 @@ bookingImagePreview(context, currentIndex) {
                           ),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 50,
                       ),
                     ],
@@ -142,9 +140,9 @@ bookingImagePreview(context, currentIndex) {
                                       ),
                                       fit: BoxFit.cover,
                                     )
-                                  : CachedNetworkImage(
-                                      imageUrl: fileManagerController
-                                          .allFiles[index]["url"],
+                                  : imageLoader(
+                                      fileManagerController.allFiles[index]
+                                          ["url"],
                                       fit: BoxFit.cover,
                                     ),
                             ),

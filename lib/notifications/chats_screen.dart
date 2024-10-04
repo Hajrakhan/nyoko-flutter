@@ -8,6 +8,8 @@ import 'package:nyoko/notifications/tabs/chat_tab.dart';
 class ChatsScreen extends StatelessWidget {
   NotificationController notificationController = Get.find();
 
+  ChatsScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -21,7 +23,7 @@ class ChatsScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ReusedWidgets.topBar(title: "Inbox"),
-            Expanded(
+            const Expanded(
               flex: 9,
               child: ChatTab(),
             )

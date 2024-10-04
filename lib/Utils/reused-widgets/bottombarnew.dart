@@ -2,7 +2,6 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -12,13 +11,13 @@ import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/dashboard/dashboard.dart';
 import 'package:nyoko/notifications/chats_screen.dart';
 import 'package:nyoko/notifications/notification_screen_user.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/search/controller/home_controller.dart';
 import 'package:nyoko/search/screens/home_screen.dart';
 import 'package:nyoko/notifications/notification_screen.dart';
 import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class BottombarController extends GetxController {
@@ -32,10 +31,6 @@ class BottombarController extends GetxController {
   HomeController homeController = Get.find();
 
   oninit() {}
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   get notificationOnOtherSide =>
       notificationController.haveNewNotificationsOnOtherSide == null
@@ -122,7 +117,7 @@ class BottomBarNew extends StatelessWidget {
       PhotoshootScreen(),
       ChatsScreen(),
       NotificationsScreenUser(),
-      SettingScreen(),
+      const SettingScreen(),
     ];
   }
 
@@ -132,7 +127,7 @@ class BottomBarNew extends StatelessWidget {
       PhotoshootScreen(),
       const CalenderScreen(),
       NotificationsScreenPhotographer(),
-      SettingScreen(),
+      const SettingScreen(),
     ];
   }
 
@@ -164,9 +159,9 @@ class BottomBarNew extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         restorationId: 'bottombarnew',
-        body: Obx(() => PersistentTabView(
+        body: Obx(() => SafeArea(
+                child: PersistentTabView(
               context,
-
               controller: bottombarController.controller,
               padding: EdgeInsets.zero,
 
@@ -187,6 +182,7 @@ class BottomBarNew extends StatelessWidget {
               resizeToAvoidBottomInset: false,
               hideNavigationBarWhenKeyboardAppears: true,
               stateManagement: true,
+              isVisible: !isKeyboardOpen(Get.context ?? context),
               // popAllScreensOnTapAnyTabs: true,
               popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
 
@@ -202,7 +198,7 @@ class BottomBarNew extends StatelessWidget {
                   ),
                 ),
               ), //if keyboard is open if open set margin to 0 else set margin to 50
-
+              popAllScreensOnTapAnyTabs: true,
               // popAllScreensOnTapOfSelectedTab: true,
               // popActionScreens: PopActionScreensType.all,
 
@@ -222,7 +218,7 @@ class BottomBarNew extends StatelessWidget {
               ),
               navBarHeight: 70,
               navBarStyle: NavBarStyle.style3,
-            )));
+            ))));
   }
 
   PersistentBottomNavBarItem customNavBarItem(
@@ -463,4 +459,8 @@ class BottomBarNew extends StatelessWidget {
         activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorSecondary: ColorConsts.otherGrey,
       );
+}
+
+bool isKeyboardOpen(context) {
+  return MediaQuery.of(context).viewInsets.bottom > 0;
 }

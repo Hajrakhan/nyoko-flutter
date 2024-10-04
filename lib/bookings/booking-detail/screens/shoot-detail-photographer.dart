@@ -11,10 +11,8 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/booking-detail/widgets/reused-widgets.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/photovault/upload.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
-import 'package:nyoko/settings/widgets/reused-widgets.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 Widget uploadPhotosButton(bookingStatus, bookingId, context) {
   final formKey = GlobalKey<FormState>();
@@ -75,7 +73,7 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
                                 Center(
                                   child: Container(
                                     alignment: Alignment.center,
-                                    padding: EdgeInsets.only(top: 7),
+                                    padding: const EdgeInsets.only(top: 7),
                                     width: 40,
                                     child: const Divider(
                                         thickness: 5, color: ColorConsts.other),
@@ -178,17 +176,17 @@ Widget uploadPhotosButton(bookingStatus, bookingId, context) {
                                         },
                                         style: ButtonStyle(
                                           backgroundColor:
-                                              MaterialStateProperty.all(
+                                              WidgetStateProperty.all(
                                                   ColorConsts
                                                       .kHeadingsAndLogosColor),
-                                          shape: MaterialStateProperty.all<
+                                          shape: WidgetStateProperty.all<
                                               RoundedRectangleBorder>(
                                             RoundedRectangleBorder(
                                               borderRadius:
                                                   BorderRadius.circular(7),
                                             ),
                                           ),
-                                          padding: MaterialStateProperty.all(
+                                          padding: WidgetStateProperty.all(
                                             const EdgeInsets.symmetric(
                                                 vertical: 10, horizontal: 25),
                                           ),

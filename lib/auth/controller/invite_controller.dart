@@ -10,16 +10,9 @@ import 'package:nyoko/backend/auth.dart';
 
 class SignupInviteController extends GetxController {
   Rx<bool> isError = false.obs;
-  final RxList<TextEditingController> otpControllers = List.generate(
-    6,
-    (_) => TextEditingController(),
-  ).obs;
-  final Rx<FocusNode> focusNode1 = FocusNode().obs;
-  final Rx<FocusNode> focusNode2 = FocusNode().obs;
-  final Rx<FocusNode> focusNode3 = FocusNode().obs;
-  final Rx<FocusNode> focusNode4 = FocusNode().obs;
-  final Rx<FocusNode> focusNode5 = FocusNode().obs;
-  final Rx<FocusNode> focusNode6 = FocusNode().obs;
+  final formKey2 = GlobalKey<FormState>();
+  final TextEditingController otpController = TextEditingController();
+  final Rx<FocusNode> focusNode = FocusNode().obs;
 
   Rx<TextEditingController> emailController = TextEditingController().obs;
   Rx<String> error = ''.obs;
@@ -34,44 +27,15 @@ class SignupInviteController extends GetxController {
 
   @override
   void dispose() {
-    for (var controller in otpControllers.value) {
-      controller.dispose();
-    }
-    focusNode1.value.dispose();
-    focusNode2.value.dispose();
-    focusNode3.value.dispose();
-    focusNode4.value.dispose();
-    focusNode5.value.dispose();
-    focusNode6.value.dispose();
+    otpController.dispose();
+    focusNode.value.dispose();
 
     super.dispose();
   }
 
-  FocusNode getFocusNode(int index) {
-    switch (index) {
-      case 0:
-        return focusNode1.value;
-      case 1:
-        return focusNode2.value;
-      case 2:
-        return focusNode3.value;
-      case 3:
-        return focusNode4.value;
-      case 4:
-        return focusNode5.value;
-      case 5:
-        return focusNode6.value;
-
-      default:
-        return focusNode1.value;
-    }
-  }
-
   reset() {
     isError.value = false;
-    otpControllers.forEach((element) {
-      element.text = "";
-    });
+    otpController.clear();
 
     error = ''.obs;
   }
@@ -81,7 +45,7 @@ class SignupInviteController extends GetxController {
     error.value = "";
     EasyLoading.show(status: LoadingMessage.verifyingInvitationCode);
     Auth.verifyInvite(
-      otpControllers.map((controller) => controller.text).toList().join(),
+      otpController.text,
     ).then((value) {
       if (value == 200) {
         Get.delete<SignupController>();

@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -15,24 +14,20 @@ import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/messages/Widgets/show_messages.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
-import 'package:nyoko/notifications/widgets/booking_tile.dart';
-import 'package:nyoko/notifications/widgets/image_tile.dart';
-import 'package:nyoko/notifications/widgets/map_tile.dart';
-import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:photo_view/photo_view.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class MessagingScreen extends StatefulWidget {
@@ -55,20 +50,23 @@ class MessagingScreen extends StatefulWidget {
 
 class _MessagingScreenState extends State<MessagingScreen> {
   bool? bottomsheets = false;
-  final ScrollController _scrollController = ScrollController();
   final TextEditingController _messageController = TextEditingController();
   bool isLoading = false;
   final FocusNode _focusNode = FocusNode(
     canRequestFocus: true,
   );
+  final FocusNode _locationFocusNode = FocusNode(
+    canRequestFocus: true,
+  );
   LatLng? myLocation = const LatLng(25.270192, 51.528550);
-  double _sizeKbs = 0;
+  final double _sizeKbs = 0;
   final int maxSizeKbs = 19 * 1024;
   final TextEditingController _searchController = TextEditingController();
   bool isMapDragged = false;
   List<XFile> image = [];
   FilePickerResult? filePicked;
-  Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
+  final Completer<GoogleMapController> _controller =
+      Completer<GoogleMapController>();
   GoogleMapController? mapController;
   MessagingController messagingController = Get.put(MessagingController());
   int currentIndex = 0;
@@ -85,6 +83,13 @@ class _MessagingScreenState extends State<MessagingScreen> {
     }
 
     super.initState();
+    messagingController.initMessagesPagingController();
+    messagingController.messagesPagingController.value
+        .addPageRequestListener((pageKey) {
+      if (messagingController.currentChatId.value != 0) {
+        messagingController.getPaginatedMessages(pageKey, widget.chatId);
+      }
+    });
     messagingController
         .connectToChat(widget.chatId)
         .then((value) => messagingController.seen(widget.chatId));
@@ -105,11 +110,25 @@ class _MessagingScreenState extends State<MessagingScreen> {
   }
 
   @override
+  void dispose() {
+    messagingController.disconnectFromChat();
+
+    super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    messagingController.currentChatId.value = widget.chatId;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-        onWillPop: () async {
+    return PopScope(
+        onPopInvokedWithResult: (did, data) {
+          messagingController.currentChatId.value = 0;
           messagingController.disconnectFromChat();
-          return true;
+          messagingController.clearMessages();
         },
         child: Obx(
           () => Scaffold(
@@ -130,7 +149,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       withNavBar: true,
                       screen: PhotographerProfile(
                         id: widget.id!,
-                        fromChat: true,
+                        fromChat: false,
                       ));
                 },
                 child: Row(
@@ -140,19 +159,28 @@ class _MessagingScreenState extends State<MessagingScreen> {
                             radius: 20,
                             backgroundImage: NetworkImage(widget.avatar!),
                           )
-                        : const Icon(
-                            Icons.person,
-                            size: 40,
-                          ),
+                        : defaultUserIcon(size: 20),
                     const SizedBox(
                       width: 10,
                     ),
-                    Text(
-                      '${widget.name}'.capitalize!,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${widget.name}'.capitalize!,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          messagingController.connectingToChat.value,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -174,180 +202,11 @@ class _MessagingScreenState extends State<MessagingScreen> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Expanded(
-                        child: messagingController.chatIsLoading.value == true
-                            ? ListView.builder(
-                                itemCount: 10,
-                                itemBuilder: (context, index) {
-                                  return Shimmer.fromColors(
-                                    baseColor: Colors.grey[300]!,
-                                    highlightColor:
-                                        const Color.fromRGBO(245, 245, 245, 1)!,
-                                    child: Container(
-                                      padding: const EdgeInsets.only(
-                                          top: 8, left: 8, right: 8),
-                                      margin: const EdgeInsets.only(bottom: 10),
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Container(
-                                            width: 40,
-                                            height: 40,
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              borderRadius:
-                                                  BorderRadius.circular(40),
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            width: 8,
-                                          ),
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Container(
-                                                  width: double.infinity,
-                                                  height: 8,
-                                                  color: Colors.white,
-                                                ),
-                                                const SizedBox(
-                                                  height: 8,
-                                                ),
-                                                Container(
-                                                  width: double.infinity,
-                                                  height: 8,
-                                                  color: Colors.white,
-                                                ),
-                                                const SizedBox(
-                                                  height: 8,
-                                                ),
-                                                Container(
-                                                  width: 40,
-                                                  height: 8,
-                                                  color: Colors.white,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  );
-                                },
-                              )
-                            : ListView.builder(
-                                controller: _scrollController,
-                                itemCount: messagingController.messages.length,
-                                reverse: true,
-                                itemBuilder: (context, index) {
-                                  if (messagingController
-                                          .messages[index].type ==
-                                      "text") {
-                                    return MessageTile(
-                                        isRead: messagingController
-                                                .messages[index].seen ??
-                                            false,
-                                        time: timeAgo(messagingController
-                                            .messages[index].created),
-                                        profileImageUrl:
-                                            '${messagingController.messages[index].userId!.profilePhoto}',
-                                        message: messagingController
-                                                .messages[index].message ??
-                                            '',
-                                        isMe: ProfileController().isMe(null,
-                                            username: messagingController
-                                                .messages[index]
-                                                .userId
-                                                ?.username));
-                                  } else if (messageTypeBookings.contains(
-                                      messagingController
-                                          .messages[index].type)) {
-                                    return BookingTile(
-                                        price: ProfileController()
-                                                .isVerifiedPhotographer
-                                            ? messagingController
-                                                .messages[index]
-                                                .bookingModel!
-                                                .photographerCurrencyPrice!
-                                                .toString()
-                                            : messagingController
-                                                .messages[index]
-                                                .bookingModel!
-                                                .userCurrencyPrice!
-                                                .toString(),
-                                        index: index,
-                                        messageId: messagingController
-                                            .messages[index].id,
-                                        type: messagingController
-                                            .messages[index].type!,
-                                        name: widget.name,
-                                        chatId: messagingController
-                                            .messages[index].chatId!,
-                                        isMe: ProfileController().isMe(null,
-                                            username: messagingController
-                                                .messages[index]
-                                                .userId
-                                                ?.username),
-                                        booking: messagingController
-                                            .messages[index].bookingModel,
-                                        bookingId: int.parse(messagingController
-                                            .messages[index].message!));
-                                  } else if (messageImageTypes.contains(
-                                      messagingController
-                                          .messages[index].type)) {
-                                    return ImageTile(
-                                        index: index,
-                                        messageId: messagingController
-                                            .messages[index].id,
-                                        type: "Photo",
-                                        name: widget.name,
-                                        chatId: messagingController
-                                            .messages[index].chatId!,
-                                        isMe: ProfileController().isMe(null,
-                                            username: messagingController
-                                                .messages[index]
-                                                .userId
-                                                ?.username));
-                                  } else if (messageDocTypes.contains(
-                                      messagingController
-                                          .messages[index].type)) {
-                                    print(messagingController
-                                        .messages[index].fileMessage!.file);
-                                    return ImageTile(
-                                        index: index,
-                                        messageId: messagingController
-                                            .messages[index].id,
-                                        type: "File",
-                                        name: widget.name,
-                                        chatId: messagingController
-                                            .messages[index].chatId!,
-                                        isMe: ProfileController().isMe(null,
-                                            username: messagingController
-                                                .messages[index]
-                                                .userId
-                                                ?.username));
-                                  } else {
-                                    // return
-                                    return MapTile(
-                                        cameraPosition: CameraPosition(
-                                          target: messagingController
-                                              .messages[index].latlng!,
-                                          zoom: 16,
-                                        ),
-                                        latLng: messagingController
-                                            .messages[index!].latlng!,
-                                        index: index,
-                                        isMe: ProfileController().isMe(null,
-                                            username: messagingController
-                                                .messages[index]
-                                                .userId
-                                                ?.username));
-                                  }
-                                })),
+                      child: showMessages(widget.chatId, messagingController,
+                          widget.name ?? ''),
+                    ),
                     Container(
-                      padding: MediaQuery.of(context).viewInsets,
+                      // padding: MediaQuery.of(context).viewInsets,
                       decoration: const BoxDecoration(
                         color: ColorConsts.kCardsColor,
                       ),
@@ -503,20 +362,24 @@ class _MessagingScreenState extends State<MessagingScreen> {
   selectImageFromGallery() async {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker()
-          .pickMultiImage(
-              requestFullMetadata: false, imageQuality: 100, limit: 10)
-          .then((value) async {
-        setState(() {
-          bottomsheets = false;
-        });
-        if (value.isNotEmpty) {
+      pickImages(
+        maxWidth: 1920,
+        maxHeight: 1080,
+        imageQuality: 80,
+      ).then((value) async {
+        if (value != null) {
           setState(() {
-            image = value;
-            currentIndex = 0;
+            bottomsheets = false;
           });
-
-          _showImagePreview(context);
+          if (value.isNotEmpty) {
+            setState(() {
+              image = value;
+              currentIndex = 0;
+            });
+            if (mounted) {
+              _showImagePreview(context);
+            }
+          }
         }
       });
     }
@@ -525,9 +388,12 @@ class _MessagingScreenState extends State<MessagingScreen> {
   selectImageFromCamera() async {
     bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker()
-          .pickImage(source: ImageSource.camera, requestFullMetadata: false)
-          .then((value) async {
+      pickImage(
+        source: ImageSource.camera,
+        maxWidth: 1920,
+        maxHeight: 1080,
+        imageQuality: 80,
+      ).then((value) async {
         setState(() {
           bottomsheets = false;
         });
@@ -536,7 +402,9 @@ class _MessagingScreenState extends State<MessagingScreen> {
             image = [value];
             currentIndex = 0;
           });
-          _showImagePreview(context);
+          if (mounted) {
+            _showImagePreview(context);
+          }
         }
       });
     }
@@ -556,7 +424,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
       });
 
       if (result != null) {
-        final size = result!.files.first.size;
+        final size = result.files.first.size;
         if (_sizeKbs > maxSizeKbs) {
           showSnackBar(
               "Unable to send file as the file size is greater than 16mb.",
@@ -573,184 +441,214 @@ class _MessagingScreenState extends State<MessagingScreen> {
   selectLocation() {
     return showDialog(
         context: context,
+        barrierColor: Colors.black.withOpacity(0.9),
         builder: (BuildContext context) {
-          return Dialog(
-              backgroundColor: Colors.transparent,
-              insetPadding: const EdgeInsets.only(bottom: 70),
-              child: Stack(
-                children: [
-                  Container(
-                    height: MediaQuery.of(context).size.height * 0.9,
-                    width: MediaQuery.of(context).size.width,
-                    color: ColorConsts.kBackgroundColor,
-                  ),
-                  Positioned(
-                      top: 10,
-                      left: 10,
-                      child: Container(
-                        width: MediaQuery.of(context).size.width,
-                        child: Row(children: [
-                          Expanded(
-                            flex: 1,
-                            child: InkWell(
-                                onTap: () {
-                                  Navigator.of(context).pop();
+          return Scaffold(
+            resizeToAvoidBottomInset: false,
+            backgroundColor: Colors.transparent,
+            body: GestureDetector(
+              onTap: () {
+                _locationFocusNode.unfocus();
+              },
+              child: LayoutBuilder(builder: (context, constraints) {
+                return Dialog(
+                  backgroundColor: Colors.transparent,
+                  insetPadding: const EdgeInsets.only(bottom: 70),
+                  child: SingleChildScrollView(
+                    child: Stack(
+                      children: [
+                        Container(
+                          height: constraints.maxHeight * 0.9,
+                          width: constraints.maxWidth,
+                          color: ColorConsts.kBackgroundColor,
+                        ),
+                        Positioned(
+                            top: 10,
+                            left: 10,
+                            child: SizedBox(
+                              width: MediaQuery.of(context).size.width,
+                              child: Row(children: [
+                                Expanded(
+                                  flex: 1,
+                                  child: InkWell(
+                                      onTap: () {
+                                        Navigator.of(context).pop();
 
-                                  setState(() {
-                                    myLocation =
-                                        const LatLng(25.270192, 51.528550);
-                                    _searchController.text = "";
-                                  });
-                                },
-                                child: Text(
-                                  "Cancel",
-                                  style: AppStyles.bodySemiBold(
-                                      color: ColorConsts.kBodyTextColor),
-                                )),
-                          ),
-                          const Expanded(
-                            flex: 2,
-                            child: Text("Send Location",
-                                style: TextStyle(
-                                  fontFamily: kFontFamily,
-                                  fontSize: 18,
-                                  letterSpacing: -0.7,
-                                  color: ColorConsts.kBodyTextColor,
-                                  fontWeight: FontWeight.bold,
-                                )),
-                          )
-                        ]),
-                      )),
+                                        setState(() {
+                                          myLocation = const LatLng(
+                                              25.270192, 51.528550);
+                                          _searchController.text = "";
+                                        });
+                                      },
+                                      child: Text(
+                                        "Cancel",
+                                        style: AppStyles.bodySemiBold(
+                                            color: ColorConsts.kBodyTextColor),
+                                      )),
+                                ),
+                                const Expanded(
+                                  flex: 2,
+                                  child: Text("Send Location",
+                                      style: TextStyle(
+                                        fontFamily: kFontFamily,
+                                        fontSize: 18,
+                                        letterSpacing: -0.7,
+                                        color: ColorConsts.kBodyTextColor,
+                                        fontWeight: FontWeight.bold,
+                                      )),
+                                )
+                              ]),
+                            )),
 
-                  Positioned(
-                    bottom: 70,
-                    child: Container(
-                      margin: const EdgeInsets.only(left: 10, right: 20),
-                      height: MediaQuery.of(context).size.height * 0.58,
-                      width: MediaQuery.of(context).size.width * 0.95,
-                      color: ColorConsts.kCardsColor,
-                      child: Stack(
-                        children: <Widget>[
-                          GoogleMap(
-                            mapType: MapType.normal,
-                            liteModeEnabled: false,
-                            initialCameraPosition: CameraPosition(
-                              target: myLocation!,
-                              zoom: 15,
-                            ),
-                            mapToolbarEnabled: false,
-                            myLocationEnabled: false,
-                            myLocationButtonEnabled: false,
-                            buildingsEnabled: false,
-                            scrollGesturesEnabled: true,
-                            zoomControlsEnabled: false,
-                            zoomGesturesEnabled: true,
-                            cameraTargetBounds: CameraTargetBounds.unbounded,
-                            onCameraMove: (position) async {
-                              FocusManager.instance.primaryFocus?.unfocus();
-                              // Make center of the map as the picked location
-                              setState(() {
-                                myLocation = _searchController.text.isNotEmpty
-                                    ? LatLng(
-                                        position.target.latitude,
-                                        position.target.longitude,
-                                      )
-                                    : myLocation;
-                              });
-                            },
-                            onCameraIdle: () async {
-                              FocusManager.instance.primaryFocus?.unfocus();
-                              //user dragged map
-                              if (isMapDragged!) {
-                                final GoogleMapController controller =
-                                    await _controller.future;
-
-                                myLocation = await controller.getLatLng(
-                                  ScreenCoordinate(
-                                    x: (MediaQuery.of(context).size.width * 0.5)
-                                        .floor(),
-                                    y: ((MediaQuery.of(context).size.height) *
-                                            0.70 /
-                                            2)
-                                        .floor(),
+                        Positioned(
+                          bottom: 70,
+                          child: Container(
+                            margin: const EdgeInsets.only(left: 10, right: 20),
+                            height: MediaQuery.of(context).size.height * 0.58,
+                            width: MediaQuery.of(context).size.width * 0.95,
+                            color: ColorConsts.kCardsColor,
+                            child: Stack(
+                              children: <Widget>[
+                                GoogleMap(
+                                  mapType: MapType.normal,
+                                  liteModeEnabled: false,
+                                  initialCameraPosition: CameraPosition(
+                                    target: myLocation!,
+                                    zoom: 15,
                                   ),
-                                );
-                              } else {
-                                isMapDragged = true;
-                              }
-                            },
-                            onMapCreated: (GoogleMapController controller) {
-                              setState(() {
-                                mapController = controller;
-                                controller.moveCamera(
-                                  CameraUpdate.newCameraPosition(
-                                    CameraPosition(
-                                      target: myLocation!,
-                                      zoom: 15,
+                                  mapToolbarEnabled: false,
+                                  myLocationEnabled: false,
+                                  myLocationButtonEnabled: false,
+                                  buildingsEnabled: false,
+                                  scrollGesturesEnabled: true,
+                                  zoomControlsEnabled: false,
+                                  zoomGesturesEnabled: true,
+                                  cameraTargetBounds:
+                                      CameraTargetBounds.unbounded,
+                                  onCameraMove: (position) async {
+                                    FocusManager.instance.primaryFocus
+                                        ?.unfocus();
+                                    // Make center of the map as the picked location
+                                    setState(() {
+                                      myLocation =
+                                          _searchController.text.isNotEmpty
+                                              ? LatLng(
+                                                  position.target.latitude,
+                                                  position.target.longitude,
+                                                )
+                                              : myLocation;
+                                    });
+                                  },
+                                  onCameraIdle: () async {
+                                    FocusManager.instance.primaryFocus
+                                        ?.unfocus();
+                                    //user dragged map
+                                    if (isMapDragged) {
+                                      final GoogleMapController controller =
+                                          await _controller.future;
+
+                                      myLocation = await controller.getLatLng(
+                                        ScreenCoordinate(
+                                          x: (MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.5)
+                                              .floor(),
+                                          y: ((MediaQuery.of(context)
+                                                      .size
+                                                      .height) *
+                                                  0.70 /
+                                                  2)
+                                              .floor(),
+                                        ),
+                                      );
+                                    } else {
+                                      isMapDragged = true;
+                                    }
+                                  },
+                                  onMapCreated:
+                                      (GoogleMapController controller) {
+                                    setState(() {
+                                      mapController = controller;
+                                      controller.moveCamera(
+                                        CameraUpdate.newCameraPosition(
+                                          CameraPosition(
+                                            target: myLocation!,
+                                            zoom: 15,
+                                          ),
+                                        ),
+                                      );
+                                    });
+                                    _controller.complete(controller);
+                                  },
+                                ),
+
+                                //pick icon in center
+                                Positioned(
+                                  top: MediaQuery.of(context).size.width * 0.5 -
+                                      25,
+                                  left:
+                                      MediaQuery.of(context).size.width * 0.5 -
+                                          25,
+                                  child: Container(
+                                    height: 50,
+                                    width: 50,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(50),
+                                      //little shadow
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.3),
+                                          spreadRadius: 0.5,
+                                          blurRadius: 10,
+                                          offset: const Offset(0,
+                                              25), // changes position of shadow
+                                        ),
+                                      ],
+                                    ),
+                                    child: const Icon(
+                                      Icons.location_on,
+                                      size: 50,
+                                      color: ColorConsts.kCancelButtonColor,
                                     ),
                                   ),
-                                );
-                              });
-                              _controller.complete(controller);
-                            },
-                          ),
-
-                          //pick icon in center
-                          Positioned(
-                            top: MediaQuery.of(context).size.width * 0.5 - 25,
-                            left: MediaQuery.of(context).size.width * 0.5 - 25,
-                            child: Container(
-                              height: 50,
-                              width: 50,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(50),
-                                //little shadow
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.3),
-                                    spreadRadius: 0.5,
-                                    blurRadius: 10,
-                                    offset: const Offset(
-                                        0, 25), // changes position of shadow
-                                  ),
-                                ],
-                              ),
-                              child: const Icon(
-                                Icons.location_on,
-                                size: 50,
-                                color: ColorConsts.kCancelButtonColor,
-                              ),
+                                ),
+                              ],
                             ),
                           ),
-                        ],
-                      ),
-                    ),
-                  ),
+                        ),
 
-                  Positioned(
-                    top: 50,
-                    child: SizedBox(
-                      height: 70,
-                      width: MediaQuery.of(context).size.width,
-                      child: autoCompleteTextField(),
+                        Positioned(
+                          top: 50,
+                          child: SizedBox(
+                            height: 70,
+                            width: MediaQuery.of(context).size.width,
+                            child: autoCompleteTextField(_locationFocusNode),
+                          ),
+                        ),
+                        Positioned(
+                            bottom: 20,
+                            right: 20,
+                            child: sendImageButton("location", onTap: () {
+                              Navigator.of(context).pop();
+                            })),
+                        Positioned(
+                            left: 20, bottom: 20, child: personNameCard())
+                        //map
+                      ],
                     ),
                   ),
-                  Positioned(
-                      bottom: 20,
-                      right: 20,
-                      child: sendImageButton("location", onTap: () {
-                        Navigator.of(context).pop();
-                      })),
-                  Positioned(left: 20, bottom: 20, child: personNameCard())
-                  //map
-                ],
-              ));
+                );
+              }),
+            ),
+          );
         });
   }
 
-  autoCompleteTextField() => GooglePlaceAutoCompleteTextField(
+  autoCompleteTextField(FocusNode focus) => GooglePlaceAutoCompleteTextField(
         textEditingController: _searchController,
         googleAPIKey: dotenv.env['GOOGLE_MAP_API_KEY']!, showError: false,
+
         inputDecoration: InputDecoration(
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
@@ -779,7 +677,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
             ),
           ),
         ),
-        boxDecoration: BoxDecoration(border: null),
+        boxDecoration: const BoxDecoration(border: null),
         debounceTime: 500, // default 600 ms,
         isLatLngRequired: true, // if you required coordinates from place detail
         getPlaceDetailWithLatLng: (Prediction prediction) async {
@@ -792,7 +690,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       double.parse(prediction.lng!)),
                   zoom: 17)));
 
-          FocusManager.instance.primaryFocus?.unfocus();
+          focus.unfocus();
 
           setState(() {
             _searchController.text = prediction.description!;
@@ -803,7 +701,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
         itemClick: (Prediction prediction) {
           isMapDragged = false;
           _searchController.text = prediction.description!;
-          FocusManager.instance.primaryFocus?.unfocus();
+          focus.unfocus();
           _searchController.selection = TextSelection.fromPosition(
               TextPosition(offset: prediction.description!.length));
         },
@@ -816,7 +714,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
               padding: const EdgeInsets.all(0),
               margin: const EdgeInsets.symmetric(horizontal: 10),
               child: ListTile(
-                contentPadding: EdgeInsets.all(0),
+                contentPadding: const EdgeInsets.all(0),
                 leading: const Icon(
                   Icons.location_on_outlined,
                   color: ColorConsts.kCancelButtonColor,
@@ -838,7 +736,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
       );
 
   void _showPDFPreview(BuildContext context, FilePickerResult imageFile) {
-    Timer(Duration(seconds: 1), () {});
+    Timer(const Duration(seconds: 1), () {});
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -854,7 +752,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                 color: ColorConsts.kBackgroundColor,
               ),
               Container(
-                padding: EdgeInsets.only(bottom: 60),
+                padding: const EdgeInsets.only(bottom: 60),
                 child: SfPdfViewer.file(
                   File(filePicked!.paths.first!),
                   key: _pdfViewerKey,
@@ -901,6 +799,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
+        const maxKb = 19 * 1024; // 19mb
+
         return Dialog(
           backgroundColor: Colors.transparent,
           insetPadding: const EdgeInsets.only(bottom: 69),
@@ -913,29 +813,39 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     color: Colors.black.withOpacity(0.8),
                     padding: const EdgeInsets.only(
                         bottom: 120), // Adjust for preview at the bottom
-                    child: PageView.builder(
-                      itemCount: image.length,
-                      onPageChanged: (index) {
-                        setState(() {
-                          currentIndex = index;
-                        });
-                      },
-                      itemBuilder: (context, index) {
-                        return PhotoView(
-                          imageProvider:
-                              FileImage(File(image[currentIndex].path)),
-                          minScale: PhotoViewComputedScale.contained * 0.9,
-                          maxScale: PhotoViewComputedScale.covered * 2,
-                          enableRotation: true,
-                        );
-                      },
-                    ),
+                    child: image.isNotEmpty
+                        ? PageView.builder(
+                            itemCount: image.length,
+                            onPageChanged: (index) {
+                              setState(() {
+                                currentIndex = index;
+                              });
+                            },
+                            itemBuilder: (context, index) {
+                              return PhotoView(
+                                imageProvider:
+                                    FileImage(File(image[index].path)),
+                                minScale:
+                                    PhotoViewComputedScale.contained * 0.9,
+                                maxScale: PhotoViewComputedScale.covered * 2,
+                                enableRotation: true,
+                              );
+                            },
+                          )
+                        : const Center(
+                            child: Text(
+                              'No images to display',
+                              style: TextStyle(color: Colors.white),
+                            ),
+                          ),
                   ),
                   Positioned(
                     top: 10,
                     left: 10,
                     child: InkWell(
                       onTap: () {
+                        //clear all images when user closes the dialog
+                        image.clear();
                         Navigator.of(context).pop();
                       },
                       child: SizedBox(
@@ -950,6 +860,33 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       ),
                     ),
                   ),
+                  //size of image
+                  if (image.isNotEmpty)
+                    Positioned(
+                      top: 20,
+                      right: 20,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: maxKb >
+                                  File(image[currentIndex].path).lengthSync() ~/
+                                      1024
+                              ? Colors.black.withOpacity(0.5)
+                              : Colors.red.withOpacity(0.5),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          File(image[currentIndex].path).lengthSync() ~/ 1024 >
+                                  1024
+                              ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
+                              : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
+                          style: AppStyles.captionBold(
+                              color: ColorConsts.kBodyTextColor),
+                        ),
+                      ),
+                    ),
+
                   Positioned(
                       bottom: 20,
                       right: 20,
@@ -961,7 +898,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     bottom: 60, // Adjust this for preview height
                     left: 20,
                     right: 0,
-                    child: Container(
+                    child: SizedBox(
                       height: 50,
                       child: ListView.builder(
                         scrollDirection: Axis.horizontal,
@@ -977,7 +914,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                               children: [
                                 Container(
                                   width: 50,
-                                  margin: EdgeInsets.only(right: 5),
+                                  margin: const EdgeInsets.only(right: 5),
                                   height: 45,
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(
@@ -998,17 +935,16 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                       onTap: () {
                                         setState(() {
                                           image.removeAt(index);
-                                          if (currentIndex >= image.length) {
-                                            currentIndex = image.length - 1;
-                                          }
                                           if (image.isEmpty) {
                                             Navigator.of(context).pop();
+                                          } else {
+                                            currentIndex = image.length - 1;
                                           }
                                         });
                                       },
                                       child: Container(
                                         width: 50,
-                                        margin: EdgeInsets.only(right: 5),
+                                        margin: const EdgeInsets.only(right: 5),
                                         height: 45,
                                         alignment: Alignment.center,
                                         decoration: BoxDecoration(
@@ -1060,10 +996,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                   radius: 10,
                   backgroundImage: NetworkImage(widget.avatar!),
                 )
-              : const CircleAvatar(
-                  radius: 10,
-                  child: Icon(Icons.person),
-                ),
+              : defaultUserIcon(size: 10),
           const SizedBox(
               width: 8.0), // Adds some space between the avatar and the name
           Text(widget.name!,

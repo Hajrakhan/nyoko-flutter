@@ -15,7 +15,7 @@ import 'package:nyoko/dashboard/screens/leaderboard.dart';
 import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shimmer/shimmer.dart';
@@ -250,7 +250,7 @@ class DashboardScreen extends StatelessWidget {
                   child: GestureDetector(
                     onTap: () async {
                       await PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: LeaderBoardScreen());
+                          screen: const LeaderBoardScreen());
                       dashboardCOntroller.getDashboardData();
                     },
                     child: Container(
@@ -360,7 +360,7 @@ class DashboardScreen extends StatelessWidget {
                                     style: AppStyles.smallBody(
                                       ColorConsts.kHeadingsAndLogosColor,
                                     ))
-                                : SizedBox(),
+                                : const SizedBox(),
                             const SizedBox(
                               height: 20,
                             ),
@@ -405,7 +405,7 @@ class DashboardScreen extends StatelessWidget {
                 baseColor: Colors.black38,
                 highlightColor: Colors.white38,
                 child: Container(
-                  margin: EdgeInsets.symmetric(horizontal: 5),
+                  margin: const EdgeInsets.symmetric(horizontal: 5),
                   height: 140,
                   decoration: BoxDecoration(
                     color: ColorConsts.kCardsColor,

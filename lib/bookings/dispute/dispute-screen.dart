@@ -1,3 +1,4 @@
+import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
@@ -10,12 +11,15 @@ import 'package:nyoko/bookings/dispute/dispute-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 
 class Dispute extends StatelessWidget {
   BookingDetailController controller = Get.find();
   DisputeController disputeController = Get.put(DisputeController());
   int? bookingId;
+
+  Dispute({super.key});
   @override
   Widget build(BuildContext context) {
     return Column(children: [
@@ -81,15 +85,15 @@ class Dispute extends StatelessWidget {
                                             Center(
                                               child: Container(
                                                 alignment: Alignment.center,
-                                                padding:
-                                                    EdgeInsets.only(top: 7),
+                                                padding: const EdgeInsets.only(
+                                                    top: 7),
                                                 width: 40,
                                                 child: const Divider(
                                                     thickness: 5,
                                                     color: ColorConsts.other),
                                               ),
                                             ),
-                                            Container(
+                                            SizedBox(
                                               height: 150,
                                               child: disputeController
                                                           .isLoading.value ==
@@ -187,7 +191,8 @@ class Dispute extends StatelessWidget {
                                         Center(
                                           child: Container(
                                             alignment: Alignment.center,
-                                            padding: EdgeInsets.only(top: 7),
+                                            padding:
+                                                const EdgeInsets.only(top: 7),
                                             width: 40,
                                             child: const Divider(
                                                 thickness: 5,
@@ -380,19 +385,17 @@ class Dispute extends StatelessWidget {
                                               }
                                             },
                                             style: ButtonStyle(
-                                              backgroundColor:
-                                                  MaterialStateProperty.all(
-                                                      ColorConsts
-                                                          .kHeadingsAndLogosColor),
-                                              shape: MaterialStateProperty.all<
+                                              backgroundColor: WidgetStateProperty
+                                                  .all(ColorConsts
+                                                      .kHeadingsAndLogosColor),
+                                              shape: WidgetStateProperty.all<
                                                   RoundedRectangleBorder>(
                                                 RoundedRectangleBorder(
                                                   borderRadius:
                                                       BorderRadius.circular(7),
                                                 ),
                                               ),
-                                              padding:
-                                                  MaterialStateProperty.all(
+                                              padding: WidgetStateProperty.all(
                                                 const EdgeInsets.symmetric(
                                                     vertical: 10,
                                                     horizontal: 25),
@@ -416,12 +419,12 @@ class Dispute extends StatelessWidget {
                                   );
                                 });
                           },
-                          child: Container(
+                          child: SizedBox(
                             width: MediaQuery.of(context).size.width * 0.75,
                             child: const Text(
                               'Trouble With Booking? Start a Dispute',
                               maxLines: 2,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   color: ColorConsts.kTextColor,
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold),
@@ -460,15 +463,17 @@ class Dispute extends StatelessWidget {
               ),
               InkWell(
                 onTap: () {
+                  SettingController settingController =
+                      Get.put(SettingController());
                   PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: FeedBackScreen());
+                      screen: const FeedBackScreen());
                 },
-                child: Container(
+                child: SizedBox(
                   width: MediaQuery.of(context).size.width * 0.75,
                   child: const Text(
                     "Got feedback? Let us know by clicking here",
                     maxLines: 2,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: ColorConsts.kTextColor,
                         fontSize: 14,
                         fontWeight: FontWeight.bold),
@@ -502,24 +507,24 @@ class Dispute extends StatelessWidget {
   }
 }
 
-showSnackBar(text, bool success, context) =>
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(
-        text,
-        style: const TextStyle(
-          fontFamily: 'lato',
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: Color.fromARGB(255, 238, 238, 238),
-        ),
+void showSnackBar(String text, bool success, BuildContext context) {
+  Flushbar(
+    message: text,
+    backgroundColor: success
+        ? const Color.fromARGB(255, 52, 199, 89).withOpacity(0.70)
+        : const Color.fromARGB(255, 255, 69, 58).withOpacity(0.70),
+    margin: const EdgeInsets.all(10),
+    borderRadius: BorderRadius.circular(8),
+    duration: const Duration(seconds: 3),
+    messageText: Text(
+      text,
+      style: const TextStyle(
+        fontFamily: 'lato',
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        color: Color.fromARGB(255, 238, 238, 238),
       ),
-      backgroundColor: success == false
-          ? const Color.fromARGB(255, 255, 69, 58).withOpacity(0.70)
-          : const Color.fromARGB(255, 52, 199, 89).withOpacity(0.70),
-      dismissDirection: DismissDirection.up,
-      behavior: SnackBarBehavior.floating,
-      margin: EdgeInsets.only(
-          bottom: MediaQuery.of(context).size.height - 100,
-          left: 10,
-          right: 10),
-    ));
+    ),
+    flushbarPosition: FlushbarPosition.TOP, // Show at the top
+  ).show(context);
+}

@@ -6,7 +6,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 class ExternalLinkScreen extends StatefulWidget {
   final String? url;
-  ExternalLinkScreen(this.url, {super.key});
+  const ExternalLinkScreen(this.url, {super.key});
 
   @override
   State<ExternalLinkScreen> createState() => _ExternalLinkScreenState();

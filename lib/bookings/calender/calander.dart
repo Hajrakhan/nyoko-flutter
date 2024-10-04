@@ -260,7 +260,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                     onRangeSelected: (start, end, focusedDay) async {
                       setState(() {
                         _rangeStart = start!;
-                        _date = start!;
+                        _date = start;
                         _rangeEnd = end ?? start;
                       });
                     },
@@ -322,92 +322,94 @@ class _CalenderScreenState extends State<CalenderScreen> {
   }
 
   Widget getBookingsList() {
-    PhotoshootController photoshootController = Get.find();
-    // Consumer<BookingP>(
-    //   builder: (context, BookingP bookingP, child) {
-    List<BookingModel> bookings = photoshootController.pendingBookings;
-    bookings = bookings.where((booking) {
-      DateTime bookingDate = DateTime(booking.startDate!.year,
-          booking.startDate!.month, booking.startDate!.day);
-      DateTime rangeStartedNew =
-          DateTime(_rangeStart.year, _rangeStart.month, _rangeStart.day);
-      DateTime rangeEndNew =
-          DateTime(_rangeEnd.year, _rangeEnd.month, _rangeEnd.day);
+    return Obx(() {
+      PhotoshootController photoshootController = Get.find();
+      List<BookingModel> bookings = photoshootController.pendingBookings;
+      bookings = bookings.where((booking) {
+        DateTime bookingDate = DateTime(booking.startDate!.year,
+            booking.startDate!.month, booking.startDate!.day);
+        DateTime rangeStartedNew =
+            DateTime(_rangeStart.year, _rangeStart.month, _rangeStart.day);
+        DateTime rangeEndNew =
+            DateTime(_rangeEnd.year, _rangeEnd.month, _rangeEnd.day);
 
-      return bookingDate.isAfter(rangeStartedNew.subtract(Duration(days: 1))) &&
-          bookingDate.isBefore(rangeEndNew.add(Duration(days: 1)));
-    }).toList();
+        return bookingDate
+                .isAfter(rangeStartedNew.subtract(const Duration(days: 1))) &&
+            bookingDate.isBefore(rangeEndNew.add(const Duration(days: 1)));
+      }).toList();
 
-    bookings.sort((a, b) => a.startDate!.compareTo(b.startDate!));
-    return Column(
-      children: [
-        if (bookings.isEmpty)
-          Center(
-            child: Container(
-              width: MediaQuery.of(context).size.width,
-              height: 200,
-              margin: const EdgeInsets.symmetric(vertical: 20),
-              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-              decoration: BoxDecoration(
-                color: ColorConsts.kCardsColor,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  const SizedBox(height: 10),
-                  const Text(
-                    "No Bookings Found",
-                    style: TextStyle(
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
+      bookings.sort((a, b) => a.startDate!.compareTo(b.startDate!));
+      return Column(
+        children: [
+          if (bookings.isEmpty)
+            Center(
+              child: Container(
+                width: MediaQuery.of(context).size.width,
+                height: 200,
+                margin: const EdgeInsets.symmetric(vertical: 20),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                decoration: BoxDecoration(
+                  color: ColorConsts.kCardsColor,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 10),
+                    const Text(
+                      "No Bookings Found",
+                      style: TextStyle(
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    CommonFunctions.compareDateOnly(_rangeStart, _rangeEnd)
-                        ? "You currently don’t have any bookings on selected date"
-                        : "You currently don’t have any bookings on selected date range",
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: ColorConsts.kBodyTextColor,
-                      fontSize: 16,
+                    const SizedBox(height: 10),
+                    Text(
+                      CommonFunctions.compareDateOnly(_rangeStart, _rangeEnd)
+                          ? "You currently don’t have any bookings on selected date"
+                          : "You currently don’t have any bookings on selected date range",
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: ColorConsts.kBodyTextColor,
+                        fontSize: 16,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        for (BookingModel booking in bookings)
-          Container(
-            margin: const EdgeInsets.symmetric(vertical: 5),
-            child: RequestCard(
-              booking: booking,
-              key: ValueKey(booking.id),
-              name: booking.user != null
-                  ? '${booking.user!.firstName}  ${booking.user!.lastName}'
-                  : "",
-              location: booking.bookingLocation == ''
-                  ? 'No location'
-                  : '${booking.bookingLocation}',
-              totalPrices: '${booking.priceindigit}',
-              avatar: booking.user == null
-                  ? 'https://via.placeholder.com/150'
-                  : booking.user!.profilePhoto ??
-                      'https://via.placeholder.com/150',
-              time: CommonFunctions.formatTime(
-                  booking.startDate!.hour, booking.startDate!.minute),
-              date: DateFormat('dd-MM-yyyy').format(booking.startDate!),
-              message: booking.about!,
-              price: booking.price ?? "",
-              isPhotographer: true,
-              status: booking.bookingStatus!.name,
-              bookingItem: booking.bookingItemId,
-            ),
-          )
-      ],
-    );
+          for (BookingModel booking in bookings)
+            Container(
+              margin: const EdgeInsets.symmetric(vertical: 5),
+              child: RequestCard(
+                booking: booking,
+                key: ValueKey(booking.id),
+                name: booking.user != null
+                    ? '${booking.user!.firstName}  ${booking.user!.lastName}'
+                    : "",
+                location: booking.bookingLocation == ''
+                    ? 'No location'
+                    : '${booking.bookingLocation}',
+                totalPrices: '${booking.priceindigit}',
+                avatar: booking.user == null
+                    ? 'https://via.placeholder.com/150'
+                    : booking.user!.profilePhoto ??
+                        'https://via.placeholder.com/150',
+                time: CommonFunctions.formatTime(
+                    booking.startDate!.hour, booking.startDate!.minute),
+                date: DateFormat('dd-MM-yyyy').format(booking.startDate!),
+                message: booking.about!,
+                price: booking.price ?? "",
+                isPhotographer: true,
+                status: booking.bookingStatus!.name,
+                bookingItem: booking.bookingItemId,
+              ),
+            )
+        ],
+      );
+    });
   }
 }

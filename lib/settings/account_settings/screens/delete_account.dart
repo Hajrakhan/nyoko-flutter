@@ -16,7 +16,7 @@ import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/splash/splash_screen.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 // Your imports remain the same...
 
@@ -172,7 +172,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                                   'Deleting account is permanent.',
                                   style: AppStyles.captionLightBold(),
                                 ),
-                                Container(
+                                SizedBox(
                                   width:
                                       MediaQuery.of(context).size.width * 0.7,
                                   child: Text(deleteText,
@@ -263,7 +263,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
         // isDismissible: true,
         isScrollControlled: true,
         context: context,
-        constraints: BoxConstraints(),
+        constraints: const BoxConstraints(),
         backgroundColor: ColorConsts.kCardsColor,
         shape: const RoundedRectangleBorder(
           // <-- SEE HERE
@@ -330,7 +330,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                         )
                       : const SizedBox.shrink(),
                   Padding(
-                    padding: EdgeInsets.only(top: 20),
+                    padding: const EdgeInsets.only(top: 20),
                     child: inputField(
                         title: 'Current Password',
                         controller: _passController,
@@ -387,7 +387,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
                                     PersistentNavBarNavigator.pushNewScreen(
                                       context,
                                       withNavBar: false,
-                                      screen: SplashScreen(),
+                                      screen: const SplashScreen(),
                                     ),
                                   });
                             } else if (value == 403) {
@@ -408,15 +408,14 @@ class _DeleteAccountState extends State<DeleteAccount> {
                         }
                       },
                       style: ButtonStyle(
-                        backgroundColor: MaterialStateProperty.all(
+                        backgroundColor: WidgetStateProperty.all(
                             ColorConsts.kHeadingsAndLogosColor),
-                        shape:
-                            MaterialStateProperty.all<RoundedRectangleBorder>(
+                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(7),
                           ),
                         ),
-                        padding: MaterialStateProperty.all(
+                        padding: WidgetStateProperty.all(
                           const EdgeInsets.symmetric(
                               vertical: 10, horizontal: 25),
                         ),

@@ -4,20 +4,16 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/bookings/photovault/imageShow.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/bookings/photovault/screens/booking-image-preview.dart';
-import 'package:nyoko/bookings/photovault/viewPicture.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class UploadManagerScreen extends StatelessWidget {
   final int bookingId;
@@ -92,7 +88,11 @@ class UploadManagerScreen extends StatelessWidget {
                           }
                           return Obx(() => GestureDetector(
                                 onTap: () {
-                                  bookingImagePreview(context, index - 1);
+                                  // Add a check to ensure the index is valid
+                                  if (index - 1 <
+                                      filerManagerController.allFiles.length) {
+                                    bookingImagePreview(context, index - 1);
+                                  }
                                 },
                                 child: filerManagerController
                                             .allFiles[index - 1]["isFile"] ==
@@ -131,7 +131,7 @@ class UploadManagerScreen extends StatelessWidget {
           color: ColorConsts.other,
           radius: const Radius.circular(AlignmentConstants.borderRadius),
           strokeWidth: 1,
-          dashPattern: [3, 5],
+          dashPattern: const [3, 5],
           child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,

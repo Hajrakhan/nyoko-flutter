@@ -1,7 +1,6 @@
 import 'dart:async' show Completer, Future;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -19,7 +18,7 @@ class MapViewScreen extends StatefulWidget {
 }
 
 class _MapScreenState extends State<MapViewScreen> {
-  Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
+  final Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
   GoogleMapController? mapController;
   bool serviceEnabled = false;
 

@@ -24,7 +24,7 @@ class BookingDetailController extends GetxController {
     'Pending',
     'Confirmed',
     'Delivered',
-    'Completed'
+    // 'Completed'
   ];
 
   reset() {
@@ -124,14 +124,14 @@ class BookingDetailController extends GetxController {
     isError.value = false;
     error.value = "";
     int response =
-        await Bookings().updateStatus(selectedBooking!.value!.id!, status);
+        await Bookings().updateStatus(selectedBooking!.value.id!, status);
     EasyLoading.dismiss();
 
     if (response == 200) {
       selectedBooking!.value.bookingStatus!.name = status;
 
       photoshootController.bookings
-          .firstWhere((element) => element.id == selectedBooking!.value!.id!)
+          .firstWhere((element) => element.id == selectedBooking!.value.id!)
           .bookingStatus!
           .name = status;
       selectedBooking!.refresh();

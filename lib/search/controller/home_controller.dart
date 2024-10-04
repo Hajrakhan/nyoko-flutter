@@ -1,21 +1,18 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/models/bookmark.dart';
-import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/user.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/search/models/searchedUser.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class HomeController extends GetxController {
   int pageSize = 5;
 
   Rx<PagingController<int, SearchedUserModel>> pagingController1 =
-      Rx(PagingController(firstPageKey: 0));
+      Rx(PagingController(firstPageKey: 0, invisibleItemsThreshold: 2));
   List<SearchedUserModel>? allSearchedUsers;
   RxList<BookmarkedUserModel> bookmarkedUsers = <BookmarkedUserModel>[].obs;
   RxBool isLoading = false.obs;
@@ -26,11 +23,11 @@ class HomeController extends GetxController {
     if (response == 200) {
       return true;
     }
+    return null;
   }
 
   @override
   void onInit() {
-    print('here');
     pagingController1.value.addPageRequestListener((pageKey) {
       getPaginatedPhotographers(
         pageKey,
@@ -53,14 +50,13 @@ class HomeController extends GetxController {
   Future<void> getPaginatedPhotographers(int pageKey) async {
     try {
       List<SearchedUserModel> newItems = await SearchData()
-          .searchUser('Doha, Qatar', pageKey: pageKey, pageSize: pageSize);
+          .searchUser('Qatar', pageKey: pageKey, pageSize: pageSize);
       List<SearchedUserModel> filteredNewItems = newItems;
       if (pagingController1.value.itemList != null) {
         filteredNewItems = newItems.where((newItem) {
           return !pagingController1.value.itemList!.any((currentItem) =>
               currentItem.photographer!.id == newItem.photographer!.id);
         }).toList();
-        print("filteredNewItems.length ${filteredNewItems.length}");
       } else {
         filteredNewItems = newItems;
       }

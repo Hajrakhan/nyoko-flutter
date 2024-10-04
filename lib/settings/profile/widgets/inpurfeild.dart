@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -35,7 +34,9 @@ Widget inputField(
     validator: (value) => validator(value!),
     autofocus: false,
     onFieldSubmitted: (value) {
-      FocusScope.of(context!).nextFocus();
+      if (context != null) {
+        FocusScope.of(context).nextFocus();
+      }
     },
     enableSuggestions: false,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,

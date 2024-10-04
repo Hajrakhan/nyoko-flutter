@@ -1,0 +1,89 @@
+import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:nyoko/common.dart';
+import 'package:nyoko/models/chat_model.dart';
+import 'package:nyoko/notifications/messages/Widgets/chat_loading.dart';
+import 'package:nyoko/notifications/messages/messaging-controller.dart';
+import 'package:nyoko/notifications/messages/messaging.dart';
+import 'package:nyoko/notifications/widgets/booking_tile.dart';
+import 'package:nyoko/notifications/widgets/image_tile.dart';
+import 'package:nyoko/notifications/widgets/map_tile.dart';
+import 'package:nyoko/notifications/widgets/message.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+
+Widget showMessages(
+    int chatId, MessagingController messagingController, String name) {
+  return PagedListView<int, Message>(
+    pagingController: messagingController.messagesPagingController.value,
+    reverse: true,
+    restorationId: "messages",
+    builderDelegate: PagedChildBuilderDelegate<Message>(
+      //loading initial
+      firstPageProgressIndicatorBuilder: (context) => Scaffold(
+        body: Center(
+          child: shimmerMessages,
+        ),
+      ),
+      noItemsFoundIndicatorBuilder: (context) => Center(child: Container()),
+      itemBuilder: (context, message, index) {
+        if (message.type == "text") {
+          return MessageTile(
+            isRead: message.seen ?? false,
+            time: timeAgo(message.created),
+            profileImageUrl: '${message.userId!.profilePhoto}',
+            message: message.message ?? '',
+            isMe: ProfileController()
+                .isMe(null, username: message.userId?.username),
+          );
+        } else if (messageTypeBookings.contains(message.type)) {
+          return BookingTile(
+            price: ProfileController().isVerifiedPhotographer
+                ? message.bookingModel!.photographerCurrencyPrice!.toString()
+                : message.bookingModel!.userCurrencyPrice!.toString(),
+            index: index,
+            messageId: message.id,
+            type: message.type!,
+            name: name,
+            chatId: message.chatId!,
+            isMe: ProfileController()
+                .isMe(null, username: message.userId?.username),
+            booking: message.bookingModel,
+            bookingId: int.parse(message.message!),
+          );
+        } else if (messageImageTypes.contains(message.type)) {
+          return ImageTile(
+            index: index,
+            messageId: message.id,
+            type: "Photo",
+            name: name,
+            chatId: message.chatId!,
+            isMe: ProfileController()
+                .isMe(null, username: message.userId?.username),
+          );
+        } else if (messageDocTypes.contains(message.type)) {
+          return ImageTile(
+            index: index,
+            messageId: message.id,
+            type: "File",
+            name: name,
+            chatId: message.chatId!,
+            isMe: ProfileController()
+                .isMe(null, username: message.userId?.username),
+          );
+        } else {
+          return MapTile(
+            cameraPosition: CameraPosition(
+              target: message.latlng!,
+              zoom: 16,
+            ),
+            latLng: message.latlng!,
+            index: index,
+            isMe: ProfileController()
+                .isMe(null, username: message.userId?.username),
+          );
+        }
+      },
+    ),
+  );
+}

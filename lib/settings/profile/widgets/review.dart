@@ -8,15 +8,13 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/bookings/reviews/reviews-controller.dart';
-import 'package:nyoko/models/reviews.dart';
-import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
 import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 
 import '../../../models/photogapherProfile.dart';
 
+// ignore: must_be_immutable
 class ReviewsScreen extends StatefulWidget {
   //optional user id to get reviews for a specific user
   final String? userId;
@@ -64,178 +62,38 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    //reviews percentage of eatch star { starr="5", percentage="80"}
-    List<Map<String, String>> reviewsPercentage = [
-      {"star": "5", "percentage": "0"},
-      {"star": "4", "percentage": "0"},
-      {"star": "3", "percentage": "0"},
-      {"star": "2", "percentage": "0"},
-      {"star": "1", "percentage": "0"},
-    ];
-
     return Scaffold(
         appBar: AppBar(),
         body: Obx(() {
           if (reviewController.loading.value == true) {
-            return SizedBox();
+            return const SizedBox();
           } else {
             List<Review>? reviewList = widget.selectedTab == 0
                 ? reviewController.reviewsByUserId!.photographer
                 : reviewController.reviewsByUserId!.user!;
-            for (var i = 0; i < reviewList!.length; i++) {
-              var star = reviewList[i].rating.toString();
-              var found = false;
-              for (var j = 0; j < reviewsPercentage.length; j++) {
-                if (reviewsPercentage[j]["star"] == star) {
-                  found = true;
-                  break;
-                }
-              }
-              if (!found) {
-                reviewsPercentage.add({"star": star, "percentage": "0"});
-              }
-              var totalReviews = reviewList.length;
-              var starReviews =
-                  reviewList.where((r) => r.rating.toString() == star).toList();
-              var starReviewsCount = starReviews.length;
-              var starReviewsPercentage =
-                  (starReviewsCount / totalReviews) * 100;
-              reviewsPercentage
-                      .where((element) => element["star"] == star)
-                      .first["percentage"] =
-                  starReviewsPercentage.toStringAsFixed(0);
-            }
+
+            List<Map<String, String>> reviewsPercentage =
+                calculateReviewPercentages(reviewList ?? []);
+
             return Container(
-              padding: const EdgeInsets.only(
-                  left: AlignmentConstants.horizontalPadding,
-                  right: AlignmentConstants.horizontalPadding),
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AlignmentConstants.horizontalPadding),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 10, horizontal: 18),
-                    child: Text("Average Rating",
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        )),
+                  _buildAverageRatingSection(),
+                  RatingBarWidget(
+                    rating: widget.selectedTab == 0
+                        ? widget.rating!
+                        : widget.ratingAsUser!,
                   ),
-                  const SizedBox(height: 10),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 18),
-                    child: RatingBar(
-                      initialRating: widget.selectedTab == 0
-                          ? widget.rating!
-                          : widget.ratingAsUser!,
-                      minRating: 1,
-                      direction: Axis.horizontal,
-                      allowHalfRating: true,
-                      itemCount: 5,
-                      itemSize: 50,
-                      itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
-                      onRatingUpdate: (rating) {},
-                      ratingWidget: RatingWidget(
-                        full: const Icon(Icons.star,
-                            color: ColorConsts.kPendingButtonColor),
-                        empty: const Icon(Icons.star_border,
-                            color: ColorConsts.kExtraColor),
-                        half: const Icon(Icons.star_half,
-                            color: ColorConsts.kPendingButtonColor),
-                      ),
-                    ),
-                  ),
-                  ratingDivision(reviewsPercentage),
-                  ratingWidget(
-                      totalReviews: widget.selectedTab == 0
-                          ? widget.totalReviews
-                          : widget.totalReviewsAsUser,
-                      rating: widget.selectedTab == 0
-                          ? widget.rating.toString()
-                          : widget.ratingAsUser.toString()),
-                  const SizedBox(
-                    height: 20,
-                  ),
+                  RatingDivisionWidget(reviewsPercentage: reviewsPercentage),
+                  _buildRatingWidget(),
+                  const SizedBox(height: 20),
                   Expanded(
                     flex: 9,
-                    child: ContainedTabBarView(
-                        onChange: (index) {
-                          setState(() {
-                            widget.selectedTab = index;
-                            if (widget.selectedTab == 0) {
-                              reviewController.reviews =
-                                  reviewController.allReviews!.photographer!;
-                            } else {
-                              reviewController.reviews =
-                                  reviewController.allReviews!.user!;
-                            }
-                          });
-                        },
-                        initialIndex: widget.selectedTab!,
-                        tabs: [
-                          if (settingController.isAbleToRequest(context) !=
-                              true)
-                            if (widget.dataVerified == false)
-                              SizedBox(
-                                width: MediaQuery.of(context).size.width * 0.42,
-                                child: const Tab(
-                                  text: 'As a Photographer',
-                                ),
-                              ),
-                          SizedBox(
-                            width: settingController.isAbleToRequest(context) !=
-                                    true
-                                ? MediaQuery.of(context).size.width * 0.46
-                                : MediaQuery.of(context).size.width * 0.9,
-                            child: const Tab(
-                              text: 'As a Client',
-                            ),
-                          ),
-                        ],
-                        tabBarProperties: tabBarProperties,
-                        views: [
-                          if (settingController.isAbleToRequest(context) !=
-                              true)
-                            reviewController
-                                    .reviewsByUserId!.photographer!.isNotEmpty
-                                ? ListView.builder(
-                                    itemCount: reviewController
-                                        .reviewsByUserId!.photographer!.length,
-                                    itemBuilder: (context, i) {
-                                      return reviewCard(
-                                          reviewController.reviewsByUserId!
-                                              .photographer![i],
-                                          true);
-                                    })
-                                : Center(
-                                    child: Text(
-                                        ProfileController()
-                                                .isMe(int.parse(widget.userId!))
-                                            ? "You don't have any reviews at the moment"
-                                            : "This user has no reviews at the moment",
-                                        style: AppStyles.captionLightBold(
-                                          color: ColorConsts.kBodyTextColor,
-                                        )),
-                                  ),
-
-                          reviewController.reviewsByUserId!.user!.isNotEmpty
-                              ? ListView.builder(
-                                  itemCount: reviewController
-                                      .reviewsByUserId!.user!.length,
-                                  itemBuilder: (context, i) {
-                                    return reviewCard(
-                                        reviewController
-                                            .reviewsByUserId!.user![i],
-                                        false);
-                                  })
-                              : Center(
-                                  child: Text("No reviews",
-                                      style: AppStyles.captionLightBold(
-                                        color: ColorConsts.kBodyTextColor,
-                                      )),
-                                )
-                          // Text('From Photographer')
-                        ]),
+                    child: _buildReviewTabs(),
                   )
                 ],
               ),
@@ -244,214 +102,399 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
         }));
   }
 
-  Widget ratingDivision(reviewsPercentage) => Column(
-        children: [
-          const SizedBox(height: 20),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: Row(
-              children: [
-                const Text("5 Star",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    )),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: LinearProgressIndicator(
-                    value: reviewsPercentage
-                            .where((element) => element["star"] == "5")
-                            .isEmpty
-                        ? 0.0
-                        : double.parse(reviewsPercentage
-                                .where((element) => element["star"] == "5")
-                                .first["percentage"]
-                                .toString()) /
-                            100,
-                    backgroundColor: ColorConsts.kCardsColor,
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                        ColorConsts.kHeadingsAndLogosColor),
-                  ),
+  Widget _buildAverageRatingSection() {
+    return const Padding(
+      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 18),
+      child: Text("Average Rating",
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+          )),
+    );
+  }
+
+  Widget _buildRatingWidget() {
+    return ratingWidget(
+      totalReviews: widget.selectedTab == 0
+          ? widget.totalReviews
+          : widget.totalReviewsAsUser,
+      rating: widget.selectedTab == 0
+          ? widget.rating.toString()
+          : widget.ratingAsUser.toString(),
+    );
+  }
+
+  Widget _buildReviewTabs() {
+    return ContainedTabBarView(
+      onChange: _handleTabChange,
+      initialIndex: widget.dataVerified == true ? widget.selectedTab! : 0,
+      tabs: _buildTabHeaders(),
+      tabBarProperties: tabBarProperties,
+      views: _buildTabViews(),
+    );
+  }
+
+  List<Widget> _buildTabHeaders() {
+    List<Widget> tabs = [];
+
+    if (widget.dataVerified == true) {
+      tabs.add(_buildTabHeader('As a Photographer', 0.42));
+      tabs.add(_buildTabHeader('As a Client', 0.46));
+    } else {
+      tabs.add(_buildTabHeader('As a Client', 0.9));
+    }
+    return tabs;
+  }
+
+  Widget _buildTabHeader(String text, double widthFactor) {
+    return SizedBox(
+      width: MediaQuery.of(context).size.width * widthFactor,
+      child: Tab(text: text),
+    );
+  }
+
+  List<Widget> _buildTabViews() {
+    List<Widget> views = [];
+    if (widget.dataVerified == true) {
+      views.add(ReviewListWidget(
+        reviews: reviewController.reviewsByUserId!.photographer!,
+        isPhotographer: true,
+        userId: widget.userId!,
+      ));
+    }
+    views.add(ReviewListWidget(
+      reviews: reviewController.reviewsByUserId!.user!,
+      isPhotographer: false,
+      userId: widget.userId!,
+    ));
+    return views;
+  }
+
+  void _handleTabChange(int index) {
+    setState(() {
+      widget.selectedTab = widget.dataVerified == true ? index : 0;
+      reviewController.reviews = widget.dataVerified == true && index == 0
+          ? reviewController.allReviews!.photographer!
+          : reviewController.allReviews!.user!;
+    });
+  }
+
+  List<Map<String, String>> calculateReviewPercentages(
+      List<Review> reviewList) {
+    List<Map<String, String>> reviewsPercentage = [
+      {"star": "5", "percentage": "0"},
+      {"star": "4", "percentage": "0"},
+      {"star": "3", "percentage": "0"},
+      {"star": "2", "percentage": "0"},
+      {"star": "1", "percentage": "0"},
+    ];
+
+    for (var i = 0; i < reviewList.length; i++) {
+      var star = reviewList[i].rating.toString();
+      var found = false;
+      for (var j = 0; j < reviewsPercentage.length; j++) {
+        if (reviewsPercentage[j]["star"] == star) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        reviewsPercentage.add({"star": star, "percentage": "0"});
+      }
+      var totalReviews = reviewList.length;
+      var starReviews =
+          reviewList.where((r) => r.rating.toString() == star).toList();
+      var starReviewsCount = starReviews.length;
+      var starReviewsPercentage = (starReviewsCount / totalReviews) * 100;
+      reviewsPercentage
+          .where((element) => element["star"] == star)
+          .first["percentage"] = starReviewsPercentage.toStringAsFixed(0);
+    }
+    return reviewsPercentage;
+  }
+}
+
+// Create separate files for these widgets
+class RatingBarWidget extends StatelessWidget {
+  final double rating;
+
+  const RatingBarWidget({super.key, required this.rating});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 18),
+      child: RatingBar(
+        initialRating: rating,
+        minRating: 1,
+        direction: Axis.horizontal,
+        allowHalfRating: true,
+        itemCount: 5,
+        itemSize: 50,
+        itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
+        onRatingUpdate: (rating) {},
+        ratingWidget: RatingWidget(
+          full: const Icon(Icons.star, color: ColorConsts.kPendingButtonColor),
+          empty: const Icon(Icons.star_border, color: ColorConsts.kExtraColor),
+          half: const Icon(Icons.star_half,
+              color: ColorConsts.kPendingButtonColor),
+        ),
+      ),
+    );
+  }
+}
+
+class RatingDivisionWidget extends StatelessWidget {
+  final List<Map<String, String>> reviewsPercentage;
+
+  const RatingDivisionWidget({super.key, required this.reviewsPercentage});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        const SizedBox(height: 20),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Row(
+            children: [
+              const Text("5 Star",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  )),
+              const SizedBox(width: 10),
+              Expanded(
+                child: LinearProgressIndicator(
+                  value: reviewsPercentage
+                          .where((element) => element["star"] == "5")
+                          .isEmpty
+                      ? 0.0
+                      : double.parse(reviewsPercentage
+                              .where((element) => element["star"] == "5")
+                              .first["percentage"]
+                              .toString()) /
+                          100,
+                  backgroundColor: ColorConsts.kCardsColor,
+                  valueColor: const AlwaysStoppedAnimation<Color>(
+                      ColorConsts.kHeadingsAndLogosColor),
                 ),
-                const SizedBox(width: 10),
-                Text(
-                    reviewsPercentage
-                            .where((element) => element["star"] == "5")
-                            .isEmpty
-                        ? "0%"
-                        : "${reviewsPercentage.where((element) => element["star"] == "5").first["percentage"]}%",
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    )),
-              ],
-            ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                  reviewsPercentage
+                          .where((element) => element["star"] == "5")
+                          .isEmpty
+                      ? "0%"
+                      : "${reviewsPercentage.where((element) => element["star"] == "5").first["percentage"]}%",
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  )),
+            ],
           ),
-          const SizedBox(height: 10),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: Row(
-              children: [
-                const Text("4 Star",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    )),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: LinearProgressIndicator(
-                    value: reviewsPercentage
-                            .where((element) => element["star"] == "4")
-                            .isEmpty
-                        ? 0.0
-                        : double.parse(reviewsPercentage
-                                .where((element) => element["star"] == "4")
-                                .first["percentage"]
-                                .toString()) /
-                            100,
-                    backgroundColor: ColorConsts.kCardsColor,
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                        ColorConsts.kHeadingsAndLogosColor),
-                  ),
+        ),
+        const SizedBox(height: 10),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Row(
+            children: [
+              const Text("4 Star",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  )),
+              const SizedBox(width: 10),
+              Expanded(
+                child: LinearProgressIndicator(
+                  value: reviewsPercentage
+                          .where((element) => element["star"] == "4")
+                          .isEmpty
+                      ? 0.0
+                      : double.parse(reviewsPercentage
+                              .where((element) => element["star"] == "4")
+                              .first["percentage"]
+                              .toString()) /
+                          100,
+                  backgroundColor: ColorConsts.kCardsColor,
+                  valueColor: const AlwaysStoppedAnimation<Color>(
+                      ColorConsts.kHeadingsAndLogosColor),
                 ),
-                const SizedBox(width: 10),
-                Text(
-                    reviewsPercentage
-                            .where((element) => element["star"] == "4")
-                            .isEmpty
-                        ? "0%"
-                        : "${reviewsPercentage.where((element) => element["star"] == "4").first["percentage"]}%",
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    )),
-              ],
-            ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                  reviewsPercentage
+                          .where((element) => element["star"] == "4")
+                          .isEmpty
+                      ? "0%"
+                      : "${reviewsPercentage.where((element) => element["star"] == "4").first["percentage"]}%",
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  )),
+            ],
           ),
-          const SizedBox(height: 10),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: Row(
-              children: [
-                const Text("3 Star",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    )),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: LinearProgressIndicator(
-                    value: reviewsPercentage
-                            .where((element) => element["star"] == "3")
-                            .isEmpty
-                        ? 0.0
-                        : double.parse(reviewsPercentage
-                                .where((element) => element["star"] == "3")
-                                .first["percentage"]
-                                .toString()) /
-                            100,
-                    backgroundColor: ColorConsts.kCardsColor,
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                        ColorConsts.kHeadingsAndLogosColor),
-                  ),
+        ),
+        const SizedBox(height: 10),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Row(
+            children: [
+              const Text("3 Star",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  )),
+              const SizedBox(width: 10),
+              Expanded(
+                child: LinearProgressIndicator(
+                  value: reviewsPercentage
+                          .where((element) => element["star"] == "3")
+                          .isEmpty
+                      ? 0.0
+                      : double.parse(reviewsPercentage
+                              .where((element) => element["star"] == "3")
+                              .first["percentage"]
+                              .toString()) /
+                          100,
+                  backgroundColor: ColorConsts.kCardsColor,
+                  valueColor: const AlwaysStoppedAnimation<Color>(
+                      ColorConsts.kHeadingsAndLogosColor),
                 ),
-                const SizedBox(width: 10),
-                Text(
-                    reviewsPercentage
-                            .where((element) => element["star"] == "3")
-                            .isEmpty
-                        ? "0%"
-                        : "${reviewsPercentage.where((element) => element["star"] == "3").first["percentage"]}%",
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    )),
-              ],
-            ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                  reviewsPercentage
+                          .where((element) => element["star"] == "3")
+                          .isEmpty
+                      ? "0%"
+                      : "${reviewsPercentage.where((element) => element["star"] == "3").first["percentage"]}%",
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  )),
+            ],
           ),
-          const SizedBox(height: 10),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: Row(
-              children: [
-                const Text("2 Star",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    )),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: LinearProgressIndicator(
-                    value: reviewsPercentage
-                            .where((element) => element["star"] == "2")
-                            .isEmpty
-                        ? 0.0
-                        : double.parse(reviewsPercentage
-                                .where((element) => element["star"] == "2")
-                                .first["percentage"]
-                                .toString()) /
-                            100,
-                    backgroundColor: ColorConsts.kCardsColor,
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                        ColorConsts.kHeadingsAndLogosColor),
-                  ),
+        ),
+        const SizedBox(height: 10),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Row(
+            children: [
+              const Text("2 Star",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  )),
+              const SizedBox(width: 10),
+              Expanded(
+                child: LinearProgressIndicator(
+                  value: reviewsPercentage
+                          .where((element) => element["star"] == "2")
+                          .isEmpty
+                      ? 0.0
+                      : double.parse(reviewsPercentage
+                              .where((element) => element["star"] == "2")
+                              .first["percentage"]
+                              .toString()) /
+                          100,
+                  backgroundColor: ColorConsts.kCardsColor,
+                  valueColor: const AlwaysStoppedAnimation<Color>(
+                      ColorConsts.kHeadingsAndLogosColor),
                 ),
-                const SizedBox(width: 10),
-                Text(
-                    reviewsPercentage
-                            .where((element) => element["star"] == "2")
-                            .isEmpty
-                        ? "0%"
-                        : "${reviewsPercentage.where((element) => element["star"] == "2").first["percentage"]}%",
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    )),
-              ],
-            ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                  reviewsPercentage
+                          .where((element) => element["star"] == "2")
+                          .isEmpty
+                      ? "0%"
+                      : "${reviewsPercentage.where((element) => element["star"] == "2").first["percentage"]}%",
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  )),
+            ],
           ),
-          const SizedBox(height: 10),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: Row(
-              children: [
-                const Text("1 Star",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    )),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: LinearProgressIndicator(
-                    value: reviewsPercentage
-                            .where((element) => element["star"] == "1")
-                            .isEmpty
-                        ? 0.0
-                        : double.parse(reviewsPercentage
-                                .where((element) => element["star"] == "1")
-                                .first["percentage"]
-                                .toString()) /
-                            100,
-                    backgroundColor: ColorConsts.kCardsColor,
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                        ColorConsts.kHeadingsAndLogosColor),
-                  ),
+        ),
+        const SizedBox(height: 10),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Row(
+            children: [
+              const Text("1 Star",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  )),
+              const SizedBox(width: 10),
+              Expanded(
+                child: LinearProgressIndicator(
+                  value: reviewsPercentage
+                          .where((element) => element["star"] == "1")
+                          .isEmpty
+                      ? 0.0
+                      : double.parse(reviewsPercentage
+                              .where((element) => element["star"] == "1")
+                              .first["percentage"]
+                              .toString()) /
+                          100,
+                  backgroundColor: ColorConsts.kCardsColor,
+                  valueColor: const AlwaysStoppedAnimation<Color>(
+                      ColorConsts.kHeadingsAndLogosColor),
                 ),
-                const SizedBox(width: 10),
-                Text(
-                    reviewsPercentage
-                            .where((element) => element["star"] == "1")
-                            .isEmpty
-                        ? "0%"
-                        : "${reviewsPercentage.where((element) => element["star"] == "1").first["percentage"]}%",
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    )),
-              ],
-            ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                  reviewsPercentage
+                          .where((element) => element["star"] == "1")
+                          .isEmpty
+                      ? "0%"
+                      : "${reviewsPercentage.where((element) => element["star"] == "1").first["percentage"]}%",
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  )),
+            ],
           ),
-          const SizedBox(height: 20),
-        ],
+        ),
+        const SizedBox(height: 20),
+      ],
+    );
+  }
+}
+
+class ReviewListWidget extends StatelessWidget {
+  final List<Review> reviews;
+  final bool isPhotographer;
+  final String userId;
+
+  const ReviewListWidget({
+    super.key,
+    required this.reviews,
+    required this.isPhotographer,
+    required this.userId,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (reviews.isEmpty) {
+      return Center(
+        child: Text(
+          isPhotographer
+              ? "You don't have any reviews at the moment"
+              : "This user has no reviews at the moment",
+          style: AppStyles.captionLightBold(
+            color: ColorConsts.kBodyTextColor,
+          ),
+        ),
       );
+    }
+    return ListView.builder(
+      itemCount: reviews.length,
+      itemBuilder: (context, i) {
+        return reviewCard(reviews[i], isPhotographer);
+      },
+    );
+  }
 }

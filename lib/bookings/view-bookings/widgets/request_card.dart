@@ -1,21 +1,20 @@
 import 'package:badges/badges.dart' as badges;
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
-import 'package:shimmer/shimmer.dart';
-
+// ignore: must_be_immutable
 class RequestCard extends StatelessWidget {
   final String name;
   final String location;
@@ -211,13 +210,12 @@ class RequestCard extends StatelessWidget {
                 width: 4,
               ),
               SizedBox(
-                height: 40,
                 width: MediaQuery.of(context).size.width * 0.5,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                        location == "null" || location == null
+                        location == "null"
                             ? 'No Location'
                             : location.split(' ').map((e) {
                                 if (wordIndex == 2) {
@@ -250,40 +248,12 @@ class RequestCard extends StatelessWidget {
   }
 
   Widget image() => avatar == ''
-      ? const CircleAvatar(
-          radius: 25,
-          backgroundColor: ColorConsts.kCardsColor,
-          child: Icon(
-            Icons.person,
-            color: Colors.black,
-            size: 25,
-          ),
-        )
+      ? defaultUserIcon(size: 25, bgcolor: ColorConsts.kBackgroundColor)
       : CircleAvatar(
           radius: 25,
           backgroundColor: ColorConsts.kCardsColor,
           child: ClipOval(
-            child: CachedNetworkImage(
-              imageUrl: avatar,
-              fit: BoxFit.cover,
-              width: 60,
-              height: 60,
-              placeholder: (context, url) => Center(
-                child: Shimmer.fromColors(
-                  baseColor: Colors.grey,
-                  highlightColor: Colors.white,
-                  child: const Icon(
-                    Icons.person,
-                    color: Colors.black,
-                    size: 30,
-                  ),
-                ),
-              ),
-              errorWidget: (context, url, error) => const Icon(
-                Icons.error,
-                color: Colors.red,
-              ),
-            ),
+            child: imageLoader(avatar, height: 60, width: 60),
           ),
         );
 

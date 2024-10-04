@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -145,11 +146,11 @@ class ReviseBookingScreen extends StatelessWidget {
                                                       createBookingController
                                                           .location.value,
                                                   onLocationSelected:
-                                                      (value, _myLocation) {
-                                                    String lat = _myLocation
+                                                      (value, myLocation) {
+                                                    String lat = myLocation
                                                         .latitude
                                                         .toString();
-                                                    String lng = _myLocation
+                                                    String lng = myLocation
                                                         .longitude
                                                         .toString();
                                                     createBookingController
@@ -202,7 +203,7 @@ class ReviseBookingScreen extends StatelessWidget {
               ),
             ),
 
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Container(
@@ -227,7 +228,7 @@ class ReviseBookingScreen extends StatelessWidget {
                   keyboardType: TextInputType.text,
                   autofocus: false,
                   onFieldSubmitted: (value) {
-                    FocusScope.of(context!).nextFocus();
+                    FocusScope.of(context).nextFocus();
                   },
                   enableSuggestions: false,
                   cursorColor: ColorConsts.kHeadingsAndLogosColor,
@@ -248,7 +249,7 @@ class ReviseBookingScreen extends StatelessWidget {
                     ),
                     alignLabelWithHint: true,
                     isDense: true,
-                    contentPadding: EdgeInsets.only(
+                    contentPadding: const EdgeInsets.only(
                         left: 20, top: 0, bottom: 10, right: 20),
                     filled: true,
                     counterStyle: const TextStyle(
@@ -263,7 +264,7 @@ class ReviseBookingScreen extends StatelessWidget {
                   )),
             ),
 
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
 
@@ -275,20 +276,20 @@ class ReviseBookingScreen extends StatelessWidget {
                 onPressed: () => createBookingController.revise(
                     context, bookingModel.id, chatId),
                 style: ButtonStyle(
-                  backgroundColor: MaterialStateProperty.all(
+                  backgroundColor: WidgetStateProperty.all(
                       ColorConsts.kHeadingsAndLogosColor),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                     RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(7),
                     ),
                   ),
-                  padding: MaterialStateProperty.all(
+                  padding: WidgetStateProperty.all(
                     const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
                   ),
                 ),
                 child: Text(
                   ProfileController().isVerifiedPhotographer
-                      ? 'Request a revision'
+                      ? 'Request a Revision'
                       : 'Send Revision Request',
                   style: const TextStyle(
                     color: Colors.black,
@@ -344,12 +345,15 @@ class ReviseBookingScreen extends StatelessWidget {
             const EdgeInsets.only(top: 27, bottom: 20, left: 20, right: 20),
         child: Row(
           children: [
-            CircleAvatar(
-              radius: 40,
-              backgroundImage: ProfileController().isVerifiedPhotographer
-                  ? NetworkImage(bookingModel.user!.profilePhoto ?? '')
-                  : NetworkImage(bookingModel.photographer!.profilePhoto ?? ''),
-            ),
+            bookingModel.user!.profilePhoto == ""
+                ? defaultUserIcon(size: 40)
+                : CircleAvatar(
+                    radius: 40,
+                    backgroundImage: ProfileController().isVerifiedPhotographer
+                        ? NetworkImage(bookingModel.user!.profilePhoto ?? '')
+                        : NetworkImage(
+                            bookingModel.photographer!.profilePhoto ?? ''),
+                  ),
             const SizedBox(
               width: 10,
             ),
@@ -357,7 +361,8 @@ class ReviseBookingScreen extends StatelessWidget {
               child: createBookingController.selectedPkg != null
                   ? RichText(
                       text: TextSpan(
-                        text: createBookingController.selectedPkg!.value!.name,
+                        text: createBookingController
+                            .selectedPkg!.value.name!.capitalize,
                         style: const TextStyle(
                           fontSize: 15,
                           fontFamily: kFontFamily,
@@ -386,7 +391,9 @@ class ReviseBookingScreen extends StatelessWidget {
                           TextSpan(
                             text: ProfileController().isVerifiedPhotographer
                                 ? '${bookingModel.user!.firstName ?? ''} ${bookingModel.user!.lastName ?? ''}'
-                                : '${bookingModel.photographer!.firstName ?? ''} ${bookingModel.photographer!.lastName ?? ''}',
+                                    .capitalize
+                                : '${bookingModel.photographer!.firstName ?? ''} ${bookingModel.photographer!.lastName ?? ''}'
+                                    .capitalize,
                             style: const TextStyle(
                               fontSize: 15,
                               fontFamily: kFontFamily,
@@ -492,7 +499,7 @@ class ReviseBookingScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text("TIME", style: AppStyles.captionSemiBold()),
-                            Icon(
+                            const Icon(
                               Icons.access_time,
                               size: 11,
                               color: ColorConsts.kBodyTextColor,

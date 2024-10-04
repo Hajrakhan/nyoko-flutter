@@ -133,7 +133,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                           Navigator.pop(context);
                         },
                         style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all(
+                          backgroundColor: WidgetStateProperty.all(
                             Colors.black,
                           ),
                         ),
@@ -158,7 +158,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                               }
                             : null,
                         style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all(
+                          backgroundColor: WidgetStateProperty.all(
                             ColorConsts.kHeadingsAndLogosColor,
                           ),
                         ),
@@ -229,8 +229,8 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
             }
           : null,
       style: ButtonStyle(
-        backgroundColor: MaterialStateProperty.all(color),
-        shape: MaterialStateProperty.all(
+        backgroundColor: WidgetStateProperty.all(color),
+        shape: WidgetStateProperty.all(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(6),
           ),

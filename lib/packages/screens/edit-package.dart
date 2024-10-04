@@ -8,6 +8,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
@@ -22,7 +23,7 @@ import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/packages/widgets/cover.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:shimmer/shimmer.dart';
 
@@ -85,11 +86,12 @@ class EditPkgWidget extends StatelessWidget {
                                       bool? temp =
                                           await checkForPermissions(context);
                                       if (temp == true) {
-                                        ImagePicker()
-                                            .pickImage(
-                                                source: ImageSource.gallery,
-                                                requestFullMetadata: false)
-                                            .then((value) {
+                                        pickImage(
+                                          source: ImageSource.gallery,
+                                          maxWidth: 1920,
+                                          maxHeight: 1080,
+                                          imageQuality: 80,
+                                        ).then((value) {
                                           packagesController.selectedImagePath
                                               .value = value!.path;
                                         });
@@ -101,11 +103,12 @@ class EditPkgWidget extends StatelessWidget {
                                       bool? temp =
                                           await checkForPermissions(context);
                                       if (temp == true) {
-                                        ImagePicker()
-                                            .pickImage(
-                                                source: ImageSource.gallery,
-                                                requestFullMetadata: false)
-                                            .then((value) {
+                                        pickImage(
+                                          source: ImageSource.gallery,
+                                          maxWidth: 1920,
+                                          maxHeight: 1080,
+                                          imageQuality: 80,
+                                        ).then((value) {
                                           packagesController.selectedImagePath
                                               .value = value!.path;
                                         });

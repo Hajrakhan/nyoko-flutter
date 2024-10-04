@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/backend/notifications.dart';
 
 import '../backend/auth.dart';
 
