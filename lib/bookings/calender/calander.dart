@@ -383,8 +383,9 @@ class _CalenderScreenState extends State<CalenderScreen> {
       DateTime rangeEndNew =
           DateTime(_rangeEnd.year, _rangeEnd.month, _rangeEnd.day);
 
-      return bookingDate.isAfter(rangeStartedNew.subtract(Duration(days: 1))) &&
-          bookingDate.isBefore(rangeEndNew.add(Duration(days: 1)));
+      return bookingDate
+              .isAfter(rangeStartedNew.subtract(const Duration(days: 1))) &&
+          bookingDate.isBefore(rangeEndNew.add(const Duration(days: 1)));
     }).toList();
 
     bookings.sort((a, b) => a.startDate!.compareTo(b.startDate!));
@@ -395,7 +396,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
             child: Container(
               width: MediaQuery.of(context).size.width,
               height: 200,
-              margin: EdgeInsets.symmetric(vertical: isWeb ? 100 : 20),
+              margin: const EdgeInsets.symmetric(vertical: 20),
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
               decoration: BoxDecoration(
                 color: ColorConsts.kCardsColor,
@@ -432,54 +433,29 @@ class _CalenderScreenState extends State<CalenderScreen> {
         for (BookingModel booking in bookings)
           Container(
             margin: const EdgeInsets.symmetric(vertical: 5),
-            child: isWeb
-                ? Expanded(
-                    child: RequestCardWeb(
-                      booking: booking,
-                      name: booking.user != null
-                          ? '${booking.user!.firstName}  ${booking.user!.lastName}'
-                          : "",
-                      location: booking.bookingLocation == ''
-                          ? 'No location'
-                          : '${booking.bookingLocation}',
-                      totalPrices: '${booking.priceindigit}',
-                      avatar: booking.user == null
-                          ? 'https://via.placeholder.com/150'
-                          : booking.user!.profilePhoto ??
-                              'https://via.placeholder.com/150',
-                      time: CommonFunctions.formatTime(
-                          booking.startDate!.hour, booking.startDate!.minute),
-                      date: DateFormat('dd-MM-yyyy').format(booking.startDate!),
-                      message: booking.about!,
-                      price: booking.price ?? "",
-                      isPhotographer: true,
-                      status: booking.bookingStatus!.name,
-                      bookingItem: booking.bookingItemId,
-                    ),
-                  )
-                : RequestCard().view(
-                    context: context,
-                    booking: booking,
-                    name: booking.user != null
-                        ? '${booking.user!.firstName}  ${booking.user!.lastName}'
-                        : "",
-                    location: booking.bookingLocation == ''
-                        ? 'No location'
-                        : '${booking.bookingLocation}',
-                    totalPrices: '${booking.priceindigit}',
-                    avatar: booking.user == null
-                        ? 'https://via.placeholder.com/150'
-                        : booking.user!.profilePhoto ??
-                            'https://via.placeholder.com/150',
-                    time: CommonFunctions.formatTime(
-                        booking.startDate!.hour, booking.startDate!.minute),
-                    date: DateFormat('dd-MM-yyyy').format(booking.startDate!),
-                    message: booking.about!,
-                    price: booking.price ?? "",
-                    isPhotographer: true,
-                    status: booking.bookingStatus!.name,
-                    bookingItem: booking.bookingItemId,
-                  ),
+            child: RequestCard(
+              booking: booking,
+              key: ValueKey(booking.id),
+              name: booking.user != null
+                  ? '${booking.user!.firstName}  ${booking.user!.lastName}'
+                  : "",
+              location: booking.bookingLocation == ''
+                  ? 'No location'
+                  : '${booking.bookingLocation}',
+              totalPrices: '${booking.priceindigit}',
+              avatar: booking.user == null
+                  ? 'https://via.placeholder.com/150'
+                  : booking.user!.profilePhoto ??
+                      'https://via.placeholder.com/150',
+              time: CommonFunctions.formatTime(
+                  booking.startDate!.hour, booking.startDate!.minute),
+              date: DateFormat('dd-MM-yyyy').format(booking.startDate!),
+              message: booking.about!,
+              price: booking.price ?? "",
+              isPhotographer: true,
+              status: booking.bookingStatus!.name,
+              bookingItem: booking.bookingItemId,
+            ),
           )
       ],
     );

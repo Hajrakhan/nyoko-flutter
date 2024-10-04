@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/signup.dart';
@@ -24,31 +25,15 @@ class SignupController extends GetxController {
   Rx<String> error = ''.obs;
   Rx<bool> isError = false.obs;
 //OTP SCREEN
-  final RxList<TextEditingController> otpControllers = List.generate(
-    6,
-    (_) => TextEditingController(),
-  ).obs;
-  final Rx<FocusNode> focusNode1 = FocusNode().obs;
-  final Rx<FocusNode> focusNode2 = FocusNode().obs;
-  final Rx<FocusNode> focusNode3 = FocusNode().obs;
-  final Rx<FocusNode> focusNode4 = FocusNode().obs;
-  final Rx<FocusNode> focusNode5 = FocusNode().obs;
-  final Rx<FocusNode> focusNode6 = FocusNode().obs;
+  final Rx<TextEditingController> otpController = TextEditingController().obs;
+  final Rx<FocusNode> otpFocusNode = FocusNode().obs;
   final formKey2 = GlobalKey<FormState>();
 
   showPassword() => showPass.value = !showPass.value;
   @override
   void dispose() {
-    for (var controller in otpControllers.value) {
-      controller.dispose();
-    }
-    focusNode1.value.dispose();
-    focusNode2.value.dispose();
-    focusNode3.value.dispose();
-    focusNode4.value.dispose();
-    focusNode5.value.dispose();
-    focusNode6.value.dispose();
-
+    otpController.value.dispose();
+    otpFocusNode.value.dispose();
     nameController.value.dispose();
     usernameController.value.dispose();
     emailController.value.dispose();
@@ -66,12 +51,10 @@ class SignupController extends GetxController {
         if (value == 406) {
           isError.value = false;
           error.value = "";
-          otpControllers.forEach((element) {
-            element.text = "";
-          });
+          otpController.value.text = "";
           Navigator.of(context)
               .push(MaterialPageRoute(builder: (BuildContext context) {
-            return OtpVerificationScreen();
+            return OtpVerificationScreen(email: emailController.value.text);
           }));
         } else if (value != 200) {
           // FirebaseAnalytics.instance
@@ -107,7 +90,8 @@ class SignupController extends GetxController {
                         error.value = "",
                         Navigator.of(context).push(
                             MaterialPageRoute(builder: (BuildContext context) {
-                          return OtpVerificationScreen();
+                          return OtpVerificationScreen(
+                              email: emailController.value.text);
                         }))
                       },
                     if (value.statusCode == 400)
@@ -133,66 +117,48 @@ class SignupController extends GetxController {
     }
   }
 
-  Future<void> verifyOtp(context) async {
-    EasyLoading.show(status: LoadingMessage.logginIn);
-    // handle verify button press
-    if (otpControllers.every((element) => element.text.isNotEmpty)) {
-      BottombarController bottombarController = Get.put(BottombarController());
-      Auth.verifyEmail(
-        //email and otp
-        emailController.value.text,
-        otpControllers.map((controller) => controller.text).join(),
-      ).then((value) => {
-            EasyLoading.dismiss(),
-            if (value == 200)
-              {
-                if (passwordController.value.text != "")
-                  {
-                    EasyLoading.show(status: ''),
-                    Auth.login(
-                      emailController.value.text,
-                      passwordController.value.text,
-                    ).then((value) => {
-                          if (value == 200)
-                            {
-                              EasyLoading.dismiss(),
-                              // RestartWidget.restartApp(
-                              //     context, const HomeScreen()),
+  Future<void> verifyOtp(BuildContext context, String email) async {
+    try {
+      EasyLoading.show(status: LoadingMessage.logginIn);
 
-                              bottombarController.onreset(),
-                              GoRouter.of(context).pushReplacement('/'),
-                            }
-                          else
-                            {
-                              EasyLoading.dismiss(),
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(MessageText.loginFailed),
-                                ),
-                              )
-                            }
-                        })
-                  }
-                else
-                  {
-                    EasyLoading.dismiss(),
-                    GoRouter.of(context)
-                        .pushReplacement('/${AppRoutes.loginScreen}')
-                  }
-              }
-            else
-              {
-                EasyLoading.dismiss(),
-                isError.value = true,
-                error.value = MessageText.otpVerificationFailed
-              }
-          });
-    } else {
-      EasyLoading.dismiss();
+      if (otpController.value.text.isEmpty) {
+        isError.value = true;
+        error.value = MessageText.emptyOtp;
+        return;
+      }
 
+      final verifyResult =
+          await Auth.verifyEmail(email, otpController.value.text);
+
+      if (verifyResult != 200) {
+        isError.value = true;
+        error.value = MessageText.otpVerificationFailed;
+        return;
+      }
+
+      if (passwordController.value.text.isNotEmpty) {
+        int status = await LoginController().login(context,
+            email: emailController.value.text,
+            password: passwordController.value.text);
+        final loginResult =
+            await Auth.login(email, passwordController.value.text);
+
+        if (status == 200) {
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(MessageText.loginFailed)),
+          );
+        }
+      } else {
+        isError.value = false;
+        error.value = "";
+        GoRouter.of(context).pushReplacement('/${AppRoutes.loginScreen}');
+      }
+    } catch (e) {
       isError.value = true;
-
-      error.value = MessageText.emptyOtp;
+      error.value = "An unexpected error occurred: $e";
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 
@@ -203,25 +169,5 @@ class SignupController extends GetxController {
           else
             {isError.value = true, error.value = value.body}
         });
-  }
-
-  FocusNode getFocusNode(int index) {
-    switch (index) {
-      case 0:
-        return focusNode1.value;
-      case 1:
-        return focusNode2.value;
-      case 2:
-        return focusNode3.value;
-      case 3:
-        return focusNode4.value;
-      case 4:
-        return focusNode5.value;
-      case 5:
-        return focusNode6.value;
-
-      default:
-        return focusNode1.value;
-    }
   }
 }

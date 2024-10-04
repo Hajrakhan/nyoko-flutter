@@ -1,7 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
@@ -15,7 +13,6 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
@@ -30,12 +27,10 @@ import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
-
-import 'package:provider/provider.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class SettingScreen extends StatelessWidget {
-  SettingScreen({super.key});
+  const SettingScreen({super.key});
   final bool isSwitching = false;
 
   @override
@@ -171,7 +166,7 @@ class SettingScreen extends StatelessWidget {
                       iconPath: AppIcons.privacyPolicyIcon,
                       onTap: () {
                         PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: PrivacyPolicy());
+                            screen: const PrivacyPolicy());
                       },
                     ),
 
@@ -185,7 +180,7 @@ class SettingScreen extends StatelessWidget {
                       },
                     ),
                     divider(),
-                    settingController.isLogedIn!
+                    settingController.isLogedIn
                         ? settingTile(
                             title: 'Logout',
                             iconPath: AppIcons.logoutIcon,
@@ -207,7 +202,7 @@ class SettingScreen extends StatelessWidget {
                                       PersistentNavBarNavigator.pushNewScreen(
                                         context,
                                         withNavBar: false,
-                                        screen: SplashScreen(),
+                                        screen: const SplashScreen(),
                                       )
                                     },
                                   );

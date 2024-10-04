@@ -191,5 +191,6 @@ class UserData {
     } catch (e) {
       throw Exception(e);
     }
+    return null;
   }
 }

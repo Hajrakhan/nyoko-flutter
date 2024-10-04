@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
@@ -13,6 +15,8 @@ import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:shimmer/shimmer.dart';
 
 class BlockedUsersScreen extends GetView {
+  const BlockedUsersScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/transactions.dart';
@@ -117,8 +117,8 @@ class ProfileController extends GetxController {
     homeAdress.text = profile.value.homeLocation!;
     if (profile.value.dateBirth != null) {
       dobController.value.text =
-          '${profile.value.dateBirth!.day} ${monthName(profile.value.dateBirth!.month!)} ${profile.value.dateBirth!.year}';
-      initialValue!.value = profile.value.dateBirth!;
+          '${profile.value.dateBirth!.day} ${monthName(profile.value.dateBirth!.month)} ${profile.value.dateBirth!.year}';
+      initialValue.value = profile.value.dateBirth!;
     }
     selectedDate = profile.value.dateBirth;
     phoneController.text = profile.value.phone!;
@@ -158,8 +158,7 @@ class ProfileController extends GetxController {
             lastName: lastName.text,
             gender: gender.value,
             homeLocation: homeAdress.text,
-            // dateBirth: selectedDate ??
-            //     DateTime.now().subtract(const Duration(days: 18 * 365)),
+            dateBirth: selectedDate,
             phone: phoneController.text,
             languages: languageController.text,
             about: bioController.text,
@@ -238,7 +237,6 @@ class ProfileController extends GetxController {
   Future<String> uplaodIdCard(
     String nationalId,
   ) async {
-    print('nation id is $nationalId, ');
     String status = await Profile.uploadIdCard(nationalId);
     return status;
   }
@@ -250,17 +248,19 @@ class ProfileController extends GetxController {
     return status;
   }
 
-  uploadCoverPhoto(context, isWeb) async {
-    bool? temp;
-    temp = !isWeb ? await checkForPermissions(context) : temp = true;
+  Future<String> becomePhotographer() async {
+    String? status = await Profile.becomeAPhotographer();
+    return status;
+  }
+
+  uploadCoverPhoto(context) async {
+    bool? temp = await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker()
-          .pickImage(source: ImageSource.gallery, requestFullMetadata: false)
-          .then((value) async {
+      await pickImage().then((value) async {
         if (value != null) {
           EasyLoading.show(status: 'Uploading');
           int status;
-          if (isWeb) {
+          if (kIsWeb) {
             Uint8List imageBytes = await value.readAsBytes();
 
             status = await Profile.updateCoverImageWeb(imageBytes);
@@ -278,6 +278,10 @@ class ProfileController extends GetxController {
             isError.value = true;
           }
         }
+      }).onError((err, stackTrace) {
+        EasyLoading.dismiss();
+        error.value = err.toString();
+        isError.value = true;
       });
     }
   }
@@ -303,9 +307,12 @@ class ProfileController extends GetxController {
     bool? temp;
     temp = !kIsWeb ? await checkForPermissions(context) : temp = true;
     if (temp == true) {
-      ImagePicker()
-          .pickImage(source: ImageSource.gallery, requestFullMetadata: false)
-          .then((value) async {
+      await pickImage(
+        maxSizeMB: 10,
+        maxWidth: 600,
+        maxHeight: 600,
+        imageQuality: 80,
+      ).then((value) async {
         if (value != null) {
           EasyLoading.show(status: 'Uploading');
 
@@ -332,6 +339,10 @@ class ProfileController extends GetxController {
             isError.value = true;
           }
         }
+      }).onError((err, stackTrace) {
+        EasyLoading.dismiss();
+        error.value = err.toString();
+        isError.value = true;
       });
     }
   }

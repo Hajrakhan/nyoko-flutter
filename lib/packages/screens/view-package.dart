@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -7,14 +6,14 @@ import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:photo_view/photo_view.dart';
-import 'package:shimmer/shimmer.dart';
 
 import '../../Utils/consts/color_consts.dart';
+import '../../persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class ViewPackage extends StatelessWidget {
   //get package as argument
@@ -159,8 +158,11 @@ class ViewPackage extends StatelessWidget {
                           ),
 
                           //heading for package details
-                          if (packagesController.packages[index].bookingItem!
-                              .portfolioImages!.isNotEmpty)
+                          if (packagesController.packages[index].bookingItem
+                                      ?.portfolioImages !=
+                                  null &&
+                              packagesController.packages[index].bookingItem!
+                                  .portfolioImages!.isNotEmpty)
                             Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -173,54 +175,60 @@ class ViewPackage extends StatelessWidget {
                                       height:
                                           AlignmentConstants.spaceBetweenCards +
                                               10),
-                                  Obx(() => SizedBox(
-                                        height: 110,
-                                        child: ListView.builder(
-                                          scrollDirection: Axis.horizontal,
-                                          itemCount: packagesController
-                                              .packages[index]
-                                              .bookingItem!
-                                              .portfolioImages!
-                                              .length,
-                                          itemBuilder: (context, index1) {
-                                            return GestureDetector(
-                                              onTap: () {
-                                                currentIndex = index1;
-                                                _showImagePreview(
-                                                  context,
-                                                );
-                                              },
-                                              child: Container(
-                                                width: 120,
-                                                margin: const EdgeInsets.only(
-                                                    right: 10),
-                                                height: 115,
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          AlignmentConstants
-                                                              .borderRadius),
-                                                ),
-                                                child: ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          AlignmentConstants
-                                                              .borderRadius),
-                                                  child: CachedNetworkImage(
-                                                    imageUrl: packagesController
-                                                        .packages[index]
-                                                        .bookingItem!
-                                                        .portfolioImages![
-                                                            index1]
-                                                        .file,
-                                                    fit: BoxFit.cover,
-                                                  ),
-                                                ),
+                                  Obx(() {
+                                    // Prepare the portfolio images list
+                                    final portfolioImages = packagesController
+                                                .packages.isNotEmpty &&
+                                            packagesController.packages[index]
+                                                    .bookingItem !=
+                                                null &&
+                                            packagesController
+                                                    .packages[index]
+                                                    .bookingItem!
+                                                    .portfolioImages !=
+                                                null
+                                        ? packagesController.packages[index]
+                                            .bookingItem!.portfolioImages!
+                                        : [];
+
+                                    return SizedBox(
+                                      height: 110,
+                                      child: ListView.builder(
+                                        scrollDirection: Axis.horizontal,
+                                        itemCount: portfolioImages
+                                            .length, // Use the prepared list
+                                        itemBuilder: (context, index1) {
+                                          return GestureDetector(
+                                            onTap: () {
+                                              currentIndex = index1;
+                                              _showImagePreview(context);
+                                            },
+                                            child: Container(
+                                              width: 120,
+                                              margin: const EdgeInsets.only(
+                                                  right: 10),
+                                              height: 115,
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                        AlignmentConstants
+                                                            .borderRadius),
                                               ),
-                                            );
-                                          },
-                                        ),
-                                      )),
+                                              child: ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                        AlignmentConstants
+                                                            .borderRadius),
+                                                child: imageLoader(portfolioImages[
+                                                        index1]
+                                                    .file), // Use the prepared list
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  }),
                                 ]),
 
                           const SizedBox(
@@ -283,7 +291,7 @@ class ViewPackage extends StatelessWidget {
                                             builder: (BuildContext context) =>
                                                 Container(
                                               padding: const EdgeInsets.all(10),
-                                              child: Container(
+                                              child: SizedBox(
                                                 height: MediaQuery.of(context)
                                                         .size
                                                         .height *
@@ -559,9 +567,11 @@ class ViewPackage extends StatelessWidget {
                       },
                       itemBuilder: (context, index1) {
                         return PhotoView(
-                          imageProvider: CachedNetworkImageProvider(
-                              packagesController.packages[index].bookingItem!
-                                  .portfolioImages![currentIndex].file),
+                          imageProvider: imageLoaderProvider(packagesController
+                              .packages[index]
+                              .bookingItem!
+                              .portfolioImages![currentIndex]
+                              .file),
                           minScale: PhotoViewComputedScale.contained * 0.9,
                           maxScale: PhotoViewComputedScale.covered * 2,
                           enableRotation: true,

@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:get/get_rx/get_rx.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/backend/search.dart';
@@ -8,7 +7,7 @@ import 'package:nyoko/models/photogapherProfile.dart';
 class ReviewsController extends GetxController {
   List<Review> reviews = [];
   List averageAndCount = [];
-  Rx<ReviewByUserId> _reviewsByUserId = ReviewByUserId().obs;
+  final Rx<ReviewByUserId> _reviewsByUserId = ReviewByUserId().obs;
   RxBool loading = false.obs;
   ReviewByUserId? allReviews;
   RxInt selectedIndex = 0.obs;

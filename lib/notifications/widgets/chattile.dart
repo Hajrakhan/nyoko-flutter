@@ -5,6 +5,8 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -157,37 +159,8 @@ class ChatTile {
         contentPadding: const EdgeInsets.symmetric(
             vertical: AlignmentConstants.spaceBetweenCards, horizontal: 0),
         leading: image == '' || image == null
-            ? const CircleAvatar(
-                radius: 30,
-                backgroundColor: ColorConsts.kCardsColor,
-                child: Icon(
-                  Icons.person,
-                  color: Colors.black,
-                  size: 30,
-                ),
-              )
-            : Container(
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: CachedNetworkImage(
-                  imageUrl: image,
-                  fit: BoxFit.cover,
-                  width: 60,
-                  height: 60,
-                  placeholder: (context, url) => Shimmer.fromColors(
-                    baseColor: Colors.grey[300]!,
-                    highlightColor: Colors.grey[100]!,
-                    child: Container(
-                      color: Colors.grey,
-                      width: 60,
-                      height: 60,
-                    ),
-                  ),
-                  errorWidget: (context, url, error) => const Icon(Icons.error),
-                ),
-              ),
+            ? defaultUserIcon()
+            : imageLoader(image, height: 60, width: 60),
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

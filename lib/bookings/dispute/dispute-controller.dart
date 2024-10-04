@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_rx/get_rx.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/dispute.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
@@ -49,5 +48,6 @@ class DisputeController extends GetxController {
       bookingDsipute.value = bookingDsiput1[0];
       isLoading.value = false;
     } else {}
+    return null;
   }
 }

@@ -4,7 +4,6 @@ import 'package:intl/intl.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
@@ -14,7 +13,7 @@ import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
 
 class BookingHistory extends StatelessWidget {
-  BookingHistory({
+  const BookingHistory({
     super.key,
   });
   @override

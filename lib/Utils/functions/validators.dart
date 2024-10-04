@@ -31,7 +31,7 @@ class Validators {
     if (value!.isEmpty || value == '') {
       return 'Please add your password';
     }
-    if (value!.length < 8) {
+    if (value.length < 8) {
       return 'Invalid password';
     }
     return null;
@@ -58,7 +58,7 @@ class Validators {
   static String? usernameValidation(String? value) {
     value = value!.trim();
     RegExp usernameRegex = RegExp(r'^[a-zA-Z0-9_\,.]{8,20}$');
-    if (!usernameRegex.hasMatch(value!)) {
+    if (!usernameRegex.hasMatch(value)) {
       return 'Invalid username';
     }
     return null;

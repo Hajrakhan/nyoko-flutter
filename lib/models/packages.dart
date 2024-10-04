@@ -5,8 +5,6 @@
 import 'dart:convert';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/portfolio.dart';
-import 'package:nyoko/models/profile.dart';
-import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 
 class PackageModel {
   PackageModel({
@@ -164,7 +162,7 @@ class CreateBookingItem {
         "description": description,
         "cover_image": coverImage,
         "location_ids": locations,
-        "portfolio_images": portfolioImages
+        "related_images": portfolioImages.join(',')
       };
 
   factory CreateBookingItem.fromMap(Map<String, dynamic> json) =>
@@ -177,7 +175,7 @@ class CreateBookingItem {
         description: json["description"],
         coverImage: json["cover_image"],
         locations: List<int>.from(json["location_ids"].map((x) => x)),
-        portfolioImages: List<int>.from(json["portfolio_images"].map((x) => x)),
+        portfolioImages: List<int>.from(json["related_images"].map((x) => x)),
       );
 
   String toJson() => json.encode(toMap());
@@ -214,7 +212,7 @@ class UpdateBookingItem {
         "photos": photos.toString(),
         "description": description,
         "cover_image": coverImage,
-        "portfolio_images": portfolioImages
+        "related_images": portfolioImages.join(',')
       };
 
   factory UpdateBookingItem.fromMap(Map<String, dynamic> json) =>

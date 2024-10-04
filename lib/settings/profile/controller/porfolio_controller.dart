@@ -1,8 +1,10 @@
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/backend/portfolio.dart';
 import 'package:nyoko/models/portfolio.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
@@ -17,31 +19,34 @@ class PortfolioController extends GetxController {
     portfolio.value = await Portfolio.getPortfolio();
 
     portfolio.refresh();
+    // ignore: invalid_use_of_protected_member
     return portfolio.value;
   }
 
   uploadPortfolio(context, isWeb) async {
     bool? temp = isWeb ? true : await checkForPermissions(context);
     if (temp == true) {
-      ImagePicker()
-          .pickMultiImage(
-              maxHeight: 1000,
-              maxWidth: 1000,
-              imageQuality: 100,
-              requestFullMetadata: false)
-          .then((value) {
-        if (value.isNotEmpty) {
-          int allowedNo = 10 - portfolio.length;
-          if (value.length > allowedNo) {
-            value = value.take(allowedNo).toList();
-          }
-          EasyLoading.show(status: 'Uploading...');
-          for (var i = 0; i < value.length; i++) {
-            addPortfolioBe(value[i], isWeb).then((value) => {
-                  EasyLoading.dismiss(),
-                  isError.value = false,
-                  error.value = 'Portfolio images have been added successfully'
-                });
+      pickImages(
+        //landscape
+        maxWidth: 1920,
+        maxHeight: 1080,
+        imageQuality: 80,
+      ).then((value) {
+        if (value != null) {
+          if (value.isNotEmpty) {
+            int allowedNo = 10 - portfolio.length;
+            if (value.length > allowedNo) {
+              value = value.take(allowedNo).toList();
+            }
+            EasyLoading.show(status: 'Uploading...');
+            for (var i = 0; i < value.length; i++) {
+              addPortfolioBe(value[i]).then((value) => {
+                    EasyLoading.dismiss(),
+                    isError.value = false,
+                    error.value =
+                        'Portfolio images have been added successfully'
+                  });
+            }
           }
         }
       });
@@ -60,9 +65,9 @@ class PortfolioController extends GetxController {
         });
   }
 
-  Future<int> addPortfolioBe(XFile pf, isWeb) async {
+  Future<int> addPortfolioBe(XFile pf) async {
     var response;
-    if (isWeb) {
+    if (kIsWeb) {
       Uint8List imageBytes = await pf.readAsBytes();
       response = await Portfolio.addPortfolioWeb(imageBytes);
     } else {

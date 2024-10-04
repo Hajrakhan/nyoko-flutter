@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
@@ -18,7 +19,7 @@ import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 
 class SplashScreen extends StatefulWidget {
-  SplashScreen({Key? key}) : super(key: key);
+  const SplashScreen({Key? key}) : super(key: key);
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -41,6 +42,11 @@ class _SplashScreenState extends State<SplashScreen> {
       Notifications.disconnect();
       return 0;
     }
+  }
+
+  Future<bool> _checkInternetConnection() async {
+    bool result = await InternetConnectionChecker().hasConnection;
+    return result;
   }
 
   @override

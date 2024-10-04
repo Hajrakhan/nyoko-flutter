@@ -1,10 +1,11 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:shimmer/shimmer.dart';
@@ -44,31 +45,8 @@ class PhotographerCardApp extends StatelessWidget {
                   ),
                 ),
                 child: user!.photographer!.coverPhoto == null
-                    ? SizedBox()
-                    : CachedNetworkImage(
-                        imageUrl: user!.photographer!.coverPhoto!,
-                        fit: BoxFit.cover,
-                        placeholder: (context, url) => Center(
-                          child: Shimmer.fromColors(
-                            baseColor: Colors.black,
-                            highlightColor: Colors.grey,
-                            child: Container(
-                              margin: const EdgeInsets.only(bottom: 20),
-                              height: 200,
-                            ),
-                          ),
-                        ),
-                        errorWidget: (context, s, url) => Center(
-                          child: Shimmer.fromColors(
-                            baseColor: Colors.black,
-                            highlightColor: Colors.grey,
-                            child: Container(
-                              margin: const EdgeInsets.only(bottom: 20),
-                              height: 200,
-                            ),
-                          ),
-                        ),
-                      )),
+                    ? const SizedBox()
+                    : imageLoader(user!.photographer!.coverPhoto!)),
           ),
           //bookmark sign
 
@@ -98,27 +76,30 @@ class PhotographerCardApp extends StatelessWidget {
             left: 0,
             child: Row(
               children: [
-                Container(
-                  height: 84,
-                  width: 84,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(42),
-                    border: Border.all(
-                      color: ColorConsts.kCardsColor,
-                      width: 1,
-                    ),
-                    image: DecorationImage(
-                      image: user!.photographer!.profilePhoto != null
-                          ? CachedNetworkImageProvider(
-                              user!.photographer!.profilePhoto ?? '',
-                            )
-                          : const CachedNetworkImageProvider(
-                              'https://picsum.photos/250?image=9',
-                            ),
-                      fit: BoxFit.cover,
+                if (user!.photographer!.profilePhoto == null)
+                  defaultUserIcon(size: 42)
+                else
+                  Container(
+                    height: 84,
+                    width: 84,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(42),
+                      border: Border.all(
+                        color: ColorConsts.kCardsColor,
+                        width: 1,
+                      ),
+                      image: DecorationImage(
+                        image: user!.photographer!.profilePhoto != null
+                            ? imageLoaderProvider(
+                                user!.photographer!.profilePhoto!,
+                              )
+                            : imageLoaderProvider(
+                                'https://picsum.photos/250?image=9',
+                              ),
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
-                ),
               ],
             ),
           ),

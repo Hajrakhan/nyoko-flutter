@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/models/deliverable%20.dart';
+import 'package:nyoko/models/deliverable.dart';
 import 'package:nyoko/models/dropboxFile.dart';
 
 class PhotovaultBackend {
@@ -25,7 +25,7 @@ class PhotovaultBackend {
         isauthenticated: true,
       );
       return response.statusCode;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }
@@ -100,6 +100,7 @@ class PhotovaultBackend {
     } catch (e) {
       throw Exception(e);
     }
+    return null;
   }
 
   //{{BASE_URL}}/files/upload-file-to-dropbox/

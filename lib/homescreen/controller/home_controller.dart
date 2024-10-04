@@ -10,13 +10,12 @@ import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/bookmark.dart';
-import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_web.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class HomeController extends GetxController {
   int pageSize = 5;
@@ -35,6 +34,7 @@ class HomeController extends GetxController {
     if (response == 200) {
       return true;
     }
+    return null;
   }
 
   @override
@@ -71,14 +71,13 @@ class HomeController extends GetxController {
   Future<void> getPaginatedPhotographers(int pageKey) async {
     try {
       List<SearchedUserModel> newItems = await SearchData()
-          .searchUser('Doha, Qatar', pageKey: pageKey, pageSize: pageSize);
+          .searchUser('Qatar', pageKey: pageKey, pageSize: pageSize);
       List<SearchedUserModel> filteredNewItems = newItems;
       if (pagingController1.value.itemList != null) {
         filteredNewItems = newItems.where((newItem) {
           return !pagingController1.value.itemList!.any((currentItem) =>
               currentItem.photographer!.id == newItem.photographer!.id);
         }).toList();
-        print("filteredNewItems.length ${filteredNewItems.length}");
       } else {
         filteredNewItems = newItems;
       }

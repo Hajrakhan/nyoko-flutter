@@ -6,6 +6,8 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/default_image_placeholder.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
@@ -69,9 +71,13 @@ class EditProfile extends StatelessWidget {
                   const SizedBox(
                     height: 10,
                   ),
-                  ProfileWidgets().profilePic(
-                    url: profileController.profile.value.profileImage ?? '',
-                  ),
+                  profileController.profile.value.profileImage == null ||
+                          profileController.profile.value.profileImage == ''
+                      ? defaultUserIcon(size: 50)
+                      : ProfileWidgets().profilePic(
+                          url: profileController.profile.value.profileImage ??
+                              '',
+                        ),
                   const SizedBox(
                     height: 20,
                   ),
@@ -80,8 +86,9 @@ class EditProfile extends StatelessWidget {
                     children: [
                       textfieldHeading('Cover Photo', true),
                       TextButton(
-                        onPressed: () =>
-                            profileController.uploadCoverPhoto(context, false),
+                        onPressed: () => profileController.uploadCoverPhoto(
+                          context,
+                        ),
                         child: const Text(
                           'Edit Photo',
                           style: TextStyle(
@@ -92,8 +99,12 @@ class EditProfile extends StatelessWidget {
                       ),
                     ],
                   ),
-                  ProfileWidgets().coverPic(
-                      url: profileController.profile.value.coverImage ?? ''),
+                  profileController.profile.value.coverImage == null ||
+                          profileController.profile.value.coverImage == ''
+                      ? defaultImagePlaceholder(height: 150)
+                      : ProfileWidgets().coverPic(
+                          url:
+                              profileController.profile.value.coverImage ?? ''),
                   const SizedBox(
                     height: 20,
                   ),
@@ -423,4 +434,5 @@ Future<bool?> checkForPermissions(context) async {
   } else {
     await Permission.photos.request();
   }
+  return null;
 }

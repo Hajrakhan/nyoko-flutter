@@ -16,6 +16,8 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/settings/widgets/field-shimmer-loader.dart';
 
 class ChangeUsernameScreen extends StatelessWidget {
+  const ChangeUsernameScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

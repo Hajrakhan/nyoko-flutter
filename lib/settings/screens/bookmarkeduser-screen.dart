@@ -9,7 +9,7 @@ import 'package:nyoko/homescreen/widgets/photographer_card_app.dart';
 import 'package:nyoko/homescreen/widgets/photographer_card_web.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:shimmer/shimmer.dart';
 
@@ -223,7 +223,6 @@ class BookMarkedUserScreen extends StatelessWidget {
                                           ),
                                         );
 
-                                        ;
                                         return GestureDetector(
                                           onTap: () {
                                             PersistentNavBarNavigator

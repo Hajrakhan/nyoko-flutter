@@ -86,6 +86,14 @@ class AppStyles {
           fontFamily: kFontFamily,
           letterSpacing: letterspacing);
 
+  static TextStyle smallBodyBold(Color color, {double letterspacing = 0.0}) =>
+      TextStyle(
+          fontSize: 14,
+          color: color,
+          fontWeight: FontWeight.w700,
+          fontFamily: kFontFamily,
+          letterSpacing: letterspacing);
+
   static TextStyle smallBody(Color color) => TextStyle(
         fontSize: 14,
         color: color,

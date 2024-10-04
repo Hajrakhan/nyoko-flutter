@@ -18,6 +18,7 @@ typedef OnLocationSelected = void Function(
   LatLng myLocation,
 );
 
+// ignore: must_be_immutable
 class MapScreen extends StatefulWidget {
   final OnLocationSelected? onLocationSelected;
   LatLng? myLocation;
@@ -116,18 +117,44 @@ class _MapScreenState extends State<MapScreen> {
 
                               final LatLng latLng = await controller.getLatLng(
                                 ScreenCoordinate(
-                                  x: (MediaQuery.of(context).size.width * 0.5)
-                                      .floor(),
-                                  y: ((MediaQuery.of(context).size.height) *
-                                          0.70 /
-                                          2)
-                                      .floor(),
+                                  x: (Get.size.width * 0.5).floor(),
+                                  y: ((Get.size.height) * 0.70 / 2).floor(),
                                 ),
                               );
 
                               final List<Placemark> placemarks =
                                   await placemarkFromCoordinates(
                                       latLng.latitude, latLng.longitude);
+
+                              String address = '';
+                              if (placemarks.first.street != null &&
+                                  placemarks.first.street!.isNotEmpty) {
+                                address += '${placemarks.first.street!}, ';
+                              }
+
+                              if (placemarks.first.subLocality != null &&
+                                  placemarks.first.subLocality!.isNotEmpty) {
+                                address += '${placemarks.first.subLocality!}, ';
+                              }
+
+                              if (placemarks.first.locality != null &&
+                                  placemarks.first.locality!.isNotEmpty) {
+                                address += '${placemarks.first.locality!}, ';
+                              }
+
+                              if (placemarks.first.administrativeArea != null &&
+                                  placemarks
+                                      .first.administrativeArea!.isNotEmpty) {
+                                address +=
+                                    '${placemarks.first.administrativeArea!}, ';
+                              }
+
+                              if (placemarks.first.country != null) {
+                                address += placemarks.first.country!;
+                              }
+                              // if between , two names are same, remove one
+                              List<String> addressList = address.split(', ');
+                              addressList = addressList.toSet().toList();
                               setState(() {
                                 // ignore: unnecessary_null_comparison
                                 createBookingController
@@ -224,7 +251,7 @@ class _MapScreenState extends State<MapScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: 20)
+                const SizedBox(height: 20)
               ],
             ),
           ),
@@ -305,7 +332,7 @@ class _MapScreenState extends State<MapScreen> {
               padding: const EdgeInsets.all(0),
               margin: const EdgeInsets.symmetric(horizontal: 10),
               child: ListTile(
-                contentPadding: EdgeInsets.all(0),
+                contentPadding: const EdgeInsets.all(0),
                 leading: const Icon(
                   Icons.location_on_outlined,
                   color: ColorConsts.kCancelButtonColor,

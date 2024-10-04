@@ -1,5 +1,4 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -9,7 +8,6 @@ import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/message.dart';
-import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -20,8 +18,8 @@ import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/setting-controller.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class CreateBookingController extends GetxController {
   //create booking
@@ -208,19 +206,16 @@ class CreateBookingController extends GetxController {
     }
   }
 
-  acceptARevison(messageId, status, model, context, index) async {
+  acceptARevison(messageId, model, context, index) async {
     MessagingController chatController = Get.find();
+    chatController.messagesPagingController.value.itemList![index].type =
+        "revision_accepted";
 
     int status = await Bookings().revisePackage(model.toMap());
-
     EasyLoading.dismiss();
-    status = 200;
-    if (status == 200) {
-      chatController.messages.value[index].type = "revision_accepted";
-      int status = await Bookings().updateRevisionStatus(messageId, "accepted");
-      chatController.messages.refresh();
-      chatController.messages.value[index].type = "revision_accepted";
 
+    if (status == 200) {
+      int status = await Bookings().updateRevisionStatus(messageId, "accepted");
       showSnackBar("Booking revision accepted", true, context);
     } else {
       showSnackBar("This booking has already been revised", false, context);
@@ -238,13 +233,14 @@ class CreateBookingController extends GetxController {
 
     EasyLoading.dismiss();
     if (status == 201) {
+      Navigator.of(context).pop();
+
       FirebaseAnalytics.instance
           .logEvent(name: 'booking_request_sent', parameters: {
         'package_id': selectedPkg!.value.id ?? 0,
         'location': location.value,
       });
       showSnackBar("Booking revision request sent", true, context);
-      Navigator.of(context).pop();
     } else {
       isError.value = true;
       error.value = "This slot is not available";

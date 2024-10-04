@@ -257,9 +257,10 @@ class SignupScreen extends StatelessWidget {
                                       '/${AppRoutes.loginScreen}');
                                 },
                                 child: Text(AppString.signInButton,
-                                    style: AppStyles.h8SemiBoldUnderlined(
-                                        ColorConsts.kHeadingsAndLogosColor,
-                                        true))),
+                                    style:
+                                        AppStyles.smallBodySemiBoldUnderlined(
+                                            ColorConsts.kHeadingsAndLogosColor,
+                                            true))),
                           ],
                         ),
                         controller.error.value != ""
@@ -267,7 +268,7 @@ class SignupScreen extends StatelessWidget {
                                 padding:
                                     const EdgeInsets.only(bottom: 10, top: 20),
                                 child: InfoWidget(
-                                  content: controller.error!.value,
+                                  content: controller.error.value,
                                   type: controller.isError.value == true
                                       ? AppString.error
                                       : AppString.success,

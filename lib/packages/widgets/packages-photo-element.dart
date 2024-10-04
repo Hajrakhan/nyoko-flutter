@@ -1,10 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -31,7 +29,7 @@ class _PortfolioElementState extends State<PackagesPortfolioElement> {
   @override
   Widget build(BuildContext context) {
     PortfolioController portfolioController = Get.find();
-    PackagesController packagesController = Get.find();
+
     return InkWell(
       onTap: () => {
         setState(() {

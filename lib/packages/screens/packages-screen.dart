@@ -1,10 +1,10 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
@@ -14,7 +14,7 @@ import 'package:nyoko/packages/screens/view-package.dart';
 import 'package:nyoko/packages/screens/view-web.dart';
 import 'package:nyoko/packages/widgets/createpackagebtn.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
@@ -24,8 +24,7 @@ import 'create-package.dart';
 class PackagesScreen extends StatelessWidget {
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
-  PackagesController packagesController = Get.put(PackagesController());
-
+  PackagesController packagesController = Get.find();
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {

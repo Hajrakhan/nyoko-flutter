@@ -1,3 +1,4 @@
+import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -13,7 +14,8 @@ import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controll
 import 'package:nyoko/bookings/dispute/dispute-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-widgets.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 
 class Dispute extends StatelessWidget {
   Dispute({this.isWeb});
@@ -276,24 +278,24 @@ class Dispute extends StatelessWidget {
   }
 }
 
-showSnackBar(text, bool success, context) =>
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(
-        text,
-        style: const TextStyle(
-          fontFamily: 'lato',
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: Color.fromARGB(255, 238, 238, 238),
-        ),
+void showSnackBar(String text, bool success, BuildContext context) {
+  Flushbar(
+    message: text,
+    backgroundColor: success
+        ? const Color.fromARGB(255, 52, 199, 89).withOpacity(0.70)
+        : const Color.fromARGB(255, 255, 69, 58).withOpacity(0.70),
+    margin: const EdgeInsets.all(10),
+    borderRadius: BorderRadius.circular(8),
+    duration: const Duration(seconds: 3),
+    messageText: Text(
+      text,
+      style: const TextStyle(
+        fontFamily: 'lato',
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        color: Color.fromARGB(255, 238, 238, 238),
       ),
-      backgroundColor: success == false
-          ? const Color.fromARGB(255, 255, 69, 58).withOpacity(0.70)
-          : const Color.fromARGB(255, 52, 199, 89).withOpacity(0.70),
-      dismissDirection: DismissDirection.up,
-      behavior: SnackBarBehavior.floating,
-      margin: EdgeInsets.only(
-          bottom: MediaQuery.of(context).size.height - 100,
-          left: 10,
-          right: 10),
-    ));
+    ),
+    flushbarPosition: FlushbarPosition.TOP, // Show at the top
+  ).show(context);
+}

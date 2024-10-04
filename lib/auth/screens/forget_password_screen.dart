@@ -132,7 +132,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                           ? Container(
                               padding: const EdgeInsets.only(bottom: 10),
                               child: InfoWidget(
-                                content: controller.error.value!,
+                                content: controller.error.value,
                                 type: controller.iserr.value == true
                                     ? AppString.error
                                     : AppString.success,

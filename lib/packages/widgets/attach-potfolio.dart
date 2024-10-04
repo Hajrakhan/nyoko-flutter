@@ -26,7 +26,7 @@ attachPortfolio(context) {
                 alignment: Alignment.topCenter,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 130),
+                    padding: const EdgeInsets.only(top: 80),
                     child: GridView.builder(
                       shrinkWrap: true,
                       scrollDirection: Axis.vertical,
@@ -93,7 +93,7 @@ attachPortfolio(context) {
                       top: 0,
                       left: 5,
                       right: 5,
-                      child: Container(
+                      child: SizedBox(
                         width: MediaQuery.of(context).size.width,
                         child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -118,13 +118,13 @@ attachPortfolio(context) {
                               InkWell(
                                 onTap: () {
                                   packagesController.portfolioIds.value = [];
-                                  portfolioController.portfolio
-                                      .forEach((element) {
+                                  for (var element
+                                      in portfolioController.portfolio) {
                                     if (element.isSelected == true) {
                                       packagesController.portfolioIds
                                           .add(element.id);
                                     }
-                                  });
+                                  }
 
                                   Navigator.of(context).pop();
                                 },

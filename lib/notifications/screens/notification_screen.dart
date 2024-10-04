@@ -16,6 +16,8 @@ import 'package:shimmer/shimmer.dart';
 class NotificationsScreenUser extends StatelessWidget {
   NotificationController notificationController = Get.find();
 
+  NotificationsScreenUser({super.key});
+
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
@@ -135,7 +137,7 @@ class NotificationsScreenUser extends StatelessWidget {
               borderSide: const BorderSide(
                   color: ColorConsts.kCancelButtonColor, width: 1),
             ),
-            child: Text('title'),
+            child: const Text('title'),
           ),
         ),
       );

@@ -113,7 +113,7 @@ class PackagesController extends GetxController {
     portfolioIds.value = [];
     PortfolioController portfolioController = Get.find();
     await portfolioController.getPortfolioBe();
-    packages[index].bookingItem!.portfolioImages!.forEach((element) {
+    for (var element in packages[index].bookingItem!.portfolioImages!) {
       portfolioController.portfolio.value
           .where((element1) {
             if (element.id == element1.id) {
@@ -125,7 +125,7 @@ class PackagesController extends GetxController {
           })
           .first
           .isSelected = true;
-    });
+    }
     isLoading.value = true;
 
     var localprice = packages[index].bookingItem?.price = packages[index]
@@ -367,7 +367,7 @@ class PackagesController extends GetxController {
           price: priceController.value.text,
           photos: photoController.value.text,
         );
-        // EasyLoading.show(status: 'Creating package');
+        EasyLoading.show(status: 'Creating package');
         int status = await Bookings().createnewBookingItem(bookingItem);
 
         EasyLoading.dismiss();

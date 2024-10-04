@@ -25,7 +25,7 @@ class PotfolioWidget extends StatelessWidget {
         child: Obx(
       () => Column(
         children: [
-          SizedBox(
+          const SizedBox(
             height: 10,
           ),
           portfolioController.error.value != ""

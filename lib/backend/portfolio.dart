@@ -48,7 +48,7 @@ class Portfolio {
       );
       debugPrint(response.reasonPhrase.toString());
       return response;
-    } catch (e, s) {
+    } catch (e) {
       throw Exception(e);
     }
   }

@@ -78,13 +78,11 @@ class PhotoshootController extends GetxController {
   }
 
   void getCancelledBookingsAndSet() {
-    isLoading.value = true;
     cancelledBookings.value = bookings
         .where((element) =>
             cancelledBookingStatus.contains(element.bookingStatus?.name))
         .toList();
     cancelledBookings.sort((a, b) => b.id!.compareTo(a.id!));
-    isLoading.value = false;
     cancelledBookings.refresh();
   }
 
@@ -100,4 +98,7 @@ class PhotoshootController extends GetxController {
   get pendingBookings12 => bookings.length;
 
   bool get isPhotographer => ProfileController().isVerifiedPhotographer;
+  bool isOwner(int id) {
+    return ProfileController().isMe(id);
+  }
 }

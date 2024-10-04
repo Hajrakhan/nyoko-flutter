@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -20,7 +22,7 @@ import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class SettingController extends GetxController {
   RxInt selectedTab = 0.obs;
@@ -187,29 +189,21 @@ class SettingController extends GetxController {
   }
 
   Future<void> switchToEditProfile(context) async {
+    BottombarController bottombarController = Get.find();
     EasyLoading.show(status: 'Switching');
 
     Profile.switchProfile().then((value) async {
-      BottombarController bottombarController = Get.find();
-      // bottombarController.isVerifiedPhotographer.value = true;
-
-      // NotificationC
-      try {} catch (e) {
-        print(e);
-      }
       ProfileController profileController = Get.put(ProfileController());
       await profileController.getFullProfile();
-      Navigator.of(context).pop();
 
       profileController.initializeController();
-      DashboardController dashboardController = Get.put(DashboardController());
-      dashboardController.getDashboardData();
-      PhotoshootController photoshootController = Get.find();
-      photoshootController.getBookingsBe();
+      Navigator.of(context).pop();
+      EasyLoading.dismiss();
       chatControllerGetx.reinitializePagingController();
-
+      Timer(const Duration(milliseconds: 100), () {
+        bottombarController.selectedIndex.refresh();
+      });
       PersistentNavBarNavigator.pushNewScreen(context,
-          withNavBar: true,
           screen: ProfileScreen(
             currentIndex: 1,
           ));
@@ -224,14 +218,26 @@ class SettingController extends GetxController {
       isSelected.value = 0;
       BottombarController bottombarController = Get.find();
       if (value == "user") {
-        HomeController homeController = Get.find();
-        homeController.reinitializePagingController();
+        // HomeController homeController = Get.find();
+        // homeController.reinitializePagingController();
       } else {}
       chatControllerGetx.reinitializePagingController();
       bottombarController.onUpdated(0);
+
+      // PersistentNavBarNavigator.pushNewScreen(
+      //   context,
+      //   withNavBar: false,
+      //   screen: const SplashScreen(),
+      // );
+      GoRouter.of(context).replace('/');
+
       // NotificationC
-      PersistentNavBarNavigator.pushNewScreen(context,
-          withNavBar: false, screen: SplashScreen());
+      // Navigator.of(context).popUntil((route) => route.isFirst);
+
+      // GoRouter.of(context).replace('/${AppRoutes.splashScreen}');
+
+      // PersistentNavBarNavigator.pushNewScreen(context,
+      // withNavBar: false, screen: const SplashScreen());
     });
   }
 }

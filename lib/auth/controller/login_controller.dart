@@ -1,15 +1,16 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/main.dart';
@@ -50,12 +51,12 @@ class LoginController extends GetxController {
     GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
   }
 
-  Future<void> login(context) async {
+  Future<int> login(context, {String? email, String? password}) async {
     try {
       EasyLoading.show(status: LoadingMessage.signingIn);
       LoginModel loginModel = LoginModel(
-        email: emailController.value.text,
-        password: passwordController.value.text,
+        email: email ?? emailController.value.text,
+        password: password ?? passwordController.value.text,
       );
       int status = await Auth.login(loginModel.email, loginModel.password);
       await Auth.me();
@@ -78,16 +79,22 @@ class LoginController extends GetxController {
         EasyLoading.dismiss();
         // analytics.logLogin(loginMethod: "email");
 
+        FlutterUxcam.setUserIdentity(
+          loginModel.email,
+        );
         GoRouter.of(context).pushReplacement('/');
+        return 200;
       }
       if (status == 401) {
         EasyLoading.dismiss();
         error.value = MessageText.invalidPassword;
-        ;
+        return 401;
       }
       if (status == 500) {
         EasyLoading.showError(MessageText.internalServerError);
+        return 500;
       }
+      return 401;
     } catch (e) {
       Get.back();
       showDialog(
@@ -99,6 +106,7 @@ class LoginController extends GetxController {
               children: [Text(e.toString())],
             );
           });
+      return 401;
     }
   }
 

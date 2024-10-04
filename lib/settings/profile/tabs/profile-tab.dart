@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/default_image_placeholder.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/models/portfolio.dart';
@@ -20,6 +22,7 @@ class ProfileShow extends StatelessWidget {
   });
   ProfileController profileController = Get.find();
 
+  @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
         child: ProfileController().isVerifiedPhotographer == true
@@ -54,21 +57,26 @@ class ProfileShow extends StatelessWidget {
                     ? PortfolioScroll(
                         portflio: profileController.portflio,
                       )
-                    : Container(
-                        height: 200,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(
-                              AlignmentConstants.borderRadius),
-                          image: DecorationImage(
-                            image: CachedNetworkImageProvider(
-                              profileController.profile.value.coverImage == ""
-                                  ? 'https://via.placeholder.com/150'
-                                  : profileController.profile.value.coverImage!,
+                    : profileController.profile.value.coverImage == "" ||
+                            profileController.profile.value.coverImage == null
+                        ? defaultImagePlaceholder()
+                        : Container(
+                            height: 200,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                  AlignmentConstants.borderRadius),
+                              image: DecorationImage(
+                                image: CachedNetworkImageProvider(
+                                  profileController.profile.value.coverImage ==
+                                          ""
+                                      ? 'https://via.placeholder.com/150'
+                                      : profileController
+                                          .profile.value.coverImage!,
+                                ),
+                                fit: BoxFit.cover,
+                              ),
                             ),
-                            fit: BoxFit.cover,
                           ),
-                        ),
-                      ),
 
             //row  with profile picture and name
             const SizedBox(height: 30),
@@ -157,18 +165,21 @@ class ProfileShow extends StatelessWidget {
               borderRadius:
                   BorderRadius.circular(AlignmentConstants.borderRadius),
             ),
-            child: ClipRRect(
-              borderRadius:
-                  BorderRadius.circular(AlignmentConstants.borderRadius),
-              child: FadeInImage.memoryNetwork(
-                placeholder: kTransparentImage,
-                image: profileController.profile!.value.coverImage == ""
-                    ? 'https://via.placeholder.com/150'
-                    : profileController.profile.value.coverImage!,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
-            ),
+            child: profileController.profile.value.coverImage == "" ||
+                    profileController.profile.value.coverImage == null
+                ? defaultImagePlaceholder()
+                : ClipRRect(
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                    child: FadeInImage.memoryNetwork(
+                      placeholder: kTransparentImage,
+                      image: profileController.profile.value.coverImage == ""
+                          ? 'https://via.placeholder.com/150'
+                          : profileController.profile.value.coverImage!,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
           ),
         ),
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -210,15 +221,17 @@ class ProfileShow extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(50),
           ),
-          child: ClipRRect(
-              borderRadius: BorderRadius.circular(50),
-              child: FadeInImage.memoryNetwork(
-                placeholder: kTransparentImage,
-                image: imageUrl == ''
-                    ? 'https://via.placeholder.com/150'
-                    : imageUrl!,
-                fit: BoxFit.cover,
-              )),
+          child: imageUrl == null || imageUrl == ''
+              ? defaultUserIcon(size: 50)
+              : ClipRRect(
+                  borderRadius: BorderRadius.circular(50),
+                  child: FadeInImage.memoryNetwork(
+                    placeholder: kTransparentImage,
+                    image: imageUrl == ''
+                        ? 'https://via.placeholder.com/150'
+                        : imageUrl,
+                    fit: BoxFit.cover,
+                  )),
         ),
         const SizedBox(width: 20),
         Flexible(

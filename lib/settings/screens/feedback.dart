@@ -17,7 +17,6 @@ import 'package:nyoko/settings/widgets/field-shimmer-loader.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:shimmer/shimmer.dart';
 
 class FeedBackScreen extends StatelessWidget {
   ProfileController profileController = Get.put(ProfileController());

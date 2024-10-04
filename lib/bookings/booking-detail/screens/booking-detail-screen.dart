@@ -12,7 +12,7 @@ import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import '../../../../Utils/consts/alignment_consts.dart';
 
 class ViewBookingDetailScreen extends StatelessWidget {
@@ -41,7 +41,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
             child: Obx(() => bookingDetailController.isLoading.value == true
                 ? const SizedBox()
                 : bookingDetailController.selectedBooking == null
-                    ? Container(
+                    ? SizedBox(
                         height: MediaQuery.of(context).size.height * 0.7,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -115,29 +115,31 @@ class ViewBookingDetailScreen extends StatelessWidget {
       elevation: 0,
       actions: [
         if (bookingDetailController
-                .selectedBooking!.value.bookingStatus!.name !=
+                .selectedBooking?.value.bookingStatus!.name !=
             "Discarded")
-          Padding(
-            padding: const EdgeInsets.only(right: 20, top: 10, bottom: 10),
-            child: InkWell(
-                onTap: () {
-                  photoshootController.discardedBookings.value = [];
-                  photoshootController.setDiscardedBookings(
-                      bookingDetailController
-                          .selectedBooking!.value.revisedForm);
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: BookingHistory());
-                  // Handle View History button press
-                },
-                child: Container(
-                    height: 20,
-                    padding: const EdgeInsets.symmetric(horizontal: 5),
-                    child: const Icon(
-                      Icons.history,
-                      size: 30,
-                      color: ColorConsts.kBodyTextColor,
-                    ))),
-          ),
+          if (bookingDetailController.selectedBooking?.value.revisedForm !=
+              null)
+            Padding(
+              padding: const EdgeInsets.only(right: 20, top: 10, bottom: 10),
+              child: InkWell(
+                  onTap: () {
+                    photoshootController.discardedBookings.value = [];
+                    photoshootController.setDiscardedBookings(
+                        bookingDetailController
+                            .selectedBooking!.value.revisedForm);
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: const BookingHistory());
+                    // Handle View History button press
+                  },
+                  child: Container(
+                      height: 20,
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      child: const Icon(
+                        Icons.history,
+                        size: 30,
+                        color: ColorConsts.kBodyTextColor,
+                      ))),
+            ),
       ],
       leading: Padding(
         padding: const EdgeInsets.only(left: 10),

@@ -11,10 +11,6 @@ class PhotographerController extends GetxController {
   SearchedUserModel? searchedUserModel;
   RxBool loading = false.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   Future<void> getPhotographerProfileById(id) async {
     loading.value = true;

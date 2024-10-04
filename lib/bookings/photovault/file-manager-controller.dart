@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';

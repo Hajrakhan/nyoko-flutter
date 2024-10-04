@@ -6,7 +6,6 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
@@ -14,8 +13,9 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 
 class OtpVerificationScreen extends StatelessWidget {
-  OtpVerificationScreen({super.key});
-  SignupController controller = Get.put(SignupController());
+  final String email;
+  OtpVerificationScreen({super.key, required this.email});
+  final SignupController controller = Get.put(SignupController());
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
@@ -247,7 +247,7 @@ class OtpVerificationScreen extends StatelessWidget {
                         padding: const EdgeInsets.only(
                             bottom: 10, left: 10, right: 10),
                         child: InfoWidget(
-                          content: controller.error!.value,
+                          content: controller.error.value,
                           type: controller.isError.value == true
                               ? AppString.error
                               : AppString.success,
@@ -264,7 +264,7 @@ class OtpVerificationScreen extends StatelessWidget {
                         text: AppString.otpVerificationBody,
                       ),
                       TextSpan(
-                        text: controller.emailController.value.text,
+                        text: email,
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                         ),
@@ -279,75 +279,68 @@ class OtpVerificationScreen extends StatelessWidget {
                 // otp inputs
                 Form(
                   key: controller.formKey2,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: List.generate(
-                      6,
-                      (index) => SizedBox(
-                        width: 50,
-                        child: TextField(
-                          controller: controller.otpControllers[index],
-                          keyboardType: TextInputType.number,
-                          maxLength: 1,
-                          textAlign: TextAlign.center,
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: TextFormField(
+                          controller: controller.otpController.value,
+                          cursorColor: ColorConsts.kTextColor,
                           decoration: InputDecoration(
-                            focusColor: ColorConsts.kHeadingsAndLogosColor,
-                            fillColor: ColorConsts.kHeadingsAndLogosColor,
-                            counterText: '',
+                            focusColor: ColorConsts.kCardsColor,
+                            fillColor: ColorConsts.kCardsColor,
+                            filled: true,
+                            hintText: '000000',
+                            hintStyle: const TextStyle(color: Colors.grey),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(10),
                               borderSide: const BorderSide(
-                                color:
-                                    Colors.white, // Change the color to white
+                                color: Colors.transparent,
+                                width: 0,
                               ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                              borderSide: const BorderSide(
-                                color:
-                                    Colors.white, // Change the color to white
-                              ),
+                              gapPadding: 4,
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(10),
                               borderSide: const BorderSide(
-                                color: ColorConsts.kHeadingsAndLogosColor,
+                                color: Colors.transparent,
+                                width: 0,
                               ),
+                              gapPadding: 0,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: const BorderSide(
+                                color: Colors.transparent,
+                                width: 0,
+                              ),
+                              gapPadding: 0,
                             ),
                           ),
-                          onChanged: (value) {
-                            if (value.length == 1) {
-                              switch (index) {
-                                case 0:
-                                  FocusScope.of(context).requestFocus(
-                                      controller.focusNode2.value);
-                                  break;
-                                case 1:
-                                  FocusScope.of(context).requestFocus(
-                                      controller.focusNode3.value);
-                                  break;
-                                case 2:
-                                  FocusScope.of(context).requestFocus(
-                                      controller.focusNode4.value);
-                                  break;
-                                case 3:
-                                  FocusScope.of(context).requestFocus(
-                                      controller.focusNode5.value);
-                                  break;
-                                case 4:
-                                  FocusScope.of(context).requestFocus(
-                                      controller.focusNode6.value);
-                                  break;
-                                case 5:
-                                  controller.focusNode6.value.unfocus();
-                                  break;
-                              }
+                          textAlign: TextAlign.center,
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
+                          onTapOutside: (event) =>
+                              FocusScope.of(context).unfocus(),
+                          onEditingComplete: () =>
+                              FocusScope.of(context).unfocus(),
+                          maxLength: 6,
+                          style:
+                              const TextStyle(fontSize: 24, letterSpacing: 10),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter OTP';
                             }
+                            if (value.length != 6) {
+                              return 'OTP must be 6 digits';
+                            }
+                            return null;
                           },
-                          focusNode: controller.getFocusNode(index),
                         ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
                 const SizedBox(
@@ -376,7 +369,7 @@ class OtpVerificationScreen extends StatelessWidget {
                   child: buttonCustom(
                       context: context,
                       title: AppString.otpVerificationButton,
-                      onPressed: () => controller.verifyOtp(context)),
+                      onPressed: () => controller.verifyOtp(context, email)),
                 ),
               ],
             )),

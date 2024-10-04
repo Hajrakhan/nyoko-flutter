@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/settings/account_settings/blocked_model.dart';
 import 'package:nyoko/backend/profile.dart';
@@ -68,7 +66,7 @@ class AccountController extends GetxController {
         newEmailController.text.isNotEmpty &&
         repatEmailController.text.isNotEmpty) {
       if (newEmailController.text == repatEmailController.text) {
-        repatEmailController.text = repatEmailController.text!.trim();
+        repatEmailController.text = repatEmailController.text.trim();
         if (!RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$')
             .hasMatch(newEmailController.text)) {
           error.value = MessageText.invalidEmail;
@@ -83,7 +81,7 @@ class AccountController extends GetxController {
             if (value == "success") {
               isError.value = false;
               error.value = MessageText.emailUpdatedSuccessfully;
-              await Future.delayed(Duration(seconds: 3));
+              await Future.delayed(const Duration(seconds: 3));
               error.value = "";
             } else {
               error.value = value;
@@ -127,7 +125,7 @@ class AccountController extends GetxController {
             isError.value = false;
 
             error.value = 'Password updated successfully';
-            await Future.delayed(Duration(seconds: 3));
+            await Future.delayed(const Duration(seconds: 3));
             error.value = "";
           } else if (value == "exists") {
             isError.value = true;
@@ -175,7 +173,7 @@ class AccountController extends GetxController {
           storage.setItem('username', usernameController.text);
           isError.value = false;
           error.value = 'Username updated successfully';
-          await Future.delayed(Duration(seconds: 3));
+          await Future.delayed(const Duration(seconds: 3));
           error.value = "";
         } else {
           isError.value = true;
@@ -239,7 +237,7 @@ class AccountController extends GetxController {
       if (value == 200) {
         error.value = "The user has been unblocked";
         isError.value = false;
-        await Future.delayed(Duration(seconds: 3));
+        await Future.delayed(const Duration(seconds: 3));
         error.value = "";
 
         HomeController homeController = Get.find();

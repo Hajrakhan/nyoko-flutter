@@ -15,7 +15,8 @@
 *.ipr
 *.iws
 .idea/
-
+#Env
+.env
 # Visual Studio Code related
 .classpath
 .project

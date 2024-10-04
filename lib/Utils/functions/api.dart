@@ -166,7 +166,7 @@ class ApiWrapper {
           'cover_image', body['cover_image']));
     }
 
-    body['portfolio_images'] = body['portfolio_images']
+    body['related_images'] = body['related_images']
         .toString()
         .replaceAll('[', '')
         .replaceAll(']', '');

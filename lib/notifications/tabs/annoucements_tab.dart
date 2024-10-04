@@ -12,6 +12,8 @@ class AnnouncementsTab extends StatelessWidget {
   NotificationController notificationController = Get.find();
   final RefreshController announcementRefreshController = RefreshController();
 
+  AnnouncementsTab({super.key});
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {

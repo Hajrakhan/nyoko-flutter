@@ -150,17 +150,8 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                           Navigator.pop(context);
                         },
                         style: ButtonStyle(
-                          padding: WidgetStateProperty.all(EdgeInsets.zero),
-                          shape: WidgetStateProperty.all(RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                                7), // Optional: Add rounded corners
-                          )),
-                          backgroundColor:
-                              WidgetStateProperty.all(ColorConsts.kCardsColor),
-                          side: WidgetStateProperty.all(
-                            const BorderSide(
-                                color: ColorConsts.kBodyTextColor,
-                                width: 1), // Customize color and width
+                          backgroundColor: WidgetStateProperty.all(
+                            Colors.black,
                           ),
                         ),
                         child: Text('Cancel',
@@ -189,13 +180,9 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                               }
                             : null,
                         style: ButtonStyle(
-                          padding: WidgetStateProperty.all(EdgeInsets.zero),
-                          shape: WidgetStateProperty.all(RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                                7), // Optional: Add rounded corners
-                          )),
                           backgroundColor: WidgetStateProperty.all(
-                              ColorConsts.kPrimaryButtonColor),
+                            ColorConsts.kHeadingsAndLogosColor,
+                          ),
                         ),
                         child: Text('Done',
                             style: AppStyles.h10Bold(
