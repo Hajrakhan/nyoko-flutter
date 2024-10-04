@@ -130,7 +130,7 @@ class RevenueScreen extends StatelessWidget {
                             })
                         : profileController.transactions.value.data!.isEmpty
                             ? Container(
-                                height: 300,
+                                height: 200,
                                 width: MediaQuery.of(context).size.width,
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 10),
