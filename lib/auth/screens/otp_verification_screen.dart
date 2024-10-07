@@ -85,7 +85,7 @@ class OtpVerificationScreen extends StatelessWidget {
                             width: 62,
                             height: 70,
                             child: TextField(
-                              controller: controller.otpControllers[index],
+                              controller: controller.otpController.value,
                               keyboardType: TextInputType.number,
                               maxLength: 1,
                               cursorHeight: 30,
@@ -127,65 +127,6 @@ class OtpVerificationScreen extends StatelessWidget {
                                 ),
                                 filled: true,
                               ),
-                              onChanged: (value) {
-                                print(value.length);
-                                if (value.length == 1) {
-                                  switch (index) {
-                                    case 0:
-                                      FocusScope.of(context).requestFocus(
-                                          controller.focusNode2.value);
-                                      break;
-                                    case 1:
-                                      FocusScope.of(context).requestFocus(
-                                          controller.focusNode3.value);
-                                      break;
-                                    case 2:
-                                      FocusScope.of(context).requestFocus(
-                                          controller.focusNode4.value);
-                                      break;
-                                    case 3:
-                                      FocusScope.of(context).requestFocus(
-                                          controller.focusNode5.value);
-                                      break;
-                                    case 4:
-                                      FocusScope.of(context).requestFocus(
-                                          controller.focusNode6.value);
-                                      break;
-                                    case 5:
-                                      break;
-                                  }
-                                } else {
-                                  switch (index) {
-                                    case 0:
-                                      FocusScope.of(context).requestFocus(
-                                          controller.focusNode1.value);
-                                      break;
-                                    case 1:
-                                      FocusScope.of(context).requestFocus(
-                                          controller.focusNode1.value);
-                                      break;
-                                    case 2:
-                                      FocusScope.of(context).requestFocus(
-                                          controller.focusNode2.value);
-                                      break;
-                                    case 3:
-                                      FocusScope.of(context).requestFocus(
-                                          controller.focusNode3.value);
-                                      break;
-                                    case 4:
-                                      FocusScope.of(context).requestFocus(
-                                          controller.focusNode4.value);
-                                      break;
-                                    case 5:
-                                      FocusScope.of(context).requestFocus(
-                                          controller.focusNode5.value);
-                                      break;
-                                    case 6:
-                                      break;
-                                  }
-                                }
-                              },
-                              focusNode: controller.getFocusNode(index),
                             ),
                           ),
                         ),
@@ -217,7 +158,7 @@ class OtpVerificationScreen extends StatelessWidget {
                         child: WebbuttonCustom(
                           title: AppString.otpVerificationButton,
                           context: context,
-                          onPressed: () => controller.verifyOtp(context),
+                          onPressed: () => controller.verifyOtp(context, email),
                         ),
                       ),
                     ],
