@@ -26,7 +26,7 @@ class BookingDetailController extends GetxController {
     'Pending',
     'Confirmed',
     'Delivered',
-    'Completed'
+    // 'Completed'
   ];
 
   reset() {

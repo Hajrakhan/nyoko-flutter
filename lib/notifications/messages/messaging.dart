@@ -149,7 +149,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       withNavBar: true,
                       screen: PhotographerProfile(
                         id: widget.id!,
-                        fromChat: true,
+                        fromChat: false,
                       ));
                 },
                 child: Row(
