@@ -11,9 +11,9 @@ import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/screens/checklist.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/profile-screen.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:shimmer/shimmer.dart';
 
 import 'screens/leaderboard.dart';

@@ -23,8 +23,10 @@ class PortfolioController extends GetxController {
     return portfolio.value;
   }
 
-  uploadPortfolio(context, isWeb) async {
-    bool? temp = isWeb ? true : await checkForPermissions(context);
+  uploadPortfolio(
+    context,
+  ) async {
+    bool? temp = kIsWeb ? true : await checkForPermissions(context);
     if (temp == true) {
       pickImages(
         //landscape

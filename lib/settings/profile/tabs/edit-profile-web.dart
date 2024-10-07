@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -96,8 +95,10 @@ class EditProfileWeb extends StatelessWidget {
                               textfieldHeading('Cover Photo', true,
                                   isWeb: true),
                               TextButton(
-                                onPressed: () => profileController
-                                    .uploadCoverPhoto(context, true),
+                                onPressed: () =>
+                                    profileController.uploadCoverPhoto(
+                                  context,
+                                ),
                                 child: const Text(
                                   'Edit Photo',
                                   style: TextStyle(

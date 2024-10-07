@@ -1,27 +1,18 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:google_places_flutter/google_places_flutter.dart';
-import 'package:google_places_flutter/model/prediction.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
@@ -32,7 +23,6 @@ import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 import 'package:photo_view/photo_view.dart';
 import 'package:shimmer/shimmer.dart';
@@ -112,7 +102,7 @@ class _MessagesScreenState extends State<MessagesScreenWeb> {
                 ],
               ),
               Expanded(
-                  child: messagingController.chatIsLoading.value == true
+                  child: messagingController.messagesIsLoading.value == true
                       ? chatLoading()
                       : ListView.builder(
                           controller: _scrollController,

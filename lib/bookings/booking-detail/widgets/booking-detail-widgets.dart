@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
@@ -22,9 +21,9 @@ import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart'
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/screens/add-review-section.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../settings/profile/widgets/inpurfeild.dart';

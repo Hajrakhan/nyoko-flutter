@@ -82,5 +82,4 @@ class AppRoutes {
   //web routes
   static const photographerProfileWeb = 'photographerProfileWeb/:id/:fromChat';
   static const bookingsWeb = 'bookingsWeb';
-  static const savedPhotographerWeb = 'saved-photographers';
 }

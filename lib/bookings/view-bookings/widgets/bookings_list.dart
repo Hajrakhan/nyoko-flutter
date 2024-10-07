@@ -101,9 +101,9 @@ class BookingCradsList extends StatelessWidget {
             if (index == 0) {
               return heading(bookings.length, typeText);
             }
-            return RequestCard(
+            return RequestCard().view(
               booking: bookings[index - 1],
-              key: ValueKey(bookings[index - 1].id),
+              context: context,
               name: getname(bookings[index - 1]),
               location: getLocation(bookings[index - 1]),
               totalPrices: '${bookings[index - 1].priceindigit}',
@@ -133,10 +133,10 @@ Widget heading(int length, title) => Padding(
         children: [
           Text(
             '($length)',
-            style: AppStyles.captionSemiBold(
+            style: AppStyles.h10SemiBold(
                 color: ColorConsts.kHeadingsAndLogosColor),
           ),
-          Text(title, style: AppStyles.captionSemiBold()),
+          Text(title, style: AppStyles.h10SemiBold()),
         ],
       ),
     );

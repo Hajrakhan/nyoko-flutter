@@ -98,8 +98,10 @@ class UpdateProfile {
                       children: [
                         textfieldHeading('Cover Photo', true),
                         TextButton(
-                          onPressed: () => controller.profileController
-                              .uploadCoverPhoto(context, isWeb),
+                          onPressed: () =>
+                              controller.profileController.uploadCoverPhoto(
+                            context,
+                          ),
                           child: const Text(
                             'Edit Photo',
                             style: TextStyle(

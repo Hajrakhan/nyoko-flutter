@@ -9,10 +9,8 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/screens/edit-web.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 ViewPackageWeb(context, index) {
   PackagesController packagesController = Get.find();

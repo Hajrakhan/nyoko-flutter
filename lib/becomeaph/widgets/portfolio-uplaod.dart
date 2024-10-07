@@ -67,7 +67,7 @@ class PortfolioUpload {
                                 .isError.value = false;
 
                             controller.profileController.portfolioController
-                                .uploadPortfolio(context, isWeb);
+                                .uploadPortfolio(context);
                           },
                           child: portfolioButton1())
                       : GridView.builder(
@@ -120,7 +120,9 @@ class PortfolioUpload {
                                   onTap: () async {
                                     controller
                                         .profileController.portfolioController
-                                        .uploadPortfolio(context, isWeb);
+                                        .uploadPortfolio(
+                                      context,
+                                    );
                                     controller.profileController
                                         .portfolioController.error.value = "";
                                   },

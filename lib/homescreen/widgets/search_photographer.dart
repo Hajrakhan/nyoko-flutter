@@ -15,8 +15,6 @@ class SearchPhotographer extends StatelessWidget {
   bool isWeb;
   final TextEditingController _typeAheadController = TextEditingController();
 
-  SearchPhotographer({super.key});
-
   @override
   Widget build(BuildContext context) {
     HomeController exploreController = Get.find();

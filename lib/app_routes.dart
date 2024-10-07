@@ -4,14 +4,25 @@ import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app.dart';
+import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
+import 'package:nyoko/bookings/photovault/screens/upload.dart';
+import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
+import 'package:nyoko/bookings/view-bookings/screens/bookings-screen-web.dart';
+import 'package:nyoko/dashboard/screens/dashboard.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_web.dart';
+import 'package:nyoko/homescreen/screens/home_screen.dart';
+import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
+import 'package:nyoko/notifications/screens/notification_screen.dart';
 import 'package:nyoko/notifications/screens/notification_screen_photographer.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/packages/screens/view-package.dart';
+import 'package:nyoko/settings/account_settings/account-web.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
@@ -31,9 +42,8 @@ import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/dashboard/screens/checklist.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/invite_controller.dart';
-import 'package:nyoko/bookings/photovault/upload.dart';
-import 'package:nyoko/bookings/photovault/viewPhotos.dart';
 import 'package:nyoko/dashboard/screens/leaderboard.dart';
+import 'package:nyoko/settings/profile/profile-screen-web.dart';
 import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/settings/screens/account-screen.dart';
 import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
@@ -94,6 +104,13 @@ GoRouter routes = GoRouter(
         ),
         routes: [
           GoRoute(
+            path: AppRoutes.splash,
+            pageBuilder: (context, GoRouterState state) => MaterialPage<void>(
+              key: state.pageKey,
+              child: SplashScreen(),
+            ),
+          ),
+          GoRoute(
             path: AppRoutes.bottomBarNew,
             builder: (_, __) => BottomBarNew(
               selectedIndex: __.pathParameters['selectedIndex'] != null
@@ -102,12 +119,62 @@ GoRouter routes = GoRouter(
             ),
           ),
           GoRoute(
+            path: AppRoutes.bookingsWeb,
+            builder: (context, __) => PhotoshootScreenWeb(),
+          ),
+          GoRoute(
+              path: AppRoutes.signupinviteScreen,
+              builder: (_, __) {
+                Get.delete<SignupInviteController>();
+
+                return SignupInvitationScreen();
+              }),
+          GoRoute(
+              path: AppRoutes.profileScreenWeb,
+              builder: (_, __) => ProfileScreenWeb()),
+          GoRoute(
+              path: AppRoutes.profileScreenWebId,
+              builder: (_, __) {
+                Map map = __.pathParameters as Map;
+
+                if (map.isNotEmpty) {
+                  int id = int.parse(map['id']!);
+                  return ProfileScreenWeb(
+                    currentIndex: id,
+                  );
+                } else {
+                  return ProfileScreenWeb();
+                }
+              }),
+
+          GoRoute(
+              path: AppRoutes.dashbaordScreen,
+              builder: (_, __) => DashboardScreen()),
+
+          GoRoute(
+              path: AppRoutes.notificationUser,
+              builder: (_, __) => NotificationsScreenUser()),
+          GoRoute(
+              path: AppRoutes.homeScreenWeb,
+              builder: (_, __) => HomeScreenWeb()),
+          GoRoute(
+              path: AppRoutes.photographerProfileWeb,
+              builder: (_, __) {
+                int id = int.parse(__.pathParameters['id']!);
+                bool fromChat = __.pathParameters['fromChat']! == 'true';
+
+                return PhotographerProfileWeb(
+                  id: id,
+                  fromChat: fromChat,
+                );
+              }),
+
+          GoRoute(
             path: AppRoutes.uploadPhotosScreen,
             builder: (_, __) {
               Map map = __.extra as Map;
               return UploadManagerScreen(
                   bookingStatus: map['bookingStatus'],
-                  folderName: map['folderName'] ?? '',
                   bookingId: map['bookingId']);
             },
           ),
@@ -123,12 +190,13 @@ GoRouter routes = GoRouter(
             builder: (context, __) => const SplashScreen(),
           ),
           GoRoute(
-              path: AppRoutes.homeScreenUser, builder: (_, __) => HomeScreen()),
+              path: AppRoutes.homeScreenUser,
+              builder: (_, __) => HomeScreenApp()),
           GoRoute(
               path: AppRoutes.loginScreen, builder: (_, __) => LoginScreen()),
           GoRoute(
               path: AppRoutes.viewPhotosScreen,
-              builder: (_, __) => const ViewPhotosScreen()),
+              builder: (_, __) => ViewPhotosScreen()),
 
           GoRoute(
               path: AppRoutes.otpScreen,
@@ -192,14 +260,17 @@ GoRouter routes = GoRouter(
               builder: (_, __) => const AccountScreen()),
 
           GoRoute(
+              path: AppRoutes.accountScreenWeb,
+              builder: (_, __) => AccountScreenWeb()),
+
+          GoRoute(
               path: AppRoutes.feedbackScreen,
               builder: (_, __) {
                 Get.put(SettingController());
-                return const FeedBackScreen();
+                return FeedBackScreen();
               }),
           GoRoute(
-              path: AppRoutes.inviteScreen,
-              builder: (_, __) => const InviteScreen()),
+              path: AppRoutes.inviteScreen, builder: (_, __) => InviteScreen()),
 
           //selectedIndex for dashboard is 0
           GoRoute(
@@ -242,7 +313,7 @@ GoRouter routes = GoRouter(
               builder: (_, __) => const RevenueScreen()),
           GoRoute(
               path: AppRoutes.deleteAccountScreen,
-              builder: (_, __) => const DeleteAccount()),
+              builder: (_, __) => DeleteAccount()),
           GoRoute(
               path: AppRoutes.viewPackageScreen,
               builder: (_, __) => ViewPackage(
@@ -286,7 +357,7 @@ GoRouter routes = GoRouter(
               builder: (_, __) => CreatePkgWidget()),
           GoRoute(
               path: AppRoutes.bookmarkedUserScreen,
-              builder: (_, __) => const BookMarkedUserScreen()),
+              builder: (_, __) => BookMarkedUserScreen()),
           GoRoute(
               path: AppRoutes.termsAndConditions,
               builder: (_, __) => TermsAndConditions()),
@@ -315,12 +386,6 @@ GoRouter routes = GoRouter(
                     onPressed: __.extra == null
                         ? () {
                             GoRouter.of(context).pop();
-
-                            // BottombarController bottomBarController =
-                            //     Get.find();
-                            // bottomBarController.onreset();
-                            // PersistentNavBarNavigator.pushNewScreen(context,
-                            //     screen: BottomBarNew());
                           }
                         : () {
                             GoRouter.of(context).pop();
@@ -334,7 +399,11 @@ GoRouter routes = GoRouter(
               path: AppRoutes.becomePhotographerScreen,
               builder: (_, __) => BecomePhotographerScreen(
                   onPressed: () => GoRouter.of(_).push('/bottombarnew/${0}'))),
-
+          GoRoute(
+              path: AppRoutes.becomePhotographerScreenWeb,
+              builder: (_, __) => BecomePhotographerScreenWeb(
+                  onPressed: () =>
+                      GoRouter.of(_).push('/${AppRoutes.homeScreenUser}'))),
           GoRoute(
               path: AppRoutes.leaderBoardScreen,
               builder: (_, __) => LeaderBoardScreen()),

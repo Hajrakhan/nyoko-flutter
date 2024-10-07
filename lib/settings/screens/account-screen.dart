@@ -120,7 +120,7 @@ class AccountScreen extends StatelessWidget {
                     Get.delete<AccountController>();
 
                     PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: const DeleteAccount());
+                        screen: DeleteAccount());
                   }),
               divider()
             ],

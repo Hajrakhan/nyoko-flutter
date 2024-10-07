@@ -85,7 +85,9 @@ class PotfolioWidget extends StatelessWidget {
                 }
                 return GestureDetector(
                     onTap: () async {
-                      portfolioController.uploadPortfolio(context, isWeb);
+                      portfolioController.uploadPortfolio(
+                        context,
+                      );
                     },
                     child: potfolioButton2());
               }

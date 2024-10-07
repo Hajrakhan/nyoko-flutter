@@ -323,7 +323,7 @@ class UploadManagerScreen extends StatelessWidget {
 
   Widget uploadPhotosButton(context, isWeb) {
     return GestureDetector(
-      onTap: () => photovaultController.uploadImages(context, bookingId, isWeb),
+      onTap: () => photovaultController.uploadImages(context, bookingId),
       child: SizedBox(
         width: double.infinity,
         child: DottedBorder(

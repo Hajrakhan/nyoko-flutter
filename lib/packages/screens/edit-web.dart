@@ -13,7 +13,6 @@ import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dar
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 editPackageWeb(context, index) {
   PackagesController packagesController = Get.find();
@@ -53,13 +52,7 @@ editPackageWeb(context, index) {
                                   horizontal: 20,
                                 ),
                                 child: Column(
-                                  children: [
-
-
-
-
-
-                                  ],
+                                  children: [],
                                 ));
                           },
                         ),

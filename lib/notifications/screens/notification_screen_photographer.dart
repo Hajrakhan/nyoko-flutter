@@ -47,7 +47,7 @@ class NotificationsScreenPhotographer extends StatelessWidget {
                   ],
                   tabBarProperties: TabBarPropertiesGet.app,
                   views: [
-                    const ChatTab(),
+                    ChatTab(),
                     NotificationTab(),
                     AnnouncementsTab(),
                   ],

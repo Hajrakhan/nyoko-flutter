@@ -21,12 +21,11 @@ import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/widgets/attach-potfolio.dart';
-import 'package:nyoko/packages/widgets/cover.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
-import 'package:nyoko/settings/profile/widgets/cover_image.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
@@ -177,7 +176,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                   : const SizedBox.shrink(),
                               const SizedBox(height: 20),
                               packagesController.selectedImagePath.value == ""
-                                  ? pkgCoverButton(
+                                  ? PackagesWidgets.pkgCoverButton(
                                       context,
                                       () async {
                                         bool? temp =
@@ -511,8 +510,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                       child: Text(
                                         packagesController.profileController
                                             .selectedCurrency.value,
-                                        style:
-                                            AppStyles.mediumBoldBody().copyWith(
+                                        style: AppStyles.mediumSemiBoldBody()
+                                            .copyWith(
                                           color: ColorConsts
                                               .kHeadingsAndLogosColor,
                                           fontSize: 14,
@@ -997,7 +996,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     const SizedBox(
                       height: 10,
                     ),
-                    profilePic(
+                    ProfileWidgets().profilePic(
                       url: profileController.profile.value.profileImage ?? '',
                     ),
                     const SizedBox(
@@ -1020,7 +1019,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                         ),
                       ],
                     ),
-                    coverPic(
+                    ProfileWidgets().coverPic(
                         url: profileController.profile.value.coverImage ?? ''),
                     const SizedBox(
                       height: 20,

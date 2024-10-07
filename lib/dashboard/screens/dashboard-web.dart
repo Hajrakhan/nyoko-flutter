@@ -15,10 +15,7 @@ import 'package:nyoko/bookings/view-bookings/widgets/request_card_web.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/reused-widgets.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/packages/screens/packages-screen.dart';
-import 'package:nyoko/dashboard/screens/leaderboard.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
