@@ -196,8 +196,8 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
-                    child: showMessages(
-                        widget.chatId, messagingController, widget.name ?? ''),
+                    child: showMessages(widget.chatId, messagingController,
+                        widget.name ?? '', true),
                   ),
                   Container(
                     decoration: const BoxDecoration(

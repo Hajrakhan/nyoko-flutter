@@ -13,8 +13,8 @@ import 'package:nyoko/notifications/widgets/map_tile.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
-Widget showMessages(
-    int chatId, MessagingController messagingController, String name) {
+Widget showMessages(int chatId, MessagingController messagingController,
+    String name, bool isWeb) {
   return PagedListView<int, Message>(
     pagingController: messagingController.messagesPagingController.value,
     reverse: true,
@@ -22,9 +22,7 @@ Widget showMessages(
     builderDelegate: PagedChildBuilderDelegate<Message>(
       //loading initial
       firstPageProgressIndicatorBuilder: (context) => Scaffold(
-        body: Center(
-          child: shimmerMessages,
-        ),
+        body: Center(child: shimmerMessages(isWeb)),
       ),
       noItemsFoundIndicatorBuilder: (context) => Center(child: Container()),
       itemBuilder: (context, message, index) {
@@ -47,6 +45,7 @@ Widget showMessages(
             type: message.type!,
             name: name,
             chatId: message.chatId!,
+            isWeb: isWeb,
             isMe: ProfileController()
                 .isMe(null, username: message.userId?.username),
             booking: message.bookingModel,
@@ -74,6 +73,7 @@ Widget showMessages(
           );
         } else {
           return MapTile(
+            isWeb: isWeb,
             cameraPosition: CameraPosition(
               target: message.latlng!,
               zoom: 16,

@@ -26,11 +26,13 @@ class BookingTile extends StatelessWidget {
   int? bookingId;
   int? messageId;
   String? price;
+  bool? isWeb;
 
   BookingModel? booking;
   BookingTile(
       {super.key,
       this.messageId,
+      this.isWeb,
       this.price,
       this.index,
       required this.type,
@@ -81,7 +83,9 @@ class BookingTile extends StatelessWidget {
                   left: 15,
                   right: 15,
                 ),
-                width: MediaQuery.of(context).size.width * 0.8,
+                width: isWeb!
+                    ? MediaQuery.of(context).size.width * 0.26
+                    : MediaQuery.of(context).size.width * 0.8,
                 decoration: BoxDecoration(
                   color: ColorConsts.kCardsColor,
                   borderRadius:
@@ -198,18 +202,25 @@ class BookingTile extends StatelessWidget {
   }
 
   Widget status(Message message) {
-    return Row(
+    return Column(
       children: [
-        if (message.type == "revision_accepted")
-          button2(
-              text: "Accepted",
-              color: ColorConsts.kAcceptButtonColor,
-              onPressed: () {}),
-        if (message.type == "revision_rejected")
-          button2(
-              text: "Cancelled",
-              color: ColorConsts.kCancelButtonColor,
-              onPressed: () {}),
+        Row(
+          children: [
+            if (message.type == "revision_accepted")
+              button2(
+                  text: "Accepted",
+                  color: ColorConsts.kAcceptButtonColor,
+                  onPressed: () {}),
+            if (message.type == "revision_rejected")
+              button2(
+                  text: "Cancelled",
+                  color: ColorConsts.kCancelButtonColor,
+                  onPressed: () {}),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        )
       ],
     );
   }
@@ -229,7 +240,7 @@ class BookingTile extends StatelessWidget {
               color: color,
             ),
           ),
-          padding: const EdgeInsets.symmetric(vertical: 0),
+          padding: EdgeInsets.symmetric(vertical: isWeb! ? 10 : 0),
         ),
         child: Text(text,
             style: const TextStyle(
@@ -341,7 +352,9 @@ class BookingTile extends StatelessWidget {
               size: 16,
             ),
             Container(
-                width: MediaQuery.of(context).size.width * 0.36,
+                width: isWeb!
+                    ? MediaQuery.of(context).size.width * 0.12
+                    : MediaQuery.of(context).size.width * 0.36,
                 padding: const EdgeInsets.only(left: 7, right: 10),
                 child: Text(bookingModel!.bookingLocation!,
                     style: const TextStyle(
@@ -365,7 +378,9 @@ class BookingTile extends StatelessWidget {
           size: 16,
         ),
         Container(
-          width: MediaQuery.of(context).size.width * 0.65,
+          width: isWeb!
+              ? MediaQuery.of(context).size.width * 0.21
+              : MediaQuery.of(context).size.width * 0.65,
           padding: const EdgeInsets.only(left: 7, right: 10),
           child: Text(booking!.about!,
               maxLines: 5,

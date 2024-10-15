@@ -14,10 +14,11 @@ class MapTile extends StatelessWidget {
   int? index;
   CameraPosition? cameraPosition;
   LatLng? latLng;
-
+  bool? isWeb;
   MapTile({
     super.key,
     this.latLng,
+    this.isWeb,
     this.cameraPosition,
     this.index,
     required this.isMe,
@@ -70,7 +71,9 @@ class MapTile extends StatelessWidget {
               },
               child: Container(
                 height: MediaQuery.of(context).size.height * 0.3,
-                width: MediaQuery.of(context).size.width * 0.5,
+                width: isWeb!
+                    ? MediaQuery.of(context).size.width * 0.23
+                    : MediaQuery.of(context).size.width * 0.5,
                 color: ColorConsts.kCardsColor,
                 child: Stack(
                   children: <Widget>[
