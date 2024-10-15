@@ -12,7 +12,7 @@ class AppRoutes {
   static String successMessageScreen = 'message';
 
   static const messageDetailScreen = 'Messages-screen/:id/:chatId';
-  static const inboxScreen = 'Messages-screen';
+  static const inboxScreenWeb = 'inbox-screen';
 
   static const bottomBarNew = 'bottombarnew/:selectedIndex';
 
@@ -37,6 +37,8 @@ class AppRoutes {
   static const photographerProfileScreen = 'photographer-profile/:id';
 
   static const photoshootsScreen = 'photoshoots';
+  static const photoshootsScreenWeb = 'photoshootsWeb';
+
   static const photoshootDetailScreen = 'photoshoot-details/:id';
   static const viewPhotosScreen = 'view-photos-screen';
   static const uploadPhotosScreen = 'upload-screen/:bookingId/:bookingStatus';

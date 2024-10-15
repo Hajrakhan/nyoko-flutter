@@ -52,7 +52,17 @@ class AddIdCard {
                       ? GestureDetector(
                           onTap: () => uploadIdCard(),
                           child: kIsWeb
-                              ? Image.network(controller.nationalId.value)
+                              ? Container(
+                                  height: 250,
+                                  width: double.infinity,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Image.network(
+                                    controller.nationalId.value,
+                                    fit: BoxFit.fitWidth,
+                                  ),
+                                )
                               : Container(
                                   height: 250,
                                   width: double.infinity,

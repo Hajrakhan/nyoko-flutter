@@ -115,7 +115,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                               packagesController.resetControllers();
                               await PersistentNavBarNavigator.pushNewScreen(
                                   context,
-                                  screen: CreatePkgWidget());
+                                  screen: CreatePackage());
 
                               setState(() {});
                               Provider.of<ProfileP>(context, listen: false)
@@ -216,7 +216,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                             packagesController.resetControllers();
                             await PersistentNavBarNavigator.pushNewScreen(
                                 context,
-                                screen: CreatePkgWidget());
+                                screen: CreatePackage());
 
                             setState(() {});
                             Provider.of<ProfileP>(context, listen: false)

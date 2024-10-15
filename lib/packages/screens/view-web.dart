@@ -7,9 +7,11 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/packages/screens/edit-web.dart';
+import 'package:nyoko/packages/screens/create-package.dart';
+import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
 
 ViewPackageWeb(context, index) {
@@ -137,6 +139,7 @@ ViewPackageWeb(context, index) {
                                                                                           onPressed: () async {
                                                                                             await packagesController.deletePackage(index, context);
                                                                                             Navigator.pop(context);
+                                                                                            Navigator.pop(context);
                                                                                           })
                                                                                     ],
                                                                                   ),
@@ -146,18 +149,18 @@ ViewPackageWeb(context, index) {
                                                                           }));
                                                             })));
                                               } else if (value == 'edit') {
-                                                packagesController.error.value =
-                                                    "";
-                                                packagesController
-                                                    .isError.value = false;
-
                                                 packagesController
                                                     .initializeEditPackage(
                                                         index);
-                                                Navigator.of(context).pop();
+                                                editPkgWeb(context, index);
 
-                                                return editPackageWeb(
-                                                    context, index);
+                                                // packagesController.error.value =
+                                                //     "";
+                                                // packagesController
+                                                //     .isError.value = false;
+
+                                                // Navigator.of(context).pop();
+                                                // editPkgWeb(context, index);
                                               }
                                             },
                                             itemBuilder:
@@ -179,6 +182,95 @@ ViewPackageWeb(context, index) {
                                             ),
                                           ),
                                         ]),
+                                    //heading for package details
+                                    if (packagesController.packages[index]
+                                                .bookingItem?.portfolioImages !=
+                                            null &&
+                                        packagesController
+                                            .packages[index]
+                                            .bookingItem!
+                                            .portfolioImages!
+                                            .isNotEmpty)
+                                      Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text('Portfolio Images',
+                                                style: WebStyles.h5Bold(
+                                                    color: ColorConsts
+                                                        .kTextColor)),
+                                            const SizedBox(
+                                                height: AlignmentConstants
+                                                        .spaceBetweenCards +
+                                                    10),
+                                            Obx(() {
+                                              // Prepare the portfolio images list
+                                              final portfolioImages =
+                                                  packagesController.packages
+                                                              .isNotEmpty &&
+                                                          packagesController
+                                                                  .packages[
+                                                                      index]
+                                                                  .bookingItem !=
+                                                              null &&
+                                                          packagesController
+                                                                  .packages[
+                                                                      index]
+                                                                  .bookingItem!
+                                                                  .portfolioImages !=
+                                                              null
+                                                      ? packagesController
+                                                          .packages[index]
+                                                          .bookingItem!
+                                                          .portfolioImages!
+                                                      : [];
+
+                                              return SizedBox(
+                                                height: 110,
+                                                child: ListView.builder(
+                                                  scrollDirection:
+                                                      Axis.horizontal,
+                                                  itemCount: portfolioImages
+                                                      .length, // Use the prepared list
+                                                  itemBuilder:
+                                                      (context, index1) {
+                                                    return GestureDetector(
+                                                      onTap: () {
+                                                        // currentIndex = index1;
+                                                        // _showImagePreview(context);
+                                                      },
+                                                      child: Container(
+                                                        width: 120,
+                                                        margin: const EdgeInsets
+                                                            .only(
+                                                            right: 10,
+                                                            bottom: 20),
+                                                        height: 115,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                  AlignmentConstants
+                                                                      .borderRadius),
+                                                        ),
+                                                        child: ClipRRect(
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                  AlignmentConstants
+                                                                      .borderRadius),
+                                                          child: imageLoader(
+                                                              portfolioImages[
+                                                                      index1]
+                                                                  .file), // Use the prepared list
+                                                        ),
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
+                                              );
+                                            }),
+                                          ]),
+
                                     Text('Package Details',
                                         style: WebStyles.h5Bold(
                                             color: ColorConsts.kTextColor)),
@@ -189,26 +281,27 @@ ViewPackageWeb(context, index) {
                                     Text(
                                         packagesController.packages[index]
                                                 .bookingItem?.description ??
-                                            "",
+                                            "s",
                                         style: WebStyles.h6(
                                             color: ColorConsts.kBodyTextColor)),
                                     const SizedBox(height: 30),
                                     showRow(
                                         "Category",
                                         packagesController
-                                            .packages[index].catagory!.name),
+                                            .packages[index].catagory!.name,
+                                        context),
                                     showRow(
-                                      'Price',
-                                      packagesController.packages[index]
-                                              .bookingItem?.price ??
-                                          "",
-                                    ),
+                                        'Price',
+                                        packagesController.packages[index]
+                                                .bookingItem?.price ??
+                                            "",
+                                        context),
                                     showRow(
-                                      'Location',
-                                      packagesController.packages[index]
-                                              .location![0].address ??
-                                          "",
-                                    ),
+                                        'Location',
+                                        packagesController.packages[index]
+                                                .location![0].address ??
+                                            "",
+                                        context),
                                     SizedBox(
                                       height: 30,
                                     )
@@ -225,7 +318,7 @@ ViewPackageWeb(context, index) {
           })));
 }
 
-Widget showRow(title, value) {
+Widget showRow(title, value, context) {
   return Container(
     width: double.infinity,
     padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
@@ -237,8 +330,12 @@ Widget showRow(title, value) {
       children: [
         Text(title,
             style: WebStyles.h5Bold(color: ColorConsts.kHeadingsAndLogosColor)),
-        Text(value ?? "",
-            style: WebStyles.h5Bold(color: ColorConsts.kBodyTextColor)),
+        Container(
+          width: MediaQuery.of(context).size.width * 0.2,
+          child: Text(value ?? "",
+              overflow: TextOverflow.ellipsis,
+              style: WebStyles.h5Bold(color: ColorConsts.kBodyTextColor)),
+        )
       ],
     ),
   );

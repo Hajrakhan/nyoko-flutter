@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
@@ -13,7 +12,7 @@ import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/view-package.dart';
 import 'package:nyoko/packages/screens/view-web.dart';
-import 'package:nyoko/packages/widgets/createpackagebtn.dart';
+import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
@@ -25,7 +24,8 @@ import 'create-package.dart';
 class PackagesScreen extends StatelessWidget {
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
-  PackagesController packagesController = Get.find();
+  PackagesController packagesController = Get.put(PackagesController());
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
@@ -43,6 +43,7 @@ class PackagesScreen extends StatelessWidget {
       body: Padding(
         padding: EdgeInsets.only(
             top: 30,
+            bottom: 30,
             left: AlignmentConstants.getHorizontalPaddingWeb(context),
             right: AlignmentConstants.getHorizontalPaddingWeb(context)),
         child: Column(
@@ -101,23 +102,20 @@ class PackagesScreen extends StatelessWidget {
                           crossAxisSpacing: 40.0,
                           childAspectRatio: 0.77 / 0.65,
                         ),
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: packagesController.packages.length + 1,
+                        itemCount: packagesController.packages.length >= 4
+                            ? packagesController.packages.length
+                            : packagesController.packages.length + 1,
                         padding: EdgeInsets.zero,
                         itemBuilder: (context, index) {
                           if (index == 0) {
-                            if (packagesController.packages.length >= 4) {
-                              return Container();
-                            } else if (packagesController.packages.length < 4) {
+                            if (packagesController.packages.length < 4) {
                               return GestureDetector(
                                 onTap: () {
                                   PortfolioController portfolioController =
                                       Get.find();
                                   portfolioController.getPortfolioBe();
                                   packagesController.resetControllers();
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                      context,
-                                      screen: CreatePkgWidget());
+                                  createPkgWeb(context);
                                 },
                                 child: Container(
                                   decoration: BoxDecoration(
@@ -146,27 +144,33 @@ class PackagesScreen extends StatelessWidget {
                                   ),
                                 ),
                               );
-                            }
+                            } else {}
                           }
                           return packageCard(
                             isWeb: true,
                             id: packagesController
-                                .packages[index - 1].bookingItem!.id!,
+                                .packages[
+                                    packagesController.packages.length >= 4
+                                        ? index
+                                        : index - 1]
+                                .bookingItem!
+                                .id!,
                             title:
-                                '${packagesController.packages[index - 1].bookingItem!.name}',
+                                '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.name}',
                             price:
-                                ' ${packagesController.packages[index - 1].bookingItem!.price}',
+                                ' ${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.price}',
                             image:
-                                '${packagesController.packages[index - 1].bookingItem!.coverImage}',
+                                '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.coverImage}',
                             location:
-                                '${packagesController.packages[index - 1].location?.first.address}',
+                                '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].location?.first.address}',
                             category:
-                                '${packagesController.packages[index - 1].catagory?.name}',
+                                '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].catagory?.name}',
                             onPressed: () async {
                               return ViewPackageWeb(
-                                context,
-                                index - 1,
-                              );
+                                  context,
+                                  packagesController.packages.length >= 4
+                                      ? index
+                                      : index - 1);
                             },
                           );
                         },
@@ -241,14 +245,15 @@ class PackagesScreen extends StatelessWidget {
                                   } else if (packagesController
                                           .packages.length <
                                       4) {
-                                    return createpkgButton(context, () {
+                                    return PackagesWidgets()
+                                        .createpkgButton(context, () {
                                       PortfolioController portfolioController =
                                           Get.find();
                                       portfolioController.getPortfolioBe();
                                       packagesController.resetControllers();
                                       PersistentNavBarNavigator.pushNewScreen(
                                           context,
-                                          screen: CreatePkgWidget());
+                                          screen: CreatePackage());
                                     });
                                   }
                                 }
@@ -442,8 +447,8 @@ class PackagesScreen extends StatelessWidget {
                           const SizedBox(width: 3),
                           Text(
                             isWeb
-                                ? location.length > 20
-                                    ? '${location.substring(0, 20)}...'
+                                ? location.length > 12
+                                    ? '${location.substring(0, 12)}...'
                                     : location
                                 : location.length > 10
                                     ? '${location.substring(0, 10)}...'

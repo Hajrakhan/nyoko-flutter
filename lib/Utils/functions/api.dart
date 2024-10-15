@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:localstorage/localstorage.dart';
+import 'package:web_socket_channel/html.dart';
 import 'package:web_socket_channel/status.dart' as status;
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:http_parser/http_parser.dart';
@@ -207,10 +208,52 @@ class ApiWrapper {
           'cover_image', body['cover_image']));
       body.remove('cover_image');
     }
-    //_InternalLinkedHashMap<String, dynamic> convert body to it
-    //remove cover photo from body
-    // body.remove('cover_image');
-    //remove bracket from location_ids
+
+    body['location_ids'] =
+        body['location_ids'].toString().replaceAll('[', '').replaceAll(']', '');
+    body['portfolio_images'] = body['portfolio_images']
+        .toString()
+        .replaceAll('[', '')
+        .replaceAll(']', '');
+
+    var bodyMap = Map<String, String>.from(body);
+    request.fields.addAll(bodyMap);
+    request.headers.addAll(headers);
+    return await request.send();
+  }
+
+//package create with multipart
+  static Future<http.StreamedResponse> createPackageWithWeb(
+      String path, Uint8List imageBytes,
+      {Map<String, String>? headers,
+      body,
+      bool isauthenticated = false}) async {
+    if (isauthenticated) {
+      final LocalStorage storage = LocalStorage('nyoko');
+      final token = storage.getItem('token');
+      headers = {
+        'Content-Type': 'multipart/form-data',
+        'Authorization': 'Bearer $token',
+        'Connection': 'keep-alive'
+      };
+    } else {
+      headers = {
+        'Content-Type': 'multipart/form-data',
+      };
+    }
+    var request =
+        http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
+
+    request.files.add(http.MultipartFile.fromBytes(
+      "cover_image"!,
+      imageBytes,
+      filename: 'image_${DateTime.now().millisecondsSinceEpoch}.png',
+      contentType: MediaType(
+        'image',
+        'jpg',
+      ),
+    ));
+
     body['location_ids'] =
         body['location_ids'].toString().replaceAll('[', '').replaceAll(']', '');
     body['portfolio_images'] = body['portfolio_images']
@@ -342,11 +385,25 @@ class WebSocketWrapper {
     final token = storage.getItem('token');
     //add token to query params
     final queryParams = {'token': token};
-    final uri = Uri.parse(_baseUrl! + path);
+    final uri = Uri.parse(_baseUrl! + path + '?token=$token');
+
     final uriWithQueryParams = uri.replace(queryParameters: queryParams);
+    print(uriWithQueryParams);
     //dont connect if already connected
-    return WebSocketChannel.connect(uriWithQueryParams);
+    return HtmlWebSocketChannel.connect(uriWithQueryParams);
   }
+
+  // static Future<WebSocketChannel> connect(String path) async {
+  //   final LocalStorage storage = LocalStorage('nyoko');
+  //   final token = storage.getItem('token');
+  //   //add token to query params
+  //   final queryParams = {'token': token};
+  //   final uri = Uri.parse(_baseUrl! + path);
+  //   final uriWithQueryParams = uri.replace(queryParameters: queryParams);
+  //   print(uriWithQueryParams);
+  //   //dont connect if already connected
+  //   return WebSocketChannel.connect(uriWithQueryParams);
+  // }
 
   static Future<void> close(WebSocketChannel channel) async {
     await channel.sink.close(status.goingAway);

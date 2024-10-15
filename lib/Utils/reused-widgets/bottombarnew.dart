@@ -11,7 +11,7 @@ import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/notifications/chats_screen.dart';
+import 'package:nyoko/notifications/screens/chats_screen.dart';
 import 'package:nyoko/notifications/screens/notification_screen.dart';
 import 'package:nyoko/notifications/screens/notification_screen_photographer.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';

@@ -1,56 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/notifications/messages/messages-web.dart';
 import 'package:nyoko/notifications/tabs/chat_tab.dart';
 
 class ChatsScreen extends StatelessWidget {
   NotificationController notificationController = Get.find();
-  ChatControllerGetx chatControllerGetx = Get.find();
+
+  ChatsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, constraints) {
-      if (constraints.maxWidth > 600) {
-        return web(context);
-      } else {
-        return app(context);
-      }
-    });
-  }
-
-  Widget web(context) {
-    return Scaffold(
-        appBar: MyAppBar(),
-        body: Padding(
-          padding: EdgeInsets.only(
-            left: AlignmentConstants.getHorizontalPaddingWeb(context),
-            right: AlignmentConstants.getHorizontalPaddingWeb(context),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: MediaQuery.of(context).size.width * 0.3,
-                height: MediaQuery.of(context).size.height * 0.9,
-                child: ChatTab(
-                  isWeb: true,
-                ),
-              ),
-              Obx(() => chatControllerGetx.isSelected.value != -1
-                  ? MessagesScreenWeb()
-                  : SizedBox())
-            ],
-          ),
-        ));
-  }
-
-  Widget app(context) {
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.only(

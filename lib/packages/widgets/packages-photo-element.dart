@@ -3,18 +3,20 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PackagesPortfolioElement extends StatefulWidget {
-  //id and image url
-  final String id;
+  final int id;
   final String url;
   final String thumbnail;
+  final bool uploadFromGallery;
   final int index;
   const PackagesPortfolioElement(
       {super.key,
       required this.index,
+      required this.uploadFromGallery,
       required this.id,
       required this.url,
       required this.thumbnail});
@@ -24,18 +26,27 @@ class PackagesPortfolioElement extends StatefulWidget {
 }
 
 class _PortfolioElementState extends State<PackagesPortfolioElement> {
-  bool is_selected = false;
   bool is_loading = false;
   @override
   Widget build(BuildContext context) {
     PortfolioController portfolioController = Get.find();
+    PackagesController packagesController = Get.find();
 
     return InkWell(
       onTap: () => {
         setState(() {
-          is_selected = !is_selected;
-          portfolioController.portfolio[widget.index].isSelected =
-              !portfolioController.portfolio[widget.index].isSelected!;
+          if (widget.uploadFromGallery) {
+            packagesController.imagesFromGallery.removeAt(widget.index);
+            packagesController.localportfolioIds.remove(widget.id);
+          } else {
+            if (packagesController.portfolioIds.contains(widget.id)) {
+              packagesController.localportfolioIds.remove(widget.id);
+            } else {
+              packagesController.localportfolioIds.add(widget.id);
+            }
+            // portfolioController.portfolio[widget.index].isSelected =
+            // !portfolioController.portfolio[widget.index].isSelected!;
+          }
         }),
       },
       child: Stack(
@@ -60,10 +71,7 @@ class _PortfolioElementState extends State<PackagesPortfolioElement> {
                 image: DecorationImage(
                   image: imageProvider,
                   fit: BoxFit.cover,
-                  opacity:
-                      portfolioController.portfolio[widget.index].isSelected!
-                          ? 0.5
-                          : 1,
+                  opacity: 1,
                 ),
               ),
             ),
@@ -80,37 +88,43 @@ class _PortfolioElementState extends State<PackagesPortfolioElement> {
               ),
             ),
           ),
-          portfolioController.portfolio[widget.index].isSelected!
-              ? Positioned(
-                  top: 10,
-                  left: 10,
-                  child: Container(
-                    height: 30,
-                    width: 30,
-                    decoration: BoxDecoration(
-                      color: ColorConsts.kCardsColor,
-                      borderRadius: BorderRadius.circular(50),
-                    ),
-                    child: is_loading
-                        ? Center(
-                            child: Shimmer.fromColors(
-                              baseColor: Colors.white,
-                              highlightColor: Colors.grey,
-                              child: const Icon(
-                                Icons.done,
-                                color: Colors.white,
-                              ),
-                            ),
-                          )
-                        : const Icon(
-                            Icons.done,
-                            size: 15,
-                            color: Colors.white,
-                          ),
-                  ),
-                )
-              : Container(),
+          if (widget.uploadFromGallery == true) isSelected(),
+          if (widget.uploadFromGallery == false)
+            if (packagesController.localportfolioIds
+                .contains(portfolioController.portfolio[widget.index].id))
+              isSelected()
         ],
+      ),
+    );
+  }
+
+  Widget isSelected() {
+    return Positioned(
+      top: 10,
+      left: 10,
+      child: Container(
+        height: 30,
+        width: 30,
+        decoration: BoxDecoration(
+          color: ColorConsts.kCardsColor,
+          borderRadius: BorderRadius.circular(50),
+        ),
+        child: is_loading
+            ? Center(
+                child: Shimmer.fromColors(
+                  baseColor: Colors.white,
+                  highlightColor: Colors.grey,
+                  child: const Icon(
+                    Icons.done,
+                    color: Colors.white,
+                  ),
+                ),
+              )
+            : const Icon(
+                Icons.done,
+                size: 15,
+                color: Colors.white,
+              ),
       ),
     );
   }

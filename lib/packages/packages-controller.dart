@@ -1,15 +1,21 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/locations.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/location.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/models/portfolio.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
 class PackagesController extends GetxController {
   RxBool locationSelected = false.obs;
@@ -18,6 +24,7 @@ class PackagesController extends GetxController {
   RxBool isLoading = false.obs;
   Rx<String> error = ''.obs;
   Rx<bool> isError = false.obs;
+
   //edit package
   DashboardController dashboardController = Get.find();
 
@@ -39,18 +46,22 @@ class PackagesController extends GetxController {
 
   RxList<BookingCatagory> catagories = <BookingCatagory>[].obs;
   RxString selectedImagePath = "".obs;
-  //check if the provided path is a url or a local path
+  XFile? file;
+
   int longerThenExpected = 5;
   String currentLocation = '';
   Rx<Location> location = Location().obs;
-  // RxList<LocationsModel> locations = <LocationsModel>[].obs;
   Rx<int> locationIds = (-1).obs;
   RxList portfolioIds = [].obs;
+  RxList localportfolioIds = [].obs;
+
+  // RxList imageIds = [].obs;
+  RxList<PortfolioModel> imagesFromGallery = <PortfolioModel>[].obs;
 
   Rx<FindAutocompletePredictionsResponse> predictions =
       const FindAutocompletePredictionsResponse([]).obs;
   ProfileController profileController = Get.put(ProfileController());
-
+  PortfolioController portfolioController = Get.find();
   @override
   void onInit() {
     // TODO: implement onInit
@@ -77,6 +88,7 @@ class PackagesController extends GetxController {
                   packages.refresh(),
                   profileController.getFullProfile(),
                   dashboardController.getDashboardData(),
+                  Navigator.pop(context),
                   Navigator.pop(context)
                 }
             });
@@ -92,6 +104,7 @@ class PackagesController extends GetxController {
     formKey = GlobalKey<FormState>();
     portfolioIds.value = [];
     titleController.value.text = "";
+    imagesFromGallery.value = [];
     selectedCategory = null;
     priceController.value.text = "";
     selectedImagePath.value = "";
@@ -111,22 +124,20 @@ class PackagesController extends GetxController {
 
   initializeEditPackage(index) async {
     portfolioIds.value = [];
-    PortfolioController portfolioController = Get.find();
-    await portfolioController.getPortfolioBe();
+    imagesFromGallery.value = [];
+    // await portfolioController.getPortfolioBe();
+
     for (var element in packages[index].bookingItem!.portfolioImages!) {
-      portfolioController.portfolio.value
-          .where((element1) {
-            if (element.id == element1.id) {
-              portfolioIds.value.add(element1.id);
-              return true;
-            } else {
-              return false;
-            }
-          })
-          .first
-          .isSelected = true;
+      if (portfolioController.portfolio.any((e) => e.id == element.id)) {
+      } else {
+        imagesFromGallery.value.add(element);
+      }
+
+      portfolioIds.add(element.id);
     }
+
     isLoading.value = true;
+    print(portfolioIds);
 
     var localprice = packages[index].bookingItem?.price = packages[index]
         .bookingItem!
@@ -144,20 +155,17 @@ class PackagesController extends GetxController {
     descriptionController.value.text =
         '${packages[index].bookingItem?.description}'.capitalize ?? '';
     selectedImagePath.value = packages[index].bookingItem?.coverImage ?? "";
+    localportfolioIds = portfolioIds;
+
     await getAllCatagories();
     selectedCategory = catagories
         .where((element) => element.id == packages[index].catagory!.id)
         .first
         .obs;
-    // locationController.value.text = packages[index].location![0].address!;
     location.value = Location(
         id: packages[index].location![0].id,
         address: packages[index].location![0].address);
-    // location.value = [
-    //   Location(
-    //       id: packages[index].location![0].id,
-    //       address: packages[index].location![0].address)
-    // ];
+
     locationIds.value = packages[index].location![0].id!;
     isLoading.value = false;
     bookingItemToBeUpdated = UpdateBookingItem(
@@ -220,6 +228,10 @@ class PackagesController extends GetxController {
         isLoading.value = false;
         isError.value = false;
         error.value = 'Package updated successfully';
+        Future.delayed(const Duration(seconds: 3), () {
+          error.value = "";
+          isError.value = false;
+        });
         if (pop == true) {
           profileController.getFullProfile();
 
@@ -348,9 +360,7 @@ class PackagesController extends GetxController {
       if (locationIds.value == -1) {
         error.value = "Please add a location";
         isError.value = true;
-      }
-      //if there is no cover image
-      else {
+      } else {
         isError.value = false;
         error.value = "";
         durationController.value.text.isEmpty
@@ -367,8 +377,9 @@ class PackagesController extends GetxController {
           price: priceController.value.text,
           photos: photoController.value.text,
         );
-        EasyLoading.show(status: 'Creating package');
-        int status = await Bookings().createnewBookingItem(bookingItem);
+        // EasyLoading.show(status: 'Creating package');
+        Uint8List bytes = await file!.readAsBytes();
+        int status = await Bookings().createnewBookingItem(bookingItem, bytes!);
 
         EasyLoading.dismiss();
 
@@ -376,6 +387,10 @@ class PackagesController extends GetxController {
           getPackages();
           error.value = 'Package created successfully';
           isError.value = false;
+          Future.delayed(const Duration(seconds: 3), () {
+            error.value = "";
+            isError.value = false;
+          });
           if (pop == true) {
             profileController.getFullProfile();
             dashboardController.getDashboardData();
@@ -409,6 +424,43 @@ class PackagesController extends GetxController {
       error.value =
           "Please ensure you fill in all mandatory details correctly and try again";
       isError.value = true;
+    }
+  }
+
+  attachImagesFromGallery(
+    context,
+  ) async {
+    bool? temp = kIsWeb ? true : await checkForPermissions(context);
+    if (temp == true) {
+      pickImages(
+        //landscape
+        maxWidth: 1920,
+        maxHeight: 1080,
+        imageQuality: 80,
+      ).then((value) {
+        if (value != null) {
+          if (value.isNotEmpty) {
+            int allowedNo = 20 - portfolioIds.length;
+            if (value.length > allowedNo) {
+              value = value.take(allowedNo).toList();
+            }
+            if (value.isNotEmpty) {
+              EasyLoading.show(status: 'Uploading...');
+              for (var i = 0; i < value.length; i++) {
+                Bookings().addPackageImages(value[i]).then((value) => {
+                      EasyLoading.dismiss(),
+                      EasyLoading.showSuccess("Uploaded"),
+                      imagesFromGallery.add(value),
+                      localportfolioIds.add(value.id)
+                    });
+              }
+            } else {
+              showSnackBar(
+                  "You can't attach more than 20 Images", false, context);
+            }
+          }
+        }
+      });
     }
   }
 }

@@ -313,7 +313,7 @@ alertBox(
                             return Padding(
                                 padding: const EdgeInsets.symmetric(
                                   vertical: 0,
-                                  horizontal: 20,
+                                  horizontal: 15,
                                 ),
                                 child: widget);
                           },

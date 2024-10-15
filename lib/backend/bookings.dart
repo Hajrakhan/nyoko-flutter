@@ -1,9 +1,13 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
+import 'package:http/http.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/backend/dispute.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/models/portfolio.dart';
 
 class Bookings {
   //call the getBookings api on init
@@ -320,17 +324,46 @@ class Bookings {
     }
   }
 
-  //create a booking item
-  Future<int> createnewBookingItem(CreateBookingItem bookingItem) async {
+  Future<PortfolioModel> addPackageImages(XFile file) async {
     try {
-      final response = await ApiWrapper.createPackageWithMultipart(
-          '/booking/bookingItem/',
-          body: bookingItem.toMap(),
-          isauthenticated: true);
-      response.stream.transform(utf8.decoder).listen((value) {});
-      debugPrint(response.reasonPhrase);
+      Uint8List imageBytes = await file.readAsBytes();
+      final response = await ApiWrapper.uploadImageByUint8(
+          '/files/upload-file/',
+          isauthenticated: true,
+          imagesBytes: imageBytes!,
+          body: {"type": "package"},
+          fieldName: 'file',
+          imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.png');
+      // response.stream.transform(utf8.decoder).listen((value) {});
+      String m = await response.stream.bytesToString();
+      final message = PortfolioModel.fromJson(m);
+      return message;
+    } catch (e, s) {
+      throw Exception(e);
+    }
+  }
 
-      return response.statusCode;
+  //create a booking item
+  Future<int> createnewBookingItem(
+    CreateBookingItem bookingItem,
+    Uint8List bytes,
+  ) async {
+    try {
+      if (kIsWeb) {
+        final response = await ApiWrapper.createPackageWithWeb(
+            '/booking/bookingItem/', bytes,
+            body: bookingItem.toMap(), isauthenticated: true);
+        return response.statusCode;
+      } else {
+        final response = await ApiWrapper.createPackageWithMultipart(
+            '/booking/bookingItem/',
+            body: bookingItem.toMap(),
+            isauthenticated: true);
+        response.stream.transform(utf8.decoder).listen((value) {});
+        debugPrint(response.reasonPhrase);
+
+        return response.statusCode;
+      }
     } catch (e) {
       throw Exception(e);
     }

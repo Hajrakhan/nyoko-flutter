@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
@@ -296,7 +298,7 @@ class DashboardReusedWidgets {
               ));
   }
 
-  Widget pendinReqBarDesktop(BuildContext context, String count) {
+  Widget pendinReqBarDesktop(BuildContext context, String count, isWeb) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -319,9 +321,12 @@ class DashboardReusedWidgets {
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             onPressed: () {
-              BottombarController bottombarController = Get.find();
-              bottombarController.onUpdated(1);
-              // GoRouter.of(context).push('/${AppRoutes.photoshootsScreen}');
+              if (isWeb) {
+                GoRouter.of(context).push('/${AppRoutes.photoshootsScreenWeb}');
+              } else {
+                BottombarController bottombarController = Get.find();
+                bottombarController.onUpdated(1);
+              }
             },
             child: Text('View All',
                 style: AppStyles.h8SemiBoldUnderlined(

@@ -87,8 +87,8 @@ class SettingScreen extends StatelessWidget {
                                 ? false
                                 : true,
                             iconPath: AppIcons.switchAccount,
-                            onTap: () =>
-                                settingController.switchProfile(context)),
+                            onTap: () => settingController.switchProfile(
+                                context, false)),
                     if (settingController.isLogedIn) divider(),
                     settingTile(
                       title: 'Profile',

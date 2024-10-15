@@ -135,7 +135,7 @@ class ViewPackage extends StatelessWidget {
 
                                     PersistentNavBarNavigator.pushNewScreen(
                                         context,
-                                        screen: EditPkgWidget(index: index));
+                                        screen: EditPkgApp(index: index));
                                   }
                                 },
                                 itemBuilder: (BuildContext context) =>

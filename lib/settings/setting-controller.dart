@@ -210,7 +210,7 @@ class SettingController extends GetxController {
     });
   }
 
-  Future<void> switchProfile(context) async {
+  Future<void> switchProfile(context, isWeb) async {
     EasyLoading.show(status: 'Switching');
 
     Profile.switchProfile().then((value) {
@@ -218,26 +218,15 @@ class SettingController extends GetxController {
       isSelected.value = 0;
       BottombarController bottombarController = Get.find();
       if (value == "user") {
-        // HomeController homeController = Get.find();
-        // homeController.reinitializePagingController();
       } else {}
       chatControllerGetx.reinitializePagingController();
       bottombarController.onUpdated(0);
-
-      // PersistentNavBarNavigator.pushNewScreen(
-      //   context,
-      //   withNavBar: false,
-      //   screen: const SplashScreen(),
-      // );
-      GoRouter.of(context).replace('/');
-
-      // NotificationC
-      // Navigator.of(context).popUntil((route) => route.isFirst);
-
-      // GoRouter.of(context).replace('/${AppRoutes.splashScreen}');
-
-      // PersistentNavBarNavigator.pushNewScreen(context,
-      // withNavBar: false, screen: const SplashScreen());
+      if (!isWeb) {
+        GoRouter.of(context).replace('/');
+      } else {
+        PersistentNavBarNavigator.pushNewScreen(context,
+            withNavBar: false, screen: SplashScreen());
+      }
     });
   }
 }

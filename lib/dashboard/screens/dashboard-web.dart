@@ -77,7 +77,8 @@ class DashboardWebScreen extends StatelessWidget {
                                                     context,
                                                     photoshootController
                                                         .pendingBookings.length
-                                                        .toString()),
+                                                        .toString(),
+                                                    true),
                                             photoshootController
                                                     .pendingBookings.isEmpty
                                                 ? NoPhotoshoot(index: 1)

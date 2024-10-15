@@ -20,6 +20,7 @@ import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
+import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
@@ -78,7 +79,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                 GoRouter.of(context).push('/${AppRoutes.notificationUser}');
               }, 2),
               actionButton('Inbox', () {
-                GoRouter.of(context).push('/${AppRoutes.inboxScreen}');
+                GoRouter.of(context).push('/${AppRoutes.inboxScreenWeb}');
               }, 3),
               Theme(
                 data: Theme.of(context).copyWith(
@@ -102,7 +103,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                               text: 'Switch Account',
                               iconPath: AppIcons.switchAccount,
                               onPressed: () {
-                                settingController.switchProfile(context);
+                                settingController.switchProfile(context, true);
                               }),
                         if (ProfileController().ableToRequest == false)
                           const PopupMenuDivider(),
@@ -131,6 +132,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                 text: 'Packages',
                                 iconPath: AppIcons.packagesIcon,
                                 onPressed: () {
+                                  Get.put(PackagesController());
                                   GoRouter.of(context)
                                       .push('/${AppRoutes.packagesScreen}');
                                 })
@@ -282,7 +284,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             PopupMenuItem<int>(
                 onTap: () {
                   settingController.isSelected.value = 4;
-                  settingController.switchProfile(context);
+                  settingController.switchProfile(context, true);
                 },
                 height: 0,
                 padding: EdgeInsets.zero,

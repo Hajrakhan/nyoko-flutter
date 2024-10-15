@@ -15,7 +15,6 @@ import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
@@ -112,7 +111,6 @@ class InitializationController extends GetxController {
   final PhotoshootController photoshootController = Get.find();
   final ChatControllerGetx chatControllerGetx = Get.find();
   final DashboardController dashboardController = Get.find();
-  final SettingController settingController = Get.find();
   @override
   void onInit() {
     super.onInit();

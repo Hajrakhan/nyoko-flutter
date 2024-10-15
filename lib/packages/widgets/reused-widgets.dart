@@ -1,16 +1,16 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PackagesWidgets {
   static Widget pkgCoverButton(BuildContext context, Function() onTap) {
-    return GestureDetector(
+    return InkWell(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -26,19 +26,18 @@ class PackagesWidgets {
               width: 2,
               style: BorderStyle.solid),
         ),
-        child: const Column(
+        child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(
-              Icons.add_box_outlined,
-              color: ColorConsts.kAcceptButtonColor,
-              size: AlignmentConstants.plusIconSize,
+            SvgPicture.asset(
+              'assets/icons/addicon.svg',
+              height: 30,
             ),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
-            Text(
+            const Text(
               'Add Cover Image',
               style: TextStyle(
                 color: ColorConsts.kHeadingsAndLogosColor,
@@ -46,10 +45,10 @@ class PackagesWidgets {
                 fontFamily: kFontFamily,
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 7,
             ),
-            Text(
+            const Text(
               'This image will be displayed on your package.',
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -89,15 +88,58 @@ class PackagesWidgets {
         imageBuilder: (context, imageProvider) => Container(
           height: MediaQuery.of(context).size.height * 0.4,
           decoration: BoxDecoration(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10),
-              topRight: Radius.circular(10),
+            borderRadius: const BorderRadius.all(
+              Radius.circular(AlignmentConstants.borderRadius),
             ),
             image: DecorationImage(
               image: imageProvider,
               fit: BoxFit.cover,
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget createpkgButton(BuildContext context, Function() onPressedbtn) {
+    return TextButton(
+      onPressed: onPressedbtn,
+      style: TextButton.styleFrom(
+          padding: const EdgeInsets.symmetric(
+              vertical: AlignmentConstants.spaceBetweenCards),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+      child: Container(
+        height: 200,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: ColorConsts.kCardsColor,
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          //dash border
+          border: Border.all(
+              color: ColorConsts.kCardsColor,
+              width: 2,
+              style: BorderStyle.solid),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              'assets/icons/addicon.svg',
+              height: 30,
+            ),
+            const Padding(
+              padding: EdgeInsets.only(top: 20, bottom: 10),
+              child: Text(
+                'Add Package',
+                style: TextStyle(
+                  color: ColorConsts.kHeadingsAndLogosColor,
+                  fontSize: 15,
+                  fontFamily: kFontFamily,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

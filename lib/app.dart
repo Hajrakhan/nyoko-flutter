@@ -25,6 +25,7 @@ import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/lifecycle-controller.dart';
 import 'package:open_file_manager/open_file_manager.dart';
@@ -47,6 +48,8 @@ class InitialBindings extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<AuthController>(() => AuthController());
+    Get.lazyPut<SettingController>(() => SettingController());
+
     Get.lazyPut<PhotoshootController>(() => PhotoshootController());
     Get.lazyPut<HomeController>(() => HomeController());
     Get.lazyPut<NotificationController>(() => NotificationController());

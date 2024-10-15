@@ -7,7 +7,7 @@ import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/dashboard/screens/dashboard.dart';
 import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
-import 'package:nyoko/notifications/screens/chats_screen.dart';
+import 'package:nyoko/notifications/screens/chats_screen-web.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/settings/account_settings/account-web.dart';
@@ -58,7 +58,7 @@ class _SplashScreenState extends State<SplashScreen> {
             if (snapshot.data == 1) {
               // FirebaseAnalytics.instance
               //     .setUserId(id: controller.userId.toString());
-              
+
               return LayoutBuilder(builder: (context, constraints) {
                 if (constraints.maxWidth > 600) {
                   if (ProfileController().isVerifiedPhotographer) {

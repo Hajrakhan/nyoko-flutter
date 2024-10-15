@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -6,6 +7,8 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/messages/messages-web.dart';
+import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/notifications/widgets/chattile.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
@@ -45,7 +48,7 @@ class _ChatTabState extends State<ChatTab> {
                 padding: const EdgeInsets.only(top: 20, bottom: 140),
                 child: nothingFound(
                     'You don\'t have any new messages yet, but when you do, you\'ll see them here',
-                    false,
+                    widget.isWeb!,
                     context),
               );
             }, firstPageProgressIndicatorBuilder: (context) {
@@ -53,7 +56,7 @@ class _ChatTabState extends State<ChatTab> {
             }, firstPageErrorIndicatorBuilder: (context) {
               return chatLazyLoading();
             }, itemBuilder: (context, chats, index) {
-              return widget.isWeb == false
+              return widget.isWeb == true
                   ? ChatTile().web(
                       isSelected: chatControllerGetx.isSelected.value == index
                           ? true
@@ -92,29 +95,25 @@ class _ChatTabState extends State<ChatTab> {
                               ? false
                               : true,
                       onTap: () {
-                        int? id = 0;
-                        if (isPhotographer) {
-                          id = chats.chat!.userId!.id;
-                        } else {
-                          id = chats.chat!.photographerId!.id;
-                        }
-                        setState(() {
-                          chats.message!.seen = true;
-                        });
-                        PersistentNavBarNavigator.pushNewScreen(context,
-                            // withNavBar: false,
-                            screen: MessagingScreen(
-                              id: isPhotographer
-                                  ? chats.chat!.userId!.id!
-                                  : chats.chat!.photographerId!.id!,
-                              chatId: chats.chat!.id,
-                              name: isPhotographer
-                                  ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                                  : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
-                              avatar: isPhotographer
-                                  ? chats.chat?.userId?.profilePhoto
-                                  : chats.chat?.photographerId?.profilePhoto,
-                            ));
+                        MessagingController messagingController = Get.find();
+                        messagingController.currentChatId.value =
+                            chats.chat!.id;
+                        chatControllerGetx.isSelected.value = index;
+                        messagingController.disconnectFromChat();
+
+                        // PersistentNavBarNavigator.pushNewScreen(context,
+                        //     screen: MessagingScreen(
+                        //       id: isPhotographer
+                        //           ? chats.chat!.userId!.id!
+                        //           : chats.chat!.photographerId!.id!,
+                        //       chatId: chats.chat!.id,
+                        //       name: isPhotographer
+                        //           ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
+                        //           : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
+                        //       avatar: isPhotographer
+                        //           ? chats.chat?.userId?.profilePhoto
+                        //           : chats.chat?.photographerId?.profilePhoto,
+                        //     ));
                       },
                     )
                   : ChatTile().app(

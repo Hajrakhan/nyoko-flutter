@@ -287,7 +287,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                   ),
                                   child: InkWell(
                                     onTap: () {
-                                      attachPortfolio(context);
+                                      attachPortfolio(context, false);
                                     },
                                     child: Row(
                                       mainAxisAlignment:
