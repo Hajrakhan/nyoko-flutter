@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:localstorage/localstorage.dart';
-import 'package:web_socket_channel/html.dart';
 import 'package:web_socket_channel/status.dart' as status;
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:http_parser/http_parser.dart';
@@ -380,30 +379,30 @@ class ApiWrapper {
 class WebSocketWrapper {
   static final String? _baseUrl = dotenv.env['WSS_URL'];
 
-  static Future<WebSocketChannel> connect(String path) async {
-    final LocalStorage storage = LocalStorage('nyoko');
-    final token = storage.getItem('token');
-    //add token to query params
-    final queryParams = {'token': token};
-    final uri = Uri.parse(_baseUrl! + path + '?token=$token');
-
-    final uriWithQueryParams = uri.replace(queryParameters: queryParams);
-    print(uriWithQueryParams);
-    //dont connect if already connected
-    return HtmlWebSocketChannel.connect(uriWithQueryParams);
-  }
-
   // static Future<WebSocketChannel> connect(String path) async {
   //   final LocalStorage storage = LocalStorage('nyoko');
   //   final token = storage.getItem('token');
   //   //add token to query params
   //   final queryParams = {'token': token};
-  //   final uri = Uri.parse(_baseUrl! + path);
+  //   final uri = Uri.parse(_baseUrl! + path + '?token=$token');
+
   //   final uriWithQueryParams = uri.replace(queryParameters: queryParams);
   //   print(uriWithQueryParams);
   //   //dont connect if already connected
   //   return WebSocketChannel.connect(uriWithQueryParams);
   // }
+
+  static Future<WebSocketChannel> connect(String path) async {
+    final LocalStorage storage = LocalStorage('nyoko');
+    final token = storage.getItem('token');
+    //add token to query params
+    final queryParams = {'token': token};
+    final uri = Uri.parse(_baseUrl! + path);
+    final uriWithQueryParams = uri.replace(queryParameters: queryParams);
+    print(uriWithQueryParams);
+    //dont connect if already connected
+    return WebSocketChannel.connect(uriWithQueryParams);
+  }
 
   static Future<void> close(WebSocketChannel channel) async {
     await channel.sink.close(status.goingAway);

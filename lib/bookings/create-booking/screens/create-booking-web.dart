@@ -181,145 +181,139 @@ class CreateBookingWidgets {
                           width: MediaQuery.of(context).size.width,
                           child: autoCompleteTextField(false),
                         ),
-                        if (defaultTargetPlatform.name !=
-                            TargetPlatform.macOS.name)
-                          Stack(children: [
-                            Container(
-                              height: MediaQuery.of(context).size.height * 0.53,
-                              width: MediaQuery.of(context).size.width,
-                              color: ColorConsts.kCardsColor,
-                              child: Stack(
-                                children: <Widget>[
-                                  GoogleMap(
-                                    mapType: MapType.normal,
-                                    liteModeEnabled: false,
-                                    initialCameraPosition: CameraPosition(
-                                      target: myLocation!,
-                                      zoom: 15,
-                                    ),
-                                    mapToolbarEnabled: false,
-                                    myLocationEnabled: false,
-                                    myLocationButtonEnabled: false,
-                                    buildingsEnabled: false,
-                                    scrollGesturesEnabled: true,
-                                    zoomControlsEnabled: false,
-                                    zoomGesturesEnabled: true,
-                                    cameraTargetBounds:
-                                        CameraTargetBounds.unbounded,
-                                    onCameraMove: (position) async {
-                                      FocusManager.instance.primaryFocus
-                                          ?.unfocus();
-                                      // Make center of the map as the picked location
-                                      setState(() {
-                                        myLocation = createBookingController
-                                                .searchController
-                                                .text
-                                                .isNotEmpty
-                                            ? LatLng(
-                                                position.target.latitude,
-                                                position.target.longitude,
-                                              )
-                                            : myLocation;
-                                      });
-                                    },
-                                    onCameraIdle: () async {
-                                      FocusManager.instance.primaryFocus
-                                          ?.unfocus();
-                                      //user dragged map
-                                      if (isMapDragged!) {
-                                        final GoogleMapController controller =
-                                            await _controller.future;
 
-                                        final LatLng latLng =
-                                            await controller.getLatLng(
-                                          ScreenCoordinate(
-                                            x: (MediaQuery.of(context)
-                                                        .size
-                                                        .width *
-                                                    0.5)
-                                                .floor(),
-                                            y: ((MediaQuery.of(context)
-                                                        .size
-                                                        .height) *
-                                                    0.70 /
-                                                    2)
-                                                .floor(),
-                                          ),
-                                        );
-
-                                        final List<Placemark> placemarks =
-                                            await placemarkFromCoordinates(
-                                                latLng.latitude,
-                                                latLng.longitude);
-                                        setState(() {
-                                          // ignore: unnecessary_null_comparison
-                                          createBookingController
-                                              .searchController
-                                              .text = placemarks.first !=
-                                                  ""
-                                              ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
-                                              : '';
-                                        });
-                                      }
-                                      //location changed programatically
-                                      else {
-                                        isMapDragged = true;
-                                      }
-                                    },
-                                    onMapCreated:
-                                        (GoogleMapController controller) {
-                                      setState(() {
-                                        createBookingController.mapController =
-                                            controller;
-                                        controller.moveCamera(
-                                          CameraUpdate.newCameraPosition(
-                                            CameraPosition(
-                                              target: myLocation!,
-                                              zoom: 15,
-                                            ),
-                                          ),
-                                        );
-                                      });
-                                      _controller.complete(controller);
-                                    },
+                        Stack(children: [
+                          Container(
+                            height: MediaQuery.of(context).size.height * 0.53,
+                            width: MediaQuery.of(context).size.width * 0.4,
+                            color: ColorConsts.kCardsColor,
+                            child: Stack(
+                              children: <Widget>[
+                                GoogleMap(
+                                  mapType: MapType.normal,
+                                  liteModeEnabled: false,
+                                  initialCameraPosition: CameraPosition(
+                                    target: myLocation!,
+                                    zoom: 15,
                                   ),
+                                  mapToolbarEnabled: false,
+                                  myLocationEnabled: false,
+                                  myLocationButtonEnabled: false,
+                                  buildingsEnabled: false,
+                                  scrollGesturesEnabled: true,
+                                  zoomControlsEnabled: false,
+                                  zoomGesturesEnabled: true,
+                                  cameraTargetBounds:
+                                      CameraTargetBounds.unbounded,
+                                  onCameraMove: (position) async {
+                                    FocusManager.instance.primaryFocus
+                                        ?.unfocus();
+                                    // Make center of the map as the picked location
+                                    setState(() {
+                                      myLocation = createBookingController
+                                              .searchController.text.isNotEmpty
+                                          ? LatLng(
+                                              position.target.latitude,
+                                              position.target.longitude,
+                                            )
+                                          : myLocation;
+                                    });
+                                  },
+                                  onCameraIdle: () async {
+                                    FocusManager.instance.primaryFocus
+                                        ?.unfocus();
+                                    //user dragged map
+                                    if (isMapDragged!) {
+                                      final GoogleMapController controller =
+                                          await _controller.future;
 
-                                  //pick icon in center
-                                  Positioned(
-                                    top: MediaQuery.of(context).size.width *
-                                            0.5 -
-                                        25,
-                                    left: MediaQuery.of(context).size.width *
-                                            0.5 -
-                                        25,
-                                    child: Container(
-                                      height: 50,
-                                      width: 50,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(50),
-                                        //little shadow
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color:
-                                                Colors.black.withOpacity(0.3),
-                                            spreadRadius: 0.5,
-                                            blurRadius: 10,
-                                            offset: const Offset(0,
-                                                25), // changes position of shadow
+                                      final LatLng latLng =
+                                          await controller.getLatLng(
+                                        ScreenCoordinate(
+                                          x: (MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.5)
+                                              .floor(),
+                                          y: ((MediaQuery.of(context)
+                                                      .size
+                                                      .height) *
+                                                  0.70 /
+                                                  2)
+                                              .floor(),
+                                        ),
+                                      );
+
+                                      final List<Placemark> placemarks =
+                                          await placemarkFromCoordinates(
+                                              latLng.latitude,
+                                              latLng.longitude);
+                                      setState(() {
+                                        // ignore: unnecessary_null_comparison
+                                        createBookingController.searchController
+                                            .text = placemarks.first !=
+                                                ""
+                                            ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
+                                            : '';
+                                      });
+                                    }
+                                    //location changed programatically
+                                    else {
+                                      isMapDragged = true;
+                                    }
+                                  },
+                                  onMapCreated:
+                                      (GoogleMapController controller) {
+                                    setState(() {
+                                      createBookingController.mapController =
+                                          controller;
+                                      controller.moveCamera(
+                                        CameraUpdate.newCameraPosition(
+                                          CameraPosition(
+                                            target: myLocation!,
+                                            zoom: 15,
                                           ),
-                                        ],
-                                      ),
-                                      child: const Icon(
-                                        Icons.location_on,
-                                        size: 50,
-                                        color: ColorConsts.kCancelButtonColor,
-                                      ),
+                                        ),
+                                      );
+                                    });
+                                    _controller.complete(controller);
+                                  },
+                                ),
+
+                                //pick icon in center
+                                Positioned(
+                                  top: MediaQuery.of(context).size.width * 0.2 -
+                                      25,
+                                  left:
+                                      MediaQuery.of(context).size.width * 0.2 -
+                                          25,
+                                  child: Container(
+                                    height: 50,
+                                    width: 50,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(50),
+                                      //little shadow
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.3),
+                                          spreadRadius: 0.5,
+                                          blurRadius: 10,
+                                          offset: const Offset(0,
+                                              25), // changes position of shadow
+                                        ),
+                                      ],
+                                    ),
+                                    child: const Icon(
+                                      Icons.location_on,
+                                      size: 50,
+                                      color: ColorConsts.kCancelButtonColor,
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                          ]),
+                          ),
+                        ]),
                         const SizedBox(
                           height: 20,
                         ),

@@ -13,6 +13,7 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/bookings.dart';
+import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
@@ -193,14 +194,30 @@ class BookingDetailWidgets {
 
     return InkWell(
       onTap: () {
-        Navigator.of(context).push(MaterialPageRoute(
-            builder: (context) => MapViewScreen(
-                  myLocation: LatLng(
-                      double.parse(
-                          bookingDetailController.selectedBooking!.value.lat!),
-                      double.parse(
-                          bookingDetailController.selectedBooking!.value.lng!)),
-                )));
+        if (isWeb) {
+          alertBox(
+              context: context,
+              showCrossButton: true,
+              widget: MapViewWidget(
+                height: MediaQuery.of(context).size.height * 0.67,
+                width: MediaQuery.of(context).size.width * 0.4,
+                myLocation: LatLng(
+                    double.parse(
+                        bookingDetailController.selectedBooking!.value.lat!),
+                    double.parse(
+                        bookingDetailController.selectedBooking!.value.lng!)),
+              ),
+              width: MediaQuery.of(context).size.width * 0.4);
+        } else {
+          Navigator.of(context).push(MaterialPageRoute(
+              builder: (context) => MapViewScreen(
+                    myLocation: LatLng(
+                        double.parse(bookingDetailController
+                            .selectedBooking!.value.lat!),
+                        double.parse(bookingDetailController
+                            .selectedBooking!.value.lng!)),
+                  )));
+        }
       },
       child: BookingDetailCommonWidgets.headingAndText(
           isWeb: isWeb,
