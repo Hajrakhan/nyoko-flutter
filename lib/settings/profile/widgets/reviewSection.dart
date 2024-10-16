@@ -22,8 +22,9 @@ class ReviewSectionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     ReviewsController reviewController = Get.put(ReviewsController());
     bool dataVerified = photographerProfile.dataVerified ?? false;
-    return SingleChildScrollView(
-      child: Column(
+    return Obx(
+      () => SingleChildScrollView(
+          child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ProfileWidgets.profileHeading('Reviews'),
@@ -73,7 +74,7 @@ class ReviewSectionWidget extends StatelessWidget {
                 ]),
           ),
         ],
-      ),
+      )),
     );
   }
 
