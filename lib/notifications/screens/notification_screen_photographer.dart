@@ -76,10 +76,9 @@ class NotificationsScreenPhotographer extends StatelessWidget {
       width: tabWidth,
       child: Obx(() {
         return getTab(
-          AppString.notificationTab1,
-          chatControllerGetx.newMessagesCount > 0 ? true : false,
-          chatControllerGetx.newMessagesCount.toString(),
-        );
+            AppString.notificationTab1,
+            chatControllerGetx.newMessagesCount > 0 ? true : false,
+            chatControllerGetx.newMessagesCount.toString());
       }));
 
   Widget getTab(title, bool showBadge, String text) => Tab(

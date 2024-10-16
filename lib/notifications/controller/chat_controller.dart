@@ -16,6 +16,7 @@ class ChatControllerGetx extends GetxController {
 
   @override
   void onInit() {
+    getChats();
     pagingController.value.addPageRequestListener((pageKey) {
       getPaginatedChats(
         pageKey,
@@ -35,6 +36,7 @@ class ChatControllerGetx extends GetxController {
         pageKey,
       );
     });
+    getChats();
   }
 
   Future<void> getPaginatedChats(int pageKey) async {
@@ -79,6 +81,7 @@ class ChatControllerGetx extends GetxController {
   }
 
   int get newMessagesCount {
+    // await getChats();
     // ignore: prefer_is_empty
     if (chats.length < 0) {
       return 0;

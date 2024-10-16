@@ -367,7 +367,7 @@ class PackagesController extends GetxController {
             ? durationController.value.text = '60'
             : durationController.value.text;
         CreateBookingItem bookingItem = CreateBookingItem(
-          portfolioImages: portfolioIds.value,
+          portfolioImages: portfolioIds,
           name: titleController.value.text,
           description: descriptionController.value.text,
           locations: [locationIds.value],
@@ -377,9 +377,14 @@ class PackagesController extends GetxController {
           price: priceController.value.text,
           photos: photoController.value.text,
         );
-        // EasyLoading.show(status: 'Creating package');
-        Uint8List bytes = await file!.readAsBytes();
-        int status = await Bookings().createnewBookingItem(bookingItem, bytes!);
+        EasyLoading.show(status: 'Creating package');
+        int status;
+        if (kIsWeb) {
+          Uint8List bytes = await file!.readAsBytes();
+          status = await Bookings().createnewBookingItem(bookingItem, bytes!);
+        } else {
+          status = await Bookings().createnewBookingItem(bookingItem, null);
+        }
 
         EasyLoading.dismiss();
 

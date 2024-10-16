@@ -10,7 +10,7 @@ import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
-import 'package:nyoko/settings/profile/widgets/profilepic.dart';
+import 'package:nyoko/settings/profile/widgets/profilewidgets.dart';
 
 class UpdateProfile {
   view(

@@ -346,12 +346,12 @@ class Bookings {
   //create a booking item
   Future<int> createnewBookingItem(
     CreateBookingItem bookingItem,
-    Uint8List bytes,
+    Uint8List? bytes,
   ) async {
     try {
       if (kIsWeb) {
         final response = await ApiWrapper.createPackageWithWeb(
-            '/booking/bookingItem/', bytes,
+            '/booking/bookingItem/', bytes!,
             body: bookingItem.toMap(), isauthenticated: true);
         return response.statusCode;
       } else {

@@ -7,7 +7,6 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/messages/messages-web.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/notifications/widgets/chattile.dart';
@@ -100,20 +99,6 @@ class _ChatTabState extends State<ChatTab> {
                             chats.chat!.id;
                         chatControllerGetx.isSelected.value = index;
                         messagingController.disconnectFromChat();
-
-                        // PersistentNavBarNavigator.pushNewScreen(context,
-                        //     screen: MessagingScreen(
-                        //       id: isPhotographer
-                        //           ? chats.chat!.userId!.id!
-                        //           : chats.chat!.photographerId!.id!,
-                        //       chatId: chats.chat!.id,
-                        //       name: isPhotographer
-                        //           ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                        //           : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
-                        //       avatar: isPhotographer
-                        //           ? chats.chat?.userId?.profilePhoto
-                        //           : chats.chat?.photographerId?.profilePhoto,
-                        //     ));
                       },
                     )
                   : ChatTile().app(

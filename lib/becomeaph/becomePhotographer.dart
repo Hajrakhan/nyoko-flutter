@@ -29,7 +29,7 @@ import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
-import 'package:nyoko/settings/profile/widgets/profilepic.dart';
+import 'package:nyoko/settings/profile/widgets/profilewidgets.dart';
 import 'package:onboarding/onboarding.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 

@@ -12,7 +12,7 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
-import 'package:nyoko/settings/profile/widgets/profilepic.dart';
+import 'package:nyoko/settings/profile/widgets/profilewidgets.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class EditProfileWeb extends StatelessWidget {
