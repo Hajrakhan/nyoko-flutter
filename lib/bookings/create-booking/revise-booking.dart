@@ -358,11 +358,14 @@ class ReviseBookingScreen extends StatelessWidget {
               width: 10,
             ),
             Flexible(
-              child: createBookingController.selectedPkg != null
+              child: createBookingController.selectedPkg!.value.name == null
                   ? RichText(
                       text: TextSpan(
-                        text: createBookingController
-                            .selectedPkg!.value.name!.capitalize,
+                        text: createBookingController.selectedPkg!.value.name ==
+                                null
+                            ? null
+                            : createBookingController
+                                .selectedPkg!.value.name!.capitalize,
                         style: const TextStyle(
                           fontSize: 15,
                           fontFamily: kFontFamily,
@@ -655,7 +658,11 @@ class ReviseBookingScreen extends StatelessWidget {
                             isExpanded: true,
                             dropdownColor:
                                 ColorConsts.kCardsColor.withOpacity(0.9),
-                            value: createBookingController.selectedPkg!.value,
+                            value: createBookingController
+                                        .selectedPkg!.value.name ==
+                                    null
+                                ? null
+                                : createBookingController.selectedPkg!.value,
                             decoration: const InputDecoration(
                               border: InputBorder.none,
                             ),
