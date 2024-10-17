@@ -99,8 +99,8 @@ class SearchPhotographer extends StatelessWidget {
               child: ClipOval(
                 child: imageLoader(
                   suggestion.profilePhoto ?? "",
-                  height: 70,
-                  width: 70,
+                  height: !isWeb ? 70 : 50,
+                  width: !isWeb ? 70 : 50,
                 ),
               ),
             ),
