@@ -52,6 +52,7 @@ class SignupController extends GetxController {
           isError.value = false;
           error.value = "";
           otpController.value.text = "";
+          resendOTP();
           Navigator.of(context)
               .push(MaterialPageRoute(builder: (BuildContext context) {
             return OtpVerificationScreen(email: emailController.value.text);
