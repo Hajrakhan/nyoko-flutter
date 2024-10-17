@@ -18,6 +18,8 @@ class NotificationTab extends StatelessWidget {
   final RefreshController notificationRefreshController =
       RefreshController(initialRefresh: false);
   final NotificationController notificationController = Get.find();
+  final yourScrollController = ScrollController();
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -34,51 +36,73 @@ class NotificationTab extends StatelessWidget {
 
   Widget web(context) {
     return Obx(() => notificationController.notifications.isNotEmpty
-        ? Expanded(
-            flex: 1,
-            child: ListView(
-              padding: EdgeInsets.zero,
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(
-                      left: MediaQuery.of(context).size.width * 0.08,
-                      bottom: 10),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        ? Column(
+            children: [
+              Padding(
+                padding: EdgeInsets.only(
+                    left: MediaQuery.of(context).size.width * 0.08,
+                    right: 0,
+                    bottom: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    getButton(
+                        notificationController.readAllNotifications,
+                        'Read all',
+                        ColorConsts.kAcceptButtonColor,
+                        Icons.check_circle),
+                    getButton(
+                        notificationController.deleteNotifications,
+                        'Delete all',
+                        ColorConsts.kCancelButtonColor,
+                        Icons.delete),
+                  ],
+                ),
+              ),
+              Expanded(
+                flex: 1,
+                child: RawScrollbar(
+                  thumbColor: ColorConsts.kCardsColor,
+                  radius: Radius.circular(20),
+                  thumbVisibility: true,
+                  controller: yourScrollController,
+                  thickness: 10,
+                  trackVisibility: true,
+                  child: ListView(
+                    padding: EdgeInsets.zero,
                     children: [
-                      getButton(
-                          notificationController.readAllNotifications,
-                          'Read all',
-                          ColorConsts.kAcceptButtonColor,
-                          Icons.check_circle),
-                      getButton(
-                          notificationController.deleteNotifications,
-                          'Delete all',
-                          ColorConsts.kCancelButtonColor,
-                          Icons.delete),
+                      if (notificationController.todayNotifications.isNotEmpty)
+                        _buildSection('Today',
+                            notificationController.todayNotifications, context),
+                      if (notificationController
+                          .thisWeekNotifications.isNotEmpty)
+                        _buildSection(
+                            'This Week',
+                            notificationController.thisWeekNotifications,
+                            context),
+                      if (notificationController
+                          .thisMonthNotifications.isNotEmpty)
+                        _buildSection(
+                            'This Month',
+                            notificationController.thisMonthNotifications,
+                            context),
+                      if (notificationController
+                          .thisYearNotifications.isNotEmpty)
+                        _buildSection(
+                            'This Year',
+                            notificationController.thisYearNotifications,
+                            context),
+                      if (notificationController
+                          .previousYearsNotifications.isNotEmpty)
+                        _buildSection(
+                            'Earlier',
+                            notificationController.previousYearsNotifications,
+                            context),
                     ],
                   ),
                 ),
-                if (notificationController.todayNotifications.isNotEmpty)
-                  _buildSection('Today',
-                      notificationController.todayNotifications, context),
-                if (notificationController.thisWeekNotifications.isNotEmpty)
-                  _buildSection('This Week',
-                      notificationController.thisWeekNotifications, context),
-                if (notificationController.thisMonthNotifications.isNotEmpty)
-                  _buildSection('This Month',
-                      notificationController.thisMonthNotifications, context),
-                if (notificationController.thisYearNotifications.isNotEmpty)
-                  _buildSection('This Year',
-                      notificationController.thisYearNotifications, context),
-                if (notificationController
-                    .previousYearsNotifications.isNotEmpty)
-                  _buildSection(
-                      'Earlier',
-                      notificationController.previousYearsNotifications,
-                      context),
-              ],
-            ),
+              ),
+            ],
           )
         : nothingFound(
             'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
@@ -179,7 +203,7 @@ class NotificationTab extends StatelessWidget {
       InkWell(
         onTap: onTap,
         child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
+          margin: EdgeInsets.only(right: isWeb! ? 20 : 0, top: 5, bottom: 5),
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             borderRadius:

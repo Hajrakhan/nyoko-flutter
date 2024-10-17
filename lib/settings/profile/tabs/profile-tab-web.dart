@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
@@ -17,12 +18,20 @@ class ProfileShowWeb extends StatelessWidget {
     super.key,
   });
   ProfileController profileController = Get.find();
+  final yourScrollController = ScrollController();
 
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-        child: ProfileController().isVerifiedPhotographer == true
-            ? photographerProfile(context)
-            : userProfile(context));
+    return RawScrollbar(
+        thumbColor: ColorConsts.kCardsColor,
+        radius: Radius.circular(20),
+        thumbVisibility: true,
+        controller: yourScrollController,
+        thickness: 10,
+        trackVisibility: true,
+        child: SingleChildScrollView(
+            child: ProfileController().isVerifiedPhotographer == true
+                ? photographerProfile(context)
+                : userProfile(context)));
   }
 
   Widget photographerProfile(context) {

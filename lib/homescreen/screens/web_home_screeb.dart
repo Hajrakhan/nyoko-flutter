@@ -16,6 +16,7 @@ import 'package:shimmer/shimmer.dart';
 class HomeScreenWeb extends StatelessWidget {
   HomeScreenWeb({super.key});
   HomeController controller = Get.find();
+  final yourScrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
@@ -95,44 +96,53 @@ class HomeScreenWeb extends StatelessWidget {
   }
 
   Widget photographerTab(context) => Expanded(
-        child: PagedGridView<int, SearchedUserModel>(
-            pagingController: controller.pagingController1.value,
-            padding: const EdgeInsets.symmetric(
-              vertical: 10.0,
-              horizontal: 60,
-            ),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: MediaQuery.of(context).size.width > 900
-                  ? 3
-                  : 2, // Adjust the number of items per row
-              mainAxisSpacing: 30.0,
-              crossAxisSpacing: 30.0,
-              childAspectRatio: 447 / 337, // Adjust to control the card size
-            ),
-            builderDelegate: PagedChildBuilderDelegate<SearchedUserModel>(
-                noItemsFoundIndicatorBuilder: (context) {
-              controller.pagingController1.value.refresh();
-              return UserCardLazyLoading.web();
-            }, firstPageProgressIndicatorBuilder: (context) {
-              return UserCardLazyLoading.web();
-            }, firstPageErrorIndicatorBuilder: (context) {
-              return UserCardLazyLoading.web();
-            }, itemBuilder: (context, searched, index) {
-              return GestureDetector(
-                  onTap: () => controller.openPhotographerProfile(
-                      context, searched.photographer!.id, true),
-                  child: PhotographerCardWeb(
-                    onBookmark: () async {
-                      bool? isBookmarked = await controller.bookmarkUser(
-                          controller.pagingController1.value.itemList![index]
-                              .photographer!.id);
-                      if (isBookmarked == true) {
-                        searched.isBookmarked = !searched.isBookmarked!;
-                        controller.pagingController1.refresh();
-                      }
-                    },
-                    user: controller.pagingController1.value.itemList![index],
-                  ));
-            })),
+        child: RawScrollbar(
+          thumbColor: ColorConsts.kCardsColor,
+          radius: Radius.circular(20),
+          thumbVisibility: true,
+          controller: yourScrollController,
+          thickness: 10,
+          trackVisibility: true,
+          child: PagedGridView<int, SearchedUserModel>(
+              pagingController: controller.pagingController1.value,
+              scrollController: yourScrollController,
+              padding: const EdgeInsets.symmetric(
+                vertical: 10.0,
+                horizontal: 60,
+              ),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: MediaQuery.of(context).size.width > 900
+                    ? 3
+                    : 2, // Adjust the number of items per row
+                mainAxisSpacing: 30.0,
+                crossAxisSpacing: 30.0,
+                childAspectRatio: 447 / 337, // Adjust to control the card size
+              ),
+              builderDelegate: PagedChildBuilderDelegate<SearchedUserModel>(
+                  noItemsFoundIndicatorBuilder: (context) {
+                controller.pagingController1.value.refresh();
+                return UserCardLazyLoading.web();
+              }, firstPageProgressIndicatorBuilder: (context) {
+                return UserCardLazyLoading.web();
+              }, firstPageErrorIndicatorBuilder: (context) {
+                return UserCardLazyLoading.web();
+              }, itemBuilder: (context, searched, index) {
+                return GestureDetector(
+                    onTap: () => controller.openPhotographerProfile(
+                        context, searched.photographer!.id, true),
+                    child: PhotographerCardWeb(
+                      onBookmark: () async {
+                        bool? isBookmarked = await controller.bookmarkUser(
+                            controller.pagingController1.value.itemList![index]
+                                .photographer!.id);
+                        if (isBookmarked == true) {
+                          searched.isBookmarked = !searched.isBookmarked!;
+                          controller.pagingController1.refresh();
+                        }
+                      },
+                      user: controller.pagingController1.value.itemList![index],
+                    ));
+              })),
+        ),
       );
 }
