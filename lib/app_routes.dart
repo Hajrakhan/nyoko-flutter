@@ -116,10 +116,10 @@ GoRouter routes = GoRouter(
           GoRoute(
             path: AppRoutes.uploadPhotosScreen,
             builder: (_, __) {
-              Map map = __.extra as Map;
+              Map map = __.pathParameters as Map;
               return UploadManagerScreen(
                   bookingStatus: map['bookingStatus'],
-                  bookingId: map['bookingId']);
+                  bookingId: int.parse(map['bookingId']));
             },
           ),
 
