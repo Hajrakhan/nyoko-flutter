@@ -9,7 +9,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 
-autoCompleteTextField(bool isMapDragged) {
+autoCompleteTextField(bool isMapDragged, {bool isWeb = false}) {
   CreateBookingController createBookingController = Get.find();
 
   return GooglePlaceAutoCompleteTextField(
@@ -42,7 +42,8 @@ autoCompleteTextField(bool isMapDragged) {
     ),
     boxDecoration: BoxDecoration(
       // color: ColorConsts.kCardsColor,
-      border: Border.all(color: ColorConsts.kBackgroundColor),
+      border: Border.all(
+          color: isWeb ? ColorConsts.popupColor : ColorConsts.kBackgroundColor),
     ),
     debounceTime: 500, // default 600 ms,
     isLatLngRequired: true, // if you required coordinates from place detail

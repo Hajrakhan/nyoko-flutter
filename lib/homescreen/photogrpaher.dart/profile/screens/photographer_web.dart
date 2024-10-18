@@ -32,6 +32,7 @@ class PhotographerProfileWeb extends StatelessWidget {
   bool? fromChat;
   final TextEditingController _detailsController = TextEditingController();
   PhotographerController profileController = Get.find();
+  final yourScrollController = ScrollController();
 
   PhotographerProfileWeb({
     Key? key,
@@ -49,160 +50,172 @@ class PhotographerProfileWeb extends StatelessWidget {
         extendBody: true,
         body: LayoutBuilder(builder: (context, constraints) {
           if (constraints.maxWidth > 600) {
-            // Use a wider layout for larger screens
             return Scaffold(
-                appBar: MyAppBar(),
-                body: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal:
-                        AlignmentConstants.getHorizontalPaddingWeb(context),
-                  ),
-                  child: Obx(() => profileController.loading.value == true
-                      ? shimmerLoading(width1, width2, context)
-                      : SingleChildScrollView(
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 80),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Container(
-                                  width: width1,
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Container(
-                                            margin: EdgeInsets.only(right: 25),
-                                            height: 150,
-                                            width: 150,
-                                            child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(
-                                                      AlignmentConstants
-                                                          .borderRadius),
-                                              child: CachedNetworkImage(
-                                                imageUrl: profileController
-                                                    .profilePhoto,
-                                                fit: BoxFit.cover,
-                                                height: 150,
-                                                width: 150,
-                                              ),
-                                            ),
-                                          ),
-                                          Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            children: [
-                                              Padding(
-                                                padding: const EdgeInsets.only(
-                                                    top: 10),
-                                                child: Text(
-                                                    profileController.fullName,
-                                                    style: WebStyles.h3Bold()),
-                                              ),
-                                              Padding(
-                                                padding: const EdgeInsets.only(
-                                                    top: 10, bottom: 10),
-                                                child: Text(
-                                                    profileController
-                                                        .homeLocation,
-                                                    style: WebStyles.h4()),
-                                              ),
-                                              RatingWidgets.web(
-                                                  rating: profileController
-                                                      .getRating)
-                                            ],
-                                          )
-                                        ],
-                                      ),
-                                      ProfileHeading.web("About"),
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                          bottom: 20,
-                                        ),
-                                        child: Text(
-                                          profileController.about,
-                                          style: WebStyles.h7(),
-                                        ),
-                                      ),
-                                      requestABooking(
-                                          profileController
-                                              .photographerProfile.value,
-                                          context),
-                                      ProfileHeading.web("Packages"),
-                                      profileController.photographerProfile
-                                              .value.bookingItems!.isNotEmpty
-                                          ? PackagesSliderWeb(
-                                              isWeb: true,
-                                              width1: width1,
-                                              photographerFullProfile:
-                                                  profileController
-                                                      .photographerProfile
-                                                      .value,
-                                            )
-                                          : const Center(
-                                              child: Text(
-                                                'This photographer has no packages',
-                                                style: TextStyle(
-                                                  fontSize: 15,
-                                                  color: ColorConsts
-                                                      .kBodyTextColor,
-                                                  fontFamily: kFontFamily,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              ),
-                                            ),
-                                      Container(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.4,
-                                          child: ReviewSectionWeb(
-                                              photographerProfile:
-                                                  profileController
-                                                      .photographerProfile
-                                                      .value)),
-                                    ],
-                                  ),
-                                ),
-                                SizedBox(
-                                  width: AlignmentConstants
-                                      .getHorizontalPaddingWeb(context),
-                                ),
-                                Container(
-                                  width: width2,
-                                  child: Column(
-                                    children: [
-                                      Container(
-                                        width: width2,
-                                        height:
-                                            MediaQuery.of(context).size.height *
-                                                0.6,
-                                        child: ClipRRect(
-                                          child: CachedNetworkImage(
-                                            imageUrl:
-                                                profileController.coverPhoto,
-                                            fit: BoxFit.cover,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(height: 15),
-                                      itemGrid(width2),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
+              appBar: MyAppBar(),
+              body: Obx(() => profileController.loading.value == true
+                  ? Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal:
+                            AlignmentConstants.getHorizontalPaddingWeb(context),
+                      ),
+                      child: shimmerLoading(width1, width2, context),
+                    )
+                  : RawScrollbar(
+                      thumbColor: ColorConsts.kCardsColor,
+                      radius: Radius.circular(20),
+                      thumbVisibility: true,
+                      controller: yourScrollController,
+                      thickness: 10,
+                      trackVisibility: true,
+                      child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            top: 80,
+                            left: AlignmentConstants.getHorizontalPaddingWeb(
+                                context),
+                            right: AlignmentConstants.getHorizontalPaddingWeb(
+                                context),
                           ),
-                        )),
-                ));
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Container(
+                                width: width1,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Container(
+                                          margin: EdgeInsets.only(right: 25),
+                                          height: 150,
+                                          width: 150,
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                                AlignmentConstants
+                                                    .borderRadius),
+                                            child: CachedNetworkImage(
+                                              imageUrl: profileController
+                                                  .profilePhoto,
+                                              fit: BoxFit.cover,
+                                              height: 150,
+                                              width: 150,
+                                            ),
+                                          ),
+                                        ),
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          children: [
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                  top: 10),
+                                              child: Text(
+                                                  profileController.fullName,
+                                                  style: WebStyles.h3Bold()),
+                                            ),
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                  top: 10, bottom: 10),
+                                              child: Text(
+                                                  profileController
+                                                      .homeLocation,
+                                                  style: WebStyles.h4()),
+                                            ),
+                                            RatingWidgets.web(
+                                                rating:
+                                                    profileController.getRating)
+                                          ],
+                                        )
+                                      ],
+                                    ),
+                                    ProfileHeading.web("About"),
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                        bottom: 20,
+                                      ),
+                                      child: Text(
+                                        profileController.about,
+                                        style: WebStyles.h7(),
+                                      ),
+                                    ),
+                                    requestABooking(
+                                        profileController
+                                            .photographerProfile.value,
+                                        context),
+                                    ProfileHeading.web("Packages"),
+                                    profileController.photographerProfile.value
+                                            .bookingItems!.isNotEmpty
+                                        ? PackagesSliderWeb(
+                                            isWeb: true,
+                                            width1: width1,
+                                            photographerFullProfile:
+                                                profileController
+                                                    .photographerProfile.value,
+                                          )
+                                        : const Center(
+                                            child: Text(
+                                              'This photographer has no packages',
+                                              style: TextStyle(
+                                                fontSize: 15,
+                                                color:
+                                                    ColorConsts.kBodyTextColor,
+                                                fontFamily: kFontFamily,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ),
+                                    Container(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.4,
+                                        child: ReviewSectionWeb(
+                                            photographerProfile:
+                                                profileController
+                                                    .photographerProfile
+                                                    .value)),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(
+                                width:
+                                    AlignmentConstants.getHorizontalPaddingWeb(
+                                        context),
+                              ),
+                              Container(
+                                width: width2,
+                                child: Column(
+                                  children: [
+                                    Container(
+                                      width: width2,
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.6,
+                                      child: ClipRRect(
+                                        child: CachedNetworkImage(
+                                          imageUrl:
+                                              profileController.coverPhoto,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 15),
+                                    itemGrid(width2),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    )),
+            );
           } else {
             // Use a narrower layout for smaller screens
             return BottomBarNew();
@@ -328,6 +341,7 @@ class PhotographerProfileWeb extends StatelessWidget {
       height: calcHeight,
       child: GridView.builder(
         itemCount: count,
+        controller: yourScrollController,
         physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(

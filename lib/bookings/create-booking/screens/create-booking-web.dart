@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io' show Platform;
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
@@ -8,7 +7,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/widgets/header.dart';
+import 'package:nyoko/bookings/create-booking/widgets/CreateReusedWidget.dart';
 import 'package:nyoko/bookings/create-booking/widgets/search_location_filed.dart';
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
@@ -122,32 +121,45 @@ class CreateBookingWidgets {
   }
 
   alertBox1(Widget widget, context) {
+    final yourScrollController = ScrollController();
+
     return showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
+              contentPadding: EdgeInsets.all(0),
               backgroundColor: ColorConsts.kBackgroundColor,
               content: StatefulBuilder(builder: (context, setState) {
-                return SingleChildScrollView(
-                  child: SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.4,
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: <Widget>[
-                        Positioned(
-                          right: 10,
-                          top: 10,
-                          child: InkResponse(
-                            onTap: () {
-                              Navigator.of(context).pop();
-                            },
-                            child: const Icon(
-                              Icons.close,
-                              color: ColorConsts.kBodyTextColor,
+                return RawScrollbar(
+                  thumbColor: ColorConsts.kCardsColor,
+                  radius: const Radius.circular(20),
+                  thumbVisibility: true,
+                  controller: yourScrollController,
+                  thickness: 10,
+                  trackVisibility: true,
+                  child: SingleChildScrollView(
+                    controller: yourScrollController,
+                    child: Container(
+                      width: MediaQuery.of(context).size.width * 0.4,
+                      padding: EdgeInsets.all(20),
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: <Widget>[
+                          Positioned(
+                            right: 10,
+                            top: 10,
+                            child: InkResponse(
+                              onTap: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: const Icon(
+                                Icons.close,
+                                color: ColorConsts.kBodyTextColor,
+                              ),
                             ),
                           ),
-                        ),
-                        widget
-                      ],
+                          widget
+                        ],
+                      ),
                     ),
                   ),
                 );
@@ -164,263 +176,469 @@ class CreateBookingWidgets {
     CreateBookingController createBookingController = Get.find();
     Completer<GoogleMapController> _controller =
         Completer<GoogleMapController>();
-    return showDialog<void>(
+
+    showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-              backgroundColor: ColorConsts.popupColor,
-              content: StatefulBuilder(builder: (context, setState) {
-                return SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.4,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            WebReusedWidgets().backButton(context),
-                          ],
+            backgroundColor: ColorConsts.popupColor,
+            content: StatefulBuilder(builder: (context, setState) {
+              return SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.4,
+                  child: Column(children: <Widget>[
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        InkResponse(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: const Icon(
+                            Icons.close,
+                            color: ColorConsts.kBodyTextColor,
+                          ),
+                        )
+                      ],
+                    ),
+                    Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 0,
+                          horizontal: 15,
                         ),
-                        const SizedBox(height: 10),
-                        Flexible(
-                            child: ScrollbarTheme(
-                                data: ScrollbarThemeData(
-                                  thumbColor: WidgetStateProperty.all(
-                                      ColorConsts.kBackgroundColor),
-                                  radius: const Radius.circular(20),
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: 1,
+                          itemBuilder: (context, snapshot) {
+                            return Column(
+                              children: [
+                                SizedBox(
+                                  height: 70,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.4,
+                                  child:
+                                      autoCompleteTextField(false, isWeb: true),
                                 ),
-                                child: Scrollbar(
-                                    child: ListView.builder(
-                                  shrinkWrap: true,
-                                  itemCount: 1,
-                                  itemBuilder: (context, snapshot) {
-                                    return Column(
-                                      children: [
-                                        SizedBox(
-                                          height: 70,
-                                          width:
-                                              MediaQuery.of(context).size.width,
-                                          child: autoCompleteTextField(false),
-                                        ),
 
-                                        Stack(children: [
-                                          Container(
-                                            height: MediaQuery.of(context)
-                                                    .size
-                                                    .height *
-                                                0.53,
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
-                                                0.4,
-                                            color: ColorConsts.kCardsColor,
-                                            child: Stack(
-                                              children: <Widget>[
-                                                GoogleMap(
-                                                  mapType: MapType.normal,
-                                                  liteModeEnabled: false,
-                                                  initialCameraPosition:
-                                                      CameraPosition(
+                                Stack(children: [
+                                  Container(
+                                    height: MediaQuery.of(context).size.height *
+                                        0.53,
+                                    width:
+                                        MediaQuery.of(context).size.width * 0.4,
+                                    color: ColorConsts.kCardsColor,
+                                    child: Stack(
+                                      children: <Widget>[
+                                        GoogleMap(
+                                          mapType: MapType.normal,
+                                          liteModeEnabled: false,
+                                          initialCameraPosition: CameraPosition(
+                                            target: myLocation!,
+                                            zoom: 15,
+                                          ),
+                                          mapToolbarEnabled: false,
+                                          myLocationEnabled: false,
+                                          myLocationButtonEnabled: false,
+                                          buildingsEnabled: false,
+                                          scrollGesturesEnabled: true,
+                                          zoomControlsEnabled: false,
+                                          zoomGesturesEnabled: true,
+                                          cameraTargetBounds:
+                                              CameraTargetBounds.unbounded,
+                                          onCameraMove: (position) async {
+                                            FocusManager.instance.primaryFocus
+                                                ?.unfocus();
+                                            // Make center of the map as the picked location
+                                            setState(() {
+                                              myLocation =
+                                                  createBookingController
+                                                          .searchController
+                                                          .text
+                                                          .isNotEmpty
+                                                      ? LatLng(
+                                                          position
+                                                              .target.latitude,
+                                                          position
+                                                              .target.longitude,
+                                                        )
+                                                      : myLocation;
+                                            });
+                                          },
+                                          onCameraIdle: () async {
+                                            FocusManager.instance.primaryFocus
+                                                ?.unfocus();
+                                            //user dragged map
+                                            if (isMapDragged!) {
+                                              final GoogleMapController
+                                                  controller =
+                                                  await _controller.future;
+
+                                              final LatLng latLng =
+                                                  await controller.getLatLng(
+                                                ScreenCoordinate(
+                                                  x: (MediaQuery.of(context)
+                                                              .size
+                                                              .width *
+                                                          0.5)
+                                                      .floor(),
+                                                  y: ((MediaQuery.of(context)
+                                                              .size
+                                                              .height) *
+                                                          0.70 /
+                                                          2)
+                                                      .floor(),
+                                                ),
+                                              );
+                                              print('placemark1212s');
+
+                                              final List<Placemark> placemarks =
+                                                  await placemarkFromCoordinates(
+                                                      latLng.latitude,
+                                                      latLng.longitude);
+                                              print('placemarks');
+                                              setState(() {
+                                                // ignore: unnecessary_null_comparison
+                                                createBookingController
+                                                    .searchController
+                                                    .text = placemarks.first !=
+                                                        ""
+                                                    ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
+                                                    : '';
+                                              });
+                                            }
+                                            //location changed programatically
+                                            else {
+                                              isMapDragged = true;
+                                            }
+                                          },
+                                          onMapCreated:
+                                              (GoogleMapController controller) {
+                                            setState(() {
+                                              createBookingController
+                                                  .mapController = controller;
+                                              controller.moveCamera(
+                                                CameraUpdate.newCameraPosition(
+                                                  CameraPosition(
                                                     target: myLocation!,
                                                     zoom: 15,
                                                   ),
-                                                  mapToolbarEnabled: false,
-                                                  myLocationEnabled: false,
-                                                  myLocationButtonEnabled:
-                                                      false,
-                                                  buildingsEnabled: false,
-                                                  scrollGesturesEnabled: true,
-                                                  zoomControlsEnabled: false,
-                                                  zoomGesturesEnabled: true,
-                                                  cameraTargetBounds:
-                                                      CameraTargetBounds
-                                                          .unbounded,
-                                                  onCameraMove:
-                                                      (position) async {
-                                                    FocusManager
-                                                        .instance.primaryFocus
-                                                        ?.unfocus();
-                                                    // Make center of the map as the picked location
-                                                    setState(() {
-                                                      myLocation =
-                                                          createBookingController
-                                                                  .searchController
-                                                                  .text
-                                                                  .isNotEmpty
-                                                              ? LatLng(
-                                                                  position
-                                                                      .target
-                                                                      .latitude,
-                                                                  position
-                                                                      .target
-                                                                      .longitude,
-                                                                )
-                                                              : myLocation;
-                                                    });
-                                                  },
-                                                  onCameraIdle: () async {
-                                                    FocusManager
-                                                        .instance.primaryFocus
-                                                        ?.unfocus();
-                                                    //user dragged map
-                                                    if (isMapDragged!) {
-                                                      final GoogleMapController
-                                                          controller =
-                                                          await _controller
-                                                              .future;
-
-                                                      final LatLng latLng =
-                                                          await controller
-                                                              .getLatLng(
-                                                        ScreenCoordinate(
-                                                          x: (MediaQuery.of(
-                                                                          context)
-                                                                      .size
-                                                                      .width *
-                                                                  0.5)
-                                                              .floor(),
-                                                          y: ((MediaQuery.of(
-                                                                          context)
-                                                                      .size
-                                                                      .height) *
-                                                                  0.70 /
-                                                                  2)
-                                                              .floor(),
-                                                        ),
-                                                      );
-
-                                                      final List<Placemark>
-                                                          placemarks =
-                                                          await placemarkFromCoordinates(
-                                                              latLng.latitude,
-                                                              latLng.longitude);
-                                                      setState(() {
-                                                        // ignore: unnecessary_null_comparison
-                                                        createBookingController
-                                                            .searchController
-                                                            .text = placemarks
-                                                                    .first !=
-                                                                ""
-                                                            ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
-                                                            : '';
-                                                      });
-                                                    }
-                                                    //location changed programatically
-                                                    else {
-                                                      isMapDragged = true;
-                                                    }
-                                                  },
-                                                  onMapCreated:
-                                                      (GoogleMapController
-                                                          controller) {
-                                                    setState(() {
-                                                      createBookingController
-                                                              .mapController =
-                                                          controller;
-                                                      controller.moveCamera(
-                                                        CameraUpdate
-                                                            .newCameraPosition(
-                                                          CameraPosition(
-                                                            target: myLocation!,
-                                                            zoom: 15,
-                                                          ),
-                                                        ),
-                                                      );
-                                                    });
-                                                    _controller
-                                                        .complete(controller);
-                                                  },
                                                 ),
+                                              );
+                                            });
+                                            _controller.complete(controller);
+                                          },
+                                        ),
 
-                                                //pick icon in center
-                                                Positioned(
-                                                  top: MediaQuery.of(context)
-                                                              .size
-                                                              .width *
-                                                          0.2 -
-                                                      25,
-                                                  left: MediaQuery.of(context)
-                                                              .size
-                                                              .width *
-                                                          0.2 -
-                                                      25,
-                                                  child: Container(
-                                                    height: 50,
-                                                    width: 50,
-                                                    decoration: BoxDecoration(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              50),
-                                                      //little shadow
-                                                      boxShadow: [
-                                                        BoxShadow(
-                                                          color: Colors.black
-                                                              .withOpacity(0.3),
-                                                          spreadRadius: 0.5,
-                                                          blurRadius: 10,
-                                                          offset: const Offset(
-                                                              0,
-                                                              25), // changes position of shadow
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    child: const Icon(
-                                                      Icons.location_on,
-                                                      size: 50,
-                                                      color: ColorConsts
-                                                          .kCancelButtonColor,
-                                                    ),
-                                                  ),
+                                        //pick icon in center
+                                        Positioned(
+                                          top: MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.2 -
+                                              25,
+                                          left: MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.2 -
+                                              25,
+                                          child: Container(
+                                            height: 50,
+                                            width: 50,
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(50),
+                                              //little shadow
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: Colors.black
+                                                      .withOpacity(0.3),
+                                                  spreadRadius: 0.5,
+                                                  blurRadius: 10,
+                                                  offset: const Offset(0,
+                                                      25), // changes position of shadow
                                                 ),
                                               ],
                                             ),
-                                          ),
-                                        ]),
-                                        const SizedBox(
-                                          height: 20,
-                                        ),
-                                        //Confirm button
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 10),
-                                          child: SizedBox(
-                                            height: 50,
-                                            width: double.infinity,
-                                            child: ElevatedButton(
-                                              onPressed: () {
-                                                onLocationSelected!(
-                                                  createBookingController
-                                                      .searchController.text,
-                                                  myLocation!,
-                                                );
-                                                Navigator.of(context).pop();
-                                              },
-                                              style: ElevatedButton.styleFrom(
-                                                backgroundColor: ColorConsts
-                                                    .kHeadingsAndLogosColor,
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
-                                                ),
-                                              ),
-                                              child: const Text(
-                                                'Select Location',
-                                                style: TextStyle(
-                                                  color: ColorConsts
-                                                      .kBackgroundColor,
-                                                  fontSize: 18,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              ),
+                                            child: const Icon(
+                                              Icons.location_on,
+                                              size: 50,
+                                              color: ColorConsts
+                                                  .kCancelButtonColor,
                                             ),
                                           ),
                                         ),
                                       ],
-                                    );
-                                  },
-                                ))))
-                      ],
-                    ));
-              }),
-            ));
+                                    ),
+                                  ),
+                                ]),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                //Confirm button
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10),
+                                  child: SizedBox(
+                                    height: 50,
+                                    width: double.infinity,
+                                    child: ElevatedButton(
+                                      onPressed: () {
+                                        onLocationSelected!(
+                                          createBookingController
+                                              .searchController.text,
+                                          myLocation!,
+                                        );
+                                        Navigator.of(context).pop();
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor:
+                                            ColorConsts.kHeadingsAndLogosColor,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                        ),
+                                      ),
+                                      child: const Text(
+                                        'Select Location',
+                                        style: TextStyle(
+                                          color: ColorConsts.kBackgroundColor,
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ))
+                  ]));
+            })));
+
+    // showDialog<void>(
+    //     context: context,
+    //     builder: (context) => AlertDialog(
+    //           backgroundColor: ColorConsts.popupColor,
+    //           content: StatefulBuilder(builder: (context, setState) {
+    //             return SizedBox(
+    //                 width: MediaQuery.of(context).size.width * 0.4,
+    //                 child: Column(
+    //                   mainAxisSize: MainAxisSize.min,
+    //                   children: <Widget>[
+    //                     Row(
+    //                       mainAxisAlignment: MainAxisAlignment.end,
+    //                       children: [
+    //                         WebReusedWidgets().backButton(context),
+    //                       ],
+    //                     ),
+    //                     const SizedBox(height: 10),
+    //                     //     ListView.builder(
+    //                     //       shrinkWrap: true,
+    //                     //       itemCount: 1,
+    //                     //       itemBuilder: (context, snapshot) {
+    //                     //         return Column(
+    //                     //           children: [
+    //                     //             SizedBox(
+    //                     //               height: 70,
+    //                     //               width: MediaQuery.of(context).size.width,
+    //                     //               child: autoCompleteTextField(false),
+    //                     //             ),
+
+    //                     //     //         Stack(children: [
+    //                     //     //           Container(
+    //                     //     //             height: MediaQuery.of(context).size.height *
+    //                     //     //                 0.53,
+    //                     //     //             width:
+    //                     //     //                 MediaQuery.of(context).size.width * 0.4,
+    //                     //     //             color: ColorConsts.kCardsColor,
+    //                     //     //             child: Stack(
+    //                     //     //               children: <Widget>[
+    //                     //     //                 GoogleMap(
+    //                     //     //                   mapType: MapType.normal,
+    //                     //     //                   liteModeEnabled: false,
+    //                     //     //                   initialCameraPosition: CameraPosition(
+    //                     //     //                     target: myLocation!,
+    //                     //     //                     zoom: 15,
+    //                     //     //                   ),
+    //                     //     //                   mapToolbarEnabled: false,
+    //                     //     //                   myLocationEnabled: false,
+    //                     //     //                   myLocationButtonEnabled: false,
+    //                     //     //                   buildingsEnabled: false,
+    //                     //     //                   scrollGesturesEnabled: true,
+    //                     //     //                   zoomControlsEnabled: false,
+    //                     //     //                   zoomGesturesEnabled: true,
+    //                     //     //                   cameraTargetBounds:
+    //                     //     //                       CameraTargetBounds.unbounded,
+    //                     //     //                   onCameraMove: (position) async {
+    //                     //     //                     FocusManager.instance.primaryFocus
+    //                     //     //                         ?.unfocus();
+    //                     //     //                     // Make center of the map as the picked location
+    //                     //     //                     setState(() {
+    //                     //     //                       myLocation =
+    //                     //     //                           createBookingController
+    //                     //     //                                   .searchController
+    //                     //     //                                   .text
+    //                     //     //                                   .isNotEmpty
+    //                     //     //                               ? LatLng(
+    //                     //     //                                   position
+    //                     //     //                                       .target.latitude,
+    //                     //     //                                   position
+    //                     //     //                                       .target.longitude,
+    //                     //     //                                 )
+    //                     //     //                               : myLocation;
+    //                     //     //                     });
+    //                     //     //                   },
+    //                     //     //                   onCameraIdle: () async {
+    //                     //     //                     FocusManager.instance.primaryFocus
+    //                     //     //                         ?.unfocus();
+    //                     //     //                     //user dragged map
+    //                     //     //                     if (isMapDragged!) {
+    //                     //     //                       final GoogleMapController
+    //                     //     //                           controller =
+    //                     //     //                           await _controller.future;
+
+    //                     //     //                       final LatLng latLng =
+    //                     //     //                           await controller.getLatLng(
+    //                     //     //                         ScreenCoordinate(
+    //                     //     //                           x: (MediaQuery.of(context)
+    //                     //     //                                       .size
+    //                     //     //                                       .width *
+    //                     //     //                                   0.5)
+    //                     //     //                               .floor(),
+    //                     //     //                           y: ((MediaQuery.of(context)
+    //                     //     //                                       .size
+    //                     //     //                                       .height) *
+    //                     //     //                                   0.70 /
+    //                     //     //                                   2)
+    //                     //     //                               .floor(),
+    //                     //     //                         ),
+    //                     //     //                       );
+    //                     //     //                       print('placemark1212s');
+
+    //                     //     //                       final List<Placemark> placemarks =
+    //                     //     //                           await placemarkFromCoordinates(
+    //                     //     //                               latLng.latitude,
+    //                     //     //                               latLng.longitude);
+    //                     //     //                       print('placemarks');
+    //                     //     //                       setState(() {
+    //                     //     //                         // ignore: unnecessary_null_comparison
+    //                     //     //                         createBookingController
+    //                     //     //                             .searchController
+    //                     //     //                             .text = placemarks.first !=
+    //                     //     //                                 ""
+    //                     //     //                             ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
+    //                     //     //                             : '';
+    //                     //     //                       });
+    //                     //     //                     }
+    //                     //     //                     //location changed programatically
+    //                     //     //                     else {
+    //                     //     //                       isMapDragged = true;
+    //                     //     //                     }
+    //                     //     //                   },
+    //                     //     //                   onMapCreated:
+    //                     //     //                       (GoogleMapController controller) {
+    //                     //     //                     setState(() {
+    //                     //     //                       createBookingController
+    //                     //     //                           .mapController = controller;
+    //                     //     //                       controller.moveCamera(
+    //                     //     //                         CameraUpdate.newCameraPosition(
+    //                     //     //                           CameraPosition(
+    //                     //     //                             target: myLocation!,
+    //                     //     //                             zoom: 15,
+    //                     //     //                           ),
+    //                     //     //                         ),
+    //                     //     //                       );
+    //                     //     //                     });
+    //                     //     //                     _controller.complete(controller);
+    //                     //     //                   },
+    //                     //     //                 ),
+
+    //                     //     //                 //pick icon in center
+    //                     //     //                 Positioned(
+    //                     //     //                   top: MediaQuery.of(context)
+    //                     //     //                               .size
+    //                     //     //                               .width *
+    //                     //     //                           0.2 -
+    //                     //     //                       25,
+    //                     //     //                   left: MediaQuery.of(context)
+    //                     //     //                               .size
+    //                     //     //                               .width *
+    //                     //     //                           0.2 -
+    //                     //     //                       25,
+    //                     //     //                   child: Container(
+    //                     //     //                     height: 50,
+    //                     //     //                     width: 50,
+    //                     //     //                     decoration: BoxDecoration(
+    //                     //     //                       borderRadius:
+    //                     //     //                           BorderRadius.circular(50),
+    //                     //     //                       //little shadow
+    //                     //     //                       boxShadow: [
+    //                     //     //                         BoxShadow(
+    //                     //     //                           color: Colors.black
+    //                     //     //                               .withOpacity(0.3),
+    //                     //     //                           spreadRadius: 0.5,
+    //                     //     //                           blurRadius: 10,
+    //                     //     //                           offset: const Offset(0,
+    //                     //     //                               25), // changes position of shadow
+    //                     //     //                         ),
+    //                     //     //                       ],
+    //                     //     //                     ),
+    //                     //     //                     child: const Icon(
+    //                     //     //                       Icons.location_on,
+    //                     //     //                       size: 50,
+    //                     //     //                       color: ColorConsts
+    //                     //     //                           .kCancelButtonColor,
+    //                     //     //                     ),
+    //                     //     //                   ),
+    //                     //     //                 ),
+    //                     //     //               ],
+    //                     //     //             ),
+    //                     //     //           ),
+    //                     //     //         ]),
+    //                     //     //         const SizedBox(
+    //                     //     //           height: 20,
+    //                     //     //         ),
+    //                     //     //         //Confirm button
+    //                     //     //         Padding(
+    //                     //     //           padding: const EdgeInsets.symmetric(
+    //                     //     //               horizontal: 10),
+    //                     //     //           child: SizedBox(
+    //                     //     //             height: 50,
+    //                     //     //             width: double.infinity,
+    //                     //     //             child: ElevatedButton(
+    //                     //     //               onPressed: () {
+    //                     //     //                 onLocationSelected!(
+    //                     //     //                   createBookingController
+    //                     //     //                       .searchController.text,
+    //                     //     //                   myLocation!,
+    //                     //     //                 );
+    //                     //     //                 Navigator.of(context).pop();
+    //                     //     //               },
+    //                     //     //               style: ElevatedButton.styleFrom(
+    //                     //     //                 backgroundColor:
+    //                     //     //                     ColorConsts.kHeadingsAndLogosColor,
+    //                     //     //                 shape: RoundedRectangleBorder(
+    //                     //     //                   borderRadius:
+    //                     //     //                       BorderRadius.circular(10),
+    //                     //     //                 ),
+    //                     //     //               ),
+    //                     //     //               child: const Text(
+    //                     //     //                 'Select Location',
+    //                     //     //                 style: TextStyle(
+    //                     //     //                   color: ColorConsts.kBackgroundColor,
+    //                     //     //                   fontSize: 18,
+    //                     //     //                   fontWeight: FontWeight.w600,
+    //                     //     //                 ),
+    //                     //     //               ),
+    //                     //     //             ),
+    //                     //     //           ),
+    //                     //     //         ),
+    //                     //     //       ],
+    //                     //     //     );
+    //                     //     //   },
+    //                     //     // )
+    //                   ],
+    //                 ));
+    //           }),
+    //         ));
   }
 }

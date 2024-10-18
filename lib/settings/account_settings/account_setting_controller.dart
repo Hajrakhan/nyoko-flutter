@@ -211,6 +211,7 @@ class AccountController extends GetxController {
 
   restartController() {
     emptyAllFields();
+    usernameController.text = "";
     error.value = "";
     isError.value = false;
     showPassword = false.obs;

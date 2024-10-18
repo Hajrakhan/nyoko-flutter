@@ -121,6 +121,8 @@ class _MapScreenState extends State<MapScreen> {
                                   y: ((Get.size.height) * 0.70 / 2).floor(),
                                 ),
                               );
+                              print(latLng.latitude.toString());
+                              print(latLng.longitude.toString());
 
                               final List<Placemark> placemarks =
                                   await placemarkFromCoordinates(

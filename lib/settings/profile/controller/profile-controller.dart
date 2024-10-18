@@ -225,6 +225,11 @@ class ProfileController extends GetxController {
           storage.setItem('currency', currency.value);
           isError.value = false;
           error.value = 'Currency updated successfully';
+
+          Future.delayed(const Duration(seconds: 3), () {
+            error.value = "";
+            isError.value = false;
+          });
           EasyLoading.dismiss();
         } else {
           isError.value = false;
