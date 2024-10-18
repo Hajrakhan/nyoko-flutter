@@ -70,7 +70,7 @@ class _BecomePhotographerScreenState
                     const SizedBox(
                       height: 25,
                     ),
-                    BecomePhotographerReusedWidgets().getError(),
+                    BecomePhotographerReusedWidgets().getError(context),
                     SizedBox(
                       width: MediaQuery.of(context).size.width * 0.3,
                       child: becomePhotographerController

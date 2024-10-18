@@ -91,10 +91,11 @@ class BecomePhotographerReusedWidgets {
     });
   }
 
-  getError() {
+  getError(context) {
     BecomePhotographerController becomePhotographerController = Get.find();
     return becomePhotographerController.error.value != ""
         ? Container(
+            width: MediaQuery.of(context).size.width * 0.3,
             padding: const EdgeInsets.only(bottom: 10),
             child: InfoWidget(
               content: becomePhotographerController.error.value,
