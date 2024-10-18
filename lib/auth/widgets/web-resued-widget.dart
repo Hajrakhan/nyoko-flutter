@@ -5,6 +5,7 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/becomeaph/become-photographer-web.dart';
 
 class WebReusedWidgets {
   static Widget headingWidget(String title) =>
@@ -53,9 +54,10 @@ class WebReusedWidgets {
                           //background image
 
                           padding: const EdgeInsets.only(
-                              left: 20,
-                              right: 20,
-                              top: AlignmentConstants.topPadding - 50),
+                            left: 20,
+                            right: 20,
+                          ),
+
                           child: SingleChildScrollView(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,

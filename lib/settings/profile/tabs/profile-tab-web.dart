@@ -29,6 +29,7 @@ class ProfileShowWeb extends StatelessWidget {
         thickness: 10,
         trackVisibility: true,
         child: SingleChildScrollView(
+            controller: yourScrollController,
             child: ProfileController().isVerifiedPhotographer == true
                 ? photographerProfile(context)
                 : userProfile(context)));

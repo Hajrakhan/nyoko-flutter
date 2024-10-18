@@ -69,6 +69,7 @@ class NotificationTab extends StatelessWidget {
                   thickness: 10,
                   trackVisibility: true,
                   child: ListView(
+                    controller: yourScrollController,
                     padding: EdgeInsets.zero,
                     children: [
                       if (notificationController.todayNotifications.isNotEmpty)

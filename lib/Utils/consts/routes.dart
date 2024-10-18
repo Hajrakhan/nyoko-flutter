@@ -4,6 +4,7 @@ class AppRoutes {
   static String loginScreen = 'login';
   static String signupinviteScreen = 'sign-up-invitation';
   static String inviteScreen = 'invitation';
+  static String sendinviteScreen = 'invitationsend';
 
   static String forgotPassword = 'forgotpass';
   static String signupScreen = 'signup';

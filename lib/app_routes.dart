@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app.dart';
+import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/photovault/screens/upload.dart';
@@ -23,6 +24,7 @@ import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/packages/screens/view-package.dart';
+import 'package:nyoko/settings/account_settings/account-web.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
@@ -253,6 +255,9 @@ GoRouter routes = GoRouter(
           GoRoute(
               path: AppRoutes.accountScreen,
               builder: (_, __) => const AccountScreen()),
+          GoRoute(
+              path: AppRoutes.accountScreenWeb,
+              builder: (_, __) => AccountScreenWeb()),
 
           GoRoute(
               path: AppRoutes.feedbackScreen,
@@ -261,7 +266,8 @@ GoRouter routes = GoRouter(
                 return FeedBackScreen();
               }),
           GoRoute(
-              path: AppRoutes.inviteScreen, builder: (_, __) => InviteScreen()),
+              path: AppRoutes.sendinviteScreen,
+              builder: (_, __) => InviteScreen()),
 
           //selectedIndex for dashboard is 0
           GoRoute(
@@ -402,6 +408,9 @@ GoRouter routes = GoRouter(
               path: AppRoutes.becomePhotographerScreen,
               builder: (_, __) => BecomePhotographerScreen(
                   onPressed: () => GoRouter.of(_).push('/bottombarnew/${0}'))),
+          GoRoute(
+              path: AppRoutes.becomePhotographerScreenWeb,
+              builder: (_, __) => BecomePhotographerScreenWeb()),
 
           GoRoute(
               path: AppRoutes.leaderBoardScreen,

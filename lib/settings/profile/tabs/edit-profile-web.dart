@@ -18,7 +18,6 @@ import 'package:permission_handler/permission_handler.dart';
 class EditProfileWeb extends StatelessWidget {
   final ScrollController _scrollController = ScrollController();
   ProfileController profileController = Get.find();
-  final yourScrollController = ScrollController();
 
   EditProfileWeb({
     super.key,
@@ -35,14 +34,14 @@ class EditProfileWeb extends StatelessWidget {
           thumbColor: ColorConsts.kCardsColor,
           radius: Radius.circular(20),
           thumbVisibility: true,
-          controller: yourScrollController,
+          controller: _scrollController,
           thickness: 10,
           trackVisibility: true,
           child: SingleChildScrollView(
             controller: _scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
             child: Obx(() => Container(
-                  padding: EdgeInsets.only(top: 10, right: 20),
+                  padding: const EdgeInsets.only(top: 10, right: 20),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,

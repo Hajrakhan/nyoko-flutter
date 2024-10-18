@@ -18,8 +18,9 @@ import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/becomeaph/widgets/portfolio-uplaod.dart';
 
 class BecomePhotographerScreenWeb extends StatefulWidget {
-  final Function()? onPressed;
-  const BecomePhotographerScreenWeb({super.key, this.onPressed});
+  const BecomePhotographerScreenWeb({
+    super.key,
+  });
 
   @override
   State<BecomePhotographerScreenWeb> createState() =>

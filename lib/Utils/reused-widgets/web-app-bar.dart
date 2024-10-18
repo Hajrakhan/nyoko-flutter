@@ -169,7 +169,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                             onPressed: () {
                               settingController.clearFeilds();
                               GoRouter.of(context)
-                                  .replace('/${AppRoutes.inviteScreen}');
+                                  .replace('/${AppRoutes.sendinviteScreen}');
                             }),
                         const PopupMenuDivider(),
                         popupMenuItem(
