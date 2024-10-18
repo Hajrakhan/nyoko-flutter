@@ -37,7 +37,7 @@ class UploadManagerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     filerManagerController.reset();
-    photovaultController.setVariables(bookingDetailController.id);
+    photovaultController.setVariables(bookingDetailController.bookingId);
 
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {

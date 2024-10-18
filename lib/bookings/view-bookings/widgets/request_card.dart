@@ -97,6 +97,7 @@ class RequestCard {
                             AlignmentConstants.borderRadius)),
                   ),
                   onPressed: () {
+                    print('idjsndjsjda');
                     Get.delete<BookingDetailController>();
                     Get.delete<PhotovaultController>();
                     BookingDetailController bookingDetailController =
@@ -104,7 +105,7 @@ class RequestCard {
                     bookingDetailController.setSelectedBooking(booking!);
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: ViewBookingDetailScreen(
-                            bookingId: booking.booking_id!, onPressed: null));
+                            bookingId: booking.id!, onPressed: null));
                     // await GoRouter.of(context).push(
                     //     '/photoshoot-details/${(key as ValueKey).value}',
                     //     extra: {"app": true});

@@ -157,11 +157,13 @@ class BookingDetailController extends GetxController {
           ? selectedBooking!.value.photographer?.profilePhoto!
           : selectedBooking!.value.user!.profilePhoto!;
 
-  int? get id => ProfileController().isVerifiedPhotographer
+  int? get userId => ProfileController().isVerifiedPhotographer
       ? selectedBooking!.value.user?.id!
       : selectedBooking!.value.photographer?.id;
 
   String? get pacakgeName => selectedBooking!.value.bookingItemId?.name;
+  int? get bookingId => selectedBooking!.value.id!;
+
 
   String? get name => ProfileController().isVerifiedPhotographer
       ? "${selectedBooking!.value.user!.firstName!} ${selectedBooking!.value.user!.lastName!}"

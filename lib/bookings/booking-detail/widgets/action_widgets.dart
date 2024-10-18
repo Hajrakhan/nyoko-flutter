@@ -27,7 +27,8 @@ class UserActionButtons {
             if (bookingDetailController.bookingStatus == 'Delivered')
               UserActionButtons().delivered(context, isWeb),
             if (bookingDetailController.bookingStatus == 'Completed')
-              viewPhotosandDownload(bookingDetailController.id, context, isWeb),
+              viewPhotosandDownload(
+                  bookingDetailController.bookingId, context, isWeb),
           ],
         );
       } else {
@@ -47,7 +48,7 @@ class UserActionButtons {
               UserActionButtons().pendingPhotographer(
                   context: context,
                   isWeb: isWeb,
-                  bookingid: bookingDetailController.id),
+                  bookingid: bookingDetailController.bookingId),
             if (bookingDetailController.bookingStatus == 'Confirmed')
               UserActionButtons()
                   .confirmedAndDelivered(context, isWeb, 'Confirmed'),
@@ -80,7 +81,7 @@ class UserActionButtons {
         Row(
           children: [
             ActionButtons().attachLink(bookingDetailController.bookingStatus,
-                bookingDetailController.id, context, isWeb),
+                bookingDetailController.bookingId, context, isWeb),
             SizedBox(
               width: isWeb ? 30 : 20,
             ),
@@ -92,7 +93,7 @@ class UserActionButtons {
         ),
         if (bookingStatus == 'Confirmed')
           ActionButtons()
-              .deliverPhotos(bookingDetailController.id, context, isWeb)
+              .deliverPhotos(bookingDetailController.bookingId, context, isWeb)
       ],
     );
   }
@@ -123,7 +124,8 @@ class UserActionButtons {
     BookingDetailController bookingDetailController = Get.find();
     return Column(
       children: [
-        viewPhotosandDownload(bookingDetailController.id, context, isWeb),
+        viewPhotosandDownload(
+            bookingDetailController.bookingId, context, isWeb),
         const SizedBox(
           height: 20,
         ),

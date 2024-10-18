@@ -73,7 +73,7 @@ class BookingDetailWidgets {
                     PersistentNavBarNavigator.pushNewScreen(context,
                         withNavBar: true,
                         screen: PhotographerProfile(
-                          id: bookingDetailController.id!,
+                          id: bookingDetailController.userId!,
                           fromChat: true,
                         ));
                   },
@@ -132,7 +132,7 @@ class BookingDetailWidgets {
                                 PersistentNavBarNavigator.pushNewScreen(context,
                                     withNavBar: true,
                                     screen: PhotographerProfile(
-                                      id: bookingDetailController.id!,
+                                      id: bookingDetailController.userId!,
                                       fromChat: true,
                                     ));
                               }),
