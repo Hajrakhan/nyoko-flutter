@@ -45,7 +45,7 @@ class ProfileWidgets {
     return url == ""
         ? defaultUserIcon(size: 45)
         : CachedNetworkImage(
-            imageUrl: url == '' ? 'https://via.placeholder.com/150' : url,
+            imageUrl: url,
             imageBuilder: (context, imageProvider) => Container(
               height: 100,
               width: 100,
