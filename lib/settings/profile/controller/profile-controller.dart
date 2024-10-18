@@ -259,7 +259,7 @@ class ProfileController extends GetxController {
   }
 
   uploadCoverPhoto(context) async {
-    bool? temp = await checkForPermissions(context);
+    bool? temp = kIsWeb ? true : await checkForPermissions(context);
     if (temp == true) {
       await pickImage().then((value) async {
         if (value != null) {

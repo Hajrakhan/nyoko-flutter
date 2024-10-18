@@ -428,7 +428,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                 title: 'Edit Profile',
                 context: context,
                 onPressed: () {
-                  SettingController().switchToEditProfile(context);
+                  SettingController().switchToEditProfile(context, true);
                 },
               ),
             );

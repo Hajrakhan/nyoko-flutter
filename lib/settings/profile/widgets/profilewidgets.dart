@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:shimmer/shimmer.dart';
@@ -81,15 +82,19 @@ class ProfileWidgets {
             height: 150,
             width: double.infinity,
             decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(
-                    'assets/icons/appicon.png'), // Replace with your asset path
-                fit: BoxFit.cover,
-                repeat: ImageRepeat.noRepeat,
-              ),
               // Rounded corners
               borderRadius: BorderRadius.all(
+                Radius.circular(AlignmentConstants
+                    .borderRadius), // Use your custom border radius
+              ),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.all(
                 Radius.circular(AlignmentConstants.borderRadius),
+              ),
+              child: SvgPicture.asset(
+                'assets/icons/appicon.svg', // Replace with your asset path
+                fit: BoxFit.cover,
               ),
             ),
           )

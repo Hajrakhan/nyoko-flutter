@@ -188,14 +188,13 @@ class SettingController extends GetxController {
     }
   }
 
-  Future<void> switchToEditProfile(context) async {
+  Future<void> switchToEditProfile(context, isWeb) async {
     BottombarController bottombarController = Get.find();
     EasyLoading.show(status: 'Switching');
 
     Profile.switchProfile().then((value) async {
       ProfileController profileController = Get.put(ProfileController());
       await profileController.getFullProfile();
-
       profileController.initializeController();
       Navigator.of(context).pop();
       EasyLoading.dismiss();
@@ -203,10 +202,12 @@ class SettingController extends GetxController {
       Timer(const Duration(milliseconds: 100), () {
         bottombarController.selectedIndex.refresh();
       });
-      PersistentNavBarNavigator.pushNewScreen(context,
-          screen: ProfileScreen(
-            currentIndex: 1,
-          ));
+
+      if (!isWeb) {
+        GoRouter.of(context).replace('/');
+      } else {
+        GoRouter.of(context).replace('/${AppRoutes.profileScreenWeb}');
+      }
     });
   }
 
