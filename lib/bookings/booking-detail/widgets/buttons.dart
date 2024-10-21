@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
@@ -21,6 +22,7 @@ import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:shimmer/shimmer.dart';
+import 'dart:js' as js;
 
 class ActionButtons {
   uploadPhotos(context, isWeb) {
@@ -142,9 +144,14 @@ class ActionButtons {
                   color: ColorConsts.kExtraColor, size: 15),
               color: ColorConsts.kExtraColor,
               onPressed: () {
-                PersistentNavBarNavigator.pushNewScreen(context,
-                    screen: ExternalLinkScreen(
-                        photovaultController.folderName!.externalLink!));
+                if (kIsWeb) {
+                  js.context.callMethod(
+                      'open', ['https://stackoverflow.com/questions/ask']);
+                } else {
+                  PersistentNavBarNavigator.pushNewScreen(context,
+                      screen: ExternalLinkScreen(
+                          photovaultController.folderName!.externalLink!));
+                }
               },
               icon2: InkWell(
                   child: const Icon(
@@ -350,7 +357,7 @@ class ActionButtons {
               createBookingController
                   .initialize(bookingDetailController.selectedBooking!.value);
               if (isWeb) {
-                CreateBookingWidgets().reviseBooking(
+                return CreateBookingWidgets().reviseBooking(
                     profile: bookingDetailController.selectedBooking!.value);
               } else {
                 PersistentNavBarNavigator.pushNewScreen(context,

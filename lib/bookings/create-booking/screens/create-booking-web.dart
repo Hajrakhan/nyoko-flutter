@@ -157,7 +157,7 @@ class CreateBookingWidgets {
                               ),
                             ),
                           ),
-                          widget
+                          // widget
                         ],
                       ),
                     ),

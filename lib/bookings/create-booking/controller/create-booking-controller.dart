@@ -135,8 +135,8 @@ class CreateBookingController extends GetxController {
           id: selectedPkg!.value.id,
         ),
         about: descriptionController.value.text,
-        lat: myLocation.value.latitude.toString(),
-        lng: myLocation.value.longitude.toString(),
+        lat: myLocation.value.latitude.toStringAsFixed(6),
+        lng: myLocation.value.longitude.toStringAsFixed(6),
       ));
       EasyLoading.dismiss();
 

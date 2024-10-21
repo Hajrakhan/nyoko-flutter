@@ -32,8 +32,6 @@ class _BecomePhotographerScreenState
   BecomePhotographerController becomePhotographerController =
       Get.put(BecomePhotographerController());
 
-  final ScrollController _scrollController = ScrollController();
-
   @override
   void initState() {
     super.initState();
@@ -212,7 +210,6 @@ class _BecomePhotographerScreenState
       width: MediaQuery.of(context).size.width * 0.4,
       widget: UpdateProfile().view(
           context: context,
-          scrollController: ScrollController(),
           onPressed: () async {
             bool status =
                 await becomePhotographerController.updateProfile(context);
@@ -253,7 +250,7 @@ class _BecomePhotographerScreenState
   addPackage() => alertBox(
       context: context,
       width: MediaQuery.of(context).size.width * 0.4,
-      widget: AddPackage().view(context, ScrollController(), () async {
+      widget: AddPackage().view(context, () async {
         bool status = await becomePhotographerController.updatePackage(context);
         if (status == true) {
           Navigator.of(context).pop();
@@ -281,6 +278,8 @@ class _BecomePhotographerScreenState
 
 alertBox(
     {double? width, Widget? widget, bool showCrossButton = true, context}) {
+  final yourScrollController = ScrollController();
+
   return showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -306,9 +305,16 @@ alertBox(
                             ColorConsts.kBackgroundColor),
                         radius: const Radius.circular(20),
                       ),
-                      child: Scrollbar(
+                      child: RawScrollbar(
+                        thumbColor: ColorConsts.kCardsColor,
+                        radius: const Radius.circular(20),
+                        thumbVisibility: true,
+                        controller: yourScrollController,
+                        thickness: 10,
+                        trackVisibility: true,
                         child: ListView.builder(
                           shrinkWrap: true,
+                          controller: yourScrollController,
                           itemCount: 1,
                           itemBuilder: (context, index) {
                             return Padding(
@@ -321,7 +327,7 @@ alertBox(
                         ),
                       ),
                     ),
-                  ),
+                  )
                 ],
               ),
             );
