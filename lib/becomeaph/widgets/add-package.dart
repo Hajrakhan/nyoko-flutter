@@ -3,10 +3,12 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
@@ -19,6 +21,7 @@ import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/widgets/attach-potfolio.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/settings/account_settings/account-web.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
@@ -417,9 +420,9 @@ class AddPackage {
                                   child: InkWell(
                                 onTap: () async {
                                   Get.delete<ProfileController>();
-                                  await PersistentNavBarNavigator.pushNewScreen(
-                                      context,
-                                      screen: ChangeCurrency());
+
+                                  GoRouter.of(context)
+                                      .push('/${AppRoutes.accountScreenWeb}');
                                   PackagesController packagesController =
                                       Get.find();
                                   packagesController.profileController

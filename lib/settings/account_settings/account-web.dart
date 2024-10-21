@@ -17,14 +17,21 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 
 class AccountScreenWeb extends StatelessWidget {
-  AccountScreenWeb({super.key});
+  AccountScreenWeb({super.key, index});
+  int? index;
   SettingController settingController = Get.find();
   AccountController accountController = Get.put(AccountController());
 
   @override
   Widget build(BuildContext context) {
     accountController.isSelected.value =
-        ProfileController().isVerifiedPhotographer ? 0 : 1;
+        ProfileController().isVerifiedPhotographer
+            ? index != null
+                ? index!
+                : 0
+            : index != null
+                ? index!
+                : 1;
     return Scaffold(
         appBar: MyAppBar(),
         body: SingleChildScrollView(

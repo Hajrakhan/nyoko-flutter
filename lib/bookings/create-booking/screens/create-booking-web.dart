@@ -4,15 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
-import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
 import 'package:nyoko/bookings/create-booking/widgets/CreateReusedWidget.dart';
+import 'package:nyoko/bookings/create-booking/widgets/revisebookingwidgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/search_location_filed.dart';
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class CreateBookingWidgets {
   CreateBooking({context, required PhotographerFullProfile profile}) {
@@ -65,60 +67,11 @@ class CreateBookingWidgets {
         context);
   }
 
-  reviseBooking({context, required BookingModel profile}) {
+  reviseBooking({context, required BookingModel bookingModel, int? chatId}) {
     CreateBookingController createBookingController = Get.find();
     createBookingController.getCurrency();
 
-    return alertBox1(
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            CreateReusedWidget.header(
-                profilePhoto: profile.photographer!.profilePhoto,
-                name:
-                    '${profile.photographer!.firstName ?? ''} ${profile.photographer!.lastName ?? ''}'),
-            CreateReusedWidget.divider(),
-            CreateReusedWidget.ratingAndPrice(
-                price: createBookingController.profileController
-                        .photographerProfile.value.bookingItems?.first.price ??
-                    "",
-                totalRating: createBookingController
-                    .profileController.photographerProfile.value.totalRating,
-                totalReview: createBookingController
-                    .profileController.photographerProfile.value.totalReviews!),
-            CreateReusedWidget.errorSuccess(),
-            // CreateReusedWidget.dateTimePackageForm(
-            //     context, profile.photographer!, true),
-            CreateReusedWidget.locationWidget(
-                context,
-                () => onLocationTap(
-                    context: context,
-                    myLocation: createBookingController.myLocation.value,
-                    isMapDragged: createBookingController.location.value == ""
-                        ? true
-                        : false,
-                    location: createBookingController.location.value,
-                    onLocationSelected: (value, _myLocation) {
-                      String lat = _myLocation.latitude.toString();
-                      String lng = _myLocation.longitude.toString();
-                      createBookingController.location.value = value;
-                      createBookingController.myLocation.value = LatLng(
-                          double.parse(
-                              lat.length > 9 ? lat.substring(0, 9) : lat),
-                          double.parse(
-                              lng.length > 9 ? lng.substring(0, 9) : lng));
-                    })),
-            CreateReusedWidget.bookingDescriptionWidget(context),
-            CreateReusedWidget.paymentMethod(),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
-              child: CreateReusedWidget.requestABookingButton(context, true),
-            ),
-            CreateReusedWidget.divider(),
-            CreateReusedWidget.PriceWidget(),
-          ],
-        ),
-        context);
+    return alertBox1(reviseBookingForm(bookingModel, context, true), context);
   }
 
   alertBox1(Widget widget, context) {

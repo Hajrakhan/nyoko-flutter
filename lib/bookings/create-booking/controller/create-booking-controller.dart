@@ -247,7 +247,7 @@ class CreateBookingController extends GetxController {
     }
   }
 
-  revise(context, bookingid, chatId) async {
+  revise(context, bookingid, chatId, isWeb) async {
     //check if the package is selected
     if (selectedPkg == null) {
       isError.value = true;
@@ -297,26 +297,38 @@ class CreateBookingController extends GetxController {
             'package_id': selectedPkg!.value.id ?? 0,
             'location': location.value,
           });
+          ScreenArguments args = ScreenArguments(
+              title: 'Booking Request Revised',
+              message:
+                  'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
+              message2:
+                  'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+              button: 'Go To Photoshoots',
+              onPressed: () {
+                BottombarController bottombarController = Get.find();
+                Navigator.pop(context);
+                Navigator.pop(context);
+
+                Navigator.pop(context);
+
+                bottombarController.onUpdated(1);
+              });
           PhotoshootController photoshootController = Get.find();
+
           photoshootController.getBookingsBe();
-          PersistentNavBarNavigator.pushNewScreen(context,
-              screen: SuccessMessageScreen(
-                  args: ScreenArguments(
-                      title: 'Booking Request Revised',
-                      message:
-                          'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
-                      message2:
-                          'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-                      button: 'Go To Photoshoots',
-                      onPressed: () {
-                        BottombarController bottombarController = Get.find();
-                        Navigator.pop(context);
-                        Navigator.pop(context);
 
-                        Navigator.pop(context);
-
-                        bottombarController.onUpdated(1);
-                      })));
+          if (isWeb) {
+            Navigator.pop(context);
+            args.onPressed = () {
+              SettingController settingController = Get.find();
+              settingController.isSelected.value = 1;
+              GoRouter.of(context).push('/${AppRoutes.bookingsWeb}');
+            };
+            WebReusedWidgets().successMessageBox(context, args);
+          } else {
+            PersistentNavBarNavigator.pushNewScreen(context,
+                screen: SuccessMessageScreen(args: args));
+          }
 
           // ignore: use_build_context_synchronously
         } else {
