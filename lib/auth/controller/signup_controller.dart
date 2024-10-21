@@ -52,10 +52,13 @@ class SignupController extends GetxController {
           isError.value = false;
           error.value = "";
           otpController.value.text = "";
+
           Navigator.of(context)
               .push(MaterialPageRoute(builder: (BuildContext context) {
             return OtpVerificationScreen(email: emailController.value.text);
           }));
+          //resend otp
+          resendOTP();
         } else if (value != 200) {
           FirebaseAnalytics.instance
               .logSignUp(signUpMethod: 'email', parameters: {

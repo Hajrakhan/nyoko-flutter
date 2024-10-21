@@ -12,15 +12,24 @@ import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/settings/profile/widgets/review.dart';
 import 'package:nyoko/bookings/reviews/widgets/reviewCard.dart';
 
-class ReviewSectionWidget extends StatelessWidget {
-  ReviewSectionWidget({
-    super.key,
-    required this.photographerProfile,
-  });
+class ReviewSectionWidget extends StatefulWidget {
+  const ReviewSectionWidget({super.key, required this.photographerProfile});
   final PhotographerFullProfile photographerProfile;
   @override
+  State<ReviewSectionWidget> createState() => _ReviewSectionWidgetState();
+}
+
+class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
+  late PhotographerFullProfile photographerProfile;
+  int selectedIndex = 0;
+  @override
+  void initState() {
+    super.initState();
+    photographerProfile = widget.photographerProfile;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    ReviewsController reviewController = Get.put(ReviewsController());
     bool dataVerified = photographerProfile.dataVerified ?? false;
     return Obx(
       () => SingleChildScrollView(
@@ -29,13 +38,12 @@ class ReviewSectionWidget extends StatelessWidget {
         children: [
           ProfileWidgets.profileHeading('Reviews'),
           ratingWidget(
-            rating: dataVerified && reviewController.selectedIndex.value == 0
+            rating: dataVerified && selectedIndex == 0
                 ? photographerProfile.totalRating.toString()
                 : photographerProfile.totalRatingAsUser.toString(),
-            totalReviews:
-                dataVerified && reviewController.selectedIndex.value == 0
-                    ? photographerProfile.totalReviews
-                    : photographerProfile.totalReviewsAsUser,
+            totalReviews: dataVerified && selectedIndex == 0
+                ? photographerProfile.totalReviews
+                : photographerProfile.totalReviewsAsUser,
           ),
           const SizedBox(
             height: 20,
@@ -43,12 +51,13 @@ class ReviewSectionWidget extends StatelessWidget {
           SizedBox(
             height: 470,
             child: ContainedTabBarView(
-                initialIndex:
-                    dataVerified ? reviewController.selectedIndex.value : 0,
+                initialIndex: dataVerified ? selectedIndex : 0,
                 onChange: (index) {
-                  if (dataVerified) {
-                    reviewController.selectedIndex.value = index;
-                  }
+                  setState(() {
+                    if (dataVerified) {
+                      selectedIndex = index;
+                    }
+                  });
                 },
                 tabs: [
                   if (dataVerified)

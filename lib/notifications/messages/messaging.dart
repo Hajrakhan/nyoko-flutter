@@ -173,13 +173,6 @@ class _MessagingScreenState extends State<MessagingScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        Text(
-                          messagingController.connectingToChat.value,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w300,
-                          ),
-                        ),
                       ],
                     ),
                   ],
