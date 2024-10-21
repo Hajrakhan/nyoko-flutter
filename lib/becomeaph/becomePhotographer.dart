@@ -576,12 +576,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                                     {
                                                       packagesController
                                                           .onLocationUpdated(
-                                                              packagesController
-                                                                      .predictions
-                                                                      .value
-                                                                      .predictions[
-                                                                  index],
-                                                              0)
+                                                              index)
                                                     }
                                                   else
                                                     {

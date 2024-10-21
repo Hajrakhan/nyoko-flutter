@@ -384,22 +384,23 @@ GoRouter routes = GoRouter(
                       Get.put(BookingDetailController());
                   photoshootController.selectedBooking == null;
                   photoshootController.getBookingByIdBe(bookingId);
-                  return ViewBookingDetailScreen(
-                    bookingId: bookingId,
-                    onPressed: __.extra == null
-                        ? () {
-                            GoRouter.of(context).pop();
 
-                            // BottombarController bottomBarController =
-                            //     Get.find();
-                            // bottomBarController.onreset();
-                            // PersistentNavBarNavigator.pushNewScreen(context,
-                            //     screen: BottomBarNew());
-                          }
-                        : () {
-                            GoRouter.of(context).pop();
-                          },
-                  );
+                  double screenWidth = MediaQuery.of(context).size.width;
+
+                  if (screenWidth < 600) {
+                    return ViewBookingDetailScreen(
+                      bookingId: bookingId,
+                      onPressed: __.extra == null
+                          ? () {
+                              GoRouter.of(context).pop();
+                            }
+                          : () {
+                              GoRouter.of(context).pop();
+                            },
+                    );
+                  } else {
+                    return PhotoshootScreenWeb();
+                  }
                 } catch (e) {
                   return const SplashScreen();
                 }

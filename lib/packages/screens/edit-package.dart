@@ -24,15 +24,14 @@ class EditPkgApp extends StatelessWidget {
         child: GestureDetector(
             onTap: () => FocusScope.of(context).unfocus(),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                minHeight: 0,
-                minWidth: double.infinity,
-              ),
-              // child:
-              // EditPackageForm(
-              //   index: index,
-              // )
-            )),
+                constraints: const BoxConstraints(
+                  minHeight: 0,
+                  minWidth: double.infinity,
+                ),
+                child: EditPackageForm(
+                  index: index,
+                  isWeb: false,
+                ))),
       ),
     );
   }

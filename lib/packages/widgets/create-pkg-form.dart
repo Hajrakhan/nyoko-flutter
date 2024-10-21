@@ -344,25 +344,6 @@ class CreatePkgForm extends StatelessWidget {
                 validator: Validators.priceValidation,
               ),
 
-              Padding(
-                padding: const EdgeInsets.only(bottom: 20),
-                child: inputField(
-                    title: 'Search Location',
-                    required: true,
-                    controller: packagesController.locationController.value,
-                    inputType: TextInputType.text,
-                    obscureText: false,
-                    enabled: packagesController.locationLoading.value == true
-                        ? false
-                        : true,
-                    onChanged: (value) async {
-                      packagesController.predictions.value =
-                          await places.findAutocompletePredictions(
-                        value,
-                      );
-                    },
-                    validator: Validators.locationValidation),
-              ),
               const SizedBox(height: 15),
               //A feild to search for a location
               //hide the feild is locationids is not empty
@@ -449,77 +430,5 @@ class CreatePkgForm extends StatelessWidget {
             ],
           ),
         ));
-  }
-
-  autoCompleteTextField() {
-    return GooglePlaceAutoCompleteTextField(
-      textEditingController: packagesController.locationController.value,
-      googleAPIKey: dotenv.env['GOOGLE_MAP_API_KEY']!,
-      showError: false,
-      inputDecoration: InputDecoration(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-        fillColor: ColorConsts.kCardsColor,
-        filled: true,
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-          borderSide: const BorderSide(
-            color: ColorConsts.kInputFieldColor,
-          ),
-        ),
-        hintText: packagesController.locationController.value.text == ""
-            ? 'Search Location'
-            : packagesController.locationController.value.text,
-        hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
-        prefixIcon: null,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-          borderSide: const BorderSide(
-            color: ColorConsts.popupColor,
-          ),
-        ),
-      ),
-      boxDecoration: BoxDecoration(
-        // color: ColorConsts.kCardsColor,
-        border: Border.all(color: ColorConsts.popupColor),
-      ),
-      debounceTime: 500, // default 600 ms,
-      isLatLngRequired: true, // if you required coordinates from place detail
-      getPlaceDetailWithLatLng: (Prediction prediction) async {
-        FocusManager.instance.primaryFocus?.unfocus();
-      }, // this callback is called when isLatLngRzequired is true
-
-      //if user searched the location then it would take that location, if he drags it, it would detect location from the map.
-      itemClick: (Prediction prediction) {
-        print(prediction);
-      },
-      // if we want to make custom list item builder
-      itemBuilder: (context, index, Prediction prediction) {
-        return Container(
-            decoration: BoxDecoration(
-              color: ColorConsts.kCardsColor.withOpacity(0.8),
-            ),
-            padding: const EdgeInsets.all(0),
-            margin: const EdgeInsets.symmetric(horizontal: 10),
-            child: ListTile(
-              contentPadding: const EdgeInsets.all(0),
-              leading: const Icon(
-                Icons.location_on_outlined,
-                color: ColorConsts.kCancelButtonColor,
-              ),
-              title: Text(
-                prediction.description!,
-                style: const TextStyle(
-                  color: ColorConsts.kBodyTextColor,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w400,
-                  fontFamily: kFontFamily,
-                  letterSpacing: 1,
-                ),
-              ),
-            ));
-      },
-      // want to show close icon
-      isCrossBtnShown: false,
-    );
   }
 }

@@ -61,6 +61,8 @@ class CreateBookingController extends GetxController {
     }
     startDateTime.value = bookingModel.startDate!;
     endDateTime.value = bookingModel.endDate!;
+    myLocation.value = LatLng(
+        double.parse(bookingModel.lat!), double.parse(bookingModel.lng!));
 
     location.value = bookingModel.bookingLocation!;
     descriptionController.value.text = bookingModel.about!;

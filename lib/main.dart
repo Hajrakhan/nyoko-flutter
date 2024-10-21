@@ -22,7 +22,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:workmanager/workmanager.dart';
-//firebase notifications
 import 'package:firebase_messaging/firebase_messaging.dart';
 
 const fetchBackground = "fetchBackground";

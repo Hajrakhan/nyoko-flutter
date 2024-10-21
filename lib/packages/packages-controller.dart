@@ -123,10 +123,7 @@ class PackagesController extends GetxController {
   }
 
   initializeEditPackage(index) async {
-    portfolioIds.value = [];
     imagesFromGallery.value = [];
-    // await portfolioController.getPortfolioBe();
-
     for (var element in packages[index].bookingItem!.portfolioImages!) {
       if (portfolioController.portfolio.any((e) => e.id == element.id)) {
       } else {
@@ -137,7 +134,6 @@ class PackagesController extends GetxController {
     }
 
     isLoading.value = true;
-    print(portfolioIds);
 
     var localprice = packages[index].bookingItem?.price = packages[index]
         .bookingItem!
@@ -145,7 +141,8 @@ class PackagesController extends GetxController {
         .toString()
         .replaceAll(RegExp('[^0-9.]'), '')
         .toString();
-
+    predictions.value = const FindAutocompletePredictionsResponse([]);
+    predictions.refresh();
     titleController.value.text =
         '${packages[index].bookingItem?.name}'.capitalize ?? '';
     priceController.value.text = localprice ?? '';
@@ -274,15 +271,21 @@ class PackagesController extends GetxController {
     return response;
   }
 
-  onLocationUpdated(suggestion, index) {
+  onLocationUpdated(index) {
     LocationsModel location1 = LocationsModel(
-      name: suggestion.primaryText,
-      googlePlaceId: suggestion.placeId,
-      address: suggestion.fullText,
-      locality: suggestion.secondaryText.trim().split(',').first,
-      areaLevel1: suggestion.primaryText,
-      areaLevel2: suggestion.secondaryText,
-      country: suggestion.secondaryText.trim().split(',').last,
+      name: predictions.value.predictions[index].primaryText,
+      googlePlaceId: predictions.value.predictions[index].placeId,
+      address: predictions.value.predictions[index].fullText,
+      locality: predictions.value.predictions[index].secondaryText
+          .trim()
+          .split(',')
+          .first,
+      areaLevel1: predictions.value.predictions[index].primaryText,
+      areaLevel2: predictions.value.predictions[index].secondaryText,
+      country: predictions.value.predictions[index].secondaryText
+          .trim()
+          .split(',')
+          .last,
     );
     predictions.value = const FindAutocompletePredictionsResponse([]);
     predictions.refresh();

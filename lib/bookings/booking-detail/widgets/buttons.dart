@@ -365,11 +365,6 @@ class ActionButtons {
               createBookingController
                   .initialize(bookingDetailController.selectedBooking!.value);
               if (isWeb) {
-                // PersistentNavBarNavigator.pushNewScreen(context,
-                //     screen: ReviseBookingScreen(
-                //         chatId: null,
-                //         bookingModel:
-                //             bookingDetailController.selectedBooking!.value));
                 return CreateBookingWidgets().reviseBooking(
                     context: context,
                     chatId: null,

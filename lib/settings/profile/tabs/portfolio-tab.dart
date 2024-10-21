@@ -30,6 +30,7 @@ class PotfolioWidget extends StatelessWidget {
           ),
           portfolioController.error.value != ""
               ? Container(
+                  width: MediaQuery.of(context).size.width * 0.3,
                   padding: const EdgeInsets.only(bottom: 10),
                   child: InfoWidget(
                     content: portfolioController.error.value,
@@ -60,10 +61,8 @@ class PotfolioWidget extends StatelessWidget {
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: ColorConsts.kCardsColor,
-                      borderRadius: isWeb!
-                          ? null
-                          : BorderRadius.circular(
-                              AlignmentConstants.borderRadius),
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
                       //dash border
                       border: Border.all(
                           color: ColorConsts.kCardsColor,

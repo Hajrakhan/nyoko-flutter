@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -35,6 +37,7 @@ class EditPackageForm extends StatelessWidget {
   PackagesController packagesController = Get.find();
   ProfileController profileController = Get.put(ProfileController());
   final RegExp urlRegex = RegExp(r'^(?:[a-z]+:)?//', caseSensitive: false);
+  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
 
   @override
   Widget build(BuildContext context) {
@@ -387,12 +390,87 @@ class EditPackageForm extends StatelessWidget {
                                       fontFamily: kFontFamily,
                                     )),
                                 onTap: () => packagesController
-                                    .onLocationSelected(context, index));
+                                    .onLocationUpdated(index));
                           },
                         )
                       : const SizedBox(),
                   const SizedBox(height: 20),
+                  packagesController.locationIds.value == -1
+                      ? Padding(
+                          padding: const EdgeInsets.only(bottom: 20),
+                          child: inputField(
+                              title: 'Search Location',
+                              required: true,
+                              controller:
+                                  packagesController.locationController.value,
+                              inputType: TextInputType.text,
+                              obscureText: false,
+                              enabled:
+                                  packagesController.locationLoading.value ==
+                                          true
+                                      ? false
+                                      : true,
+                              onChanged: (value) async {
+                                packagesController.predictions.value =
+                                    await places.findAutocompletePredictions(
+                                  value,
+                                );
+                              },
+                              validator: Validators.locationValidation),
+                        )
+                      : const SizedBox(),
 
+                  packagesController.predictions.value.predictions.isNotEmpty &&
+                          packagesController.locationIds.value == -1
+                      ? ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: packagesController
+                              .predictions.value.predictions.length,
+                          itemBuilder: (context, index) {
+                            return ListTile(
+                                title: Text(
+                                    packagesController.predictions.value
+                                        .predictions[index].fullText,
+                                    style: const TextStyle(
+                                      color: ColorConsts.kHeadingsAndLogosColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: kFontFamily,
+                                    )),
+                                onTap: () => packagesController
+                                    .onLocationUpdated(index));
+                          },
+                        )
+                      : const SizedBox(),
+                  //show locations selected in chips
+                  if (packagesController.locationIds.value != -1)
+                    Chip(
+                      backgroundColor: ColorConsts.kBackgroundColor,
+                      shape: RoundedRectangleBorder(
+                        side: const BorderSide(
+                            color: ColorConsts.kHeadingsAndLogosColor),
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius),
+                      ),
+                      label: Text(
+                        '${packagesController.location.value.address}',
+                        style: const TextStyle(
+                            color: ColorConsts.kHeadingsAndLogosColor,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600),
+                      ),
+                      deleteIcon: const Icon(
+                        Icons.cancel_outlined,
+                        size: 16,
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                      ),
+                      onDeleted: () {
+                        packagesController
+                            .deleteLocation(packagesController.location.value);
+                      },
+                    ),
+
+                  const SizedBox(height: 30),
                   buttonCustom(
                       context: context,
                       title: 'Submit',
