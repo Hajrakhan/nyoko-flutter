@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
@@ -177,10 +178,15 @@ class ViewPhotosScreen extends StatelessWidget {
                 top: 7,
                 child: GestureDetector(
                   onTap: () {
-                    //   // Handle download logic here
-                    photovaultController.downloadOneImage(
-                      photovaultController.files[index],
-                    );
+                    kIsWeb
+                        ? photovaultController.downloadOneImageWeb(
+                            photovaultController.files[index],
+                          )
+                        :
+                        //   // Handle download logic here
+                        photovaultController.downloadOneImage(
+                            photovaultController.files[index],
+                          );
                   },
                   child: CircleAvatar(
                     radius: 15,

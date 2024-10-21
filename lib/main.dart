@@ -27,17 +27,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 
 const fetchBackground = "fetchBackground";
 // Mandatory if the App is obfuscated or using Flutter 3.1+
-void callbackDispatcher() {
-  Workmanager().executeTask((task, inputData) async {
-    if (task == fetchBackground) {
-      if (inputData != null && inputData.containsKey('bookingId')) {
-        await PhotovaultController().downloadImagesIOSAndSaveToGallery(
-            inputData['bookingId'], inputData['token']);
-      } else {}
-    }
-    return Future.value(true);
-  });
-}
 
 final LocalStorage storage = LocalStorage('nyoko');
 
@@ -58,17 +47,6 @@ Future<void> main() async {
     );
     await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
 
-    Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
-
-    Workmanager().registerPeriodicTask(
-      "1",
-      "simpleTask",
-      frequency: const Duration(seconds: 15),
-      initialDelay: const Duration(seconds: 10),
-      constraints: Constraints(
-        networkType: NetworkType.connected,
-      ),
-    );
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
     tz.initializeTimeZones();
     await dotenv.load(fileName: '.env');

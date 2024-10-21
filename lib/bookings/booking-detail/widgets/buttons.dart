@@ -114,20 +114,27 @@ class ActionButtons {
 
     return Expanded(
       child: BookingDetailWidgets.actionButton(
-        isWeb: isWeb,
-        title: "Download Photos",
-        fill: false,
-        icon: SvgPicture.asset(
-          'assets/icons/download.svg',
-          height: 20,
-          width: 20,
-          color: ColorConsts.kAcceptButtonColor,
-        ),
-        color: const Color(0xff34C759),
-        onPressed: () => Platform.isIOS
-            ? photovaultController.downloadImagesIOS(bookingid)
-            : photovaultController.downloadImages(bookingid),
-      ),
+          isWeb: isWeb,
+          title: "Download Photos",
+          fill: false,
+          icon: SvgPicture.asset(
+            'assets/icons/download.svg',
+            height: 20,
+            width: 20,
+            color: ColorConsts.kAcceptButtonColor,
+          ),
+          color: const Color(0xff34C759),
+          onPressed: () {
+            print("here");
+
+            if (kIsWeb) {
+              photovaultController.downloadImagesWeb(bookingid);
+            } else {
+              Platform.isIOS
+                  ? photovaultController.downloadImagesIOS(bookingid)
+                  : photovaultController.downloadImages(bookingid);
+            }
+          }),
     );
   }
 
@@ -147,7 +154,7 @@ class ActionButtons {
               onPressed: () {
                 if (kIsWeb) {
                   js.context.callMethod(
-                      'open', ['https://stackoverflow.com/questions/ask']);
+                      'open', [photovaultController.folderName!.externalLink]);
                 } else {
                   PersistentNavBarNavigator.pushNewScreen(context,
                       screen: ExternalLinkScreen(

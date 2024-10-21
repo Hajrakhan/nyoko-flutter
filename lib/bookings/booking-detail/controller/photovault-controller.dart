@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:io';
 import 'dart:async';
@@ -16,6 +17,9 @@ import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'dart:html' as html;
+
+import 'package:http/http.dart' as http;
 
 class PhotovaultController extends GetxController {
   List<String> files = [];
@@ -191,6 +195,37 @@ class PhotovaultController extends GetxController {
         payload: filePath);
   }
 
+  downloadImagesWeb(bookingid) async {
+    var dio = Dio();
+    var downloadLink =
+        folderName!.downloadLink; // Assuming folderName has the downloadLink
+    var fileName = '${bookingid.toString()}_${DateTime.now().toString()}.zip';
+
+    // Start download using an HTML anchor element for web
+    html.AnchorElement anchorElement = html.AnchorElement(href: downloadLink);
+    anchorElement.download = fileName;
+    anchorElement.click();
+
+    // If you want to show download progress, Dio can handle that
+    DateTime time1 = DateTime.now();
+    await dio.download(folderName!.downloadLink!, fileName,
+        onReceiveProgress: (rec, total) {
+      //show download progress in the UI or console (optional)
+      final int progress = ((rec / total) * 100).toInt();
+
+      DateTime time2 = DateTime.now();
+      if (time2.difference(time1).inSeconds > 5) {
+        time1 = time2;
+        // Optionally, update a UI element to show progress
+        print('Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)');
+      }
+
+      if (progress == 100) {
+        print('Download complete');
+      }
+    });
+  }
+
   downloadImagesIOS(bookingid) async {
     var dio = Dio();
     var downloadLink = folderName!.downloadLink;
@@ -310,30 +345,32 @@ class PhotovaultController extends GetxController {
     }
   }
 
-  Future<void> downloadImagesIOSAndSaveToGallery(bookingId, token) async {
-    var dio = Dio();
+  downloadOneImageWeb(String imageUrl) async {
+    try {
+      // first we make a request to the url like you did
+      // in the android and ios version
+      final http.Response r = await http.get(
+        Uri.parse(imageUrl),
+      );
 
-    notify(
-        text1: 'Downloading started',
-        progress: 1,
-        text2: 'Downloading files',
-        sound: true,
-        filePath: 'gallery');
-    // final requestGranted = await Gal.requestAccess(toAlbum: true);
-    for (int i = 0; i < dropboxFile.length; i++) {
-      try {
-        await downloadAndSaveToGallery(dropboxFile[i].file!);
+      // we get the bytes from the body
+      final data = r.bodyBytes;
+      // and encode them to base64
+      final base64data = base64Encode(data);
 
-        notify(
-            text1: 'Downloading files',
-            filePath: 'gallery',
-            progress: i + 1,
-            text2: 'Downloaded ${i + 1} of ${dropboxFile.length}',
-            sound: i == dropboxFile.length - 1 ? true : false);
-      } catch (e, stackTrace) {
-        print("Error saving image: $e");
-        print(stackTrace);
-      }
+      // then we create and AnchorElement with the html package
+      final a = html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
+
+      // set the name of the file we want the image to get
+      // downloaded to
+      a.download = 'download.jpg';
+
+      // and we click the AnchorElement which downloads the image
+      a.click();
+      // finally we remove the AnchorElement
+      a.remove();
+    } catch (e) {
+      print(e);
     }
   }
 
