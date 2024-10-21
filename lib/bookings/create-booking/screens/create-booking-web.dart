@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
+import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/widgets/CreateReusedWidget.dart';
 import 'package:nyoko/bookings/create-booking/widgets/search_location_filed.dart';
@@ -157,7 +158,7 @@ class CreateBookingWidgets {
                               ),
                             ),
                           ),
-                          // widget
+                          widget
                         ],
                       ),
                     ),

@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
@@ -358,6 +359,7 @@ class ActionButtons {
                   .initialize(bookingDetailController.selectedBooking!.value);
               if (isWeb) {
                 return CreateBookingWidgets().reviseBooking(
+                    context: context,
                     profile: bookingDetailController.selectedBooking!.value);
               } else {
                 PersistentNavBarNavigator.pushNewScreen(context,
