@@ -12,6 +12,7 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/photovault/screens/booking-image-preview.dart';
+import 'package:nyoko/bookings/photovault/screens/user-booking-image-preview.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ViewPhotosScreen extends StatelessWidget {
@@ -72,7 +73,7 @@ class ViewPhotosScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                      imagesGridView()
+                      imagesGridView(true)
                     ],
                   ),
                 ))));
@@ -100,7 +101,7 @@ class ViewPhotosScreen extends StatelessWidget {
                     const SizedBox(
                       height: 30,
                     ),
-                    imagesGridView()
+                    imagesGridView(false)
                   ],
                 ),
               ))),
@@ -112,7 +113,7 @@ class ViewPhotosScreen extends StatelessWidget {
         style: WebStyles.h6(),
       );
 
-  Widget imagesGridView() {
+  Widget imagesGridView(isWeb) {
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
       itemCount: photovaultController.files.length,
@@ -127,15 +128,9 @@ class ViewPhotosScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         return GestureDetector(
           onTap: () {
-            bookingImagePreview(context, index - 1);
-          }
-          // PersistentNavBarNavigator.pushNewScreen(context,
-          //     screen: ViewPictureScreen(
-          //       url: photovaultController.files[index],
-          //       fromFile: false,
-          // )
-          // )
-          ,
+            userBookingImagesPreview(
+                context, index, photovaultController.files, isWeb);
+          },
           child: Stack(
             children: [
               CachedNetworkImage(
@@ -182,9 +177,7 @@ class ViewPhotosScreen extends StatelessWidget {
                         ? photovaultController.downloadOneImageWeb(
                             photovaultController.files[index],
                           )
-                        :
-                        //   // Handle download logic here
-                        photovaultController.downloadOneImage(
+                        : photovaultController.downloadOneImage(
                             photovaultController.files[index],
                           );
                   },

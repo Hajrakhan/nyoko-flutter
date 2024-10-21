@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:photo_view/photo_view.dart';
 
 userBookingImagesPreview(
-    BuildContext context, int initialIndex, List<String> imageUrls) {
+    BuildContext context, int initialIndex, List<String> imageUrls, isWeb) {
   PageController pageController = PageController(initialPage: initialIndex);
 
   showDialog(
@@ -37,24 +37,9 @@ userBookingImagesPreview(
                     },
                   ),
                 ),
-                Positioned(
-                  top: 10,
-                  left: 10,
-                  child: Row(
-                    children: [
-                      InkWell(
-                        onTap: () {
-                          Navigator.of(context).pop();
-                        },
-                        child: const CircleAvatar(
-                          backgroundColor: Color(0xff3A3B3B),
-                          child: Icon(Icons.close, color: Colors.white),
-                        ),
-                      ),
-                      const SizedBox(width: 50),
-                    ],
-                  ),
-                ),
+                isWeb
+                    ? Positioned(top: 10, right: 10, child: backButton(context))
+                    : Positioned(top: 10, left: 10, child: backButton(context)),
                 Positioned(
                   bottom: 80,
                   child: Text(
@@ -111,5 +96,22 @@ userBookingImagesPreview(
         ),
       );
     },
+  );
+}
+
+Widget backButton(context) {
+  return Row(
+    children: [
+      InkWell(
+        onTap: () {
+          Navigator.of(context).pop();
+        },
+        child: const CircleAvatar(
+          backgroundColor: Color(0xff3A3B3B),
+          child: Icon(Icons.close, color: Colors.white),
+        ),
+      ),
+      const SizedBox(width: 50),
+    ],
   );
 }
