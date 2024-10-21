@@ -495,18 +495,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                     ),
                                     child: Center(
                                         child: InkWell(
-                                      onTap: () async {
-                                        Get.delete<ProfileController>();
-                                        await PersistentNavBarNavigator
-                                            .pushNewScreen(context,
-                                                screen: ChangeCurrency());
-                                        PackagesController packagesController =
-                                            Get.find();
-                                        packagesController.profileController
-                                            .getMyCurrency();
-
-                                        packagesController.getPackages();
-                                      },
+                                      onTap: () async {},
                                       child: Text(
                                         packagesController.profileController
                                             .selectedCurrency.value,

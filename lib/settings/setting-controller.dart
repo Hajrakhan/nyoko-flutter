@@ -218,15 +218,20 @@ class SettingController extends GetxController {
       EasyLoading.dismiss();
       isSelected.value = 0;
       BottombarController bottombarController = Get.find();
-      if (value == "user") {
-      } else {}
+
       chatControllerGetx.reinitializePagingController();
       bottombarController.onUpdated(0);
       if (!isWeb) {
         GoRouter.of(context).replace('/');
       } else {
-        PersistentNavBarNavigator.pushNewScreen(context,
-            withNavBar: false, screen: SplashScreen());
+        if (value == "user") {
+          GoRouter.of(context).replace('/${AppRoutes.homeScreenWeb}');
+        } else {
+          GoRouter.of(context).replace('/${AppRoutes.dashbaordScreen}');
+        }
+
+        // PersistentNavBarNavigator.pushNewScreen(context,
+        //     withNavBar: false, screen: SplashScreen());
       }
     });
   }

@@ -399,7 +399,7 @@ class WebSocketWrapper {
     final queryParams = {'token': token};
     final uri = Uri.parse(_baseUrl! + path);
     final uriWithQueryParams = uri.replace(queryParameters: queryParams);
-    print(uriWithQueryParams);
+
     //dont connect if already connected
     return WebSocketChannel.connect(uriWithQueryParams);
   }

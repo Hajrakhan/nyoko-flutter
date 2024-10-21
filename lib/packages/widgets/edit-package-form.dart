@@ -336,17 +336,7 @@ class EditPackageForm extends StatelessWidget {
                         ),
                         child: Center(
                             child: InkWell(
-                          onTap: () async {
-                            Get.delete<ProfileController>();
-                            await PersistentNavBarNavigator.pushNewScreen(
-                                context,
-                                screen: ChangeCurrency());
-
-                            packagesController.profileController
-                                .getMyCurrency();
-
-                            packagesController.getPackages();
-                          },
+                          onTap: () async {},
                           child: Text(
                             packagesController
                                 .profileController.selectedCurrency.value,
