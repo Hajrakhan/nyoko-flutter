@@ -241,96 +241,106 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   Widget getButton(context) {
-    if (ProfileController().ableToRequest == true) {
-      return ElevatedButton(
-        onPressed: () async {
-          var snapshot =
-              await settingController.isProfileSubmittedForApproval();
-          if (snapshot == "success") {
-            return alertBox(
-                width: MediaQuery.of(context).size.width * 0.4,
-                context: context,
-                widget: MessageBecomePhotographer().profileInReview(
-                  context,
-                  true,
-                ));
+    return FutureBuilder(
+        future: settingController.isProfileSubmittedForApproval(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const SizedBox();
+          } else if (snapshot.data == "approved") {
+            return PopupMenuButton<int>(
+              offset: const Offset(0, 45),
+              padding: EdgeInsets.zero,
+              color: ColorConsts.kCardsColor,
+              constraints: const BoxConstraints.expand(width: 210, height: 45),
+              itemBuilder: (BuildContext context) {
+                return [
+                  PopupMenuItem<int>(
+                      onTap: () {
+                        settingController.isSelected.value = 4;
+                        settingController.switchProfile(context, true);
+                      },
+                      height: 0,
+                      padding: EdgeInsets.zero,
+                      value: 1,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        alignment: Alignment.center,
+                        child: Text(
+                          !ProfileController().isVerifiedPhotographer
+                              ? "Photographer Mode"
+                              : "Client Mode",
+                          style: WebStyles.h10(
+                              color: ColorConsts.kHeadingsAndLogosColor,
+                              letterSpacing: 0.9),
+                        ),
+                      ))
+                ];
+              },
+              child: Container(
+                width: 210,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                color: ColorConsts.kCardsColor,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      ProfileController().isVerifiedPhotographer
+                          ? "Photographer Mode"
+                          : "Client Mode",
+                      style: WebStyles.h10(
+                          color: ColorConsts.kHeadingsAndLogosColor,
+                          letterSpacing: 0.9),
+                    ),
+                    const SizedBox(
+                      width: 5,
+                    ),
+                    const Icon(
+                      Icons.keyboard_arrow_down,
+                      size: 15,
+                    )
+                  ],
+                ),
+              ),
+            );
           } else {
-            GoRouter.of(context)
-                .push('/${AppRoutes.onBoardAsPhotographerScreen}');
+            return ElevatedButton(
+              onPressed: () async {
+                if (snapshot.data == "not approved") {
+                  return alertBox(
+                      width: MediaQuery.of(context).size.width * 0.4,
+                      context: context,
+                      widget: MessageBecomePhotographer().profileInReview(
+                        context,
+                        true,
+                      ));
+                } else {
+                  GoRouter.of(context)
+                      .push('/${AppRoutes.onBoardAsPhotographerScreen}');
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color.fromARGB(255, 53, 50, 50),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
+              ),
+              child: FittedBox(
+                // Adjust text size to fit the button
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  'Become a Photographer',
+                  style: WebStyles.h10(
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                      letterSpacing: 0.9),
+                ),
+              ),
+            );
           }
-        },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color.fromARGB(255, 53, 50, 50),
-          padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
-        ),
-        child: FittedBox(
-          // Adjust text size to fit the button
-          fit: BoxFit.scaleDown,
-          child: Text(
-            'Become a Photographer',
-            style: WebStyles.h10(
-                color: ColorConsts.kHeadingsAndLogosColor, letterSpacing: 0.9),
-          ),
-        ),
-      );
-    } else {
-      return PopupMenuButton<int>(
-        offset: const Offset(0, 45),
-        padding: EdgeInsets.zero,
-        color: ColorConsts.kCardsColor,
-        constraints: const BoxConstraints.expand(width: 210, height: 45),
-        itemBuilder: (BuildContext context) {
-          return [
-            PopupMenuItem<int>(
-                onTap: () {
-                  settingController.isSelected.value = 4;
-                  settingController.switchProfile(context, true);
-                },
-                height: 0,
-                padding: EdgeInsets.zero,
-                value: 1,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 5),
-                  alignment: Alignment.center,
-                  child: Text(
-                    !ProfileController().isVerifiedPhotographer
-                        ? "Photographer Mode"
-                        : "Client Mode",
-                    style: WebStyles.h10(
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                        letterSpacing: 0.9),
-                  ),
-                ))
-          ];
-        },
-        child: Container(
-          width: 210,
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          color: ColorConsts.kCardsColor,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                ProfileController().isVerifiedPhotographer
-                    ? "Photographer Mode"
-                    : "Client Mode",
-                style: WebStyles.h10(
-                    color: ColorConsts.kHeadingsAndLogosColor,
-                    letterSpacing: 0.9),
-              ),
-              const SizedBox(
-                width: 5,
-              ),
-              const Icon(
-                Icons.keyboard_arrow_down,
-                size: 15,
-              )
-            ],
-          ),
-        ),
-      );
-    }
+        });
+
+    // if (ProfileController().ableToRequest == true) {
+
+    // } else {
   }
 
   PopupMenuItem<int> popupMenuItem({

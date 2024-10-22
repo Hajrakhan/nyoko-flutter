@@ -295,7 +295,15 @@ class Profile {
       var decodedJson = json.decode(response.body);
 
       if (response.statusCode == 200) {
-        return "success";
+        if (decodedJson.containsKey('approved')) {
+          if (decodedJson['approved'] == true) {
+            return 'approved';
+          } else {
+            return 'not approved';
+          }
+        } else {
+          return "success";
+        }
       } else if (decodedJson.containsKey('error')) {
         return decodedJson["error"];
       } else {
