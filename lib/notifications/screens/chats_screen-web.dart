@@ -75,6 +75,7 @@ class ChatScreenWeb extends StatelessWidget {
                   print("chat id is: ${selectedItem.id}");
 
                   return MessagingScreenWeb(
+                      inInbox: true,
                       id: id,
                       chatId: selectedItem.id,
                       name: name,

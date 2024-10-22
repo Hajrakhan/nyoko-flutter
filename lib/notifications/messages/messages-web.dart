@@ -40,14 +40,14 @@ class MessagingScreenWeb extends StatefulWidget {
   String? name;
   final int? id;
   String? avatar;
-  Function()? onPressed;
+  bool? inInbox;
   MessagingScreenWeb(
       {super.key,
       required this.chatId,
       this.name,
       this.avatar,
       this.id,
-      this.onPressed});
+      this.inInbox});
 
   @override
   State<MessagingScreenWeb> createState() => _MessagingScreenState();
@@ -196,7 +196,9 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
               });
             },
             child: Container(
-              width: MediaQuery.of(context).size.width * 0.53,
+              width: !widget.inInbox!
+                  ? double.infinity
+                  : MediaQuery.of(context).size.width * 0.53,
               height: MediaQuery.of(context).size.height * 0.72,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -240,18 +242,54 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
   Widget textField() {
     final FocusNode _focusNode1 = FocusNode();
     return KeyboardListener(
-        focusNode: _focusNode1,
-        autofocus: true,
-        onKeyEvent: (event) async {
-          if (event is KeyDownEvent &&
-              event.logicalKey == LogicalKeyboardKey.enter) {
+      focusNode: _focusNode1,
+      autofocus: true,
+      onKeyEvent: (event) async {
+        if (event is KeyDownEvent &&
+            event.logicalKey == LogicalKeyboardKey.enter) {
+          // Prevent the cursor from moving to the next line
+          if (_messageController.text.isNotEmpty) {
+            final message = Message(
+              message: _messageController.text,
+              seen: false,
+              chatId: widget.chatId,
+              seenByUser: false,
+              type: "text",
+            );
+
+            setState(() {
+              _messageController.clear();
+            });
+
+            await messagingController.sendMessage(message);
+            _focusNode.requestFocus();
+          }
+        }
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 5),
+        height: 35,
+        width: widget.inInbox!
+            ? MediaQuery.of(context).size.width * 0.44
+            : MediaQuery.of(context).size.width * 0.73,
+        child: TextFormField(
+          textCapitalization: TextCapitalization.sentences,
+          controller: _messageController,
+          readOnly: isLoading,
+          autofocus: true,
+          maxLines: 1, // Prevent multi-line input
+          maxLength: 1000,
+          focusNode: _focusNode,
+          textInputAction: TextInputAction.send, // Change enter behavior
+          onFieldSubmitted: (value) async {
             if (_messageController.text.isNotEmpty) {
               final message = Message(
-                  message: _messageController.text,
-                  seen: false,
-                  chatId: widget.chatId,
-                  seenByUser: false,
-                  type: "text");
+                message: _messageController.text,
+                seen: false,
+                chatId: widget.chatId,
+                seenByUser: false,
+                type: "text",
+              );
 
               setState(() {
                 _messageController.clear();
@@ -259,47 +297,32 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
 
               await messagingController.sendMessage(message);
             }
-          }
-        },
-        child: Container(
-          margin: const EdgeInsets.symmetric(vertical: 5),
-          height: 35,
-          width: MediaQuery.of(context).size.width * 0.44,
-          child: TextFormField(
-            textCapitalization: TextCapitalization.sentences,
-            controller: _messageController,
-            readOnly: isLoading,
-            autofocus: true,
-            maxLines: 3,
-            minLines: 1,
-            maxLength: 1000,
-            focusNode: _focusNode,
-            style: const TextStyle(color: Colors.white),
-            onTap: () {
-              setState(() {
-                bottomsheets = false;
-              });
-            },
-            decoration: InputDecoration(
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(25),
-                borderSide: const BorderSide(
-                  color: ColorConsts.kInputFieldColor,
-                ),
+          },
+          style: const TextStyle(color: Colors.white),
+          onTap: () {
+            setState(() {
+              bottomsheets = false;
+            });
+          },
+          decoration: InputDecoration(
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(25),
+              borderSide: const BorderSide(
+                color: ColorConsts.kInputFieldColor,
               ),
-              contentPadding: const EdgeInsets.only(left: 10),
-              filled: true,
-              fillColor: const Color(0xff3A3B3B),
-              hintText: 'Type a message',
-              hintStyle:
-                  AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
-              border:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(25)),
-              counterText: '',
             ),
-            validator: Validators.messageValidation,
+            contentPadding: const EdgeInsets.only(left: 10),
+            filled: true,
+            fillColor: const Color(0xff3A3B3B),
+            hintText: 'Type a message',
+            hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(25)),
+            counterText: '',
           ),
-        ));
+          validator: Validators.messageValidation,
+        ),
+      ),
+    );
   }
 
   Widget sendButton(String? type) {

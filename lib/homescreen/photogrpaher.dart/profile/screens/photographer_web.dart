@@ -14,6 +14,7 @@ import 'package:nyoko/bookings/create-booking/controller/create-booking-controll
 import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/messages/messages-web.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/review-section-web.dart';
@@ -398,12 +399,23 @@ class PhotographerProfileWeb extends StatelessWidget {
                     chatControllerGetx.createChat(id, 0).then((value) => {
                           EasyLoading.dismiss(),
                           PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: MessagingScreen(
-                                  id: snapshot.id,
-                                  chatId: value.chat!.id,
-                                  name:
-                                      ' ${snapshot.firstName} ${snapshot.lastName}',
-                                  avatar: snapshot.profilePhoto))
+                              screen: Scaffold(
+                                  appBar: MyAppBar(),
+                                  body: Container(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: AlignmentConstants
+                                            .getHorizontalPaddingWeb(context)),
+                                    width: MediaQuery.of(context).size.width,
+                                    height: MediaQuery.of(context).size.height *
+                                        0.9,
+                                    child: MessagingScreenWeb(
+                                        inInbox: false,
+                                        id: snapshot.id,
+                                        chatId: value.chat!.id,
+                                        name:
+                                            ' ${snapshot.firstName} ${snapshot.lastName}',
+                                        avatar: snapshot.profilePhoto),
+                                  )))
                         });
                   },
                   child: RichText(
