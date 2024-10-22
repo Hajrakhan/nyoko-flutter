@@ -31,9 +31,8 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
   @override
   Widget build(BuildContext context) {
     bool dataVerified = photographerProfile.dataVerified ?? false;
-    return Obx(
-      () => SingleChildScrollView(
-          child: Column(
+    return SingleChildScrollView(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ProfileWidgets.profileHeading('Reviews'),
@@ -83,7 +82,7 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                 ]),
           ),
         ],
-      )),
+      ),
     );
   }
 
