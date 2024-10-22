@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -20,8 +22,10 @@ import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/Widgets/show_messages.dart';
@@ -119,7 +123,6 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
   @override
   void didUpdateWidget(covariant oldWidget) {
     super.didUpdateWidget(oldWidget);
-    print('InnerWidget didUpdateWidget called');
     messagingController.currentChatId.value = widget.chatId;
 
     loadMessages();
@@ -172,7 +175,10 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
                   width: MediaQuery.of(context).size.width * 0.12,
                   child: WebbuttonCustom(
                       title: "View Profile",
-                      onPressed: () {},
+                      onPressed: () {
+                        HomeController()
+                            .openPhotographerProfile(context, widget.id, true);
+                      },
                       context: context),
                 )
               ],
@@ -232,42 +238,68 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
   }
 
   Widget textField() {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 5),
-      height: 35,
-      width: MediaQuery.of(context).size.width * 0.44,
-      child: TextFormField(
-          textCapitalization: TextCapitalization.sentences,
-          controller: _messageController,
-          readOnly: isLoading,
-          autofocus: true,
-          maxLines: 3,
-          minLines: 1,
-          maxLength: 1000,
-          focusNode: _focusNode,
-          style: const TextStyle(color: Colors.white),
-          onTap: () {
-            setState(() {
-              bottomsheets = false;
-            });
-          },
-          decoration: InputDecoration(
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(25),
-              borderSide: const BorderSide(
-                color: ColorConsts.kInputFieldColor,
+    final FocusNode _focusNode1 = FocusNode();
+    return KeyboardListener(
+        focusNode: _focusNode1,
+        autofocus: true,
+        onKeyEvent: (event) async {
+          if (event is KeyDownEvent &&
+              event.logicalKey == LogicalKeyboardKey.enter) {
+            if (_messageController.text.isNotEmpty) {
+              final message = Message(
+                  message: _messageController.text,
+                  seen: false,
+                  chatId: widget.chatId,
+                  seenByUser: false,
+                  type: "text");
+
+              setState(() {
+                _messageController.clear();
+              });
+
+              await messagingController.sendMessage(message);
+            }
+          }
+        },
+        child: Container(
+          margin: const EdgeInsets.symmetric(vertical: 5),
+          height: 35,
+          width: MediaQuery.of(context).size.width * 0.44,
+          child: TextFormField(
+            textCapitalization: TextCapitalization.sentences,
+            controller: _messageController,
+            readOnly: isLoading,
+            autofocus: true,
+            maxLines: 3,
+            minLines: 1,
+            maxLength: 1000,
+            focusNode: _focusNode,
+            style: const TextStyle(color: Colors.white),
+            onTap: () {
+              setState(() {
+                bottomsheets = false;
+              });
+            },
+            decoration: InputDecoration(
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(25),
+                borderSide: const BorderSide(
+                  color: ColorConsts.kInputFieldColor,
+                ),
               ),
+              contentPadding: const EdgeInsets.only(left: 10),
+              filled: true,
+              fillColor: const Color(0xff3A3B3B),
+              hintText: 'Type a message',
+              hintStyle:
+                  AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
+              border:
+                  OutlineInputBorder(borderRadius: BorderRadius.circular(25)),
+              counterText: '',
             ),
-            contentPadding: const EdgeInsets.only(left: 10),
-            filled: true,
-            fillColor: const Color(0xff3A3B3B),
-            hintText: 'Type a message',
-            hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(25)),
-            counterText: '',
+            validator: Validators.messageValidation,
           ),
-          validator: Validators.messageValidation),
-    );
+        ));
   }
 
   Widget sendButton(String? type) {
@@ -315,9 +347,6 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
           _buildBottomSheetOption(context, Icons.photo_library, 'Gallery',
               () => selectImageFromGallery,
               color: const Color(0xff7DBCFF)),
-          _buildBottomSheetOption(
-              context, Icons.camera_alt, 'Camera', () => selectImageFromCamera,
-              color: const Color(0xffFBFEFF)),
           _buildBottomSheetOption(context, Icons.insert_drive_file, 'Document',
               () => selectFileFromDocument,
               color: const Color(0xff1FBAFF)),
@@ -352,7 +381,7 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
   }
 
   selectImageFromGallery() async {
-    bool? temp = await checkForPermissions(context);
+    bool? temp = kIsWeb == true ? true : await checkForPermissions(context);
     if (temp == true) {
       pickImages(
         maxWidth: 1920,
@@ -369,7 +398,9 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
               currentIndex = 0;
             });
             if (mounted) {
-              _showImagePreview(context);
+              _showImagePreview(
+                context,
+              );
             }
           }
         }
@@ -377,33 +408,8 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
     }
   }
 
-  selectImageFromCamera() async {
-    bool? temp = await checkForPermissions(context);
-    if (temp == true) {
-      pickImage(
-        source: ImageSource.camera,
-        maxWidth: 1920,
-        maxHeight: 1080,
-        imageQuality: 80,
-      ).then((value) async {
-        setState(() {
-          bottomsheets = false;
-        });
-        if (value != null) {
-          setState(() {
-            image = [value];
-            currentIndex = 0;
-          });
-          if (mounted) {
-            _showImagePreview(context);
-          }
-        }
-      });
-    }
-  }
-
   selectFileFromDocument() async {
-    bool? temp = await checkForPermissions(context);
+    bool? temp = kIsWeb ?? await checkForPermissions(context);
     if (temp == true) {
       FilePickerResult? result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
@@ -452,7 +458,6 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
                         Container(
                           height: constraints.maxHeight * 0.9,
                           width: constraints.maxWidth,
-                          color: ColorConsts.kBackgroundColor,
                         ),
                         Positioned(
                             top: 10,
@@ -620,7 +625,7 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
                         ),
                         Positioned(
                             bottom: 20,
-                            right: 20,
+                            right: 0,
                             child: sendImageButton("location", onTap: () {
                               Navigator.of(context).pop();
                             })),
@@ -729,247 +734,305 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
 
   void _showPDFPreview(BuildContext context, FilePickerResult imageFile) {
     Timer(const Duration(seconds: 1), () {});
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          backgroundColor: Colors.transparent,
-          insetPadding: const EdgeInsets.only(bottom: 69),
-          child: Stack(
-            alignment: Alignment.bottomCenter,
-            children: [
-              Container(
-                height: MediaQuery.of(context).size.height * 0.9,
-                width: MediaQuery.of(context).size.width,
-                color: ColorConsts.kBackgroundColor,
-              ),
-              Container(
-                padding: const EdgeInsets.only(bottom: 60),
-                child: SfPdfViewer.file(
-                  File(filePicked!.paths.first!),
-                  key: _pdfViewerKey,
-                ),
-              ),
-              Positioned(
-                  top: 10,
-                  left: 10,
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      setState(() {
-                        bottomsheets = false;
-                      });
-                    },
-                    child: SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.1,
-                      child: const CircleAvatar(
-                        backgroundColor: Color(0xff3A3B3B),
-                        child: ClipOval(
-                          child: Icon(Icons.close,
-                              color: ColorConsts.kHeadingsAndLogosColor),
-                        ),
+
+    showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+            backgroundColor: ColorConsts.popupColor,
+            content: StatefulBuilder(
+              builder: (context, setState) {
+                return SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.5,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          WebReusedWidgets().backButton(context),
+                        ],
                       ),
-                    ),
-                  )),
-              Positioned(
-                  bottom: 20,
-                  right: 20,
-                  child: sendImageButton("doc", onTap: () {
-                    Navigator.of(context).pop();
-                  })),
-              Positioned(left: 20, bottom: 20, child: personNameCard())
-            ],
-          ),
-        );
-      },
-    );
+                      const SizedBox(height: 10),
+                      Stack(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.only(bottom: 60),
+                            child: kIsWeb
+                                ? Container(
+                                    height: MediaQuery.of(context).size.height *
+                                        0.7,
+                                    child: SfPdfViewer.memory(
+                                      imageFile.files.first.bytes!,
+                                      key: _pdfViewerKey,
+                                    ),
+                                  )
+                                : SfPdfViewer.file(
+                                    File(filePicked!.paths.first!),
+                                    key: _pdfViewerKey,
+                                  ),
+                          ),
+                          Positioned(
+                              bottom: 20,
+                              right: 0,
+                              child: sendImageButton("doc", onTap: () {
+                                Navigator.of(context).pop();
+                              })),
+                          Positioned(
+                              left: 20, bottom: 20, child: personNameCard())
+                        ],
+                      )
+                    ],
+                  ),
+                );
+              },
+            )));
   }
 
   void _showImagePreview(
     BuildContext context,
   ) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        const maxKb = 19 * 1024; // 19mb
+    final yourScrollController = ScrollController();
+    const maxKb = 19 * 1024; // 19mb
 
-        return Dialog(
-          backgroundColor: Colors.transparent,
-          insetPadding: const EdgeInsets.only(bottom: 69),
-          child: StatefulBuilder(
-            builder: (context, setState) {
-              return Stack(
-                alignment: Alignment.bottomCenter,
-                children: [
-                  Container(
-                    color: Colors.black.withOpacity(0.8),
-                    padding: const EdgeInsets.only(
-                        bottom: 120), // Adjust for preview at the bottom
-                    child: image.isNotEmpty
-                        ? PageView.builder(
-                            itemCount: image.length,
-                            onPageChanged: (index) {
-                              setState(() {
-                                currentIndex = index;
-                              });
-                            },
-                            itemBuilder: (context, index) {
-                              return PhotoView(
-                                imageProvider:
-                                    FileImage(File(image[index].path)),
-                                minScale:
-                                    PhotoViewComputedScale.contained * 0.9,
-                                maxScale: PhotoViewComputedScale.covered * 2,
-                                enableRotation: true,
-                              );
-                            },
-                          )
-                        : const Center(
-                            child: Text(
-                              'No images to display',
-                              style: TextStyle(color: Colors.white),
-                            ),
-                          ),
-                  ),
-                  Positioned(
-                    top: 10,
-                    left: 10,
-                    child: InkWell(
-                      onTap: () {
-                        //clear all images when user closes the dialog
-                        image.clear();
-                        Navigator.of(context).pop();
-                      },
-                      child: SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.1,
-                        child: const CircleAvatar(
-                          backgroundColor: Color(0xff3A3B3B),
-                          child: ClipOval(
-                            child: Icon(Icons.close,
-                                color: ColorConsts.kHeadingsAndLogosColor),
-                          ),
-                        ),
-                      ),
+    showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+            backgroundColor: ColorConsts.popupColor,
+            content: StatefulBuilder(builder: (context, setState) {
+              return SizedBox(
+                width: MediaQuery.of(context).size.width * 0.4,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        WebReusedWidgets().backButton(context),
+                      ],
                     ),
-                  ),
-                  //size of image
-                  if (image.isNotEmpty)
-                    Positioned(
-                      top: 20,
-                      right: 20,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: maxKb >
-                                  File(image[currentIndex].path).lengthSync() ~/
-                                      1024
-                              ? Colors.black.withOpacity(0.5)
-                              : Colors.red.withOpacity(0.5),
-                          borderRadius: BorderRadius.circular(10),
+                    const SizedBox(height: 10),
+                    Flexible(
+                      child: ScrollbarTheme(
+                        data: ScrollbarThemeData(
+                          thumbColor: WidgetStateProperty.all(
+                              ColorConsts.kBackgroundColor),
+                          radius: const Radius.circular(20),
                         ),
-                        child: Text(
-                          File(image[currentIndex].path).lengthSync() ~/ 1024 >
-                                  1024
-                              ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
-                              : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
-                          style:
-                              AppStyles.h10(color: ColorConsts.kBodyTextColor),
-                        ),
-                      ),
-                    ),
-
-                  Positioned(
-                      bottom: 20,
-                      right: 20,
-                      child: sendImageButton("image", onTap: () {
-                        Navigator.of(context).pop();
-                      })),
-                  Positioned(left: 20, bottom: 20, child: personNameCard()),
-                  Positioned(
-                    bottom: 60, // Adjust this for preview height
-                    left: 20,
-                    right: 0,
-                    child: SizedBox(
-                      height: 50,
-                      child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: image.length,
-                        itemBuilder: (context, index) {
-                          return GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                currentIndex = index;
-                              });
-                            },
+                        child: RawScrollbar(
+                            thumbColor: ColorConsts.kCardsColor,
+                            radius: const Radius.circular(20),
+                            thumbVisibility: true,
+                            controller: yourScrollController,
+                            thickness: 10,
+                            trackVisibility: true,
                             child: Stack(
                               children: [
                                 Container(
-                                  width: 50,
-                                  margin: const EdgeInsets.only(right: 5),
-                                  height: 45,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                  ),
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                    child: Image.file(
-                                      File(image[index].path),
-                                      fit: BoxFit.cover,
+                                  color: Colors.black.withOpacity(0.8),
+                                  padding: const EdgeInsets.only(
+                                      bottom:
+                                          120), // Adjust for preview at the bottom
+                                  child: image.isNotEmpty
+                                      ? PageView.builder(
+                                          itemCount: image.length,
+                                          onPageChanged: (index) {
+                                            setState(() {
+                                              currentIndex = index;
+                                            });
+                                          },
+                                          itemBuilder: (context, index) {
+                                            return kIsWeb
+                                                ? Container(
+                                                    height: 250,
+                                                    width: double.infinity,
+                                                    decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              10),
+                                                    ),
+                                                    child: Image.network(
+                                                      image[currentIndex].path,
+                                                      fit: BoxFit.fitWidth,
+                                                    ),
+                                                  )
+                                                : PhotoView(
+                                                    imageProvider: FileImage(
+                                                        File(
+                                                            image[index].path)),
+                                                    minScale:
+                                                        PhotoViewComputedScale
+                                                                .contained *
+                                                            0.9,
+                                                    maxScale:
+                                                        PhotoViewComputedScale
+                                                                .covered *
+                                                            2,
+                                                    enableRotation: true,
+                                                  );
+                                          },
+                                        )
+                                      : const Center(
+                                          child: Text(
+                                            'No images to display',
+                                            style:
+                                                TextStyle(color: Colors.white),
+                                          ),
+                                        ),
+                                ),
+                                Positioned(
+                                    bottom: 20,
+                                    right: 0,
+                                    child: sendImageButton("image", onTap: () {
+                                      Navigator.of(context).pop();
+                                    })),
+                                Positioned(
+                                    left: 20,
+                                    bottom: 20,
+                                    child: personNameCard()),
+                                Positioned(
+                                  bottom: 60, // Adjust this for preview height
+                                  left: 20,
+                                  right: 0,
+                                  child: SizedBox(
+                                    height: 50,
+                                    child: ListView.builder(
+                                      scrollDirection: Axis.horizontal,
+                                      itemCount: image.length,
+                                      itemBuilder: (context, index) {
+                                        return GestureDetector(
+                                          onTap: () {
+                                            setState(() {
+                                              currentIndex = index;
+                                            });
+                                          },
+                                          child: Stack(
+                                            children: [
+                                              Container(
+                                                width: 50,
+                                                margin: const EdgeInsets.only(
+                                                    right: 5),
+                                                height: 45,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          AlignmentConstants
+                                                              .borderRadius),
+                                                ),
+                                                child: ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          AlignmentConstants
+                                                              .borderRadius),
+                                                  child: kIsWeb
+                                                      ? Image.network(
+                                                          image[index].path,
+                                                          fit: BoxFit.cover,
+                                                        )
+                                                      : Image.file(
+                                                          File(image[index]
+                                                              .path),
+                                                          fit: BoxFit.cover,
+                                                        ),
+                                                ),
+                                              ),
+                                              if (currentIndex == index)
+                                                Positioned(
+                                                  child: GestureDetector(
+                                                    onTap: () {
+                                                      setState(() {
+                                                        image.removeAt(index);
+                                                        if (image.isEmpty) {
+                                                          Navigator.of(context)
+                                                              .pop();
+                                                        } else {
+                                                          currentIndex =
+                                                              image.length - 1;
+                                                        }
+                                                      });
+                                                    },
+                                                    child: Container(
+                                                      width: 50,
+                                                      margin:
+                                                          const EdgeInsets.only(
+                                                              right: 5),
+                                                      height: 45,
+                                                      alignment:
+                                                          Alignment.center,
+                                                      decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                AlignmentConstants
+                                                                    .borderRadius),
+                                                        border: Border.all(
+                                                          color: ColorConsts
+                                                              .kBodyTextColor,
+                                                          width: 1,
+                                                        ),
+                                                        color: Colors.black
+                                                            .withOpacity(0.5),
+                                                      ),
+                                                      child: const Icon(
+                                                        Icons.delete_outline,
+                                                        color: ColorConsts
+                                                            .kBodyTextColor,
+                                                        size: 35,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              //size of image
+                                              if (image.isNotEmpty && !kIsWeb)
+                                                Positioned(
+                                                  top: 20,
+                                                  right: 20,
+                                                  child: Container(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                        horizontal: 10,
+                                                        vertical: 5),
+                                                    decoration: BoxDecoration(
+                                                      color: maxKb >
+                                                              File(image[currentIndex]
+                                                                          .path)
+                                                                      .lengthSync() ~/
+                                                                  1024
+                                                          ? Colors.black
+                                                              .withOpacity(0.5)
+                                                          : Colors.red
+                                                              .withOpacity(0.5),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              10),
+                                                    ),
+                                                    child: Text(
+                                                      File(image[currentIndex]
+                                                                          .path)
+                                                                      .lengthSync() ~/
+                                                                  1024 >
+                                                              1024
+                                                          ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
+                                                          : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
+                                                      style: AppStyles.h10(
+                                                          color: ColorConsts
+                                                              .kBodyTextColor),
+                                                    ),
+                                                  ),
+                                                ),
+                                            ],
+                                          ),
+                                        );
+                                      },
                                     ),
                                   ),
                                 ),
-                                if (currentIndex == index)
-                                  Positioned(
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        setState(() {
-                                          image.removeAt(index);
-                                          if (image.isEmpty) {
-                                            Navigator.of(context).pop();
-                                          } else {
-                                            currentIndex = image.length - 1;
-                                          }
-                                        });
-                                      },
-                                      child: Container(
-                                        width: 50,
-                                        margin: const EdgeInsets.only(right: 5),
-                                        height: 45,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                              AlignmentConstants.borderRadius),
-                                          border: Border.all(
-                                            color: ColorConsts.kBodyTextColor,
-                                            width: 1,
-                                          ),
-                                          color: Colors.black.withOpacity(0.5),
-                                        ),
-                                        child: const Icon(
-                                          Icons.delete_outline,
-                                          color: ColorConsts.kBodyTextColor,
-                                          size: 35,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
                               ],
-                            ),
-                          );
-                        },
+                            )),
                       ),
-                    ),
-                  ),
-                ],
+                    )
+                  ],
+                ),
               );
-            },
-          ),
-        );
-      },
-    );
+            })));
   }
 
   Widget personNameCard() {
@@ -1006,7 +1069,7 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
           await messagingController.sendImage(image, widget.chatId, context);
         } else if (type == "doc") {
           await messagingController.sendFile(
-              filePicked!.paths.first!, widget.chatId, context);
+              filePicked!, widget.chatId, context);
         } else if (type == "location") {
           final message = Message(
             message: "${myLocation!.latitude},${myLocation!.longitude}",

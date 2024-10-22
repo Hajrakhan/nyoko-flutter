@@ -49,27 +49,9 @@ class ViewPhotosScreen extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 30),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             totalImages(),
-                            Row(
-                              children: [
-                                SvgPicture.asset(
-                                  'assets/icons/download.svg',
-                                  height: 20,
-                                  width: 20,
-                                  color: ColorConsts.kAcceptButtonColor,
-                                ),
-                                const SizedBox(
-                                  width: 10,
-                                ),
-                                Text(
-                                  "Download All",
-                                  style: WebStyles.h6(
-                                      color: ColorConsts.kAcceptButtonColor),
-                                ),
-                              ],
-                            )
                           ],
                         ),
                       ),

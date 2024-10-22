@@ -1014,7 +1014,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
           await messagingController.sendImage(image, widget.chatId, context);
         } else if (type == "doc") {
           await messagingController.sendFile(
-              filePicked!.paths.first!, widget.chatId, context);
+              filePicked!, widget.chatId, context);
         } else if (type == "location") {
           final message = Message(
             message: "${myLocation!.latitude},${myLocation!.longitude}",

@@ -57,6 +57,7 @@ class _ChatTabState extends State<ChatTab> {
             }, itemBuilder: (context, chats, index) {
               return widget.isWeb == true
                   ? ChatTile().web(
+                      index: index,
                       isSelected: chatControllerGetx.isSelected.value == index
                           ? true
                           : false,
@@ -94,6 +95,7 @@ class _ChatTabState extends State<ChatTab> {
                               ? false
                               : true,
                       onTap: () {
+                        chats.message!.seen = true;
                         MessagingController messagingController = Get.find();
                         messagingController.currentChatId.value =
                             chats.chat!.id;

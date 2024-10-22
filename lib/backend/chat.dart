@@ -1,8 +1,7 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/src/response.dart';
-import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:web_socket_channel/io.dart';
@@ -36,6 +35,37 @@ class ChatController {
         return chats;
       } else {
         return [];
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<Message> sendFileByWeb(Uint8List file, int chatId) async {
+    try {
+      final response = await ApiWrapper.uploadImageByUint8('/chat/file/',
+          isauthenticated: true,
+          imagesBytes: file,
+          body: {
+            'chat_id': chatId.toString(),
+          },
+          fieldName: 'file',
+          imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.png');
+
+      if (response.statusCode == 201) {
+        String m = await response.stream.bytesToString();
+        Map<String, dynamic> map = json.decode(m);
+        final message = Message.fromJson(map);
+        print(message.fileMessage!.file);
+        return message;
+      } else {
+        String? m = await response.stream.bytesToString();
+        Map map = json.decode(m);
+        if (map.containsKey('error')) {
+          throw Exception(map["error"]);
+        } else {
+          throw Exception("Failed to send message. Try again");
+        }
       }
     } catch (e) {
       throw Exception(e);

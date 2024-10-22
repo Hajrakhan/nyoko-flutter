@@ -20,6 +20,7 @@ import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/screens/add-review-section.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
@@ -70,12 +71,17 @@ class BookingDetailWidgets {
                 )
               : InkWell(
                   onTap: () {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        withNavBar: true,
-                        screen: PhotographerProfile(
-                          id: bookingDetailController.userId!,
-                          fromChat: true,
-                        ));
+                    if (isWeb!) {
+                      HomeController().openPhotographerProfile(
+                          context, bookingDetailController.userId!, true);
+                    } else {
+                      PersistentNavBarNavigator.pushNewScreen(context,
+                          withNavBar: true,
+                          screen: PhotographerProfile(
+                            id: bookingDetailController.userId!,
+                            fromChat: true,
+                          ));
+                    }
                   },
                   child: CircleAvatar(
                     radius: 50,

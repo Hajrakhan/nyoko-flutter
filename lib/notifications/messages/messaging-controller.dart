@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
@@ -141,8 +143,16 @@ class MessagingController extends GetxController {
   ) async {
     for (int i = 0; i < images.length; i++) {
       try {
-        Message messageSent =
-            await chatController.sendFile(images[i].path, chatId);
+        Uint8List bytes = await images[i].readAsBytes();
+        Message messageSent1;
+
+        if (kIsWeb) {
+          messageSent1 = await chatController.sendFileByWeb(bytes, chatId);
+        } else {
+          messageSent1 = await chatController.sendFile(images[i].path, chatId);
+        }
+        addMessage(messageSent1);
+
         if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
         chatControllerGetx.pagingController.value.refresh();
       } catch (e) {
@@ -153,12 +163,20 @@ class MessagingController extends GetxController {
   }
 
   sendFile(
-    String file,
+    FilePickerResult file,
     chatId,
     context,
   ) async {
     try {
-      Message messageSent = await chatController.sendFile(file, chatId);
+      Message messageSent1;
+      if (kIsWeb) {
+        messageSent1 =
+            await chatController.sendFileByWeb(file.files.first.bytes!, chatId);
+      } else {
+        messageSent1 =
+            await chatController.sendFile(file!.paths.first!, chatId);
+      }
+
       if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
       chatControllerGetx.pagingController.value.refresh();
     } catch (e) {

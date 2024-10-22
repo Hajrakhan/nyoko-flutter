@@ -59,6 +59,9 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    SizedBox(
+                      height: 20,
+                    ),
                     RichText(
                       text: const TextSpan(
                         style: TextStyle(
@@ -94,22 +97,32 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                             ),
                           ),
                           TextSpan(
-                            text: "This privacy notice for ",
+                            text:
+                                "This privacy notice for Nyoko Inc (doing business as Nyoko) (",
                           ),
                           TextSpan(
-                            text: "Nyoko Inc",
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                            text: '"Nyoko", ',
+                            style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
+                          const TextSpan(text: '"'),
                           TextSpan(
-                            text: " (doing business as ",
+                            text: 'we',
+                            style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
+                          const TextSpan(text: '", "'),
                           TextSpan(
-                            text: "Nyoko",
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                            text: 'us',
+                            style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
+                          const TextSpan(text: '", or "'),
+                          TextSpan(
+                            text: 'our',
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          const TextSpan(text: '"),'),
                           TextSpan(
                             text:
-                                "), describes how and why we might collect, store, use, and/or share (",
+                                " describes how and why we might collect, store, use, and/or share (",
                           ),
                           TextSpan(
                             text: "process",
@@ -120,7 +133,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                                 ") your information when you use our services (",
                           ),
                           TextSpan(
-                            text: "Services",
+                            text: '"Services"',
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                           TextSpan(
