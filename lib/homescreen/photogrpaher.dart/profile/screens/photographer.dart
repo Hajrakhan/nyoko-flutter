@@ -180,22 +180,22 @@ class PhotographerProfile extends StatelessWidget {
         children: [
           Column(
             children: [
-              SizedBox(
-                  height: 100,
-                  width: 100,
-                  child: CachedNetworkImage(
-                    imageUrl: profile.profilePhoto == null
-                        ? 'https://via.placeholder.com/150'
-                        : photographerController.profilePhoto,
-                    imageBuilder: (context, imageProvider) => Container(
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          image: DecorationImage(
-                            image: imageProvider,
-                            fit: BoxFit.cover,
-                          )),
-                    ),
-                  )),
+              profile.profilePhoto == null
+                  ? defaultUserIcon()
+                  : SizedBox(
+                      height: 100,
+                      width: 100,
+                      child: CachedNetworkImage(
+                        imageUrl: photographerController.profilePhoto!,
+                        imageBuilder: (context, imageProvider) => Container(
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              image: DecorationImage(
+                                image: imageProvider,
+                                fit: BoxFit.cover,
+                              )),
+                        ),
+                      )),
               const SizedBox(height: 10),
               if (profile.dataVerified == true)
                 const Text(

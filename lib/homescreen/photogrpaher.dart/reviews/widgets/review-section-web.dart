@@ -7,12 +7,10 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewCard.dart';
-import 'package:nyoko/settings/setting-controller.dart';
 
 class ReviewSectionWeb extends StatefulWidget {
   ReviewSectionWeb({
@@ -30,7 +28,7 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
 
   final yourScrollController = ScrollController();
 
-  PhotographerController profileController = Get.find();
+  PhotographerController photographerController = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -42,22 +40,27 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
           children: [
             ProfileHeading.web('Reviews'),
             RatingWidgets.web(
-              rating: reviewController.selectedIndex.value == 0
-                  ? "${profileController.photographerProfile.value.totalRating!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviews})"
-                  : "${profileController.photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviewsAsUser})",
+              rating: photographerController
+                          .photographerProfile.value.dataVerified ==
+                      false
+                  ? "${photographerController.photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${photographerController.photographerProfile.value.totalReviewsAsUser})"
+                  : reviewController.selectedIndex.value == 0
+                      ? "${photographerController.photographerProfile.value.totalRating!.toStringAsFixed(1)} (${photographerController.photographerProfile.value.totalReviews})"
+                      : "${photographerController.photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${photographerController.photographerProfile.value.totalReviewsAsUser})",
             ),
             const SizedBox(
               height: 20,
             ),
-            Container(
+            SizedBox(
               height: reviewController.selectedIndex.value == 0
                   ? 300 +
-                      profileController
+                      photographerController
                               .photographerProfile.value.totalRatingAsUser!
                               .toInt() *
                           10
                   : 300 +
-                      profileController.photographerProfile.value.totalRating!
+                      photographerController
+                              .photographerProfile.value.totalRating!
                               .toInt() *
                           10,
               child: ContainedTabBarView(
@@ -68,21 +71,19 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                     reviewController.selectedIndex.value = index;
                   },
                   tabs: [
-                    if (ProfileController().ableToRequest != true)
-                      if (profileController
-                              .photographerProfile.value.dataVerified ==
-                          true)
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.2,
-                          child: const Tab(
-                            text: 'As a Photographer',
-                          ),
+                    if (photographerController
+                            .photographerProfile.value.dataVerified ==
+                        true)
+                      SizedBox(
+                        width: MediaQuery.of(context).size.width * 0.2,
+                        child: const Tab(
+                          text: 'As a Photographer',
                         ),
+                      ),
                     SizedBox(
-                      width: ProfileController().ableToRequest != false ||
-                              profileController
-                                      .photographerProfile.value.dataVerified ==
-                                  false
+                      width: photographerController
+                                  .photographerProfile.value.dataVerified ==
+                              false
                           ? MediaQuery.of(context).size.width * 0.3
                           : MediaQuery.of(context).size.width * 0.2,
                       child: const Tab(
@@ -111,11 +112,10 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                           color: ColorConsts.kHeadingsAndLogosColor),
                       unselectedLabelStyle: WebStyles.h6()),
                   views: [
-                    if (ProfileController().ableToRequest != true)
-                      if (profileController
-                              .photographerProfile.value.dataVerified ==
-                          true)
-                        photographerReviews(),
+                    if (photographerController
+                            .photographerProfile.value.dataVerified ==
+                        true)
+                      photographerReviews(),
                     userReviews()
                   ]),
             ),
@@ -126,11 +126,12 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
         ));
   }
 
-  Widget userReviews() => profileController
+  Widget userReviews() => photographerController
               .photographerProfile.value.reviewsAsUser ==
           null
       ? const SizedBox()
-      : profileController.photographerProfile.value.reviewsAsUser!.isNotEmpty
+      : photographerController
+              .photographerProfile.value.reviewsAsUser!.isNotEmpty
           ? RawScrollbar(
               thumbColor: ColorConsts.kCardsColor,
               radius: const Radius.circular(20),
@@ -142,17 +143,17 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                   controller: yourScrollController,
                   padding: EdgeInsets.only(right: 20),
                   itemCount: reviewController.showAllReviewsUser.value == true
-                      ? profileController
+                      ? photographerController
                           .photographerProfile.value.reviewsAsUser!.length
-                      : profileController.photographerProfile.value
+                      : photographerController.photographerProfile.value
                                   .reviewsAsUser!.length >
                               3
                           ? (3 + 1)
-                          : profileController
+                          : photographerController
                               .photographerProfile.value.reviewsAsUser!.length,
                   itemBuilder: (context, i) {
                     if (reviewController.showAllReviewsUser.value == false &&
-                        profileController.photographerProfile.value
+                        photographerController.photographerProfile.value
                                 .reviewsAsUser!.length >
                             3 &&
                         i == 3) {
@@ -163,16 +164,16 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                         child: GestureDetector(
                           onTap: () async {
                             await reviewController
-                                .fetchAllReviewsByUserId(profileController
+                                .fetchAllReviewsByUserId(photographerController
                                     .photographerProfile.value!.id!)
                                 .then((value) {
                               reviewController.allReviews = value;
 
-                              profileController
+                              photographerController
                                   .photographerProfile.value!.reviews!
                                   .assignAll(reviewController
                                       .allReviews!.photographer!);
-                              profileController
+                              photographerController
                                   .photographerProfile.value.reviewsAsUser!
                                   .assignAll(
                                       reviewController.allReviews!.user!);
@@ -200,7 +201,7 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                       );
                     } else {
                       return reviewCard(
-                          profileController
+                          photographerController
                               .photographerProfile.value.reviewsAsUser![i],
                           false);
                     }
@@ -208,8 +209,8 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
             )
           : Center(
               child: Text(
-                  ProfileController()
-                          .isMe(profileController.photographerProfile.value.id)
+                  ProfileController().isMe(
+                          photographerController.photographerProfile.value.id)
                       ? "You don't have any reviews at the moment"
                       : "This user has no reviews at the moment",
                   style: AppStyles.h10LightBold(
@@ -217,8 +218,8 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
             );
 
   Widget photographerReviews() =>
-      Obx(() => profileController.photographerProfile.value.reviews != null
-          ? profileController.photographerProfile.value.reviews!.isNotEmpty
+      Obx(() => photographerController.photographerProfile.value.reviews != null
+          ? photographerController.photographerProfile.value.reviews!.isNotEmpty
               ? RawScrollbar(
                   thumbColor: ColorConsts.kCardsColor,
                   radius: const Radius.circular(20),
@@ -234,18 +235,18 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                       itemCount:
                           reviewController.showAllReviewsPhotographer.value ==
                                   true
-                              ? profileController
+                              ? photographerController
                                   .photographerProfile.value.reviews!.length
-                              : profileController.photographerProfile.value
+                              : photographerController.photographerProfile.value
                                           .reviews!.length >
                                       3
                                   ? (3 + 1)
-                                  : profileController.photographerProfile.value
-                                      .reviews!.length,
+                                  : photographerController.photographerProfile
+                                      .value.reviews!.length,
                       itemBuilder: (context, i) {
                         if (reviewController.showAllReviewsPhotographer.value ==
                                 false &&
-                            profileController.photographerProfile.value!
+                            photographerController.photographerProfile.value!
                                     .reviews!.length >
                                 3 &&
                             i == 3) {
@@ -254,16 +255,17 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                             child: GestureDetector(
                               onTap: () async {
                                 await reviewController
-                                    .fetchAllReviewsByUserId(profileController
-                                        .photographerProfile.value!.id!)
+                                    .fetchAllReviewsByUserId(
+                                        photographerController
+                                            .photographerProfile.value!.id!)
                                     .then((value) {
                                   reviewController.allReviews = value;
 
-                                  profileController
+                                  photographerController
                                       .photographerProfile.value!.reviews!
                                       .assignAll(reviewController
                                           .allReviews!.photographer!);
-                                  profileController
+                                  photographerController
                                       .photographerProfile.value.reviewsAsUser!
                                       .assignAll(
                                           reviewController.allReviews!.user!);
@@ -290,7 +292,7 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                           );
                         } else {
                           return reviewCard(
-                              profileController
+                              photographerController
                                   .photographerProfile.value!.reviews![i],
                               true);
                         }
@@ -298,8 +300,8 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                 )
               : Center(
                   child: Text(
-                      ProfileController().isMe(
-                              profileController.photographerProfile.value!.id)
+                      ProfileController().isMe(photographerController
+                              .photographerProfile.value!.id)
                           ? "You don't have any reviews at the moment"
                           : "This user has no reviews at the moment",
                       style: AppStyles.h10LightBold(

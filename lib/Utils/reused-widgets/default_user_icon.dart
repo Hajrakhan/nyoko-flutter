@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 
 Widget defaultUserIcon(
@@ -28,4 +30,29 @@ Widget defaultUserIcon(
             size: size,
           ),
         );
+}
+
+Widget defaultCoverImage(
+    {double size = double.infinity,
+    bool square = false,
+    Color bgcolor = ColorConsts.kCardsColor}) {
+  return Container(
+      height: 150,
+      width: size,
+      decoration: const BoxDecoration(
+        // Rounded corners
+        borderRadius: BorderRadius.all(
+          Radius.circular(
+              AlignmentConstants.borderRadius), // Use your custom border radius
+        ),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.all(
+          Radius.circular(AlignmentConstants.borderRadius),
+        ),
+        child: SvgPicture.asset(
+          'assets/icons/appicon.svg', // Replace with your asset path
+          fit: BoxFit.cover,
+        ),
+      ));
 }
