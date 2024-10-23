@@ -21,8 +21,8 @@ import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/review-sectio
 import 'package:nyoko/homescreen/widgets/package_slider_web.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
+import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -180,11 +180,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                                                   .size
                                                   .width *
                                               0.4,
-                                          child: ReviewSectionWeb(
-                                              photographerProfile:
-                                                  profileController
-                                                      .photographerProfile
-                                                      .value)),
+                                          child: ReviewSectionWeb()),
                                     ],
                                   ),
                                 ),

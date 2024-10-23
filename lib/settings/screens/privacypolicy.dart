@@ -54,10 +54,9 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
   @override
   Widget build(BuildContext context) {
     return kIsWeb
-        ? Scaffold(
-            appBar: MyAppBar(),
-            backgroundColor: Colors.black,
-            body: PrivacyPolicyScreenWidget())
+        ? PrivacyPolicyScreenWidget(
+            showButtons: true,
+          )
         : Scaffold(
             appBar: AppBar(
               leading: backButton(context),
@@ -79,8 +78,8 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
 }
 
 class PrivacyPolicyScreenWidget extends StatefulWidget {
-  PrivacyPolicyScreenWidget({super.key});
-
+  PrivacyPolicyScreenWidget({super.key, this.showButtons = false});
+  bool showButtons;
   @override
   State<PrivacyPolicyScreenWidget> createState() =>
       _PrivacyPolicyScreenWidgetState();
@@ -119,7 +118,7 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MyAppBar(
-          showButtons: false,
+          showButtons: widget.showButtons,
         ),
         backgroundColor: Colors.black,
         body: ScrollbarTheme(

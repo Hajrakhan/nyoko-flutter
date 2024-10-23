@@ -28,8 +28,8 @@ import 'package:nyoko/splash/auth_controller.dart';
 
 class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   SettingController settingController = Get.find();
-  bool? showButtons;
-  MyAppBar({super.key, showButtons = true});
+  bool showButtons;
+  MyAppBar({super.key, this.showButtons = true});
 
   @override
   Widget build(BuildContext context) {

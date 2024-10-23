@@ -94,11 +94,7 @@ class ProfileShowWeb extends StatelessWidget {
                             const SizedBox(
                               height: 20,
                             ),
-                            SizedBox(
-                                width: width2,
-                                child: ReviewSectionWeb(
-                                    photographerProfile: profileController
-                                        .photographerProfile.value)),
+                            SizedBox(width: width2, child: ReviewSectionWeb()),
                             const SizedBox(
                               height: 20,
                             )
@@ -182,11 +178,7 @@ class ProfileShowWeb extends StatelessWidget {
                 context: context,
                 rating:
                     "${profileController.photographerProfile.value.totalRatingAsUser} (${profileController.photographerProfile.value.totalReviewsAsUser})"),
-            Container(
-                width: width2,
-                child: ReviewSectionWeb(
-                    photographerProfile:
-                        profileController.photographerProfile.value)),
+            Container(width: width2, child: ReviewSectionWeb()),
           ],
         )
       ],
