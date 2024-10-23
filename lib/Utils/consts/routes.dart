@@ -79,6 +79,7 @@ class AppRoutes {
 
   static String termsAndConditions = 'TermsAndConditions';
   static String privacyPolicyScreen = 'privacy-policy';
+  static String privacyPolicyWithourSignup = 'privacy-policy-without-signup';
 
   static const leaderBoardScreen = 'leaderboard';
 

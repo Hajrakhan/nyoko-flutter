@@ -193,7 +193,7 @@ class SignupScreen extends StatelessWidget {
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () {
                                       GoRouter.of(context).push(
-                                          '/${AppRoutes.privacyPolicyScreen}');
+                                          '/${AppRoutes.privacyPolicyWithourSignup}');
                                     }),
                               const TextSpan(
                                   text:

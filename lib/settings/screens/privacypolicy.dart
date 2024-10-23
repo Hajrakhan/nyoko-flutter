@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
@@ -20,19 +21,6 @@ class PrivacyPolicy extends StatefulWidget {
 class _PrivacyPolicyState extends State<PrivacyPolicy> {
   late final WebViewController controller;
   bool isLoading = true;
-  GlobalKey section1 = GlobalKey();
-  GlobalKey section2 = GlobalKey();
-  GlobalKey section3 = GlobalKey();
-  GlobalKey section4 = GlobalKey();
-  GlobalKey section5 = GlobalKey();
-  GlobalKey section6 = GlobalKey();
-  GlobalKey section7 = GlobalKey();
-  GlobalKey section8 = GlobalKey();
-  GlobalKey section9 = GlobalKey();
-  GlobalKey section10 = GlobalKey();
-  GlobalKey section11 = GlobalKey();
-  GlobalKey section12 = GlobalKey();
-  GlobalKey section13 = GlobalKey();
 
   @override
   void initState() {
@@ -69,10 +57,89 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
         ? Scaffold(
             appBar: MyAppBar(),
             backgroundColor: Colors.black,
-            body: Padding(
-                padding: EdgeInsets.symmetric(
-                    horizontal: MediaQuery.of(context).size.width * 0.05),
-                child: SingleChildScrollView(
+            body: PrivacyPolicyScreenWidget())
+        : Scaffold(
+            appBar: AppBar(
+              leading: backButton(context),
+            ),
+            body: Stack(
+              children: [
+                WebViewWidget(
+                  controller: controller,
+                  layoutDirection: TextDirection.ltr,
+                ),
+                if (isLoading)
+                  const Center(
+                    child: CircularProgressIndicator(),
+                  ),
+              ],
+            ),
+          );
+  }
+}
+
+class PrivacyPolicyScreenWidget extends StatefulWidget {
+  PrivacyPolicyScreenWidget({super.key});
+
+  @override
+  State<PrivacyPolicyScreenWidget> createState() =>
+      _PrivacyPolicyScreenWidgetState();
+}
+
+class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
+  GlobalKey section1 = GlobalKey();
+
+  GlobalKey section2 = GlobalKey();
+
+  GlobalKey section3 = GlobalKey();
+
+  GlobalKey section4 = GlobalKey();
+
+  GlobalKey section5 = GlobalKey();
+
+  GlobalKey section6 = GlobalKey();
+
+  GlobalKey section7 = GlobalKey();
+
+  GlobalKey section8 = GlobalKey();
+
+  GlobalKey section9 = GlobalKey();
+
+  GlobalKey section10 = GlobalKey();
+
+  GlobalKey section11 = GlobalKey();
+
+  GlobalKey section12 = GlobalKey();
+
+  GlobalKey section13 = GlobalKey();
+
+  final yourScrollController = ScrollController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: MyAppBar(
+          showButtons: false,
+        ),
+        backgroundColor: Colors.black,
+        body: ScrollbarTheme(
+            data: ScrollbarThemeData(
+              thumbColor: WidgetStateProperty.all(ColorConsts.kBackgroundColor),
+              radius: const Radius.circular(20),
+            ),
+            child: RawScrollbar(
+              thumbColor: ColorConsts.kCardsColor,
+              radius: const Radius.circular(20),
+              thumbVisibility: true,
+              controller: yourScrollController,
+              thickness: 10,
+              trackVisibility: true,
+              child: SingleChildScrollView(
+                controller: yourScrollController,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                      horizontal:
+                          AlignmentConstants.getHorizontalPaddingWeb(context)),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -341,24 +408,9 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                       section13Widget(),
                     ],
                   ),
-                )))
-        : Scaffold(
-            appBar: AppBar(
-              leading: backButton(context),
-            ),
-            body: Stack(
-              children: [
-                WebViewWidget(
-                  controller: controller,
-                  layoutDirection: TextDirection.ltr,
                 ),
-                if (isLoading)
-                  const Center(
-                    child: CircularProgressIndicator(),
-                  ),
-              ],
-            ),
-          );
+              ),
+            )));
   }
 
   Widget _buildListItem(String item) {
@@ -568,7 +620,8 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
           bulletPointText("Account Information",
               "If you would at any time like to review or change the information in your account or terminate your account, you can:"),
           _buildListItem(
-              "Log in to your account settings and update your user account."),
+            "Log in to your account settings and update your user account.",
+          ),
           _buildListItem("Contact us using the contact information provided."),
           _buildListItem(
               "You have the option to delete your account on your own terms by visiting the settings section of the app. Upon your request to delete your account, your account and information from our active databases will be removed. However, we may retain some information in our files to prevent fraud, troubleshoot problems, assist with any investigations, enforce our legal terms and/or comply with applicable legal requirements."),

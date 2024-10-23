@@ -370,6 +370,9 @@ GoRouter routes = GoRouter(
           GoRoute(
               path: AppRoutes.privacyPolicyScreen,
               builder: (_, __) => const PrivacyPolicy()),
+          GoRoute(
+              path: AppRoutes.privacyPolicyWithourSignup,
+              builder: (_, __) => PrivacyPolicyScreenWidget()),
 
           GoRoute(
               path: AppRoutes.viewPictureScreen,
