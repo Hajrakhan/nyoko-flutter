@@ -20,90 +20,81 @@ class ProfileScreenWeb extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double size = MediaQuery.of(context).size.width;
-    return Scaffold(
-        resizeToAvoidBottomInset: false,
-        extendBodyBehindAppBar: true,
-        extendBody: true,
-        body: LayoutBuilder(builder: (context, constraints) {
-          if (constraints.maxWidth > 600) {
-            return Scaffold(
-                appBar: MyAppBar(),
-                body: Container(
-                  padding: EdgeInsets.only(
-                      top: 30,
-                      left: AlignmentConstants.getHorizontalPaddingWeb(context),
-                      right:
-                          AlignmentConstants.getHorizontalPaddingWeb(context)),
-                  child: Obx(() {
-                    if (profileController.isLoading.value == true) {
-                      EasyLoading.show(status: 'Loading');
-                      return SizedBox();
-                    } else {
-                      EasyLoading.dismiss();
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        return Scaffold(
+            appBar: MyAppBar(),
+            body: Container(
+              padding: EdgeInsets.only(
+                  top: 30,
+                  left: AlignmentConstants.getHorizontalPaddingWeb(context),
+                  right: AlignmentConstants.getHorizontalPaddingWeb(context)),
+              child: Obx(() {
+                if (profileController.isLoading.value == true) {
+                  EasyLoading.show(status: 'Loading');
+                  return SizedBox();
+                } else {
+                  EasyLoading.dismiss();
 
-                      return Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: ContainedTabBarView(
-                              key: profileController.key,
-                              initialIndex: currentIndex!,
-                              onChange: (index) {
-                                profileController.error.value = "";
-                                profileController.isError.value = false;
-                                if (index == 1) {
-                                  profileController.initializeController();
-                                }
-                              },
-                              tabs: [
-                                SizedBox(
-                                  width:
-                                      ProfileController().isVerifiedPhotographer
-                                          ? size * 0.28
-                                          : size * 0.4,
-                                  child: const Tab(text: "Profile"),
-                                ),
-                                SizedBox(
-                                  width:
-                                      ProfileController().isVerifiedPhotographer
-                                          ? size * 0.28
-                                          : size * 0.4,
-                                  child: const Tab(text: "Edit Profile"),
-                                ),
-                                if (ProfileController().isVerifiedPhotographer)
-                                  SizedBox(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.27,
-                                    child: const Tab(
-                                      text: 'Portfolio',
-                                    ),
-                                  ),
-                              ],
-                              tabBarProperties: TabBarPropertiesGet.app,
-                              tabBarViewProperties: const TabBarViewProperties(
-                                  physics: NeverScrollableScrollPhysics()),
-                              views: [
-                                ProfileShowWeb(),
-                                SizedBox(
-                                    width:
-                                        MediaQuery.of(context).size.width * 0.3,
-                                    child: EditProfileWeb()),
-                                if (ProfileController().isVerifiedPhotographer)
-                                  PotfolioWidget(
-                                    isWeb: true,
-                                  )
-                              ],
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: ContainedTabBarView(
+                          key: profileController.key,
+                          initialIndex: currentIndex!,
+                          onChange: (index) {
+                            profileController.error.value = "";
+                            profileController.isError.value = false;
+                            if (index == 1) {
+                              profileController.initializeController();
+                            }
+                          },
+                          tabs: [
+                            SizedBox(
+                              width: ProfileController().isVerifiedPhotographer
+                                  ? size * 0.28
+                                  : size * 0.4,
+                              child: const Tab(text: "Profile"),
                             ),
-                          ),
-                        ],
-                      );
-                    }
-                  }),
-                ));
-          } else {
-            return BottomBarNew();
-          }
-        }));
+                            SizedBox(
+                              width: ProfileController().isVerifiedPhotographer
+                                  ? size * 0.28
+                                  : size * 0.4,
+                              child: const Tab(text: "Edit Profile"),
+                            ),
+                            if (ProfileController().isVerifiedPhotographer)
+                              SizedBox(
+                                width: MediaQuery.of(context).size.width * 0.27,
+                                child: const Tab(
+                                  text: 'Portfolio',
+                                ),
+                              ),
+                          ],
+                          tabBarProperties: TabBarPropertiesGet.app,
+                          tabBarViewProperties: const TabBarViewProperties(
+                              physics: NeverScrollableScrollPhysics()),
+                          views: [
+                            ProfileShowWeb(),
+                            SizedBox(
+                                width: MediaQuery.of(context).size.width * 0.3,
+                                child: EditProfileWeb()),
+                            if (ProfileController().isVerifiedPhotographer)
+                              PotfolioWidget(
+                                isWeb: true,
+                              )
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                }
+              }),
+            ));
+      } else {
+        return BottomBarNew();
+      }
+    });
   }
 }

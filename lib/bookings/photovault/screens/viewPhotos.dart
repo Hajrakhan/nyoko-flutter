@@ -8,10 +8,8 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
-import 'package:nyoko/bookings/photovault/screens/booking-image-preview.dart';
 import 'package:nyoko/bookings/photovault/screens/user-booking-image-preview.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -110,8 +108,12 @@ class ViewPhotosScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         return GestureDetector(
           onTap: () {
-            userBookingImagesPreview(
-                context, index, photovaultController.files, isWeb);
+            BookingImagePreviews().view(
+                context: context,
+                initialIndex: index,
+                imageUrls: photovaultController.files,
+                isWeb: isWeb,
+                isUser: true);
           },
           child: Stack(
             children: [

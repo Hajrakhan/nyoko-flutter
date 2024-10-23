@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
@@ -23,21 +24,29 @@ class ProfileShowWeb extends StatelessWidget {
   });
   ProfileController profileController = Get.find();
   final yourScrollController = ScrollController();
+  final userScrollController = ScrollController();
+  final photoScrollController = ScrollController();
+
   ReviewsController reviewController = Get.put(ReviewsController());
 
   Widget build(BuildContext context) {
     return RawScrollbar(
-        thumbColor: ColorConsts.kCardsColor,
-        radius: Radius.circular(20),
-        thumbVisibility: true,
-        controller: yourScrollController,
-        thickness: 10,
-        trackVisibility: true,
-        child: SingleChildScrollView(
-            controller: yourScrollController,
+      thumbColor: ColorConsts.kCardsColor,
+      radius: Radius.circular(20),
+      thumbVisibility: true,
+      controller: yourScrollController,
+      thickness: 10,
+      trackVisibility: true,
+      child: SingleChildScrollView(
+          controller: yourScrollController,
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Container(
+            padding: const EdgeInsets.only(top: 10, right: 20),
             child: ProfileController().isVerifiedPhotographer == true
                 ? photographerProfile(context)
-                : userProfile(context)));
+                : userProfile(context),
+          )),
+    );
   }
 
   Widget photographerProfile(context) {
@@ -155,37 +164,35 @@ class ProfileShowWeb extends StatelessWidget {
               )
             : const SizedBox.shrink(),
         Center(
-          child: Container(
-            height: 300,
-            padding: const EdgeInsets.only(bottom: 20),
-            decoration: BoxDecoration(
-              borderRadius:
-                  BorderRadius.circular(AlignmentConstants.borderRadius),
-            ),
-            child: ClipRRect(
-              borderRadius:
-                  BorderRadius.circular(AlignmentConstants.borderRadius),
-              child: FadeInImage.memoryNetwork(
-                placeholder: kTransparentImage,
-                image: profileController.profile!.value.coverImage == ""
-                    ? 'https://via.placeholder.com/150'
-                    : profileController.profile.value.coverImage!,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
+          child: profileController.profile!.value.coverImage == ""
+              ? defaultCoverImage(height: 300)
+              : Container(
+                  width: double.infinity,
+                  height: 300,
+                  padding: const EdgeInsets.only(bottom: 20),
+                  decoration: BoxDecoration(
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                  ),
+                  child: ClipRRect(
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                    child: FadeInImage.memoryNetwork(
+                      placeholder: kTransparentImage,
+                      image: profileController.profile.value.coverImage!,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
         ),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            profileWidget(
-                context: context,
-                rating:
-                    "${profileController.photographerProfile.value.totalRatingAsUser} (${profileController.photographerProfile.value.totalReviewsAsUser})"),
-            SizedBox(width: width2, child: reviews(context)),
-          ],
-        )
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          profileWidget(
+              context: context,
+              rating:
+                  "${profileController.photographerProfile.value.totalRatingAsUser} (${profileController.photographerProfile.value.totalReviewsAsUser})"),
+          SizedBox(width: width2, child: reviews(context)),
+        ]),
       ],
     );
   }
@@ -292,7 +299,6 @@ class ProfileShowWeb extends StatelessWidget {
     reviewController.showAllReviewsPhotographer.value = false;
     reviewController.showAllReviewsUser.value = false;
 
-    final yourScrollController = ScrollController();
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -388,11 +394,11 @@ class ProfileShowWeb extends StatelessWidget {
               thumbColor: ColorConsts.kCardsColor,
               radius: const Radius.circular(20),
               thumbVisibility: true,
-              controller: yourScrollController,
+              controller: userScrollController,
               thickness: 10,
               trackVisibility: true,
               child: ListView.builder(
-                  controller: yourScrollController,
+                  controller: userScrollController,
                   padding: EdgeInsets.only(right: 20),
                   itemCount: reviewController.showAllReviewsUser.value == true
                       ? profileController
@@ -476,12 +482,12 @@ class ProfileShowWeb extends StatelessWidget {
                   thumbColor: ColorConsts.kCardsColor,
                   radius: const Radius.circular(20),
                   thumbVisibility: true,
-                  controller: yourScrollController,
+                  controller: photoScrollController,
                   thickness: 10,
                   trackVisibility: true,
                   child: ListView.builder(
                       shrinkWrap: true,
-                      controller: yourScrollController,
+                      controller: photoScrollController,
                       scrollDirection: Axis.vertical,
                       padding: EdgeInsets.only(right: 20),
                       itemCount:

@@ -33,12 +33,13 @@ Widget defaultUserIcon(
 }
 
 Widget defaultCoverImage(
-    {double size = double.infinity,
+    {double width = double.infinity,
+    double height = 150,
     bool square = false,
     Color bgcolor = ColorConsts.kCardsColor}) {
   return Container(
-      height: 150,
-      width: size,
+      height: height,
+      width: width,
       decoration: const BoxDecoration(
         // Rounded corners
         borderRadius: BorderRadius.all(

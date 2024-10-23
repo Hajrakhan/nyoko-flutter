@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
@@ -18,7 +19,7 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:nyoko/bookings/photovault/screens/booking-image-preview.dart';
+import 'package:nyoko/bookings/photovault/screens/user-booking-image-preview.dart';
 import 'package:shimmer/shimmer.dart';
 
 class UploadManagerScreen extends StatelessWidget {
@@ -146,7 +147,12 @@ class UploadManagerScreen extends StatelessWidget {
             }
             return GestureDetector(
               onTap: () {
-                bookingImagePreview(context, index - 1);
+                BookingImagePreviews().view(
+                  context: context,
+                  currentIndex: index - 1,
+                  isWeb: isWeb,
+                  isUser: false,
+                );
               },
               child: filerManagerController.allFiles[index - 1]["isFile"] ==
                       true
@@ -185,7 +191,7 @@ class UploadManagerScreen extends StatelessWidget {
             child: ClipRRect(
               borderRadius:
                   BorderRadius.circular(AlignmentConstants.borderRadius),
-              child: isWeb
+              child: kIsWeb
                   ? Image.network(
                       url,
                       height: 130,
