@@ -227,7 +227,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                       questionAndAnswer(
                           "Want to learn more about what Nyoko does with any information we collect? ",
                           "Review the privacy notice in full."),
-                      Text(
+                      const Text(
                         "TABLE OF CONTENTS",
                         style: TextStyle(
                           fontFamily: 'Lato',
@@ -235,6 +235,9 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
                         ),
+                      ),
+                      const SizedBox(
+                        height: 20,
                       ),
                       _buildLink("1. WHAT INFORMATION DO WE COLLECT?",
                           'infocollect', 1),
@@ -270,45 +273,141 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                           "13. HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?",
                           'request',
                           13),
+                      const SizedBox(
+                        height: 20,
+                      ),
                       Container(
                         key: section1,
-                        child: const Text(
-                          '1. WHAT INFORMATION DO WE COLLECT?',
+                        child: Text('1. WHAT INFORMATION DO WE COLLECT?',
+                            style: WebStyles.h6Bold(
+                                color: ColorConsts.kHeadingsAndLogosColor)),
+                      ),
+                      const SizedBox(height: 20),
+                      Text('Personal information you disclose to us',
+                          style: WebStyles.h8Bold(
+                              ColorConsts.kHeadingsAndLogosColor)),
+                      const SizedBox(height: 20),
+                      const Text(
+                          'In Short: We collect personal information that you provide to us.',
                           style: TextStyle(
-                            fontFamily: 'Lato',
-                            fontSize: 16,
+                            fontStyle: FontStyle.italic,
+                            fontFamily: kFontFamily,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
                             color: Colors.white,
-                            fontWeight: FontWeight.bold,
+                          )),
+                      const SizedBox(height: 20),
+                      Text(
+                          'We collect personal information that you voluntarily provide to us when you register on the Services, express an interest in obtaining information about us or our products and Services, when you participate in activities on the Services, or otherwise when you contact us.',
+                          style:
+                              WebStyles.h8(ColorConsts.kHeadingsAndLogosColor)),
+                      const SizedBox(height: 20),
+                      RichText(
+                        text: const TextSpan(
+                          style: TextStyle(
+                            fontFamily: kFontFamily,
+                            fontSize: 14,
+                            color: Colors.white,
                           ),
+                          children: [
+                            TextSpan(
+                              text: "Personal Information Provided by You. ",
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            TextSpan(
+                              text:
+                                  '    The personal information that we collect depends on the context of your interactions with us and the Services, the choices you make, and the products and features you use. The personal information we collect may include the following:',
+                            ),
+                          ],
                         ),
                       ),
-                      SizedBox(height: 10),
-                      Text('Personal information you disclose to us',
-                          style: WebStyles.h8SemiBold(
-                              ColorConsts.kHeadingsAndLogosColor)),
-                      SizedBox(height: 10),
-                      const Text(
-                        'In Short: We collect personal information that you provide to us.',
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontStyle: FontStyle.italic),
-                      ),
-                      SizedBox(height: 16),
-                      Text(
-                        'We collect personal information that you voluntarily provide to us when you register on the Services, express an interest in obtaining information about us or our products and Services, when you participate in activities on the Services, or otherwise when you contact us.',
-                        style: TextStyle(),
-                      ),
-                      SizedBox(height: 16),
-                      Text(
-                        'Personal Information Provided by You. The personal information that we collect depends on the context of your interactions with us and the Services, the choices you make, and the products and features you use. The personal information we collect may include the following:',
-                        style: TextStyle(),
-                      ),
-                      SizedBox(height: 16),
+                      const SizedBox(height: 20),
                       _buildListItem('Names'),
                       _buildListItem('Phone Number'),
                       _buildListItem('Email address'),
                       _buildListItem('Job titles'),
                       _buildListItem('Username'),
+                      _buildListItem('Username'),
+                      _buildListItem('Passwords'),
+                      _buildListItem('Identification'),
+                      _buildListItem('Date of Birth'),
+                      _buildListItem('Clearance Certificate'),
+                      _buildListItem('Address'),
+                      RichText(
+                        text: TextSpan(
+                          style:
+                              WebStyles.h8(ColorConsts.kHeadingsAndLogosColor),
+                          children: const [
+                            TextSpan(
+                              text: "Sensitive Information.",
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            TextSpan(
+                              text: ' We do not process sensitive information.',
+                            ),
+                          ],
+                        ),
+                      ),
+                      RichText(
+                        text: TextSpan(
+                          style:
+                              WebStyles.h8(ColorConsts.kHeadingsAndLogosColor),
+                          children: const [
+                            TextSpan(
+                              text: "Application Data.",
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            TextSpan(
+                              text:
+                                  ' If you use our application(s), we also may collect the following information if you choose to provide us with access or permission:',
+                            ),
+                          ],
+                        ),
+                      ),
+                      bulletPointText("Geolocation Information.",
+                          "We may request access or permission to track location-based information from your mobile device, either continuously or while you are using our mobile application(s), to provide certain location-based services. If you wish to change our access or permissions, you may do so in your device's settings."),
+                      bulletPointText("Mobile Device Access.",
+                          "We may request access or permission to certain features from your mobile device, including your mobile device's camera, storage, calendar, contacts, and other features. If you wish to change our access or permissions, you may do so in your device's settings."),
+                      bulletPointText("Mobile Device Data.",
+                          "We automatically collect device information (such as your mobile device ID, model, and manufacturer), operating system, version information, and system configuration information, device and application identification numbers, browser type and version, Internet service provider and/or mobile carrier."),
+                      bulletPointText("Push Notifications.",
+                          "We may request to send you push notifications regarding your account or certain features of the application(s). If you wish to opt out from receiving these types of communications, you may turn them off in your device's settings."),
+                      SizedBox(height: 20),
+                      Text(
+                        "This information is primarily needed to maintain the security and operation of our application(s), for troubleshooting, and for our internal analytics and reporting purposes.",
+                        style: TextStyle(height: 1.5),
+                      ),
+                      SizedBox(height: 16),
+                      Text(
+                        "All personal information that you provide to us must be true, complete, and accurate, and you must notify us of any changes to such personal information.",
+                        style: TextStyle(height: 1.5),
+                      ),
+                      SizedBox(height: 16),
+                      Text(
+                        "Information automatically collected",
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 18),
+                      ),
+                      SizedBox(height: 16),
+                      RichText(
+                        text: TextSpan(
+                          text: "In Short: ",
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black,
+                              fontSize: 16),
+                          children: [
+                            TextSpan(
+                              text:
+                                  "Some information — such as your Internet Protocol (IP) address and/or browser and device characteristics — is collected automatically when you visit our Services.",
+                              style: TextStyle(
+                                fontWeight: FontWeight.normal,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 )))
@@ -333,7 +432,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
 
   Widget _buildListItem(String item) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      padding: const EdgeInsets.symmetric(vertical: 2.0),
       child: Text(
         item,
         style: TextStyle(),
@@ -342,7 +441,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
   }
 
   Widget _buildLink(String text, String section, int index) {
-    return GestureDetector(
+    return InkWell(
       onTap: () {
         if (index == 1) {
           Scrollable.ensureVisible(
@@ -356,8 +455,10 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
         padding: const EdgeInsets.symmetric(vertical: 2.0),
         child: Text(
           text,
-          style: TextStyle(
-              color: Colors.blue, decoration: TextDecoration.underline),
+          style: const TextStyle(
+            color: ColorConsts.kHeadingsAndLogosColor,
+            fontSize: 15,
+          ),
         ),
       ),
     );
@@ -370,6 +471,9 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(s1, style: WebStyles.h7bold()),
+            const SizedBox(
+              height: 5,
+            ),
             Text(s2, style: WebStyles.h8(ColorConsts.kHeadingsAndLogosColor)),
           ],
         ));
@@ -381,21 +485,50 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          const Text(
             "•  ",
             style: TextStyle(color: Colors.white),
           ),
           Expanded(
             child: RichText(
               text: TextSpan(
-                style: TextStyle(
-                  fontFamily: 'Helvetica, Arial, sans-serif',
+                style: const TextStyle(
+                  fontFamily: 'Lato',
                   fontSize: 14,
                   color: Colors.white,
-                  height: 1.5,
                 ),
                 children: [
                   TextSpan(text: text),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Helper method to create bullet points
+  Widget bulletPointText(String title, String description) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text("• "),
+          Expanded(
+            child: RichText(
+              text: TextSpan(
+                text: "$title ",
+                style: WebStyles.h7bold(),
+                children: [
+                  TextSpan(
+                    text: description,
+                    style: TextStyle(
+                      fontWeight: FontWeight.normal,
+                      color: Colors.black,
+                    ),
+                  ),
                 ],
               ),
             ),

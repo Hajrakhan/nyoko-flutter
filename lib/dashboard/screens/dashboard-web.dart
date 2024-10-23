@@ -39,6 +39,7 @@ class DashboardWebScreen extends StatelessWidget {
           thickness: 10,
           trackVisibility: true,
           child: SingleChildScrollView(
+            controller: yourScrollController,
             child: Center(
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
