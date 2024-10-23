@@ -60,7 +60,6 @@ class _SplashScreenState extends State<SplashScreen> {
               // FirebaseAnalytics.instance
               //     .setUserId(id: controller.userId.toString());
 
-              return PrivacyPolicy();
               return LayoutBuilder(builder: (context, constraints) {
                 if (constraints.maxWidth > 600) {
                   if (ProfileController().isVerifiedPhotographer) {

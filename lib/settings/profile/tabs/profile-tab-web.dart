@@ -67,7 +67,7 @@ class ProfileShowWeb extends StatelessWidget {
                       children: [
                         profileWidget(
                             rating:
-                                '${profileController.photographerProfile.value.totalRating} (${profileController.photographerProfile.value.totalReviews})',
+                                '${profileController.photographerProfile.value.totalRating!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviews})',
                             context: context),
                         Column(
                           mainAxisAlignment: MainAxisAlignment.start,
