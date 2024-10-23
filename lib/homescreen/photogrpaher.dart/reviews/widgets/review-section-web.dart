@@ -35,6 +35,8 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
   @override
   Widget build(BuildContext context) {
     reviewController.showAllReviewsPhotographer.value = false;
+    reviewController.showAllReviewsUser.value = false;
+
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -159,7 +161,24 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                           top: 10,
                         ),
                         child: GestureDetector(
-                          onTap: () {
+                          onTap: () async {
+                            await reviewController
+                                .fetchAllReviewsByUserId(profileController
+                                    .photographerProfile.value!.id!)
+                                .then((value) {
+                              reviewController.allReviews = value;
+
+                              profileController
+                                  .photographerProfile.value!.reviews!
+                                  .assignAll(reviewController
+                                      .allReviews!.photographer!);
+                              profileController
+                                  .photographerProfile.value.reviewsAsUser!
+                                  .assignAll(
+                                      reviewController.allReviews!.user!);
+                              reviewController
+                                  .showAllReviewsPhotographer.value = true;
+                            });
                             reviewController.showAllReviewsUser.value = true;
                           },
                           child: Container(
@@ -224,10 +243,6 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                                   : profileController.photographerProfile.value
                                       .reviews!.length,
                       itemBuilder: (context, i) {
-                        print(profileController
-                            .photographerProfile.value.reviews!.length);
-                        print(
-                            "sasasas ${reviewController.showAllReviewsPhotographer.value == true ? profileController.photographerProfile.value!.reviews!.length : profileController.photographerProfile.value!.reviews!.length > 3 ? (3 + 1) : profileController.photographerProfile.value!.reviews!.length}");
                         if (reviewController.showAllReviewsPhotographer.value ==
                                 false &&
                             profileController.photographerProfile.value!
@@ -238,15 +253,12 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                             padding: const EdgeInsets.only(top: 10),
                             child: GestureDetector(
                               onTap: () async {
-                                reviewController
-                                    .showAllReviewsPhotographer.value = true;
                                 await reviewController
                                     .fetchAllReviewsByUserId(profileController
                                         .photographerProfile.value!.id!)
                                     .then((value) {
                                   reviewController.allReviews = value;
 
-                                  // setState(() {
                                   profileController
                                       .photographerProfile.value!.reviews!
                                       .assignAll(reviewController
@@ -255,10 +267,8 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                                       .photographerProfile.value.reviewsAsUser!
                                       .assignAll(
                                           reviewController.allReviews!.user!);
-                                  // });
-
-                                  print(
-                                      "jwhbgvqwow${profileController.photographerProfile.value.reviews!.length}");
+                                  reviewController
+                                      .showAllReviewsPhotographer.value = true;
                                 });
                               },
                               child: Container(
